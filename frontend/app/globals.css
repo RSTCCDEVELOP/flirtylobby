@@ -5561,10 +5561,13 @@ html:not([data-tbw="full"]) .site-topbar { max-width: var(--content-w, 1100px); 
 @media (max-width: 640px) { .page-topblock .tb-item { flex-basis: 45%; min-width: 0; } .page-topblock:not(.nodiv) .tb-item:nth-child(odd) { border-left: 0; } }
 
 /* the top bar never scrolls away: it stays at the top of the screen and the header sticks right under it; its height and width are set in Page -> Top bar */
-.site-topbar { position: sticky; top: 0; z-index: 46; flex-wrap: nowrap; overflow: hidden; height: var(--topbar-h, 36px); padding-block: 0; box-sizing: border-box; }
+.site-topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 46; flex-wrap: nowrap; overflow: hidden; height: var(--topbar-h, 36px); padding-block: 0; box-sizing: border-box; }
 .site-topbar .topbar-item { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 html[data-tbar="show"] .site-header { top: var(--topbar-h, 36px); }
-html[data-pbbar="1"] .site-topbar { top: var(--pb-bar-h); }  /* only in the editor the top bar sticks under the toolbar of the editor */
+html[data-pbbar="1"] .site-topbar { top: var(--pb-bar-h); }
+html[data-pbsb="1"] .site-topbar { left: var(--pb-sb-w); }  /* in the editor the page lies right of the panel */
+@media (max-width: 900px) { html[data-pbsb="1"] .site-topbar { left: 0; } }
+html[data-tbar="show"] .site { padding-top: var(--topbar-h, 36px); box-sizing: border-box; }  /* the fixed top bar takes its place at the top of the page */  /* only in the editor the top bar sticks under the toolbar of the editor */
 html[data-tbar="show"][data-pbbar="1"] .site-header { top: calc(var(--pb-bar-h) + var(--topbar-h, 36px)); }
 html[data-tbar="show"][data-hsticky="no"] .site-header { top: auto; }
 @media (max-width: 700px) { .site-topbar .topbar-item:nth-child(n+2) { display: none; } .site-topbar { justify-content: center; } }
