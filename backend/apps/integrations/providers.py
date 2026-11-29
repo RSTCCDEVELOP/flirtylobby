@@ -260,7 +260,7 @@ def model_field(default, options):
 
 PROVIDERS = {
     "anthropic": {"label": "Claude (Anthropic)", "test": test_anthropic, "fields": [f("api_key", "API-sleutel", secret=True), model_field("claude-sonnet-5-5", [
-        ("claude-fable-5-1", "Claude Fable 5.1"), ("claude-opus-5-5", "Claude Opus 5.5"), ("claude-sonnet-5-5", "Claude Sonnet 5.5"), ("claude-haiku-5-5", "Claude Haiku 5.5")])]},
+        ("claude-fable-5-2", "Claude Fable 5.2"), ("claude-fable-5-1", "Claude Fable 5.1"), ("claude-opus-5-5", "Claude Opus 5.5"), ("claude-sonnet-5-5", "Claude Sonnet 5.5"), ("claude-haiku-5-5", "Claude Haiku 5.5")])]},
     "gemini": {"label": "Gemini (Google)", "test": test_gemini, "fields": [f("api_key", "API-sleutel", secret=True), model_field("gemini-2.5-flash", [
         ("gemini-2.5-pro", "Gemini 2.5 Pro"), ("gemini-2.5-flash", "Gemini 2.5 Flash"), ("gemini-2.5-flash-lite", "Gemini 2.5 Flash-Lite")])]},
     "openai": {"label": "OpenAI", "test": test_openai, "fields": [f("api_key", "API-sleutel", secret=True), model_field("gpt-4o", [
