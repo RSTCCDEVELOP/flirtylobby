@@ -9620,5 +9620,14 @@
   "Website lezen": "读取网站",
   "Website lezen…": "正在读取网站…",
   "Zoek het bedrijf op het tabblad Algemeen: de gegevens worden dan vanzelf ingevuld.": "请在“常规”选项卡中搜索公司:信息将自动填入。",
-  "De KVK heeft hier geen gegevens over.": "KVK没有关于此项的数据。"
+  "De KVK heeft hier geen gegevens over.": "KVK没有关于此项的数据。",
+  "Er is geen website gevonden die bij dit bedrijf hoort. Vul hierboven de website in als je die weet.": "未找到与该公司相关的网站。如果您知道网站地址,请在上方填写。",
+  "Online gegevens zoeken": "在线搜索数据",
+  "Opnieuw zoeken": "重新搜索",
+  "Website (leeg = zoeken)": "网站(留空 = 搜索)",
+  "Website gevonden": "已找到网站",
+  "Zoek op internet naar de website van dit bedrijf. Wat er staat (telefoon, e-mail, btw-nummer, tekst, afbeelding, social media) wordt hier getoond en bij Alles invullen meegenomen.": "在互联网上搜索该公司的网站。网站上的内容(电话、电子邮件、增值税号、文本、图片、社交媒体)将显示在此处,并会在“全部填写”时一并带入。",
+  "door jou opgegeven": "由您提供",
+  "gevonden op de naam": "按名称找到",
+  "klopt op": "匹配于"
 }

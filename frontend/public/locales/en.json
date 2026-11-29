@@ -9620,5 +9620,14 @@
   "Website lezen": "Read website",
   "Website lezen…": "Reading website…",
   "Zoek het bedrijf op het tabblad Algemeen: de gegevens worden dan vanzelf ingevuld.": "Search for the company on the General tab: the details will then be filled in automatically.",
-  "De KVK heeft hier geen gegevens over.": "The KVK has no data on this."
+  "De KVK heeft hier geen gegevens over.": "The KVK has no data on this.",
+  "Er is geen website gevonden die bij dit bedrijf hoort. Vul hierboven de website in als je die weet.": "No website was found that belongs to this company. Enter the website above if you know it.",
+  "Online gegevens zoeken": "Search online data",
+  "Opnieuw zoeken": "Search again",
+  "Website (leeg = zoeken)": "Website (empty = search)",
+  "Website gevonden": "Website found",
+  "Zoek op internet naar de website van dit bedrijf. Wat er staat (telefoon, e-mail, btw-nummer, tekst, afbeelding, social media) wordt hier getoond en bij Alles invullen meegenomen.": "Search the internet for this company's website. What it says (phone, e-mail, VAT number, text, image, social media) is shown here and included when you choose Fill everything.",
+  "door jou opgegeven": "provided by you",
+  "gevonden op de naam": "found by the name",
+  "klopt op": "matches on"
 }

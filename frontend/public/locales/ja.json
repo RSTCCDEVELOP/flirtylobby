@@ -9620,5 +9620,14 @@
   "Website lezen": "ウェブサイトを読み取る",
   "Website lezen…": "ウェブサイトを読み取り中…",
   "Zoek het bedrijf op het tabblad Algemeen: de gegevens worden dan vanzelf ingevuld.": "「一般」タブで会社を検索してください。情報が自動的に入力されます。",
-  "De KVK heeft hier geen gegevens over.": "KVKにはこれに関するデータがありません。"
+  "De KVK heeft hier geen gegevens over.": "KVKにはこれに関するデータがありません。",
+  "Er is geen website gevonden die bij dit bedrijf hoort. Vul hierboven de website in als je die weet.": "このビジネスに該当するウェブサイトが見つかりませんでした。ご存じの場合は、上にウェブサイトを入力してください。",
+  "Online gegevens zoeken": "オンラインデータを検索",
+  "Opnieuw zoeken": "再検索",
+  "Website (leeg = zoeken)": "ウェブサイト(空欄=検索)",
+  "Website gevonden": "ウェブサイトが見つかりました",
+  "Zoek op internet naar de website van dit bedrijf. Wat er staat (telefoon, e-mail, btw-nummer, tekst, afbeelding, social media) wordt hier getoond en bij Alles invullen meegenomen.": "インターネットでこの会社のウェブサイトを検索します。記載されている内容(電話番号、メールアドレス、VAT番号、テキスト、画像、ソーシャルメディア)がここに表示され、「すべて入力」で反映されます。",
+  "door jou opgegeven": "あなたが指定",
+  "gevonden op de naam": "名前で見つかりました",
+  "klopt op": "一致:"
 }

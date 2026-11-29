@@ -179,3 +179,21 @@ def test_the_content_of_a_website_is_found_and_kept_with_the_entity(admin, monke
     e = admin.post("/api/entities/", {"name": "Bakker BV", "web_info": {**r["content"], "social": {"linkedin": "https://x.nl/a", "evil": "https://e.nl", "x": "javascript:alert(1)"}, "image": "javascript:1"}}, format="json").json()
     d = admin.get(f"/api/entities/{e['id']}/").json()["data"]["web_info"]
     assert d["social"] == {"linkedin": "https://x.nl/a"} and "image" not in d and d["title"] == "Bakker | Brood"
+
+
+def test_the_website_of_a_company_is_found_from_its_names_and_only_accepted_when_the_page_names_the_company(admin, monkeypatch):
+    from apps.integrations import webfind
+
+    assert webfind.candidates(["RST Coaching & Consultancy B.V."])[:3] == ["rstcoachingenconsultancy.nl", "rstcoachingenconsultancy.com", "rstcoachingenconsultancy.net"]
+    ok = '<html><title>RST Coaching</title><body>RST Coaching, Ambachtsweg 46, 3542 DH Utrecht. KvK 72040033</body></html>'
+    other = "<html><title>Domein te koop</title><body>Dit domein is te koop</body></html>"
+    assert webfind.verify(ok, "72040033", ["RST Coaching"], "3542DH", "Utrecht") and webfind.verify(other, "72040033", ["RST Coaching"], "3542DH", "Utrecht") == []
+    pages = {"https://rstcoaching.nl": ok, "https://rstcoaching.com": other}
+    monkeypatch.setattr(webfind, "fetch", lambda u: pages.get(u))
+    monkeypatch.setattr(webfind, "osm_site", lambda n, c: ("", {}))
+    monkeypatch.setattr(webfind, "scan", lambda u: {"pages": 1, "fields": {"company_name": "RST Coaching", "phone": "+31 30 1234567", "website": u}, "content": {"title": "RST Coaching"}})
+    r = admin.post("/api/entities/kvk/online/", {"name": "RST Coaching", "kvk": "72040033", "postal_code": "3542DH", "city": "Utrecht"}, format="json").json()
+    assert r["found"] and r["website"] == "https://rstcoaching.nl" and r["source"] == "geraden" and "kvk" in r["why"] and r["fields"]["phone"] == "+31 30 1234567" and r["content"]["scanned"]
+    pages.clear()
+    assert admin.post("/api/entities/kvk/online/", {"name": "RST Coaching", "kvk": "72040033"}, format="json").json()["found"] is False
+    assert admin.post("/api/entities/kvk/online/", {"name": "X", "website": "geen adres"}, format="json").status_code == 400

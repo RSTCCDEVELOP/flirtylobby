@@ -242,3 +242,102 @@ def scan(url):
         if pg:
             pages.append(pg)
     return {"fields": extract(pages, url), "content": content(pages, url), "pages": len(pages)}
+
+
+# ── find the website of a company that only has KVK data ──
+LEGAL_WORDS = re.compile(r"\b(b\.?\s?v\.?|n\.?\s?v\.?|v\.?o\.?f\.?|c\.?v\.?|holding|beheer|stichting|vereniging|cooperatie|coöperatie|maatschap|eenmanszaak|international|group)\b", re.I)
+NOMINATIM = "https://nominatim.openstreetmap.org/search"
+
+
+def _slug(name):
+    n = LEGAL_WORDS.sub(" ", str(name or "").lower().replace("&", " en "))
+    n = re.sub(r"[^a-z0-9 ]+", "", __import__("unicodedata").normalize("NFKD", n).encode("ascii", "ignore").decode())
+    return n.split()
+
+
+def candidates(names):
+    """Web addresses that a company is likely to have, from its names: rst coaching -> rstcoaching.nl, rst-coaching.nl, rstcoaching.com ..."""
+    out = []
+    for nm in names[:4]:
+        w = _slug(nm)
+        if not w:
+            continue
+        for base in ("".join(w), "-".join(w)) if len(w) > 1 else ("".join(w),):
+            if 3 <= len(base) <= 40:
+                for tld in (".nl", ".com", ".net", ".eu", ".org"):
+                    if base + tld not in out:
+                        out.append(base + tld)
+    return out[:14]
+
+
+def osm_site(name, city):
+    """The website, phone and e-mail that OpenStreetMap has for a business (when it is on the map): (website, {phone, email})."""
+    q = " ".join(x for x in (name, city) if x)
+    try:
+        req = urllib.request.Request(NOMINATIM + "?" + urllib.parse.urlencode({"q": q, "format": "jsonv2", "extratags": 1, "limit": 3, "countrycodes": "nl", "accept-language": "nl"}),
+                                     headers={"User-Agent": "easy2edit/1.0 (company finder)", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as res:  # noqa: S310
+            rows = json.loads(res.read(500_000).decode("utf-8", "ignore") or "[]")
+    except Exception:  # noqa: BLE001
+        return "", {}
+    for r in rows:
+        t = r.get("extratags") or {}
+        site = t.get("website") or t.get("contact:website") or t.get("url") or ""
+        if site:
+            return site, {"phone": norm_phone(t.get("phone") or t.get("contact:phone") or ""), "email": t.get("email") or t.get("contact:email") or ""}
+    return "", {}
+
+
+def verify(page, kvk="", names=(), postal="", city=""):
+    """Does this page belong to this company? -> the reasons that say so ([] = it does not): the KVK number is on it, the postcode is on it together with the name, or the name is in the title and the city is on it."""
+    plain = re.sub(r"\s+", " ", _html.unescape(re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>|<[^>]+>", " ", page))).lower()
+    title = ((re.search(r"(?is)<title[^>]*>(.*?)</title>", page) or [None, ""])[1] or "").lower()
+    why = []
+    if kvk and re.search(r"(?<!\d)" + re.escape(kvk) + r"(?!\d)", plain):
+        why.append("kvk")
+    words = {w for nm in names for w in _slug(nm) if len(w) >= 3}
+    name_ok = bool(words) and any(all(w in (title + " " + plain[:3000]) for w in _slug(nm)) for nm in names if _slug(nm))
+    if postal and postal.replace(" ", "").lower() in plain.replace(" ", ""):
+        why.append("postcode")
+        if name_ok:
+            why.append("naam")
+    elif name_ok and city and city.lower() in plain and any(w in title for w in words):
+        why.append("naam")
+        why.append("plaats")
+    return why if ("kvk" in why or ("postcode" in why and "naam" in why) or ("naam" in why and "plaats" in why)) else []
+
+
+def discover(kvk="", names=(), postal="", city="", website=""):
+    """The website of a company and what it says: first the address that is given, then the one OpenStreetMap has, then likely addresses from the names. A page counts only when it
+    names this company (see `verify`). -> {"found": bool, "source", "website", "why", "fields", "content", "tried"}."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    names = [n for n in names if n]
+    tried, osm = [], {}
+    cands = []
+    if website:
+        cands.append(("opgegeven", website if re.match(r"^https?://", website) else "https://" + website))
+    else:
+        site, osm = osm_site(names[0] if names else "", city)
+        if site:
+            cands.append(("OpenStreetMap", site if re.match(r"^https?://", site) else "https://" + site))
+        cands += [("geraden", "https://" + c) for c in candidates(names)]
+
+    def home(c):
+        return c, fetch(c[1])
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        pages = list(ex.map(home, cands))
+    for (source, url), pg in pages:
+        tried.append(url)
+        if not pg:
+            continue
+        why = ["opgegeven"] if source == "opgegeven" else verify(pg, kvk, names, postal, city)
+        if why:
+            r = scan(url)
+            f = r["fields"]
+            for k in ("phone", "email"):
+                if osm.get(k) and k not in f:
+                    f[k] = osm[k]
+            return {"found": True, "source": source, "website": f.get("website") or url, "why": why, "fields": f, "content": r["content"], "tried": tried}
+    return {"found": False, "source": "", "website": "", "why": [], "fields": {}, "content": {}, "tried": tried}

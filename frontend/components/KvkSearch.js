@@ -10,7 +10,7 @@
 import { useEffect, useState } from "react";
 import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
-import { IconBriefcase, IconCheck, IconGlobe, IconInfo, IconMail, IconSearch, IconUsers } from "./Icons";
+import { IconBriefcase, IconCheck, IconGlobe, IconInfo, IconMail, IconRefresh, IconSearch, IconUsers } from "./Icons";
 import Tabs from "./Tabs";
 import KitScope from "../lib/ui-kit/KitScope";
 
@@ -27,6 +27,7 @@ export default function KvkSearch({ onFill, canEdit }) {
   const [results, setResults] = useState(null); // null = popup closed
   const [err, setErr] = useState("");
   const [ptab, setPtab] = useState("general");
+  const [online, setOnline] = useState({ busy: false, res: null, err: "", site: "" }); // the Online tab: the update button searches the internet
   const [pick, setPick] = useState(null); // { row, fields, kind, persons: [{first_name, last_name, role, email, phone, on}] }
 
   useEffect(() => { api("/entities/kvk/status/").then((r) => setLinked(!!r.linked)).catch(() => setLinked(false)); }, []);
@@ -51,6 +52,7 @@ export default function KvkSearch({ onFill, canEdit }) {
       if (row.web?.email) fields.email = row.web.email;
       if (row.web?.vat_no) fields.vat_no = row.web.vat_no;
       setPtab("general");
+      setOnline({ busy: false, res: null, err: "", site: row.web?.website || "" });
       setPick({ row, fields, kind: d.kind || "", persons: (d.persons || []).map((p) => ({ ...p, email: "", phone: "", on: true })) });
     } catch (x) { setErr(errorText(x)); }
     setBusy(false);
@@ -62,6 +64,20 @@ export default function KvkSearch({ onFill, canEdit }) {
     setPick(null); setResults(null); setErr("");
   }
   const setPerson = (i, patch) => setPick((p) => ({ ...p, persons: p.persons.map((x, j) => (j === i ? { ...x, ...patch } : x)) }));
+  // the update button: look for the website of the company (the given one, the one OpenStreetMap has, or a likely one that names this company) and read it; what is found is added to the data
+  async function searchOnline() {
+    const F0 = pick.fields;
+    setOnline((o) => ({ ...o, busy: true, err: "", res: null }));
+    try {
+      const r = await api("/entities/kvk/online/", { method: "POST", body: { name: F0.company_name, legal_name: F0.legal_name, trade_names: F0.trade_names || [], kvk: F0.registration_no, postal_code: F0.postal_code, city: F0.city, website: online.site } });
+      setOnline((o) => ({ ...o, busy: false, res: r }));
+      if (r.found) {
+        const add = {};
+        ["phone", "email", "vat_no", "website"].forEach((k) => { if (r.fields?.[k] && !F0[k]) add[k] = r.fields[k]; });
+        setPick((p) => ({ ...p, fields: { ...p.fields, ...add }, row: { ...p.row, content: r.content } }));
+      }
+    } catch (x) { setOnline((o) => ({ ...o, busy: false, err: errorText(x) })); }
+  }
   const F = pick?.fields || {};
   const C = pick?.row?.content || {};
   const sections = pick && {
@@ -71,9 +87,8 @@ export default function KvkSearch({ onFill, canEdit }) {
     registration: [[tx("KVK-nummer"), F.registration_no], [tx("Btw-nummer"), F.vat_no], [tx("RSIN"), F.rsin], [tx("Vestigingsnummer"), F.establishment_no], [tx("Datum van inschrijving"), F.registered_on], [tx("Aantal werkzame personen"), F.employees]],
   };
   const filled = (k) => (sections?.[k] || []).filter((r) => r[1] !== undefined && r[1] !== "" && r[1] !== null);
-  const hasContent = !!(C.title || C.description || C.about || C.image || Object.keys(C.social || {}).length);
   const ptabs = pick ? [["general", tx("Algemeen"), <IconBriefcase key="g" />], ...(filled("contact").length ? [["contact", tx("Contact en adres"), <IconMail key="c" />]] : []),
-    ["registration", tx("Registratie"), <IconInfo key="r" />], ...(hasContent ? [["content", tx("Content"), <IconGlobe key="w" />]] : []),
+    ["registration", tx("Registratie"), <IconInfo key="r" />], ["online", tx("Online"), <IconGlobe key="o" />],
     ...(pick.persons.length ? [["persons", `${tx("Contactpersonen")} (${pick.persons.length})`, <IconUsers key="p" />]] : [])] : [];
   const KV = ({ rows }) => rows.length ? (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(14rem, 1fr))", gap: ".7rem 1.2rem", padding: ".8rem 1rem", borderRadius: 10, background: "color-mix(in srgb, var(--blue, #2f7de1) 5%, var(--card, #fff))", border: "1px solid var(--line, rgba(0,0,0,.1))" }}>
@@ -128,16 +143,30 @@ export default function KvkSearch({ onFill, canEdit }) {
                     )}
                   </>
                 )}
-                {ptab === "content" && (
-                  <div style={{ display: "flex", gap: "1rem", alignItems: "flex-start", flexWrap: "wrap" }}>
-                    {C.image && <img src={C.image} alt="" style={{ width: 150, maxHeight: 120, objectFit: "cover", borderRadius: 10, border: "1px solid var(--line, rgba(0,0,0,.12))" }} />}
-                    <div style={{ flex: 1, minWidth: "14rem", display: "grid", gap: ".5rem" }}>
-                      {C.title && <strong>{C.title}</strong>}
-                      {C.url && <small className="muted" style={{ overflowWrap: "anywhere" }}>{C.url}</small>}
-                      {C.description && <p style={{ margin: 0 }}>{C.description}</p>}
-                      {C.about && <p style={{ margin: 0 }} className="muted">{C.about}</p>}
-                      {Object.keys(C.social || {}).length > 0 && <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}>{Object.entries(C.social).map(([k, u]) => <a key={k} className="e2e-badge" href={u} target="_blank" rel="noopener noreferrer">{SOCIAL[k] || k}</a>)}</div>}
+                {ptab === "online" && (
+                  <div style={{ display: "grid", gap: ".8rem" }}>
+                    <div style={{ display: "flex", gap: ".6rem", alignItems: "flex-end", flexWrap: "wrap" }}>
+                      <div className="e2e-field" style={{ flex: 1, minWidth: "14rem" }}><label className="e2e-label" htmlFor="kvk-site"><span>{tx("Website (leeg = zoeken)")}</span></label>
+                        <input id="kvk-site" className="e2e-input" value={online.site} placeholder="bakker.nl" onChange={(e) => setOnline((o) => ({ ...o, site: e.target.value }))} /></div>
+                      <button type="button" className="e2e-btn e2e-btn--primary" disabled={online.busy} onClick={searchOnline}><IconRefresh width={14} height={14} /> {online.busy ? tx("Zoeken…") : online.res ? tx("Opnieuw zoeken") : tx("Online gegevens zoeken")}</button>
                     </div>
+                    {online.err && <div className="alert">{online.err}</div>}
+                    {!online.res && !online.err && !online.busy && !C.url && <p className="muted" style={{ margin: 0 }}>{tx("Zoek op internet naar de website van dit bedrijf. Wat er staat (telefoon, e-mail, btw-nummer, tekst, afbeelding, social media) wordt hier getoond en bij Alles invullen meegenomen.")}</p>}
+                    {online.res && !online.res.found && <div className="alert">{tx("Er is geen website gevonden die bij dit bedrijf hoort. Vul hierboven de website in als je die weet.")}</div>}
+                    {online.res?.found && <div className="alert ok">{tx("Website gevonden")}: <a href={online.res.website} target="_blank" rel="noopener noreferrer">{online.res.website}</a> ({online.res.source === "opgegeven" ? tx("door jou opgegeven") : online.res.source === "OpenStreetMap" ? "OpenStreetMap" : tx("gevonden op de naam")}{online.res.why?.length && online.res.source !== "opgegeven" ? `; ${tx("klopt op")}: ${online.res.why.join(", ")}` : ""})</div>}
+                    {(C.url || C.title || C.description || C.about || C.image) && (
+                      <div style={{ display: "flex", gap: "1rem", alignItems: "flex-start", flexWrap: "wrap" }}>
+                        {C.image && <img src={C.image} alt="" style={{ width: 150, maxHeight: 120, objectFit: "cover", borderRadius: 10, border: "1px solid var(--line, rgba(0,0,0,.12))" }} />}
+                        <div style={{ flex: 1, minWidth: "14rem", display: "grid", gap: ".5rem" }}>
+                          {C.title && <strong>{C.title}</strong>}
+                          {C.url && <small className="muted" style={{ overflowWrap: "anywhere" }}>{C.url}</small>}
+                          {C.description && <p style={{ margin: 0 }}>{C.description}</p>}
+                          {C.about && <p style={{ margin: 0 }} className="muted">{C.about}</p>}
+                          {Object.keys(C.social || {}).length > 0 && <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}>{Object.entries(C.social).map(([k, u]) => <a key={k} className="e2e-badge" href={u} target="_blank" rel="noopener noreferrer">{SOCIAL[k] || k}</a>)}</div>}
+                        </div>
+                      </div>
+                    )}
+                    {(F.phone || F.email || F.vat_no) && <KV rows={[[tx("Telefoon"), F.phone], [tx("E-mail"), F.email], [tx("Btw-nummer"), F.vat_no]].filter((r) => r[1])} />}
                   </div>
                 )}
                 {ptab === "persons" && (

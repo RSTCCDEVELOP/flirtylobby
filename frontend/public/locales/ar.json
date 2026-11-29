@@ -9620,5 +9620,14 @@
   "Website lezen": "قراءة الموقع",
   "Website lezen…": "جارٍ قراءة الموقع…",
   "Zoek het bedrijf op het tabblad Algemeen: de gegevens worden dan vanzelf ingevuld.": "ابحث عن الشركة في علامة التبويب «عام»: ستُملأ البيانات تلقائيًا.",
-  "De KVK heeft hier geen gegevens over.": "لا تملك KVK أي بيانات حول هذا."
+  "De KVK heeft hier geen gegevens over.": "لا تملك KVK أي بيانات حول هذا.",
+  "Er is geen website gevonden die bij dit bedrijf hoort. Vul hierboven de website in als je die weet.": "لم يتم العثور على موقع إلكتروني يخص هذه الشركة. أدخل الموقع الإلكتروني أعلاه إذا كنت تعرفه.",
+  "Online gegevens zoeken": "البحث عن البيانات عبر الإنترنت",
+  "Opnieuw zoeken": "البحث مرة أخرى",
+  "Website (leeg = zoeken)": "الموقع الإلكتروني (فارغ = بحث)",
+  "Website gevonden": "تم العثور على الموقع الإلكتروني",
+  "Zoek op internet naar de website van dit bedrijf. Wat er staat (telefoon, e-mail, btw-nummer, tekst, afbeelding, social media) wordt hier getoond en bij Alles invullen meegenomen.": "ابحث على الإنترنت عن الموقع الإلكتروني لهذه الشركة. سيتم عرض ما هو مكتوب فيه (الهاتف، البريد الإلكتروني، رقم ضريبة القيمة المضافة، النص، الصورة، وسائل التواصل الاجتماعي) هنا، وسيتم تضمينه عند اختيار «ملء الكل».",
+  "door jou opgegeven": "أدخلته أنت",
+  "gevonden op de naam": "تم العثور عليه بالاسم",
+  "klopt op": "يتطابق في"
 }

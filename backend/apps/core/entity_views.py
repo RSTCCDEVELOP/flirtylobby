@@ -169,6 +169,28 @@ def entity_kvk(request, step):
         except ValueError as x:
             return Response({"detail": str(x)}, status=status.HTTP_400_BAD_REQUEST)
         return Response({"fields": r["fields"], "content": {**r["content"], "scanned": timezone.now().isoformat()}})
+    if step == "online" and request.method == "POST":  # look for the data of a company on the internet (its website): the update button of the KVK popup
+        from django.utils import timezone
+
+        from apps.integrations import webfind
+
+        key = f"kvk:rate:{request.user.pk}"
+        n = (cache.get(key) or 0) + 1
+        cache.set(key, n, 3600)
+        if n > 60:
+            return Response({"detail": "Even rustig: je zoekt te vaak. Probeer het over een uur opnieuw."}, status=status.HTTP_429_TOO_MANY_REQUESTS)
+        d = request.data
+        site = str(d.get("website") or "").strip()
+        if site and webfind.classify(site)[0] not in ("site", "email"):
+            return Response({"detail": "Vul een websiteadres in, bijvoorbeeld bakker.nl."}, status=status.HTTP_400_BAD_REQUEST)
+        names = [str(x or "").strip()[:120] for x in [d.get("name"), d.get("legal_name"), *(d.get("trade_names") or [])[:4]] if str(x or "").strip()]
+        try:
+            r = webfind.discover(kvk=str(d.get("kvk") or "")[:8], names=names, postal=str(d.get("postal_code") or "")[:10], city=str(d.get("city") or "")[:80], website=webfind.classify(site)[1] if site else "")
+        except ValueError as x:
+            return Response({"detail": str(x)}, status=status.HTTP_400_BAD_REQUEST)
+        if r["content"]:
+            r["content"] = {**r["content"], "scanned": timezone.now().isoformat()}
+        return Response(r)
     if request.method != "POST" or step not in ("search", "profile"):
         return Response({"detail": "Onbekende stap."}, status=status.HTTP_404_NOT_FOUND)
     if not kvk.settings():

@@ -9620,5 +9620,14 @@
   "Website lezen": "Прочитати вебсайт",
   "Website lezen…": "Читання вебсайту…",
   "Zoek het bedrijf op het tabblad Algemeen: de gegevens worden dan vanzelf ingevuld.": "Знайдіть компанію на вкладці «Загальні»: дані буде заповнено автоматично.",
-  "De KVK heeft hier geen gegevens over.": "KVK не має про це жодних даних."
+  "De KVK heeft hier geen gegevens over.": "KVK не має про це жодних даних.",
+  "Er is geen website gevonden die bij dit bedrijf hoort. Vul hierboven de website in als je die weet.": "Не знайдено жодного вебсайту, який належить цій компанії. Якщо ви знаєте вебсайт, введіть його вище.",
+  "Online gegevens zoeken": "Пошук даних в інтернеті",
+  "Opnieuw zoeken": "Шукати знову",
+  "Website (leeg = zoeken)": "Вебсайт (порожньо = шукати)",
+  "Website gevonden": "Вебсайт знайдено",
+  "Zoek op internet naar de website van dit bedrijf. Wat er staat (telefoon, e-mail, btw-nummer, tekst, afbeelding, social media) wordt hier getoond en bij Alles invullen meegenomen.": "Пошук вебсайту цієї компанії в інтернеті. Те, що там вказано (телефон, e-mail, номер ПДВ, текст, зображення, соціальні мережі), показується тут і враховується під час «Заповнити все».",
+  "door jou opgegeven": "вказано вами",
+  "gevonden op de naam": "знайдено за назвою",
+  "klopt op": "збігається за"
 }
