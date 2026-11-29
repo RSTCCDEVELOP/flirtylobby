@@ -23,10 +23,10 @@ import HeaderEdit from "./HeaderEditLazy";  // the edit panel is only loaded in 
 import SideMenu from "./SideMenu";
 import Topbar from "./Topbar";
 
-export default function SiteHeader() {
+export default function SiteHeader({ noTopbar = false }) {  // noTopbar: the page frame (PageShell) places the top bar itself, above the space of the page
   return (
     <>
-    <Topbar />
+    {!noTopbar && <Topbar />}
     <header className="site-header">
       <ImageEdit target="asset:logo">
         <Link href="/" className="brand">
