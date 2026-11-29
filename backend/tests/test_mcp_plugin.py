@@ -300,3 +300,35 @@ def test_the_ip_check_uses_the_chosen_source_and_the_error_names_the_address(mcp
     runtime.ensure_loaded(force=True)
     assert call_from(HTTP_X_REAL_IP="10.9.9.9").status_code == 200
     assert admin.post(RUN + "admin/resolve", {"hosts": []}, format="json").json()["ips"]  # the own address as the server sees it
+
+
+def test_a_key_file_of_another_server_is_checked_against_the_address_in_the_file(mcp, admin, monkeypatch):
+    import io
+    import urllib.error
+    import urllib.request
+
+    seen = {}
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def ok(req, timeout=0):
+        seen["url"], seen["auth"] = req.full_url, req.get_header("Authorization")
+        return Resp(b'{"result": {"tools": [{"name": "a"}, {"name": "b"}]}}')
+
+    monkeypatch.setattr(urllib.request, "urlopen", ok)
+    r = admin.post(RUN + "admin/verify", {"secret": "mcp_x.y", "endpoint": "https://other.example.com/api/plugins/run/mcp/rpc"}, format="json").json()
+    assert r["valid"] and r["remote"] and r["tools"] == 2 and seen["auth"] == "Bearer mcp_x.y"
+
+    def refused(req, timeout=0):
+        raise urllib.error.HTTPError(req.full_url, 401, "no", {}, io.BytesIO(b'{"error": "Invalid key"}'))
+
+    monkeypatch.setattr(urllib.request, "urlopen", refused)
+    r = admin.post(RUN + "admin/verify", {"secret": "mcp_x.y", "endpoint": "https://other.example.com/rpc"}, format="json").json()
+    assert not r["valid"] and r["status"] == 401 and r["message"] == "Invalid key"
+    r = admin.post(RUN + "admin/verify", {"secret": "x", "endpoint": "ftp://x/y"}, format="json").json()
+    assert not r["valid"] and r["remote"]
