@@ -11,7 +11,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
-import { IconBolt, IconInfo, IconX } from "./Icons";
+import { IconBolt, IconInfo, IconRocket, IconX } from "./Icons";
 import EnergyLive from "./EnergyLive";
 import { useModules } from "./Modules";
 import { Logo } from "./BrandingContext";
@@ -39,6 +39,12 @@ function Popup({ onClose }) {
             <h2 style={{ margin: ".4rem 0 0", textAlign: "center" }}>{d.name} <small className="muted">{tx("versie")} {d.version} {tx("build")} {d.build}</small></h2>
             <Tabs value={tab} onChange={setTab} tabs={[["info", "Info"], ["plugins", "Plugins", null, d.plugins.length], ["modules", "Modules", null, d.modules.length], ...(mods.energy !== false ? [["green", "Green", <IconBolt key="g" />]] : []), ["about", "Over"]]} />
             <div style={{ marginTop: ".8rem" }}>
+              {tab === "info" && !d.license?.number && (
+                <div className="alert" style={{ display: "flex", gap: ".8rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", marginBottom: ".6rem" }}>
+                  <span>{tx("Er is nog geen licentie voor deze website.")}</span>
+                  <button type="button" className="btn primary" onClick={() => { onClose(); window.dispatchEvent(new CustomEvent("open-setup-wizard")); }}><IconRocket /> {tx("Licentie aanvragen: onboarding starten")}</button>
+                </div>
+              )}
               {tab === "info" && (
                 <ul className="info-plugins">
                   {[["Licentienummer", d.license?.number], ["Opdrachtgever", d.license?.client], ["Adres opdrachtgever", d.license?.client_address], ["Licentie geldig tot", d.license?.valid_until ? new Date(d.license.valid_until).toLocaleDateString() + (d.license.expired ? ` (${tx("verlopen")})` : "") : ""], ["Website", d.site?.site_name], ["Hoofd-URL", d.license?.main_url], ["Eigenaar", d.site?.company_name], ["Adres (URL)", d.site?.frontend_url || (typeof window !== "undefined" ? window.location.origin : "")],

@@ -124,25 +124,32 @@ class IntegrationViewSet(viewsets.ModelViewSet):
         d = request.data
         try:
             ein, eout = Decimal(str(d.get("in_eur") or 0)), Decimal(str(d.get("out_eur") or 0))
-            margin = Decimal(str(d.get("margin") if d.get("margin") not in (None, "") else obj.margin_pct))
-        except InvalidOperation:
+            margin = Decimal(str(d.get("margin"))) if d.get("margin") not in (None, "") else apicost.effective_margin(obj)
+            monthly = Decimal(str(d.get("monthly_eur") if d.get("monthly_eur") not in (None, "") else obj.monthly_fee_eur))
+            reqs = int(d.get("requests_per_month") if d.get("requests_per_month") not in (None, "") else obj.requests_per_month)
+        except (InvalidOperation, ValueError):
             return Response({"detail": "Dit bedrag is ongeldig."}, status=400)
-        if ein < 0 or eout < 0 or not 0 <= margin <= 1000:
+        if ein < 0 or eout < 0 or monthly < 0 or reqs < 0 or not 0 <= margin <= 1000:
             return Response({"detail": "Dit bedrag is ongeldig."}, status=400)
         out = {}
         if d.get("lookup"):
             try:
                 found = apicost.lookup_price(obj.provider, providers.PROVIDERS.get(obj.provider, {}).get("label", obj.provider))
-                ein, eout = found["in_eur"], found["out_eur"]
+                ein, eout, monthly = found["in_eur"], found["out_eur"], found["monthly_eur"]
                 out.update({"note": found["note"], "source": found["source"]})
             except ValueError as e:
                 out["lookup_error"] = str(e)
+        # a fixed amount per month is spread over the requests of a month: the average of the real use (statistics), or what was set, or an assumption
+        avg = apicost.monthly_requests(obj, reqs)
+        fee = apicost.fee_per_request(monthly, avg["value"])
+        total_in = ein + fee  # the price of a request with its share of the fixed amount
         try:
-            tin, tout = apicost.tokens_for(ein), apicost.tokens_for(eout)
+            tin, tout = apicost.tokens_for(total_in), apicost.tokens_for(eout)
         except ValueError as e:
             return Response({"detail": str(e)}, status=400)
-        return Response({**out, "in_eur": str(ein), "out_eur": str(eout), "in_tokens": tin, "out_tokens": tout, "margin": str(margin), "eur_per_million": str(apicost.eur_per_million()),
-                         "sell": apicost.sell_prices(ein, eout, tin, tout, margin)})
+        return Response({**out, "monthly_eur": str(monthly), "fee_per_request": str(fee), "in_total_eur": str(total_in), "requests_per_month": avg["value"], "requests_source": avg["source"], "requests_counted": avg["counted"],
+                         "in_eur": str(ein), "out_eur": str(eout), "in_tokens": tin, "out_tokens": tout, "margin": str(margin), "eur_per_million": str(apicost.eur_per_million()),
+                         "sell": apicost.sell_prices(total_in, eout, tin, tout, margin)})
 
     # ── the SMS screens: send a test code to a phone and enter it (the same steps as a verification), for the SMS links ──
     SMS_SALT = "integration-sms-test"

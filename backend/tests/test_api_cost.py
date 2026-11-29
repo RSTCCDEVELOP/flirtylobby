@@ -19,7 +19,7 @@ User = get_user_model()
 
 
 def link(**kw):
-    kw.setdefault("margin_pct", 0)  # (the tests count with the purchase price; the margin has its own test)
+    kw.setdefault("margin_pct", Decimal("0"))  # (the tests count with the purchase price; the margin has its own test)
     o = Integration(name="KVK", slug="kvk", provider="kvk", enabled=True, **kw)
     o.config = {"api_key": "k", "omgeving": "production"}
     o.save()
@@ -78,9 +78,10 @@ def test_every_request_is_counted_in_the_central_tokens_system_and_paid_from_the
     assert aiusage.credit(asker, 0, "adjust") == Decimal("0.988")  # 1 - 2 x (0.001 input + 0.005 output)
     u = apicost.usage(o)
     assert u["requests"] == 2 and u["tokens_in"] == 20 and u["tokens_out"] == 100 and u["eur"] == "0.0120"
-    other = Integration.objects.create(name="X", slug="x", provider="unsplash", enabled=True)  # a link without counting does nothing
+    other = Integration.objects.create(name="X", slug="x", provider="unsplash", enabled=True)  # a link without counting of the costs: only the request is noted
     apicost.track("unsplash", "GET")
-    assert not AiUsage.objects.filter(model=other.slug).exists()
+    row = AiUsage.objects.get(model=other.slug)
+    assert row.tokens_in == 0 and row.charged == 0
 
 
 def test_the_system_itself_is_counted_but_pays_no_credit(db):
@@ -162,14 +163,17 @@ def test_only_a_superadmin_plus_sees_and_changes_the_costs(db, plus, monkeypatch
 def test_the_selling_price_follows_from_the_purchase_price_and_the_margin_of_35_percent(db, asker):
     from apps.integrations import aiusage
 
-    assert Integration._meta.get_field("margin_pct").get_default() == 35 == apicost.DEFAULT_MARGIN
+    assert apicost.DEFAULT_MARGIN == 35 and apicost.default_margin() == Decimal("35")  # (the standard margin of the system)
     sp = apicost.sell_prices(Decimal("0.02"), Decimal("0.01"), 7000, 3500, 35)
     assert sp["in_eur"] == "0.027000" and sp["out_eur"] == "0.013500" and sp["in_per_million"] == "3.8571" and sp["out_per_million"] == "3.8571" and sp["margin"] == "35"
     assert apicost.sell_prices(0, 0, 0, 0)["in_per_million"] == "0"
-    link(cost_enabled=True, cost_in_tokens=7000, cost_out_tokens=0, cost_in_eur=Decimal("0.02"), margin_pct=35)
+    o = link(cost_enabled=True, cost_in_tokens=7000, cost_out_tokens=0, cost_in_eur=Decimal("0.02"), margin_pct=None)  # no own margin: the standard margin of the system
     aiusage.credit(asker, Decimal("1"), "topup")
     apicost.track("kvk", "GET")
     assert aiusage.credit(asker, 0, "adjust") == Decimal("0.973")  # 0.02 + 35% = 0.027 off the credit
+    Integration.objects.filter(pk=o.pk).update(margin_pct=Decimal("50"))
+    apicost.track("kvk", "GET")
+    assert aiusage.credit(asker, 0, "adjust") == Decimal("0.943")  # an own margin wins: 0.02 + 50% = 0.030
 
 
 def test_the_button_asks_claude_for_the_purchase_price_and_calculates_tokens_and_selling_price(db, plus, monkeypatch):
@@ -195,3 +199,88 @@ def test_the_button_asks_claude_for_the_purchase_price_and_calculates_tokens_and
     p.config = {"api_key": "k"}
     p.save()
     assert "AI-aanbieder" in c.post(f"/api/admin/integrations/{p.pk}/cost-tokens/", {"lookup": True}, format="json").json()["lookup_error"]
+
+
+def test_a_superadmin_plus_is_never_stopped_by_the_ai_credit(db, monkeypatch, plus):
+    from apps.integrations import aiusage
+    from apps.integrations.models import AiSettings
+
+    AiSettings.load()
+    monkeypatch.setattr(aiusage, "current_user", lambda: plus)
+    assert aiusage.subject(plus) is False
+    aiusage.gate("claude-sonnet-5-5", ("hallo",), 100, 0)  # no credit at all, and no NoCredit
+    sa = User.objects.create(username="sa2", email="sa2@x.nl", is_staff=True)
+    assert aiusage.subject(sa) is True  # a plain superadmin still needs credit (unless the bypass switch is on)
+
+
+def test_a_fixed_monthly_amount_is_spread_over_the_requests_by_statistics_or_an_assumption(db, plus, monkeypatch):
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    from apps.core import modules
+    from apps.integrations import ai
+    from apps.integrations.models import AiUsage
+
+    monkeypatch.setattr(modules, "enabled", lambda *_a, **_k: True)
+    o = link()
+    assert apicost.monthly_requests(o) == {"value": apicost.FALLBACK_REQUESTS, "source": "aanname", "counted": 0}
+    assert apicost.monthly_requests(o, 250) == {"value": 250, "source": "ingesteld", "counted": 0}
+    assert apicost.fee_per_request(Decimal("6.40"), 800) == Decimal("0.008000")
+    # statistics: 60 requests in the last 30 days = 60 a month
+    for i in range(60):
+        AiUsage.objects.create(provider="api", model="kvk", source="API kvk", purpose="GET")
+    AiUsage.objects.filter(provider="api").update(created_at=timezone.now() - timedelta(days=29))
+    st = apicost.monthly_requests(o)
+    assert st["source"] == "statistiek" and st["counted"] == 60 and 55 <= st["value"] <= 70
+    monkeypatch.setattr(ai, "claude", lambda *a, **k: '{"in_eur": 0, "out_eur": 0, "monthly_eur": 6.40, "note": "Zoeken is gratis, vast bedrag per maand", "source": "https://developers.kvk.nl/nl/pricing"}')
+    c = client(plus)
+    r = c.post(f"/api/admin/integrations/{o.pk}/cost-tokens/", {"lookup": True}, format="json").json()
+    assert r["monthly_eur"] == "6.40" and r["requests_source"] == "statistiek" and Decimal(r["fee_per_request"]) == apicost.fee_per_request(Decimal("6.40"), r["requests_per_month"])
+    assert r["in_eur"] == "0.000000" and Decimal(r["in_total_eur"]) == Decimal(r["fee_per_request"]) and r["in_tokens"] > 0 and float(r["sell"]["in_per_million"]) > 0
+    # typed: 6.40 over 1000 requests; clicking again does not add the share twice
+    r2 = c.post(f"/api/admin/integrations/{o.pk}/cost-tokens/", {"in_eur": "0", "monthly_eur": "6.40", "requests_per_month": 1000}, format="json").json()
+    assert r2["fee_per_request"] == "0.006400" and r2["in_total_eur"] == "0.006400" and r2["requests_source"] == "ingesteld"
+    r3 = c.post(f"/api/admin/integrations/{o.pk}/cost-tokens/", {"in_eur": "0", "monthly_eur": "6.40", "requests_per_month": 1000}, format="json").json()
+    assert r3["in_total_eur"] == r2["in_total_eur"]
+    # the share is part of what a request costs
+    Integration.objects.filter(pk=o.pk).update(cost_enabled=True, cost_in_tokens=100, cost_in_eur=Decimal("0"), fee_per_request_eur=Decimal("0.0064"))
+    AiUsage.objects.all().delete()
+    apicost.track("kvk", "GET")
+    row = AiUsage.objects.get(provider="api", model="kvk")
+    assert row.tokens_in == 100 and row.charged == Decimal("0.006400")
+
+
+def test_the_use_is_noted_even_when_the_costs_are_not_counted(db):
+    from apps.integrations.models import AiUsage
+
+    link()  # cost_enabled off
+    apicost.track("kvk", "GET")
+    row = AiUsage.objects.get(provider="api", model="kvk")
+    assert row.tokens_in == 0 and row.charged == 0
+
+
+def test_the_margins_of_the_producer_are_set_in_the_license_screen_and_are_the_standard_for_the_apis(db, plus, monkeypatch, tmp_path):
+    from apps.core import pricing
+
+    import shutil
+
+    real = pricing.PATH
+    monkeypatch.setattr(pricing, "PATH", tmp_path / "pricing.json")  # (the real price list is never written by a test)
+    shutil.copy(real, pricing.PATH)
+    p = pricing.producer()
+    assert p["token_margin"] == 35 and p["reseller_margin"] == 0 and p["product_margin"] == 35 and p["rst_share"] == 35 and p["reseller_discount"] == 65  # no reseller margin: the product has all of it
+    c = client(plus)
+    r = c.post("/api/system/pricing/", {"producer": {"token_margin": 40, "reseller_margin": 10}, "rst_share": 30}, format="json")
+    assert r.status_code == 200, r.content
+    d = r.json()["producer"]
+    assert d["token_margin"] == 40 and d["reseller_margin"] == 10 and d["product_margin"] == 30 and d["reseller_discount"] == 70 and d["token_margin_on_price"] == round(40 / 140 * 100, 2)
+    assert apicost.default_margin() == Decimal("40")  # the standard margin of an API follows
+    link()  # (margin 0 in the helper) ... a link without its own margin uses the 40
+    o = Integration.objects.get(slug="kvk")
+    Integration.objects.filter(pk=o.pk).update(margin_pct=None)
+    o.refresh_from_db()
+    assert apicost.effective_margin(o) == Decimal("40")
+    assert c.post("/api/system/pricing/", {"producer": {"token_margin": 20, "reseller_margin": 30}}, format="json").status_code == 400  # the reseller part cannot be more than the whole
+    r = c.post("/api/system/pricing/", {"producer": {"reseller_margin": 0}}, format="json").json()["producer"]
+    assert r["product_margin"] == r["token_margin"] == 40  # reseller margin 0: the product margin is higher (the whole margin)

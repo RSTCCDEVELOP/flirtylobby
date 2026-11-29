@@ -28,6 +28,19 @@ def load():
     return json.loads(PATH.read_text(encoding="utf-8"))
 
 
+def producer():
+    """The margins of the producer (Super admin -> License -> Producent): token_margin = the total margin on the purchase price of tokens and APIs (percent), reseller_margin = the part of it that is
+    for the reseller, product_margin = what is left for the product (so with a reseller margin of 0 the product margin is the whole margin); share = the part of the end-user price of the software
+    that is for the producer (rst_share) and the discount of the reseller (the rest). The margins on the selling price follow from the margins on the purchase price: m / (1 + m)."""
+    cfg = load()
+    p = {"token_margin": 35, "reseller_margin": 0, **(cfg.get("producer") or {})}
+    tm, rm = float(p["token_margin"]), min(float(p["reseller_margin"]), float(p["token_margin"]))
+    share = float(cfg.get("rst_share", 35))
+    on_price = lambda m: round(m / (100 + m) * 100, 2)  # noqa: E731
+    return {"token_margin": tm, "reseller_margin": rm, "product_margin": round(tm - rm, 2), "token_margin_on_price": on_price(tm), "reseller_margin_on_price": on_price(rm), "product_margin_on_price": on_price(tm - rm),
+            "rst_share": share, "reseller_discount": round(100 - share, 2)}
+
+
 def clean(cfg):
     """A safe config from what the editor sends (only numbers in the prices, periods and base price). Raises ValueError."""
     cur = load()
@@ -48,6 +61,14 @@ def clean(cfg):
         out["rst_share"] = num(cfg["rst_share"], 0, 100, "Aandeel RST")
     if "vat_rate" in cfg:
         out["vat_rate"] = num(cfg["vat_rate"], 0, 50, "Btw")
+    pc = cfg.get("producer")
+    if isinstance(pc, dict):  # the margins of the producer: on tokens and APIs, and the part of it that is for the reseller
+        cur_p = {**{"token_margin": 35, "reseller_margin": 0}, **(cur.get("producer") or {})}
+        tm = num(pc.get("token_margin", cur_p["token_margin"]), 0, 500, "Marge op tokens en API's")
+        rm = num(pc.get("reseller_margin", cur_p["reseller_margin"]), 0, 500, "Marge voor de reseller")
+        if rm > tm:
+            raise ValueError("De marge voor de reseller kan niet hoger zijn dan de totale marge.")
+        out["producer"] = {"token_margin": tm, "reseller_margin": rm}
     if isinstance(cfg.get("periods"), dict):
         out["periods"] = {k: {**cur["periods"][k], "discount": num((cfg["periods"].get(k) or {}).get("discount", cur["periods"][k]["discount"]), 0, 90, f"Korting {k}")} for k in cur["periods"]}
     if isinstance(cfg.get("items"), dict):

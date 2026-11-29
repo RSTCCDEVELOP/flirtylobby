@@ -341,5 +341,9 @@
     "website": "https://www.studio2.nl",
     "kvk": "",
     "vat_id": ""
+  },
+  "producer": {
+    "token_margin": 35,
+    "reseller_margin": 0
   }
 }

@@ -109,28 +109,35 @@ def test_the_costs_of_a_superadmin_run_up_by_default(django_user_model):
 
 
 @pytest.mark.django_db
-def test_superadmins_and_superadmin_plus_must_buy_credit_too(django_user_model):
-    """Everybody who asks needs credit when it is required: also a superadmin and a superadmin+ (only the system itself is free)."""
+def test_a_superadmin_must_buy_credit_too_but_a_superadmin_plus_is_never_held_up(django_user_model):
+    """Everybody who asks needs credit when it is required, also a superadmin (only the system itself is free); a superadmin+ may always use the AI (his use is still counted)."""
     sup = django_user_model.objects.create_user("su", "su@x.nl", "pw12345678!", is_staff=True, is_superuser=True)
     plus = django_user_model.objects.create_user("pp", "pp@x.nl", "pw12345678!", is_staff=True, is_superuser=True)
     plus.is_superadmin_plus = True
     plus.save()
     st = AiSettings.load()
     assert st.credit_required
-    for u in (sup, plus):
-        assert aiusage.subject(u)
-        t = _as(u)
-        try:
-            with pytest.raises(aiusage.NoCredit):
-                aiusage.gate("claude-sonnet-5-5", ("hallo",), 100)  # no credit: no AI
-            with pytest.raises(aiusage.NoCredit):
-                aiusage.precheck()
-            AiAccount.objects.update_or_create(user=u, defaults={"balance": 50})
-            aiusage.precheck()  # with credit it passes
-            aiusage.record("claude-sonnet-5-5", {"input_tokens": 12000, "output_tokens": 3000}, __import__("time").time() - 2, True, "", False, 0, "")
-        finally:
-            aiusage._actor.reset(t)
-        assert float(AiAccount.objects.get(user=u).balance) < 50  # the use is paid from the credit
+    assert aiusage.subject(sup) and not aiusage.subject(plus)
+    t = _as(sup)
+    try:
+        with pytest.raises(aiusage.NoCredit):
+            aiusage.gate("claude-sonnet-5-5", ("hallo",), 100)  # no credit: no AI
+        with pytest.raises(aiusage.NoCredit):
+            aiusage.precheck()
+        AiAccount.objects.update_or_create(user=sup, defaults={"balance": 50})
+        aiusage.precheck()  # with credit it passes
+        aiusage.record("claude-sonnet-5-5", {"input_tokens": 12000, "output_tokens": 3000}, __import__("time").time() - 2, True, "", False, 0, "")
+    finally:
+        aiusage._actor.reset(t)
+    assert float(AiAccount.objects.get(user=sup).balance) < 50  # the use is paid from the credit
+    t = _as(plus)
+    try:
+        aiusage.gate("claude-sonnet-5-5", ("hallo",), 100)  # no credit at all, and he passes
+        aiusage.precheck()
+        aiusage.record("claude-sonnet-5-5", {"input_tokens": 12000, "output_tokens": 3000}, __import__("time").time() - 2, True, "", False, 0, "")
+    finally:
+        aiusage._actor.reset(t)
+    assert not AiAccount.objects.filter(user=plus).exists() or float(AiAccount.objects.get(user=plus).balance) == 0  # nothing is taken from him
     assert not aiusage.subject(None)  # (the system itself is free)
 
 

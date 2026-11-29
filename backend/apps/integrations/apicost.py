@@ -15,7 +15,8 @@ from django.utils import timezone
 
 logger = logging.getLogger(__name__)
 WRITE = ("POST", "PUT", "PATCH", "DELETE")
-DEFAULT_MARGIN = 35  # the standard margin of the products (percent on the purchase price; see pricing.json: hosting markup and share)
+DEFAULT_MARGIN = 35  # when the system has no margin set (Super admin -> License -> Producent: pricing.json "producer")
+FALLBACK_REQUESTS = 1000  # a fixed monthly amount is spread over this many requests when there is no use to take the average of
 AI_PROVIDERS = ("anthropic", "openai", "gemini")  # these are priced per token in Admin -> AI, not per request
 NO_CREDIT = "Geen tegoed"  # what the test of a provider says when its balance is empty (see providers.test_spryng)
 
@@ -42,6 +43,45 @@ def tokens_for(eur):
     return int((eur / val * Decimal(1_000_000)).to_integral_value(rounding="ROUND_CEILING"))
 
 
+def monthly_requests(obj, setting=None):
+    """How many requests per month a fixed monthly amount is spread over: what the superadmin+ set, else the average of the real use (the lines of the central AI use of this link: the requests
+    of the last 90 days, per month), else an assumption. -> {"value", "source": "ingesteld" | "statistiek" | "aanname", "counted"}."""
+    from datetime import timedelta
+
+    from .models import AiUsage
+
+    setting = obj.requests_per_month if setting is None else setting
+    if setting:
+        return {"value": int(setting), "source": "ingesteld", "counted": 0}
+    qs = AiUsage.objects.filter(provider="api", model=obj.slug, created_at__gte=timezone.now() - timedelta(days=90))
+    n = qs.count()
+    if n:
+        first = qs.order_by("created_at").first().created_at
+        days = max(7, min(90, (timezone.now() - first).days + 1))  # (a short history counts as at least a week: a first busy day is no month)
+        return {"value": max(1, round(n / days * 30)), "source": "statistiek", "counted": n}
+    return {"value": FALLBACK_REQUESTS, "source": "aanname", "counted": 0}
+
+
+def fee_per_request(monthly_eur, requests):
+    """A fixed monthly amount spread over the requests of a month -> euros per request."""
+    return (Decimal(str(monthly_eur or 0)) / Decimal(max(1, int(requests or 1)))).quantize(Decimal("0.000001"))
+
+
+def default_margin():
+    """The standard margin on the purchase price of tokens and APIs: that of the system (Super admin -> License -> Producent)."""
+    try:
+        from apps.core import pricing
+
+        return Decimal(str(pricing.producer()["token_margin"]))
+    except Exception:  # noqa: BLE001
+        return Decimal(DEFAULT_MARGIN)
+
+
+def effective_margin(obj):
+    """The margin that counts for a link: its own when set, else the standard margin of the system."""
+    return Decimal(str(obj.margin_pct)) if obj.margin_pct is not None else default_margin()
+
+
 def sell_prices(in_eur, out_eur, in_tokens, out_tokens, margin=DEFAULT_MARGIN):
     """The selling price: the purchase price with the margin, per request and per 1 million tokens, for the input and for the output. A price per million is 0 when there are no tokens."""
     m = 1 + Decimal(str(margin or 0)) / 100
@@ -63,7 +103,7 @@ def lookup_price(provider, label):
         raise ValueError("Een AI-aanbieder rekent per token: die prijzen staan bij Admin → AI (prijzen).")
     prompt = (f"What does the supplier of the {label} API (provider key: {provider}) charge for one request? I need our purchase price (what we pay as a customer, pay-as-you-go) in EUR, from the official price list on the internet. "
               "Reply with ONLY a JSON object: {\"in_eur\": number, \"out_eur\": number, \"note\": \"one short sentence in Dutch about what the price is for\", \"source\": \"url of the price list\"}. "
-              "in_eur = the price of one request. out_eur = only what is charged separately for the answer or the data that comes back (almost always 0). If the supplier has tiers, take the standard price of one request at normal use; "
+              "in_eur = the price of one request (0 when requests are free). out_eur = only what is charged separately for the answer or the data that comes back (almost always 0). monthly_eur = a fixed amount per month that the supplier charges for the connection or the subscription, independent of the number of requests (0 if none). If the supplier has tiers, take the standard price of one request at normal use; "
               "if the price is in another currency, convert it to EUR approximately; if there is no price per request but a bundle, divide it by the number of requests in the bundle. "
               "If you cannot find a price, use null for in_eur.")
     out = ai.claude("You research prices of web APIs. Reply with ONLY a JSON object, no other text.", prompt, max_tokens=800, timeout=120, web=True)
@@ -76,9 +116,13 @@ def lookup_price(provider, label):
         ein, eout = Decimal(str(d.get("in_eur"))), Decimal(str(d.get("out_eur") or 0))
     except ArithmeticError:
         raise ValueError("Claude vond geen prijs voor deze API. Vul de inkoopprijs zelf in.")
-    if ein < 0 or eout < 0 or ein > 5 or eout > 5:
+    try:
+        monthly = Decimal(str(d.get("monthly_eur") or 0))
+    except ArithmeticError:
+        monthly = Decimal(0)
+    if ein < 0 or eout < 0 or ein > 5 or eout > 5 or monthly < 0 or monthly > 10000:
         raise ValueError("Claude gaf een prijs die niet klopt. Vul de inkoopprijs zelf in.")
-    return {"in_eur": ein.quantize(Decimal("0.000001")), "out_eur": eout.quantize(Decimal("0.000001")), "note": str(d.get("note") or "")[:300], "source": str(d.get("source") or "")[:300]}
+    return {"in_eur": ein.quantize(Decimal("0.000001")), "out_eur": eout.quantize(Decimal("0.000001")), "monthly_eur": monthly.quantize(Decimal("0.01")), "note": str(d.get("note") or "")[:300], "source": str(d.get("source") or "")[:300]}
 
 
 def track(provider, method="GET", ok=True):
@@ -90,20 +134,21 @@ def track(provider, method="GET", ok=True):
         from .models import AiSettings, AiUsage, Integration
 
         obj = Integration.objects.filter(provider=provider, enabled=True).order_by("id").first()
-        if not obj or not obj.cost_enabled:
+        if not obj:
             return
         write = str(method).upper() in WRITE
-        tin, tout, ein, eout = obj.cost_in_tokens, obj.cost_out_tokens, Decimal(obj.cost_in_eur), Decimal(obj.cost_out_eur)
+        on = obj.cost_enabled  # without counting of the costs only the request itself is noted (the statistics of the use), with 0 tokens and nothing charged
+        tin, tout, ein, eout = (obj.cost_in_tokens, obj.cost_out_tokens, Decimal(obj.cost_in_eur) + Decimal(obj.fee_per_request_eur), Decimal(obj.cost_out_eur)) if on else (0, 0, Decimal(0), Decimal(0))
         user = aiusage.current_user()
         st = AiSettings.load()
         grp, billable, owner, margins, cfg = aiusage._billing(st, user)
         rate = Decimal(str(st.rate or 1)) if st.cost_currency != st.currency else Decimal(1)
-        m = Decimal(str(obj.margin_pct)) if billable else Decimal(0)  # the margin of the link (35% as standard); a cost of the reseller himself has none
+        m = effective_margin(obj) if billable else Decimal(0)  # the margin of the link, else the standard margin of the system; a cost of the reseller himself has none
         charged = ((ein + eout) * (1 + m / 100)).quantize(Decimal("0.000001"))  # (the prices are in the currency that is charged)
         eur = ein + eout
         AiUsage.objects.create(user=user, user_label=(getattr(user, "email", "") or "")[:254], group=grp, billable=billable, owner=owner, source=f"API {obj.slug}", purpose=("POST" if write else "GET"),
                                provider="api", model=obj.slug[:60], tokens_in=tin, tokens_out=tout, ok=ok, cost=(eur / rate).quantize(Decimal("0.000001")), rate=rate, charged=charged)
-        if cfg.credit_required and billable and aiusage.subject(user) and charged > 0:
+        if on and cfg.credit_required and billable and aiusage.subject(user) and charged > 0:
             left = aiusage.credit(user, -charged, "usage", f"API {obj.slug}")
             if left <= 0:
                 switch_off(obj, "Het AI-tegoed is op.")

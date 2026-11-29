@@ -226,7 +226,7 @@ export default function Integrations() {
   const WATCH = ["name", "enabled", "superadmin_only", "in_installation", "always_on", "locked", "allow_system", "allow_admin", "allow_superadmin", "allow_superplus", "cost_enabled", "off_when_empty"];
   const dirty = !!modal && (!modal.id || (() => {
     const o = items.find((x) => x.id === modal.id);
-    return !o || WATCH.some((k) => !!o[k] !== !!modal[k]) || (user?.is_superadmin_plus && ["cost_in_eur", "cost_out_eur", "cost_in_tokens", "cost_out_tokens", "margin_pct"].some((k) => Number(o[k] || 0) !== Number(modal[k] || 0))) || JSON.stringify(o.config || {}) !== JSON.stringify(modal.config || {}) || !!modal.lock_password;
+    return !o || WATCH.some((k) => !!o[k] !== !!modal[k]) || (user?.is_superadmin_plus && ["cost_in_eur", "cost_out_eur", "cost_in_tokens", "cost_out_tokens", "margin_pct", "monthly_fee_eur", "requests_per_month", "fee_per_request_eur"].some((k) => Number(o[k] || 0) !== Number(modal[k] || 0))) || JSON.stringify(o.config || {}) !== JSON.stringify(modal.config || {}) || !!modal.lock_password;
   })());
   async function testModal(e) {
     const form = e.currentTarget.form;
@@ -251,8 +251,8 @@ export default function Integrations() {
   async function calcTokens() {
     setModal((m) => ({ ...m, calc: true, error: "", calcNote: null, calcErr: "" }));
     try {
-      const r = await api(`/admin/integrations/${modal.id}/cost-tokens/`, { method: "POST", body: { lookup: true, in_eur: modal.cost_in_eur || "0", out_eur: modal.cost_out_eur || "0", margin: modal.margin_pct === "" ? "" : modal.margin_pct } });
-      setModal((m) => ({ ...m, calc: false, cost_in_eur: r.in_eur, cost_out_eur: r.out_eur, cost_in_tokens: r.in_tokens ?? 0, cost_out_tokens: r.out_tokens ?? 0, margin_pct: r.margin, sell: r.sell, token_value_eur: r.eur_per_million,
+      const r = await api(`/admin/integrations/${modal.id}/cost-tokens/`, { method: "POST", body: { lookup: true, in_eur: modal.cost_in_eur || "0", out_eur: modal.cost_out_eur || "0", margin: modal.margin_pct == null ? "" : modal.margin_pct, monthly_eur: modal.monthly_fee_eur || "0", requests_per_month: modal.requests_per_month || 0 } });
+      setModal((m) => ({ ...m, calc: false, cost_in_eur: r.in_eur, cost_out_eur: r.out_eur, monthly_fee_eur: r.monthly_eur, fee_per_request_eur: r.fee_per_request, requests_basis: { value: r.requests_per_month, source: r.requests_source, counted: r.requests_counted }, cost_in_tokens: r.in_tokens ?? 0, cost_out_tokens: r.out_tokens ?? 0, sell: r.sell, margin_default: modal.margin_pct == null ? r.margin : modal.margin_default, token_value_eur: r.eur_per_million,
         calcNote: r.note ? { note: r.note, source: r.source } : null, calcErr: r.lookup_error || "" }));
     } catch (err) { setModal((m) => ({ ...m, calc: false, error: errorText(err) })); }
   }
@@ -534,14 +534,22 @@ export default function Integrations() {
                   <label>{tx("Input-tokens per request")}<input type="number" min="0" step="1" value={modal.cost_in_tokens ?? ""} onChange={(e) => setModal({ ...modal, cost_in_tokens: e.target.value })} /></label>
                   <label>{tx("Output-tokens per request")}<input type="number" min="0" step="1" value={modal.cost_out_tokens ?? ""} onChange={(e) => setModal({ ...modal, cost_out_tokens: e.target.value })} /></label>
                 </div>
+                <div className="int-two">
+                  <label>{tx("Vast bedrag per maand (€)")}<input type="number" min="0" step="0.01" value={modal.monthly_fee_eur ?? ""} onChange={(e) => setModal({ ...modal, monthly_fee_eur: e.target.value })} /></label>
+                  <label>{tx("Verdelen over requests per maand (leeg = gemiddelde van het gebruik)")}<input type="number" min="0" step="1" value={modal.requests_per_month || ""} onChange={(e) => setModal({ ...modal, requests_per_month: e.target.value })} /></label>
+                </div>
                 <div style={{ display: "flex", gap: ".7rem", alignItems: "center", flexWrap: "wrap" }}>
                   <button type="button" className="btn" disabled={modal.calc || !modal.id} data-help={tx("Vraagt aan Claude wat de aanbieder van deze API per request rekent (de inkoopprijs, van de prijslijst op internet), zet dat in de velden, rekent het om naar input- en output-tokens en berekent de verkoopprijs per token met de marge (standaard 35%). Lukt het opvragen niet, dan worden de ingevulde prijzen omgerekend.")} onClick={calcTokens}>{modal.calc ? tx("Prijs opvragen…") : tx("AI-tokens berekenen")}</button>
                   <small className="muted">{modal.id ? (modal.token_value_eur && Number(modal.token_value_eur) > 0 ? `${tx("1 miljoen tokens is")} € ${modal.token_value_eur}` : "") : tx("Sla de koppeling eerst op om te kunnen berekenen.")}</small>
                 </div>
+                {Number(modal.monthly_fee_eur) > 0 && (modal.requests_basis || modal.requests_avg) && (() => {
+                  const b = modal.requests_basis || modal.requests_avg;
+                  return <small className="muted">{`€ ${modal.monthly_fee_eur} ${tx("per maand verdeeld over")} ${Number(b.value).toLocaleString()} ${tx("requests per maand")} (${b.source === "statistiek" ? `${tx("gemiddelde uit het gebruik")}, ${b.counted} ${tx("requests geteld")}` : b.source === "ingesteld" ? tx("door jou ingesteld") : tx("aanname: er is nog geen gebruik")}) = € ${modal.fee_per_request_eur} ${tx("per request")}`}</small>;
+                })()}
                 {modal.calcErr && <div className="alert">{modal.calcErr} {tx("De ingevulde prijzen zijn omgerekend.")}</div>}
                 {modal.calcNote && <div className="alert ok">{tx("Inkoopprijs gevonden")}: {modal.calcNote.note} {modal.calcNote.source && /^https?:\/\//.test(modal.calcNote.source) && <a href={modal.calcNote.source} target="_blank" rel="noopener noreferrer">{tx("Prijslijst")}</a>}</div>}
                 <div className="int-two">
-                  <label>{tx("Marge op de inkoopprijs (%)")}<input type="number" min="0" max="1000" step="0.5" value={modal.margin_pct ?? 35} onChange={(e) => setModal({ ...modal, margin_pct: e.target.value, sell: null })} /></label>
+                  <label>{tx("Marge op de inkoopprijs (%)")}<input type="number" min="0" max="1000" step="0.5" value={modal.margin_pct ?? ""} placeholder={`${tx("standaard")}: ${modal.margin_default ?? "35"}%`} onChange={(e) => setModal({ ...modal, margin_pct: e.target.value === "" ? null : e.target.value, sell: null })} /><small className="muted">{tx("Leeg = de standaard marge van het systeem (Super admin → Licentie → Producent).")}</small></label>
                   <div className="int-status" style={{ alignSelf: "end" }}>
                     {modal.sell && Number(modal.sell.in_per_million) + Number(modal.sell.out_per_million) > 0
                       ? <span>{tx("Verkoopprijs per 1 miljoen tokens")}: {tx("input")} € {modal.sell.in_per_million} · {tx("output")} € {modal.sell.out_per_million}</span>

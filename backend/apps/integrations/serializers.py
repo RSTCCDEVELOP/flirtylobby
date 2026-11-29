@@ -6,13 +6,14 @@
 # website https://rstcc.net
 
 import re
+from decimal import Decimal
 
 from rest_framework import serializers
 
 from . import lock, providers
 from .models import Integration
 
-COST_FIELDS = ["cost_enabled", "margin_pct", "cost_in_eur", "cost_out_eur", "cost_in_tokens", "cost_out_tokens", "off_when_empty", "mail_when_off"]  # only a superadmin+ sees and changes these
+COST_FIELDS = ["cost_enabled", "margin_pct", "monthly_fee_eur", "requests_per_month", "fee_per_request_eur", "cost_in_eur", "cost_out_eur", "cost_in_tokens", "cost_out_tokens", "off_when_empty", "mail_when_off"]  # only a superadmin+ sees and changes these
 MASK = "••••"
 REMOVE = "__remove__"  # sent by the form to clear a stored secret (an empty field means "unchanged")
 
@@ -69,6 +70,15 @@ class IntegrationSerializer(serializers.ModelSerializer):
 
     def validate_margin_pct(self, v):
         return self._plus_only("margin_pct", v)
+
+    def validate_monthly_fee_eur(self, v):
+        return self._plus_only("monthly_fee_eur", v)
+
+    def validate_fee_per_request_eur(self, v):
+        return self._plus_only("fee_per_request_eur", v)
+
+    def validate_requests_per_month(self, v):
+        return self._plus_only("requests_per_month", v)
 
     def validate_cost_in_eur(self, v):
         return self._plus_only("cost_in_eur", v)
@@ -153,7 +163,9 @@ class IntegrationSerializer(serializers.ModelSerializer):
             from . import apicost
 
             data["usage"] = apicost.usage(obj)
-            data["sell"] = apicost.sell_prices(obj.cost_in_eur, obj.cost_out_eur, obj.cost_in_tokens, obj.cost_out_tokens, obj.margin_pct)
+            data["requests_avg"] = apicost.monthly_requests(obj)
+            data["margin_default"] = str(apicost.default_margin())
+            data["sell"] = apicost.sell_prices(Decimal(obj.cost_in_eur) + Decimal(obj.fee_per_request_eur), obj.cost_out_eur, obj.cost_in_tokens, obj.cost_out_tokens, apicost.effective_margin(obj))
             try:
                 data["token_value_eur"] = str(apicost.eur_per_million())
             except Exception:  # noqa: BLE001

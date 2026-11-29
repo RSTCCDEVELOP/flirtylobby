@@ -112,6 +112,8 @@ def subject(user):
     """Who must have bought credit: users, admins, superadmins and superadmin+ (everybody who asks; not the system itself); in the own system of an admin only his users."""
     if user is None:
         return False
+    if getattr(user, "is_superplus", False):  # a superadmin+ is never held up by the credit: he may always use the AI (the use is still counted)
+        return False
     g = group_of(user)
     if g == "super" and _bypass():  # the option "superadmins may bypass the credit"
         return False

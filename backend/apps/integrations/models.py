@@ -61,7 +61,10 @@ class Integration(models.Model):
     cost_enabled = models.BooleanField(default=False)  # superadmin+: the use of this API is counted (price per request, in tokens) and taken from the central credit (the tokens system)
     cost_in_eur = models.DecimalField(max_digits=12, decimal_places=6, default=0)  # what the input of a request costs us (purchase price per request, euros)
     cost_out_eur = models.DecimalField(max_digits=12, decimal_places=6, default=0)  # what the output (the answer) of a request costs us (purchase price per request, euros)
-    margin_pct = models.DecimalField(max_digits=5, decimal_places=2, default=35)  # the margin on the purchase price (the standard margin of the products: 35%): the selling price of a request and of a token follows from it
+    margin_pct = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)  # the margin on the purchase price of this link; empty = the standard margin of the system (Super admin -> License -> Producent, 35%)
+    monthly_fee_eur = models.DecimalField(max_digits=10, decimal_places=2, default=0)  # a fixed amount per month that the supplier charges for the connection (not per request): it is spread over the requests
+    requests_per_month = models.PositiveIntegerField(default=0)  # how many requests per month the fixed amount is spread over; 0 = the average of the real use (statistics), without use an assumption
+    fee_per_request_eur = models.DecimalField(max_digits=12, decimal_places=6, default=0)  # the fixed monthly amount spread over the requests, per request (set when the tokens are calculated); added to the input price
     cost_in_tokens = models.PositiveIntegerField(default=0)  # the same in input tokens (see apicost.tokens_for)
     cost_out_tokens = models.PositiveIntegerField(default=0)  # and in output tokens
     off_when_empty = models.BooleanField(default=False)  # switch the API off when the central AI credit is gone (or when the provider says that its balance is gone)

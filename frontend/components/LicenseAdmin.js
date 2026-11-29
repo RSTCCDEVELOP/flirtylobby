@@ -14,6 +14,7 @@ import { tx } from "../lib/t";
 import Tabs from "./Tabs";
 import KitScope from "../lib/ui-kit/KitScope";
 import { IconCheck } from "./Icons";
+import { useAuth } from "./AuthContext";
 
 const eur = (v) => new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" }).format(Number(v));
 
@@ -66,6 +67,113 @@ function ComponentPrices({ onTotal }) {
 const METHOD_HINT = { online: "De gebruiker betaalt elke periode zelf online, bijvoorbeeld met iDEAL of creditcard.", auto: "Elke periode wordt het bedrag automatisch geïncasseerd (een abonnement).", invoice: "De gebruiker krijgt een factuur en betaalt die zelf." };
 
 // The Stripe account of the licence: its own keys, apart from the Stripe link of the website's own shop (Admin -> API keys).
+// The margins of the producer (tab Producent, superadmin+): the share of the end-user price of the software that is for the producer (the rest is the discount of the reseller) and the margin on the
+// purchase price of tokens and APIs, split in a part for the reseller and a part for the product. With a reseller margin of 0 the product margin is the whole margin. It is the standard of every API.
+const BLOCK = { display: "grid", gap: ".8rem", padding: ".9rem 1rem", borderRadius: 12, border: "1px solid color-mix(in srgb, var(--blue, #2f7de1) 14%, transparent)", background: "color-mix(in srgb, var(--blue, #2f7de1) 5%, var(--card, #fff))" };
+function ProducerMargins() {
+  const [f, setF] = useState(null);
+  const [error, setError] = useState("");
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [ref, setRef] = useState(null);  // what the examples start from: the VAT rate, the base price of the licence (ex VAT in the price list) and what a million tokens are worth
+  const [exSoft, setExSoft] = useState("");
+  const [exTok, setExTok] = useState("");
+  useEffect(() => {
+    api("/system/pricing/").then((r) => {
+      setF({ token_margin: String(r.producer.token_margin), reseller_margin: String(r.producer.reseller_margin), rst_share: String(r.producer.rst_share) });
+      const vat = Number(r.config.vat_rate || 0), base = Number(r.config.base_price || 0), tv = Number(r.token_value_eur || 0);
+      setRef({ vat, base, tv });
+      setExSoft(String(Math.round(base * (1 + vat / 100) * 100) / 100));  // the end-user price of the licence, incl. VAT
+      setExTok(String(Math.round(tv * (1 + r.producer.token_margin / 100) * (1 + vat / 100) * 100) / 100));  // the end-user price of a million tokens, incl. VAT
+    }).catch((e) => setError(errorText(e)));
+  }, []);
+  if (!f) return error ? <div className="alert">{error}</div> : null;
+  const n = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+  const tm = n(f.token_margin), rm = n(f.reseller_margin), share = n(f.rst_share);
+  const product = Math.round((tm - rm) * 100) / 100;
+  const onPrice = (m) => (Math.round((m / (100 + m)) * 10000) / 100).toLocaleString("nl-NL");
+  const save = async () => {
+    setBusy(true); setError(""); setMsg("");
+    try {
+      const r = await api("/system/pricing/", { method: "POST", body: { producer: { token_margin: tm, reseller_margin: rm }, rst_share: share } });
+      setF({ token_margin: String(r.producer.token_margin), reseller_margin: String(r.producer.reseller_margin), rst_share: String(r.producer.rst_share) });
+      setMsg(tx("Opgeslagen."));
+    } catch (e) { setError(errorText(e)); }
+    setBusy(false);
+  };
+  const num = (k, label, max = 500) => <label>{tx(label)}<input type="number" min="0" max={max} step="0.5" value={f[k]} onChange={(e) => { setF({ ...f, [k]: e.target.value }); setMsg(""); }} /></label>;
+  return (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      {error && <div className="alert">{error}</div>}
+      <p className="muted" style={{ margin: 0 }}>{tx("De standaard marges van de producent. Ze gelden voor alle tokens en API's, tenzij een API een eigen marge heeft (Admin → API keys → Kosten). Alleen een superadmin+ ziet en wijzigt dit.")}</p>
+      <section style={BLOCK}>
+        <h4 style={{ margin: 0 }}>{tx("Softwareprijs van de eindgebruiker")}</h4>
+        <div className="grid2">
+          {num("rst_share", "Aandeel van de producent in de eindgebruikersprijs (%)", 100)}
+          <label>{tx("Korting voor de reseller (%)")}<input value={(Math.round((100 - share) * 100) / 100).toLocaleString("nl-NL")} readOnly /></label>
+        </div>
+        <small className="muted">{tx("De reseller koopt de software in voor dit aandeel van de prijs die de eindgebruiker betaalt; de rest is zijn korting.")}</small>
+      </section>
+      <section style={BLOCK}>
+        <h4 style={{ margin: 0 }}>{tx("Marge op tokens en API's (op de inkoopprijs)")}</h4>
+        <div className="grid2">
+          {num("token_margin", "Totale marge (%)")}
+          {num("reseller_margin", "Marge voor de reseller (%)")}
+        </div>
+        <div className="card" style={{ display: "grid", gap: ".25rem" }}>
+          <span>{tx("Marge voor het product")}: <strong>{product.toLocaleString("nl-NL")}%</strong> <small className="muted">({tx("totaal")} {tm.toLocaleString("nl-NL")}% − {tx("reseller")} {rm.toLocaleString("nl-NL")}%)</small></span>
+          <small className="muted">{tx("Is de marge voor de reseller 0, dan is de marge voor het product de hele marge: dus hoger.")}</small>
+          <small className="muted">{tx("Als percentage van de verkoopprijs")}: {tx("totaal")} {onPrice(tm)}% · {tx("reseller")} {onPrice(rm)}% · {tx("product")} {onPrice(Math.max(product, 0))}%</small>
+        </div>
+      </section>
+      <section style={BLOCK}>
+        <h4 style={{ margin: 0 }}>{tx("Prijsvoorbeeld")}</h4>
+        <small className="muted">{tx("Het hele systeem gaat uit van de prijs die de eindgebruiker betaalt, inclusief btw. Vul zo'n prijs in: hieronder zie je wat er van over blijft voor de belasting, de reseller en de producent.")} {ref ? `${tx("Btw")}: ${ref.vat}%.` : ""}</small>
+        {ref && (() => {
+          const v = ref.vat / 100;
+          const row = (label, val, strong) => <tr key={label}><td>{label}</td><td style={{ textAlign: "right", fontWeight: strong ? 700 : 400 }}>{val}</td></tr>;
+          const P = Math.max(0, n(exSoft)), E = P / (1 + v), prod = E * share / 100, resel = E - prod;
+          const T = Math.max(0, n(exTok)), Et = T / (1 + v), buy = Et / (1 + tm / 100), mar = Et - buy, mres = buy * rm / 100, mprod = mar - mres;
+          return (
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(20rem, 1fr))", gap: "1rem", alignItems: "start" }}>
+              <div className="card" style={{ display: "grid", gap: ".5rem" }}>
+                <strong>{tx("Software (licentie per maand)")}</strong>
+                <label>{tx("Prijs voor de eindgebruiker, incl. btw (€)")}<input type="number" min="0" step="0.01" value={exSoft} onChange={(e) => setExSoft(e.target.value)} /></label>
+                <table className="e2e-table" style={{ width: "100%" }}><tbody>
+                  {row(tx("Eindgebruiker betaalt (incl. btw)"), eur(P), true)}
+                  {row(`${tx("Btw")} ${ref.vat}%`, eur(P - E))}
+                  {row(tx("Prijs excl. btw"), eur(E), true)}
+                  {row(`${tx("Aandeel producent")} (${share}%) — ${tx("inkoopprijs reseller")}`, eur(prod))}
+                  {row(`${tx("Korting / marge reseller")} (${Math.round((100 - share) * 100) / 100}%)`, eur(resel))}
+                </tbody></table>
+                <small className="muted">{tx("Gerekend over de softwareprijs, zonder hosting.")}</small>
+              </div>
+              <div className="card" style={{ display: "grid", gap: ".5rem" }}>
+                <strong>{tx("1 miljoen tokens")}</strong>
+                <label>{tx("Prijs voor de eindgebruiker, incl. btw (€)")}<input type="number" min="0" step="0.01" value={exTok} onChange={(e) => setExTok(e.target.value)} /></label>
+                <table className="e2e-table" style={{ width: "100%" }}><tbody>
+                  {row(tx("Eindgebruiker betaalt (incl. btw)"), eur(T), true)}
+                  {row(`${tx("Btw")} ${ref.vat}%`, eur(T - Et))}
+                  {row(tx("Verkoopprijs excl. btw"), eur(Et), true)}
+                  {row(tx("Inkoopprijs"), eur(buy))}
+                  {row(`${tx("Marge")} (${tm}% ${tx("op de inkoop")})`, eur(mar), true)}
+                  {row(`— ${tx("voor de reseller")} (${rm}%)`, eur(mres))}
+                  {row(`— ${tx("voor het product")} (${product}%)`, eur(mprod))}
+                </tbody></table>
+                <small className="muted">{tx("De inkoopprijs is wat de leverancier van de tokens of de API ons rekent.")}</small>
+              </div>
+            </div>
+          );
+        })()}
+      </section>
+      <div style={{ display: "flex", gap: ".7rem", alignItems: "center", justifyContent: "flex-end" }}>
+        {msg && <span className="muted">{msg}</span>}
+        <button type="button" className="btn primary" disabled={busy || rm > tm} onClick={save}>{busy ? tx("Bezig…") : tx("Opslaan")}</button>
+      </div>
+    </div>
+  );
+}
+
 function StripeSettings({ setError }) {
   const [s, setS] = useState(null);
   const [form, setForm] = useState({ secret_key: "", webhook_secret: "" });
@@ -138,6 +246,7 @@ function StripeSettings({ setError }) {
 // Super admin: the licence number of this installation and the client (opdrachtgever). Both show in the Info pop-up.
 export default function LicenseAdmin() {
   const [lic, setLic] = useState(null);
+  const { user } = useAuth();
   const [tab, setTab] = useState("license");
   const [error, setError] = useState("");
   const timer = useRef(null);
@@ -170,7 +279,7 @@ export default function LicenseAdmin() {
     <div style={{ display: "grid", gap: ".8rem" }}>
       {error && <div className="alert">{error}</div>}
       {lic.expired && <div className="alert">{tx("De licentie is verlopen: de website toont de onderhoudspagina.")}</div>}
-      <Tabs value={tab} onChange={setTab} tabs={[["license", "Licentie"], ["reseller", "Reseller"], ["prices", "Prijzen"], ["pay", "Betalen"]]} />
+      <Tabs value={tab} onChange={setTab} tabs={[["license", "Licentie"], ["reseller", "Reseller"], ...(user?.is_superadmin_plus ? [["producer", "Producent"]] : []), ["prices", "Prijzen"], ["pay", "Betalen"]]} />
       {tab === "license" && (
         <div className="lic-cols">
         <section className="lic-col">
@@ -208,6 +317,7 @@ export default function LicenseAdmin() {
           <label>{tx("Link om de licentie te bestellen of te betalen")}<input value={lic.reseller?.url || ""} placeholder="https://…" onChange={(e) => field("reseller_url", e.target.value)} /></label>
         </section>
       )}
+      {tab === "producer" && user?.is_superadmin_plus && <ProducerMargins />}
       {tab === "prices" && (
         <div className="lic-cols">
         <section className="lic-col">
