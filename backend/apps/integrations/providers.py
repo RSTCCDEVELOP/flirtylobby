@@ -233,7 +233,7 @@ def test_kvk(c):
     if not key:
         return False, "API-sleutel ontbreekt."
     try:
-        kvk._get("/v2/zoeken", {"naam": "test", "resultaatPerPagina": "1"}, {"api_key": key, "omgeving": env})
+        kvk._get("/v2/zoeken", {"naam": "test", "resultatenPerPagina": "1"}, {"api_key": key, "omgeving": env})
     except LookupError:
         pass  # nothing found is an answer too: the key works
     except ValueError as e:

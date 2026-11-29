@@ -87,3 +87,17 @@ def test_connection_test_of_the_link(monkeypatch):
         raise ValueError("De KVK weigert de sleutel")
     monkeypatch.setattr(kvk, "_get", deny)
     assert providers.PROVIDERS["kvk"]["test"]({"api_key": "x", "omgeving": "production"}) == (False, "De KVK weigert de sleutel")
+
+
+@pytest.mark.django_db
+def test_the_connection_test_only_sends_parameters_that_the_kvk_knows(monkeypatch):
+    """The KVK answers HTTP 400 on an unknown parameter (the test once sent resultaatPerPagina)."""
+    from apps.integrations import providers
+
+    seen = []
+    monkeypatch.setattr(kvk, "_get", lambda path, params, cfg=None: (seen.append(params) or ZOEKEN))
+    assert providers.PROVIDERS["kvk"]["test"]({"api_key": "x", "omgeving": "production"})[0] is True
+    known = {"kvkNummer", "rsin", "vestigingsnummer", "naam", "straatnaam", "plaats", "postcode", "huisnummer", "huisletter", "postbusnummer", "postbuspostcode", "type", "InclusiefInactieveRegistraties", "pagina", "resultatenPerPagina"}
+    assert seen and set(seen[0]) <= known
+    kvk.search("RST Coaching")
+    assert set(seen[-1]) <= known
