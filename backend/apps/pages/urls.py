@@ -35,6 +35,12 @@ urlpatterns = [
     path("pages/<int:pk>/reset/", views.reset_page),
     path("pages/<int:pk>/sample/", views.apply_sample),
     path("pages/samples/", views.sample_layouts),
+    path("pages/templates/", views.templates),
+    path("pages/templates/import/", views.template_import),
+    path("pages/templates/<int:pk>/", views.template),
+    path("pages/templates/<int:pk>/apply/", views.template_apply),
+    path("pages/templates/<int:pk>/export/", views.template_export),
+    path("pages/<int:pk>/apply-settings/", views.apply_settings),
     path("pages/", views.pages),
     path("pages/<int:pk>/", views.page),
 ]

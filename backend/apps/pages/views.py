@@ -311,20 +311,11 @@ def page(request, pk):
             return bad("Alleen wie de pagina's beheert mag de rechten van een pagina wijzigen.", status.HTTP_403_FORBIDDEN)
         p.access = _rights_mod.to_page_access(_rights_mod.rules_of_entries(d["rights"])) if "rights" in d else _clean_access(d["access"], p)
     if "setup" in d:  # the setup of this page: its own theme, header and footer on or off (empty = follow the theme in use)
-        from apps.core import themepacks
+        from . import pagetemplates
 
-        raw = d["setup"] if isinstance(d["setup"], dict) else {}
-        key = str(raw.get("theme") or "")
-        if key and not themepacks.manifest_of(key):
-            return bad("Dit thema bestaat niet.")
-        def space(v):  # the space above the header / below the footer: whole pixels, 0-300
-            try:
-                return int(min(max(float(v or 0), 0), 300))
-            except (TypeError, ValueError):
-                return 0
-
-        p.setup = {k: v for k, v in {"theme": key, "header": raw.get("header") if raw.get("header") in ("show", "hide") else "", "footer": raw.get("footer") if raw.get("footer") in ("show", "hide") else "",
-                                     "header_space": space(raw.get("header_space")), "footer_space": space(raw.get("footer_space"))}.items() if v}
+        p.setup, err = pagetemplates.clean_setup(d["setup"])
+        if err:
+            return bad(err)
     if "cta" in d:
         p.cta = bool(d["cta"])
     if "label_link" in d:
@@ -561,3 +552,125 @@ def apply_sample(request, pk):
     if old and (old.data or {}).get("rows"):
         return bad("Deze pagina heeft al blokken.")
     return Response(samples.build(p.key, name, defaults._theme()))
+
+
+# ---- design templates and passing the settings of a page on to other pages ----
+def _targets(request, ids):
+    """The pages (own pages and standard pages of the website) that this person may edit."""
+    if not isinstance(ids, list):
+        return [], "Kies de pagina's."
+    pages = [p for p in Page.objects.filter(pk__in=[i for i in ids if isinstance(i, int)], scope="public", kind__in=("content", "system")) if service.can_do(request.user, p, "edit")]
+    return pages, "" if pages else "Kies de pagina's."
+
+
+def _tpl_out(t):
+    return {"id": t.id, "name": t.name, "has_background": bool((t.data or {}).get("background")), "theme": ((t.data or {}).get("setup") or {}).get("theme", ""), "created_at": t.created_at}
+
+
+@api_view(["POST"])
+@permission_classes([has_level("pages", "edit"), module_required("pages")])
+def apply_settings(request, pk):
+    """The page settings (setup and background) of this page to the chosen pages. `settings` = what is on the screen now (not saved yet), else what the page has."""
+    from . import pagetemplates
+
+    p = Page.objects.filter(pk=pk).first()
+    if not p:
+        return bad("Niet gevonden.", status.HTTP_404_NOT_FOUND)
+    data, err = pagetemplates.clean(request.data["settings"]) if isinstance(request.data.get("settings"), dict) else (pagetemplates.snapshot(p), "")
+    if err:
+        return bad(err)
+    pages, err = _targets(request, request.data.get("pages"))
+    if err:
+        return bad(err)
+    pagetemplates.apply(data, pages)
+    return Response({"count": len(pages)})
+
+
+@api_view(["GET", "POST"])
+@permission_classes([has_level("pages", "edit"), module_required("pages")])
+def templates(request):
+    """GET: the saved templates. POST {name, page, settings?}: save the design of a page as a template (name = the page name when empty)."""
+    from . import pagetemplates
+    from .models import PageTemplate
+
+    if request.method == "GET":
+        return Response([_tpl_out(t) for t in PageTemplate.objects.all()])
+    p = Page.objects.filter(pk=request.data.get("page")).first()
+    if not p:
+        return bad("Niet gevonden.", status.HTTP_404_NOT_FOUND)
+    data, err = pagetemplates.clean(request.data["settings"]) if isinstance(request.data.get("settings"), dict) else (pagetemplates.snapshot(p), "")
+    if err:
+        return bad(err)
+    name = str(request.data.get("name") or "").strip()[:120] or next((v for v in (p.title or {}).values() if v), p.key)
+    return Response(_tpl_out(PageTemplate.objects.create(name=name, data=data)), status=status.HTTP_201_CREATED)
+
+
+@api_view(["PATCH", "DELETE"])
+@permission_classes([has_level("pages", "edit"), module_required("pages")])
+def template(request, pk):
+    from .models import PageTemplate
+
+    t = PageTemplate.objects.filter(pk=pk).first()
+    if not t:
+        return bad("Niet gevonden.", status.HTTP_404_NOT_FOUND)
+    if request.method == "DELETE":
+        t.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+    name = str(request.data.get("name") or "").strip()[:120]
+    if not name:
+        return bad("Geef de template een naam.")
+    t.name = name
+    t.save(update_fields=["name"])
+    return Response(_tpl_out(t))
+
+
+@api_view(["POST"])
+@permission_classes([has_level("pages", "edit"), module_required("pages")])
+def template_apply(request, pk):
+    from . import pagetemplates
+    from .models import PageTemplate
+
+    t = PageTemplate.objects.filter(pk=pk).first()
+    if not t:
+        return bad("Niet gevonden.", status.HTTP_404_NOT_FOUND)
+    data, err = pagetemplates.clean(t.data)  # pictures that are gone from the media library are dropped
+    if err:
+        data = {"setup": (t.data or {}).get("setup") or {}, "background": {}}
+    pages, err = _targets(request, request.data.get("pages"))
+    if err:
+        return bad(err)
+    pagetemplates.apply(data, pages)
+    return Response({"count": len(pages), "pages": [{"id": x.id, "setup": x.setup or {}, "background": _bg(x)} for x in pages]})
+
+
+@api_view(["GET"])
+@permission_classes([has_level("pages", "edit"), module_required("pages")])
+def template_export(request, pk):
+    from django.http import JsonResponse
+
+    from . import pagetemplates
+    from .models import PageTemplate
+
+    t = PageTemplate.objects.filter(pk=pk).first()
+    if not t:
+        return bad("Niet gevonden.", status.HTTP_404_NOT_FOUND)
+    r = JsonResponse(pagetemplates.export(t), json_dumps_params={"indent": 2})
+    r["Content-Disposition"] = f'attachment; filename="page-template-{re.sub(r"[^a-z0-9]+", "-", t.name.lower()).strip("-") or t.id}.json"'
+    return r
+
+
+@api_view(["POST"])
+@permission_classes([has_level("pages", "edit"), module_required("pages")])
+def template_import(request):
+    """A template from json (what the export made)."""
+    from . import pagetemplates
+    from .models import PageTemplate
+
+    raw = request.data
+    if not isinstance(raw, dict) or raw.get("format") != pagetemplates.FORMAT:
+        return bad("Dit is geen pagina-template (json van easy2edit).")
+    data, err = pagetemplates.clean(raw)
+    if err:
+        return bad(err)
+    name = str(raw.get("name") or "").strip()[:120] or "Template"
+    return Response(_tpl_out(PageTemplate.objects.create(name=name, data=data)), status=status.HTTP_201_CREATED)

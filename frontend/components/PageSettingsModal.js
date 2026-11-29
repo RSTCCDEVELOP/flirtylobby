@@ -20,6 +20,7 @@ import MediaPicker from "./MediaPicker";
 import Tabs from "./Tabs";
 import ThemeFields from "./ThemeFields";
 import PageImportTab from "./PageImportTab";
+import PageTemplatesTab from "./PageTemplatesTab";
 import { translateName } from "../lib/translate-name";
 import { alertDialog, confirmDialog } from "../lib/dialog";
 
@@ -158,11 +159,12 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
   }, [docked, busy, form, setup, mo, bg, seo, rows]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (docked && mounted.current) dirty.current = true; }, [form, setup, mo, seo, rows]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const bgBody = () => used(bg.items) ? { items: trim(bg.items).map((i) => (i ? { type: i.type, media: i.media } : null)), ...(bg.cells ? { cells: cellsFor(bg.items.length, bg.cells) } : {}), overlay: bg.overlay, gap: bg.gap || 0, padding: bg.padding || 0, border_width: bg.border_width || 0, ...(bg.border_width ? { border_color: bg.border_color } : {}) } : {};
   async function save(e) {
     e?.preventDefault?.();
     setBusy(true); setError("");
     try {
-      const body = { title: form.title, background: used(bg.items) ? { items: trim(bg.items).map((i) => (i ? { type: i.type, media: i.media } : null)), ...(bg.cells ? { cells: cellsFor(bg.items.length, bg.cells) } : {}), overlay: bg.overlay, gap: bg.gap || 0, padding: bg.padding || 0, border_width: bg.border_width || 0, ...(bg.border_width ? { border_color: bg.border_color } : {}) } : {} };
+      const body = { title: form.title, background: bgBody() };
       if (canSetup) body.setup = setup;
       if (page.kind !== "system") { body.audience = form.audience; body.new_tab = form.new_tab; }
       if (canRights) body.rights = rows;
@@ -186,7 +188,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
     } catch (err) { setError(errorText(err)); setBusy(false); }
   }
 
-  const tabs = [...(lead ? [["layout", "Indeling", <IconSliders key="l" />]] : []), ["general", "Algemeen", <IconSliders key="g" />], ...(imp ? [["import", "Import", <IconSliders key="i" />]] : []), ...(page.has_slugs ? [["slugs", "Adres", <IconSearch key="a" />]] : []), ["menu", "Menu", <IconSliders key="m" />], ["footer", "Footer", <IconSliders key="f" />], ...(canSetup ? [["setup", "Pagina-opzet", <IconSliders key="o" />]] : []), ...(page.kind !== "system" ? [["security", "Beveiliging", <IconUser key="u" />]] : []), ["rights", "Rechten", <IconUser key="r" />], ["seo", "SEO", <IconSearch key="s" />], ["background", "Achtergrond", <IconImage key="b" />], ...(page.kind === "content" ? [["layout", "Opmaak", <IconSliders key="l" />]] : [])];
+  const tabs = [...(lead ? [["layout", "Indeling", <IconSliders key="l" />]] : []), ["general", "Algemeen", <IconSliders key="g" />], ...(imp ? [["import", "Import", <IconSliders key="i" />]] : []), ...(page.has_slugs ? [["slugs", "Adres", <IconSearch key="a" />]] : []), ["menu", "Menu", <IconSliders key="m" />], ["footer", "Footer", <IconSliders key="f" />], ...(canSetup ? [["setup", "Pagina-opzet", <IconSliders key="o" />]] : []), ...(page.kind !== "system" ? [["security", "Beveiliging", <IconUser key="u" />]] : []), ["rights", "Rechten", <IconUser key="r" />], ["seo", "SEO", <IconSearch key="s" />], ["background", "Achtergrond", <IconImage key="b" />], ...(canSetup ? [["templates", "Templates", <IconSliders key="t" />]] : []), ...(page.kind === "content" ? [["layout", "Opmaak", <IconSliders key="l" />]] : [])];
   return (
     <div className={docked ? "pgs-dockwrap" : "overlay"} onClick={docked ? undefined : onClose}>
       <form className={docked ? "pgs form docked" : "card modal pgs form"} onClick={(e) => e.stopPropagation()} onSubmit={save}>
@@ -278,6 +280,8 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
               <small className="muted">{tx("Het thema van de pagina bepaalt de kleuren, lettertypen en vormen. De indeling van de header en de footer volgt het thema van de website.")}</small>
             </>
           )}
+
+          {tab === "templates" && canSetup && <PageTemplatesTab page={page} lang={defaultLang || langs[0].code} getSettings={() => ({ setup, background: bgBody() })} onLoaded={(p) => { setSetup({ theme: p.setup?.theme || "", header: p.setup?.header || "", footer: p.setup?.footer || "", header_space: p.setup?.header_space || 0, footer_space: p.setup?.footer_space || 0 }); setBg(bgOf(p.background)); }} />}
 
           {tab === "security" && page.kind !== "system" && (
             <>

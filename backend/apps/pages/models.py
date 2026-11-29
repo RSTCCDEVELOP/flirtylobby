@@ -83,3 +83,14 @@ class MenuSettings(models.Model):
     """Singleton (pk=1): the look of the header menu per device (computer, tablet, phone): the form, the behaviour of the sub menus and the style of the items."""
 
     data = models.JSONField(default=dict, blank=True)
+
+
+class PageTemplate(models.Model):
+    """A saved design template of a page: its setup (theme, header, footer, space) and its background. It can be loaded on other pages, and exported to / imported from json."""
+
+    name = models.CharField(max_length=120)
+    data = models.JSONField(default=dict, blank=True)  # {"setup": {...}, "background": {...}}
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["name", "id"]
