@@ -9869,5 +9869,9 @@
   "Nog geen templates.": "Brak szablonów.",
   "Template \"{name}\" verwijderen?": "Usunąć szablon „{name}”?",
   "Template laden (json)": "Wczytaj szablon (json)",
-  "Template toepassen": "Zastosuj szablon"
+  "Template toepassen": "Zastosuj szablon",
+  "De rand komt alleen tussen de afbeeldingen of video's, niet langs de bovenkant, de zijkanten en de onderkant van de pagina. Dikte 0 = geen rand.": "Obramowanie pojawia się tylko między obrazami lub filmami, a nie wzdłuż górnej krawędzi, boków i dolnej krawędzi strony. Grubość 0 = brak obramowania.",
+  "Maak de hoeken van de header rond. Kies welke hoeken de schuif aanpast: alle vier, alleen boven of onder, of één hoek.": "Zaokrąglij rogi nagłówka. Wybierz, które rogi reguluje suwak: wszystkie cztery, tylko górne lub dolne albo jeden róg.",
+  "Alle 4": "Wszystkie 4",
+  "Layout": "Układ"
 }

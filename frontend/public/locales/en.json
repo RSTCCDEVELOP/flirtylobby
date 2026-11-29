@@ -9869,5 +9869,9 @@
   "Nog geen templates.": "No templates yet.",
   "Template \"{name}\" verwijderen?": "Delete template \"{name}\"?",
   "Template laden (json)": "Load template (JSON)",
-  "Template toepassen": "Apply template"
+  "Template toepassen": "Apply template",
+  "De rand komt alleen tussen de afbeeldingen of video's, niet langs de bovenkant, de zijkanten en de onderkant van de pagina. Dikte 0 = geen rand.": "The border only appears between the images or videos, not along the top, sides, and bottom of the page. Thickness 0 = no border.",
+  "Maak de hoeken van de header rond. Kies welke hoeken de schuif aanpast: alle vier, alleen boven of onder, of één hoek.": "Round the corners of the header. Choose which corners the slider adjusts: all four, only top or bottom, or a single corner.",
+  "Alle 4": "All 4",
+  "Layout": "Layout"
 }

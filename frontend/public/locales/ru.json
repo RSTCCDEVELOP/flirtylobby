@@ -9869,5 +9869,9 @@
   "Nog geen templates.": "Шаблонов пока нет.",
   "Template \"{name}\" verwijderen?": "Удалить шаблон «{name}»?",
   "Template laden (json)": "Загрузить шаблон (json)",
-  "Template toepassen": "Применить шаблон"
+  "Template toepassen": "Применить шаблон",
+  "De rand komt alleen tussen de afbeeldingen of video's, niet langs de bovenkant, de zijkanten en de onderkant van de pagina. Dikte 0 = geen rand.": "Рамка отображается только между изображениями или видео, а не вдоль верхнего, боковых и нижнего краёв страницы. Толщина 0 = без рамки.",
+  "Maak de hoeken van de header rond. Kies welke hoeken de schuif aanpast: alle vier, alleen boven of onder, of één hoek.": "Скруглите углы шапки. Выберите, какие углы изменяет ползунок: все четыре, только верхние или нижние, либо один угол.",
+  "Alle 4": "Все 4",
+  "Layout": "Макет"
 }

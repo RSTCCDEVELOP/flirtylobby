@@ -9869,5 +9869,9 @@
   "Nog geen templates.": "Belum ada template.",
   "Template \"{name}\" verwijderen?": "Hapus template \"{name}\"?",
   "Template laden (json)": "Muat template (json)",
-  "Template toepassen": "Terapkan template"
+  "Template toepassen": "Terapkan template",
+  "De rand komt alleen tussen de afbeeldingen of video's, niet langs de bovenkant, de zijkanten en de onderkant van de pagina. Dikte 0 = geen rand.": "Garis tepi hanya muncul di antara gambar atau video, bukan di sepanjang bagian atas, samping, dan bawah halaman. Ketebalan 0 = tanpa garis tepi.",
+  "Maak de hoeken van de header rond. Kies welke hoeken de schuif aanpast: alle vier, alleen boven of onder, of één hoek.": "Buat sudut header menjadi membulat. Pilih sudut mana yang diatur oleh penggeser: keempatnya, hanya atas atau bawah, atau satu sudut.",
+  "Alle 4": "Semua 4",
+  "Layout": "Tata letak"
 }

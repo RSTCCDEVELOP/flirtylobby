@@ -9869,5 +9869,9 @@
   "Nog geen templates.": "Aucun modèle pour le moment.",
   "Template \"{name}\" verwijderen?": "Supprimer le modèle \"{name}\" ?",
   "Template laden (json)": "Charger un modèle (json)",
-  "Template toepassen": "Appliquer le modèle"
+  "Template toepassen": "Appliquer le modèle",
+  "De rand komt alleen tussen de afbeeldingen of video's, niet langs de bovenkant, de zijkanten en de onderkant van de pagina. Dikte 0 = geen rand.": "La bordure apparaît uniquement entre les images ou les vidéos, pas le long du haut, des côtés et du bas de la page. Épaisseur 0 = aucune bordure.",
+  "Maak de hoeken van de header rond. Kies welke hoeken de schuif aanpast: alle vier, alleen boven of onder, of één hoek.": "Arrondissez les coins de l'en-tête. Choisissez les coins que le curseur modifie : les quatre, uniquement le haut ou le bas, ou un seul coin.",
+  "Alle 4": "Tous les 4",
+  "Layout": "Mise en page"
 }

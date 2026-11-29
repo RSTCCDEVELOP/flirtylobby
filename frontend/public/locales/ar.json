@@ -9869,5 +9869,9 @@
   "Nog geen templates.": "لا توجد قوالب بعد.",
   "Template \"{name}\" verwijderen?": "هل تريد حذف القالب \"{name}\"؟",
   "Template laden (json)": "تحميل قالب (json)",
-  "Template toepassen": "تطبيق القالب"
+  "Template toepassen": "تطبيق القالب",
+  "De rand komt alleen tussen de afbeeldingen of video's, niet langs de bovenkant, de zijkanten en de onderkant van de pagina. Dikte 0 = geen rand.": "تظهر الحدود بين الصور أو مقاطع الفيديو فقط، وليس على طول الجزء العلوي والجانبين والجزء السفلي من الصفحة. السماكة 0 = بدون حدود.",
+  "Maak de hoeken van de header rond. Kies welke hoeken de schuif aanpast: alle vier, alleen boven of onder, of één hoek.": "اجعل زوايا الرأس (header) مستديرة. اختر الزوايا التي يعدّلها شريط التمرير: الزوايا الأربع جميعها، أو العلوية فقط أو السفلية فقط، أو زاوية واحدة.",
+  "Alle 4": "الكل 4",
+  "Layout": "التخطيط"
 }

@@ -9869,5 +9869,9 @@
   "Nog geen templates.": "テンプレートはまだありません。",
   "Template \"{name}\" verwijderen?": "テンプレート「{name}」を削除しますか?",
   "Template laden (json)": "テンプレートを読み込む(JSON)",
-  "Template toepassen": "テンプレートを適用"
+  "Template toepassen": "テンプレートを適用",
+  "De rand komt alleen tussen de afbeeldingen of video's, niet langs de bovenkant, de zijkanten en de onderkant van de pagina. Dikte 0 = geen rand.": "枠線は画像または動画の間にのみ表示され、ページの上端、両側、下端には表示されません。太さ 0 = 枠線なし。",
+  "Maak de hoeken van de header rond. Kies welke hoeken de schuif aanpast: alle vier, alleen boven of onder, of één hoek.": "ヘッダーの角を丸くします。スライダーで調整する角を選択してください:4つすべて、上のみ、下のみ、または1つの角。",
+  "Alle 4": "すべて4",
+  "Layout": "レイアウト"
 }

@@ -483,7 +483,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
                         </span>
                       </label>
                     </section>
-                    <small className="muted">{tx("De rand komt om elke afbeelding of video. Dikte 0 = geen rand.")}</small>
+                    <small className="muted">{tx("De rand komt alleen tussen de afbeeldingen of video's, niet langs de bovenkant, de zijkanten en de onderkant van de pagina. Dikte 0 = geen rand.")}</small>
                   </div>
                 )}
                 {bgTab === "shade" && (

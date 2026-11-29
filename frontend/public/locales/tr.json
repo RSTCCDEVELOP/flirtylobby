@@ -9869,5 +9869,9 @@
   "Nog geen templates.": "Henüz şablon yok.",
   "Template \"{name}\" verwijderen?": "\"{name}\" şablonu silinsin mi?",
   "Template laden (json)": "Şablon yükle (json)",
-  "Template toepassen": "Şablonu uygula"
+  "Template toepassen": "Şablonu uygula",
+  "De rand komt alleen tussen de afbeeldingen of video's, niet langs de bovenkant, de zijkanten en de onderkant van de pagina. Dikte 0 = geen rand.": "Kenarlık yalnızca görseller veya videolar arasında yer alır; sayfanın üst, yan ve alt kenarlarında bulunmaz. Kalınlık 0 = kenarlık yok.",
+  "Maak de hoeken van de header rond. Kies welke hoeken de schuif aanpast: alle vier, alleen boven of onder, of één hoek.": "Üst bilginin (header) köşelerini yuvarlayın. Kaydırıcının hangi köşeleri ayarlayacağını seçin: dördü birden, yalnızca üst veya alt köşeler ya da tek bir köşe.",
+  "Alle 4": "Hepsi 4",
+  "Layout": "Düzen"
 }

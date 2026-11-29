@@ -5487,3 +5487,12 @@ label:has(> .switch):has(small) > .switch, label:has(> .switch):has(.muted) > .s
 
 /* space above the header and below the footer of a page (Page -> Page set-up); it must never shrink in the flex column of the page */
 .page-space { flex: none; width: 100%; pointer-events: none; }
+
+/* the corners of the header (Header bewerken -> Layout): each corner has its own radius */
+.site-header { border-radius: var(--hdr-r-tl, 0px) var(--hdr-r-tr, 0px) var(--hdr-r-br, 0px) var(--hdr-r-bl, 0px); }
+.hed-corners { display: grid; gap: .5rem; }
+.hed-cbox { position: relative; height: 74px; border: 1px dashed var(--line); border-radius: 10px; background: color-mix(in srgb, var(--blue) 6%, var(--card)); }
+.hed-cbox i { position: absolute; inset: 14px 38px; border: 2px solid var(--blue); background: color-mix(in srgb, var(--blue) 14%, transparent); }
+.hed-cbox button { position: absolute; width: 30px; height: 30px; padding: 0; border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 8px; font: inherit; font-size: .7rem; font-weight: 700; cursor: pointer; }
+.hed-cbox button.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+.hed-cbox .tl { top: 6px; left: 6px; } .hed-cbox .tr { top: 6px; right: 6px; } .hed-cbox .bl { bottom: 6px; left: 6px; } .hed-cbox .br { bottom: 6px; right: 6px; }

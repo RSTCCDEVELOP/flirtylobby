@@ -9869,5 +9869,9 @@
   "Nog geen templates.": "还没有模板。",
   "Template \"{name}\" verwijderen?": "删除模板“{name}”?",
   "Template laden (json)": "加载模板 (json)",
-  "Template toepassen": "应用模板"
+  "Template toepassen": "应用模板",
+  "De rand komt alleen tussen de afbeeldingen of video's, niet langs de bovenkant, de zijkanten en de onderkant van de pagina. Dikte 0 = geen rand.": "边框只出现在图片或视频之间，不会出现在页面的顶部、两侧和底部。粗细 0 = 无边框。",
+  "Maak de hoeken van de header rond. Kies welke hoeken de schuif aanpast: alle vier, alleen boven of onder, of één hoek.": "将页眉的角设为圆角。选择滑块调整哪些角：全部四个、仅上方或下方，或单个角。",
+  "Alle 4": "全部4个",
+  "Layout": "布局"
 }

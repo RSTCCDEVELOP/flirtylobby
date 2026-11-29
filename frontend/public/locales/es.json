@@ -9869,5 +9869,9 @@
   "Nog geen templates.": "Aún no hay plantillas.",
   "Template \"{name}\" verwijderen?": "¿Eliminar la plantilla \"{name}\"?",
   "Template laden (json)": "Cargar plantilla (json)",
-  "Template toepassen": "Aplicar plantilla"
+  "Template toepassen": "Aplicar plantilla",
+  "De rand komt alleen tussen de afbeeldingen of video's, niet langs de bovenkant, de zijkanten en de onderkant van de pagina. Dikte 0 = geen rand.": "El borde solo aparece entre las imágenes o los vídeos, no a lo largo de la parte superior, los lados ni la parte inferior de la página. Grosor 0 = sin borde.",
+  "Maak de hoeken van de header rond. Kies welke hoeken de schuif aanpast: alle vier, alleen boven of onder, of één hoek.": "Redondea las esquinas del encabezado. Elige qué esquinas ajusta el control deslizante: las cuatro, solo las de arriba o las de abajo, o una sola esquina.",
+  "Alle 4": "Los 4",
+  "Layout": "Diseño"
 }

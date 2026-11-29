@@ -27,6 +27,7 @@ export default function HeaderEdit() {
   const [tab, setTab] = useState("look");
   const [sideTab, setSideTab] = useState("behaviour");
   const [designTab, setDesignTab] = useState("shape");  // inside Design: Vorm, Lijnen, Kleur  // the tab Zijmenu has its own tabs: Gedrag, Positie, Uiterlijk
+  const [corners, setCorners] = useState({ tl: true, tr: true, br: true, bl: true }); // the tab Layout: which corners the slider changes
   const [theme, setTheme] = useState(null); // {values, schema}
   const [msg, setMsg] = useState(null);
   const [dirty, setDirty] = useState(false);
@@ -116,6 +117,15 @@ export default function HeaderEdit() {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => save(values), 400);
   };
+  const CORNER = { tl: "Links boven", tr: "Rechts boven", br: "Rechts onder", bl: "Links onder" };
+  const setRadius = (n) => {  // the radius of the chosen corners: the header follows the slider at once
+    const values = { ...theme.values };
+    for (const k of Object.keys(CORNER)) if (corners[k]) { values[`header_r_${k}`] = n; document.documentElement.style.setProperty(`--hdr-r-${k}`, `${n}px`); }
+    setTheme({ ...theme, values });
+    setDirty(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => save(values), 400);
+  };
   const close = () => { setOpen(false); if (dirty) { setDirty(false); window.location.reload(); } };
   const logoField = fields.find((f) => f.key === "site_logo_h");
   const heightField = fields.find((f) => f.key === "site_header_h");
@@ -126,7 +136,7 @@ export default function HeaderEdit() {
         <div className={host ? "pb-hdock" : "pb-objback"} onMouseDown={(e) => { if (!host && e.target === e.currentTarget) close(); }}>
           <div className={host ? "pb-hdock-in" : "pb-objpop"} role="dialog" aria-label={tx("Header bewerken")} style={host ? undefined : { width: "min(720px, 100%)" }}>
             <div className="pb-objhead"><strong>{tx("Header bewerken")}</strong><span style={{ flex: 1 }} /><button type="button" className="pb-panelx" onClick={close} aria-label={tx("Sluiten")}>×</button></div>
-            <Tabs value={tab} onChange={setTab} tabs={[["look", "Uiterlijk"], ["position", "Positie"], ["side", "Zijmenu"], ["logo", "Logo"], ["menu", "Menu"]]} />
+            <Tabs value={tab} onChange={setTab} tabs={[["look", "Uiterlijk"], ["position", "Positie"], ["side", "Zijmenu"], ["layout", "Layout"], ["logo", "Logo"], ["menu", "Menu"]]} />
             {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
             {tab === "look" && (!theme ? <p className="muted"><Loading /></p> : (
               <div className="hed">
@@ -344,6 +354,29 @@ export default function HeaderEdit() {
                     })}
                   </section>
                   )}
+                </div>
+              );
+            })())}
+            {tab === "layout" && (!theme ? <p className="muted"><Loading /></p> : (() => {
+              const on = Object.keys(CORNER).filter((k) => corners[k]);
+              const val = on.length ? Math.max(...on.map((k) => Number(theme.values[`header_r_${k}`]) || 0)) : 0;
+              const preset = (list) => setCorners({ tl: list.includes("tl"), tr: list.includes("tr"), br: list.includes("br"), bl: list.includes("bl") });
+              const same = (list) => on.length === list.length && list.every((k) => corners[k]);
+              return (
+                <div className="hed">
+                  <section className="hed-card hed-corners">
+                    <h4>{tx("Hoeken")}</h4>
+                    <small className="muted">{tx("Maak de hoeken van de header rond. Kies welke hoeken de schuif aanpast: alle vier, alleen boven of onder, of één hoek.")}</small>
+                    <div className="hed-seg" role="group" aria-label={tx("Hoeken")}>
+                      {[[["tl", "tr", "br", "bl"], "Alle 4"], [["tl", "tr"], "Boven"], [["bl", "br"], "Onder"]].map(([l, t]) => <button type="button" key={t} className={same(l) ? "on" : ""} aria-pressed={same(l)} onClick={() => preset(l)}>{tx(t)}</button>)}
+                    </div>
+                    <div className="hed-cbox">
+                      <i style={{ borderRadius: ["tl", "tr", "br", "bl"].map((k) => `${Math.min(Number(theme.values[`header_r_${k}`]) || 0, 24)}px`).join(" ") }} />
+                      {Object.keys(CORNER).map((k) => <button type="button" key={k} className={`${k}${corners[k] ? " on" : ""}`} aria-pressed={!!corners[k]} title={tx(CORNER[k])} aria-label={tx(CORNER[k])} onClick={() => setCorners({ ...corners, [k]: !corners[k] })}>{theme.values[`header_r_${k}`] || 0}</button>)}
+                    </div>
+                    <div className="hed-field"><span className="hed-lbl">{tx("Afronding")}<b className="hed-val">{val} px</b></span>
+                      <input type="range" min={0} max={60} step={2} value={val} disabled={!on.length} onChange={(e) => setRadius(Number(e.target.value))} /></div>
+                  </section>
                 </div>
               );
             })())}

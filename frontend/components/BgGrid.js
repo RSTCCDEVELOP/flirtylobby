@@ -15,7 +15,7 @@ export const BG_CELLS = [[2, 2, 1], [4, 2, 2], [6, 3, 2], [8, 4, 2]];  // the pl
 export const MEDIA_DRAG = "application/x-easy2edit-media";
 
 // The grid of a page background: the items fill the places in order; a place without an item stays EMPTY (nothing is repeated). look = {gap, padding, border_width, border_color} (pixels): the space between the
-// tiles, the space around the grid and a border around every tile. cells = 1 is one tile (a single picture that has a space or a border). In the editor (`editor`) every place is a drop target: onDropAt(index, data).
+// tiles, the space around the grid and a border between the tiles (not along the outer edges: top, left, right and bottom). cells = 1 is one tile (a single picture that has a space or a border). In the editor (`editor`) every place is a drop target: onDropAt(index, data).
 export function BgGrid({ items, cells, look = {}, preview, editor = false, onDropAt = null }) {
   const [, cols, rows] = cells === 1 ? [1, 1, 1] : (BG_CELLS.find(([c]) => c === cells) || BG_CELLS[0]);
   const bw = Number(look.border_width) || 0;
@@ -28,7 +28,8 @@ export function BgGrid({ items, cells, look = {}, preview, editor = false, onDro
     <div className="page-bg-grid" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)`, gap: `${Number(look.gap) || 0}px`, padding: `${Number(look.padding) || 0}px` }}>
       {Array.from({ length: cells }, (_, i) => {
         const it = items[i] || null;
-        const st = bw && (it || editor) ? { border: `${bw}px solid ${look.border_color || "#ffffff"}`, boxSizing: "border-box" } : undefined;
+        const r = Math.floor(i / cols), c = i % cols, h = `${bw / 2}px solid ${look.border_color || "#ffffff"}`;  // a border only between the tiles: none along the top, left, right and bottom edge
+        const st = bw && (it || editor) ? { boxSizing: "border-box", borderTop: r > 0 ? h : 0, borderBottom: r < rows - 1 ? h : 0, borderLeft: c > 0 ? h : 0, borderRight: c < cols - 1 ? h : 0 } : undefined;
         return (
           <div key={i} className={`bg-cell${it ? "" : " empty"}`} style={st} {...drop(i)}>
             {it ? (it.type === "video" ? <video src={mediaUrl(it.url)} autoPlay muted loop playsInline /> : /* eslint-disable-next-line @next/next/no-img-element */ <img loading={preview ? "lazy" : undefined} decoding="async" src={mediaUrl(it.url)} alt="" />)
