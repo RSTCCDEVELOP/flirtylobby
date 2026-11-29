@@ -82,7 +82,13 @@ def build(page, menus=False, system=False):
 
     def bg(b):
         path = media((b or {}).get("media")) if (b or {}).get("type") in ("image", "video") else ""
-        return {"type": b["type"], "file": path, "overlay": b.get("overlay", 0.35)} if path else {}
+        from . import pagebg
+
+        out = {"type": b["type"], "file": path, "overlay": b.get("overlay", 0.35), **pagebg.style_of(b)} if path else {}
+        if out and isinstance(b.get("items"), list) and len(b["items"]) >= 2:  # a page background of up to 8 items in a grid
+            out["items"] = [{"type": i.get("type"), "file": media(i.get("media"))} for i in b["items"] if isinstance(i, dict) and i.get("type") in ("image", "video")]
+            out["cells"] = b.get("cells")
+        return out
 
     layout = PageLayout.objects.filter(key=page.key).first()
     data = json.loads(json.dumps(layout.data if layout else {"rows": []}))
@@ -356,7 +362,15 @@ def _import_zip(data, user, scope=None, mode="copy", menus=False, source=None):
 
     def bg(b):
         mid = media_id((b or {}).get("file"))
-        return {"type": b["type"], "media": mid, "overlay": b.get("overlay", 0.35)} if mid and b.get("type") in ("image", "video") else {}
+        from . import pagebg
+
+        out = {"type": b["type"], "media": mid, "overlay": b.get("overlay", 0.35), **pagebg.style_of(b)} if mid and b.get("type") in ("image", "video") else {}
+        if out and isinstance(b.get("items"), list) and len(b["items"]) >= 2:
+
+            items = [{"type": i["type"], "media": media_id(i.get("file"))} for i in b["items"] if isinstance(i, dict) and i.get("type") in ("image", "video") and media_id(i.get("file"))][:pagebg.MAX_ITEMS]
+            if len(items) >= 2:
+                out.update({"items": items, "cells": pagebg.cells_for(len(items), b.get("cells"))})
+        return out
 
     for path in sorted(p for p in files if p.startswith("files/") and ".." not in p.split("/")):  # the files that the blocks point to as __MEDIA__/<path>: back in the storage under their own name
         target = path[len("files/"):]

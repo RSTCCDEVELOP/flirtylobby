@@ -31,16 +31,10 @@ PRIVATE_RESERVED = {"admin", "community", "plugins", "profile", "subscriptions",
 
 
 def _bg(p):
-    """Background of a page from the media library: {type, media, name, url, overlay} or {} when none."""
-    from django.core.files.storage import default_storage
+    """Background of a page from the media library: {type, media, name, url, overlay} (and {items, cells, cols, rows} for up to 8 items) or {} when none (see pagebg.py)."""
+    from . import pagebg
 
-    from apps.medialib.models import MediaItem
-
-    b = p.background or {}
-    item = MediaItem.objects.filter(pk=b.get("media")).first() if b.get("type") in ("image", "video") else None
-    if not item or item.kind != b["type"]:
-        return {}
-    return {"type": b["type"], "media": item.id, "name": item.name, "url": default_storage.url(item.key), "overlay": b.get("overlay", 0.35)}
+    return pagebg.serialize(p.background)
 
 
 def _out(p):
@@ -96,7 +90,7 @@ def backgrounds(request):
     if modules.enabled("pages"):
         for p in Page.objects.exclude(background={}):
             if service.available(p) and (bg := _bg(p)) and p.path:
-                out[p.path] = {"type": bg["type"], "url": bg["url"], "overlay": bg["overlay"]}
+                out[p.path] = {k: bg[k] for k in ("type", "url", "overlay", "items", "cells", "cols", "rows", "gap", "padding", "border_width", "border_color") if k in bg}
     return Response(out)
 
 
@@ -299,20 +293,12 @@ def page(request, pk):
             return bad("Geef een geldige link (https://… of /pad).")
         p.url = url
     if "background" in d:
-        b = d["background"] or {}
-        if not b or b.get("type") in (None, "", "none"):
-            p.background = {}
-        else:
-            from apps.medialib.models import MediaItem
+        from . import pagebg
 
-            item = MediaItem.objects.filter(pk=b.get("media")).first()
-            if b.get("type") not in ("image", "video") or not item or item.kind != b["type"]:
-                return bad("Kies een afbeelding of video uit de mediabibliotheek.")
-            try:
-                overlay = min(max(float(b.get("overlay", 0.35)), 0), 0.9)
-            except (TypeError, ValueError):
-                return bad("Ongeldige donkerte.")
-            p.background = {"type": b["type"], "media": item.id, "overlay": round(overlay, 2)}
+        newbg, err = pagebg.clean(d["background"])
+        if err:
+            return bad(err)
+        p.background = newbg
     if "slugs" in d or "title" in d:
         if isinstance(d.get("slugs"), dict) or not p.slugs:
             err = service.fill_slugs(p, d.get("slugs") if isinstance(d.get("slugs"), dict) else None)

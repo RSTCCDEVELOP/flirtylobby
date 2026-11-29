@@ -40,6 +40,15 @@ CODE_MINUTES = 15
 RESEND_SECONDS = 30
 
 
+LEVELS = ("user", "admin", "superadmin", "superplus")  # the levels of a person: rank 0 to 3 (see auditlog.service.rank_of)
+
+
+def _rank(user):
+    from apps.auditlog.service import rank_of
+
+    return rank_of(user)
+
+
 def _hash(t):
     return hashlib.sha256(t.encode()).hexdigest()
 
@@ -56,7 +65,7 @@ def _status(i):
 
 def _out(i):
     return {"id": i.id, "email": i.email, "first_name": i.first_name, "last_name": i.last_name, "status": _status(i), "expires_at": i.expires_at, "created_at": i.created_at, "used_at": i.used_at,
-            "roles": list(i.roles.values_list("id", flat=True)), "groups": list(i.groups.values_list("id", flat=True)), "grants": i.grants,
+            "access": i.access or "user", "roles": list(i.roles.values_list("id", flat=True)), "groups": list(i.groups.values_list("id", flat=True)), "grants": i.grants,
             "require_terms": i.require_terms, "require_email_verify": i.require_email_verify, "terms_url": i.terms_url, "invited_by": (i.created_by.email if i.created_by_id else "")}
 
 
@@ -145,7 +154,7 @@ def invitations(request):
     if request.method == "GET":
         return Response({"items": [_out(i) for i in Invitation.objects.select_related("created_by").prefetch_related("roles", "groups")[:500]],
                          "modules": [{"key": m["key"], "label": m["label"], "group": m["group"]} for m in module_registry.MODULES if m.get("acl") is not False],
-                         "can_grants": request.user.is_staff})
+                         "can_grants": request.user.is_staff, "max_access": _rank(request.user), "levels": list(LEVELS)})
     d = request.data
     email = str(d.get("email") or "").strip().lower()
     first, last = str(d.get("first_name") or "").strip()[:150], str(d.get("last_name") or "").strip()[:150]
@@ -167,6 +176,11 @@ def invitations(request):
     terms_url = str(d.get("terms_url") or "").strip()[:300]
     if terms_url and not re.fullmatch(r"/[^\s]*|https?://[^\s]{3,290}", terms_url):
         errors["terms_url"] = ["Geef een geldige link (/pad of https://…)."]
+    access = str(d.get("access") or "user")
+    if access not in LEVELS:
+        errors["access"] = ["Kies een geldig niveau."]
+    elif LEVELS.index(access) > _rank(request.user):  # never more rights than your own level
+        errors["access"] = ["Je mag niemand een hoger niveau geven dan jouw eigen niveau."]
     roles = list(Role.objects.filter(pk__in=[r for r in d.get("roles") or [] if isinstance(r, int)]))
     groups = list(UserGroup.objects.filter(pk__in=[g for g in d.get("groups") or [] if isinstance(g, int)]))
     if not request.user.is_staff:  # no escalation: not more than you have yourself
@@ -177,7 +191,7 @@ def invitations(request):
         return Response(errors, status=status.HTTP_400_BAD_REQUEST)
     Invitation.objects.filter(email__iexact=email, used_at__isnull=True).delete()  # a new invitation replaces the open one
     token = secrets.token_urlsafe(32)
-    i = Invitation.objects.create(token_hash=_hash(token), email=email, first_name=first, last_name=last, grants=_clean_grants(request.user, d.get("grants")),
+    i = Invitation.objects.create(token_hash=_hash(token), email=email, first_name=first, last_name=last, access=access, grants=_clean_grants(request.user, d.get("grants")),
                                   require_terms=bool(d.get("require_terms", True)), terms_url=terms_url, require_email_verify=bool(d.get("require_email_verify", True)),
                                   expires_at=timezone.now() + timedelta(hours=hours), created_by=request.user)
     i.roles.set(roles)
@@ -346,9 +360,17 @@ def _finish(i, verified):
         return _bad(GONE, status.HTTP_410_GONE)
     user = User(username=i.email, email=i.email, first_name=i.first_name, last_name=i.last_name, display_name=__import__("apps.accounts.registration", fromlist=["unique_display_name"]).unique_display_name(i.first_name),
                 password=i.pending["password"], is_active=True, email_verified=bool(verified))
+    rank = min(LEVELS.index(i.access) if i.access in LEVELS else 0, _rank(i.created_by) if i.created_by_id else 0)  # (not more than the level of who invited him, also when that person has a lower level now or is gone)
+    if rank >= 2:
+        user.is_staff = True
+        user.is_superadmin_plus = rank >= 3
     user.save()
     user.roles.set(i.roles.all())
     user.user_groups.set(i.groups.all())
+    if rank == 1:  # an admin: the role Admin, in the group Admins
+        from apps.core import entity
+
+        entity.ensure_admins_group(user)
     for g in i.grants or []:
         ModuleGrant.objects.update_or_create(module=g["module"], user=user, defaults={"level": g["level"]})
     i.used_at, i.user, i.pending, i.code_hash = timezone.now(), user, {}, ""

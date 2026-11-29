@@ -1,3 +1,14 @@
+      {pick === "slide" && <MediaPicker kind="all" multiple max={Math.max(1, 11 - (bg?.more || []).length)} onClose={() => setPick(null)} onPickMany={(list) => {
+        const cur = bg?.more || [];
+        const add = list.filter((i) => !cur.some((x) => x.media === i.id) && i.id !== bg?.media).slice(0, 11 - cur.length).map((i) => ({ type: i.kind === "video" ? "video" : "image", media: i.id, url: i.url }));
+        if (add.length) setMore([...cur, ...add], bg?.slide);
+        setPick(null);
+      }} />}
+      {pick && pick !== "slide" && <MediaPicker kind={pick.replace("hover-", "")} onClose={() => setPick(null)} onPick={(item) => {
+        if (pick.startsWith("hover-")) setHv({ type: pick.slice(6), media: item.id, url: item.url });
+        else onChange({ type: pick, media: item.id, url: item.url, overlay: bg?.overlay ?? 0.35, hover: bg?.hover, pos: bg?.pos, zoom: bg?.zoom, more: bg?.more, slide: bg?.slide });
+        setPick(null);
+      }} />}
 // Copyright & Ownership Notice
 // easy2Edit is the exclusive legal property of RST Coaching & Consultancy B.V. (RSTCC),
 // owned by Ronald Stolk. All rights reserved. Any unauthorized use, copying, modification,

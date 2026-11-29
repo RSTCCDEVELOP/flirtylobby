@@ -12,8 +12,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { api, errorText, mediaUrl } from "../lib/api";
 
-// Modal to choose an image from the media library, or upload a new one
-export default function MediaPicker({ onPick, onClose, onFiles = null, library = true, kind = "image", title = kind === "video" ? tx("Kies een video") : kind === "all" ? tx("Kies een afbeelding of video") : tx("Kies een afbeelding") }) {
+// Modal to choose an image from the media library, or upload a new one.
+// STANDARD for every place where SEVERAL pictures or videos can be used (a gallery, a slider, slides, a background of up to 8 ...): pass `multiple` (and `max`, the number that still fits) and `onPickMany(items)`.
+// The tiles are then selected one after the other (numbered, in the order they were chosen), several at once, and the button "Toevoegen" at the top right adds them all. Without `multiple` one click picks one item.
+export default function MediaPicker({ onPick, onClose, multiple = false, max = 8, onPickMany = null, onFiles = null, library = true, kind = "image", title = kind === "video" ? tx("Kies een video") : kind === "all" ? tx("Kies een afbeelding of video") : tx("Kies een afbeelding") }) {
   const [items, setItems] = useState([]);
   const [q, setQ] = useState("");
   const [tag, setTag] = useState("");  // filter on a tag
@@ -22,6 +24,8 @@ export default function MediaPicker({ onPick, onClose, onFiles = null, library =
   const [busy, setBusy] = useState(false);
   const input = useRef(null);
   const [over, setOver] = useState(false);
+  const [sel, setSel] = useState([]);  // multiple: the chosen items, in the order they were chosen
+  const toggle = (i) => setSel((cur) => (cur.some((x) => x.id === i.id) ? cur.filter((x) => x.id !== i.id) : cur.length >= max ? cur : [...cur, i]));
 
   const load = useCallback(() => {
     api(`/media/?${kind === "all" ? "kind=" : `kind=${kind}`}${q ? `&q=${encodeURIComponent(q)}` : ""}${tag ? `&tag=${encodeURIComponent(tag)}` : ""}`).then((d) => { setItems(d.items); setTags(d.tags || []); }).catch((e) => setError(errorText(e)));
@@ -40,6 +44,7 @@ export default function MediaPicker({ onPick, onClose, onFiles = null, library =
     try {
       const r = await api("/media/upload/", { method: "POST", body: fd });
       if (r.errors?.length) setError(r.errors.join(" "));
+      if (multiple) { setSel((cur) => [...cur, ...r.items.filter((n) => !cur.some((x) => x.id === n.id))].slice(0, max)); load(); setBusy(false); return; }  // the new files are chosen too
       if (r.items.length === 1 && !r.errors?.length) return onPick(r.items[0]); // single upload: use it right away
       load();
     } catch (err) { setError(errorText(err)); }
@@ -55,6 +60,7 @@ export default function MediaPicker({ onPick, onClose, onFiles = null, library =
         <div className="page-head" style={{ marginBottom: ".5rem" }}>
           <h2 style={{ margin: 0 }}>{title}</h2>
           <div className="row">
+            {multiple && <button type="button" className="btn primary" disabled={!sel.length} onClick={() => onPickMany?.(sel)} data-help={tx("Voegt alle gekozen afbeeldingen en video's in één keer toe.")}>{tx("Toevoegen")}{sel.length ? ` (${sel.length})` : ""}</button>}
             <input ref={input} type="file" accept={kind === "video" ? "video/*" : kind === "all" ? "image/*,video/*" : "image/*"} multiple hidden onChange={upload} />
             <button className="btn primary" onClick={() => input.current.click()} disabled={busy}>{busy ? tx("Uploaden…") : tx("Uploaden")}</button>
             <button className="btn" onClick={onClose}>{tx("Sluiten")}</button>
@@ -71,9 +77,11 @@ export default function MediaPicker({ onPick, onClose, onFiles = null, library =
           </div>
         )}
         {error && <div className="alert">{error}</div>}
+        {multiple && <small className="muted">{tx("Kies er meer dan één: klik op de afbeeldingen en video's en gebruik daarna Toevoegen.")} {sel.length} / {max}</small>}
         {library && <div className="media-grid">
           {items.map((i) => (
-            <button key={i.id} className="media-tile" onClick={() => onPick(i)} title={i.name}>
+            <button key={i.id} type="button" className={`media-tile${multiple && sel.some((x) => x.id === i.id) ? " sel" : ""}`} onClick={() => (multiple ? toggle(i) : onPick(i))} title={i.name} aria-pressed={multiple ? sel.some((x) => x.id === i.id) : undefined}>
+              {multiple && sel.some((x) => x.id === i.id) && <b className="media-sel">{sel.findIndex((x) => x.id === i.id) + 1}</b>}
               {(kind === "video" || (kind === "all" && i.kind === "video"))
                 ? <video src={mediaUrl(i.url)} muted preload="metadata" />
                 : /* eslint-disable-next-line @next/next/no-img-element */ <img src={mediaUrl(i.url)} alt={i.name} loading="lazy" />}
