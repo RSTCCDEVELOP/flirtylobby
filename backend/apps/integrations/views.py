@@ -112,7 +112,7 @@ class IntegrationViewSet(viewsets.ModelViewSet):
 
     @action(detail=True, methods=["post"], url_path="cost-tokens")
     def cost_tokens(self, request, pk=None):
-        """Superadmin+: euros -> tokens at the value of an AI token. {get_eur, post_eur} -> {get_tokens, post_tokens, eur_per_million}."""
+        """Superadmin+: euros -> tokens at the value of an AI token. {in_eur, out_eur} -> {in_tokens, out_tokens, eur_per_million}."""
         from . import apicost
 
         if not getattr(request.user, "is_superplus", False):
@@ -120,7 +120,7 @@ class IntegrationViewSet(viewsets.ModelViewSet):
         self.get_object()
         d = request.data
         try:
-            out = {k.replace("_eur", "_tokens"): apicost.tokens_for(d.get(k)) for k in ("get_eur", "post_eur") if d.get(k) not in (None, "")}
+            out = {k.replace("_eur", "_tokens"): apicost.tokens_for(d.get(k)) for k in ("in_eur", "out_eur") if d.get(k) not in (None, "")}
         except (ValueError, ArithmeticError) as e:
             return Response({"detail": str(e) if isinstance(e, ValueError) else "Dit bedrag is ongeldig."}, status=400)
         return Response({**out, "eur_per_million": str(apicost.eur_per_million())})

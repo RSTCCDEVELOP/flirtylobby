@@ -5,7 +5,7 @@
 # is strictly prohibited without prior written permission from Ronald Stolk or RSTCC.
 # website https://rstcc.net
 
-"""The cost of the use of an API link (set by a superadmin+ per link): the purchase price per GET and per POST request in euros, counted in tokens (the unit of the AI use),
+"""The cost of the use of an API link (set by a superadmin+ per link): the purchase price per request in euros, for the input and for the output, counted in tokens (the unit of the AI use),
 booked in the central tokens system (AiUsage) and taken from the credit of the person who asks. When that credit is gone (or the provider says that its balance is gone) the link is switched off and the superadmin+ users get one e-mail.
 `track(provider, method)` is called after a request to an API; it never raises."""
 import logging
@@ -41,7 +41,7 @@ def tokens_for(eur):
 
 
 def track(provider, method="GET", ok=True):
-    """Count one request of the first link of this provider that is on, in the central tokens system: one line in the AI use (the tokens of the request; what it costs us, what is charged
+    """Count one request of the first link of this provider that is on, in the central tokens system: one line in the AI use (the input and the output tokens of the request; what it costs us, what is charged
     with the margin of the group) and the charge is taken from the credit of the person who asks (when credit is required for that person). When that credit is gone the link is switched off
     (when asked) and the superadmin+ users get one e-mail. Never raises."""
     try:
@@ -52,16 +52,16 @@ def track(provider, method="GET", ok=True):
         if not obj or not obj.cost_enabled:
             return
         write = str(method).upper() in WRITE
-        tokens, eur = (obj.cost_post_tokens, obj.cost_post_eur) if write else (obj.cost_get_tokens, obj.cost_get_eur)
+        tin, tout, ein, eout = obj.cost_in_tokens, obj.cost_out_tokens, Decimal(obj.cost_in_eur), Decimal(obj.cost_out_eur)
         user = aiusage.current_user()
         st = AiSettings.load()
         grp, billable, owner, margins, cfg = aiusage._billing(st, user)
-        eur = Decimal(eur)
         rate = Decimal(str(st.rate or 1)) if st.cost_currency != st.currency else Decimal(1)
-        mi = Decimal(str((margins or aiusage.margins_of(st, grp))[0])) if billable else Decimal(0)
-        charged = (eur * (1 + mi / 100)).quantize(Decimal("0.000001"))  # (the price is in the currency that is charged)
+        mi, mo = [Decimal(str(x)) for x in (margins or aiusage.margins_of(st, grp))] if billable else (Decimal(0), Decimal(0))
+        charged = (ein * (1 + mi / 100) + eout * (1 + mo / 100)).quantize(Decimal("0.000001"))  # (the prices are in the currency that is charged)
+        eur = ein + eout
         AiUsage.objects.create(user=user, user_label=(getattr(user, "email", "") or "")[:254], group=grp, billable=billable, owner=owner, source=f"API {obj.slug}", purpose=("POST" if write else "GET"),
-                               provider="api", model=obj.slug[:60], tokens_in=tokens, tokens_out=0, ok=ok, cost=(eur / rate).quantize(Decimal("0.000001")), rate=rate, charged=charged)
+                               provider="api", model=obj.slug[:60], tokens_in=tin, tokens_out=tout, ok=ok, cost=(eur / rate).quantize(Decimal("0.000001")), rate=rate, charged=charged)
         if cfg.credit_required and billable and aiusage.subject(user) and charged > 0:
             left = aiusage.credit(user, -charged, "usage", f"API {obj.slug}")
             if left <= 0:
@@ -116,13 +116,13 @@ def after_test(obj, ok, message):
 
 
 def usage(obj, days=30):
-    """What was used in the last days (the lines of the central AI use): {requests, get, post, tokens, eur}."""
+    """What was used in the last days (the lines of the central AI use): {requests, tokens_in, tokens_out, eur}."""
     from datetime import timedelta
 
-    from django.db.models import Count, Q, Sum
+    from django.db.models import Count, Sum
 
     from .models import AiUsage
 
     qs = AiUsage.objects.filter(provider="api", model=obj.slug, created_at__gte=timezone.now() - timedelta(days=days))
-    a = qs.aggregate(n=Count("id"), g=Count("id", filter=Q(purpose="GET")), p=Count("id", filter=Q(purpose="POST")), t=Sum("tokens_in"), e=Sum("charged"))
-    return {"requests": a["n"] or 0, "get": a["g"] or 0, "post": a["p"] or 0, "tokens": a["t"] or 0, "eur": str((a["e"] or Decimal(0)).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP))}
+    a = qs.aggregate(n=Count("id"), i=Sum("tokens_in"), o=Sum("tokens_out"), e=Sum("charged"))
+    return {"requests": a["n"] or 0, "tokens_in": a["i"] or 0, "tokens_out": a["o"] or 0, "eur": str((a["e"] or Decimal(0)).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP))}

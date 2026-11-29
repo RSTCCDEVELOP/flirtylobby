@@ -226,7 +226,7 @@ export default function Integrations() {
   const WATCH = ["name", "enabled", "superadmin_only", "in_installation", "always_on", "locked", "allow_system", "allow_admin", "allow_superadmin", "allow_superplus", "cost_enabled", "off_when_empty"];
   const dirty = !!modal && (!modal.id || (() => {
     const o = items.find((x) => x.id === modal.id);
-    return !o || WATCH.some((k) => !!o[k] !== !!modal[k]) || (user?.is_superadmin_plus && ["cost_get_eur", "cost_post_eur", "cost_get_tokens", "cost_post_tokens"].some((k) => Number(o[k] || 0) !== Number(modal[k] || 0))) || JSON.stringify(o.config || {}) !== JSON.stringify(modal.config || {}) || !!modal.lock_password;
+    return !o || WATCH.some((k) => !!o[k] !== !!modal[k]) || (user?.is_superadmin_plus && ["cost_in_eur", "cost_out_eur", "cost_in_tokens", "cost_out_tokens"].some((k) => Number(o[k] || 0) !== Number(modal[k] || 0))) || JSON.stringify(o.config || {}) !== JSON.stringify(modal.config || {}) || !!modal.lock_password;
   })());
   async function testModal(e) {
     const form = e.currentTarget.form;
@@ -251,8 +251,8 @@ export default function Integrations() {
   async function calcTokens() {
     setModal((m) => ({ ...m, calc: true, error: "" }));
     try {
-      const r = await api(`/admin/integrations/${modal.id}/cost-tokens/`, { method: "POST", body: { get_eur: modal.cost_get_eur || "0", post_eur: modal.cost_post_eur || "0" } });
-      setModal((m) => ({ ...m, calc: false, cost_get_tokens: r.get_tokens ?? 0, cost_post_tokens: r.post_tokens ?? 0, token_value_eur: r.eur_per_million }));
+      const r = await api(`/admin/integrations/${modal.id}/cost-tokens/`, { method: "POST", body: { in_eur: modal.cost_in_eur || "0", out_eur: modal.cost_out_eur || "0" } });
+      setModal((m) => ({ ...m, calc: false, cost_in_tokens: r.in_tokens ?? 0, cost_out_tokens: r.out_tokens ?? 0, token_value_eur: r.eur_per_million }));
     } catch (err) { setModal((m) => ({ ...m, calc: false, error: errorText(err) })); }
   }
 
@@ -522,19 +522,19 @@ export default function Integrations() {
             </div>
             {user?.is_superadmin_plus && (
               <div className="int-tab" data-tab="cost" style={itab !== "cost" ? { display: "none" } : undefined}>
-                <p className="int-note">{tx("Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.")}</p>
+                <p className="int-note">{tx("Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.")}</p>
                 <label className="check sec-toggle int-opt" data-help={tx("Tel elke request van deze API mee: de kosten in tokens komen in het gebruik en gaan van het tegoed af.")}>
                   <span className="switch"><input type="checkbox" checked={!!modal.cost_enabled} onChange={(e) => setModal({ ...modal, cost_enabled: e.target.checked })} /><span /></span>
                   <span>{tx("Kosten bijhouden")}<small className="muted" style={{ display: "block" }}>{tx("Uit = de requests worden niet geteld en er gaat niets van het tegoed af.")}</small></span>
                 </label>
                 <div className="int-two">
-                  <label>{tx("Inkoopprijs per GET-request (€)")}<input type="number" min="0" step="0.0001" value={modal.cost_get_eur ?? ""} onChange={(e) => setModal({ ...modal, cost_get_eur: e.target.value })} /></label>
-                  <label>{tx("Inkoopprijs per POST-request (€)")}<input type="number" min="0" step="0.0001" value={modal.cost_post_eur ?? ""} onChange={(e) => setModal({ ...modal, cost_post_eur: e.target.value })} /></label>
-                  <label>{tx("Tokens per GET-request")}<input type="number" min="0" step="1" value={modal.cost_get_tokens ?? ""} onChange={(e) => setModal({ ...modal, cost_get_tokens: e.target.value })} /></label>
-                  <label>{tx("Tokens per POST-request")}<input type="number" min="0" step="1" value={modal.cost_post_tokens ?? ""} onChange={(e) => setModal({ ...modal, cost_post_tokens: e.target.value })} /></label>
+                  <label>{tx("Inkoopprijs per request, input (€)")}<input type="number" min="0" step="0.0001" value={modal.cost_in_eur ?? ""} onChange={(e) => setModal({ ...modal, cost_in_eur: e.target.value })} /></label>
+                  <label>{tx("Inkoopprijs per request, output (€)")}<input type="number" min="0" step="0.0001" value={modal.cost_out_eur ?? ""} onChange={(e) => setModal({ ...modal, cost_out_eur: e.target.value })} /></label>
+                  <label>{tx("Input-tokens per request")}<input type="number" min="0" step="1" value={modal.cost_in_tokens ?? ""} onChange={(e) => setModal({ ...modal, cost_in_tokens: e.target.value })} /></label>
+                  <label>{tx("Output-tokens per request")}<input type="number" min="0" step="1" value={modal.cost_out_tokens ?? ""} onChange={(e) => setModal({ ...modal, cost_out_tokens: e.target.value })} /></label>
                 </div>
                 <div style={{ display: "flex", gap: ".7rem", alignItems: "center", flexWrap: "wrap" }}>
-                  <button type="button" className="btn" disabled={modal.calc || !modal.id} data-help={tx("Rekent de inkoopprijs per GET- en POST-request om naar tokens, tegen de waarde van een AI-token.")} onClick={calcTokens}>{modal.calc ? tx("Bezig…") : tx("AI-tokens berekenen")}</button>
+                  <button type="button" className="btn" disabled={modal.calc || !modal.id} data-help={tx("Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.")} onClick={calcTokens}>{modal.calc ? tx("Bezig…") : tx("AI-tokens berekenen")}</button>
                   <small className="muted">{modal.id ? (modal.token_value_eur && Number(modal.token_value_eur) > 0 ? `${tx("1 miljoen tokens is")} € ${modal.token_value_eur}` : "") : tx("Sla de koppeling eerst op om te kunnen berekenen.")}</small>
                 </div>
                 <p className="int-hint">{tx("Het tegoed loopt via het centrale tokensysteem (Dashboard → AI): de tokens van elke request komen in het AI-gebruik en gaan af van het tegoed van wie de API gebruikt.")}</p>
@@ -549,7 +549,7 @@ export default function Integrations() {
                   </label>
                 </div>
                 {modal.off_reason && <div className="alert">{tx("Door het systeem uitgezet:")} {modal.off_reason}</div>}
-                {modal.usage && <div className="int-status"><span>{tx("Laatste 30 dagen")}: {modal.usage.requests} {tx("requests")} ({modal.usage.get} GET, {modal.usage.post} POST) · {Number(modal.usage.tokens).toLocaleString()} {tx("tokens")} · € {modal.usage.eur}</span></div>}
+                {modal.usage && <div className="int-status"><span>{tx("Laatste 30 dagen")}: {modal.usage.requests} {tx("requests")} · {Number(modal.usage.tokens_in).toLocaleString()} {tx("input-tokens")} · {Number(modal.usage.tokens_out).toLocaleString()} {tx("output-tokens")} · € {modal.usage.eur}</span></div>}
               </div>
             )}
             {modal.notice && <div className="alert ok">{modal.notice}</div>}

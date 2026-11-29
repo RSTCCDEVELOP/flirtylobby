@@ -12,7 +12,7 @@ from rest_framework import serializers
 from . import lock, providers
 from .models import Integration
 
-COST_FIELDS = ["cost_enabled", "cost_get_eur", "cost_post_eur", "cost_get_tokens", "cost_post_tokens", "off_when_empty", "mail_when_off"]  # only a superadmin+ sees and changes these
+COST_FIELDS = ["cost_enabled", "cost_in_eur", "cost_out_eur", "cost_in_tokens", "cost_out_tokens", "off_when_empty", "mail_when_off"]  # only a superadmin+ sees and changes these
 MASK = "••••"
 REMOVE = "__remove__"  # sent by the form to clear a stored secret (an empty field means "unchanged")
 
@@ -67,17 +67,17 @@ class IntegrationSerializer(serializers.ModelSerializer):
     def validate_cost_enabled(self, v):
         return self._plus_only("cost_enabled", v)
 
-    def validate_cost_get_eur(self, v):
-        return self._plus_only("cost_get_eur", v)
+    def validate_cost_in_eur(self, v):
+        return self._plus_only("cost_in_eur", v)
 
-    def validate_cost_post_eur(self, v):
-        return self._plus_only("cost_post_eur", v)
+    def validate_cost_out_eur(self, v):
+        return self._plus_only("cost_out_eur", v)
 
-    def validate_cost_get_tokens(self, v):
-        return self._plus_only("cost_get_tokens", v)
+    def validate_cost_in_tokens(self, v):
+        return self._plus_only("cost_in_tokens", v)
 
-    def validate_cost_post_tokens(self, v):
-        return self._plus_only("cost_post_tokens", v)
+    def validate_cost_out_tokens(self, v):
+        return self._plus_only("cost_out_tokens", v)
 
     def validate_off_when_empty(self, v):
         return self._plus_only("off_when_empty", v)

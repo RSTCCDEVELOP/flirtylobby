@@ -9655,5 +9655,13 @@
   "Zet de API uit zodra het tegoed op is, of als de aanbieder zegt dat er geen tegoed meer is.": "क्रेडिट समाप्त होते ही, या प्रदाता के यह बताने पर कि क्रेडिट नहीं बचा, API को बंद कर दें।",
   "requests": "अनुरोध",
   "Het tegoed loopt via het centrale tokensysteem (Dashboard → AI): de tokens van elke request komen in het AI-gebruik en gaan af van het tegoed van wie de API gebruikt.": "क्रेडिट केंद्रीय टोकन सिस्टम (डैशबोर्ड → AI) के माध्यम से चलता है: हर request के टोकन AI-उपयोग में दर्ज होते हैं और API का उपयोग करने वाले के क्रेडिट से घटाए जाते हैं.",
-  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "इस API का उपयोग हमें कितना पड़ता है: प्रति request खरीद मूल्य यूरो में, टोकन (AI-उपयोग की इकाई) में बदला हुआ. हर request केंद्रीय टोकन सिस्टम के माध्यम से क्रेडिट से घटाई जाती है. इसे केवल superadmin+ देख सकता है."
+  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "इस API का उपयोग हमें कितना पड़ता है: प्रति request खरीद मूल्य यूरो में, टोकन (AI-उपयोग की इकाई) में बदला हुआ. हर request केंद्रीय टोकन सिस्टम के माध्यम से क्रेडिट से घटाई जाती है. इसे केवल superadmin+ देख सकता है.",
+  "Inkoopprijs per request, input (€)": "प्रति रिक्वेस्ट खरीद मूल्य, इनपुट (€)",
+  "Inkoopprijs per request, output (€)": "प्रति रिक्वेस्ट खरीद मूल्य, आउटपुट (€)",
+  "Input-tokens per request": "प्रति रिक्वेस्ट इनपुट-टोकन",
+  "Output-tokens per request": "प्रति रिक्वेस्ट आउटपुट-टोकन",
+  "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "इनपुट और आउटपुट के खरीद मूल्य को एक AI-टोकन के मूल्य के अनुसार टोकन में बदलता है।",
+  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "इस API के उपयोग की हमें क्या लागत आती है: प्रति रिक्वेस्ट खरीद मूल्य यूरो में, इनपुट और आउटपुट के लिए, टोकन (AI उपयोग की इकाई) में बदला हुआ। हर रिक्वेस्ट केंद्रीय टोकन प्रणाली के माध्यम से क्रेडिट से घटाई जाती है। यह केवल superadmin+ को दिखता है।",
+  "input-tokens": "इनपुट-टोकन",
+  "output-tokens": "आउटपुट-टोकन"
 }

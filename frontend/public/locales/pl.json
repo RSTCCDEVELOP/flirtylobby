@@ -9655,5 +9655,13 @@
   "Zet de API uit zodra het tegoed op is, of als de aanbieder zegt dat er geen tegoed meer is.": "Wyłącz API, gdy saldo się wyczerpie lub gdy dostawca poinformuje, że brakuje środków.",
   "requests": "żądania",
   "Het tegoed loopt via het centrale tokensysteem (Dashboard → AI): de tokens van elke request komen in het AI-gebruik en gaan af van het tegoed van wie de API gebruikt.": "Saldo jest rozliczane przez centralny system tokenów (Dashboard → AI): tokeny każdego żądania trafiają do zużycia AI i są odejmowane od salda osoby, która korzysta z API.",
-  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "Ile nas kosztuje korzystanie z tego API: cena zakupu za żądanie w euro, przeliczona na tokeny (jednostkę zużycia AI). Każde żądanie jest odejmowane od salda przez centralny system tokenów. Widzi to tylko superadmin+."
+  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "Ile nas kosztuje korzystanie z tego API: cena zakupu za żądanie w euro, przeliczona na tokeny (jednostkę zużycia AI). Każde żądanie jest odejmowane od salda przez centralny system tokenów. Widzi to tylko superadmin+.",
+  "Inkoopprijs per request, input (€)": "Cena zakupu za żądanie, wejście (€)",
+  "Inkoopprijs per request, output (€)": "Cena zakupu za żądanie, wyjście (€)",
+  "Input-tokens per request": "Tokeny wejściowe na żądanie",
+  "Output-tokens per request": "Tokeny wyjściowe na żądanie",
+  "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "Przelicza cenę zakupu wejścia i wyjścia żądania na tokeny, według wartości tokena AI.",
+  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "Ile nas kosztuje korzystanie z tego API: cena zakupu za żądanie w euro, dla wejścia i wyjścia, przeliczona na tokeny (jednostkę użycia AI). Każde żądanie jest odliczane od salda przez centralny system tokenów. Widzi to tylko superadmin+.",
+  "input-tokens": "tokeny wejściowe",
+  "output-tokens": "tokeny wyjściowe"
 }

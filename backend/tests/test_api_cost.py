@@ -68,15 +68,15 @@ def test_every_request_is_counted_in_the_central_tokens_system_and_paid_from_the
     from apps.integrations import aiusage
     from apps.integrations.models import AiUsage
 
-    o = link(cost_enabled=True, cost_get_tokens=10, cost_post_tokens=50, cost_get_eur=Decimal("0.001"), cost_post_eur=Decimal("0.005"))
+    o = link(cost_enabled=True, cost_in_tokens=10, cost_out_tokens=50, cost_in_eur=Decimal("0.001"), cost_out_eur=Decimal("0.005"))
     aiusage.credit(asker, Decimal("1"), "topup")
     apicost.track("kvk", "GET")
     apicost.track("kvk", "POST")
     rows = AiUsage.objects.filter(provider="api", model="kvk")
-    assert rows.count() == 2 and sum(r.tokens_in for r in rows) == 60 and {r.purpose for r in rows} == {"GET", "POST"} and rows[0].user == asker
-    assert aiusage.credit(asker, 0, "adjust") == Decimal("0.994")  # 1 - 0.001 - 0.005
+    assert rows.count() == 2 and sum(r.tokens_in for r in rows) == 20 and sum(r.tokens_out for r in rows) == 100 and {r.purpose for r in rows} == {"GET", "POST"} and rows[0].user == asker
+    assert aiusage.credit(asker, 0, "adjust") == Decimal("0.988")  # 1 - 2 x (0.001 input + 0.005 output)
     u = apicost.usage(o)
-    assert u["requests"] == 2 and u["get"] == 1 and u["post"] == 1 and u["tokens"] == 60 and u["eur"] == "0.0060"
+    assert u["requests"] == 2 and u["tokens_in"] == 20 and u["tokens_out"] == 100 and u["eur"] == "0.0120"
     other = Integration.objects.create(name="X", slug="x", provider="unsplash", enabled=True)  # a link without counting does nothing
     apicost.track("unsplash", "GET")
     assert not AiUsage.objects.filter(model=other.slug).exists()
@@ -85,7 +85,7 @@ def test_every_request_is_counted_in_the_central_tokens_system_and_paid_from_the
 def test_the_system_itself_is_counted_but_pays_no_credit(db):
     from apps.integrations.models import AiAccount, AiUsage
 
-    link(cost_enabled=True, cost_get_tokens=10, cost_get_eur=Decimal("0.001"))
+    link(cost_enabled=True, cost_in_tokens=10, cost_in_eur=Decimal("0.001"))
     apicost.track("kvk", "GET")  # nobody is logged in
     assert AiUsage.objects.filter(provider="api").count() == 1 and not AiAccount.objects.exists()
 
@@ -93,7 +93,7 @@ def test_the_system_itself_is_counted_but_pays_no_credit(db):
 def test_no_credit_switches_the_api_off_and_mails_the_superadmin_plus_once(db, plus, mails, asker):
     from apps.integrations import aiusage
 
-    o = link(cost_enabled=True, cost_get_tokens=60, cost_get_eur=Decimal("0.6"), off_when_empty=True)
+    o = link(cost_enabled=True, cost_in_tokens=60, cost_in_eur=Decimal("0.6"), off_when_empty=True)
     aiusage.credit(asker, Decimal("1"), "topup")
     apicost.track("kvk", "GET")
     o.refresh_from_db()
@@ -117,7 +117,7 @@ def test_no_credit_switches_the_api_off_and_mails_the_superadmin_plus_once(db, p
 
 
 def test_the_switch_must_be_on_and_a_link_that_has_to_stay_on_is_never_switched_off(db, plus, mails, asker):
-    a = link(cost_enabled=True, cost_get_tokens=10, cost_get_eur=Decimal("1"), off_when_empty=False)
+    a = link(cost_enabled=True, cost_in_tokens=10, cost_in_eur=Decimal("1"), off_when_empty=False)
     apicost.track("kvk", "GET")
     a.refresh_from_db()
     assert a.enabled and not mails  # the switch is off: only counted (the credit is below 0 now)
@@ -146,13 +146,13 @@ def test_only_a_superadmin_plus_sees_and_changes_the_costs(db, plus, monkeypatch
     monkeypatch.setattr(modules, "enabled", lambda *_a, **_k: True)
     o = link()
     sa = User.objects.create(username="sa", email="sa@x.nl", is_staff=True)
-    r = client(sa).patch(f"/api/admin/integrations/{o.pk}/", {"cost_enabled": True, "cost_get_tokens": 5}, format="json")
+    r = client(sa).patch(f"/api/admin/integrations/{o.pk}/", {"cost_enabled": True, "cost_in_tokens": 5}, format="json")
     assert r.status_code == 200 and "cost_enabled" not in r.json() and "usage" not in r.json()
     o.refresh_from_db()
     assert o.cost_enabled is False
-    r = client(plus).patch(f"/api/admin/integrations/{o.pk}/", {"cost_enabled": True, "cost_get_eur": "0.002", "cost_get_tokens": 5, "off_when_empty": True}, format="json")
+    r = client(plus).patch(f"/api/admin/integrations/{o.pk}/", {"cost_enabled": True, "cost_in_eur": "0.002", "cost_in_tokens": 5, "off_when_empty": True}, format="json")
     d = r.json()
     assert r.status_code == 200 and d["cost_enabled"] is True and d["off_when_empty"] is True and d["usage"]["requests"] == 0 and float(d["token_value_eur"]) > 0
-    assert client(sa).post(f"/api/admin/integrations/{o.pk}/cost-tokens/", {"get_eur": "0.01"}, format="json").status_code == 403
-    r = client(plus).post(f"/api/admin/integrations/{o.pk}/cost-tokens/", {"get_eur": "0.01", "post_eur": "0.02"}, format="json").json()
-    assert r["get_tokens"] > 0 and r["post_tokens"] == pytest.approx(2 * r["get_tokens"], abs=1)
+    assert client(sa).post(f"/api/admin/integrations/{o.pk}/cost-tokens/", {"in_eur": "0.01"}, format="json").status_code == 403
+    r = client(plus).post(f"/api/admin/integrations/{o.pk}/cost-tokens/", {"in_eur": "0.01", "out_eur": "0.02"}, format="json").json()
+    assert r["in_tokens"] > 0 and r["out_tokens"] == pytest.approx(2 * r["in_tokens"], abs=1)

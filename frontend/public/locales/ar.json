@@ -9655,5 +9655,13 @@
   "Zet de API uit zodra het tegoed op is, of als de aanbieder zegt dat er geen tegoed meer is.": "أوقف واجهة API بمجرد نفاد الرصيد، أو إذا أفاد المزوّد بعدم وجود رصيد.",
   "requests": "الطلبات",
   "Het tegoed loopt via het centrale tokensysteem (Dashboard → AI): de tokens van elke request komen in het AI-gebruik en gaan af van het tegoed van wie de API gebruikt.": "يتم احتساب الرصيد عبر نظام الرموز (Tokens) المركزي (لوحة التحكم ← الذكاء الاصطناعي): تُسجَّل الرموز الخاصة بكل طلب ضمن استخدام الذكاء الاصطناعي وتُخصم من رصيد مَن يستخدم واجهة API.",
-  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "ما تكلفه علينا استخدامات واجهة API هذه: سعر الشراء لكل طلب باليورو، محوَّلاً إلى رموز (Tokens)، وهي وحدة قياس استخدام الذكاء الاصطناعي. يُخصم كل طلب من الرصيد عبر نظام الرموز المركزي. لا يظهر هذا إلا للمشرف الأعلى+ (superadmin+)."
+  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "ما تكلفه علينا استخدامات واجهة API هذه: سعر الشراء لكل طلب باليورو، محوَّلاً إلى رموز (Tokens)، وهي وحدة قياس استخدام الذكاء الاصطناعي. يُخصم كل طلب من الرصيد عبر نظام الرموز المركزي. لا يظهر هذا إلا للمشرف الأعلى+ (superadmin+).",
+  "Inkoopprijs per request, input (€)": "سعر الشراء لكل طلب، المدخلات (€)",
+  "Inkoopprijs per request, output (€)": "سعر الشراء لكل طلب، المخرجات (€)",
+  "Input-tokens per request": "رموز المدخلات لكل طلب",
+  "Output-tokens per request": "رموز المخرجات لكل طلب",
+  "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "يحوّل سعر شراء المدخلات والمخرجات لكل طلب إلى رموز، وفق قيمة رمز الذكاء الاصطناعي.",
+  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "ما تكلفه لنا استخدامات هذه الواجهة البرمجية: سعر الشراء لكل طلب باليورو، للمدخلات والمخرجات، محوّلاً إلى رموز (وحدة استخدام الذكاء الاصطناعي). يُخصم كل طلب من الرصيد عبر نظام الرموز المركزي. لا يراه إلا المشرف الأعلى (superadmin+).",
+  "input-tokens": "رموز المدخلات",
+  "output-tokens": "رموز المخرجات"
 }

@@ -59,10 +59,10 @@ class Integration(models.Model):
     allow_superadmin = models.BooleanField(default=True)  # may be used when a superadmin is logged in
     allow_superplus = models.BooleanField(default=True)  # may be used when a superadmin+ is logged in
     cost_enabled = models.BooleanField(default=False)  # superadmin+: the use of this API is counted (price per request, in tokens) and taken from the central credit (the tokens system)
-    cost_get_eur = models.DecimalField(max_digits=12, decimal_places=6, default=0)  # what a GET request costs us (purchase price, euros)
-    cost_post_eur = models.DecimalField(max_digits=12, decimal_places=6, default=0)  # what a POST request costs us (purchase price, euros)
-    cost_get_tokens = models.PositiveIntegerField(default=0)  # the same in tokens (see apicost.tokens_for)
-    cost_post_tokens = models.PositiveIntegerField(default=0)
+    cost_in_eur = models.DecimalField(max_digits=12, decimal_places=6, default=0)  # what the input of a request costs us (purchase price per request, euros)
+    cost_out_eur = models.DecimalField(max_digits=12, decimal_places=6, default=0)  # what the output (the answer) of a request costs us (purchase price per request, euros)
+    cost_in_tokens = models.PositiveIntegerField(default=0)  # the same in input tokens (see apicost.tokens_for)
+    cost_out_tokens = models.PositiveIntegerField(default=0)  # and in output tokens
     off_when_empty = models.BooleanField(default=False)  # switch the API off when the central AI credit is gone (or when the provider says that its balance is gone)
     mail_when_off = models.BooleanField(default=True)  # then e-mail the superadmin+ users, once (again after the credit was topped up or the API was switched on)
     credit_mailed = models.BooleanField(default=False)  # that mail was sent

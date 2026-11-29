@@ -9655,5 +9655,13 @@
   "Zet de API uit zodra het tegoed op is, of als de aanbieder zegt dat er geen tegoed meer is.": "Отключать API, как только баланс исчерпан или поставщик сообщает, что средств больше нет.",
   "requests": "запросов",
   "Het tegoed loopt via het centrale tokensysteem (Dashboard → AI): de tokens van elke request komen in het AI-gebruik en gaan af van het tegoed van wie de API gebruikt.": "Кредит работает через центральную систему токенов (Dashboard → AI): токены каждого запроса попадают в статистику использования ИИ и списываются с кредита того, кто использует API.",
-  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "Сколько нам стоит использование этого API: закупочная цена за запрос в евро, пересчитанная в токены (единицу измерения использования ИИ). Каждый запрос списывается с кредита через центральную систему токенов. Это видит только суперадмин+."
+  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "Сколько нам стоит использование этого API: закупочная цена за запрос в евро, пересчитанная в токены (единицу измерения использования ИИ). Каждый запрос списывается с кредита через центральную систему токенов. Это видит только суперадмин+.",
+  "Inkoopprijs per request, input (€)": "Закупочная цена за запрос, ввод (€)",
+  "Inkoopprijs per request, output (€)": "Закупочная цена за запрос, вывод (€)",
+  "Input-tokens per request": "Входные токены на запрос",
+  "Output-tokens per request": "Выходные токены на запрос",
+  "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "Пересчитывает закупочную цену ввода и вывода запроса в токены по стоимости одного ИИ-токена.",
+  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "Сколько нам стоит использование этого API: закупочная цена за запрос в евро, для ввода и вывода, пересчитанная в токены (единицу использования ИИ). Каждый запрос списывается с баланса через центральную систему токенов. Это видит только суперадмин+.",
+  "input-tokens": "входные токены",
+  "output-tokens": "выходные токены"
 }

@@ -9655,5 +9655,13 @@
   "Zet de API uit zodra het tegoed op is, of als de aanbieder zegt dat er geen tegoed meer is.": "Nonaktifkan API segera setelah kredit habis, atau jika penyedia menyatakan kredit sudah habis.",
   "requests": "permintaan",
   "Het tegoed loopt via het centrale tokensysteem (Dashboard → AI): de tokens van elke request komen in het AI-gebruik en gaan af van het tegoed van wie de API gebruikt.": "Kredit berjalan melalui sistem token pusat (Dasbor → AI): token dari setiap permintaan dicatat dalam penggunaan AI dan dikurangkan dari kredit pengguna API.",
-  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "Biaya yang kami keluarkan untuk penggunaan API ini: harga beli per permintaan dalam euro, dikonversi ke token (satuan penggunaan AI). Setiap permintaan dikurangkan dari kredit melalui sistem token pusat. Hanya superadmin+ yang dapat melihat ini."
+  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "Biaya yang kami keluarkan untuk penggunaan API ini: harga beli per permintaan dalam euro, dikonversi ke token (satuan penggunaan AI). Setiap permintaan dikurangkan dari kredit melalui sistem token pusat. Hanya superadmin+ yang dapat melihat ini.",
+  "Inkoopprijs per request, input (€)": "Harga beli per request, input (€)",
+  "Inkoopprijs per request, output (€)": "Harga beli per request, output (€)",
+  "Input-tokens per request": "Token input per request",
+  "Output-tokens per request": "Token output per request",
+  "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "Mengonversi harga beli input dan output dari sebuah request menjadi token, berdasarkan nilai satu token AI.",
+  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "Biaya penggunaan API ini bagi kami: harga beli per request dalam euro, untuk input dan output, dikonversi menjadi token (satuan penggunaan AI). Setiap request dikurangkan dari saldo melalui sistem token pusat. Hanya superadmin+ yang dapat melihat ini.",
+  "input-tokens": "token input",
+  "output-tokens": "token output"
 }

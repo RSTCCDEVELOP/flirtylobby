@@ -9655,5 +9655,13 @@
   "Zet de API uit zodra het tegoed op is, of als de aanbieder zegt dat er geen tegoed meer is.": "残高がなくなった場合、またはプロバイダーが残高なしと通知した場合、APIをオフにします。",
   "requests": "リクエスト",
   "Het tegoed loopt via het centrale tokensysteem (Dashboard → AI): de tokens van elke request komen in het AI-gebruik en gaan af van het tegoed van wie de API gebruikt.": "クレジットは中央トークンシステム(ダッシュボード → AI)を通じて処理されます。各リクエストのトークンはAI使用状況に記録され、APIを使用する人のクレジットから差し引かれます。",
-  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "このAPIの利用にかかるコスト:リクエストごとの仕入れ価格(ユーロ)をトークン(AI使用状況の単位)に換算したものです。各リクエストは中央トークンシステムを通じてクレジットから差し引かれます。これはスーパー管理者+のみが閲覧できます。"
+  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "このAPIの利用にかかるコスト:リクエストごとの仕入れ価格(ユーロ)をトークン(AI使用状況の単位)に換算したものです。各リクエストは中央トークンシステムを通じてクレジットから差し引かれます。これはスーパー管理者+のみが閲覧できます。",
+  "Inkoopprijs per request, input (€)": "リクエストあたりの仕入価格、入力 (€)",
+  "Inkoopprijs per request, output (€)": "リクエストあたりの仕入価格、出力 (€)",
+  "Input-tokens per request": "リクエストあたりの入力トークン",
+  "Output-tokens per request": "リクエストあたりの出力トークン",
+  "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "リクエストの入力と出力の仕入価格を、AIトークンの価値でトークンに換算します。",
+  "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "このAPIの利用にかかるコスト:入力と出力のリクエストあたりの仕入価格(ユーロ)を、トークン(AI利用の単位)に換算したものです。各リクエストは中央トークンシステムを通じてクレジットから差し引かれます。これはスーパー管理者+のみに表示されます。",
+  "input-tokens": "入力トークン",
+  "output-tokens": "出力トークン"
 }
