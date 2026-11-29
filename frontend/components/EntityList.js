@@ -21,16 +21,17 @@ import Tabs from "./Tabs";
 import PaymentDetails from "./PaymentDetails";
 import AddressFinder from "./AddressFinder";
 import Notes from "./Notes";
+import KvkSearch from "./KvkSearch";
 
 // The other entities of the site (module Entiteit): companies, organisations, associations or clubs that users and user groups belong to.
 // Rows with edit and delete, "+" on top; the popup has tabs and a "Gekoppeld" tab where users and user groups are picked through a search.
 const ROW = { display: "grid", alignItems: "center", gap: ".7rem", padding: ".5rem .5rem", borderBottom: "1px solid var(--e2e-line, var(--line, rgba(0,0,0,.12)))", gridTemplateColumns: "minmax(160px,2fr) minmax(110px,1fr) minmax(100px,1fr) 90px 90px 80px" };
-const SECTION = { border: "1px solid var(--e2e-line, var(--line, rgba(0,0,0,.12)))", borderRadius: "var(--e2e-radius, 10px)", padding: ".8rem .9rem", display: "grid", gap: ".7rem" };
+const SECTION = { border: "1px solid color-mix(in srgb, var(--blue, #2f7de1) 14%, transparent)", borderRadius: "var(--e2e-radius, 12px)", padding: ".9rem 1rem", display: "grid", gap: ".8rem", background: "color-mix(in srgb, var(--blue, #2f7de1) 5%, var(--card, #fff))" };
 const SECTION_TITLE = { margin: 0, fontSize: ".9rem", display: "flex", alignItems: "center", gap: ".4rem" };
 const ADDR = { display: "grid", gridTemplateColumns: "repeat(12, minmax(0, 1fr))", gap: ".8rem 1rem" };
 const cut = { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0 };
 const nameOf = (u) => [u.first_name, u.last_name].filter(Boolean).join(" ") || u.email;
-const EMPTY = { name: "", color: "", kind: "bedrijf", kind_name: "", legal_name: "", description: "", email: "", phone: "", website: "", street: "", house_number: "", postal_code: "", city: "", country: "", registration_no: "", vat_no: "", locations: [], user_ids: [], group_ids: [] };
+const EMPTY = { name: "", color: "", kind: "bedrijf", kind_name: "", legal_name: "", description: "", email: "", phone: "", website: "", street: "", house_number: "", postal_code: "", city: "", country: "", registration_no: "", vat_no: "", legal_form: "", rsin: "", establishment_no: "", registered_on: "", employees: "", trade_names: [], activities: [], kvk_synced: "", locations: [], user_ids: [], group_ids: [] };
 
 
 // A list of who is linked, with a "+" in its header: it opens a search; click a result to add it, the cross on a row removes it.
@@ -132,7 +133,7 @@ export function ReadOnly({ label, value, empty = "", wide = false, boxed = false
   return <div className="e2e-field" style={wide ? { gridColumn: "1 / -1" } : undefined}><label className="e2e-label"><span>{label}</span></label><div className="e2e-input" style={{ opacity: .85, userSelect: "all", fontFamily: "ui-monospace, monospace", fontSize: ".85rem", overflowWrap: "anywhere" }} aria-readonly="true">{value || <span className="muted">{empty}</span>}</div></div>;
 }
 export const EMPTY_ENTITY = EMPTY;
-const VARS = [["naam", "Naam"], ["juridische_naam", "Juridische naam"], ["omschrijving", "Omschrijving"], ["email", "E-mail"], ["telefoon", "Telefoon"], ["website", "Website"], ["adres", "Adres"], ["plaats", "Plaats"], ["postcode", "Postcode"], ["land", "Land"], ["kvk", "Registratienummer (KvK)"], ["btw", "Btw-nummer"], ["soort", "Soort"]];
+const VARS = [["naam", "Naam"], ["juridische_naam", "Juridische naam"], ["omschrijving", "Omschrijving"], ["email", "E-mail"], ["telefoon", "Telefoon"], ["website", "Website"], ["adres", "Adres"], ["plaats", "Plaats"], ["postcode", "Postcode"], ["land", "Land"], ["kvk", "Registratienummer (KvK)"], ["btw", "Btw-nummer"], ["soort", "Soort"], ["rechtsvorm", "Rechtsvorm"], ["handelsnamen", "Handelsnamen"], ["rsin", "RSIN"], ["oprichtingsdatum", "Datum van inschrijving"], ["werkzame_personen", "Aantal werkzame personen"], ["vestigingsnummer", "Vestigingsnummer"]];
 const USER_VARS = [["naam", "Naam"], ["voornaam", "Voornaam"], ["achternaam", "Achternaam"], ["email", "E-mail"], ["functie", "Functie"], ["bedrijf", "Bedrijf"]];
 
 // The screen to edit one entity (own page, not a popup): tabs General, Contact and address, Registration, Gekoppeld and, for the entity of the website, Tekstvariabelen.
@@ -144,6 +145,7 @@ export function EntityForm({ init, kinds, variables, canEdit, onClose, onSaved }
   const [err, setErr] = useState(null);
   const [errs, setErrs] = useState({});
   const [busy, setBusy] = useState(false);
+  const [kvkPersons, setKvkPersons] = useState([]); // contact persons taken from the KVK: made users and linked when the entity is saved
   useEffect(() => { api("/users/").then(setUsers).catch(() => setUsers([])); api("/user-groups/").then(setGroups).catch(() => setGroups([])); }, []);
   const set = (k, v) => setF((x) => ({ ...x, [k]: v }));
 
@@ -163,17 +165,33 @@ export function EntityForm({ init, kinds, variables, canEdit, onClose, onSaved }
     setBusy(true); setErr(null);
     try {
       const body = { ...f }; delete body.users0; delete body.groups0; delete body.own; delete body.id; delete body.ids;
-      await api(f.id ? `/entities/${f.id}/` : "/entities/", { method: f.id ? "PUT" : "POST", body });
+      const saved = await api(f.id ? `/entities/${f.id}/` : "/entities/", { method: f.id ? "PUT" : "POST", body });
+      if (kvkPersons.length) {
+        const eid = f.id || saved?.id;
+        if (!f.id && eid) set("id", eid);  // (saved once: a second try changes it, it does not make it again)
+        try { await api(`/entities/${eid}/kvk-persons/`, { method: "POST", body: { persons: kvkPersons } }); setKvkPersons([]); }
+        catch (e) { setErr(tx("Het bedrijf is opgeslagen, maar de contactpersonen niet:") + " " + errorText(e)); setBusy(false); return; }
+      }
       onSaved();
     } catch (e) { setErr(errorText(e)); }
     setBusy(false);
   };
 
+  // the KVK gave the data of a company: fill the screen (only what the KVK has; the kind only for an entity that is not the website's own)
+  const fillFromKvk = (d, kind, persons) => {
+    setF((x) => ({ ...x, name: d.company_name || x.name, legal_name: d.legal_name || x.legal_name, registration_no: d.registration_no || x.registration_no, street: d.street || x.street, house_number: d.house_number || x.house_number,
+      postal_code: d.postal_code || x.postal_code, city: d.city || x.city, country: d.country || x.country, website: /^https?:\/\//.test(d.website || "") ? d.website : d.website ? `https://${d.website}` : x.website,
+      legal_form: d.legal_form || x.legal_form, rsin: d.rsin || x.rsin, establishment_no: d.establishment_no || x.establishment_no, registered_on: d.registered_on || x.registered_on,
+      employees: d.employees ?? x.employees, trade_names: d.trade_names?.length ? d.trade_names : x.trade_names, activities: d.activities?.length ? d.activities : x.activities, from_kvk: true,
+      ...(kind && !x.own && !x.id ? { kind } : {}) }));
+    setKvkPersons(persons || []);
+    setErrs({});
+  };
   const field = (k, label, extra = {}) => (
     <div className="e2e-field" style={extra.wide ? { gridColumn: "1 / -1" } : undefined}>
       <label className="e2e-label" htmlFor={`el-${k}`}><span>{tx(label)}{extra.required && <span style={{ color: "var(--e2e-danger)" }}> *</span>}</span></label>
       {k === "phone" ? <PhoneInput id={`el-${k}`} value={f[k] || ""} onChange={(v) => set(k, v)} />
-        : <input id={`el-${k}`} className={`e2e-input${errs[k] ? " e2e-input--error" : ""}`} value={f[k] || ""} maxLength={extra.max || 160} disabled={!canEdit} onChange={(e) => set(k, e.target.value)} placeholder={extra.placeholder || ""} />}
+        : <input id={`el-${k}`} type={extra.type || "text"} className={`e2e-input${errs[k] ? " e2e-input--error" : ""}`} value={f[k] || ""} maxLength={extra.max || 160} disabled={!canEdit} onChange={(e) => set(k, e.target.value)} placeholder={extra.placeholder || ""} />}
       {errs[k] && <span className="e2e-error">{errs[k]}</span>}
     </div>
   );
@@ -184,7 +202,11 @@ export function EntityForm({ init, kinds, variables, canEdit, onClose, onSaved }
         {err && <div className="alert">{err}</div>}
         <div style={{ paddingTop: ".8rem" }}>
           {tab === "general" && (
-            <div style={grid}>
+            <div style={{ display: "grid", gap: "1rem" }}>
+              <KvkSearch canEdit={canEdit} onFill={fillFromKvk} />
+              <section style={SECTION}>
+                <h4 style={SECTION_TITLE}><IconBriefcase width={15} height={15} />{tx("Gegevens")}</h4>
+                <div style={grid}>
               <div className="e2e-field">
                 <label className="e2e-label" htmlFor="el-name"><span>{tx("Naam")}<span style={{ color: "var(--e2e-danger)" }}> *</span></span></label>
                 <div style={{ display: "flex", gap: ".6rem", alignItems: "center" }}>
@@ -204,7 +226,12 @@ export function EntityForm({ init, kinds, variables, canEdit, onClose, onSaved }
                 </>
               )}
               {f.id && <div style={{ gridColumn: "1 / -1" }}><TagPicker kind="entity" refId={f.id} label={tx("Tags")} canEdit={canEdit} /></div>}
-              <div className="e2e-field" style={{ gridColumn: "1 / -1" }}><label className="e2e-label"><span>{tx("Omschrijving")}</span></label><SmallEditor value={f.description || ""} onChange={(v) => set("description", v)} minHeight={110} disabled={!canEdit} /></div>
+                </div>
+              </section>
+              <section style={SECTION}>
+                <h4 style={SECTION_TITLE}><IconInfo width={15} height={15} />{tx("Omschrijving")}</h4>
+              <div className="e2e-field" style={{ gridColumn: "1 / -1" }}><SmallEditor value={f.description || ""} onChange={(v) => set("description", v)} minHeight={110} disabled={!canEdit} /></div>
+              </section>
             </div>
           )}
           {tab === "contact" && (
@@ -262,16 +289,40 @@ export function EntityForm({ init, kinds, variables, canEdit, onClose, onSaved }
           )}
           {tab === "registration" && (
             <div style={{ display: "grid", gap: "1rem" }}>
-              <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(18rem, 1fr))", alignItems: "start" }}>
-                <div style={{ display: "grid", gap: ".8rem" }}>{field("registration_no", "Registratienummer (KvK)", { max: 40 })}{field("vat_no", "Btw-nummer", { max: 40 })}</div>
-                {f.id && f.ids && (
-                  <div style={{ display: "grid", gap: ".8rem" }}>
+              <section style={SECTION}>
+                <h4 style={SECTION_TITLE}><IconInfo width={15} height={15} />{tx("Registratie")}</h4>
+                <div style={grid}>
+                  {field("registration_no", "Registratienummer (KvK)", { max: 40 })}{field("vat_no", "Btw-nummer", { max: 40 })}
+                  {field("legal_form", "Rechtsvorm", { max: 100 })}{field("rsin", "RSIN", { max: 20 })}
+                  {field("establishment_no", "Vestigingsnummer", { max: 20 })}{field("registered_on", "Datum van inschrijving", { type: "date", max: 10 })}
+                  {field("employees", "Aantal werkzame personen", { type: "number", max: 9 })}
+                </div>
+                {f.kvk_synced && <small className="muted">{tx("Laatst overgenomen uit het Handelsregister van de KVK:")} {new Date(f.kvk_synced).toLocaleString()}</small>}
+              </section>
+              <section style={SECTION}>
+                <h4 style={SECTION_TITLE}><IconBriefcase width={15} height={15} />{tx("Handelsnamen")}</h4>
+                <textarea className="e2e-input" rows={3} disabled={!canEdit} value={(f.trade_names || []).join("\n")} placeholder={tx("Eén handelsnaam per regel")} onChange={(e) => set("trade_names", e.target.value.split("\n"))} />
+              </section>
+              <section style={SECTION}>
+                <h4 style={SECTION_TITLE}><IconInfo width={15} height={15} />{tx("Activiteiten (SBI)")}</h4>
+                {!(f.activities || []).length && <p className="muted" style={{ margin: 0 }}>{tx("Nog geen activiteiten. Ze worden ingevuld als je het bedrijf zoekt in het Handelsregister.")}</p>}
+                {(f.activities || []).map((a, i) => (
+                  <div key={i} style={{ display: "flex", gap: ".7rem", alignItems: "center" }}>
+                    <code>{a.code}</code><span style={{ flex: 1 }}>{a.description}{a.main && <span className="e2e-badge" style={{ marginLeft: ".5rem" }}>{tx("Hoofdactiviteit")}</span>}</span>
+                    {canEdit && <button type="button" className="e2e-btn e2e-btn--ghost e2e-btn--sm" aria-label={tx("Verwijderen")} title={tx("Verwijderen")} onClick={() => set("activities", f.activities.filter((_, j) => j !== i))}><IconX width={14} height={14} /></button>}
+                  </div>
+                ))}
+              </section>
+              {f.id && f.ids && (
+                <section style={SECTION}>
+                  <h4 style={SECTION_TITLE}><IconInfo width={15} height={15} />{tx("Gegevens van het systeem")}</h4>
+                  <div style={grid}>
                     <ReadOnly boxed label={tx("Id")} value={f.ids.uid} />
                     <ReadOnly boxed label={tx("easy2edit id")} value={f.ids.remote_id} empty={tx("Nog niet aangemaakt op de easy2edit server")} />
+                    <ReadOnly boxed label={tx("Websites")} value={(f.ids.domains || []).join(", ")} empty={tx("(geen)")} wide />
                   </div>
-                )}
-              </div>
-              {f.id && f.ids && <ReadOnly boxed label={tx("Websites")} value={(f.ids.domains || []).join(", ")} empty={tx("(geen)")} wide />}
+                </section>
+              )}
             </div>
           )}
           {tab === "notes" && f.id && <Notes kind="entity" id={f.id} />}

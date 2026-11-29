@@ -430,6 +430,14 @@ class Entity(models.Model):
     country = models.CharField(max_length=80, blank=True)
     registration_no = models.CharField(max_length=40, blank=True)
     vat_no = models.CharField(max_length=40, blank=True)
+    legal_form = models.CharField(max_length=100, blank=True)  # the legal form (Besloten Vennootschap, Stichting, ...), from the KVK or by hand
+    rsin = models.CharField(max_length=20, blank=True)  # the RSIN (legal entity and partnerships information number)
+    establishment_no = models.CharField(max_length=20, blank=True)  # the establishment number of the main establishment (KVK)
+    registered_on = models.CharField(max_length=10, blank=True)  # the date of registration in the trade register, yyyy-mm-dd
+    employees = models.PositiveIntegerField(null=True, blank=True)  # the number of people who work there
+    trade_names = models.JSONField(default=list, blank=True)  # the trade names: ["RST Coaching", "RST cc"]
+    activities = models.JSONField(default=list, blank=True)  # the activities (SBI): [{code, description, main}]
+    kvk_synced = models.DateTimeField(null=True, blank=True)  # the last time the data was taken over from the KVK Handelsregister
     color = models.CharField(max_length=7, blank=True)  # a colour an administrator gives this entity: a coloured dot before the name in the lists (#rrggbb)
     locations = models.JSONField(default=list, blank=True)  # more addresses of this company, each with a location name: [{name, street, house_number, postal_code, city, country, phone, email}] (see entity.clean_locations)
     pay_on_account = models.BooleanField(default=False)  # may buy (AI credit) on account: invoiced later, set by a superadmin (core/payaccount.py)

@@ -16,6 +16,8 @@ Default is "bedrijf" (company). A superadmin changes it per installation (Super 
 Texts can use variables ({{organisatie.naam}} ...): the website fills them in with the data of the entity, so a change in the admin works through on every page."""
 import re
 
+from django.utils import timezone
+
 from . import richtext
 from .models import Entity, SystemSettings
 
@@ -40,7 +42,9 @@ FIELDS = {
     "email": (160, "email"), "phone": (40, "telefoon"), "website": (200, "website"),
     "street": (120, "straat"), "house_number": (20, "huisnummer"), "postal_code": (20, "postcode"), "city": (80, "plaats"), "country": (80, "land"),
     "registration_no": (40, "kvk"), "vat_no": (40, "btw"),
+    "legal_form": (100, "rechtsvorm"), "rsin": (20, "rsin"), "establishment_no": (20, "vestigingsnummer"), "registered_on": (10, "oprichtingsdatum"),
 }
+TRADE_MAX, ACT_MAX = 10, 10  # (more trade names or activities than this is not useful on a company card)
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$")
 URL_RE = re.compile(r"^https?://[^\s]{3,190}$")
 VAR_RE = re.compile(r"\{\{\s*organisatie\.([a-z_]+)\s*\}\}")
@@ -102,6 +106,35 @@ def clean_locations(value):
     return out
 
 
+def clean_extra(incoming):
+    """The lists and the number that go with the entity (from the KVK or typed): only the keys that are sent come back. employees = a whole number or empty; trade_names = a list of names;
+    activities = [{code, description, main}]. Raises ValueError."""
+    out = {}
+    if "employees" in incoming:
+        v = str(incoming.get("employees") if incoming.get("employees") is not None else "").strip()
+        if v and (not v.isdigit() or int(v) > 10_000_000):
+            raise ValueError("Het aantal werkzame personen moet een heel getal zijn.")
+        out["employees"] = int(v) if v else None
+    if "trade_names" in incoming:
+        raw = incoming.get("trade_names")
+        raw = raw if isinstance(raw, list) else str(raw or "").splitlines()
+        names = []
+        for n in raw:
+            n = str(n or "").strip()[:120]
+            if n and n.lower() not in {x.lower() for x in names}:
+                names.append(n)
+        out["trade_names"] = names[:TRADE_MAX]
+    if "activities" in incoming:
+        acts = []
+        for a in incoming.get("activities") if isinstance(incoming.get("activities"), list) else []:
+            a = a if isinstance(a, dict) else {}
+            code, desc = str(a.get("code") or "").strip()[:10], str(a.get("description") or "").strip()[:200]
+            if code or desc:
+                acts.append({"code": code, "description": desc, "main": bool(a.get("main"))})
+        out["activities"] = acts[:ACT_MAX]
+    return out
+
+
 def clean(incoming):
     """Validate what the screen sends. Returns the clean dict; raises ValueError with a message for the person."""
     out = {}
@@ -156,6 +189,9 @@ def save(incoming):
     incoming = incoming if isinstance(incoming, dict) else {}
     cleaned = clean(incoming)
     e = own()
+    for k in ("legal_form", "rsin", "establishment_no", "registered_on"):  # (an older screen that does not send these does not wipe them)
+        if k not in incoming:
+            cleaned[k] = getattr(e, k)
     for k, v in cleaned.items():
         setattr(e, k, v)
     if "color" in incoming:
@@ -167,6 +203,10 @@ def save(incoming):
             raise ValueError(str(x))
     if "locations" in incoming:
         e.locations = clean_locations(incoming.get("locations"))
+    for k, v in clean_extra(incoming).items():
+        setattr(e, k, v)
+    if incoming.get("from_kvk"):
+        e.kvk_synced = timezone.now()
     e.save()
     return cleaned
 
@@ -182,7 +222,8 @@ def serialize(e, detail=False, actor=None):
     out = {"id": e.id, "is_own": e.is_own, "name": e.name, "kind": kind_setting()["kind"] if e.is_own else e.kind, "kind_name": kind_setting()["name"] if e.is_own else e.kind_name, "kind_label": kind_label(e),
            "city": e.city, "email": e.email, "color": e.color or "", "user_count": e.users.count(), "group_count": e.groups.count()}
     if detail:
-        out["data"] = {**{k: str(getattr(e, k) or "") for k in FIELDS}, "locations": list(e.locations or [])}
+        out["data"] = {**{k: str(getattr(e, k) or "") for k in FIELDS}, "locations": list(e.locations or []), "employees": e.employees if e.employees is not None else "", "trade_names": list(e.trade_names or []),
+                       "activities": list(e.activities or []), "kvk_synced": e.kvk_synced.isoformat() if e.kvk_synced else ""}
         out["ids"] = {"uid": str(e.uid), "remote_id": e.remote_id or "", "domains": list(e.domains or [])}  # read only: the unique id, the "easy2edit id" and the websites
         users = e.users.order_by("email")
         if actor is not None and not actor.is_staff:  # a delegated manager never sees the beheerders (like the users list)
@@ -218,6 +259,10 @@ def save_other(e, body, actor=None):
         e.color = clean_color(body.get("color"))
     if "locations" in body:
         e.locations = clean_locations(body.get("locations"))
+    for k, v in clean_extra(body).items():
+        setattr(e, k, v)
+    if body.get("from_kvk"):
+        e.kvk_synced = timezone.now()
     e.save()
     if "user_ids" in body:
         ids = [int(x) for x in (body.get("user_ids") or []) if str(x).isdigit()]
@@ -247,6 +292,9 @@ def variables():
     out = {name: (richtext.plain(d[k][5:]) if k == "description" and d[k].startswith("html:") else d[k]) for k, (_, name) in FIELDS.items()}
     out["adres"] = address(d)
     out["soort"] = label()
+    e = Entity.objects.filter(is_own=True).first()
+    out["handelsnamen"] = ", ".join(e.trade_names or []) if e else ""
+    out["werkzame_personen"] = str(e.employees) if e and e.employees is not None else ""
     return out
 
 
@@ -278,7 +326,7 @@ def creator_text():
         lines.append(f"- Address: {address(d)}")
     for loc in d.get("locations") or []:
         lines.append(f"- Location {loc['name']}: " + ", ".join(x for x in (" ".join(y for y in (loc['street'], loc['house_number']) if y), " ".join(y for y in (loc['postal_code'], loc['city']) if y), loc['country']) if x))
-    for k, title in (("registration_no", "Chamber of commerce"), ("vat_no", "VAT")):
+    for k, title in (("legal_form", "Legal form"), ("registration_no", "Chamber of commerce"), ("vat_no", "VAT")):
         if d[k]:
             lines.append(f"- {title}: {d[k]}")
     return "\n".join(lines)
@@ -377,6 +425,36 @@ def ensure_contact_user(s=None, force=False):
     return out
 
 
+def link_kvk_persons(e, persons, actor):
+    """The contact persons that were taken from the KVK: an account that is there (same e-mail address) is linked, a new person is made a plain user (no rights; he sets his password with
+    "forgot password") and linked to the entity. Returns {"created": n, "linked": n}. Raises ValueError for a person without a good e-mail address."""
+    import re as _re
+
+    from django.contrib.auth import get_user_model
+
+    User = get_user_model()
+    created = linked = 0
+    for p in persons if isinstance(persons, list) else []:
+        email = str((p or {}).get("email") or "").strip().lower()
+        if not EMAIL_RE.match(email):
+            raise ValueError("Vul bij elke contactpersoon een geldig e-mailadres in.")
+        u = User.objects.filter(email__iexact=email).first()
+        if u is None:
+            if len(email) > 150:
+                raise ValueError("Het e-mailadres is te lang.")
+            u = User(username=email, email=email, first_name=str(p.get("first_name") or "")[:60], last_name=str(p.get("last_name") or "")[:60],
+                     mobile=_re.sub(r"[^\d+]", "", str(p.get("phone") or ""))[:20])
+            u.set_unusable_password()
+            u.save()
+            created += 1
+        elif actor is not None and not actor.is_staff and u.is_staff:
+            continue  # a manager does not link a beheerder
+        else:
+            linked += 1
+        e.users.add(u)
+    return {"created": created, "linked": linked}
+
+
 def sync_from_system(s):
     """At start up (the set-up wizard or the first save of Systeem > Basisgegevens): "Bedrijf en contact" becomes the entity of the website, and the contact person a user linked to it.
     The entity is made only while it has no name yet (an entity that was filled in is never overwritten); the contact person is made once, also when the entity was there already.
@@ -455,6 +533,8 @@ def ensure_from_licence():
 # The variables that can be used in the texts of the pages and are also system objects of the page editor (kind "variable"): the company ({{organisatie.*}}) and the person who looks ({{user.*}}).
 COMPANY_VARIABLES = [("organisatie.naam", "Naam"), ("organisatie.juridische_naam", "Juridische naam"), ("organisatie.omschrijving", "Omschrijving"), ("organisatie.email", "E-mail"), ("organisatie.telefoon", "Telefoon"),
                      ("organisatie.website", "Website"), ("organisatie.adres", "Adres"), ("organisatie.plaats", "Plaats"), ("organisatie.postcode", "Postcode"), ("organisatie.land", "Land"),
-                     ("organisatie.kvk", "Registratienummer (KvK)"), ("organisatie.btw", "Btw-nummer"), ("organisatie.soort", "Soort")]
+                     ("organisatie.kvk", "Registratienummer (KvK)"), ("organisatie.btw", "Btw-nummer"), ("organisatie.soort", "Soort"),
+                     ("organisatie.rechtsvorm", "Rechtsvorm"), ("organisatie.handelsnamen", "Handelsnamen"), ("organisatie.rsin", "RSIN"), ("organisatie.oprichtingsdatum", "Datum van inschrijving"),
+                     ("organisatie.werkzame_personen", "Aantal werkzame personen"), ("organisatie.vestigingsnummer", "Vestigingsnummer")]
 USER_VARIABLES = [("user.naam", "Naam"), ("user.voornaam", "Voornaam"), ("user.achternaam", "Achternaam"), ("user.email", "E-mail"), ("user.functie", "Functie"), ("user.bedrijf", "Bedrijf")]
 VARIABLES = {k: ("Bedrijf" if k.startswith("organisatie.") else "Gebruiker") + ": " + label for k, label in COMPANY_VARIABLES + USER_VARIABLES}

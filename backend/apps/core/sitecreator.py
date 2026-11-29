@@ -131,7 +131,7 @@ ABOUT_ENTITY = """
 
 ABOUT THE ORGANISATION (the entity of this website: use it for the texts, the colours and tone, the contact page and the footer; do not invent other data)
 @ABOUT@
-- Where the name, address, e-mail or phone of the organisation appears in a text, you may write the variable instead: {{organisatie.naam}}, {{organisatie.adres}}, {{organisatie.email}}, {{organisatie.telefoon}}, {{organisatie.website}}, {{organisatie.plaats}}, {{organisatie.kvk}}, {{organisatie.btw}}, {{organisatie.soort}}. The website fills them in, so a change of the data works through on every page.
+- Where the name, address, e-mail or phone of the organisation appears in a text, you may write the variable instead: {{organisatie.naam}}, {{organisatie.adres}}, {{organisatie.email}}, {{organisatie.telefoon}}, {{organisatie.website}}, {{organisatie.plaats}}, {{organisatie.kvk}}, {{organisatie.btw}}, {{organisatie.soort}}, {{organisatie.rechtsvorm}}, {{organisatie.handelsnamen}}, {{organisatie.rsin}}, {{organisatie.oprichtingsdatum}}, {{organisatie.werkzame_personen}}, {{organisatie.vestigingsnummer}}. The website fills them in, so a change of the data works through on every page.
 - The person who looks at the page has variables too: {{user.naam}}, {{user.voornaam}}, {{user.achternaam}}, {{user.email}}, {{user.functie}}, {{user.bedrijf}}. They are filled in for a logged-in visitor and stay empty for others, so use them only in text meant for logged-in people (a welcome line on a dashboard or account page), never in the main text of a public page. Variables are pieces of text: write them inside a sentence, never as a section or as a <div data-sysobject>."""
 
 
@@ -1692,7 +1692,8 @@ def _piece_props(pk, brief, tag, context, current_html=None):
     base = (f"{context}\n\nComponent: {tag} - {comp.get('description') or ''}\nProps schema (name, type; a list has items): {schema}\n"
             f"{'CURRENT props (change only what is asked; keep the rest exactly)' if current else 'EXAMPLE props (this is the shape of your answer; replace the texts)'}:\n{shape}\n\nAnswer with the JSON of the props.")
     known = {"organisatie.naam", "organisatie.email", "organisatie.telefoon", "organisatie.adres", "organisatie.website", "organisatie.plaats", "organisatie.postcode", "organisatie.land", "organisatie.kvk", "organisatie.btw",
-             "organisatie.omschrijving", "organisatie.juridische_naam", "organisatie.soort", "user.naam", "user.voornaam", "user.achternaam", "user.email", "user.functie", "user.bedrijf"}
+             "organisatie.omschrijving", "organisatie.juridische_naam", "organisatie.soort", "organisatie.rechtsvorm", "organisatie.handelsnamen", "organisatie.rsin", "organisatie.oprichtingsdatum",
+             "organisatie.werkzame_personen", "organisatie.vestigingsnummer", "user.naam", "user.voornaam", "user.achternaam", "user.email", "user.functie", "user.bedrijf"}
     ctx = {"talen": set(), "slugs": set(), "sysobjecten": set(), "variabelen": known, "media_ids": None, "paginas": set()}
     hint = ""
     for _attempt in range(1 + creator_retries()):

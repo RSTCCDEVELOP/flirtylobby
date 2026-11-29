@@ -138,3 +138,48 @@ def entity_account_settle(request, pk):
     if not request.user.is_staff:
         return Response({"detail": "Alleen superadmins."}, status=status.HTTP_403_FORBIDDEN)
     return Response({"settled": payaccount.settle(e, True), "account": payaccount.info(e, True)})
+
+
+@api_view(["GET", "POST"])
+@permission_classes(PERM)
+def entity_kvk(request, step):
+    """The KVK Handelsregister in the entity screen (the link of Admin -> API keys has to be on and usable by this role). GET status -> {linked};
+    POST search {q, plaats} -> {linked, results}; POST profile {kvk} -> {fields, persons, kind}. The key stays on this server; a person may search 60 times an hour."""
+    from django.core.cache import cache
+
+    from apps.integrations import kvk
+
+    if step == "status":
+        return Response({"linked": bool(kvk.settings())})
+    if request.method != "POST" or step not in ("search", "profile"):
+        return Response({"detail": "Onbekende stap."}, status=status.HTTP_404_NOT_FOUND)
+    if not kvk.settings():
+        return Response({"linked": False, "results": []} if step == "search" else {"detail": "De koppeling met de KVK is niet ingesteld."}, status=200 if step == "search" else 400)
+    key = f"kvk:rate:{request.user.pk}"
+    n = (cache.get(key) or 0) + 1
+    cache.set(key, n, 3600)
+    if n > 60:
+        return Response({"detail": "Even rustig: je zoekt te vaak. Probeer het over een uur opnieuw."}, status=429)
+    try:
+        if step == "search":
+            return Response({"linked": True, "results": kvk.search(request.data.get("q"), plaats=request.data.get("plaats"))})
+        return Response(kvk.profile(request.data.get("kvk")))
+    except ValueError as e:
+        return Response({"detail": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(["POST"])
+@permission_classes(PERM)
+def entity_kvk_persons(request, pk):
+    """Make the contact persons from the KVK users and link them to this entity: {persons: [{first_name, last_name, email, phone}]}. Needs the right to manage users."""
+    from apps.accounts.access import level
+
+    e = Entity.objects.filter(pk=pk).first()
+    if not e:
+        return Response({"detail": "Niet gevonden."}, status=status.HTTP_404_NOT_FOUND)
+    if not (request.user.is_staff or level(request.user, "users") >= 3):
+        return Response({"detail": "Je hebt geen rechten om gebruikers aan te maken."}, status=status.HTTP_403_FORBIDDEN)
+    try:
+        return Response(entity.link_kvk_persons(e, request.data.get("persons"), request.user))
+    except ValueError as x:
+        return Response({"detail": str(x)}, status=status.HTTP_400_BAD_REQUEST)

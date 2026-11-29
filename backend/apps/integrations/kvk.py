@@ -69,9 +69,13 @@ def _addr(a):
             "country": str(b.get("land") or "").strip()}
 
 
-def search(q, limit=10, cfg=None):
+def search(q, limit=10, cfg=None, plaats=""):
     """Companies that match a name, a KVK number (8 digits) or a postcode (1234AB). Only the main establishments, one line per company."""
     q = re.sub(r"\s+", " ", str(q or "")).strip()[:80]
+    if "," in q:  # one search field: "RST, Maarssen" = the name RST in the place Maarssen
+        q, _, rest = q.partition(",")
+        plaats = plaats or rest
+        q = q.strip()
     if len(re.sub(r"\s", "", q)) < 3:
         return []
     types = ["hoofdvestiging", "rechtspersoon"]  # one line per company: the main establishment, or the legal person when there is no establishment
@@ -84,14 +88,26 @@ def search(q, limit=10, cfg=None):
         params = {"postcode": m.group(1) + m.group(2).upper(), "huisnummer": m.group(3), "huisletter": (m.group(4) or "").upper(), "type": types}
     else:
         params = {"naam": q, "type": types}
+    plaats = re.sub(r"\s+", " ", str(plaats or "")).strip()[:60]
+    if plaats and "naam" in params:
+        params["plaats"] = plaats  # a name in a place (the KVK only takes a place together with a name)
     params["resultatenPerPagina"] = str(max(1, min(int(limit) * 2, 20)))  # (a company can come twice: as establishment and as legal person)
     cfg = cfg or settings()
     try:
         d = _get("/v2/zoeken", params, cfg)
     except LookupError:
         d = {}
+    results = d.get("resultaten") or []
+    words = [w for w in re.split(r"\s+", params.get("naam", "")) if w]
+    if not results and len(words) > 1:  # the KVK matches whole words: "RST Coach" finds nothing. Ask with the first word and keep the names that contain every typed part
+        try:
+            d2 = _get("/v2/zoeken", {**params, "naam": words[0], "resultatenPerPagina": "20"}, cfg)
+        except LookupError:
+            d2 = {}
+        low = [w.lower() for w in words]
+        results = [r for r in d2.get("resultaten") or [] if all(w in str(r.get("naam") or "").lower() for w in low)]
     out, seen = [], set()
-    for r in d.get("resultaten") or []:
+    for r in results:
         kvk = str(r.get("kvkNummer") or "").strip()
         if not kvk or kvk in seen:
             continue
@@ -129,5 +145,63 @@ def profile(kvk, cfg=None):
     names = [str(h.get("naam") or "").strip() for h in (d.get("handelsnamen") or main.get("handelsnamen") or []) if h.get("naam")]
     fields = {"company_name": str(d.get("naam") or (names[0] if names else "")).strip(), "legal_name": str(d.get("naam") or "").strip(), "registration_no": kvk,
               "street": a["street"], "house_number": a["house_number"], "postal_code": a["postal_code"], "city": a["city"], "country": a["country"] or "Nederland",
-              "website": str(((main.get("websites") or owner.get("websites") or [""])[0]) or "").strip(), "legal_form": str(owner.get("rechtsvorm") or owner.get("uitgebreideRechtsvorm") or "").strip(), "trade_names": names[:10]}
-    return {"fields": {k: v for k, v in fields.items() if v}}
+              "website": str(((main.get("websites") or owner.get("websites") or [""])[0]) or "").strip(), "legal_form": str(owner.get("rechtsvorm") or owner.get("uitgebreideRechtsvorm") or "").strip(), "trade_names": names[:10],
+              "rsin": str(owner.get("rsin") or "").strip(), "establishment_no": str(main.get("vestigingsnummer") or "").strip(), "registered_on": _date(d.get("formeleRegistratiedatum") or main.get("formeleRegistratiedatum")),
+              "employees": d.get("totaalWerkzamePersonen") if d.get("totaalWerkzamePersonen") is not None else main.get("totaalWerkzamePersonen"),
+              "activities": [{"code": str(x.get("sbiCode") or "")[:10], "description": str(x.get("sbiOmschrijving") or "")[:200], "main": str(x.get("indHoofdactiviteit") or "").lower() == "ja"}
+                             for x in (d.get("sbiActiviteiten") or main.get("sbiActiviteiten") or []) if x.get("sbiCode") or x.get("sbiOmschrijving")][:10]}
+    out = {"fields": {k: v for k, v in fields.items() if v not in ("", None, [])}, "persons": persons(d, main, owner)}
+    kind = kind_of(fields["legal_form"])
+    if kind:
+        out["kind"] = kind
+    return out
+
+
+def _date(v):
+    """20180702 -> 2018-07-02 (the KVK writes dates as yyyymmdd); "" when it is not a date."""
+    v = str(v or "").strip()
+    return f"{v[:4]}-{v[4:6]}-{v[6:8]}" if re.fullmatch(r"\d{8}", v) else ""
+
+
+def kind_of(legal_form):
+    """The kind of entity that fits a legal form of the KVK (association, other organisations, companies); "" when unknown."""
+    f = str(legal_form or "").lower()
+    if not f:
+        return ""
+    if "vereniging" in f:
+        return "vereniging"
+    if any(w in f for w in ("stichting", "kerk", "kerspel", "genootschap", "overheid", "publiekrechtelijk")):
+        return "organisatie"
+    return "bedrijf"
+
+
+def persons(*blocks):
+    """The people that the KVK names in the profile (owner or officers), when it does: [{first_name, last_name, role}]. The open Basisprofiel normally has none (privacy); this stays empty then."""
+    out, seen = [], set()
+
+    def add(x, role=""):
+        if not isinstance(x, dict):
+            return
+        last = str(x.get("geslachtsnaam") or "").strip()
+        first = str(x.get("voornamen") or x.get("voornaam") or "").strip().split(" ")[0] if (x.get("voornamen") or x.get("voornaam")) else ""
+        full = str(x.get("volledigeNaam") or "").strip()
+        if not (last or full):
+            return
+        if not last and full:
+            parts = full.split(" ")
+            first, last = parts[0], " ".join(parts[1:]) or parts[0]
+        key = (first.lower(), last.lower())
+        if key in seen:
+            return
+        seen.add(key)
+        out.append({"first_name": first[:60], "last_name": last[:60], "role": str(role or x.get("functie") or x.get("rol") or "")[:80]})
+
+    for b in blocks:
+        if not isinstance(b, dict):
+            continue
+        for k in ("functionarissen", "bestuurders", "contactpersonen"):
+            for x in b.get(k) or []:
+                add(x)
+        if b.get("geslachtsnaam") or b.get("volledigeNaam"):
+            add(b, "Eigenaar")
+    return out[:10]

@@ -211,6 +211,8 @@ urlpatterns = [
     path("tags/map/", tag_views.tag_map),
     path("tags/<int:pk>/", tag_views.tag_item),
     path("entities/", entity_views.entities),
+    path("entities/kvk/<str:step>/", entity_views.entity_kvk),
+    path("entities/<int:pk>/kvk-persons/", entity_views.entity_kvk_persons),
     path("entities/<int:pk>/", entity_views.entity_item),
     path("entities/<int:pk>/payments/", entity_views.entity_payments_item),
     path("entities/<int:pk>/payments/reveal/", entity_views.entity_payments_reveal),
