@@ -9605,5 +9605,9 @@
   "Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen.": "Поставьте после названия запятую и населённый пункт, чтобы искать только в нём, например: RST, Maarssen.",
   "Zoeken op naam, KVK-nummer of postcode met huisnummer": "Поиск по названию, номеру KVK или почтовому индексу с номером дома",
   "bv. Bakker, RST, Maarssen, 12345678 of 1234AB 12": "напр. Bakker, RST, Maarssen, 12345678 или 1234AB 12",
-  "resultaten voor": "результатов для"
+  "resultaten voor": "результатов для",
+  "Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet.": "Поставьте после названия запятую и населённый пункт, чтобы искать только в этом населённом пункте, например RST, Maarssen. При вводе веб-сайта или адреса электронной почты сайт считывается: телефон, адрес электронной почты и номер НДС также заполняются. Поиск по номеру телефона невозможен.",
+  "Zoeken op naam, KVK-nummer, postcode met huisnummer, website of e-mailadres": "Поиск по названию, номеру KVK, почтовому индексу с номером дома, веб-сайту или адресу электронной почты",
+  "alleen de gegevens van de website": "только данные с веб-сайта",
+  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "напр. Bakker, RST, Maarssen, 12345678, bakker.nl или info@bakker.nl"
 }

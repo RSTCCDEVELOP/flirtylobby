@@ -162,7 +162,15 @@ def entity_kvk(request, step):
         return Response({"detail": "Even rustig: je zoekt te vaak. Probeer het over een uur opnieuw."}, status=429)
     try:
         if step == "search":
-            return Response({"linked": True, "results": kvk.search(request.data.get("q"), plaats=request.data.get("plaats"))})
+            from apps.integrations import webfind
+
+            q = request.data.get("q")
+            kind, what = webfind.classify(q)
+            if kind == "phone":
+                raise ValueError("Zoeken op een telefoonnummer kan niet: er is geen gratis bron die een bedrijf bij een telefoonnummer geeft (ook de KVK heeft geen telefoonnummers). Zoek op de naam, het KVK-nummer, de website of het e-mailadres.")
+            if kind in ("email", "site"):
+                return Response({"linked": True, "results": web_results(kind, what)})
+            return Response({"linked": True, "results": kvk.search(q, plaats=request.data.get("plaats"))})
         return Response(kvk.profile(request.data.get("kvk")))
     except ValueError as e:
         return Response({"detail": str(e)}, status=status.HTTP_400_BAD_REQUEST)
@@ -183,3 +191,28 @@ def entity_kvk_persons(request, pk):
         return Response(entity.link_kvk_persons(e, request.data.get("persons"), request.user))
     except ValueError as x:
         return Response({"detail": str(x)}, status=status.HTTP_400_BAD_REQUEST)
+
+
+def web_results(kind, what):
+    """A search on an e-mail address or a website: the website is read (name, e-mail, phone, VAT, KVK number); when a KVK number or a name is found, the companies of the KVK come with it.
+    Every row carries `web` (what the website gave), so that the phone, e-mail and VAT number can be added to the data of the KVK."""
+    from apps.integrations import kvk, webfind
+
+    if kind == "email" and what in webfind.FREE_MAIL:
+        raise ValueError("Dit is een e-mailadres van een gratis maildienst: daar hoort geen bedrijfswebsite bij. Gebruik het e-mailadres van het bedrijf of de website.")
+    found = webfind.scan(what)["fields"]
+    web = {k: v for k, v in found.items() if k in ("company_name", "legal_name", "phone", "email", "website", "vat_no", "registration_no", "street", "house_number", "postal_code", "city", "country")}
+    rows = []
+    try:
+        if web.get("registration_no"):
+            rows = kvk.search(web["registration_no"], limit=1)
+        if not rows and web.get("company_name"):
+            rows = kvk.search(web["company_name"], limit=6, plaats=web.get("city") or "")
+            if not rows:
+                rows = kvk.search(web["company_name"], limit=6)
+    except (ValueError, LookupError):
+        rows = []
+    out = [{**r, "web": web} for r in rows]
+    if not out:
+        out = [{"kvk": "", "naam": web.get("company_name") or what, "straat": web.get("street", ""), "postcode": web.get("postal_code", ""), "plaats": web.get("city", ""), "type": "website", "web": web}]
+    return out

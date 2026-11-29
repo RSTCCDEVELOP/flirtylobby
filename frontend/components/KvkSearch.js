@@ -40,8 +40,14 @@ export default function KvkSearch({ onFill, canEdit }) {
   async function choose(row) {
     setBusy(true); setErr("");
     try {
-      const d = await api("/entities/kvk/profile/", { method: "POST", body: { kvk: row.kvk } });
-      setPick({ row, fields: d.fields || {}, kind: d.kind || "", persons: (d.persons || []).map((p) => ({ ...p, email: "", phone: "", on: true })) });
+      let d = { fields: {}, persons: [], kind: "" };
+      if (row.kvk) d = await api("/entities/kvk/profile/", { method: "POST", body: { kvk: row.kvk } });
+      // the website gives what the KVK does not have (phone, e-mail, VAT number); the KVK wins for the name and the address
+      const fields = { ...(row.web || {}), ...(d.fields || {}) };
+      if (row.web?.phone) fields.phone = row.web.phone;
+      if (row.web?.email) fields.email = row.web.email;
+      if (row.web?.vat_no) fields.vat_no = row.web.vat_no;
+      setPick({ row, fields, kind: d.kind || "", persons: (d.persons || []).map((p) => ({ ...p, email: "", phone: "", on: true })) });
     } catch (x) { setErr(errorText(x)); }
     setBusy(false);
   }
@@ -55,7 +61,7 @@ export default function KvkSearch({ onFill, canEdit }) {
   const F = pick?.fields || {};
   const rows = pick && [
     [tx("Naam"), F.company_name], [tx("Juridische naam"), F.legal_name], [tx("KVK-nummer"), F.registration_no], [tx("Rechtsvorm"), F.legal_form],
-    [tx("Adres"), [F.street, F.house_number].filter(Boolean).join(" ")], [tx("Postcode en plaats"), [F.postal_code, F.city].filter(Boolean).join(" ")], [tx("Land"), F.country], [tx("Website"), F.website],
+    [tx("Adres"), [F.street, F.house_number].filter(Boolean).join(" ")], [tx("Postcode en plaats"), [F.postal_code, F.city].filter(Boolean).join(" ")], [tx("Land"), F.country], [tx("Website"), F.website], [tx("Telefoon"), F.phone], [tx("E-mail"), F.email], [tx("Btw-nummer"), F.vat_no],
     [tx("Handelsnamen"), (F.trade_names || []).join(", ")], [tx("Soort"), pick.kind ? tx(KIND[pick.kind]) : ""],
     [tx("RSIN"), F.rsin], [tx("Vestigingsnummer"), F.establishment_no], [tx("Datum van inschrijving"), F.registered_on], [tx("Aantal werkzame personen"), F.employees],
     [tx("Activiteiten (SBI)"), (F.activities || []).map((a) => `${a.code} ${a.description}`).join("; ")],
@@ -67,11 +73,11 @@ export default function KvkSearch({ onFill, canEdit }) {
       <section style={BOX} data-help={tx("Zoek een Nederlands bedrijf in het Handelsregister van de KVK en vul alle gegevens in één keer in. Zoeken kost niets; de gegevens ophalen als je een bedrijf kiest kost de KVK een paar cent.")}>
         <h4 style={{ margin: 0, fontSize: ".95rem", display: "flex", alignItems: "center", gap: ".45rem" }}><IconSearch />{tx("Zoeken in het Handelsregister (KVK)")}</h4>
         <form onSubmit={search} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: ".6rem", alignItems: "end" }}>
-          <div className="e2e-field"><label className="e2e-label" htmlFor="kvk-q"><span>{tx("Zoeken op naam, KVK-nummer of postcode met huisnummer")}</span></label>
-            <input id="kvk-q" className="e2e-input" value={q} maxLength={80} onChange={(e) => setQ(e.target.value)} placeholder={tx("bv. Bakker, RST, Maarssen, 12345678 of 1234AB 12")} /></div>
+          <div className="e2e-field"><label className="e2e-label" htmlFor="kvk-q"><span>{tx("Zoeken op naam, KVK-nummer, postcode met huisnummer, website of e-mailadres")}</span></label>
+            <input id="kvk-q" className="e2e-input" value={q} maxLength={80} onChange={(e) => setQ(e.target.value)} placeholder={tx("bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl")} /></div>
           <button className="e2e-btn e2e-btn--primary" disabled={busy}>{busy && !pick ? tx("Zoeken…") : tx("Zoeken")}</button>
         </form>
-        <small className="muted">{tx("Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen.")}</small>
+        <small className="muted">{tx("Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet.")}</small>
         {err && results === null && <div className="alert">{err}</div>}
       </section>
       {results !== null && (
@@ -85,7 +91,7 @@ export default function KvkSearch({ onFill, canEdit }) {
                 <div style={{ display: "grid", gap: ".45rem", maxHeight: "55vh", overflow: "auto" }}>
                   {results.map((r) => (
                     <div key={r.kvk} style={{ display: "flex", alignItems: "center", gap: ".8rem", padding: ".6rem .85rem", borderRadius: 10, background: "color-mix(in srgb, var(--blue, #2f7de1) 5%, var(--card, #fff))", border: "1px solid var(--line, rgba(0,0,0,.1))" }}>
-                      <div style={{ flex: 1, minWidth: 0 }}><strong>{r.naam}</strong><small className="muted" style={{ display: "block" }}>{[r.kvk, [r.straat, r.plaats].filter(Boolean).join(", ")].filter(Boolean).join(" · ")}</small></div>
+                      <div style={{ flex: 1, minWidth: 0 }}><strong>{r.naam}</strong>{r.type === "website" && <small className="muted"> ({tx("alleen de gegevens van de website")})</small>}<small className="muted" style={{ display: "block" }}>{[r.kvk, [r.straat, r.plaats].filter(Boolean).join(", ")].filter(Boolean).join(" · ")}</small></div>
                       <button type="button" className="e2e-btn e2e-btn--sm" disabled={busy} onClick={() => choose(r)}>{busy ? tx("Bezig…") : tx("Kiezen")}</button>
                     </div>
                   ))}

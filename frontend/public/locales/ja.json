@@ -9605,5 +9605,9 @@
   "Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen.": "名前の後にカンマと地名を付けると、その地域のみで検索できます(例: RST, Maarssen)。",
   "Zoeken op naam, KVK-nummer of postcode met huisnummer": "名称、KVK番号、または郵便番号と番地で検索",
   "bv. Bakker, RST, Maarssen, 12345678 of 1234AB 12": "例: Bakker, RST, Maarssen, 12345678 または 1234AB 12",
-  "resultaten voor": "件の結果:"
+  "resultaten voor": "件の結果:",
+  "Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet.": "名前の後ろにカンマと地名を付けると、その地域だけを検索できます(例: RST, Maarssen)。ウェブサイトまたはメールアドレスを入力した場合は、そのウェブサイトが読み込まれ、電話番号、メールアドレス、VAT番号も自動的に入力されます。電話番号での検索はできません。",
+  "Zoeken op naam, KVK-nummer, postcode met huisnummer, website of e-mailadres": "名前、KVK番号、郵便番号と番地、ウェブサイト、またはメールアドレスで検索",
+  "alleen de gegevens van de website": "ウェブサイトのデータのみ",
+  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "例: Bakker, RST, Maarssen, 12345678, bakker.nl または info@bakker.nl"
 }

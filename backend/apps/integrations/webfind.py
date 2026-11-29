@@ -1,0 +1,205 @@
+# Copyright & Ownership Notice
+# easy2Edit is the exclusive legal property of RST Coaching & Consultancy B.V. (RSTCC),
+# owned by Ronald Stolk. All rights reserved. Any unauthorized use, copying, modification,
+# reproduction, distribution, or commercial exploitation of Easy2Edit, including its source code,
+# is strictly prohibited without prior written permission from Ronald Stolk or RSTCC.
+# website https://rstcc.net
+
+"""Find the data of a company from what is typed in the search field of the entity screen, without a key:
+  - an e-mail address (name@company.nl)  -> the website of that domain is read
+  - a website (company.nl, https://...)  -> the website is read
+  - a phone number                        -> nobody gives a free lookup on a phone number (the KVK has none either); `classify` says "phone" and the screen tells that
+The website is read like a person would: the home page and a few pages like contact, about and the terms, where the name, e-mail, phone, VAT number and the KVK number usually are
+(structured data of the page first, then the texts). Only public web addresses are fetched (never the own network), at most 5 pages of 1.5 MB, 8 seconds each.
+`scan(url)` -> {"fields": {company_name, legal_name, phone, email, website, vat_no, registration_no, street, house_number, postal_code, city, country}, "pages": n}. Raises ValueError (readable)."""
+import html as _html
+import ipaddress
+import json
+import re
+import socket
+import urllib.error
+import urllib.parse
+import urllib.request
+
+TIMEOUT = 8
+MAX_BYTES = 1_500_000
+MAX_PAGES = 5
+UA = "Mozilla/5.0 (compatible; easy2edit-companyfinder/1.0)"
+FREE_MAIL = {"gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "hotmail.nl", "live.nl", "live.com", "yahoo.com", "yahoo.nl", "icloud.com", "me.com", "msn.com", "ziggo.nl", "kpnmail.nl", "planet.nl", "xs4all.nl", "proton.me", "protonmail.com", "gmx.com"}
+EMAIL_RE = re.compile(r"^[^@\s]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)$")
+SITE_RE = re.compile(r"^(?:https?://)?((?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,})(?::\d+)?(?:/\S*)?$")
+KVK_RE = re.compile(r"(?i)(?:kvk|k\.v\.k\.|kamer van koophandel|chamber of commerce|handelsregister)[^0-9]{0,40}(\d{8})(?!\d)")
+VAT_RE = re.compile(r"\bNL\s?(\d{9})\s?B\s?(\d{2})\b", re.I)
+PHONE_RE = re.compile(r"(?<![\d])(?:\+31|0031|\(?0\)?)[\s\-.]?\(?\d{1,3}\)?(?:[\s\-.]?\d){6,8}(?!\d)")
+MAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+POSTCODE_RE = re.compile(r"^\s*(\d{4})\s*([A-Za-z]{2})\s*$")
+LINK_WORDS = ("contact", "over-ons", "over", "about", "impressum", "colofon", "algemene-voorwaarden", "voorwaarden", "privacy", "disclaimer", "bedrijf")
+
+
+def classify(q):
+    """What kind of text is this: ("email", domain) | ("site", host) | ("phone", digits) | ("name", text)."""
+    q = str(q or "").strip()
+    m = EMAIL_RE.match(q)
+    if m:
+        return "email", m.group(1).lower()
+    if " " not in q and not POSTCODE_RE.match(q) and "." in q:
+        m = SITE_RE.match(q)
+        if m:
+            return "site", m.group(1).lower()
+    digits = re.sub(r"\D", "", q)
+    if re.fullmatch(r"[+()\d\s\-./]{9,22}", q) and 9 <= len(digits) <= 14 and not re.fullmatch(r"\d{8}", digits):
+        return "phone", digits
+    return "name", q
+
+
+def _public(host):
+    """True when every address of this host is a public one (no own network, no localhost)."""
+    try:
+        infos = socket.getaddrinfo(host, None)
+    except OSError:
+        return False
+    return bool(infos) and all(ipaddress.ip_address(i[4][0]).is_global for i in infos)
+
+
+class _Guard(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        u = urllib.parse.urlparse(newurl)
+        if u.scheme not in ("http", "https") or not u.hostname or not _public(u.hostname):
+            raise urllib.error.URLError("redirect to a address that is not allowed")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def fetch(url):
+    """One page as text (None when it fails or is not a web page). Only public addresses."""
+    u = urllib.parse.urlparse(url)
+    if u.scheme not in ("http", "https") or not u.hostname or not _public(u.hostname):
+        return None
+    try:
+        op = urllib.request.build_opener(_Guard)
+        with op.open(urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml", "Accept-Language": "nl,en;q=0.8"}), timeout=TIMEOUT) as res:
+            if "html" not in str(res.headers.get("Content-Type") or "text/html").lower():
+                return None
+            raw = res.read(MAX_BYTES)
+            charset = res.headers.get_content_charset() or "utf-8"
+        return raw.decode(charset, "ignore")
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _links(page, base):
+    out = []
+    for m in re.finditer(r'(?is)<a\s[^>]*href=["\']([^"\'#]+)["\']', page):
+        h = m.group(1).strip()
+        full = urllib.parse.urljoin(base, h)
+        p = urllib.parse.urlparse(full)
+        if p.hostname == urllib.parse.urlparse(base).hostname and any(w in p.path.lower() for w in LINK_WORDS) and full not in out:
+            out.append(full)
+    return out
+
+
+def norm_phone(raw):
+    """A Dutch number in the form of the entity: +31 6 12345678 (mobile) or +31 30 1234567; a foreign number keeps its + and digits. "" when it is no phone number."""
+    raw = str(raw or "").strip()
+    d = re.sub(r"\D", "", raw)
+    if raw.startswith("+") and not d.startswith("31"):
+        return ("+" + d) if 8 <= len(d) <= 15 else ""
+    if d.startswith("0031"):
+        d = d[4:]
+    elif d.startswith("31") and raw.startswith("+"):
+        d = d[2:]
+    elif d.startswith("0"):
+        d = d[1:]
+    else:
+        return ""
+    d = d[1:] if d.startswith("0") else d  # (+31 (0)6 ...)
+    if len(d) != 9:
+        return ""
+    return f"+31 {d[0]} {d[1:]}" if d[0] == "6" else f"+31 {d[:2]} {d[2:]}"
+
+
+def _json_ld(page):
+    found = []
+    for m in re.finditer(r'(?is)<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', page):
+        try:
+            data = json.loads(_html.unescape(m.group(1)).strip())
+        except ValueError:
+            continue
+        stack = [data]
+        while stack:
+            x = stack.pop()
+            if isinstance(x, list):
+                stack.extend(x)
+            elif isinstance(x, dict):
+                if "@graph" in x:
+                    stack.extend(x["@graph"] if isinstance(x["@graph"], list) else [x["@graph"]])
+                t = x.get("@type")
+                t = " ".join(t) if isinstance(t, list) else str(t or "")
+                if re.search(r"Organization|LocalBusiness|Corporation|Store|Service|Company", t):
+                    found.append(x)
+    return found
+
+
+def extract(pages, base_url):
+    """The company data out of the texts of some pages of one website (see the module text)."""
+    f = {}
+    host = (urllib.parse.urlparse(base_url).hostname or "").removeprefix("www.")
+    for pg in pages:
+        for o in _json_ld(pg):
+            addr = o.get("address") if isinstance(o.get("address"), dict) else {}
+            street = str(addr.get("streetAddress") or "").strip()
+            mm = re.match(r"^(.*?)[\s,]+(\d+\s?[A-Za-z]?(?:[-/ ]\d+)?)$", street)
+            for k, v in {"company_name": o.get("name"), "legal_name": o.get("legalName"), "phone": o.get("telephone"), "email": o.get("email"), "vat_no": o.get("vatID"),
+                         "registration_no": re.sub(r"\D", "", str(o.get("taxID") or o.get("iso6523Code") or ""))[-8:] if re.search(r"\d{8}", str(o.get("taxID") or "")) else "",
+                         "street": mm.group(1) if mm else street, "house_number": mm.group(2) if mm else "", "postal_code": addr.get("postalCode"), "city": addr.get("addressLocality"),
+                         "country": addr.get("addressCountry") if isinstance(addr.get("addressCountry"), str) else ""}.items():
+                v = str(v or "").strip()
+                if v and k not in f:
+                    f[k] = v
+    text = "\n".join(re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", p) for p in pages)
+    plain = _html.unescape(re.sub(r"(?s)<[^>]+>", " ", text))
+    if "registration_no" not in f:
+        m = KVK_RE.search(plain)
+        if m:
+            f["registration_no"] = m.group(1)
+    if "vat_no" not in f:
+        m = VAT_RE.search(plain)
+        if m:
+            f["vat_no"] = f"NL{m.group(1)}B{m.group(2)}"
+    if "phone" not in f:
+        tel = re.search(r'(?i)href=["\']tel:([^"\']+)', text)
+        m = tel.group(1) if tel else (PHONE_RE.search(plain).group(0) if PHONE_RE.search(plain) else "")
+        if m:
+            f["phone"] = urllib.parse.unquote(m).strip()
+    if "phone" in f:
+        f["phone"] = norm_phone(f["phone"])
+    if "email" not in f:
+        mails = [x.group(0) for x in MAIL_RE.finditer(_html.unescape(text)) if not re.search(r"\.(png|jpe?g|gif|svg|webp)$", x.group(0), re.I)]
+        mails.sort(key=lambda a: (not a.lower().endswith("@" + host), len(a)))
+        if mails:
+            f["email"] = mails[0]
+    if "company_name" not in f:
+        m = re.search(r'(?is)<meta[^>]+property=["\']og:site_name["\'][^>]+content=["\']([^"\']+)', text) or re.search(r"(?is)<title[^>]*>(.*?)</title>", text)
+        if m:
+            f["company_name"] = re.split(r"\s[|–—-]\s", _html.unescape(m.group(1)).strip())[0].strip()[:120]
+    f["website"] = f"{urllib.parse.urlparse(base_url).scheme}://{urllib.parse.urlparse(base_url).hostname}"
+    return {k: v[:200] for k, v in f.items() if v}
+
+
+def scan(url):
+    """Read a website and give back the company data in it. Raises ValueError when the address cannot be read."""
+    if not re.match(r"^https?://", url):
+        url = "https://" + url
+    first = fetch(url) or (fetch(url.replace("https://", "http://", 1)) if url.startswith("https://") else None)
+    if first is None:
+        raise ValueError("Deze website kan niet worden gelezen (niet bereikbaar, of geen openbaar adres).")
+    pages, seen = [first], {url}
+    for link in _links(first, url):
+        if len(pages) >= MAX_PAGES:
+            break
+        if link in seen:
+            continue
+        seen.add(link)
+        pg = fetch(link)
+        if pg:
+            pages.append(pg)
+    return {"fields": extract(pages, url), "pages": len(pages)}

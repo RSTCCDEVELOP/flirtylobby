@@ -9605,5 +9605,9 @@
   "Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen.": "केवल किसी विशेष स्थान में खोजने के लिए नाम के बाद अल्पविराम और स्थान का नाम लगाएँ, उदाहरण के लिए RST, Maarssen।",
   "Zoeken op naam, KVK-nummer of postcode met huisnummer": "नाम, KVK नंबर, या पिन कोड और मकान नंबर से खोजें",
   "bv. Bakker, RST, Maarssen, 12345678 of 1234AB 12": "उदा. Bakker, RST, Maarssen, 12345678 या 1234AB 12",
-  "resultaten voor": "इसके लिए परिणाम"
+  "resultaten voor": "इसके लिए परिणाम",
+  "Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet.": "केवल किसी विशेष स्थान में खोजने के लिए नाम के बाद एक अल्पविराम और स्थान का नाम लिखें, उदाहरण के लिए RST, Maarssen। वेबसाइट या ईमेल पते के मामले में वेबसाइट पढ़ी जाती है: फ़ोन, ईमेल और वैट नंबर भी अपने आप भर दिए जाते हैं। फ़ोन नंबर से खोजना संभव नहीं है।",
+  "Zoeken op naam, KVK-nummer, postcode met huisnummer, website of e-mailadres": "नाम, KVK नंबर, मकान नंबर सहित पोस्टकोड, वेबसाइट या ईमेल पते से खोजें",
+  "alleen de gegevens van de website": "केवल वेबसाइट का डेटा",
+  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "जैसे Bakker, RST, Maarssen, 12345678, bakker.nl या info@bakker.nl"
 }

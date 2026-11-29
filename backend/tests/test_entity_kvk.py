@@ -131,3 +131,32 @@ def test_the_new_fields_are_saved_with_the_entity_and_are_variables(admin):
     assert v["rechtsvorm"] == "Stichting" and v["handelsnamen"] == "Eigen" and v["werkzame_personen"] == "5" and own is not None
     admin.put("/api/entity/", {"name": "Eigen BV"}, format="json")  # an older screen that does not send them does not wipe them
     assert admin.get("/api/entity/").json()["variables"]["rechtsvorm"] == "Stichting"
+
+
+def test_the_search_field_reads_a_website_or_an_email_domain(admin, monkeypatch):
+    from apps.integrations import webfind
+
+    link()
+    monkeypatch.setattr(webfind, "scan", lambda url: {"pages": 2, "fields": {"company_name": "Bakker BV", "phone": "+31 30 1234567", "email": "info@bakker.nl", "website": "https://bakker.nl", "vat_no": "NL123456789B01", "registration_no": "12345678"}})
+    monkeypatch.setattr(kvk, "_get", lambda path, params, cfg=None: {"resultaten": [{"kvkNummer": "12345678", "naam": "Bakker B.V.", "type": "hoofdvestiging"}]})
+    r = admin.post("/api/entities/kvk/search/", {"q": "info@bakker.nl"}, format="json").json()["results"]
+    assert r[0]["kvk"] == "12345678" and r[0]["web"]["phone"] == "+31 30 1234567" and r[0]["web"]["vat_no"] == "NL123456789B01"
+    monkeypatch.setattr(kvk, "_get", lambda path, params, cfg=None: {"resultaten": []})
+    r = admin.post("/api/entities/kvk/search/", {"q": "www.bakker.nl"}, format="json").json()["results"]
+    assert len(r) == 1 and r[0]["kvk"] == "" and r[0]["naam"] == "Bakker BV" and r[0]["type"] == "website"  # the data of the website alone
+    assert "gratis maildienst" in admin.post("/api/entities/kvk/search/", {"q": "piet@gmail.com"}, format="json").json()["detail"]
+    assert "telefoonnummer" in admin.post("/api/entities/kvk/search/", {"q": "+31 30 123 4567"}, format="json").json()["detail"]
+
+
+def test_webfind_reads_the_structured_data_and_the_texts_of_a_page_and_never_the_own_network(monkeypatch):
+    from apps.integrations import webfind
+
+    assert webfind.classify("info@bakker.nl") == ("email", "bakker.nl") and webfind.classify("www.bakker.nl")[0] == "site" and webfind.classify("12345678")[0] == "name" and webfind.classify("030 123 4567")[0] == "phone"
+    assert webfind.norm_phone("030-1234567") == "+31 30 1234567" and webfind.norm_phone("+31 (0)6 12345678") == "+31 6 12345678" and webfind.norm_phone("abc") == ""
+    page = ('<html><head><title>Bakker | Brood</title><script type="application/ld+json">{"@type":"LocalBusiness","name":"Bakker BV","telephone":"030 1234567","email":"info@bakker.nl",'
+            '"address":{"streetAddress":"Dorpsstraat 12","postalCode":"1234AB","addressLocality":"Utrecht","addressCountry":"NL"}}</script></head><body>KvK 12345678 - BTW NL123456789B01</body></html>')
+    f = webfind.extract([page], "https://www.bakker.nl")
+    assert f["company_name"] == "Bakker BV" and f["phone"] == "+31 30 1234567" and f["street"] == "Dorpsstraat" and f["house_number"] == "12" and f["city"] == "Utrecht"
+    assert f["registration_no"] == "12345678" and f["vat_no"] == "NL123456789B01" and f["website"] == "https://www.bakker.nl"
+    with pytest.raises(ValueError):
+        webfind.scan("http://127.0.0.1:8001/")  # the own network is never read

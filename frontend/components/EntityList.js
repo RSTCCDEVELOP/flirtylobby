@@ -180,7 +180,7 @@ export function EntityForm({ init, kinds, variables, canEdit, onClose, onSaved }
   // the KVK gave the data of a company: fill the screen (only what the KVK has; the kind only for an entity that is not the website's own)
   const fillFromKvk = (d, kind, persons) => {
     setF((x) => ({ ...x, name: d.company_name || x.name, legal_name: d.legal_name || x.legal_name, registration_no: d.registration_no || x.registration_no, street: d.street || x.street, house_number: d.house_number || x.house_number,
-      postal_code: d.postal_code || x.postal_code, city: d.city || x.city, country: d.country || x.country, website: /^https?:\/\//.test(d.website || "") ? d.website : d.website ? `https://${d.website}` : x.website,
+      postal_code: d.postal_code || x.postal_code, city: d.city || x.city, country: d.country || x.country, phone: d.phone || x.phone, email: d.email || x.email, vat_no: d.vat_no || x.vat_no, website: /^https?:\/\//.test(d.website || "") ? d.website : d.website ? `https://${d.website}` : x.website,
       legal_form: d.legal_form || x.legal_form, rsin: d.rsin || x.rsin, establishment_no: d.establishment_no || x.establishment_no, registered_on: d.registered_on || x.registered_on,
       employees: d.employees ?? x.employees, trade_names: d.trade_names?.length ? d.trade_names : x.trade_names, activities: d.activities?.length ? d.activities : x.activities, from_kvk: true,
       ...(kind && !x.own && !x.id ? { kind } : {}) }));

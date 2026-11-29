@@ -9605,5 +9605,9 @@
   "Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen.": "Yalnızca belirli bir yerde aramak için addan sonra bir virgül ve yer adı yazın, örneğin RST, Maarssen.",
   "Zoeken op naam, KVK-nummer of postcode met huisnummer": "Ada, KVK numarasına veya posta kodu ile kapı numarasına göre arayın",
   "bv. Bakker, RST, Maarssen, 12345678 of 1234AB 12": "örn. Bakker, RST, Maarssen, 12345678 veya 1234AB 12",
-  "resultaten voor": "için sonuçlar"
+  "resultaten voor": "için sonuçlar",
+  "Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet.": "Yalnızca o şehirde arama yapmak için addan sonra bir virgül ve şehir ekleyin, örneğin RST, Maarssen. Bir web sitesi veya e-posta adresi girildiğinde web sitesi okunur: telefon, e-posta ve KDV numarası da otomatik olarak doldurulur. Telefon numarasıyla arama yapılamaz.",
+  "Zoeken op naam, KVK-nummer, postcode met huisnummer, website of e-mailadres": "Ad, KVK numarası, posta kodu ve kapı numarası, web sitesi veya e-posta adresine göre arayın",
+  "alleen de gegevens van de website": "yalnızca web sitesinin bilgileri",
+  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "örn. Bakker, RST, Maarssen, 12345678, bakker.nl veya info@bakker.nl"
 }
