@@ -16,8 +16,8 @@ import ColorInput, { tokenVar } from "./ColorInput";
 import Loading from "./Loading";
 import Tabs from "./Tabs";
 
-const ATTR = { topbar: "tbar", topbar_align: "tbal", topbar_width: "tbw", topbar_icon_1: "tbi1", topbar_icon_2: "tbi2", topbar_icon_3: "tbi3" };
-const DEF = { topbar: "hide", topbar_align: "between", topbar_width: "content", topbar_icon_1: "truck", topbar_icon_2: "calendar", topbar_icon_3: "leaf" };
+const ATTR = { topbar: "tbar", topbar_align: "tbal", topbar_pos: "tbp", topbar_width: "tbw", topbar_icon_1: "tbi1", topbar_icon_2: "tbi2", topbar_icon_3: "tbi3" };
+const DEF = { topbar: "hide", topbar_align: "between", topbar_pos: "top", topbar_width: "content", topbar_icon_1: "truck", topbar_icon_2: "calendar", topbar_icon_3: "leaf" };
 
 // The edit panel of the top bar (the strip above the header): Page menu -> Top bar. It opens in the panel at the left of the editor, like Edit header, and everything follows live on the page.
 export default function TopbarEdit() {
@@ -65,6 +65,8 @@ export default function TopbarEdit() {
               <h4>{tx("Topbalk")}</h4>
               <small className="muted">{tx("Een balk boven de header met maximaal drie korte teksten, bijvoorbeeld gratis verzending of de bedenktijd. De teksten pas je aan op de pagina zelf (klik erop), per taal. De balk scrolt niet weg: hij blijft bovenaan staan.")}</small>
               <label className="hed-sw"><span className="switch"><input type="checkbox" checked={on} onChange={(e) => set("topbar", e.target.checked ? "show" : "hide")} /><span /></span><span className="hed-sw-t"><b>{tx("Topbalk tonen")}</b></span></label>
+              {fld("topbar_pos") && <div className="hed-field"><span className="hed-lbl">{tx("Positie van de topbalk")}</span>
+                <div className="hed-seg" role="group" aria-label={tx("Positie van de topbalk")}>{fld("topbar_pos").choices.map((c) => <button type="button" key={c.value} className={(theme.values.topbar_pos || "top") === c.value ? "on" : ""} aria-pressed={(theme.values.topbar_pos || "top") === c.value} onClick={() => set("topbar_pos", c.value)}>{tx(c.label)}</button>)}</div></div>}
               {sel("topbar_align", "Uitlijning")}
             </section>
           )}

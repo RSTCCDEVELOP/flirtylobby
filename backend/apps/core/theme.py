@@ -155,6 +155,7 @@ HEADER_LAYOUTS = [
     {"value": "shop", "label": "Winkel: logo links, menu in het midden, knoppen rechts", "css": ""},
 ]
 TOPBAR_ICONS = [{"value": k, "label": l, "css": ""} for k, l in [("truck", "Bezorgwagen"), ("calendar", "Kalender"), ("leaf", "Blad"), ("heart", "Hart"), ("star", "Ster"), ("shield", "Schild"), ("gift", "Cadeau"), ("none", "Geen icoon")]]
+TOPBAR_POS = [{"value": "top", "label": "Tegen de bovenkant geplakt (standaard)", "css": ""}, {"value": "header", "label": "Mee met de header", "css": ""}]
 TOPBAR_ALIGNS = [{"value": "between", "label": "Verdeeld over de breedte", "css": ""}, {"value": "center", "label": "Gecentreerd", "css": ""}]
 HEADER_STYLES = [
     {"value": "solid", "label": "Vlak met lijn eronder", "css": ""},
@@ -347,6 +348,7 @@ SCHEMA = [
         choice("header_width", "Header: breedte", "content", None, HEADER_WIDTHS),
         choice("topbar", "Topbalk boven de header", "hide", None, SHOWHIDE),
         choice("topbar_align", "Topbalk: uitlijning", "between", None, TOPBAR_ALIGNS),
+        choice("topbar_pos", "Topbalk: positie", "top", None, TOPBAR_POS),
         choice("topbar_width", "Topbalk: breedte", "content", None, HEADER_WIDTHS),
         number("topbar_h", "Topbalk: hoogte", 36, "--topbar-h", "px", 24, 80, 2),
         choice("topbar_icon_1", "Topbalk: icoon van tekst 1", "truck", None, TOPBAR_ICONS),

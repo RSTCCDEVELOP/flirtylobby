@@ -5574,3 +5574,9 @@ html[data-tbar="show"][data-hsticky="no"] .site-header { top: auto; }
 /* whatever way the header sticks (always, after some scrolling, fixed menu modes), it sticks right under the top bar */
 html[data-tbar="show"]:not([data-hsticky="no"]) .site-header, html[data-tbar="show"][data-hm]:not([data-hm="none"]) .site-header { top: var(--topbar-h, 36px) !important; }
 html[data-tbar="show"][data-pbbar="1"]:not([data-hsticky="no"]) .site-header, html[data-tbar="show"][data-pbbar="1"][data-hm]:not([data-hm="none"]) .site-header { top: calc(var(--pb-bar-h) + var(--topbar-h, 36px)) !important; }
+
+/* top bar "with the header": it behaves like the header (sticks with it, or scrolls with the page when the header does not stick) instead of being fixed against the top */
+html[data-tbp="header"] .site-topbar { position: sticky; top: 0; left: auto; right: auto; }
+html[data-pbbar="1"][data-tbp="header"] .site-topbar { top: var(--pb-bar-h); }
+html[data-tbar="show"][data-tbp="header"] .site { padding-top: 0; }
+html[data-tbp="header"][data-hsticky="no"] .site-topbar { position: relative; top: auto; }
