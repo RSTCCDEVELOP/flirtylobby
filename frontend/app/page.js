@@ -5,8 +5,6 @@
 // is strictly prohibited without prior written permission from Ronald Stolk or RSTCC.
 // website https://rstcc.net
 
-import SiteFooter from "../components/SiteFooter";
-import SiteHeader from "../components/SiteHeader";
 import { EditableImage, EditableText } from "../components/EditMode";
 import { Logo, HomePhotos } from "../components/BrandingContext";
 
@@ -27,13 +25,12 @@ export default async function Home() {
     return (
       <PageShell setup={await getPageSetup("home")}>
         <DesignFrame html={design} title="Home" pageKey="home" />
-      </PageShell>
+    </PageShell>
     );
   }
   const moved = new Set(await getMoved("home")); // what the blocks of the start page have taken over is not rendered at all
   return (
-    <div className="site">
-      <SiteHeader />
+    <PageShell setup={await getPageSetup("home")}>
       <main className="uc">
         {!moved.has("home.hero") && <Movable page="home" id="home.hero" type="image"><EditableImage id="home.hero" fallback={<Logo className="home-logo" />} /></Movable>}
         {!moved.has("home.title") && <Movable page="home" id="home.title" type="text"><EditableText id="home.title" as="h1" fallback="Onze website is in aanbouw" /></Movable>}
@@ -41,7 +38,6 @@ export default async function Home() {
         {!moved.has("home.photos") && <HomePhotos />}
         <PageBlocks pageKey="home" />
       </main>
-      <SiteFooter />
-    </div>
+    </PageShell>
   );
 }
