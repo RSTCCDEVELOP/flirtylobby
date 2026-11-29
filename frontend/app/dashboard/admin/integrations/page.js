@@ -205,7 +205,7 @@ export default function Integrations() {
 
   async function save(e) {
     e.preventDefault();
-    const { id, error: _e, models: _m, notice: _n, loadingModels: _l, tab: _t, ...body } = modal;
+    const { id, error: _e, models: _m, notice: _n, loadingModels: _l, tab: _t, testing: _g, ...body } = modal;
     try {
       const saved = await (id ? api(`/admin/integrations/${id}/`, { method: "PATCH", body }) : api("/admin/integrations/", { method: "POST", body }));
       setModal(null);
@@ -219,6 +219,31 @@ export default function Integrations() {
     } catch (err) {
       if (err.status === 404) { setModal(null); await load(); setError(tx("Deze koppeling bestaat niet meer; de lijst is ververst. Probeer het opnieuw.")); return; }
       setModal({ ...modal, error: errorText(err) });
+    }
+  }
+
+  // the Test button of the edit screen: changes that are not saved yet are saved first (the screen stays open), then the link is tested and the result shows at once
+  const WATCH = ["name", "enabled", "superadmin_only", "in_installation", "always_on", "locked", "allow_system", "allow_admin", "allow_superadmin", "allow_superplus"];
+  const dirty = !!modal && (!modal.id || (() => {
+    const o = items.find((x) => x.id === modal.id);
+    return !o || WATCH.some((k) => !!o[k] !== !!modal[k]) || JSON.stringify(o.config || {}) !== JSON.stringify(modal.config || {}) || !!modal.lock_password;
+  })());
+  async function testModal(e) {
+    const form = e.currentTarget.form;
+    if (form && !form.reportValidity()) return;
+    const { id, error: _e, models: _m, notice: _n, loadingModels: _l, tab: _t, testing: _g, ...body } = modal;
+    setModal((m) => ({ ...m, testing: true, error: "", notice: "" }));
+    try {
+      let rid = id;
+      if (dirty) {
+        const saved = await (id ? api(`/admin/integrations/${id}/`, { method: "PATCH", body }) : api("/admin/integrations/", { method: "POST", body }));
+        rid = saved.id;
+      }
+      const r = await api(`/admin/integrations/${rid}/test/`, { method: "POST" });
+      await load();
+      setModal((m) => ({ ...m, id: rid, config: r.config || m.config, lock_password: "", last_test_ok: r.last_test_ok, last_test_at: r.last_test_at, last_test_message: r.last_test_message, testing: false }));
+    } catch (err) {
+      setModal((m) => ({ ...m, testing: false, error: errorText(err) }));
     }
   }
 
@@ -485,7 +510,10 @@ export default function Integrations() {
             <p className="muted" style={{ margin: 0, fontSize: ".8rem" }}>{tx("Sleutels worden versleuteld opgeslagen en nooit meer getoond. Na het opslaan druk je op Test.")}</p>
             {modal.notice && <div className="alert ok">{modal.notice}</div>}
             {modal.error && <div className="alert">{modal.error}</div>}
+            {modal.id && modal.last_test_at !== undefined && !dirty && <div className={`int-msg ${modal.testing ? "wait" : statusOf(modal)}`} style={{ display: "flex", gap: ".5rem", alignItems: "center" }}><span className={`dot ${modal.testing ? "wait" : statusOf(modal)}`} />{modal.testing ? tx(STATUS_TEXT.wait) : modal.last_test_message || tx(STATUS_TEXT[statusOf(modal)])}</div>}
             <div className="row">
+              {L >= 2 && <button type="button" className="btn" disabled={modal.testing} data-help={tx("Test de verbinding met dit systeem. Wijzigingen die je nog niet hebt opgeslagen worden eerst opgeslagen. Het resultaat zie je direct onder in dit scherm.")} onClick={testModal}>{modal.testing ? tx("Testen…") : dirty ? tx("Opslaan en testen") : tx("Test")}</button>}
+              <span style={{ flex: 1 }} />
               <button type="button" className="btn" onClick={() => setModal(null)}>{tx("Annuleren")}</button>
               <button className="btn primary">{tx("Opslaan")}</button>
             </div>
