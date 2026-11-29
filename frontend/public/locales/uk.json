@@ -9847,5 +9847,9 @@
   "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Виберіть кілька зображень або відео одночасно й додайте їх одним кліком або перетягніть на комірку.",
   "Leeg": "Порожньо",
   "Leeg vak": "Порожня комірка",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Так виглядає фон з відступом, рамкою та затемненням. Перетягніть зображення або відео з вікна вибору на комірку."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Так виглядає фон з відступом, рамкою та затемненням. Перетягніть зображення або відео з вікна вибору на комірку.",
+  "De ruimte onder de footer, aan de onderkant van de pagina.": "Простір під футером, у нижній частині сторінки.",
+  "De ruimte van de bovenkant van de pagina tot de header (het menu).": "Простір від верхнього краю сторінки до хедера (меню).",
+  "Ruimte boven de header": "Простір над хедером",
+  "Ruimte onder de footer": "Простір під футером"
 }

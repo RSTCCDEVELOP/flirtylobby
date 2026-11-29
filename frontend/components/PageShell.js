@@ -9,15 +9,17 @@ import FloatingUser from "./FloatingUser";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 
-// The frame of a public page: header, the page and footer, as the setup of the page says (header or footer off, its own theme limited to this page).
+// The frame of a public page: header, the page and footer, as the setup of the page says (header or footer off, its own theme limited to this page, space above the header and below the footer).
 export default function PageShell({ setup, children }) {
   return (
     <div className={`site${setup?.theme ? " page-scope" : ""}`}>
       {setup?.fonts_url && <link rel="stylesheet" href={setup.fonts_url} />}
       {setup?.css && <style dangerouslySetInnerHTML={{ __html: setup.css }} />}
+      {setup?.header_space > 0 && <div className="page-space" style={{ height: setup.header_space }} aria-hidden="true" />}
       {setup?.header !== false ? <SiteHeader /> : <FloatingUser />}
       {children}
       {setup?.footer !== false && <SiteFooter />}
+      {setup?.footer_space > 0 && <div className="page-space" style={{ height: setup.footer_space }} aria-hidden="true" />}
     </div>
   );
 }

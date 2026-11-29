@@ -9847,5 +9847,9 @@
   "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Choose several pictures or videos at once and add them with one click, or drag them onto a cell.",
   "Leeg": "Empty",
   "Leeg vak": "Empty cell",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "This is what the background looks like, with the space, the border and the darkness. Drag a picture or video from the chooser onto a cell."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "This is what the background looks like, with the space, the border and the darkness. Drag a picture or video from the chooser onto a cell.",
+  "De ruimte onder de footer, aan de onderkant van de pagina.": "The space below the footer, at the bottom of the page.",
+  "De ruimte van de bovenkant van de pagina tot de header (het menu).": "The space from the top of the page to the header (the menu).",
+  "Ruimte boven de header": "Space above the header",
+  "Ruimte onder de footer": "Space below the footer"
 }

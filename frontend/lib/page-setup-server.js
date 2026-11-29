@@ -9,7 +9,7 @@ import { cachedFetch } from "./render-cache";
 
 // The setup of one page (Admin -> Pagina's -> Instellingen -> Pagina-opzet): header and footer on or off and its own theme. What the page does not set follows the theme in use.
 export async function getPageSetup(key) {
-  const fallback = { header: true, footer: true, theme: null, css: "", fonts_url: "" };
+  const fallback = { header: true, footer: true, theme: null, css: "", fonts_url: "", header_space: 0, footer_space: 0 };
   try {
     const base = process.env.API_URL_INTERNAL || "http://localhost:8000";
     const res = await cachedFetch(`${base}/api/pages/setup/${encodeURIComponent(key)}/`);

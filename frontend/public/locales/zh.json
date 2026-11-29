@@ -9847,5 +9847,9 @@
   "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "一次选择多张图片或视频,点击一下即可全部添加,或将它们拖到某个区块上。",
   "Leeg": "空",
   "Leeg vak": "空区块",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "背景效果如下,包含间距、边框和暗度。将图片或视频从选择窗口拖到某个区块上。"
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "背景效果如下,包含间距、边框和暗度。将图片或视频从选择窗口拖到某个区块上。",
+  "De ruimte onder de footer, aan de onderkant van de pagina.": "页脚下方、页面底部的空白。",
+  "De ruimte van de bovenkant van de pagina tot de header (het menu).": "从页面顶部到页眉(菜单)之间的空白。",
+  "Ruimte boven de header": "页眉上方的空白",
+  "Ruimte onder de footer": "页脚下方的空白"
 }

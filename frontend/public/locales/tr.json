@@ -9847,5 +9847,9 @@
   "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Birden fazla görsel veya videoyu aynı anda seçin ve tek tıkla ekleyin ya da bir alanın üzerine sürükleyin.",
   "Leeg": "Boş",
   "Leeg vak": "Boş alan",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Arka plan boşluk, kenarlık ve koyuluk ile böyle görünür. Seçim penceresinden bir görseli veya videoyu bir alanın üzerine sürükleyin."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Arka plan boşluk, kenarlık ve koyuluk ile böyle görünür. Seçim penceresinden bir görseli veya videoyu bir alanın üzerine sürükleyin.",
+  "De ruimte onder de footer, aan de onderkant van de pagina.": "Sayfanın alt kısmında, alt bilginin (footer) altındaki boşluk.",
+  "De ruimte van de bovenkant van de pagina tot de header (het menu).": "Sayfanın üst kenarı ile üst bilgi (menü) arasındaki boşluk.",
+  "Ruimte boven de header": "Üst bilginin (header) üstündeki boşluk",
+  "Ruimte onder de footer": "Alt bilginin (footer) altındaki boşluk"
 }

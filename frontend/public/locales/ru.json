@@ -9847,5 +9847,9 @@
   "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Выберите сразу несколько изображений или видео и добавьте их одним щелчком либо перетащите на ячейку.",
   "Leeg": "Пусто",
   "Leeg vak": "Пустая ячейка",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Так выглядит фон с учётом пространства, границы и затемнения. Перетащите изображение или видео из окна выбора на ячейку."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Так выглядит фон с учётом пространства, границы и затемнения. Перетащите изображение или видео из окна выбора на ячейку.",
+  "De ruimte onder de footer, aan de onderkant van de pagina.": "Пространство под футером, в нижней части страницы.",
+  "De ruimte van de bovenkant van de pagina tot de header (het menu).": "Пространство от верхнего края страницы до хедера (меню).",
+  "Ruimte boven de header": "Пространство над хедером",
+  "Ruimte onder de footer": "Пространство под футером"
 }

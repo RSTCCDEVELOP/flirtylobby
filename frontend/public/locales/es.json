@@ -9847,5 +9847,9 @@
   "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Elige varias imágenes o vídeos a la vez y añádelos con un solo clic, o arrástralos a una casilla.",
   "Leeg": "Vacía",
   "Leeg vak": "Casilla vacía",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Así se ve el fondo, con el espacio, el borde y la oscuridad. Arrastra una imagen o un vídeo desde la ventana de selección a una casilla."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Así se ve el fondo, con el espacio, el borde y la oscuridad. Arrastra una imagen o un vídeo desde la ventana de selección a una casilla.",
+  "De ruimte onder de footer, aan de onderkant van de pagina.": "El espacio debajo del pie de página, en la parte inferior de la página.",
+  "De ruimte van de bovenkant van de pagina tot de header (het menu).": "El espacio desde la parte superior de la página hasta el encabezado (el menú).",
+  "Ruimte boven de header": "Espacio sobre el encabezado",
+  "Ruimte onder de footer": "Espacio debajo del pie de página"
 }

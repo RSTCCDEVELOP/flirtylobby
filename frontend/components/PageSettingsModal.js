@@ -59,7 +59,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
   const [imp, setImp] = useState(null); // did this page come from Website ontwerpen? (then it has a tab Import)
   useEffect(() => { api(`/siteimport/page/${page.key}/`).then((i) => setImp(i?.imported ? i : null)).catch(() => {}); }, [page.key]);
   const [form, setForm] = useState({ slugs: { ...(page.slugs || {}) }, title: { ...page.title }, audience: page.audience, new_tab: !!page.new_tab, url: page.url || "" });
-  const [setup, setSetup] = useState({ theme: page.setup?.theme || "", header: page.setup?.header || "", footer: page.setup?.footer || "" }); // this page only: its own theme, header and footer
+  const [setup, setSetup] = useState({ theme: page.setup?.theme || "", header: page.setup?.header || "", footer: page.setup?.footer || "", header_space: page.setup?.header_space || 0, footer_space: page.setup?.footer_space || 0 }); // this page only: its own theme, header and footer
   const [themes, setThemes] = useState([]);
   const [defaults, setDefaults] = useState({ page_header: "show", page_footer: "show" });
   const [mo, setMo] = useState({ devices: { desktop: page.devices?.desktop !== false, tablet: page.devices?.tablet !== false, mobile: page.devices?.mobile !== false }, cta: !!page.cta, label_link: !!page.label_link }); // the item in the header menu
@@ -258,6 +258,18 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
                   </select>
                 </label>
               </div>
+              <section className="pgs-card">
+                <label className="pgs-slide">
+                  <span className="pgs-slide-top"><span>{tx("Ruimte boven de header")}</span><strong>{setup.header_space || 0} px</strong></span>
+                  <input type="range" min={0} max={200} step={4} value={setup.header_space || 0} onChange={(e) => setSetup({ ...setup, header_space: Number(e.target.value) })} />
+                  <small className="muted">{tx("De ruimte van de bovenkant van de pagina tot de header (het menu).")}</small>
+                </label>
+                <label className="pgs-slide">
+                  <span className="pgs-slide-top"><span>{tx("Ruimte onder de footer")}</span><strong>{setup.footer_space || 0} px</strong></span>
+                  <input type="range" min={0} max={200} step={4} value={setup.footer_space || 0} onChange={(e) => setSetup({ ...setup, footer_space: Number(e.target.value) })} />
+                  <small className="muted">{tx("De ruimte onder de footer, aan de onderkant van de pagina.")}</small>
+                </label>
+              </section>
               <small className="muted">{tx("Het thema van de pagina bepaalt de kleuren, lettertypen en vormen. De indeling van de header en de footer volgt het thema van de website.")}</small>
             </>
           )}

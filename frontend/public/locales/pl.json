@@ -9847,5 +9847,9 @@
   "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Wybierz kilka obrazów lub wideo naraz i dodaj je jednym kliknięciem albo przeciągnij je na pole.",
   "Leeg": "Puste",
   "Leeg vak": "Puste pole",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Tak wygląda tło wraz z odstępem, obramowaniem i przyciemnieniem. Przeciągnij obraz lub wideo z okna wyboru na pole."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Tak wygląda tło wraz z odstępem, obramowaniem i przyciemnieniem. Przeciągnij obraz lub wideo z okna wyboru na pole.",
+  "De ruimte onder de footer, aan de onderkant van de pagina.": "Odstęp pod stopką, na dole strony.",
+  "De ruimte van de bovenkant van de pagina tot de header (het menu).": "Odstęp od góry strony do nagłówka (menu).",
+  "Ruimte boven de header": "Odstęp nad nagłówkiem",
+  "Ruimte onder de footer": "Odstęp pod stopką"
 }

@@ -9847,5 +9847,9 @@
   "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Choisissez plusieurs images ou vidéos à la fois et ajoutez-les en un clic, ou faites-les glisser sur une zone.",
   "Leeg": "Vide",
   "Leeg vak": "Zone vide",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Voici l'aperçu de l'arrière-plan, avec l'espace, la bordure et l'assombrissement. Faites glisser une image ou une vidéo de la fenêtre de sélection sur une zone."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Voici l'aperçu de l'arrière-plan, avec l'espace, la bordure et l'assombrissement. Faites glisser une image ou une vidéo de la fenêtre de sélection sur une zone.",
+  "De ruimte onder de footer, aan de onderkant van de pagina.": "L'espace sous le pied de page, en bas de la page.",
+  "De ruimte van de bovenkant van de pagina tot de header (het menu).": "L'espace entre le haut de la page et l'en-tête (le menu).",
+  "Ruimte boven de header": "Espace au-dessus de l'en-tête",
+  "Ruimte onder de footer": "Espace sous le pied de page"
 }

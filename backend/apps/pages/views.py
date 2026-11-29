@@ -317,7 +317,14 @@ def page(request, pk):
         key = str(raw.get("theme") or "")
         if key and not themepacks.manifest_of(key):
             return bad("Dit thema bestaat niet.")
-        p.setup = {k: v for k, v in {"theme": key, "header": raw.get("header") if raw.get("header") in ("show", "hide") else "", "footer": raw.get("footer") if raw.get("footer") in ("show", "hide") else ""}.items() if v}
+        def space(v):  # the space above the header / below the footer: whole pixels, 0-300
+            try:
+                return int(min(max(float(v or 0), 0), 300))
+            except (TypeError, ValueError):
+                return 0
+
+        p.setup = {k: v for k, v in {"theme": key, "header": raw.get("header") if raw.get("header") in ("show", "hide") else "", "footer": raw.get("footer") if raw.get("footer") in ("show", "hide") else "",
+                                     "header_space": space(raw.get("header_space")), "footer_space": space(raw.get("footer_space"))}.items() if v}
     if "cta" in d:
         p.cta = bool(d["cta"])
     if "label_link" in d:
@@ -502,7 +509,7 @@ def page_setup(request, key):
     active = theme.merged(SiteSettings.load().theme if modules.enabled("theme") else {})
     chosen = themepacks.manifest_of(setup.get("theme") or "") if setup.get("theme") else None
     values = theme.merged(chosen["values"]) if chosen else active
-    out = {"header": (setup.get("header") or values.get("page_header") or "show") != "hide", "footer": (setup.get("footer") or values.get("page_footer") or "show") != "hide", "theme": None, "css": "", "fonts_url": ""}
+    out = {"header": (setup.get("header") or values.get("page_header") or "show") != "hide", "footer": (setup.get("footer") or values.get("page_footer") or "show") != "hide", "theme": None, "css": "", "fonts_url": "", "header_space": int(setup.get("header_space") or 0), "footer_space": int(setup.get("footer_space") or 0)}  # (the space above the header and below the footer, pixels)
     if chosen and modules.enabled("theme"):
         payload = _theme_payload(values)
         css = payload["css"].replace('html:root,html:root[data-theme="light"]', ".page-scope").replace('html:root[data-theme="dark"]', 'html[data-theme="dark"] .page-scope').replace("html:root", ".page-scope")

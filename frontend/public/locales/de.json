@@ -9847,5 +9847,9 @@
   "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Wähle mehrere Bilder oder Videos gleichzeitig aus und füge sie mit einem Klick hinzu oder ziehe sie auf ein Feld.",
   "Leeg": "Leer",
   "Leeg vak": "Leeres Feld",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "So sieht der Hintergrund aus, mit Abstand, Rand und Abdunkelung. Ziehe ein Bild oder Video aus dem Auswahlfenster auf ein Feld."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "So sieht der Hintergrund aus, mit Abstand, Rand und Abdunkelung. Ziehe ein Bild oder Video aus dem Auswahlfenster auf ein Feld.",
+  "De ruimte onder de footer, aan de onderkant van de pagina.": "Der Abstand unter der Fußzeile, am unteren Rand der Seite.",
+  "De ruimte van de bovenkant van de pagina tot de header (het menu).": "Der Abstand vom oberen Seitenrand bis zur Kopfzeile (dem Menü).",
+  "Ruimte boven de header": "Abstand über der Kopfzeile",
+  "Ruimte onder de footer": "Abstand unter der Fußzeile"
 }

@@ -170,3 +170,20 @@ def test_a_place_without_a_picture_stays_empty_and_a_grid_can_have_one_picture(e
     backup._apply(rows, None)
     back = Page.objects.get(key="bgpage").background
     assert back["items"][1] is None and back["items"][2]["media"] == vid.id and back["cells"] == 4
+
+
+def test_space_above_the_header_and_below_the_footer_of_a_page(ed):
+    from apps.pages import service
+
+    service.ensure_defaults()
+    home = Page.objects.get(key="home")
+    r = ed.patch(f"/api/pages/{home.pk}/", {"setup": {"theme": "", "header_space": 40, "footer_space": 999}}, format="json")
+    assert r.status_code == 200, r.content
+    home.refresh_from_db()
+    assert home.setup == {"header_space": 40, "footer_space": 300}  # (cut back to 300; empty things are left out)
+    pub = APIClient().get("/api/pages/setup/home/").json()
+    assert pub["header_space"] == 40 and pub["footer_space"] == 300 and pub["header"] is True
+    ed.patch(f"/api/pages/{home.pk}/", {"setup": {"header_space": -5, "footer_space": "x"}}, format="json")
+    home.refresh_from_db()
+    assert home.setup == {}
+    assert APIClient().get("/api/pages/setup/home/").json()["header_space"] == 0
