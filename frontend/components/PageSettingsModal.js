@@ -137,7 +137,11 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
   // in the panel of the editor: a changed page setting is saved by itself (the background after a moment) and by the Opslaan of the panel, so nothing is lost
   const dirty = useRef(false);
   const mounted = useRef(false);
-  const bgKey = JSON.stringify([bg.items.map((i) => (i ? [i.type, i.media] : null)), bg.cells, bg.overlay, bg.gap, bg.padding, bg.border_width, bg.border_color]);
+  // live: the sliders of the space above the header and below the footer show their result on the page at once (the page listens to "page-space"); closing without saving puts the saved values back
+  const spaceSaved = useRef({ header: page.setup?.header_space || 0, footer: page.setup?.footer_space || 0 });
+  useEffect(() => { window.dispatchEvent(new CustomEvent("page-space", { detail: { header: setup.header_space || 0, footer: setup.footer_space || 0 } })); }, [setup.header_space, setup.footer_space]);
+  useEffect(() => () => { if (!docked) window.dispatchEvent(new CustomEvent("page-space", { detail: spaceSaved.current })); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const bgKey = JSON.stringify([bg.items.map((i) => (i ? [i.type, i.media] : null)), bg.cells, bg.overlay, bg.gap, bg.padding, bg.border_width, bg.border_color, setup.header_space, setup.footer_space]);  // (the space above the header and below the footer is saved by itself too)
   useEffect(() => {
     if (!mounted.current) { mounted.current = true; return undefined; }
     if (!docked) return undefined;
@@ -166,6 +170,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
       if (page.kind === "link") body.url = form.url;
       if (page.has_slugs) body.slugs = Object.fromEntries(langs.map((l) => [l.code, form.slugs?.[l.code] || ""])); // only the languages that are on are shown; the others get an address by themselves
       await api(`/pages/${page.id}/`, { method: "PATCH", body });
+      spaceSaved.current = { header: setup.header_space || 0, footer: setup.footer_space || 0 };
       if (canSeo && hasPath && !seoNote) {
         const start = JSON.parse(seoStart);
         for (const l of langs) {
