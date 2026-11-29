@@ -44,6 +44,9 @@ def _get(path, params, cfg=None):
     url = f"{BASES[cfg['omgeving']]}{path}" + ("?" + urllib.parse.urlencode({k: v for k, v in params.items() if v not in (None, "", [])}, doseq=True) if params else "")
     req = urllib.request.Request(url, headers={"apikey": cfg["api_key"], "Accept": "application/json", "User-Agent": "easy2edit"})
     try:
+        from . import apicost
+
+        apicost.track("kvk", "GET")
         with urllib.request.urlopen(req, timeout=TIMEOUT) as res:
             return json.loads(res.read(2_000_000).decode("utf-8", "ignore") or "{}")
     except urllib.error.HTTPError as e:

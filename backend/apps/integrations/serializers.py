@@ -12,6 +12,7 @@ from rest_framework import serializers
 from . import lock, providers
 from .models import Integration
 
+COST_FIELDS = ["cost_enabled", "cost_get_eur", "cost_post_eur", "cost_get_tokens", "cost_post_tokens", "off_when_empty", "mail_when_off"]  # only a superadmin+ sees and changes these
 MASK = "••••"
 REMOVE = "__remove__"  # sent by the form to clear a stored secret (an empty field means "unchanged")
 
@@ -26,9 +27,9 @@ class IntegrationSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Integration
-        fields = ["id", "name", "slug", "provider", "provider_label", "enabled", "superadmin_only", "in_installation", "always_on", "locked", "lock_password", "allow_system", "allow_admin", "allow_superadmin", "allow_superplus", "config",
+        fields = ["id", "name", "slug", "provider", "provider_label", "enabled", "superadmin_only", "in_installation", "always_on", "locked", "lock_password", "allow_system", "allow_admin", "allow_superadmin", "allow_superplus", *COST_FIELDS, "off_reason", "config",
                   "last_test_ok", "last_test_at", "last_test_message"]
-        read_only_fields = ["last_test_ok", "last_test_at", "last_test_message"]
+        read_only_fields = ["last_test_ok", "last_test_at", "last_test_message", "off_reason"]
         extra_kwargs = {"lock_password": {"write_only": True, "required": False, "allow_blank": True}}
 
     def validate_superadmin_only(self, value):
@@ -57,6 +58,32 @@ class IntegrationSerializer(serializers.ModelSerializer):
 
     def validate_allow_superplus(self, v):
         return self._only_staff("allow_superplus", v)
+
+    def _plus_only(self, name, value):
+        if not self._is_plus():
+            return getattr(self.instance, name) if self.instance is not None else Integration._meta.get_field(name).get_default()
+        return value
+
+    def validate_cost_enabled(self, v):
+        return self._plus_only("cost_enabled", v)
+
+    def validate_cost_get_eur(self, v):
+        return self._plus_only("cost_get_eur", v)
+
+    def validate_cost_post_eur(self, v):
+        return self._plus_only("cost_post_eur", v)
+
+    def validate_cost_get_tokens(self, v):
+        return self._plus_only("cost_get_tokens", v)
+
+    def validate_cost_post_tokens(self, v):
+        return self._plus_only("cost_post_tokens", v)
+
+    def validate_off_when_empty(self, v):
+        return self._plus_only("off_when_empty", v)
+
+    def validate_mail_when_off(self, v):
+        return self._plus_only("mail_when_off", v)
 
     def validate_in_installation(self, value):
         """Only a superadmin may say that a link goes with every installation."""
@@ -119,6 +146,17 @@ class IntegrationSerializer(serializers.ModelSerializer):
         if obj.locked and not data["unlocked"]:  # a closed card: nothing of the link is shown until it is opened with its password
             return {k: data[k] for k in ("id", "name", "slug", "provider", "provider_label", "enabled", "superadmin_only", "in_installation", "always_on", "locked", "unlocked")} | {
                 "config": {}, "last_test_ok": data.get("last_test_ok"), "last_test_at": None, "last_test_message": ""}
+        if self._is_plus() and req is not None:
+            from . import apicost
+
+            data["usage"] = apicost.usage(obj)
+            try:
+                data["token_value_eur"] = str(apicost.eur_per_million())
+            except Exception:  # noqa: BLE001
+                data["token_value_eur"] = "0"
+        else:
+            for k in COST_FIELDS + ["off_reason"]:
+                data.pop(k, None)
         spec = providers.PROVIDERS.get(obj.provider)
         stored = obj.config
         # Secrets never leave the server: only a masked hint
@@ -162,6 +200,8 @@ class IntegrationSerializer(serializers.ModelSerializer):
         self._lock(validated, instance)
         for k, v in validated.items():
             setattr(instance, k, v)
+        if validated.get("enabled") and not Integration.objects.get(pk=instance.pk).enabled:  # switched on again (by a person): the mail about the credit may be sent again, the reason is gone
+            instance.credit_mailed, instance.off_reason = False, ""
         if config is not None:
             merged = self._merge(instance.provider, instance.config, config)
             if instance.provider == "s3" and (merged.get("encryption_key") or "") != (instance.config.get("encryption_key") or ""):

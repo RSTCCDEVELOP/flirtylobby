@@ -14,7 +14,7 @@ import PhoneInput from "../../../../components/PhoneInput";
 import { useAuth } from "../../../../components/AuthContext";
 import { lvl } from "../../../../lib/perms";
 import Collapsible from "../../../../components/Collapsible";
-import { IconKey, IconLock, IconSettings, IconShield } from "../../../../components/Icons";
+import { IconCard, IconKey, IconLock, IconSettings, IconShield } from "../../../../components/Icons";
 import Tabs from "../../../../components/Tabs";
 import CodeInput from "../../../../components/CodeInput";
 import { api, errorText } from "../../../../lib/api";
@@ -223,10 +223,10 @@ export default function Integrations() {
   }
 
   // the Test button of the edit screen: changes that are not saved yet are saved first (the screen stays open), then the link is tested and the result shows at once
-  const WATCH = ["name", "enabled", "superadmin_only", "in_installation", "always_on", "locked", "allow_system", "allow_admin", "allow_superadmin", "allow_superplus"];
+  const WATCH = ["name", "enabled", "superadmin_only", "in_installation", "always_on", "locked", "allow_system", "allow_admin", "allow_superadmin", "allow_superplus", "cost_enabled", "off_when_empty"];
   const dirty = !!modal && (!modal.id || (() => {
     const o = items.find((x) => x.id === modal.id);
-    return !o || WATCH.some((k) => !!o[k] !== !!modal[k]) || JSON.stringify(o.config || {}) !== JSON.stringify(modal.config || {}) || !!modal.lock_password;
+    return !o || WATCH.some((k) => !!o[k] !== !!modal[k]) || (user?.is_superadmin_plus && ["cost_get_eur", "cost_post_eur", "cost_get_tokens", "cost_post_tokens"].some((k) => Number(o[k] || 0) !== Number(modal[k] || 0))) || JSON.stringify(o.config || {}) !== JSON.stringify(modal.config || {}) || !!modal.lock_password;
   })());
   async function testModal(e) {
     const form = e.currentTarget.form;
@@ -247,9 +247,18 @@ export default function Integrations() {
     }
   }
 
+  // Kosten (superadmin+): the purchase price per request in euros -> tokens, and the credit in tokens
+  async function calcTokens() {
+    setModal((m) => ({ ...m, calc: true, error: "" }));
+    try {
+      const r = await api(`/admin/integrations/${modal.id}/cost-tokens/`, { method: "POST", body: { get_eur: modal.cost_get_eur || "0", post_eur: modal.cost_post_eur || "0" } });
+      setModal((m) => ({ ...m, calc: false, cost_get_tokens: r.get_tokens ?? 0, cost_post_tokens: r.post_tokens ?? 0, token_value_eur: r.eur_per_million }));
+    } catch (err) { setModal((m) => ({ ...m, calc: false, error: errorText(err) })); }
+  }
+
   const fields = modal && spec(modal.provider)?.fields;
   const tabbed = true;  // every link has tabs: general, settings and access
-  const itab = ["fields", "access"].includes(modal?.tab) ? modal.tab : "general";
+  const itab = ["fields", "access", ...(user?.is_superadmin_plus ? ["cost"] : [])].includes(modal?.tab) ? modal.tab : "general";
 
   return (
     <>
@@ -306,6 +315,7 @@ export default function Integrations() {
                 })()}
                 {(i.provider === "spryng" || i.provider === "seven") && <span className="api-model" title={tx("Waarvoor deze koppeling gebruikt mag worden")}>{tx("Gebruik")}: <strong>{i.config?.usage === "messages" ? tx("verificatie en berichten") : tx("alleen verificatiecodes")}</strong></span>}
                 <span className={`int-msg ${st}`}>{st === "wait" ? tx(STATUS_TEXT.wait) : i.last_test_message || tx(STATUS_TEXT[st])}</span>
+                {user?.is_superadmin_plus && i.off_reason && !i.enabled && <span className="int-msg fail">{i.off_reason}</span>}
                 </>)}
               </div>
               <div className="api-actions">
@@ -432,7 +442,7 @@ export default function Integrations() {
         <div className="overlay" onClick={() => setModal(null)}>
           <form className="card modal form int-modal" onClick={(e) => e.stopPropagation()} onSubmit={save} onInvalidCapture={(e) => { const t = e.target.closest?.("[data-tab]")?.dataset.tab; if (tabbed && t && t !== itab) setModal((m) => ({ ...m, tab: t })); }}>
             <h2>{modal.id ? tx("Koppeling wijzigen") : tx("Nieuwe koppeling")}</h2>
-            {tabbed && <Tabs value={itab} onChange={(k) => setModal({ ...modal, tab: k })} tabs={[["general", "Algemeen", <IconSettings key="g" />], ["fields", "Instellingen", <IconKey key="k" />], ["access", "Toegang", <IconShield key="a" />]]} />}
+            {tabbed && <Tabs value={itab} onChange={(k) => setModal({ ...modal, tab: k })} tabs={[["general", "Algemeen", <IconSettings key="g" />], ["fields", "Instellingen", <IconKey key="k" />], ["access", "Toegang", <IconShield key="a" />], ...(user?.is_superadmin_plus ? [["cost", "Kosten", <IconCard key="c" />]] : [])]} />}
             <div className="int-tab" data-tab="general" style={itab !== "general" ? { display: "none" } : undefined}>
               <div className="int-head">
                 <span className="int-ico" aria-hidden="true">{(spec(modal.provider)?.label || "?").trim()[0]}</span>
@@ -510,6 +520,38 @@ export default function Integrations() {
               </div>
               {!user?.is_staff && <p className="muted" style={{ margin: 0 }}>{tx("Alleen een superadmin kan dit wijzigen.")}</p>}
             </div>
+            {user?.is_superadmin_plus && (
+              <div className="int-tab" data-tab="cost" style={itab !== "cost" ? { display: "none" } : undefined}>
+                <p className="int-note">{tx("Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.")}</p>
+                <label className="check sec-toggle int-opt" data-help={tx("Tel elke request van deze API mee: de kosten in tokens komen in het gebruik en gaan van het tegoed af.")}>
+                  <span className="switch"><input type="checkbox" checked={!!modal.cost_enabled} onChange={(e) => setModal({ ...modal, cost_enabled: e.target.checked })} /><span /></span>
+                  <span>{tx("Kosten bijhouden")}<small className="muted" style={{ display: "block" }}>{tx("Uit = de requests worden niet geteld en er gaat niets van het tegoed af.")}</small></span>
+                </label>
+                <div className="int-two">
+                  <label>{tx("Inkoopprijs per GET-request (€)")}<input type="number" min="0" step="0.0001" value={modal.cost_get_eur ?? ""} onChange={(e) => setModal({ ...modal, cost_get_eur: e.target.value })} /></label>
+                  <label>{tx("Inkoopprijs per POST-request (€)")}<input type="number" min="0" step="0.0001" value={modal.cost_post_eur ?? ""} onChange={(e) => setModal({ ...modal, cost_post_eur: e.target.value })} /></label>
+                  <label>{tx("Tokens per GET-request")}<input type="number" min="0" step="1" value={modal.cost_get_tokens ?? ""} onChange={(e) => setModal({ ...modal, cost_get_tokens: e.target.value })} /></label>
+                  <label>{tx("Tokens per POST-request")}<input type="number" min="0" step="1" value={modal.cost_post_tokens ?? ""} onChange={(e) => setModal({ ...modal, cost_post_tokens: e.target.value })} /></label>
+                </div>
+                <div style={{ display: "flex", gap: ".7rem", alignItems: "center", flexWrap: "wrap" }}>
+                  <button type="button" className="btn" disabled={modal.calc || !modal.id} data-help={tx("Rekent de inkoopprijs per GET- en POST-request om naar tokens, tegen de waarde van een AI-token.")} onClick={calcTokens}>{modal.calc ? tx("Bezig…") : tx("AI-tokens berekenen")}</button>
+                  <small className="muted">{modal.id ? (modal.token_value_eur && Number(modal.token_value_eur) > 0 ? `${tx("1 miljoen tokens is")} € ${modal.token_value_eur}` : "") : tx("Sla de koppeling eerst op om te kunnen berekenen.")}</small>
+                </div>
+                <p className="int-hint">{tx("Het tegoed loopt via het centrale tokensysteem (Dashboard → AI): de tokens van elke request komen in het AI-gebruik en gaan af van het tegoed van wie de API gebruikt.")}</p>
+                <div className="int-opts">
+                  <label className="check sec-toggle int-opt" data-help={tx("Zet de API uit zodra het tegoed op is, of als de aanbieder zegt dat er geen tegoed meer is.")}>
+                    <span className="switch"><input type="checkbox" checked={!!modal.off_when_empty} onChange={(e) => setModal({ ...modal, off_when_empty: e.target.checked })} /><span /></span>
+                    <span>{tx("Uitzetten als er geen tegoed meer is")}<small className="muted" style={{ display: "block" }}>{tx("Geldt niet voor een koppeling die altijd aan moet staan.")}</small></span>
+                  </label>
+                  <label className="check sec-toggle int-opt" data-help={tx("Stuurt één e-mail naar de superadmin+ gebruikers als de API door een tegoedtekort wordt uitgezet. Pas na bijvullen of opnieuw aanzetten volgt weer een e-mail.")}>
+                    <span className="switch"><input type="checkbox" checked={modal.mail_when_off !== false} onChange={(e) => setModal({ ...modal, mail_when_off: e.target.checked })} /><span /></span>
+                    <span>{tx("E-mail de superadmin+ als hij door tegoedtekort is uitgezet")}<small className="muted" style={{ display: "block" }}>{tx("Eén keer, niet bij elke test.")}</small></span>
+                  </label>
+                </div>
+                {modal.off_reason && <div className="alert">{tx("Door het systeem uitgezet:")} {modal.off_reason}</div>}
+                {modal.usage && <div className="int-status"><span>{tx("Laatste 30 dagen")}: {modal.usage.requests} {tx("requests")} ({modal.usage.get} GET, {modal.usage.post} POST) · {Number(modal.usage.tokens).toLocaleString()} {tx("tokens")} · € {modal.usage.eur}</span></div>}
+              </div>
+            )}
             {modal.notice && <div className="alert ok">{modal.notice}</div>}
             {modal.error && <div className="alert">{modal.error}</div>}
             {modal.id && modal.last_test_at !== undefined && !dirty && <div className={`int-status ${modal.testing ? "wait" : statusOf(modal)}`}><span className={`dot ${modal.testing ? "wait" : statusOf(modal)}`} /><span>{modal.testing ? tx(STATUS_TEXT.wait) : modal.last_test_message || tx(STATUS_TEXT[statusOf(modal)])}</span></div>}

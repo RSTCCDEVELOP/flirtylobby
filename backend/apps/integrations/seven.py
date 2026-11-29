@@ -51,6 +51,9 @@ def _call(c, method, path, fields=None):
     req = urllib.request.Request(BASE + path, method=method, data=urllib.parse.urlencode(fields).encode() if fields is not None else None,
                                  headers={"X-Api-Key": key, "SentWith": "easy2edit", "Accept": "application/json", "User-Agent": "easy2edit"})
     try:
+        from . import apicost
+
+        apicost.track("seven", method)
         with urllib.request.urlopen(req, timeout=TIMEOUT) as res:
             raw = res.read().decode("utf-8", "replace").strip()
     except urllib.error.HTTPError as e:

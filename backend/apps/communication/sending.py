@@ -29,6 +29,9 @@ def post_json(url, headers, payload):
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST",
                                  headers={"Content-Type": "application/json", "Accept": "application/json", **headers})
     try:
+        from apps.integrations import apicost
+
+        apicost.track("postmark" if "postmarkapp.com" in url else "bird" if "bird.com" in url else "", "POST")
         with urllib.request.urlopen(req, timeout=10):
             return
     except urllib.error.HTTPError as e:

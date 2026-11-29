@@ -62,6 +62,9 @@ def _call(c, method, path, payload=None):
     req = urllib.request.Request(BASE + path, method=method, data=json.dumps(payload).encode() if payload is not None else None,
                                  headers={"X-API-Key": key, "accountReference": ref, "Accept": "application/json", "Content-Type": "application/json", "User-Agent": "easy2edit"})
     try:
+        from . import apicost
+
+        apicost.track("spryng", method)
         with urllib.request.urlopen(req, timeout=TIMEOUT) as res:
             raw = res.read()
             return json.loads(raw) if raw else {}

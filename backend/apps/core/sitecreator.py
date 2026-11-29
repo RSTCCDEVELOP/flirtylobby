@@ -2606,6 +2606,9 @@ def search_unsplash(query, skip=(), video=False):
     url = "https://api.unsplash.com/search/photos?" + urllib.parse.urlencode({"query": " ".join(words), "per_page": 15, "orientation": "landscape"})
     try:
         req = urllib.request.Request(url, headers={"Authorization": "Client-ID " + key, "Accept-Version": "v1", "User-Agent": "easy2edit"})
+        from apps.integrations import apicost
+
+        apicost.track("unsplash", "GET")
         with urllib.request.urlopen(req, timeout=20) as r:
             data = json.loads(r.read(3_000_000).decode("utf-8", "ignore"))
     except Exception:  # noqa: BLE001
@@ -2641,6 +2644,9 @@ def search_pexels(query, skip=(), video=False):
     url = f"https://api.pexels.com/{'videos' if video else 'v1'}/search?" + urllib.parse.urlencode({"query": " ".join(words), "per_page": 15, "orientation": "landscape"})
     try:
         req = urllib.request.Request(url, headers={"Authorization": key, "User-Agent": "easy2edit"})
+        from apps.integrations import apicost
+
+        apicost.track("pexels", "GET")
         with urllib.request.urlopen(req, timeout=20) as r:
             data = json.loads(r.read(3_000_000).decode("utf-8", "ignore"))
     except Exception:  # noqa: BLE001

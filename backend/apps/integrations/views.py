@@ -104,7 +104,26 @@ class IntegrationViewSet(viewsets.ModelViewSet):
         obj.last_test_ok, obj.last_test_message, obj.last_test_at = ok, message[:300], timezone.now()
         obj.save(update_fields=["last_test_ok", "last_test_message", "last_test_at"])
         logger.info("Integration test %s: %s", obj.slug, "ok" if ok else "failed")
+        from . import apicost
+
+        if apicost.after_test(obj, ok, message):  # the provider has no balance left: the link is off now (and the superadmin+ users got one e-mail)
+            obj.refresh_from_db()
         return Response(self.get_serializer(obj).data)
+
+    @action(detail=True, methods=["post"], url_path="cost-tokens")
+    def cost_tokens(self, request, pk=None):
+        """Superadmin+: euros -> tokens at the value of an AI token. {get_eur, post_eur} -> {get_tokens, post_tokens, eur_per_million}."""
+        from . import apicost
+
+        if not getattr(request.user, "is_superplus", False):
+            return Response({"detail": "Alleen voor een superadmin+."}, status=403)
+        self.get_object()
+        d = request.data
+        try:
+            out = {k.replace("_eur", "_tokens"): apicost.tokens_for(d.get(k)) for k in ("get_eur", "post_eur") if d.get(k) not in (None, "")}
+        except (ValueError, ArithmeticError) as e:
+            return Response({"detail": str(e) if isinstance(e, ValueError) else "Dit bedrag is ongeldig."}, status=400)
+        return Response({**out, "eur_per_million": str(apicost.eur_per_million())})
 
     # ── the SMS screens: send a test code to a phone and enter it (the same steps as a verification), for the SMS links ──
     SMS_SALT = "integration-sms-test"

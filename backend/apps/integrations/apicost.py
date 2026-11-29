@@ -1,0 +1,128 @@
+# Copyright & Ownership Notice
+# easy2Edit is the exclusive legal property of RST Coaching & Consultancy B.V. (RSTCC),
+# owned by Ronald Stolk. All rights reserved. Any unauthorized use, copying, modification,
+# reproduction, distribution, or commercial exploitation of Easy2Edit, including its source code,
+# is strictly prohibited without prior written permission from Ronald Stolk or RSTCC.
+# website https://rstcc.net
+
+"""The cost of the use of an API link (set by a superadmin+ per link): the purchase price per GET and per POST request in euros, counted in tokens (the unit of the AI use),
+booked in the central tokens system (AiUsage) and taken from the credit of the person who asks. When that credit is gone (or the provider says that its balance is gone) the link is switched off and the superadmin+ users get one e-mail.
+`track(provider, method)` is called after a request to an API; it never raises."""
+import logging
+from decimal import ROUND_HALF_UP, Decimal
+
+from django.utils import timezone
+
+logger = logging.getLogger(__name__)
+WRITE = ("POST", "PUT", "PATCH", "DELETE")
+NO_CREDIT = "Geen tegoed"  # what the test of a provider says when its balance is empty (see providers.test_spryng)
+
+
+def eur_per_million():
+    """What 1 million tokens are worth in euros: the input price of the standard AI model (Claude Sonnet), at the rate of the AI settings. The tokens of the API use are counted at this value."""
+    from . import aiusage
+    from .models import AiSettings
+
+    st = AiSettings.load()
+    pin, _pout, _ = aiusage.price_of(st, "anthropic", "claude-sonnet-5-5")
+    rate = float(st.rate or 1) if st.cost_currency != st.currency else 1.0
+    return Decimal(str(pin * rate)).quantize(Decimal("0.0001"))
+
+
+def tokens_for(eur):
+    """Euros -> tokens at the value of a token (rounded up, so that a request that costs something is never 0 tokens). Raises ValueError when the AI prices are not set."""
+    eur = Decimal(str(eur or 0))
+    val = eur_per_million()
+    if val <= 0:
+        raise ValueError("De prijs van een AI-token is niet ingesteld (Admin → AI → prijzen).")
+    if eur <= 0:
+        return 0
+    return int((eur / val * Decimal(1_000_000)).to_integral_value(rounding="ROUND_CEILING"))
+
+
+def track(provider, method="GET", ok=True):
+    """Count one request of the first link of this provider that is on, in the central tokens system: one line in the AI use (the tokens of the request; what it costs us, what is charged
+    with the margin of the group) and the charge is taken from the credit of the person who asks (when credit is required for that person). When that credit is gone the link is switched off
+    (when asked) and the superadmin+ users get one e-mail. Never raises."""
+    try:
+        from . import aiusage
+        from .models import AiSettings, AiUsage, Integration
+
+        obj = Integration.objects.filter(provider=provider, enabled=True).order_by("id").first()
+        if not obj or not obj.cost_enabled:
+            return
+        write = str(method).upper() in WRITE
+        tokens, eur = (obj.cost_post_tokens, obj.cost_post_eur) if write else (obj.cost_get_tokens, obj.cost_get_eur)
+        user = aiusage.current_user()
+        st = AiSettings.load()
+        grp, billable, owner, margins, cfg = aiusage._billing(st, user)
+        eur = Decimal(eur)
+        rate = Decimal(str(st.rate or 1)) if st.cost_currency != st.currency else Decimal(1)
+        mi = Decimal(str((margins or aiusage.margins_of(st, grp))[0])) if billable else Decimal(0)
+        charged = (eur * (1 + mi / 100)).quantize(Decimal("0.000001"))  # (the price is in the currency that is charged)
+        AiUsage.objects.create(user=user, user_label=(getattr(user, "email", "") or "")[:254], group=grp, billable=billable, owner=owner, source=f"API {obj.slug}", purpose=("POST" if write else "GET"),
+                               provider="api", model=obj.slug[:60], tokens_in=tokens, tokens_out=0, ok=ok, cost=(eur / rate).quantize(Decimal("0.000001")), rate=rate, charged=charged)
+        if cfg.credit_required and billable and aiusage.subject(user) and charged > 0:
+            left = aiusage.credit(user, -charged, "usage", f"API {obj.slug}")
+            if left <= 0:
+                switch_off(obj, "Het AI-tegoed is op.")
+    except Exception:  # noqa: BLE001
+        logger.exception("API cost not counted")
+
+
+def switch_off(obj, reason):
+    """No credit: switch the link off (when the superadmin+ asked for that; never a link that has to stay on) and e-mail the superadmin+ users once. -> True when it was switched off."""
+    from .models import Integration
+
+    if not obj.off_when_empty or obj.always_on or not obj.enabled:
+        return False
+    Integration._base_manager.filter(pk=obj.pk).update(enabled=False, off_reason=reason[:200])
+    logger.warning("API link %s switched off: %s", obj.slug, reason)
+    if obj.mail_when_off and not obj.credit_mailed:
+        if _mail_superplus(obj, reason):
+            Integration._base_manager.filter(pk=obj.pk).update(credit_mailed=True)
+    return True
+
+
+def _mail_superplus(obj, reason):
+    from django.contrib.auth import get_user_model
+
+    try:
+        from apps.communication import sending
+
+        from apps.core import system
+
+        site = system.site_name()
+        text = (f"Hallo,\n\nDe API-koppeling \"{obj.name}\" ({obj.provider}) van {site} is uitgezet: {reason}\n\n"
+                "Waardeer het tegoed op en zet de koppeling weer aan bij Admin → API keys. Je krijgt hierover pas weer een e-mail nadat het tegoed is aangevuld of de koppeling weer aan is gezet.")
+        sent = 0
+        for u in get_user_model().objects.filter(is_staff=True, is_superadmin_plus=True, is_active=True).exclude(email=""):
+            try:
+                sending.send_email(u.email, f"API {obj.name} is uitgezet: geen tegoed", text, purpose="security")
+                sent += 1
+            except Exception:  # noqa: BLE001
+                logger.exception("mail about the API credit not sent to %s", u.email)
+        return sent > 0
+    except Exception:  # noqa: BLE001
+        logger.exception("mail about the API credit not sent")
+        return False
+
+
+def after_test(obj, ok, message):
+    """The test of a link: when the provider says that its balance is empty, handle it like an empty credit (off and one mail)."""
+    if not ok and str(message or "").startswith(NO_CREDIT):
+        return switch_off(obj, str(message)[:200])
+    return False
+
+
+def usage(obj, days=30):
+    """What was used in the last days (the lines of the central AI use): {requests, get, post, tokens, eur}."""
+    from datetime import timedelta
+
+    from django.db.models import Count, Q, Sum
+
+    from .models import AiUsage
+
+    qs = AiUsage.objects.filter(provider="api", model=obj.slug, created_at__gte=timezone.now() - timedelta(days=days))
+    a = qs.aggregate(n=Count("id"), g=Count("id", filter=Q(purpose="GET")), p=Count("id", filter=Q(purpose="POST")), t=Sum("tokens_in"), e=Sum("charged"))
+    return {"requests": a["n"] or 0, "get": a["g"] or 0, "post": a["p"] or 0, "tokens": a["t"] or 0, "eur": str((a["e"] or Decimal(0)).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP))}

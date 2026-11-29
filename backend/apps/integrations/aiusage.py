@@ -163,6 +163,10 @@ def credit(user, amount, kind, note="", ref="", by=""):
         acc.balance = acc.balance + Decimal(str(amount))
         acc.save(update_fields=["balance", "updated_at"])
         AiLedger.objects.create(user=user, kind=kind, amount=Decimal(str(amount)), balance_after=acc.balance, note=note[:200], payment_ref=ref[:40], by=by[:254])
+    if Decimal(str(amount)) > 0:  # credit was put on: the mail about an API that was switched off for lack of credit may be sent again
+        from .models import Integration
+
+        Integration._base_manager.filter(credit_mailed=True).update(credit_mailed=False)
     return acc.balance
 
 

@@ -80,6 +80,9 @@ def _request(method, path, body=None, key="", idem="", host=None):
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request((host or HOSTS[0]) + path, data=data, method=method, headers=headers)
     try:
+        from apps.integrations import apicost
+
+        apicost.track("ecologi", method)
         with urllib.request.urlopen(req, timeout=15) as r:
             raw = r.read(500_000).decode("utf-8", "ignore")
             return r.status, (json.loads(raw) if raw else {})
