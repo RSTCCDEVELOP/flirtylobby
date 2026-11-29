@@ -14,6 +14,7 @@ import { api, errorText } from "../lib/api";
 import { useSession } from "./Session";
 import ColorInput, { tokenVar } from "./ColorInput";
 import Loading from "./Loading";
+import Tabs from "./Tabs";
 
 const ATTR = { topbar: "tbar", topbar_align: "tbal", topbar_width: "tbw", topbar_icon_1: "tbi1", topbar_icon_2: "tbi2", topbar_icon_3: "tbi3" };
 const DEF = { topbar: "hide", topbar_align: "between", topbar_width: "content", topbar_icon_1: "truck", topbar_icon_2: "calendar", topbar_icon_3: "leaf" };
@@ -24,6 +25,7 @@ export default function TopbarEdit() {
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState(null);
   const [msg, setMsg] = useState(null);
+  const [tab, setTab] = useState("general");
   const timer = useRef(null);
   useEffect(() => { if (open) api("/theme/").then(setTheme).catch((e) => setMsg(errorText(e))); }, [open]);
   useEffect(() => {
@@ -57,20 +59,25 @@ export default function TopbarEdit() {
       {msg && <div className="alert">{msg}</div>}
       {!theme ? <p className="muted"><Loading /></p> : (
         <div className="hed">
-          <section className="hed-card">
-            <h4>{tx("Topbalk")}</h4>
-            <small className="muted">{tx("Een balk boven de header met maximaal drie korte teksten, bijvoorbeeld gratis verzending of de bedenktijd. De teksten pas je aan op de pagina zelf (klik erop), per taal. De balk scrolt niet weg: hij blijft bovenaan staan.")}</small>
-            <label className="hed-sw"><span className="switch"><input type="checkbox" checked={on} onChange={(e) => set("topbar", e.target.checked ? "show" : "hide")} /><span /></span><span className="hed-sw-t"><b>{tx("Topbalk tonen")}</b></span></label>
-          </section>
-          {on && <>
+          <Tabs value={tab} onChange={setTab} className="tabs-one-row" tabs={[["general", "Algemeen"], ["size", "Afmetingen"], ["look", "Iconen en kleuren"]]} />
+          {tab === "general" && (
+            <section className="hed-card">
+              <h4>{tx("Topbalk")}</h4>
+              <small className="muted">{tx("Een balk boven de header met maximaal drie korte teksten, bijvoorbeeld gratis verzending of de bedenktijd. De teksten pas je aan op de pagina zelf (klik erop), per taal. De balk scrolt niet weg: hij blijft bovenaan staan.")}</small>
+              <label className="hed-sw"><span className="switch"><input type="checkbox" checked={on} onChange={(e) => set("topbar", e.target.checked ? "show" : "hide")} /><span /></span><span className="hed-sw-t"><b>{tx("Topbalk tonen")}</b></span></label>
+              {sel("topbar_align", "Uitlijning")}
+            </section>
+          )}
+          {tab === "size" && (
             <section className="hed-card">
               <h4>{tx("Afmetingen")}</h4>
               {fld("topbar_width") && <div className="hed-field"><span className="hed-lbl">{tx("Breedte van de topbalk")}</span>
                 <div className="hed-seg" role="group" aria-label={tx("Breedte van de topbalk")}>{fld("topbar_width").choices.map((c) => <button type="button" key={c.value} className={(theme.values.topbar_width || "content") === c.value ? "on" : ""} aria-pressed={(theme.values.topbar_width || "content") === c.value} onClick={() => set("topbar_width", c.value)}>{tx(c.label)}</button>)}</div></div>}
               {hf && <div className="hed-field"><span className="hed-lbl">{tx("Hoogte van de topbalk")}<b className="hed-val">{Number(theme.values.topbar_h) || 36} px</b></span>
                 <input type="range" min={hf.min} max={hf.max} step={2} value={Number(theme.values.topbar_h) || 36} onChange={(e) => set("topbar_h", Number(e.target.value), 400)} /></div>}
-              {sel("topbar_align", "Uitlijning")}
             </section>
+          )}
+          {tab === "look" && (
             <section className="hed-card">
               <h4>{tx("Iconen en kleuren")}</h4>
               {[1, 2, 3].map((n) => sel(`topbar_icon_${n}`, `${tx("Icoon van tekst")} ${n}`))}
@@ -79,7 +86,7 @@ export default function TopbarEdit() {
                 <label>{tx("Tekstkleur")}<ColorInput value={theme.values.topbar_fg || ""} tokens allowNone onValue={(x) => set("topbar_fg", x)} style={{ width: 44, height: 34 }} /></label>
               </div>
             </section>
-          </>}
+          )}
         </div>
       )}
     </div>

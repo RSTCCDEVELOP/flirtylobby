@@ -319,19 +319,13 @@ export default function Users() {
               );
               const toggle = (key, id) => setModal({ ...modal, [key]: (modal[key] || []).includes(id) ? modal[key].filter((x) => x !== id) : [...(modal[key] || []), id] });
               return (
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 330px), 1fr))", gap: ".9rem", alignItems: "start" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: ".9rem", alignItems: "flex-start" }}>  {/* two columns: the blocks close up under each other, no gaps */}
+                <div style={{ flex: "1 1 330px", minWidth: 0, display: "grid", gap: ".9rem", alignContent: "start" }}>
                 <div style={sec}>
                   <strong style={{ fontSize: ".85rem" }}>{tx("Rollen")}</strong>
                   <div style={grid}>
                     {roles.map((r) => <Card key={r.id} on={modal.roles.includes(r.id)} onChange={() => toggle("roles", r.id)} title={r.name} sub={r.description} />)}
                     {!roles.length && <span className="muted">{tx("Geen rollen beschikbaar.")}</span>}
-                  </div>
-                </div>
-                <div style={sec}>
-                  <strong style={{ fontSize: ".85rem" }}>{tx("User groups")}</strong>
-                  <div style={grid}>
-                    {groups.map((g) => <Card key={g.id} on={modal.user_groups.includes(g.id)} onChange={() => toggle("user_groups", g.id)} title={g.name} sub={g.description} />)}
-                    {!groups.length && <span className="muted">{tx("Nog geen groepen.")}</span>}
                   </div>
                 </div>
                 <div style={sec}>
@@ -341,6 +335,15 @@ export default function Users() {
                     {!entities.length && <span className="muted">{tx("Nog geen entiteiten.")}</span>}
                   </div>
                 </div>
+                </div>
+                <div style={{ flex: "1 1 330px", minWidth: 0, display: "grid", gap: ".9rem", alignContent: "start" }}>
+                <div style={sec}>
+                  <strong style={{ fontSize: ".85rem" }}>{tx("User groups")}</strong>
+                  <div style={grid}>
+                    {groups.map((g) => <Card key={g.id} on={modal.user_groups.includes(g.id)} onChange={() => toggle("user_groups", g.id)} title={g.name} sub={g.description} />)}
+                    {!groups.length && <span className="muted">{tx("Nog geen groepen.")}</span>}
+                  </div>
+                </div>
                 <div style={sec}>
                   <strong style={{ fontSize: ".85rem" }}>{tx("Beheerrechten")}</strong>
                   <div style={grid}>
@@ -348,6 +351,7 @@ export default function Users() {
                     {me.is_staff && <Card on={modal.is_staff} onChange={set("is_staff")} disabled={modal.id === me.id} title="Superadmin" sub={tx("Alle rechten, beheert ook admins en superadmins")} />}
                     <Card on={modal.twofa_required} onChange={set("twofa_required")} disabled={L < 2} title={tx("Tweestapsverificatie verplicht")} sub={tx("Instellen direct na de eerste keer inloggen")} hint={tx("Staat tweestapsverificatie bij Admin → Beveiliging uit, dan kan niemand het instellen.")} />
                   </div>
+                </div>
                 </div>
               </div>
               );
