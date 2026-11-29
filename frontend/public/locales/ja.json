@@ -9663,5 +9663,16 @@
   "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "リクエストの入力と出力の仕入価格を、AIトークンの価値でトークンに換算します。",
   "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "このAPIの利用にかかるコスト:入力と出力のリクエストあたりの仕入価格(ユーロ)を、トークン(AI利用の単位)に換算したものです。各リクエストは中央トークンシステムを通じてクレジットから差し引かれます。これはスーパー管理者+のみに表示されます。",
   "input-tokens": "入力トークン",
-  "output-tokens": "出力トークン"
+  "output-tokens": "出力トークン",
+  "De ingevulde prijzen zijn omgerekend.": "入力された価格は換算されました。",
+  "Inkoopprijs gevonden": "仕入価格が見つかりました",
+  "Kies AI-tokens berekenen voor de verkoopprijs per token.": "トークンあたりの販売価格を計算するには、AIトークンの計算を選択してください。",
+  "Marge op de inkoopprijs (%)": "仕入価格に対するマージン(%)",
+  "Prijs opvragen…": "価格を取得中…",
+  "Verkoopprijs per 1 miljoen tokens": "100万トークンあたりの販売価格",
+  "Verkoopprijs per request": "リクエストあたりの販売価格",
+  "Vraagt aan Claude wat de aanbieder van deze API per request rekent (de inkoopprijs, van de prijslijst op internet), zet dat in de velden, rekent het om naar input- en output-tokens en berekent de verkoopprijs per token met de marge (standaard 35%). Lukt het opvragen niet, dan worden de ingevulde prijzen omgerekend.": "このAPIの提供元がリクエストごとにいくら請求しているか(インターネット上の価格表にある仕入価格)をClaudeに問い合わせ、その結果を各フィールドに入力し、入力トークンと出力トークンに換算して、マージン(標準35%)を加えたトークンあたりの販売価格を計算します。取得に失敗した場合は、入力済みの価格が換算されます。",
+  "input": "入力",
+  "marge": "マージン",
+  "output": "出力"
 }

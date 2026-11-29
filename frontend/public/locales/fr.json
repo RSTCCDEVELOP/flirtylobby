@@ -9663,5 +9663,16 @@
   "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "Convertit le prix d'achat de l'entrée et de la sortie d'une requête en tokens, à la valeur d'un token d'IA.",
   "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "Ce que l'utilisation de cette API nous coûte : le prix d'achat par requête en euros, pour l'entrée et la sortie, converti en tokens (l'unité de l'utilisation de l'IA). Chaque requête est déduite du crédit via le système central de tokens. Seul un superadmin+ voit ceci.",
   "input-tokens": "tokens d'entrée",
-  "output-tokens": "tokens de sortie"
+  "output-tokens": "tokens de sortie",
+  "De ingevulde prijzen zijn omgerekend.": "Les prix saisis ont été convertis.",
+  "Inkoopprijs gevonden": "Prix d'achat trouvé",
+  "Kies AI-tokens berekenen voor de verkoopprijs per token.": "Choisissez Calculer les tokens IA pour obtenir le prix de vente par token.",
+  "Marge op de inkoopprijs (%)": "Marge sur le prix d'achat (%)",
+  "Prijs opvragen…": "Demander le prix…",
+  "Verkoopprijs per 1 miljoen tokens": "Prix de vente par million de tokens",
+  "Verkoopprijs per request": "Prix de vente par requête",
+  "Vraagt aan Claude wat de aanbieder van deze API per request rekent (de inkoopprijs, van de prijslijst op internet), zet dat in de velden, rekent het om naar input- en output-tokens en berekent de verkoopprijs per token met de marge (standaard 35%). Lukt het opvragen niet, dan worden de ingevulde prijzen omgerekend.": "Demande à Claude ce que le fournisseur de cette API facture par requête (le prix d'achat, d'après la grille tarifaire trouvée sur internet), place ce montant dans les champs, le convertit en tokens d'entrée et de sortie, puis calcule le prix de vente par token avec la marge (35 % par défaut). Si la demande échoue, les prix saisis sont convertis.",
+  "input": "entrée",
+  "marge": "marge",
+  "output": "sortie"
 }

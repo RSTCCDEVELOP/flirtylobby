@@ -9663,5 +9663,16 @@
   "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "इनपुट और आउटपुट के खरीद मूल्य को एक AI-टोकन के मूल्य के अनुसार टोकन में बदलता है।",
   "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "इस API के उपयोग की हमें क्या लागत आती है: प्रति रिक्वेस्ट खरीद मूल्य यूरो में, इनपुट और आउटपुट के लिए, टोकन (AI उपयोग की इकाई) में बदला हुआ। हर रिक्वेस्ट केंद्रीय टोकन प्रणाली के माध्यम से क्रेडिट से घटाई जाती है। यह केवल superadmin+ को दिखता है।",
   "input-tokens": "इनपुट-टोकन",
-  "output-tokens": "आउटपुट-टोकन"
+  "output-tokens": "आउटपुट-टोकन",
+  "De ingevulde prijzen zijn omgerekend.": "दर्ज की गई कीमतों को परिवर्तित कर दिया गया है।",
+  "Inkoopprijs gevonden": "खरीद मूल्य मिल गया",
+  "Kies AI-tokens berekenen voor de verkoopprijs per token.": "प्रति टोकन बिक्री मूल्य के लिए AI-टोकन की गणना चुनें।",
+  "Marge op de inkoopprijs (%)": "खरीद मूल्य पर मार्जिन (%)",
+  "Prijs opvragen…": "कीमत पूछी जा रही है…",
+  "Verkoopprijs per 1 miljoen tokens": "प्रति 10 लाख टोकन बिक्री मूल्य",
+  "Verkoopprijs per request": "प्रति अनुरोध बिक्री मूल्य",
+  "Vraagt aan Claude wat de aanbieder van deze API per request rekent (de inkoopprijs, van de prijslijst op internet), zet dat in de velden, rekent het om naar input- en output-tokens en berekent de verkoopprijs per token met de marge (standaard 35%). Lukt het opvragen niet, dan worden de ingevulde prijzen omgerekend.": "Claude से पूछता है कि इस API का प्रदाता प्रति अनुरोध कितना शुल्क लेता है (खरीद मूल्य, इंटरनेट पर उपलब्ध मूल्य सूची से), उसे फ़ील्ड में भरता है, उसे इनपुट और आउटपुट टोकन में परिवर्तित करता है और मार्जिन (डिफ़ॉल्ट 35%) के साथ प्रति टोकन बिक्री मूल्य की गणना करता है। यदि कीमत पूछना सफल नहीं होता, तो दर्ज की गई कीमतों को परिवर्तित कर दिया जाता है।",
+  "input": "इनपुट",
+  "marge": "मार्जिन",
+  "output": "आउटपुट"
 }

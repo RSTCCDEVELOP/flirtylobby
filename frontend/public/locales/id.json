@@ -9663,5 +9663,16 @@
   "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "Mengonversi harga beli input dan output dari sebuah request menjadi token, berdasarkan nilai satu token AI.",
   "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "Biaya penggunaan API ini bagi kami: harga beli per request dalam euro, untuk input dan output, dikonversi menjadi token (satuan penggunaan AI). Setiap request dikurangkan dari saldo melalui sistem token pusat. Hanya superadmin+ yang dapat melihat ini.",
   "input-tokens": "token input",
-  "output-tokens": "token output"
+  "output-tokens": "token output",
+  "De ingevulde prijzen zijn omgerekend.": "Harga yang diisi telah dikonversi.",
+  "Inkoopprijs gevonden": "Harga beli ditemukan",
+  "Kies AI-tokens berekenen voor de verkoopprijs per token.": "Pilih hitung token AI untuk harga jual per token.",
+  "Marge op de inkoopprijs (%)": "Margin atas harga beli (%)",
+  "Prijs opvragen…": "Meminta harga…",
+  "Verkoopprijs per 1 miljoen tokens": "Harga jual per 1 juta token",
+  "Verkoopprijs per request": "Harga jual per request",
+  "Vraagt aan Claude wat de aanbieder van deze API per request rekent (de inkoopprijs, van de prijslijst op internet), zet dat in de velden, rekent het om naar input- en output-tokens en berekent de verkoopprijs per token met de marge (standaard 35%). Lukt het opvragen niet, dan worden de ingevulde prijzen omgerekend.": "Menanyakan kepada Claude berapa yang dikenakan penyedia API ini per request (harga beli, dari daftar harga di internet), mengisinya ke dalam kolom, mengonversinya menjadi token input dan output, lalu menghitung harga jual per token dengan margin (standar 35%). Jika permintaan gagal, harga yang diisi akan dikonversi.",
+  "input": "input",
+  "marge": "margin",
+  "output": "output"
 }

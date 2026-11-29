@@ -9663,5 +9663,16 @@
   "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "Converte in token il prezzo di acquisto dell'input e dell'output di una richiesta, al valore di un token AI.",
   "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "Quanto ci costa l'utilizzo di questa API: il prezzo di acquisto per richiesta in euro, per l'input e per l'output, convertito in token (l'unità di utilizzo dell'AI). Ogni richiesta viene detratta dal credito tramite il sistema centrale dei token. Solo un superadmin+ può vederlo.",
   "input-tokens": "token di input",
-  "output-tokens": "token di output"
+  "output-tokens": "token di output",
+  "De ingevulde prijzen zijn omgerekend.": "I prezzi inseriti sono stati convertiti.",
+  "Inkoopprijs gevonden": "Prezzo di acquisto trovato",
+  "Kies AI-tokens berekenen voor de verkoopprijs per token.": "Scegli Calcola token AI per il prezzo di vendita per token.",
+  "Marge op de inkoopprijs (%)": "Margine sul prezzo di acquisto (%)",
+  "Prijs opvragen…": "Richiedi il prezzo…",
+  "Verkoopprijs per 1 miljoen tokens": "Prezzo di vendita per 1 milione di token",
+  "Verkoopprijs per request": "Prezzo di vendita per richiesta",
+  "Vraagt aan Claude wat de aanbieder van deze API per request rekent (de inkoopprijs, van de prijslijst op internet), zet dat in de velden, rekent het om naar input- en output-tokens en berekent de verkoopprijs per token met de marge (standaard 35%). Lukt het opvragen niet, dan worden de ingevulde prijzen omgerekend.": "Chiede a Claude quanto addebita il fornitore di questa API per richiesta (il prezzo di acquisto, dal listino su internet), lo inserisce nei campi, lo converte in token di input e di output e calcola il prezzo di vendita per token con il margine (predefinito 35%). Se la richiesta non riesce, vengono convertiti i prezzi inseriti.",
+  "input": "input",
+  "marge": "margine",
+  "output": "output"
 }

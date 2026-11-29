@@ -61,6 +61,7 @@ class Integration(models.Model):
     cost_enabled = models.BooleanField(default=False)  # superadmin+: the use of this API is counted (price per request, in tokens) and taken from the central credit (the tokens system)
     cost_in_eur = models.DecimalField(max_digits=12, decimal_places=6, default=0)  # what the input of a request costs us (purchase price per request, euros)
     cost_out_eur = models.DecimalField(max_digits=12, decimal_places=6, default=0)  # what the output (the answer) of a request costs us (purchase price per request, euros)
+    margin_pct = models.DecimalField(max_digits=5, decimal_places=2, default=35)  # the margin on the purchase price (the standard margin of the products: 35%): the selling price of a request and of a token follows from it
     cost_in_tokens = models.PositiveIntegerField(default=0)  # the same in input tokens (see apicost.tokens_for)
     cost_out_tokens = models.PositiveIntegerField(default=0)  # and in output tokens
     off_when_empty = models.BooleanField(default=False)  # switch the API off when the central AI credit is gone (or when the provider says that its balance is gone)

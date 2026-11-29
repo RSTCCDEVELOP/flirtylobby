@@ -9663,5 +9663,16 @@
   "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "Convierte el precio de compra del input y del output de un request en tokens, al valor de un token de IA.",
   "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "Lo que nos cuesta el uso de esta API: el precio de compra por request en euros, para el input y el output, convertido en tokens (la unidad del uso de IA). Cada request se descuenta del crédito a través del sistema central de tokens. Solo lo ve un superadmin+.",
   "input-tokens": "tokens de input",
-  "output-tokens": "tokens de output"
+  "output-tokens": "tokens de output",
+  "De ingevulde prijzen zijn omgerekend.": "Los precios introducidos se han convertido.",
+  "Inkoopprijs gevonden": "Precio de compra encontrado",
+  "Kies AI-tokens berekenen voor de verkoopprijs per token.": "Elige calcular tokens de IA para obtener el precio de venta por token.",
+  "Marge op de inkoopprijs (%)": "Margen sobre el precio de compra (%)",
+  "Prijs opvragen…": "Consultar precio…",
+  "Verkoopprijs per 1 miljoen tokens": "Precio de venta por 1 millón de tokens",
+  "Verkoopprijs per request": "Precio de venta por solicitud",
+  "Vraagt aan Claude wat de aanbieder van deze API per request rekent (de inkoopprijs, van de prijslijst op internet), zet dat in de velden, rekent het om naar input- en output-tokens en berekent de verkoopprijs per token met de marge (standaard 35%). Lukt het opvragen niet, dan worden de ingevulde prijzen omgerekend.": "Pregunta a Claude cuánto cobra por solicitud el proveedor de esta API (el precio de compra, según la lista de precios en internet), lo introduce en los campos, lo convierte a tokens de entrada y de salida y calcula el precio de venta por token con el margen (por defecto 35%). Si la consulta no funciona, se convierten los precios introducidos.",
+  "input": "entrada",
+  "marge": "margen",
+  "output": "salida"
 }

@@ -9663,5 +9663,16 @@
   "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "Converte o preço de compra da entrada e da saída de um pedido em tokens, ao valor de um token de IA.",
   "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "O que a utilização desta API nos custa: o preço de compra por pedido em euros, para a entrada e a saída, convertido em tokens (a unidade de utilização de IA). Cada pedido é deduzido do crédito através do sistema central de tokens. Apenas um superadmin+ vê isto.",
   "input-tokens": "tokens de entrada",
-  "output-tokens": "tokens de saída"
+  "output-tokens": "tokens de saída",
+  "De ingevulde prijzen zijn omgerekend.": "Os preços preenchidos foram convertidos.",
+  "Inkoopprijs gevonden": "Preço de compra encontrado",
+  "Kies AI-tokens berekenen voor de verkoopprijs per token.": "Escolha calcular AI-tokens para o preço de venda por token.",
+  "Marge op de inkoopprijs (%)": "Margem sobre o preço de compra (%)",
+  "Prijs opvragen…": "Consultar preço…",
+  "Verkoopprijs per 1 miljoen tokens": "Preço de venda por 1 milhão de tokens",
+  "Verkoopprijs per request": "Preço de venda por requisição",
+  "Vraagt aan Claude wat de aanbieder van deze API per request rekent (de inkoopprijs, van de prijslijst op internet), zet dat in de velden, rekent het om naar input- en output-tokens en berekent de verkoopprijs per token met de marge (standaard 35%). Lukt het opvragen niet, dan worden de ingevulde prijzen omgerekend.": "Pergunta ao Claude quanto o fornecedor desta API cobra por requisição (o preço de compra, da tabela de preços na internet), preenche os campos, converte para tokens de input e output e calcula o preço de venda por token com a margem (padrão 35%). Se a consulta falhar, os preços preenchidos serão convertidos.",
+  "input": "input",
+  "marge": "margem",
+  "output": "output"
 }

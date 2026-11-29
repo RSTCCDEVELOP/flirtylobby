@@ -112,18 +112,37 @@ class IntegrationViewSet(viewsets.ModelViewSet):
 
     @action(detail=True, methods=["post"], url_path="cost-tokens")
     def cost_tokens(self, request, pk=None):
-        """Superadmin+: euros -> tokens at the value of an AI token. {in_eur, out_eur} -> {in_tokens, out_tokens, eur_per_million}."""
+        """Superadmin+: the button "Calculate AI tokens". {lookup, in_eur, out_eur, margin} -> the purchase price (with lookup: asked to Claude, which reads the price list of the supplier), the tokens
+        at the value of an AI token, and the selling price per request and per 1 million tokens with the margin (35% as standard). When the lookup fails the typed prices are calculated and the reason comes back."""
+        from decimal import Decimal, InvalidOperation
+
         from . import apicost
 
         if not getattr(request.user, "is_superplus", False):
             return Response({"detail": "Alleen voor een superadmin+."}, status=403)
-        self.get_object()
+        obj = self.get_object()
         d = request.data
         try:
-            out = {k.replace("_eur", "_tokens"): apicost.tokens_for(d.get(k)) for k in ("in_eur", "out_eur") if d.get(k) not in (None, "")}
-        except (ValueError, ArithmeticError) as e:
-            return Response({"detail": str(e) if isinstance(e, ValueError) else "Dit bedrag is ongeldig."}, status=400)
-        return Response({**out, "eur_per_million": str(apicost.eur_per_million())})
+            ein, eout = Decimal(str(d.get("in_eur") or 0)), Decimal(str(d.get("out_eur") or 0))
+            margin = Decimal(str(d.get("margin") if d.get("margin") not in (None, "") else obj.margin_pct))
+        except InvalidOperation:
+            return Response({"detail": "Dit bedrag is ongeldig."}, status=400)
+        if ein < 0 or eout < 0 or not 0 <= margin <= 1000:
+            return Response({"detail": "Dit bedrag is ongeldig."}, status=400)
+        out = {}
+        if d.get("lookup"):
+            try:
+                found = apicost.lookup_price(obj.provider, providers.PROVIDERS.get(obj.provider, {}).get("label", obj.provider))
+                ein, eout = found["in_eur"], found["out_eur"]
+                out.update({"note": found["note"], "source": found["source"]})
+            except ValueError as e:
+                out["lookup_error"] = str(e)
+        try:
+            tin, tout = apicost.tokens_for(ein), apicost.tokens_for(eout)
+        except ValueError as e:
+            return Response({"detail": str(e)}, status=400)
+        return Response({**out, "in_eur": str(ein), "out_eur": str(eout), "in_tokens": tin, "out_tokens": tout, "margin": str(margin), "eur_per_million": str(apicost.eur_per_million()),
+                         "sell": apicost.sell_prices(ein, eout, tin, tout, margin)})
 
     # ── the SMS screens: send a test code to a phone and enter it (the same steps as a verification), for the SMS links ──
     SMS_SALT = "integration-sms-test"

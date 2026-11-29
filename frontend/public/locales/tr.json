@@ -9663,5 +9663,16 @@
   "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "Bir request'in girdi ve çıktı alış fiyatını, bir yapay zekâ token'ının değeri üzerinden token'a dönüştürür.",
   "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "Bu API'nin kullanımının bize maliyeti: girdi ve çıktı için request başına euro cinsinden alış fiyatı, token'a (yapay zekâ kullanımının birimi) dönüştürülmüş hâliyle. Her request, kredinin merkezi token sisteminden düşülür. Bunu yalnızca bir superadmin+ görür.",
   "input-tokens": "girdi token'ları",
-  "output-tokens": "çıktı token'ları"
+  "output-tokens": "çıktı token'ları",
+  "De ingevulde prijzen zijn omgerekend.": "Girilen fiyatlar dönüştürüldü.",
+  "Inkoopprijs gevonden": "Alış fiyatı bulundu",
+  "Kies AI-tokens berekenen voor de verkoopprijs per token.": "Token başına satış fiyatını hesaplamak için AI-tokenlerini seçin.",
+  "Marge op de inkoopprijs (%)": "Alış fiyatı üzerindeki marj (%)",
+  "Prijs opvragen…": "Fiyat sorgulanıyor…",
+  "Verkoopprijs per 1 miljoen tokens": "1 milyon token başına satış fiyatı",
+  "Verkoopprijs per request": "İstek başına satış fiyatı",
+  "Vraagt aan Claude wat de aanbieder van deze API per request rekent (de inkoopprijs, van de prijslijst op internet), zet dat in de velden, rekent het om naar input- en output-tokens en berekent de verkoopprijs per token met de marge (standaard 35%). Lukt het opvragen niet, dan worden de ingevulde prijzen omgerekend.": "Claude'a bu API'nin sağlayıcısının istek başına ne kadar ücret aldığını sorar (internetteki fiyat listesinden alış fiyatı), bunu alanlara yazar, input ve output token'larına dönüştürür ve token başına satış fiyatını marjla (varsayılan %35) hesaplar. Sorgulama başarısız olursa girilen fiyatlar dönüştürülür.",
+  "input": "input",
+  "marge": "marj",
+  "output": "output"
 }

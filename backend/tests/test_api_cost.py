@@ -19,6 +19,7 @@ User = get_user_model()
 
 
 def link(**kw):
+    kw.setdefault("margin_pct", 0)  # (the tests count with the purchase price; the margin has its own test)
     o = Integration(name="KVK", slug="kvk", provider="kvk", enabled=True, **kw)
     o.config = {"api_key": "k", "omgeving": "production"}
     o.save()
@@ -156,3 +157,41 @@ def test_only_a_superadmin_plus_sees_and_changes_the_costs(db, plus, monkeypatch
     assert client(sa).post(f"/api/admin/integrations/{o.pk}/cost-tokens/", {"in_eur": "0.01"}, format="json").status_code == 403
     r = client(plus).post(f"/api/admin/integrations/{o.pk}/cost-tokens/", {"in_eur": "0.01", "out_eur": "0.02"}, format="json").json()
     assert r["in_tokens"] > 0 and r["out_tokens"] == pytest.approx(2 * r["in_tokens"], abs=1)
+
+
+def test_the_selling_price_follows_from_the_purchase_price_and_the_margin_of_35_percent(db, asker):
+    from apps.integrations import aiusage
+
+    assert Integration._meta.get_field("margin_pct").get_default() == 35 == apicost.DEFAULT_MARGIN
+    sp = apicost.sell_prices(Decimal("0.02"), Decimal("0.01"), 7000, 3500, 35)
+    assert sp["in_eur"] == "0.027000" and sp["out_eur"] == "0.013500" and sp["in_per_million"] == "3.8571" and sp["out_per_million"] == "3.8571" and sp["margin"] == "35"
+    assert apicost.sell_prices(0, 0, 0, 0)["in_per_million"] == "0"
+    link(cost_enabled=True, cost_in_tokens=7000, cost_out_tokens=0, cost_in_eur=Decimal("0.02"), margin_pct=35)
+    aiusage.credit(asker, Decimal("1"), "topup")
+    apicost.track("kvk", "GET")
+    assert aiusage.credit(asker, 0, "adjust") == Decimal("0.973")  # 0.02 + 35% = 0.027 off the credit
+
+
+def test_the_button_asks_claude_for_the_purchase_price_and_calculates_tokens_and_selling_price(db, plus, monkeypatch):
+    from apps.core import modules
+    from apps.integrations import ai
+
+    monkeypatch.setattr(modules, "enabled", lambda *_a, **_k: True)
+    o = link()
+    seen = []
+    monkeypatch.setattr(ai, "claude", lambda system, prompt, **kw: (seen.append((prompt, kw)) or 'Hier: {"in_eur": 0.02, "out_eur": 0, "note": "Per basisprofiel", "source": "https://developers.kvk.nl/prijzen"}'))
+    c = client(plus)
+    r = c.post(f"/api/admin/integrations/{o.pk}/cost-tokens/", {"lookup": True, "margin": "35"}, format="json").json()
+    assert r["in_eur"] == "0.020000" and r["out_eur"] == "0.000000" and r["in_tokens"] > 0 and r["out_tokens"] == 0 and r["note"] == "Per basisprofiel" and "kvk.nl" in r["source"]
+    assert seen[0][1]["web"] is True and "KVK" in seen[0][0]
+    assert r["sell"]["in_eur"] == "0.027000" and float(r["sell"]["in_per_million"]) > 0 and r["margin"] == "35"
+    # the lookup fails: the typed prices are calculated and the reason comes back
+    monkeypatch.setattr(ai, "claude", lambda *a, **k: "ik weet het niet")
+    r = c.post(f"/api/admin/integrations/{o.pk}/cost-tokens/", {"lookup": True, "in_eur": "0.01", "out_eur": "0.02"}, format="json").json()
+    assert "lookup_error" in r and r["in_tokens"] > 0 and r["out_tokens"] > r["in_tokens"]
+    monkeypatch.setattr(ai, "claude", lambda *a, **k: '{"in_eur": 99, "out_eur": 0}')  # not plausible
+    assert "niet klopt" in c.post(f"/api/admin/integrations/{o.pk}/cost-tokens/", {"lookup": True}, format="json").json()["lookup_error"]
+    p = Integration(name="Claude", slug="a", provider="anthropic", enabled=True)
+    p.config = {"api_key": "k"}
+    p.save()
+    assert "AI-aanbieder" in c.post(f"/api/admin/integrations/{p.pk}/cost-tokens/", {"lookup": True}, format="json").json()["lookup_error"]

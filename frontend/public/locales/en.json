@@ -9663,5 +9663,16 @@
   "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "Converts the purchase price of the input and the output of a request into tokens, at the value of an AI token.",
   "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "What the use of this API costs us: the purchase price per request in euros, for the input and the output, converted into tokens (the unit of AI usage). Every request is deducted from the credit through the central tokens system. Only a superadmin+ sees this.",
   "input-tokens": "input tokens",
-  "output-tokens": "output tokens"
+  "output-tokens": "output tokens",
+  "De ingevulde prijzen zijn omgerekend.": "The entered prices have been converted.",
+  "Inkoopprijs gevonden": "Purchase price found",
+  "Kies AI-tokens berekenen voor de verkoopprijs per token.": "Choose Calculate AI tokens for the selling price per token.",
+  "Marge op de inkoopprijs (%)": "Margin on the purchase price (%)",
+  "Prijs opvragen…": "Retrieving price…",
+  "Verkoopprijs per 1 miljoen tokens": "Selling price per 1 million tokens",
+  "Verkoopprijs per request": "Selling price per request",
+  "Vraagt aan Claude wat de aanbieder van deze API per request rekent (de inkoopprijs, van de prijslijst op internet), zet dat in de velden, rekent het om naar input- en output-tokens en berekent de verkoopprijs per token met de marge (standaard 35%). Lukt het opvragen niet, dan worden de ingevulde prijzen omgerekend.": "Asks Claude what the provider of this API charges per request (the purchase price, from the price list on the internet), puts that in the fields, converts it to input and output tokens and calculates the selling price per token with the margin (default 35%). If retrieving the price fails, the entered prices are converted instead.",
+  "input": "input",
+  "marge": "margin",
+  "output": "output"
 }

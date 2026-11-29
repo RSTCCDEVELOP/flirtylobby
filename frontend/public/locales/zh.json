@@ -9663,5 +9663,16 @@
   "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "将每次请求的输入和输出采购价格按AI令牌的价值换算为令牌。",
   "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "使用此API给我们带来的成本：每次请求的输入和输出采购价格（以欧元计），并换算为令牌（AI使用的单位）。每次请求都通过中央令牌系统从余额中扣除。只有超级管理员+可以看到此内容。",
   "input-tokens": "输入令牌",
-  "output-tokens": "输出令牌"
+  "output-tokens": "输出令牌",
+  "De ingevulde prijzen zijn omgerekend.": "已换算所填写的价格。",
+  "Inkoopprijs gevonden": "已找到采购价",
+  "Kies AI-tokens berekenen voor de verkoopprijs per token.": "请选择“AI 令牌计算”以获得每个令牌的销售价。",
+  "Marge op de inkoopprijs (%)": "采购价加价率 (%)",
+  "Prijs opvragen…": "查询价格…",
+  "Verkoopprijs per 1 miljoen tokens": "每 100 万个令牌的销售价",
+  "Verkoopprijs per request": "每次请求的销售价",
+  "Vraagt aan Claude wat de aanbieder van deze API per request rekent (de inkoopprijs, van de prijslijst op internet), zet dat in de velden, rekent het om naar input- en output-tokens en berekent de verkoopprijs per token met de marge (standaard 35%). Lukt het opvragen niet, dan worden de ingevulde prijzen omgerekend.": "向 Claude 询问此 API 的提供商每次请求收取的费用(采购价,来自互联网上的价目表),将其填入各字段,换算为输入和输出令牌,并按加价率(默认 35%)计算每个令牌的销售价。如果查询失败,则会换算已填写的价格。",
+  "input": "输入",
+  "marge": "加价率",
+  "output": "输出"
 }

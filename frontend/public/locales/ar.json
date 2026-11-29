@@ -9663,5 +9663,16 @@
   "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "يحوّل سعر شراء المدخلات والمخرجات لكل طلب إلى رموز، وفق قيمة رمز الذكاء الاصطناعي.",
   "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "ما تكلفه لنا استخدامات هذه الواجهة البرمجية: سعر الشراء لكل طلب باليورو، للمدخلات والمخرجات، محوّلاً إلى رموز (وحدة استخدام الذكاء الاصطناعي). يُخصم كل طلب من الرصيد عبر نظام الرموز المركزي. لا يراه إلا المشرف الأعلى (superadmin+).",
   "input-tokens": "رموز المدخلات",
-  "output-tokens": "رموز المخرجات"
+  "output-tokens": "رموز المخرجات",
+  "De ingevulde prijzen zijn omgerekend.": "تم تحويل الأسعار المدخلة.",
+  "Inkoopprijs gevonden": "تم العثور على سعر الشراء",
+  "Kies AI-tokens berekenen voor de verkoopprijs per token.": "اختر حساب رموز الذكاء الاصطناعي (AI tokens) لسعر البيع لكل رمز.",
+  "Marge op de inkoopprijs (%)": "هامش الربح على سعر الشراء (%)",
+  "Prijs opvragen…": "جارٍ طلب السعر…",
+  "Verkoopprijs per 1 miljoen tokens": "سعر البيع لكل مليون رمز",
+  "Verkoopprijs per request": "سعر البيع لكل طلب",
+  "Vraagt aan Claude wat de aanbieder van deze API per request rekent (de inkoopprijs, van de prijslijst op internet), zet dat in de velden, rekent het om naar input- en output-tokens en berekent de verkoopprijs per token met de marge (standaard 35%). Lukt het opvragen niet, dan worden de ingevulde prijzen omgerekend.": "يسأل Claude عن السعر الذي يتقاضاه مزوّد هذه الواجهة البرمجية (API) لكل طلب (سعر الشراء، من قائمة الأسعار على الإنترنت)، ويضعه في الحقول، ويحوّله إلى رموز الإدخال والإخراج، ويحسب سعر البيع لكل رمز مع هامش الربح (الافتراضي 35%). إذا تعذّر طلب السعر، يتم تحويل الأسعار المدخلة.",
+  "input": "الإدخال",
+  "marge": "هامش الربح",
+  "output": "الإخراج"
 }

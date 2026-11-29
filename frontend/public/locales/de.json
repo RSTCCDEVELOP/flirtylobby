@@ -9663,5 +9663,16 @@
   "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "Rechnet den Einkaufspreis für Input und Output eines Requests zum Wert eines KI-Tokens in Tokens um.",
   "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "Was die Nutzung dieser API uns kostet: der Einkaufspreis pro Request in Euro, für Input und Output, umgerechnet in Tokens (die Einheit der KI-Nutzung). Jeder Request wird über das zentrale Token-System vom Guthaben abgebucht. Nur ein Superadmin+ sieht dies.",
   "input-tokens": "Input-Tokens",
-  "output-tokens": "Output-Tokens"
+  "output-tokens": "Output-Tokens",
+  "De ingevulde prijzen zijn omgerekend.": "Die eingetragenen Preise wurden umgerechnet.",
+  "Inkoopprijs gevonden": "Einkaufspreis gefunden",
+  "Kies AI-tokens berekenen voor de verkoopprijs per token.": "Wähle „AI-Tokens berechnen“ für den Verkaufspreis pro Token.",
+  "Marge op de inkoopprijs (%)": "Marge auf den Einkaufspreis (%)",
+  "Prijs opvragen…": "Preis abfragen…",
+  "Verkoopprijs per 1 miljoen tokens": "Verkaufspreis pro 1 Million Tokens",
+  "Verkoopprijs per request": "Verkaufspreis pro Request",
+  "Vraagt aan Claude wat de aanbieder van deze API per request rekent (de inkoopprijs, van de prijslijst op internet), zet dat in de velden, rekent het om naar input- en output-tokens en berekent de verkoopprijs per token met de marge (standaard 35%). Lukt het opvragen niet, dan worden de ingevulde prijzen omgerekend.": "Fragt Claude, was der Anbieter dieser API pro Request berechnet (der Einkaufspreis laut Preisliste im Internet), trägt das in die Felder ein, rechnet es in Input- und Output-Tokens um und berechnet den Verkaufspreis pro Token mit der Marge (Standard 35 %). Gelingt die Abfrage nicht, werden die eingetragenen Preise umgerechnet.",
+  "input": "Input",
+  "marge": "Marge",
+  "output": "Output"
 }

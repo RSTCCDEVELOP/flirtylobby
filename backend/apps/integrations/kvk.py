@@ -46,7 +46,8 @@ def _get(path, params, cfg=None):
     try:
         from . import apicost
 
-        apicost.track("kvk", "GET")
+        if "/basisprofielen" in path:  # (searching is free, the basic profile costs a few cents: only that is counted)
+            apicost.track("kvk", "GET")
         with urllib.request.urlopen(req, timeout=TIMEOUT) as res:
             return json.loads(res.read(2_000_000).decode("utf-8", "ignore") or "{}")
     except urllib.error.HTTPError as e:

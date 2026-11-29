@@ -15,6 +15,8 @@ from django.utils import timezone
 
 logger = logging.getLogger(__name__)
 WRITE = ("POST", "PUT", "PATCH", "DELETE")
+DEFAULT_MARGIN = 35  # the standard margin of the products (percent on the purchase price; see pricing.json: hosting markup and share)
+AI_PROVIDERS = ("anthropic", "openai", "gemini")  # these are priced per token in Admin -> AI, not per request
 NO_CREDIT = "Geen tegoed"  # what the test of a provider says when its balance is empty (see providers.test_spryng)
 
 
@@ -40,6 +42,45 @@ def tokens_for(eur):
     return int((eur / val * Decimal(1_000_000)).to_integral_value(rounding="ROUND_CEILING"))
 
 
+def sell_prices(in_eur, out_eur, in_tokens, out_tokens, margin=DEFAULT_MARGIN):
+    """The selling price: the purchase price with the margin, per request and per 1 million tokens, for the input and for the output. A price per million is 0 when there are no tokens."""
+    m = 1 + Decimal(str(margin or 0)) / 100
+    ein, eout = Decimal(str(in_eur or 0)) * m, Decimal(str(out_eur or 0)) * m
+    per = lambda eur, tok: str((eur / Decimal(tok) * 1_000_000).quantize(Decimal("0.0001"))) if tok else "0"  # noqa: E731
+    return {"margin": str(Decimal(str(margin or 0))), "in_eur": str(ein.quantize(Decimal("0.000001"))), "out_eur": str(eout.quantize(Decimal("0.000001"))),
+            "in_per_million": per(ein, int(in_tokens or 0)), "out_per_million": per(eout, int(out_tokens or 0))}
+
+
+def lookup_price(provider, label):
+    """Ask Claude (with the web search) what the supplier of this API charges per request: the purchase price in euros -> {"in_eur", "out_eur", "note", "source"}.
+    in_eur is the price of the request, out_eur only what is charged separately for the answer or data that comes back (mostly 0). Raises ValueError with a readable message."""
+    import json
+    import re
+
+    from . import ai
+
+    if provider in AI_PROVIDERS:
+        raise ValueError("Een AI-aanbieder rekent per token: die prijzen staan bij Admin → AI (prijzen).")
+    prompt = (f"What does the supplier of the {label} API (provider key: {provider}) charge for one request? I need our purchase price (what we pay as a customer, pay-as-you-go) in EUR, from the official price list on the internet. "
+              "Reply with ONLY a JSON object: {\"in_eur\": number, \"out_eur\": number, \"note\": \"one short sentence in Dutch about what the price is for\", \"source\": \"url of the price list\"}. "
+              "in_eur = the price of one request. out_eur = only what is charged separately for the answer or the data that comes back (almost always 0). If the supplier has tiers, take the standard price of one request at normal use; "
+              "if the price is in another currency, convert it to EUR approximately; if there is no price per request but a bundle, divide it by the number of requests in the bundle. "
+              "If you cannot find a price, use null for in_eur.")
+    out = ai.claude("You research prices of web APIs. Reply with ONLY a JSON object, no other text.", prompt, max_tokens=800, timeout=120, web=True)
+    m = re.search(r"\{.*\}", out, re.S)
+    try:
+        d = json.loads(m.group(0)) if m else {}
+    except ValueError:
+        d = {}
+    try:
+        ein, eout = Decimal(str(d.get("in_eur"))), Decimal(str(d.get("out_eur") or 0))
+    except ArithmeticError:
+        raise ValueError("Claude vond geen prijs voor deze API. Vul de inkoopprijs zelf in.")
+    if ein < 0 or eout < 0 or ein > 5 or eout > 5:
+        raise ValueError("Claude gaf een prijs die niet klopt. Vul de inkoopprijs zelf in.")
+    return {"in_eur": ein.quantize(Decimal("0.000001")), "out_eur": eout.quantize(Decimal("0.000001")), "note": str(d.get("note") or "")[:300], "source": str(d.get("source") or "")[:300]}
+
+
 def track(provider, method="GET", ok=True):
     """Count one request of the first link of this provider that is on, in the central tokens system: one line in the AI use (the input and the output tokens of the request; what it costs us, what is charged
     with the margin of the group) and the charge is taken from the credit of the person who asks (when credit is required for that person). When that credit is gone the link is switched off
@@ -57,8 +98,8 @@ def track(provider, method="GET", ok=True):
         st = AiSettings.load()
         grp, billable, owner, margins, cfg = aiusage._billing(st, user)
         rate = Decimal(str(st.rate or 1)) if st.cost_currency != st.currency else Decimal(1)
-        mi, mo = [Decimal(str(x)) for x in (margins or aiusage.margins_of(st, grp))] if billable else (Decimal(0), Decimal(0))
-        charged = (ein * (1 + mi / 100) + eout * (1 + mo / 100)).quantize(Decimal("0.000001"))  # (the prices are in the currency that is charged)
+        m = Decimal(str(obj.margin_pct)) if billable else Decimal(0)  # the margin of the link (35% as standard); a cost of the reseller himself has none
+        charged = ((ein + eout) * (1 + m / 100)).quantize(Decimal("0.000001"))  # (the prices are in the currency that is charged)
         eur = ein + eout
         AiUsage.objects.create(user=user, user_label=(getattr(user, "email", "") or "")[:254], group=grp, billable=billable, owner=owner, source=f"API {obj.slug}", purpose=("POST" if write else "GET"),
                                provider="api", model=obj.slug[:60], tokens_in=tin, tokens_out=tout, ok=ok, cost=(eur / rate).quantize(Decimal("0.000001")), rate=rate, charged=charged)

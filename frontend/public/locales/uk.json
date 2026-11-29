@@ -9663,5 +9663,16 @@
   "Rekent de inkoopprijs van de input en de output van een request om naar tokens, tegen de waarde van een AI-token.": "Переводить закупівельну ціну вхідних і вихідних даних запиту в токени за вартістю одного AI-токена.",
   "Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.": "Скільки нам коштує використання цього API: закупівельна ціна за запит у євро, для вхідних і вихідних даних, переведена в токени (одиницю використання AI). Кожен запит списується з балансу через центральну систему токенів. Це бачить лише superadmin+.",
   "input-tokens": "вхідні токени",
-  "output-tokens": "вихідні токени"
+  "output-tokens": "вихідні токени",
+  "De ingevulde prijzen zijn omgerekend.": "Введені ціни було перераховано.",
+  "Inkoopprijs gevonden": "Закупівельну ціну знайдено",
+  "Kies AI-tokens berekenen voor de verkoopprijs per token.": "Виберіть «Розрахувати AI-токени», щоб отримати продажну ціну за токен.",
+  "Marge op de inkoopprijs (%)": "Маржа на закупівельну ціну (%)",
+  "Prijs opvragen…": "Запит ціни…",
+  "Verkoopprijs per 1 miljoen tokens": "Продажна ціна за 1 мільйон токенів",
+  "Verkoopprijs per request": "Продажна ціна за запит",
+  "Vraagt aan Claude wat de aanbieder van deze API per request rekent (de inkoopprijs, van de prijslijst op internet), zet dat in de velden, rekent het om naar input- en output-tokens en berekent de verkoopprijs per token met de marge (standaard 35%). Lukt het opvragen niet, dan worden de ingevulde prijzen omgerekend.": "Запитує в Claude, скільки постачальник цього API бере за запит (закупівельна ціна з прайс-листа в інтернеті), вносить це в поля, переводить у вхідні та вихідні токени й розраховує продажну ціну за токен із маржею (за замовчуванням 35%). Якщо запит не вдається, введені ціни буде перераховано.",
+  "input": "вхід",
+  "marge": "маржа",
+  "output": "вихід"
 }
