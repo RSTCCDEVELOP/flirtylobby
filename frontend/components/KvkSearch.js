@@ -10,10 +10,12 @@
 import { useEffect, useState } from "react";
 import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
-import { IconCheck, IconSearch, IconUsers } from "./Icons";
+import { IconBriefcase, IconCheck, IconGlobe, IconInfo, IconMail, IconSearch, IconUsers } from "./Icons";
+import Tabs from "./Tabs";
 import KitScope from "../lib/ui-kit/KitScope";
 
 const BOX = { border: "1px solid color-mix(in srgb, var(--blue, #2f7de1) 18%, transparent)", borderRadius: "var(--e2e-radius, 12px)", padding: ".9rem 1rem", display: "grid", gap: ".8rem", background: "color-mix(in srgb, var(--blue, #2f7de1) 6%, var(--card, #fff))" };
+const SOCIAL = { linkedin: "LinkedIn", facebook: "Facebook", instagram: "Instagram", x: "X", youtube: "YouTube", tiktok: "TikTok" };
 const KIND = { bedrijf: "Bedrijf", organisatie: "Organisatie", vereniging: "Vereniging", club: "Club" };
 
 // The KVK Handelsregister in the entity screen. It only shows when the KVK link (Admin > API keys) is on and this person may use it: search on name, KVK number or postcode with house number,
@@ -24,6 +26,7 @@ export default function KvkSearch({ onFill, canEdit }) {
   const [busy, setBusy] = useState(false);
   const [results, setResults] = useState(null); // null = popup closed
   const [err, setErr] = useState("");
+  const [ptab, setPtab] = useState("general");
   const [pick, setPick] = useState(null); // { row, fields, kind, persons: [{first_name, last_name, role, email, phone, on}] }
 
   useEffect(() => { api("/entities/kvk/status/").then((r) => setLinked(!!r.linked)).catch(() => setLinked(false)); }, []);
@@ -47,6 +50,7 @@ export default function KvkSearch({ onFill, canEdit }) {
       if (row.web?.phone) fields.phone = row.web.phone;
       if (row.web?.email) fields.email = row.web.email;
       if (row.web?.vat_no) fields.vat_no = row.web.vat_no;
+      setPtab("general");
       setPick({ row, fields, kind: d.kind || "", persons: (d.persons || []).map((p) => ({ ...p, email: "", phone: "", on: true })) });
     } catch (x) { setErr(errorText(x)); }
     setBusy(false);
@@ -59,13 +63,23 @@ export default function KvkSearch({ onFill, canEdit }) {
   }
   const setPerson = (i, patch) => setPick((p) => ({ ...p, persons: p.persons.map((x, j) => (j === i ? { ...x, ...patch } : x)) }));
   const F = pick?.fields || {};
-  const rows = pick && [
-    [tx("Naam"), F.company_name], [tx("Juridische naam"), F.legal_name], [tx("KVK-nummer"), F.registration_no], [tx("Rechtsvorm"), F.legal_form],
-    [tx("Adres"), [F.street, F.house_number].filter(Boolean).join(" ")], [tx("Postcode en plaats"), [F.postal_code, F.city].filter(Boolean).join(" ")], [tx("Land"), F.country], [tx("Website"), F.website], [tx("Telefoon"), F.phone], [tx("E-mail"), F.email], [tx("Btw-nummer"), F.vat_no],
-    [tx("Handelsnamen"), (F.trade_names || []).join(", ")], [tx("Soort"), pick.kind ? tx(KIND[pick.kind]) : ""],
-    [tx("RSIN"), F.rsin], [tx("Vestigingsnummer"), F.establishment_no], [tx("Datum van inschrijving"), F.registered_on], [tx("Aantal werkzame personen"), F.employees],
-    [tx("Activiteiten (SBI)"), (F.activities || []).map((a) => `${a.code} ${a.description}`).join("; ")],
-  ].filter((r) => r[1]);
+  const C = pick?.row?.content || {};
+  const sections = pick && {
+    general: [[tx("Naam"), F.company_name], [tx("Juridische naam"), F.legal_name], [tx("Soort"), pick.kind ? tx(KIND[pick.kind]) : ""], [tx("Rechtsvorm"), F.legal_form], [tx("Handelsnamen"), (F.trade_names || []).join(", ")]],
+    contact: [[tx("Adres"), [F.street, F.house_number].filter(Boolean).join(" ")], [tx("Postcode en plaats"), [F.postal_code, F.city].filter(Boolean).join(" ")], [tx("Land"), F.country],
+              [tx("Website"), F.website], [tx("Telefoon"), F.phone], [tx("E-mail"), F.email]],
+    registration: [[tx("KVK-nummer"), F.registration_no], [tx("Btw-nummer"), F.vat_no], [tx("RSIN"), F.rsin], [tx("Vestigingsnummer"), F.establishment_no], [tx("Datum van inschrijving"), F.registered_on], [tx("Aantal werkzame personen"), F.employees]],
+  };
+  const filled = (k) => (sections?.[k] || []).filter((r) => r[1] !== undefined && r[1] !== "" && r[1] !== null);
+  const hasContent = !!(C.title || C.description || C.about || C.image || Object.keys(C.social || {}).length);
+  const ptabs = pick ? [["general", tx("Algemeen"), <IconBriefcase key="g" />], ...(filled("contact").length ? [["contact", tx("Contact en adres"), <IconMail key="c" />]] : []),
+    ["registration", tx("Registratie"), <IconInfo key="r" />], ...(hasContent ? [["content", tx("Content"), <IconGlobe key="w" />]] : []),
+    ...(pick.persons.length ? [["persons", `${tx("Contactpersonen")} (${pick.persons.length})`, <IconUsers key="p" />]] : [])] : [];
+  const KV = ({ rows }) => rows.length ? (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(14rem, 1fr))", gap: ".7rem 1.2rem", padding: ".8rem 1rem", borderRadius: 10, background: "color-mix(in srgb, var(--blue, #2f7de1) 5%, var(--card, #fff))", border: "1px solid var(--line, rgba(0,0,0,.1))" }}>
+      {rows.map(([k, v]) => <div key={k} style={{ minWidth: 0 }}><small className="muted" style={{ display: "block" }}>{k}</small><span style={{ overflowWrap: "anywhere" }}>{v}</span></div>)}
+    </div>
+  ) : <p className="muted" style={{ margin: 0 }}>{tx("De KVK heeft hier geen gegevens over.")}</p>;
 
   const close = () => { setResults(null); setPick(null); setErr(""); };
   return (
@@ -99,13 +113,35 @@ export default function KvkSearch({ onFill, canEdit }) {
               </>
             ) : <p className="muted" style={{ margin: 0 }}>{tx("Niets gevonden. Probeer een deel van de naam, of een KVK-nummer.")}</p>)}
             {pick && (
-              <div style={{ display: "grid", gap: ".8rem" }}>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(14rem, 1fr))", gap: ".6rem 1.2rem", padding: ".8rem 1rem", borderRadius: 10, background: "color-mix(in srgb, var(--blue, #2f7de1) 5%, var(--card, #fff))", border: "1px solid var(--line, rgba(0,0,0,.1))" }}>
-                  {rows.map(([k, v]) => <div key={k} style={{ minWidth: 0 }}><small className="muted" style={{ display: "block" }}>{k}</small><span style={{ overflowWrap: "anywhere" }}>{v}</span></div>)}
-                </div>
-                {pick.persons.length > 0 && (
+              <div style={{ display: "grid", gap: ".9rem" }}>
+                <Tabs value={ptabs.some((t) => t[0] === ptab) ? ptab : "general"} onChange={setPtab} tabs={ptabs} />
+                {ptab === "general" && <KV rows={filled("general")} />}
+                {ptab === "contact" && <KV rows={filled("contact")} />}
+                {ptab === "registration" && (
+                  <>
+                    <KV rows={filled("registration")} />
+                    {(F.activities || []).length > 0 && (
+                      <div style={{ display: "grid", gap: ".35rem" }}>
+                        <strong>{tx("Activiteiten (SBI)")}</strong>
+                        {F.activities.map((a, i) => <div key={i} style={{ display: "flex", gap: ".7rem" }}><code>{a.code}</code><span style={{ flex: 1 }}>{a.description}{a.main && <span className="e2e-badge" style={{ marginLeft: ".5rem" }}>{tx("Hoofdactiviteit")}</span>}</span></div>)}
+                      </div>
+                    )}
+                  </>
+                )}
+                {ptab === "content" && (
+                  <div style={{ display: "flex", gap: "1rem", alignItems: "flex-start", flexWrap: "wrap" }}>
+                    {C.image && <img src={C.image} alt="" style={{ width: 150, maxHeight: 120, objectFit: "cover", borderRadius: 10, border: "1px solid var(--line, rgba(0,0,0,.12))" }} />}
+                    <div style={{ flex: 1, minWidth: "14rem", display: "grid", gap: ".5rem" }}>
+                      {C.title && <strong>{C.title}</strong>}
+                      {C.url && <small className="muted" style={{ overflowWrap: "anywhere" }}>{C.url}</small>}
+                      {C.description && <p style={{ margin: 0 }}>{C.description}</p>}
+                      {C.about && <p style={{ margin: 0 }} className="muted">{C.about}</p>}
+                      {Object.keys(C.social || {}).length > 0 && <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}>{Object.entries(C.social).map(([k, u]) => <a key={k} className="e2e-badge" href={u} target="_blank" rel="noopener noreferrer">{SOCIAL[k] || k}</a>)}</div>}
+                    </div>
+                  </div>
+                )}
+                {ptab === "persons" && (
                   <div style={{ display: "grid", gap: ".5rem" }}>
-                    <strong style={{ display: "flex", alignItems: "center", gap: ".4rem" }}><IconUsers width={15} height={15} />{tx("Contactpersonen")}</strong>
                     <p className="muted" style={{ margin: 0 }}>{tx("De KVK noemt deze personen. Wil je ze ook als gebruiker aanmaken en direct aan dit bedrijf koppelen? Vul hun e-mailadres in; dat gebeurt bij het opslaan.")}</p>
                     {pick.persons.map((p, i) => (
                       <div key={i} style={{ display: "grid", gridTemplateColumns: "auto minmax(0, 1fr) minmax(0, 1.2fr)", gap: ".7rem", alignItems: "center" }}>
