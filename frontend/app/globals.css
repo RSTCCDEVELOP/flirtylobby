@@ -5364,3 +5364,26 @@ html[data-pbbar="1"] .img-place-bar { display: none !important; }
 /* a switch with a text (a card with a title and a description) always sits at the top, next to the title: not in the middle of a tall card */
 label:has(> .switch):has(small), label:has(> .switch):has(.muted), label.mod-card:has(.switch) { align-items: flex-start !important; }
 label:has(> .switch):has(small) > .switch, label:has(> .switch):has(.muted) > .switch { margin-top: .1rem; flex: none; }
+
+/* ── Edit screen of an API link: tabs with tinted blocks, the same height on every tab, Test on the left of the footer ── */
+.modal.int-modal { max-width: 760px; display: flex; flex-direction: column; gap: 1rem; min-height: min(34rem, 90vh); }
+.int-modal > h2 { margin: 0; }
+.int-tab { display: grid; gap: 1rem; align-content: start; }
+.int-head { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; border-radius: 12px; background: color-mix(in srgb, var(--blue) 8%, var(--card)); }
+.int-head-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.int-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.int-two > label { display: flex; flex-direction: column; gap: .35rem; margin: 0; min-width: 0; }
+.int-two input { width: 100%; }
+.int-opts, .int-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: .8rem; }
+.int-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.int-opt { padding: .8rem 1rem; border-radius: 12px; background: color-mix(in srgb, var(--blue) 6%, var(--card)); border: 1px solid color-mix(in srgb, var(--blue) 14%, transparent); margin: 0; min-width: 0; }
+.int-opt small { font-size: .78rem; line-height: 1.35; }
+.int-note { margin: 0; padding: .7rem 1rem; border-radius: 12px; background: color-mix(in srgb, var(--blue) 8%, var(--card)); font-size: .85rem; line-height: 1.45; }
+.int-hint { margin: 0; font-size: .8rem; color: var(--muted); }
+.int-status { display: flex; align-items: center; gap: .6rem; padding: .65rem 1rem; border-radius: 12px; font-size: .85rem; margin-top: auto; background: color-mix(in srgb, var(--muted) 10%, var(--card)); }
+.int-status.ok { background: color-mix(in srgb, var(--ok) 12%, var(--card)); color: var(--ok); }
+.int-status.fail { background: color-mix(in srgb, var(--danger) 10%, var(--card)); color: var(--danger); }
+.int-foot { align-items: center; padding-top: .9rem; border-top: 1px solid color-mix(in srgb, var(--muted) 25%, transparent); margin-top: auto; }
+.int-foot > .btn:first-child { margin-right: auto; }
+.int-modal .modal-tabs, .int-modal [role="tablist"] { margin: 0; }
+@media (max-width: 640px) { .int-two, .int-roles { grid-template-columns: 1fr; } }

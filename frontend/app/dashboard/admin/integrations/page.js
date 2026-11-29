@@ -433,31 +433,33 @@ export default function Integrations() {
           <form className="card modal form int-modal" onClick={(e) => e.stopPropagation()} onSubmit={save} onInvalidCapture={(e) => { const t = e.target.closest?.("[data-tab]")?.dataset.tab; if (tabbed && t && t !== itab) setModal((m) => ({ ...m, tab: t })); }}>
             <h2>{modal.id ? tx("Koppeling wijzigen") : tx("Nieuwe koppeling")}</h2>
             {tabbed && <Tabs value={itab} onChange={(k) => setModal({ ...modal, tab: k })} tabs={[["general", "Algemeen", <IconSettings key="g" />], ["fields", "Instellingen", <IconKey key="k" />], ["access", "Toegang", <IconShield key="a" />]]} />}
-            <div className="form-grid" data-tab="general" style={tabbed && itab !== "general" ? { display: "none" } : undefined}>
-              <div className="int-system">
-                <span className="muted">{tx("Systeem")}</span>
-                <span className="int-system-row"><span className="int-ico" aria-hidden="true">{(spec(modal.provider)?.label || "?").trim()[0]}</span><strong>{spec(modal.provider)?.label}</strong>
-                  {!modal.id && <button type="button" className="btn sm" onClick={() => { setModal(null); setPicker({ q: "", cat: "" }); }}>{tx("Ander systeem kiezen")}</button>}</span>
+            <div className="int-tab" data-tab="general" style={itab !== "general" ? { display: "none" } : undefined}>
+              <div className="int-head">
+                <span className="int-ico" aria-hidden="true">{(spec(modal.provider)?.label || "?").trim()[0]}</span>
+                <div className="int-head-txt"><small className="muted">{tx("Systeem")}</small><strong>{spec(modal.provider)?.label}</strong></div>
+                {!modal.id && <button type="button" className="btn sm" onClick={() => { setModal(null); setPicker({ q: "", cat: "" }); }}>{tx("Ander systeem kiezen")}</button>}
               </div>
-              <label>{tx("Naam")}<input value={modal.name} onChange={(e) => setModal({ ...modal, name: e.target.value })} required /></label>
-              <label>{tx("Sleutelnaam (slug)")}
-                <input value={modal.slug} onChange={(e) => setModal({ ...modal, slug: e.target.value.toLowerCase() })} pattern="[a-z0-9\-]+" required disabled={!!modal.id} placeholder={tx("bv. anthropic")} />
-              </label>
+              <div className="int-two">
+                <label>{tx("Naam")}<input value={modal.name} onChange={(e) => setModal({ ...modal, name: e.target.value })} required /></label>
+                <label>{tx("Sleutelnaam (slug)")}
+                  <input value={modal.slug} onChange={(e) => setModal({ ...modal, slug: e.target.value.toLowerCase() })} pattern="[a-z0-9\-]+" required disabled={!!modal.id} placeholder={tx("bv. anthropic")} />
+                </label>
+              </div>
               {user?.is_staff && (
-                <div style={{ gridColumn: "1 / -1", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1rem 1.5rem", alignItems: "start" }}>
-                <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={!!modal.superadmin_only} onChange={(e) => setModal({ ...modal, superadmin_only: e.target.checked })} /><span /></span>
+                <div className="int-opts">
+                <label className="check sec-toggle int-opt"><span className="switch"><input type="checkbox" checked={!!modal.superadmin_only} onChange={(e) => setModal({ ...modal, superadmin_only: e.target.checked })} /><span /></span>
                   <span>{tx("Superadmin-koppeling")}<small className="muted" style={{ display: "block" }}>{tx("Alleen superadmins zien en wijzigen deze koppeling, bijvoorbeeld de AI-koppeling die de reseller betaalt.")}</small></span></label>
-                  <label className="check sec-toggle" style={{ alignItems: "flex-start" }}><span className="switch"><input type="checkbox" checked={!!modal.in_installation} onChange={(e) => setModal({ ...modal, in_installation: e.target.checked })} /><span /></span>
+                  <label className="check sec-toggle int-opt"><span className="switch"><input type="checkbox" checked={!!modal.in_installation} onChange={(e) => setModal({ ...modal, in_installation: e.target.checked })} /><span /></span>
                   <span>{tx("In elke installatie meenemen")}<small className="muted" style={{ display: "block" }}>{tx("Deze koppeling gaat met haar sleutel mee met elke nieuwe installatie, staat aan en is meteen beschikbaar zonder instellen. Gebruik dit alleen voor een sleutel die elke installatie mag delen.")}</small></span></label>
-                  {user?.is_superadmin_plus && <label className="check sec-toggle" style={{ alignItems: "flex-start" }}><span className="switch"><input type="checkbox" checked={!!modal.locked} onChange={(e) => setModal({ ...modal, locked: e.target.checked })} /><span /></span>
+                  {user?.is_superadmin_plus && <label className="check sec-toggle int-opt"><span className="switch"><input type="checkbox" checked={!!modal.locked} onChange={(e) => setModal({ ...modal, locked: e.target.checked })} /><span /></span>
                   <span>{tx("Eerst met wachtwoord openen")}<small className="muted" style={{ display: "block" }}>{tx("De koppeling is een gesloten kaart tot iemand hem met het wachtwoord opent (30 minuten). Dan pas zijn instellingen, test en wijzigen zichtbaar.")}</small>
                     {modal.locked && <input type="password" autoComplete="new-password" minLength={8} placeholder={modal.id && !modal.lock_password ? tx("Nieuw wachtwoord (leeg = ongewijzigd)") : tx("Kies een wachtwoord (minstens 8 tekens)")} value={modal.lock_password || ""} onChange={(e) => setModal({ ...modal, lock_password: e.target.value })} style={{ marginTop: ".4rem" }} />}</span></label>}
-                  {user?.is_superadmin_plus && <label className="check sec-toggle" style={{ alignItems: "flex-start" }}><span className="switch"><input type="checkbox" checked={!!modal.always_on} onChange={(e) => setModal({ ...modal, always_on: e.target.checked })} /><span /></span>
+                  {user?.is_superadmin_plus && <label className="check sec-toggle int-opt"><span className="switch"><input type="checkbox" checked={!!modal.always_on} onChange={(e) => setModal({ ...modal, always_on: e.target.checked })} /><span /></span>
                   <span>{tx("Altijd aan bij opstarten")}<small className="muted" style={{ display: "block" }}>{tx("Nodig om de installatie af te maken: de koppeling wordt bij elke start vanzelf aangezet en kan niet uit. Er is geen wachtwoord nodig om hem te activeren (de sleutel komt uit de omgeving van de server of van de easy2edit-server). Alleen een superadmin+ kan dit instellen.")}</small></span></label>}
                 </div>
               )}
             </div>
-            <div className="form-grid" data-tab="fields" style={tabbed && itab !== "fields" ? { display: "none" } : undefined}>
+            <div className="form-grid int-tab" data-tab="fields" style={itab !== "fields" ? { display: "none" } : undefined}>
               {fields.map((f) => (
                 <label key={f.key}>{f.label}
                   {f.type === "select" ? (
@@ -494,24 +496,24 @@ export default function Integrations() {
                   )}
                 </label>
               ))}
+              <p className="int-hint" style={{ gridColumn: "1 / -1" }}>{tx("Sleutels worden versleuteld opgeslagen en nooit meer getoond. Na het opslaan druk je op Test.")}</p>
             </div>
-            <div className="form-grid" data-tab="access" style={itab !== "access" ? { display: "none" } : undefined}>
-              <p className="muted" style={{ gridColumn: "1 / -1", margin: 0 }}>{tx("Kies wie deze API mag gebruiken. De API werkt alleen wanneer iemand met zo'n rol is ingelogd (of, bij Systeem, wanneer de website of een achtergrondtaak hem gebruikt). Staat een rol uit, dan doet de API voor die rol niet mee.")}</p>
-              <div className="role-grid" style={{ gridColumn: "1 / -1", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: ".8rem 1.2rem" }}>
+            <div className="int-tab" data-tab="access" style={itab !== "access" ? { display: "none" } : undefined}>
+              <p className="int-note">{tx("Kies wie deze API mag gebruiken. De API werkt alleen wanneer iemand met zo'n rol is ingelogd (of, bij Systeem, wanneer de website of een achtergrondtaak hem gebruikt). Staat een rol uit, dan doet de API voor die rol niet mee.")}</p>
+              <div className="int-roles">
                 {[["system", "Systeem", "De website zelf: bezoekers, leden en achtergrondtaken zonder inlog."], ["admin", "Admin", "Een ingelogde beheerder met rechten in het beheergedeelte."], ["superadmin", "Superadmin", "Een ingelogde superadmin."], ["superplus", "Superadmin+", "Een ingelogde superadmin+."]].map(([k, label, hint]) => (
-                  <label key={k} className="check sec-toggle" style={{ alignItems: "flex-start" }} data-help={tx(hint)}>
+                  <label key={k} className="check sec-toggle int-opt" data-help={tx(hint)}>
                     <span className="switch"><input type="checkbox" checked={modal[`allow_${k}`] !== false} disabled={!user?.is_staff} onChange={(e) => setModal({ ...modal, [`allow_${k}`]: e.target.checked })} /><span /></span>
                     <span>{tx(label)}<small className="muted" style={{ display: "block" }}>{tx(hint)}</small></span>
                   </label>
                 ))}
               </div>
-              {!user?.is_staff && <p className="muted" style={{ gridColumn: "1 / -1", margin: 0 }}>{tx("Alleen een superadmin kan dit wijzigen.")}</p>}
+              {!user?.is_staff && <p className="muted" style={{ margin: 0 }}>{tx("Alleen een superadmin kan dit wijzigen.")}</p>}
             </div>
-            <p className="muted" style={{ margin: 0, fontSize: ".8rem" }}>{tx("Sleutels worden versleuteld opgeslagen en nooit meer getoond. Na het opslaan druk je op Test.")}</p>
             {modal.notice && <div className="alert ok">{modal.notice}</div>}
             {modal.error && <div className="alert">{modal.error}</div>}
-            {modal.id && modal.last_test_at !== undefined && !dirty && <div className={`int-msg ${modal.testing ? "wait" : statusOf(modal)}`} style={{ display: "flex", gap: ".5rem", alignItems: "center" }}><span className={`dot ${modal.testing ? "wait" : statusOf(modal)}`} />{modal.testing ? tx(STATUS_TEXT.wait) : modal.last_test_message || tx(STATUS_TEXT[statusOf(modal)])}</div>}
-            <div className="row">
+            {modal.id && modal.last_test_at !== undefined && !dirty && <div className={`int-status ${modal.testing ? "wait" : statusOf(modal)}`}><span className={`dot ${modal.testing ? "wait" : statusOf(modal)}`} /><span>{modal.testing ? tx(STATUS_TEXT.wait) : modal.last_test_message || tx(STATUS_TEXT[statusOf(modal)])}</span></div>}
+            <div className="row int-foot">
               {L >= 2 && <button type="button" className="btn" disabled={modal.testing} data-help={tx("Test de verbinding met dit systeem. Wijzigingen die je nog niet hebt opgeslagen worden eerst opgeslagen. Het resultaat zie je direct onder in dit scherm.")} onClick={testModal}>{modal.testing ? tx("Testen…") : dirty ? tx("Opslaan en testen") : tx("Test")}</button>}
               <span style={{ flex: 1 }} />
               <button type="button" className="btn" onClick={() => setModal(null)}>{tx("Annuleren")}</button>
