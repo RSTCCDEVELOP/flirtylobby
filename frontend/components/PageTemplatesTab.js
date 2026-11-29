@@ -71,7 +71,7 @@ export default function PageTemplatesTab({ page, lang, getSettings, onLoaded }) 
   const done = (m) => { setMsg(m); setErr(""); };
 
   async function applySettings(ids) {
-    const r = await api(`/pages/${page.id}/apply-settings/`, { method: "POST", body: { pages: ids, settings: getSettings() } });
+    const r = await api(`/pages/${page.id}/apply-settings/`, { method: "POST", body: { pages: ids, ...(getSettings ? { settings: getSettings() } : {}) } });
     done(tx("De pagina-instellingen zijn doorgevoerd naar {n} pagina's.").replace("{n}", r.count));
   }
   async function applyTemplate(t, ids) {
@@ -82,7 +82,7 @@ export default function PageTemplatesTab({ page, lang, getSettings, onLoaded }) 
   }
   async function save() {
     setErr("");
-    try { await api("/pages/templates/", { method: "POST", body: { page: page.id, name: name.trim(), settings: getSettings() } }); done(tx("De template is opgeslagen.")); reload(); } catch (e) { setErr(errorText(e)); }
+    try { await api("/pages/templates/", { method: "POST", body: { page: page.id, name: name.trim(), ...(getSettings ? { settings: getSettings() } : {}) } }); done(tx("De template is opgeslagen.")); reload(); } catch (e) { setErr(errorText(e)); }
   }
   async function rename(t) {
     const n = await promptDialog(tx("Naam van de template"), t.name);
@@ -111,7 +111,7 @@ export default function PageTemplatesTab({ page, lang, getSettings, onLoaded }) 
     <>
       <section className="pgs-card" data-easy2edit-tag="ui-page-settings-spread">
         <strong>{tx("Instellingen doorvoeren")}</strong>
-        <small className="muted">{tx("Geef andere pagina's dezelfde pagina-opzet en achtergrond als deze pagina. Wat je nu op het scherm ziet wordt gebruikt, ook als je nog niet hebt opgeslagen.")}</small>
+        <small className="muted">{tx("Geef andere pagina's dezelfde pagina-opzet, achtergrond en top block als deze pagina. Wat is opgeslagen wordt gebruikt.")}</small>
         <div><button type="button" className="btn primary" onClick={() => setPick({ kind: "settings" })}>{tx("Doorvoeren naar andere pagina's…")}</button></div>
       </section>
 

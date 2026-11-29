@@ -40,7 +40,7 @@ def _bg(p):
 def _out(p):
     return {"background": _bg(p), "id": p.id, "key": p.key, "kind": p.kind, "title": p.title, "path": p.path, "url": p.url, "module": p.module, "enabled": p.enabled,
             "scope": p.scope, "in_menu": p.in_menu, "new_tab": p.new_tab, "audience": p.audience, "parent": p.parent_id, "order": p.order,
-            "setup": p.setup or {}, "slugs": p.slugs or {}, "has_slugs": service.has_slugs(p), "devices": p.devices or {}, "cta": p.cta, "label_link": p.label_link, "available": service.available(p), "locked": p.key in service.ALWAYS_ON, "access": _access(p), "rights": _rights(p), "editable": p.kind == "content" or p.key in service.EDITABLE}
+            "setup": p.setup or {}, "topblock": p.topblock or {}, "slugs": p.slugs or {}, "has_slugs": service.has_slugs(p), "devices": p.devices or {}, "cta": p.cta, "label_link": p.label_link, "available": service.available(p), "locked": p.key in service.ALWAYS_ON, "access": _access(p), "rights": _rights(p), "editable": p.kind == "content" or p.key in service.EDITABLE}
 
 
 def _rights(p):
@@ -316,6 +316,12 @@ def page(request, pk):
         p.setup, err = pagetemplates.clean_setup(d["setup"])
         if err:
             return bad(err)
+    if "topblock" in d:
+        from . import topblock
+
+        p.topblock, err = topblock.clean(d["topblock"])
+        if err:
+            return bad(err)
     if "cta" in d:
         p.cta = bool(d["cta"])
     if "label_link" in d:
@@ -500,7 +506,7 @@ def page_setup(request, key):
     active = theme.merged(SiteSettings.load().theme if modules.enabled("theme") else {})
     chosen = themepacks.manifest_of(setup.get("theme") or "") if setup.get("theme") else None
     values = theme.merged(chosen["values"]) if chosen else active
-    out = {"header": (setup.get("header") or values.get("page_header") or "show") != "hide", "footer": (setup.get("footer") or values.get("page_footer") or "show") != "hide", "theme": None, "css": "", "fonts_url": "", "header_space": int(setup.get("header_space") or 0), "footer_space": int(setup.get("footer_space") or 0)}  # (the space above the header and below the footer, pixels)
+    out = {"topblock": (p.topblock if p and (p.topblock or {}).get("on") else {}), "header": (setup.get("header") or values.get("page_header") or "show") != "hide", "footer": (setup.get("footer") or values.get("page_footer") or "show") != "hide", "theme": None, "css": "", "fonts_url": "", "header_space": int(setup.get("header_space") or 0), "footer_space": int(setup.get("footer_space") or 0)}  # (the space above the header and below the footer, pixels)
     if chosen and modules.enabled("theme"):
         payload = _theme_payload(values)
         css = payload["css"].replace('html:root,html:root[data-theme="light"]', ".page-scope").replace('html:root[data-theme="dark"]', 'html[data-theme="dark"] .page-scope').replace("html:root", ".page-scope")
@@ -640,7 +646,7 @@ def template_apply(request, pk):
     if err:
         return bad(err)
     pagetemplates.apply(data, pages)
-    return Response({"count": len(pages), "pages": [{"id": x.id, "setup": x.setup or {}, "background": _bg(x)} for x in pages]})
+    return Response({"count": len(pages), "pages": [{"id": x.id, "setup": x.setup or {}, "background": _bg(x), "topblock": x.topblock or {}} for x in pages]})
 
 
 @api_view(["GET"])

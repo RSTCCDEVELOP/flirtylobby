@@ -9,6 +9,7 @@ import FloatingUser from "./FloatingUser";
 import SiteFooter from "./SiteFooter";
 import PageSpace from "./PageSpace";
 import SiteHeader from "./SiteHeader";
+import TopBlock from "./TopBlock";
 
 // The frame of a public page: header, the page and footer, as the setup of the page says (header or footer off, its own theme limited to this page, space above the header and below the footer).
 export default function PageShell({ setup, children }) {
@@ -18,6 +19,7 @@ export default function PageShell({ setup, children }) {
       {setup?.css && <style dangerouslySetInnerHTML={{ __html: setup.css }} />}
       <PageSpace which="header" initial={setup?.header_space} />
       {setup?.header !== false ? <SiteHeader /> : <FloatingUser />}
+      <TopBlock data={setup?.topblock} />
       {children}
       {setup?.footer !== false && <SiteFooter />}
       <PageSpace which="footer" initial={setup?.footer_space} />

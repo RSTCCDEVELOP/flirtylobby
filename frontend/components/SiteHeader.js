@@ -21,10 +21,12 @@ import NotificationBell from "./NotificationBell";
 import SandboxPill from "./SandboxPill";
 import HeaderEdit from "./HeaderEditLazy";  // the edit panel is only loaded in edit mode
 import SideMenu from "./SideMenu";
+import Topbar from "./Topbar";
 
 export default function SiteHeader() {
   return (
     <>
+    <Topbar />
     <header className="site-header">
       <ImageEdit target="asset:logo">
         <Link href="/" className="brand">

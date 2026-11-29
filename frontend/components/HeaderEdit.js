@@ -15,6 +15,7 @@ import { tx } from "../lib/t";
 import { IconEdit } from "./Icons";
 import { useSession } from "./Session";
 import Tabs from "./Tabs";
+import { Preview, LAYOUT_DRAW, STYLE_DRAW, MENU_DRAW } from "./HeaderPreviews";
 import ColorInput, { tokenVar } from "./ColorInput";
 
 import Loading from "./Loading";
@@ -27,6 +28,7 @@ export default function HeaderEdit() {
   const [tab, setTab] = useState("look");
   const [sideTab, setSideTab] = useState("behaviour");
   const [designTab, setDesignTab] = useState("shape");  // inside Design: Vorm, Lijnen, Kleur  // the tab Zijmenu has its own tabs: Gedrag, Positie, Uiterlijk
+  const [layTab, setLayTab] = useState("layout");  // inside Layout: Indeling, Stijl, Menu, Topbalk, Hoeken
   const [corners, setCorners] = useState({ tl: true, tr: true, br: true, bl: true }); // the tab Layout: which corners the slider changes
   const [theme, setTheme] = useState(null); // {values, schema}
   const [msg, setMsg] = useState(null);
@@ -62,7 +64,7 @@ export default function HeaderEdit() {
   const fields = theme ? theme.schema.flatMap((g) => g.fields) : [];
   const save = async (values) => { try { await api("/theme/", { method: "PUT", body: { values } }); setMsg(null); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } };
   // The header reads these choices from attributes on <html> that the server sets when the page loads (layout.js): without this the header only changed after closing the panel (a reload). They are put there at once, with the same defaults as the server.
-  const LOOK_ATTR = { header_layout: ["hl", "classic"], header_style: ["hstyle", "solid"], header_sticky: ["hsticky", "yes"], header_side: ["hside", "off"], header_side_v: ["hsidev", "top"], header_side_anchor: ["hsideanchor", "browser"], header_side_div: ["hsidediv", "no"], header_width: ["hwidth", "content"], menu_style: ["menu", "text"], mode_switch: ["modesw", "show"] };
+  const LOOK_ATTR = { topbar: ["tbar", "hide"], topbar_align: ["tbal", "between"], topbar_icon_1: ["tbi1", "truck"], topbar_icon_2: ["tbi2", "calendar"], topbar_icon_3: ["tbi3", "leaf"], header_layout: ["hl", "classic"], header_style: ["hstyle", "solid"], header_sticky: ["hsticky", "yes"], header_side: ["hside", "off"], header_side_v: ["hsidev", "top"], header_side_anchor: ["hsideanchor", "browser"], header_side_div: ["hsidediv", "no"], header_width: ["hwidth", "content"], menu_style: ["menu", "text"], mode_switch: ["modesw", "show"] };
   const setLook = (key, v) => {
     const values = { ...theme.values, [key]: v };
     setTheme({ ...theme, values });
@@ -362,8 +364,33 @@ export default function HeaderEdit() {
               const val = on.length ? Math.max(...on.map((k) => Number(theme.values[`header_r_${k}`]) || 0)) : 0;
               const preset = (list) => setCorners({ tl: list.includes("tl"), tr: list.includes("tr"), br: list.includes("br"), bl: list.includes("bl") });
               const same = (list) => on.length === list.length && list.every((k) => corners[k]);
+              const fld = (k) => fields.find((x) => x.key === k);
+              const pick = (k, draws) => { const f = fld(k); return f ? <div className="hed-pick" role="group" aria-label={tx(f.label)}>{f.choices.map((c) => { const cur = (theme.values[k] || f.default) === c.value; return <button type="button" key={c.value} className={cur ? "on" : ""} aria-pressed={cur} onClick={() => setLook(k, c.value)}><Preview draw={draws[c.value]} /><span>{tx(c.label)}</span></button>; })}</div> : null; };
+              const sel = (k, l) => { const f = fld(k); return f ? <label key={k}>{tx(l)}<select value={theme.values[k] || f.default} onChange={(e) => setLook(k, e.target.value)}>{f.choices.map((c) => <option key={c.value} value={c.value}>{tx(c.label)}</option>)}</select></label> : null; };
+              const topOn = theme.values.topbar === "show";
               return (
                 <div className="hed">
+                  <Tabs value={layTab} onChange={setLayTab} className="tabs-one-row" tabs={[["layout", "Indeling"], ["style", "Stijl"], ["menu", "Menu"], ["topbar", "Topbalk"], ["corners", "Hoeken"]]} />
+                  {layTab === "layout" && <section className="hed-card"><h4>{tx("Indeling van de header")}</h4><small className="muted">{tx("Kies hoe het logo, het menu en de knoppen in de header staan.")}</small>{pick("header_layout", LAYOUT_DRAW)}</section>}
+                  {layTab === "style" && <section className="hed-card"><h4>{tx("Stijl van de header")}</h4>{pick("header_style", STYLE_DRAW)}</section>}
+                  {layTab === "menu" && <section className="hed-card"><h4>{tx("Opmaak van het menu")}</h4><small className="muted">{tx("Kies hoe de menu-items eruitzien.")}</small>{pick("menu_style", MENU_DRAW)}{sel("menu_case", "Letters van het menu")}</section>}
+                  {layTab === "topbar" && (
+                    <section className="hed-card">
+                      <h4>{tx("Topbalk")}</h4>
+                      <small className="muted">{tx("Een balk boven de header met maximaal drie korte teksten, bijvoorbeeld gratis verzending of de bedenktijd. De teksten pas je aan op de pagina zelf (klik erop), per taal.")}</small>
+                      <label className="hed-sw"><span className="switch"><input type="checkbox" checked={topOn} onChange={(e) => setLook("topbar", e.target.checked ? "show" : "hide")} /><span /></span><span className="hed-sw-t"><b>{tx("Topbalk tonen")}</b></span></label>
+                      {topOn && <>
+                        {sel("topbar_align", "Uitlijning")}
+                        {[1, 2, 3].map((n) => sel(`topbar_icon_${n}`, `${tx("Icoon van tekst")} ${n}`))}
+                        <div className="theme-grid">
+                          <label>{tx("Achtergrond")}<ColorInput value={theme.values.topbar_bg || ""} tokens allowNone onValue={(x) => setLook("topbar_bg", x)} style={{ width: 44, height: 34 }} /></label>
+                          <label>{tx("Tekstkleur")}<ColorInput value={theme.values.topbar_fg || ""} tokens allowNone onValue={(x) => setLook("topbar_fg", x)} style={{ width: 44, height: 34 }} /></label>
+                        </div>
+                        <small className="muted">{tx("De kleuren zie je na het sluiten van dit paneel (de pagina wordt ververst).")}</small>
+                      </>}
+                    </section>
+                  )}
+                  {layTab === "corners" && (
                   <section className="hed-card hed-corners">
                     <h4>{tx("Hoeken")}</h4>
                     <small className="muted">{tx("Maak de hoeken van de header rond. Kies welke hoeken de schuif aanpast: alle vier, alleen boven of onder, of één hoek.")}</small>
@@ -377,6 +404,7 @@ export default function HeaderEdit() {
                     <div className="hed-field"><span className="hed-lbl">{tx("Afronding")}<b className="hed-val">{val} px</b></span>
                       <input type="range" min={0} max={60} step={2} value={val} disabled={!on.length} onChange={(e) => setRadius(Number(e.target.value))} /></div>
                   </section>
+                  )}
                 </div>
               );
             })())}

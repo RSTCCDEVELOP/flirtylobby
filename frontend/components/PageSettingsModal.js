@@ -20,7 +20,9 @@ import MediaPicker from "./MediaPicker";
 import Tabs from "./Tabs";
 import ThemeFields from "./ThemeFields";
 import PageImportTab from "./PageImportTab";
-import PageTemplatesTab from "./PageTemplatesTab";
+import ColorInput from "./ColorInput";
+import TopBlock from "./TopBlock";
+import { ICON_PATHS } from "./TopbarIcons";
 import { translateName } from "../lib/translate-name";
 import { alertDialog, confirmDialog } from "../lib/dialog";
 
@@ -51,6 +53,7 @@ function placeMany(bg, list) {
   }
   return { ...bg, items: trim(items), cells };
 }
+const ICON_LABEL = { truck: "Bezorgwagen", calendar: "Kalender", leaf: "Blad", heart: "Hart", star: "Ster", shield: "Schild", gift: "Cadeau", return: "Retour", lock: "Slot", phone: "Telefoon" };
 const emptySeo = { title: "", description: "", og_media: null, og_image: null, noindex: false, canonical: "" };
 
 // Pop-up with the basics of one page: name, audience, SEO per language and a background (picture or video) from the media library.
@@ -61,6 +64,8 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
   useEffect(() => { api(`/siteimport/page/${page.key}/`).then((i) => setImp(i?.imported ? i : null)).catch(() => {}); }, [page.key]);
   const [form, setForm] = useState({ slugs: { ...(page.slugs || {}) }, title: { ...page.title }, audience: page.audience, new_tab: !!page.new_tab, url: page.url || "" });
   const [setup, setSetup] = useState({ theme: page.setup?.theme || "", header: page.setup?.header || "", footer: page.setup?.footer || "", header_space: page.setup?.header_space || 0, footer_space: page.setup?.footer_space || 0 }); // this page only: its own theme, header and footer
+  const [tb, setTb] = useState({ on: !!page.topblock?.on, items: page.topblock?.items || [], align: page.topblock?.align || "between", size: page.topblock?.size || "normal", divider: page.topblock?.divider !== false, bg: page.topblock?.bg || "", fg: page.topblock?.fg || "" });  // the top block of the page
+  const [tbLang, setTbLang] = useState(defaultLang || langs[0].code);
   const [themes, setThemes] = useState([]);
   const [defaults, setDefaults] = useState({ page_header: "show", page_footer: "show" });
   const [mo, setMo] = useState({ devices: { desktop: page.devices?.desktop !== false, tablet: page.devices?.tablet !== false, mobile: page.devices?.mobile !== false }, cta: !!page.cta, label_link: !!page.label_link }); // the item in the header menu
@@ -139,10 +144,11 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
   const dirty = useRef(false);
   const mounted = useRef(false);
   // live: the sliders of the space above the header and below the footer show their result on the page at once (the page listens to "page-space"); closing without saving puts the saved values back
+  useEffect(() => { window.dispatchEvent(new CustomEvent("page-topblock", { detail: tb })); }, [tb]);
   const spaceSaved = useRef({ header: page.setup?.header_space || 0, footer: page.setup?.footer_space || 0 });
   useEffect(() => { window.dispatchEvent(new CustomEvent("page-space", { detail: { header: setup.header_space || 0, footer: setup.footer_space || 0 } })); }, [setup.header_space, setup.footer_space]);
   useEffect(() => () => { if (!docked) window.dispatchEvent(new CustomEvent("page-space", { detail: spaceSaved.current })); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const bgKey = JSON.stringify([bg.items.map((i) => (i ? [i.type, i.media] : null)), bg.cells, bg.overlay, bg.gap, bg.padding, bg.border_width, bg.border_color, setup.header_space, setup.footer_space]);  // (the space above the header and below the footer is saved by itself too)
+  const bgKey = JSON.stringify([tb, bg.items.map((i) => (i ? [i.type, i.media] : null)), bg.cells, bg.overlay, bg.gap, bg.padding, bg.border_width, bg.border_color, setup.header_space, setup.footer_space]);  // (the space above the header and below the footer is saved by itself too)
   useEffect(() => {
     if (!mounted.current) { mounted.current = true; return undefined; }
     if (!docked) return undefined;
@@ -165,7 +171,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
     setBusy(true); setError("");
     try {
       const body = { title: form.title, background: bgBody() };
-      if (canSetup) body.setup = setup;
+      if (canSetup) { body.setup = setup; body.topblock = tb; }
       if (page.kind !== "system") { body.audience = form.audience; body.new_tab = form.new_tab; }
       if (canRights) body.rights = rows;
       body.devices = mo.devices; body.cta = mo.cta; if (page.kind === "menu") body.label_link = mo.label_link;
@@ -188,7 +194,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
     } catch (err) { setError(errorText(err)); setBusy(false); }
   }
 
-  const tabs = [...(lead ? [["layout", "Indeling", <IconSliders key="l" />]] : []), ["general", "Algemeen", <IconSliders key="g" />], ...(imp ? [["import", "Import", <IconSliders key="i" />]] : []), ...(page.has_slugs ? [["slugs", "Adres", <IconSearch key="a" />]] : []), ["menu", "Menu", <IconSliders key="m" />], ["footer", "Footer", <IconSliders key="f" />], ...(canSetup ? [["setup", "Pagina-opzet", <IconSliders key="o" />]] : []), ...(page.kind !== "system" ? [["security", "Beveiliging", <IconUser key="u" />]] : []), ["rights", "Rechten", <IconUser key="r" />], ["seo", "SEO", <IconSearch key="s" />], ["background", "Achtergrond", <IconImage key="b" />], ...(canSetup ? [["templates", "Templates", <IconSliders key="t" />]] : []), ...(page.kind === "content" ? [["layout", "Opmaak", <IconSliders key="l" />]] : [])];
+  const tabs = [...(lead ? [["layout", "Indeling", <IconSliders key="l" />]] : []), ["general", "Algemeen", <IconSliders key="g" />], ...(imp ? [["import", "Import", <IconSliders key="i" />]] : []), ...(page.has_slugs ? [["slugs", "Adres", <IconSearch key="a" />]] : []), ["menu", "Menu", <IconSliders key="m" />], ["footer", "Footer", <IconSliders key="f" />], ...(canSetup ? [["setup", "Pagina-opzet", <IconSliders key="o" />], ["topblock", "Top block", <IconSliders key="tb" />]] : []), ...(page.kind !== "system" ? [["security", "Beveiliging", <IconUser key="u" />]] : []), ["rights", "Rechten", <IconUser key="r" />], ["seo", "SEO", <IconSearch key="s" />], ["background", "Achtergrond", <IconImage key="b" />], ...(page.kind === "content" ? [["layout", "Opmaak", <IconSliders key="l" />]] : [])];
   return (
     <div className={docked ? "pgs-dockwrap" : "overlay"} onClick={docked ? undefined : onClose}>
       <form className={docked ? "pgs form docked" : "card modal pgs form"} onClick={(e) => e.stopPropagation()} onSubmit={save}>
@@ -281,7 +287,38 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
             </>
           )}
 
-          {tab === "templates" && canSetup && <PageTemplatesTab page={page} lang={defaultLang || langs[0].code} getSettings={() => ({ setup, background: bgBody() })} onLoaded={(p) => { setSetup({ theme: p.setup?.theme || "", header: p.setup?.header || "", footer: p.setup?.footer || "", header_space: p.setup?.header_space || 0, footer_space: p.setup?.footer_space || 0 }); setBg(bgOf(p.background)); }} />}
+
+          {tab === "topblock" && canSetup && (() => {
+            const setItem = (i, patch) => setTb({ ...tb, items: tb.items.map((x, n) => (n === i ? { ...x, ...patch } : x)) });
+            return (
+              <>
+                <p className="muted" style={{ margin: 0 }}>{tx("Een blok bovenaan de pagina, onder de header, met maximaal vier korte teksten en een icoon, bijvoorbeeld \"Gratis verzending in Nederland vanaf €75\".")}</p>
+                <label className="hed-sw" style={{ display: "flex", gap: ".6rem", alignItems: "center" }}><span className="switch"><input type="checkbox" checked={tb.on} onChange={(e) => setTb({ ...tb, on: e.target.checked })} /><span /></span><b>{tx("Top block tonen")}</b></label>
+                <div className="pgs-card"><TopBlock data={{ ...tb, on: true }} key={JSON.stringify(tb)} /></div>
+                <Tabs className="tabs-one-row" value={tbLang} onChange={setTbLang} tabs={langs.map((l) => [l.code, l.native_name || l.code])} />
+                <section className="pgs-card">
+                  {tb.items.map((it, i) => (
+                    <div key={i} className="row" style={{ gap: ".4rem", alignItems: "center", flexWrap: "wrap" }}>
+                      <select value={it.icon} style={{ width: "auto" }} onChange={(e) => setItem(i, { icon: e.target.value })} aria-label={tx("Icoon")}>
+                        {[...Object.keys(ICON_PATHS), "none"].map((k) => <option key={k} value={k}>{k === "none" ? tx("Geen icoon") : tx(ICON_LABEL[k] || k)}</option>)}
+                      </select>
+                      <input style={{ flex: "1 1 140px" }} value={it.text?.[tbLang] || ""} maxLength={90} placeholder={tx("Tekst")} onChange={(e) => setItem(i, { text: { ...(it.text || {}), [tbLang]: e.target.value } })} />
+                      <button type="button" className="btn sm" onClick={() => setTb({ ...tb, items: tb.items.filter((_, n) => n !== i) })} aria-label={tx("Verwijderen")} title={tx("Verwijderen")}><IconX /></button>
+                    </div>
+                  ))}
+                  {tb.items.length < 4 && <div><button type="button" className="btn sm" onClick={() => setTb({ ...tb, items: [...tb.items, { icon: "truck", text: {} }] })}><IconPlus /> {tx("Tekst toevoegen")}</button></div>}
+                  <small className="muted">{tx("Elke taal heeft zijn eigen tekst: kies hierboven de taal.")}</small>
+                </section>
+                <div className="theme-grid">
+                  <label>{tx("Uitlijning")}<select value={tb.align} onChange={(e) => setTb({ ...tb, align: e.target.value })}><option value="between">{tx("Verdeeld over de breedte")}</option><option value="center">{tx("Gecentreerd")}</option><option value="left">{tx("Links")}</option></select></label>
+                  <label>{tx("Hoogte")}<select value={tb.size} onChange={(e) => setTb({ ...tb, size: e.target.value })}><option value="compact">{tx("Compact")}</option><option value="normal">{tx("Normaal")}</option><option value="roomy">{tx("Ruim")}</option></select></label>
+                  <label>{tx("Achtergrond")}<ColorInput value={tb.bg} tokens allowNone onValue={(x) => setTb({ ...tb, bg: x })} style={{ width: 44, height: 34 }} /></label>
+                  <label>{tx("Tekstkleur")}<ColorInput value={tb.fg} tokens allowNone onValue={(x) => setTb({ ...tb, fg: x })} style={{ width: 44, height: 34 }} /></label>
+                </div>
+                <label className="hed-sw" style={{ display: "flex", gap: ".6rem", alignItems: "center" }}><span className="switch"><input type="checkbox" checked={tb.divider} onChange={(e) => setTb({ ...tb, divider: e.target.checked })} /><span /></span><span>{tx("Streepjes tussen de teksten")}</span></label>
+              </>
+            );
+          })()}
 
           {tab === "security" && page.kind !== "system" && (
             <>

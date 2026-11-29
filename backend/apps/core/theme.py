@@ -152,7 +152,10 @@ HEADER_LAYOUTS = [
     {"value": "split", "label": "Verdeeld: menu links, logo midden, knoppen rechts", "css": ""},
     {"value": "minimal", "label": "Minimaal: logo en een menuknop", "css": ""},
     {"value": "editorial", "label": "Editorial: menuknop links (zijmenu), logo midden, knoppen rechts", "css": ""},
+    {"value": "shop", "label": "Winkel: logo links, menu in het midden, knoppen rechts", "css": ""},
 ]
+TOPBAR_ICONS = [{"value": k, "label": l, "css": ""} for k, l in [("truck", "Bezorgwagen"), ("calendar", "Kalender"), ("leaf", "Blad"), ("heart", "Hart"), ("star", "Ster"), ("shield", "Schild"), ("gift", "Cadeau"), ("none", "Geen icoon")]]
+TOPBAR_ALIGNS = [{"value": "between", "label": "Verdeeld over de breedte", "css": ""}, {"value": "center", "label": "Gecentreerd", "css": ""}]
 HEADER_STYLES = [
     {"value": "solid", "label": "Vlak met lijn eronder", "css": ""},
     {"value": "shadow", "label": "Met schaduw", "css": ""},
@@ -342,6 +345,13 @@ SCHEMA = [
         number("page_start", "Pagina begint onder het menu (fijn afstellen)", 0, "--page-start", "px", -200, 400, 4),
         number("hero_start", "Hero begint onder het menu (fijn afstellen)", 0, "--hero-start", "px", -200, 400, 4),
         choice("header_width", "Header: breedte", "content", None, HEADER_WIDTHS),
+        choice("topbar", "Topbalk boven de header", "hide", None, SHOWHIDE),
+        choice("topbar_align", "Topbalk: uitlijning", "between", None, TOPBAR_ALIGNS),
+        choice("topbar_icon_1", "Topbalk: icoon van tekst 1", "truck", None, TOPBAR_ICONS),
+        choice("topbar_icon_2", "Topbalk: icoon van tekst 2", "calendar", None, TOPBAR_ICONS),
+        choice("topbar_icon_3", "Topbalk: icoon van tekst 3", "leaf", None, TOPBAR_ICONS),
+        colorref("topbar_bg", "Topbalk: achtergrondkleur (leeg = primaire kleur)", "--topbar-bg"),
+        colorref("topbar_fg", "Topbalk: tekstkleur (leeg = wit)", "--topbar-fg"),
         number("header_r_tl", "Header: afronding links boven", 0, "--hdr-r-tl", "px", 0, 60, 2),
         number("header_r_tr", "Header: afronding rechts boven", 0, "--hdr-r-tr", "px", 0, 60, 2),
         number("header_r_br", "Header: afronding rechts onder", 0, "--hdr-r-br", "px", 0, 60, 2),

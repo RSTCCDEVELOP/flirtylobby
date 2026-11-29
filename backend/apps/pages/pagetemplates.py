@@ -8,7 +8,7 @@
 """Design templates of pages: what a page looks like (its own setup and its background), copied to other pages, saved as a template and exported to / imported from json."""
 from apps.core import themepacks
 
-from . import pagebg
+from . import pagebg, topblock
 
 FORMAT = "easy2edit-page-template"
 
@@ -40,12 +40,15 @@ def clean(raw):
     bg, err = pagebg.clean(raw.get("background"))
     if err:
         return None, err
-    return {"setup": setup, "background": bg}, ""
+    tb, err = topblock.clean(raw.get("topblock"))
+    if err:
+        return None, err
+    return {"setup": setup, "background": bg, "topblock": tb}, ""
 
 
 def snapshot(page):
     """The design of a page, as stored in a template."""
-    return {"setup": dict(page.setup or {}), "background": dict(page.background or {})}
+    return {"setup": dict(page.setup or {}), "background": dict(page.background or {}), "topblock": dict(page.topblock or {})}
 
 
 def apply(data, pages):
@@ -53,9 +56,10 @@ def apply(data, pages):
     for p in pages:
         p.setup = dict(data.get("setup") or {})
         p.background = dict(data.get("background") or {})
-        p.save(update_fields=["setup", "background", "updated_at"])
+        p.topblock = dict(data.get("topblock") or {})
+        p.save(update_fields=["setup", "background", "topblock", "updated_at"])
     return pages
 
 
 def export(t):
-    return {"format": FORMAT, "version": 1, "name": t.name, "setup": (t.data or {}).get("setup") or {}, "background": (t.data or {}).get("background") or {}}
+    return {"format": FORMAT, "version": 1, "name": t.name, "setup": (t.data or {}).get("setup") or {}, "background": (t.data or {}).get("background") or {}, "topblock": (t.data or {}).get("topblock") or {}}

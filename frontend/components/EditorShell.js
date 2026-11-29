@@ -110,6 +110,7 @@ export default function EditorShell({ open, setOpen, view, setView, title, savin
                 <div className="pb-tb-dropmenu" role="menu">
                   <button type="button" role="menuitem" onClick={() => { setPgMenu(false); setView("page"); setOpen(true); }}>{ICON.sliders}<span>{tx("Pagina settings")}</span></button>
                   <button type="button" role="menuitem" onClick={() => { setPgMenu(false); setNewPage(true); }}>{ICON.plus}<span>{tx("Nieuwe pagina")}</span></button>
+                  <button type="button" role="menuitem" onClick={() => { setPgMenu(false); window.dispatchEvent(new Event("pb-page-templates")); }}>{ICON.sliders}<span>{tx("Page templates")}</span></button>
                 </div>
               </>}
             </div>

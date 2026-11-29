@@ -81,3 +81,22 @@ def test_a_page_without_rights_is_not_touched(pages):
     c = APIClient()
     c.force_authenticate(u)
     assert c.post(f"/api/pages/{src.id}/apply-settings/", {"pages": [a.id]}, format="json").status_code in (401, 403)
+
+
+def test_top_block_of_a_page_is_saved_cleaned_public_and_goes_with_templates(ed, pages):
+    src, a, _ = pages
+    tb = {"on": True, "align": "center", "items": [{"icon": "truck", "text": {"nl": " Gratis verzending vanaf 75 euro ", "en": "Free shipping"}}, {"icon": "bogus", "text": {}}, {"icon": "leaf", "text": {"nl": "Duurzaam"}}] + [{"icon": "star", "text": {"nl": "x"}}] * 5}
+    r = ed.patch(f"/api/pages/{src.id}/", {"topblock": tb}, format="json")
+    assert r.status_code == 200
+    got = r.json()["topblock"]
+    assert got["on"] and got["align"] == "center" and len(got["items"]) == 3 and got["items"][0]["text"]["nl"] == "Gratis verzending vanaf 75 euro"
+    assert ed.patch(f"/api/pages/{src.id}/", {"topblock": {"on": True, "items": [], "bg": "javascript:x"}}, format="json").status_code == 400
+    pub = APIClient().get(f"/api/pages/setup/{src.key}/").json()
+    assert pub["topblock"]["items"][1]["icon"] == "leaf"
+    assert APIClient().get(f"/api/pages/setup/{a.key}/").json()["topblock"] == {}  # off or none: nothing is shown
+    ed.post(f"/api/pages/{src.id}/apply-settings/", {"pages": [a.id]}, format="json")
+    a.refresh_from_db()
+    assert a.topblock["align"] == "center"
+    t = ed.post("/api/pages/templates/", {"page": src.id}, format="json").json()
+    exp = ed.get(f"/api/pages/templates/{t['id']}/export/").json()
+    assert exp["topblock"]["on"] and ed.post("/api/pages/templates/import/", exp, format="json").status_code == 201
