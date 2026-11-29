@@ -9835,5 +9835,17 @@
   "Vervang": "Ganti",
   "Voegt alle gekozen afbeeldingen en video's in één keer toe.": "Menambahkan semua gambar dan video yang dipilih sekaligus.",
   "Zijn er minder afbeeldingen dan vakken, dan beginnen ze weer vooraan.": "Jika gambar lebih sedikit daripada kotak, urutannya akan dimulai lagi dari awal.",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "Beginilah tampilan latar belakang, dengan ruang, bingkai, dan tingkat kegelapannya."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "Beginilah tampilan latar belakang, dengan ruang, bingkai, dan tingkat kegelapannya.",
+  "De tussenruimte werkt bij meer dan één vak. De ruimte rondom laat een rand vrij langs de rand van het scherm.": "Jarak antar kotak hanya berfungsi jika ada lebih dari satu kotak. Ruang di sekeliling menyisakan tepi di sepanjang pinggir layar.",
+  "De vakken van de achtergrond. Een leeg vak blijft leeg. Verwijder een tegel met het kruisje, vervang hem, of sleep hem op een ander vak om te wisselen.": "Kotak-kotak latar belakang. Kotak kosong tetap kosong. Hapus ubin dengan tanda silang, ganti, atau seret ke kotak lain untuk menukar.",
+  "Een afbeelding of video uit de mediabibliotheek als achtergrond van deze pagina. Je kunt er tot 8 kiezen en over 2, 4, 6 of 8 vakken verdelen. Een vak dat over is blijft leeg. Je kunt een afbeelding ook uit het kiesvenster op een vak slepen.": "Gambar atau video dari pustaka media sebagai latar belakang halaman ini. Anda dapat memilih hingga 8 dan membaginya ke 2, 4, 6, atau 8 kotak. Kotak yang tersisa tetap kosong. Anda juga dapat menyeret gambar dari jendela pemilih ke sebuah kotak.",
+  "Een vak dat in gebruik is, zou wegvallen": "Kotak yang sedang digunakan akan hilang",
+  "Een vak dat over is blijft leeg: er wordt niets herhaald.": "Kotak yang tersisa tetap kosong: tidak ada yang diulang.",
+  "Eén": "Satu",
+  "Eén achtergrond": "Satu latar belakang",
+  "In hoeveel vakken de achtergrond wordt verdeeld. Een vak zonder afbeelding of video blijft leeg.": "Jumlah kotak tempat latar belakang dibagi. Kotak tanpa gambar atau video tetap kosong.",
+  "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Pilih beberapa gambar atau video sekaligus dan tambahkan dengan satu klik, atau seret ke sebuah kotak.",
+  "Leeg": "Kosong",
+  "Leeg vak": "Kotak kosong",
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Beginilah tampilan latar belakangnya, dengan jarak, tepi, dan tingkat kegelapan. Seret gambar atau video dari jendela pemilih ke sebuah kotak."
 }

@@ -11,11 +11,13 @@ import { tx } from "../lib/t";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { api, errorText, mediaUrl } from "../lib/api";
+import { MEDIA_DRAG } from "./BgGrid";
 
 // Modal to choose an image from the media library, or upload a new one.
 // STANDARD for every place where SEVERAL pictures or videos can be used (a gallery, a slider, slides, a background of up to 8 ...): pass `multiple` (and `max`, the number that still fits) and `onPickMany(items)`.
+// `dock`: the chooser sits at the right and does not dim or block the screen, so the result (for example the preview of a background) stays visible and a tile can be DRAGGED from it onto a place of that result.
 // The tiles are then selected one after the other (numbered, in the order they were chosen), several at once, and the button "Toevoegen" at the top right adds them all. Without `multiple` one click picks one item.
-export default function MediaPicker({ onPick, onClose, multiple = false, max = 8, onPickMany = null, onFiles = null, library = true, kind = "image", title = kind === "video" ? tx("Kies een video") : kind === "all" ? tx("Kies een afbeelding of video") : tx("Kies een afbeelding") }) {
+export default function MediaPicker({ onPick, onClose, dock = false, multiple = false, max = 8, onPickMany = null, onFiles = null, library = true, kind = "image", title = kind === "video" ? tx("Kies een video") : kind === "all" ? tx("Kies een afbeelding of video") : tx("Kies een afbeelding") }) {
   const [items, setItems] = useState([]);
   const [q, setQ] = useState("");
   const [tag, setTag] = useState("");  // filter on a tag
@@ -53,7 +55,7 @@ export default function MediaPicker({ onPick, onClose, multiple = false, max = 8
 
   // in document.body, above everything: the page below (rows, toolbars of the edit mode) can never paint over it
   const ui = (
-    <div className="overlay media-picker-overlay" onClick={onClose}>
+    <div className={`overlay media-picker-overlay${dock ? " dock" : ""}`} onClick={dock ? undefined : onClose}>
       <div className={`card modal picker ${over ? "drop-over" : ""}`} onClick={(e) => e.stopPropagation()}
         onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOver(false); }}
         onDrop={(e) => { e.preventDefault(); setOver(false); upload(null, [...e.dataTransfer.files].filter((f) => (kind === "all" ? /^(image|video)\//.test(f.type) : f.type.startsWith(kind === "video" ? "video/" : "image/")) || /\.ico$/i.test(f.name))); }}>
@@ -80,7 +82,7 @@ export default function MediaPicker({ onPick, onClose, multiple = false, max = 8
         {multiple && <small className="muted">{tx("Kies er meer dan één: klik op de afbeeldingen en video's en gebruik daarna Toevoegen.")} {sel.length} / {max}</small>}
         {library && <div className="media-grid">
           {items.map((i) => (
-            <button key={i.id} type="button" className={`media-tile${multiple && sel.some((x) => x.id === i.id) ? " sel" : ""}`} onClick={() => (multiple ? toggle(i) : onPick(i))} title={i.name} aria-pressed={multiple ? sel.some((x) => x.id === i.id) : undefined}>
+            <button key={i.id} type="button" className={`media-tile${multiple && sel.some((x) => x.id === i.id) ? " sel" : ""}`} onClick={() => (multiple ? toggle(i) : onPick(i))} title={i.name} draggable onDragStart={(e) => { e.dataTransfer.setData(MEDIA_DRAG, JSON.stringify({ kind: "media", item: { id: i.id, url: i.url, kind: i.kind || (kind === "video" ? "video" : "image"), name: i.name } })); e.dataTransfer.effectAllowed = "copy"; }} aria-pressed={multiple ? sel.some((x) => x.id === i.id) : undefined}>
               {multiple && sel.some((x) => x.id === i.id) && <b className="media-sel">{sel.findIndex((x) => x.id === i.id) + 1}</b>}
               {(kind === "video" || (kind === "all" && i.kind === "video"))
                 ? <video src={mediaUrl(i.url)} muted preload="metadata" />

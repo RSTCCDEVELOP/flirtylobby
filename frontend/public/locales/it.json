@@ -9835,5 +9835,17 @@
   "Vervang": "Sostituisci",
   "Voegt alle gekozen afbeeldingen en video's in één keer toe.": "Aggiunge tutte le immagini e i video selezionati in una sola volta.",
   "Zijn er minder afbeeldingen dan vakken, dan beginnen ze weer vooraan.": "Se ci sono meno immagini che riquadri, ricominciano dall'inizio.",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "Ecco come appare lo sfondo, con lo spazio, il bordo e l'oscurità."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "Ecco come appare lo sfondo, con lo spazio, il bordo e l'oscurità.",
+  "De tussenruimte werkt bij meer dan één vak. De ruimte rondom laat een rand vrij langs de rand van het scherm.": "La spaziatura funziona con più di un riquadro. Lo spazio intorno lascia un margine lungo il bordo dello schermo.",
+  "De vakken van de achtergrond. Een leeg vak blijft leeg. Verwijder een tegel met het kruisje, vervang hem, of sleep hem op een ander vak om te wisselen.": "I riquadri dello sfondo. Un riquadro vuoto resta vuoto. Rimuovi una tessera con la croce, sostituiscila oppure trascinala su un altro riquadro per scambiarle.",
+  "Een afbeelding of video uit de mediabibliotheek als achtergrond van deze pagina. Je kunt er tot 8 kiezen en over 2, 4, 6 of 8 vakken verdelen. Een vak dat over is blijft leeg. Je kunt een afbeelding ook uit het kiesvenster op een vak slepen.": "Un'immagine o un video della libreria multimediale come sfondo di questa pagina. Puoi sceglierne fino a 8 e distribuirli su 2, 4, 6 o 8 riquadri. Un riquadro che avanza resta vuoto. Puoi anche trascinare un'immagine dalla finestra di selezione su un riquadro.",
+  "Een vak dat in gebruik is, zou wegvallen": "Un riquadro in uso verrebbe eliminato",
+  "Een vak dat over is blijft leeg: er wordt niets herhaald.": "Un riquadro che avanza resta vuoto: nulla viene ripetuto.",
+  "Eén": "Uno",
+  "Eén achtergrond": "Uno sfondo",
+  "In hoeveel vakken de achtergrond wordt verdeeld. Een vak zonder afbeelding of video blijft leeg.": "In quanti riquadri viene suddiviso lo sfondo. Un riquadro senza immagine o video resta vuoto.",
+  "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Scegli più immagini o video contemporaneamente e aggiungili con un solo clic, oppure trascinali su un riquadro.",
+  "Leeg": "Vuoto",
+  "Leeg vak": "Riquadro vuoto",
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Ecco come appare lo sfondo, con lo spazio, il bordo e l'oscurità. Trascina un'immagine o un video dalla finestra di selezione su un riquadro."
 }

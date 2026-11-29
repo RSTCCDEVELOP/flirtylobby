@@ -9835,5 +9835,17 @@
   "Vervang": "Sustituir",
   "Voegt alle gekozen afbeeldingen en video's in één keer toe.": "Añade todas las imágenes y vídeos elegidos de una sola vez.",
   "Zijn er minder afbeeldingen dan vakken, dan beginnen ze weer vooraan.": "Si hay menos imágenes que casillas, vuelven a empezar desde el principio.",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "Así se ve el fondo, con el espacio, el borde y la oscuridad."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "Así se ve el fondo, con el espacio, el borde y la oscuridad.",
+  "De tussenruimte werkt bij meer dan één vak. De ruimte rondom laat een rand vrij langs de rand van het scherm.": "El espacio entre casillas funciona con más de una casilla. El espacio alrededor deja un margen libre a lo largo del borde de la pantalla.",
+  "De vakken van de achtergrond. Een leeg vak blijft leeg. Verwijder een tegel met het kruisje, vervang hem, of sleep hem op een ander vak om te wisselen.": "Las casillas del fondo. Una casilla vacía permanece vacía. Elimina un mosaico con la cruz, reemplázalo o arrástralo a otra casilla para intercambiarlos.",
+  "Een afbeelding of video uit de mediabibliotheek als achtergrond van deze pagina. Je kunt er tot 8 kiezen en over 2, 4, 6 of 8 vakken verdelen. Een vak dat over is blijft leeg. Je kunt een afbeelding ook uit het kiesvenster op een vak slepen.": "Una imagen o un vídeo de la biblioteca multimedia como fondo de esta página. Puedes elegir hasta 8 y repartirlos en 2, 4, 6 u 8 casillas. Una casilla sobrante permanece vacía. También puedes arrastrar una imagen desde la ventana de selección a una casilla.",
+  "Een vak dat in gebruik is, zou wegvallen": "Una casilla que está en uso desaparecería",
+  "Een vak dat over is blijft leeg: er wordt niets herhaald.": "Una casilla sobrante permanece vacía: no se repite nada.",
+  "Eén": "Una",
+  "Eén achtergrond": "Un solo fondo",
+  "In hoeveel vakken de achtergrond wordt verdeeld. Een vak zonder afbeelding of video blijft leeg.": "En cuántas casillas se divide el fondo. Una casilla sin imagen ni vídeo permanece vacía.",
+  "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Elige varias imágenes o vídeos a la vez y añádelos con un solo clic, o arrástralos a una casilla.",
+  "Leeg": "Vacía",
+  "Leeg vak": "Casilla vacía",
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Así se ve el fondo, con el espacio, el borde y la oscuridad. Arrastra una imagen o un vídeo desde la ventana de selección a una casilla."
 }

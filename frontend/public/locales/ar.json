@@ -9835,5 +9835,17 @@
   "Vervang": "استبدال",
   "Voegt alle gekozen afbeeldingen en video's in één keer toe.": "يضيف جميع الصور ومقاطع الفيديو المختارة دفعة واحدة.",
   "Zijn er minder afbeeldingen dan vakken, dan beginnen ze weer vooraan.": "إذا كان عدد الصور أقل من عدد الخانات، تبدأ من البداية مرة أخرى.",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "هكذا تبدو الخلفية، مع المساحة والإطار والعتمة."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "هكذا تبدو الخلفية، مع المساحة والإطار والعتمة.",
+  "De tussenruimte werkt bij meer dan één vak. De ruimte rondom laat een rand vrij langs de rand van het scherm.": "تعمل المسافة الفاصلة عندما يكون هناك أكثر من خانة واحدة. أما المسافة المحيطة فتترك هامشًا على طول حافة الشاشة.",
+  "De vakken van de achtergrond. Een leeg vak blijft leeg. Verwijder een tegel met het kruisje, vervang hem, of sleep hem op een ander vak om te wisselen.": "خانات الخلفية. تبقى الخانة الفارغة فارغة. احذف البلاطة بعلامة الإغلاق، أو استبدلها، أو اسحبها إلى خانة أخرى للتبديل.",
+  "Een afbeelding of video uit de mediabibliotheek als achtergrond van deze pagina. Je kunt er tot 8 kiezen en over 2, 4, 6 of 8 vakken verdelen. Een vak dat over is blijft leeg. Je kunt een afbeelding ook uit het kiesvenster op een vak slepen.": "صورة أو فيديو من مكتبة الوسائط كخلفية لهذه الصفحة. يمكنك اختيار ما يصل إلى 8 وتوزيعها على 2 أو 4 أو 6 أو 8 خانات. تبقى أي خانة متبقية فارغة. يمكنك أيضًا سحب صورة من نافذة الاختيار إلى خانة.",
+  "Een vak dat in gebruik is, zou wegvallen": "ستختفي خانة قيد الاستخدام",
+  "Een vak dat over is blijft leeg: er wordt niets herhaald.": "تبقى الخانة المتبقية فارغة: لا يتم تكرار أي شيء.",
+  "Eén": "واحد",
+  "Eén achtergrond": "خلفية واحدة",
+  "In hoeveel vakken de achtergrond wordt verdeeld. Een vak zonder afbeelding of video blijft leeg.": "عدد الخانات التي تُقسَّم إليها الخلفية. تبقى الخانة التي لا تحتوي على صورة أو فيديو فارغة.",
+  "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "اختر عدة صور أو مقاطع فيديو في آن واحد وأضفها بنقرة واحدة، أو اسحبها إلى خانة.",
+  "Leeg": "فارغ",
+  "Leeg vak": "خانة فارغة",
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "هكذا تبدو الخلفية، مع المسافة والحدود والعتمة. اسحب صورة أو فيديو من نافذة الاختيار إلى خانة."
 }

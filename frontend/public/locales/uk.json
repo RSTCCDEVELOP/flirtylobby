@@ -9835,5 +9835,17 @@
   "Vervang": "Замінити",
   "Voegt alle gekozen afbeeldingen en video's in één keer toe.": "Додає всі вибрані зображення та відео одразу.",
   "Zijn er minder afbeeldingen dan vakken, dan beginnen ze weer vooraan.": "Якщо зображень менше, ніж комірок, вони починаються знову з початку.",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "Так виглядає тло з простором, рамкою та затемненням."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "Так виглядає тло з простором, рамкою та затемненням.",
+  "De tussenruimte werkt bij meer dan één vak. De ruimte rondom laat een rand vrij langs de rand van het scherm.": "Проміжок діє, коли є більше ніж одна комірка. Відступ навколо залишає поле вздовж краю екрана.",
+  "De vakken van de achtergrond. Een leeg vak blijft leeg. Verwijder een tegel met het kruisje, vervang hem, of sleep hem op een ander vak om te wisselen.": "Комірки фону. Порожня комірка залишається порожньою. Видаліть плитку хрестиком, замініть її або перетягніть на іншу комірку, щоб поміняти місцями.",
+  "Een afbeelding of video uit de mediabibliotheek als achtergrond van deze pagina. Je kunt er tot 8 kiezen en over 2, 4, 6 of 8 vakken verdelen. Een vak dat over is blijft leeg. Je kunt een afbeelding ook uit het kiesvenster op een vak slepen.": "Зображення або відео з медіатеки як фон цієї сторінки. Можна вибрати до 8 і розподілити їх на 2, 4, 6 або 8 комірок. Комірка, що залишилася, лишається порожньою. Зображення також можна перетягнути з вікна вибору на комірку.",
+  "Een vak dat in gebruik is, zou wegvallen": "Комірка, яка використовується, зникне",
+  "Een vak dat over is blijft leeg: er wordt niets herhaald.": "Комірка, що залишилася, лишається порожньою: нічого не повторюється.",
+  "Eén": "Одна",
+  "Eén achtergrond": "Один фон",
+  "In hoeveel vakken de achtergrond wordt verdeeld. Een vak zonder afbeelding of video blijft leeg.": "На скільки комірок розділено фон. Комірка без зображення чи відео залишається порожньою.",
+  "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Виберіть кілька зображень або відео одночасно й додайте їх одним кліком або перетягніть на комірку.",
+  "Leeg": "Порожньо",
+  "Leeg vak": "Порожня комірка",
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Так виглядає фон з відступом, рамкою та затемненням. Перетягніть зображення або відео з вікна вибору на комірку."
 }

@@ -9835,5 +9835,17 @@
   "Vervang": "बदलें",
   "Voegt alle gekozen afbeeldingen en video's in één keer toe.": "चुनी हुई सभी छवियाँ और वीडियो एक साथ जोड़ता है।",
   "Zijn er minder afbeeldingen dan vakken, dan beginnen ze weer vooraan.": "यदि खानों से कम छवियाँ हों, तो वे फिर से शुरू से दोहराई जाती हैं।",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "पृष्ठभूमि ऐसी दिखती है, जगह, बॉर्डर और गहराई के साथ।"
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "पृष्ठभूमि ऐसी दिखती है, जगह, बॉर्डर और गहराई के साथ।",
+  "De tussenruimte werkt bij meer dan één vak. De ruimte rondom laat een rand vrij langs de rand van het scherm.": "अंतराल तभी काम करता है जब एक से अधिक खाने हों। चारों ओर की जगह स्क्रीन के किनारे के साथ एक हाशिया खाली छोड़ती है।",
+  "De vakken van de achtergrond. Een leeg vak blijft leeg. Verwijder een tegel met het kruisje, vervang hem, of sleep hem op een ander vak om te wisselen.": "पृष्ठभूमि के खाने। खाली खाना खाली ही रहता है। किसी टाइल को क्रॉस से हटाएँ, उसे बदलें, या अदला-बदली के लिए उसे किसी दूसरे खाने पर खींचें।",
+  "Een afbeelding of video uit de mediabibliotheek als achtergrond van deze pagina. Je kunt er tot 8 kiezen en over 2, 4, 6 of 8 vakken verdelen. Een vak dat over is blijft leeg. Je kunt een afbeelding ook uit het kiesvenster op een vak slepen.": "मीडिया लाइब्रेरी से कोई चित्र या वीडियो इस पृष्ठ की पृष्ठभूमि के रूप में। आप 8 तक चुन सकते हैं और उन्हें 2, 4, 6 या 8 खानों में बाँट सकते हैं। जो खाना बच जाए वह खाली रहता है। आप किसी चित्र को चयन विंडो से खींचकर किसी खाने पर भी रख सकते हैं।",
+  "Een vak dat in gebruik is, zou wegvallen": "जो खाना उपयोग में है, वह हट जाएगा",
+  "Een vak dat over is blijft leeg: er wordt niets herhaald.": "जो खाना बच जाए वह खाली रहता है: कुछ भी दोहराया नहीं जाता।",
+  "Eén": "एक",
+  "Eén achtergrond": "एक पृष्ठभूमि",
+  "In hoeveel vakken de achtergrond wordt verdeeld. Een vak zonder afbeelding of video blijft leeg.": "पृष्ठभूमि कितने खानों में बाँटी जाए। बिना चित्र या वीडियो वाला खाना खाली रहता है।",
+  "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "एक साथ कई चित्र या वीडियो चुनें और एक क्लिक में जोड़ें, या उन्हें किसी खाने पर खींचें।",
+  "Leeg": "खाली",
+  "Leeg vak": "खाली खाना",
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "पृष्ठभूमि ऐसी दिखती है, जगह, किनारे और गहराई के साथ। चयन विंडो से किसी चित्र या वीडियो को किसी खाने पर खींचें।"
 }

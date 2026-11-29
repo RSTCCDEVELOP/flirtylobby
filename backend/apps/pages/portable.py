@@ -85,8 +85,8 @@ def build(page, menus=False, system=False):
         from . import pagebg
 
         out = {"type": b["type"], "file": path, "overlay": b.get("overlay", 0.35), **pagebg.style_of(b)} if path else {}
-        if out and isinstance(b.get("items"), list) and len(b["items"]) >= 2:  # a page background of up to 8 items in a grid
-            out["items"] = [{"type": i.get("type"), "file": media(i.get("media"))} for i in b["items"] if isinstance(i, dict) and i.get("type") in ("image", "video")]
+        if out and isinstance(b.get("items"), list) and (len(b["items"]) >= 2 or b.get("cells")):  # a page background of up to 8 places in a grid (an empty place is null)
+            out["items"] = [({"type": i.get("type"), "file": media(i.get("media"))} if isinstance(i, dict) and i.get("type") in ("image", "video") else None) for i in b["items"]]
             out["cells"] = b.get("cells")
         return out
 

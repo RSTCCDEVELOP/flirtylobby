@@ -9835,5 +9835,17 @@
   "Vervang": "Değiştir",
   "Voegt alle gekozen afbeeldingen en video's in één keer toe.": "Seçilen tüm görselleri ve videoları tek seferde ekler.",
   "Zijn er minder afbeeldingen dan vakken, dan beginnen ze weer vooraan.": "Kutulardan daha az görsel varsa, görseller baştan tekrar başlar.",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "Arka plan boşluk, kenarlık ve koyuluk ile birlikte böyle görünür."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "Arka plan boşluk, kenarlık ve koyuluk ile birlikte böyle görünür.",
+  "De tussenruimte werkt bij meer dan één vak. De ruimte rondom laat een rand vrij langs de rand van het scherm.": "Boşluk, birden fazla alan olduğunda çalışır. Çevre boşluğu, ekranın kenarı boyunca bir kenar payı bırakır.",
+  "De vakken van de achtergrond. Een leeg vak blijft leeg. Verwijder een tegel met het kruisje, vervang hem, of sleep hem op een ander vak om te wisselen.": "Arka planın alanları. Boş bir alan boş kalır. Bir kutucuğu çarpı ile kaldırın, değiştirin veya yer değiştirmek için başka bir alanın üzerine sürükleyin.",
+  "Een afbeelding of video uit de mediabibliotheek als achtergrond van deze pagina. Je kunt er tot 8 kiezen en over 2, 4, 6 of 8 vakken verdelen. Een vak dat over is blijft leeg. Je kunt een afbeelding ook uit het kiesvenster op een vak slepen.": "Medya kitaplığından bir görsel veya video, bu sayfanın arka planı olarak. En fazla 8 tane seçebilir ve 2, 4, 6 veya 8 alana dağıtabilirsiniz. Artan bir alan boş kalır. Ayrıca bir görseli seçim penceresinden bir alanın üzerine sürükleyebilirsiniz.",
+  "Een vak dat in gebruik is, zou wegvallen": "Kullanımda olan bir alan ortadan kalkardı",
+  "Een vak dat over is blijft leeg: er wordt niets herhaald.": "Artan bir alan boş kalır: hiçbir şey tekrarlanmaz.",
+  "Eén": "Bir",
+  "Eén achtergrond": "Tek arka plan",
+  "In hoeveel vakken de achtergrond wordt verdeeld. Een vak zonder afbeelding of video blijft leeg.": "Arka planın kaç alana bölüneceği. Görseli veya videosu olmayan bir alan boş kalır.",
+  "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Birden fazla görsel veya videoyu aynı anda seçin ve tek tıkla ekleyin ya da bir alanın üzerine sürükleyin.",
+  "Leeg": "Boş",
+  "Leeg vak": "Boş alan",
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Arka plan boşluk, kenarlık ve koyuluk ile böyle görünür. Seçim penceresinden bir görseli veya videoyu bir alanın üzerine sürükleyin."
 }

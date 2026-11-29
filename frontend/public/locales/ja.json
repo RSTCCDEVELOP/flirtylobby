@@ -9835,5 +9835,17 @@
   "Vervang": "置き換え",
   "Voegt alle gekozen afbeeldingen en video's in één keer toe.": "選択したすべての画像と動画を一度に追加します。",
   "Zijn er minder afbeeldingen dan vakken, dan beginnen ze weer vooraan.": "画像がボックスの数より少ない場合は、最初に戻って繰り返し表示されます。",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "余白、枠線、暗さを反映した背景のプレビューです。"
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "余白、枠線、暗さを反映した背景のプレビューです。",
+  "De tussenruimte werkt bij meer dan één vak. De ruimte rondom laat een rand vrij langs de rand van het scherm.": "間隔は複数のマスがある場合に機能します。周囲の余白は、画面の端に沿って縁を空けます。",
+  "De vakken van de achtergrond. Een leeg vak blijft leeg. Verwijder een tegel met het kruisje, vervang hem, of sleep hem op een ander vak om te wisselen.": "背景のマス。空のマスは空のままです。×印でタイルを削除したり、置き換えたり、別のマスにドラッグして入れ替えたりできます。",
+  "Een afbeelding of video uit de mediabibliotheek als achtergrond van deze pagina. Je kunt er tot 8 kiezen en over 2, 4, 6 of 8 vakken verdelen. Een vak dat over is blijft leeg. Je kunt een afbeelding ook uit het kiesvenster op een vak slepen.": "メディアライブラリの画像または動画をこのページの背景にします。最大8つまで選択でき、2、4、6、または8つのマスに分けて配置できます。余ったマスは空のままです。選択ウィンドウから画像をマスにドラッグすることもできます。",
+  "Een vak dat in gebruik is, zou wegvallen": "使用中のマスがなくなってしまいます",
+  "Een vak dat over is blijft leeg: er wordt niets herhaald.": "余ったマスは空のままです。何も繰り返されません。",
+  "Eén": "1つ",
+  "Eén achtergrond": "1つの背景",
+  "In hoeveel vakken de achtergrond wordt verdeeld. Een vak zonder afbeelding of video blijft leeg.": "背景をいくつのマスに分割するかを指定します。画像や動画のないマスは空のままです。",
+  "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "複数の画像や動画を一度に選択してワンクリックで追加するか、マスにドラッグしてください。",
+  "Leeg": "空",
+  "Leeg vak": "空のマス",
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "余白、縁、暗さを反映した背景のプレビューです。選択ウィンドウから画像や動画をマスにドラッグしてください。"
 }

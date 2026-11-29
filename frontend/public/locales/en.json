@@ -9835,5 +9835,17 @@
   "Vervang": "Replace",
   "Voegt alle gekozen afbeeldingen en video's in één keer toe.": "Adds all selected images and videos at once.",
   "Zijn er minder afbeeldingen dan vakken, dan beginnen ze weer vooraan.": "If there are fewer images than cells, they start again from the beginning.",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "This is what the background looks like, with the spacing, the border and the darkness."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "This is what the background looks like, with the spacing, the border and the darkness.",
+  "De tussenruimte werkt bij meer dan één vak. De ruimte rondom laat een rand vrij langs de rand van het scherm.": "The gap only works with more than one tile. The outer space leaves a margin along the edge of the screen.",
+  "De vakken van de achtergrond. Een leeg vak blijft leeg. Verwijder een tegel met het kruisje, vervang hem, of sleep hem op een ander vak om te wisselen.": "The background's cells. An empty cell stays empty. Remove a tile with the cross, replace it, or drag it onto another cell to swap.",
+  "Een afbeelding of video uit de mediabibliotheek als achtergrond van deze pagina. Je kunt er tot 8 kiezen en over 2, 4, 6 of 8 vakken verdelen. Een vak dat over is blijft leeg. Je kunt een afbeelding ook uit het kiesvenster op een vak slepen.": "A picture or video from the media library as the background of this page. You can choose up to 8 and spread them over 2, 4, 6 or 8 cells. A leftover cell stays empty. You can also drag a picture from the chooser onto a cell.",
+  "Een vak dat in gebruik is, zou wegvallen": "A cell that is in use would be removed",
+  "Een vak dat over is blijft leeg: er wordt niets herhaald.": "A leftover cell stays empty: nothing is repeated.",
+  "Eén": "One",
+  "Eén achtergrond": "One background",
+  "In hoeveel vakken de achtergrond wordt verdeeld. Een vak zonder afbeelding of video blijft leeg.": "How many cells the background is divided into. A cell without a picture or video stays empty.",
+  "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Choose several pictures or videos at once and add them with one click, or drag them onto a cell.",
+  "Leeg": "Empty",
+  "Leeg vak": "Empty cell",
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "This is what the background looks like, with the space, the border and the darkness. Drag a picture or video from the chooser onto a cell."
 }

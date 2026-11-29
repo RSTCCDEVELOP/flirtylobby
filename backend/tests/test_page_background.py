@@ -96,7 +96,7 @@ def test_the_background_goes_through_the_settings_backup_and_the_portable_page(m
                         "items": [{"type": "image", "media": imgs[0].id}, {"type": "video", "media": vid.id}, {"type": "image", "media": imgs[2].id}], "cells": 6})
     rows = backup._export({})
     bg = next(r["background"] for r in rows if r["key"] == "bgpage")
-    assert bg["file"] == imgs[0].key and [i["file"] for i in bg["more"]] == [vid.key, imgs[2].key] and bg["cells"] == 6
+    assert bg["file"] == imgs[0].key and [i["file"] for i in bg["places"]] == [imgs[0].key, vid.key, imgs[2].key] and bg["cells"] == 6
     Page.objects.filter(key="bgpage").delete()
     backup._apply(rows, None)
     back = Page.objects.get(key="bgpage").background
@@ -129,3 +129,44 @@ def test_space_padding_and_border_of_the_background(ed, media):
 
     rows = backup._export({})
     assert next(r["background"] for r in rows if r["key"] == "bgpage")["padding"] == 24
+
+
+def test_a_place_without_a_picture_stays_empty_and_a_grid_can_have_one_picture(ed, media):
+    imgs, vid = media
+    p = Page.objects.create(key="bgpage", kind="content", title={"nl": "Home"})
+    # 6 places: picture, empty, video, empty, empty, picture (nothing is repeated)
+    items = [{"type": "image", "media": imgs[0].id}, None, {"type": "video", "media": vid.id}, None, {}, {"type": "image", "media": imgs[1].id}]
+    r = ed.patch(f"/api/pages/{p.pk}/", {"background": {"items": items, "cells": 6}}, format="json")
+    assert r.status_code == 200, r.content
+    p.refresh_from_db()
+    assert p.background["items"] == [{"type": "image", "media": imgs[0].id}, None, {"type": "video", "media": vid.id}, None, None, {"type": "image", "media": imgs[1].id}] and p.background["cells"] == 6
+    out = r.json()["background"]
+    assert out["cells"] == 6 and out["cols"] == 3 and len(out["items"]) == 6 and out["items"][1] is None and out["items"][4] is None and out["items"][5]["type"] == "image"
+    # the last used place decides the least number of places: place 6 is used, so not 4
+    r = ed.patch(f"/api/pages/{p.pk}/", {"background": {"items": items, "cells": 4}}, format="json")
+    p.refresh_from_db()
+    assert p.background["cells"] == 6
+    # trailing empty places are cut off; a grid of 4 with one picture on place 3 keeps its place
+    r = ed.patch(f"/api/pages/{p.pk}/", {"background": {"items": [None, None, {"type": "image", "media": imgs[2].id}, None], "cells": 4}}, format="json")
+    p.refresh_from_db()
+    assert p.background["items"] == [None, None, {"type": "image", "media": imgs[2].id}] and p.background["cells"] == 4 and p.background["media"] == imgs[2].id
+    # one picture in a grid of 2: the other place stays empty
+    r = ed.patch(f"/api/pages/{p.pk}/", {"background": {"items": [{"type": "image", "media": imgs[0].id}], "cells": 2}}, format="json")
+    assert r.status_code == 200
+    out = r.json()["background"]
+    assert out["cells"] == 2 and out["items"] == [out["items"][0]] and out["items"][0]["type"] == "image" and out["cols"] == 2
+    # without cells one picture is a plain background
+    ed.patch(f"/api/pages/{p.pk}/", {"background": {"items": [{"type": "image", "media": imgs[0].id}]}}, format="json")
+    assert "items" not in Page.objects.get(pk=p.pk).background
+    # only empty places is no background
+    assert ed.patch(f"/api/pages/{p.pk}/", {"background": {"items": [None, None], "cells": 2}}, format="json").status_code == 200 and Page.objects.get(pk=p.pk).background == {}
+    from apps.pages import backup
+
+    Page.objects.filter(pk=p.pk).update(background={"type": "image", "media": imgs[0].id, "overlay": 0.3, "items": [{"type": "image", "media": imgs[0].id}, None, {"type": "video", "media": vid.id}], "cells": 4})
+    rows = backup._export({})
+    places = next(r["background"] for r in rows if r["key"] == "bgpage")["places"]
+    assert places[1] is None and places[2]["file"] == vid.key
+    Page.objects.filter(key="bgpage").delete()
+    backup._apply(rows, None)
+    back = Page.objects.get(key="bgpage").background
+    assert back["items"][1] is None and back["items"][2]["media"] == vid.id and back["cells"] == 4

@@ -24,8 +24,8 @@ export default function PageBackdrop({ map }) {
   if (!bg) return null;
   return (
     <div className="page-bg" aria-hidden="true">
-      {bg.items?.length >= 2 || bg.gap || bg.padding || bg.border_width
-        ? <BgGrid items={bg.items?.length ? bg.items : [{ type: bg.type, url: bg.url }]} cells={bg.items?.length >= 2 ? bg.cells : 1} look={bg} />
+      {bg.cells || bg.gap || bg.padding || bg.border_width
+        ? <BgGrid items={bg.items?.length ? bg.items : [{ type: bg.type, url: bg.url }]} cells={bg.cells || 1} look={bg} />
         : bg.type === "video"
           ? <video src={mediaUrl(bg.url)} autoPlay muted loop playsInline />
           : /* eslint-disable-next-line @next/next/no-img-element */ <img src={mediaUrl(bg.url)} alt="" />}

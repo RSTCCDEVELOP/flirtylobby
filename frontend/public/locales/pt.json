@@ -9835,5 +9835,17 @@
   "Vervang": "Substituir",
   "Voegt alle gekozen afbeeldingen en video's in één keer toe.": "Adiciona todas as imagens e vídeos escolhidos de uma só vez.",
   "Zijn er minder afbeeldingen dan vakken, dan beginnen ze weer vooraan.": "Se houver menos imagens do que blocos, recomeçam desde o início.",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "É assim que o fundo fica, com o espaço, a borda e a escuridão."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "É assim que o fundo fica, com o espaço, a borda e a escuridão.",
+  "De tussenruimte werkt bij meer dan één vak. De ruimte rondom laat een rand vrij langs de rand van het scherm.": "O espaçamento funciona com mais de uma área. O espaço ao redor deixa uma margem livre ao longo da borda do ecrã.",
+  "De vakken van de achtergrond. Een leeg vak blijft leeg. Verwijder een tegel met het kruisje, vervang hem, of sleep hem op een ander vak om te wisselen.": "As áreas do fundo. Uma área vazia permanece vazia. Remova um mosaico com a cruz, substitua-o ou arraste-o para outra área para trocar.",
+  "Een afbeelding of video uit de mediabibliotheek als achtergrond van deze pagina. Je kunt er tot 8 kiezen en over 2, 4, 6 of 8 vakken verdelen. Een vak dat over is blijft leeg. Je kunt een afbeelding ook uit het kiesvenster op een vak slepen.": "Uma imagem ou vídeo da biblioteca de multimédia como fundo desta página. Pode escolher até 8 e distribuí-los por 2, 4, 6 ou 8 áreas. Uma área que sobrar permanece vazia. Também pode arrastar uma imagem da janela de seleção para uma área.",
+  "Een vak dat in gebruik is, zou wegvallen": "Uma área em uso deixaria de existir",
+  "Een vak dat over is blijft leeg: er wordt niets herhaald.": "Uma área que sobrar permanece vazia: nada é repetido.",
+  "Eén": "Uma",
+  "Eén achtergrond": "Um fundo",
+  "In hoeveel vakken de achtergrond wordt verdeeld. Een vak zonder afbeelding of video blijft leeg.": "Em quantas áreas o fundo é dividido. Uma área sem imagem ou vídeo permanece vazia.",
+  "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Escolha várias imagens ou vídeos ao mesmo tempo e adicione-os com um clique, ou arraste-os para uma área.",
+  "Leeg": "Vazio",
+  "Leeg vak": "Área vazia",
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "É assim que o fundo fica, com o espaço, a borda e o escurecimento. Arraste uma imagem ou vídeo da janela de seleção para uma área."
 }

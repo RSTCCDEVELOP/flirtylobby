@@ -5467,3 +5467,20 @@ label:has(> .switch):has(small) > .switch, label:has(> .switch):has(.muted) > .s
 .pgs-bgdel:hover { background: #d92d20; }
 .pgs-bgdel svg { width: 14px; height: 14px; }
 .pgs-bgtools .icon-btn.txt { width: auto; padding: 0 .45rem; font-size: .72rem; font-weight: 600; letter-spacing: .01em; }
+
+/* background grid: a place can be empty; in the editor an empty place is a drop target */
+.page-bg-grid > .bg-cell { position: relative; overflow: hidden; min-width: 0; min-height: 0; }
+.bg-cell > img, .bg-cell > video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pgs-bgprev { position: sticky; top: 0; z-index: 5; }
+.pgs-bgprev .page-bg-shade { pointer-events: none; z-index: 1; }
+.pgs-bgprev .bg-cell.empty { background: repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 8px, transparent 8px 16px); outline: 1px dashed rgba(255,255,255,.4); outline-offset: -3px; }
+.pgs-bgprev .bg-cell.over, .pgs-slot.over { outline: 3px solid var(--blue); outline-offset: -3px; }
+.bg-empty-hint { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255,255,255,.7); font-size: .85rem; font-weight: 700; pointer-events: none; }
+.pgs-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: .5rem; }
+.pgs-slot.empty { display: grid; place-items: center; align-content: center; gap: .25rem; background: color-mix(in srgb, var(--blue) 5%, var(--card)); border: 1px dashed color-mix(in srgb, var(--blue) 40%, var(--line)); color: var(--muted, inherit); cursor: pointer; font: inherit; text-align: center; padding: .4rem; }
+.pgs-slot.empty:hover { border-color: var(--blue); color: var(--blue); }
+.pgs-slot[draggable="true"] { cursor: grab; }
+/* the chooser docked at the right: nothing is dimmed or blocked, the result stays in view (a small screen: a normal pop-up) */
+.overlay.media-picker-overlay.dock { display: flex; background: transparent; backdrop-filter: none; pointer-events: none; justify-content: flex-end; align-items: stretch; padding: 1rem; }
+.overlay.media-picker-overlay.dock > .modal { pointer-events: auto; width: min(760px, 58vw); max-height: calc(100vh - 2rem); margin: 0; box-shadow: 0 10px 40px rgba(0,0,0,.35); border: 1px solid var(--line); }
+@media (max-width: 900px) { .overlay.media-picker-overlay.dock { background: rgba(0,0,0,.5); pointer-events: auto; align-items: center; justify-content: center; } .overlay.media-picker-overlay.dock > .modal { width: min(760px, 96vw); } }

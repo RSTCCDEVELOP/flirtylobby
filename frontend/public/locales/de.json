@@ -9835,5 +9835,17 @@
   "Vervang": "Ersetzen",
   "Voegt alle gekozen afbeeldingen en video's in één keer toe.": "Fügt alle gewählten Bilder und Videos auf einmal hinzu.",
   "Zijn er minder afbeeldingen dan vakken, dan beginnen ze weer vooraan.": "Gibt es weniger Bilder als Felder, beginnen sie wieder von vorn.",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "So sieht der Hintergrund aus, mit dem Abstand, dem Rand und der Dunkelheit."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "So sieht der Hintergrund aus, mit dem Abstand, dem Rand und der Dunkelheit.",
+  "De tussenruimte werkt bij meer dan één vak. De ruimte rondom laat een rand vrij langs de rand van het scherm.": "Der Abstand wirkt sich erst bei mehr als einem Feld aus. Der Außenabstand lässt einen Rand entlang der Bildschirmkante frei.",
+  "De vakken van de achtergrond. Een leeg vak blijft leeg. Verwijder een tegel met het kruisje, vervang hem, of sleep hem op een ander vak om te wisselen.": "Die Felder des Hintergrunds. Ein leeres Feld bleibt leer. Entferne eine Kachel mit dem Kreuz, ersetze sie oder ziehe sie auf ein anderes Feld, um sie zu tauschen.",
+  "Een afbeelding of video uit de mediabibliotheek als achtergrond van deze pagina. Je kunt er tot 8 kiezen en over 2, 4, 6 of 8 vakken verdelen. Een vak dat over is blijft leeg. Je kunt een afbeelding ook uit het kiesvenster op een vak slepen.": "Ein Bild oder Video aus der Mediathek als Hintergrund dieser Seite. Du kannst bis zu 8 auswählen und auf 2, 4, 6 oder 8 Felder verteilen. Ein übrig gebliebenes Feld bleibt leer. Du kannst ein Bild auch aus dem Auswahlfenster auf ein Feld ziehen.",
+  "Een vak dat in gebruik is, zou wegvallen": "Ein Feld, das in Verwendung ist, würde wegfallen",
+  "Een vak dat over is blijft leeg: er wordt niets herhaald.": "Ein übrig gebliebenes Feld bleibt leer: Es wird nichts wiederholt.",
+  "Eén": "Eins",
+  "Eén achtergrond": "Ein Hintergrund",
+  "In hoeveel vakken de achtergrond wordt verdeeld. Een vak zonder afbeelding of video blijft leeg.": "In wie viele Felder der Hintergrund aufgeteilt wird. Ein Feld ohne Bild oder Video bleibt leer.",
+  "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Wähle mehrere Bilder oder Videos gleichzeitig aus und füge sie mit einem Klick hinzu oder ziehe sie auf ein Feld.",
+  "Leeg": "Leer",
+  "Leeg vak": "Leeres Feld",
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "So sieht der Hintergrund aus, mit Abstand, Rand und Abdunkelung. Ziehe ein Bild oder Video aus dem Auswahlfenster auf ein Feld."
 }

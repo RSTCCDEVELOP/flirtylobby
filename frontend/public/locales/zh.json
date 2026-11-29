@@ -9835,5 +9835,17 @@
   "Vervang": "替换",
   "Voegt alle gekozen afbeeldingen en video's in één keer toe.": "一次性添加所有选中的图片和视频。",
   "Zijn er minder afbeeldingen dan vakken, dan beginnen ze weer vooraan.": "如果图片少于格子数,则从头开始循环使用。",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "背景效果如下,包含间距、边框和暗度。"
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "背景效果如下,包含间距、边框和暗度。",
+  "De tussenruimte werkt bij meer dan één vak. De ruimte rondom laat een rand vrij langs de rand van het scherm.": "间距在多于一个区块时才起作用。外围空间会沿屏幕边缘留出一圈边距。",
+  "De vakken van de achtergrond. Een leeg vak blijft leeg. Verwijder een tegel met het kruisje, vervang hem, of sleep hem op een ander vak om te wisselen.": "背景的各个区块。空区块保持为空。点击叉号可删除图块,也可以替换它,或将其拖到另一个区块上进行交换。",
+  "Een afbeelding of video uit de mediabibliotheek als achtergrond van deze pagina. Je kunt er tot 8 kiezen en over 2, 4, 6 of 8 vakken verdelen. Een vak dat over is blijft leeg. Je kunt een afbeelding ook uit het kiesvenster op een vak slepen.": "使用媒体库中的图片或视频作为此页面的背景。最多可选择 8 个,并分布在 2、4、6 或 8 个区块中。多余的区块保持为空。你也可以将图片从选择窗口拖到某个区块上。",
+  "Een vak dat in gebruik is, zou wegvallen": "正在使用的区块将会被移除",
+  "Een vak dat over is blijft leeg: er wordt niets herhaald.": "多余的区块保持为空:不会重复任何内容。",
+  "Eén": "一个",
+  "Eén achtergrond": "单一背景",
+  "In hoeveel vakken de achtergrond wordt verdeeld. Een vak zonder afbeelding of video blijft leeg.": "背景被分成多少个区块。没有图片或视频的区块保持为空。",
+  "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "一次选择多张图片或视频,点击一下即可全部添加,或将它们拖到某个区块上。",
+  "Leeg": "空",
+  "Leeg vak": "空区块",
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "背景效果如下,包含间距、边框和暗度。将图片或视频从选择窗口拖到某个区块上。"
 }

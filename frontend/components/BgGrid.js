@@ -11,17 +11,30 @@ import { mediaUrl } from "../lib/api";
 
 export const BG_CELLS = [[2, 2, 1], [4, 2, 2], [6, 3, 2], [8, 4, 2]];  // the places of a page background of several items: [number, columns, rows]
 
-// The grid of a page background: the items fill the places in order and start again from the first when there are fewer items than places. look = {gap, padding, border_width, border_color} (pixels):
-// the space between the tiles, the space around the grid and a border around every tile. cells = 1 is one tile (a single picture that has a space or a border).
-export function BgGrid({ items, cells, look = {}, preview }) {
+// What is dragged from the media chooser (a picture or video) or from a tile of the background (to swap two places) onto a place of the grid.
+export const MEDIA_DRAG = "application/x-easy2edit-media";
+
+// The grid of a page background: the items fill the places in order; a place without an item stays EMPTY (nothing is repeated). look = {gap, padding, border_width, border_color} (pixels): the space between the
+// tiles, the space around the grid and a border around every tile. cells = 1 is one tile (a single picture that has a space or a border). In the editor (`editor`) every place is a drop target: onDropAt(index, data).
+export function BgGrid({ items, cells, look = {}, preview, editor = false, onDropAt = null }) {
   const [, cols, rows] = cells === 1 ? [1, 1, 1] : (BG_CELLS.find(([c]) => c === cells) || BG_CELLS[0]);
   const bw = Number(look.border_width) || 0;
+  const drop = (i) => (editor ? {
+    onDragOver: (e) => { e.preventDefault(); e.currentTarget.classList.add("over"); },
+    onDragLeave: (e) => e.currentTarget.classList.remove("over"),
+    onDrop: (e) => { e.preventDefault(); e.currentTarget.classList.remove("over"); try { onDropAt?.(i, JSON.parse(e.dataTransfer.getData(MEDIA_DRAG))); } catch { /* not ours */ } },
+  } : {});
   return (
     <div className="page-bg-grid" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)`, gap: `${Number(look.gap) || 0}px`, padding: `${Number(look.padding) || 0}px` }}>
       {Array.from({ length: cells }, (_, i) => {
-        const it = items[i % items.length];
-        const st = bw ? { border: `${bw}px solid ${look.border_color || "#ffffff"}`, boxSizing: "border-box" } : undefined;
-        return it.type === "video" ? <video key={i} style={st} src={mediaUrl(it.url)} autoPlay muted loop playsInline /> : /* eslint-disable-next-line @next/next/no-img-element */ <img key={i} style={st} loading={preview ? "lazy" : undefined} decoding="async" src={mediaUrl(it.url)} alt="" />;
+        const it = items[i] || null;
+        const st = bw && (it || editor) ? { border: `${bw}px solid ${look.border_color || "#ffffff"}`, boxSizing: "border-box" } : undefined;
+        return (
+          <div key={i} className={`bg-cell${it ? "" : " empty"}`} style={st} {...drop(i)}>
+            {it ? (it.type === "video" ? <video src={mediaUrl(it.url)} autoPlay muted loop playsInline /> : /* eslint-disable-next-line @next/next/no-img-element */ <img loading={preview ? "lazy" : undefined} decoding="async" src={mediaUrl(it.url)} alt="" />)
+              : editor ? <span className="bg-empty-hint">{i + 1}</span> : null}
+          </div>
+        );
       })}
     </div>
   );

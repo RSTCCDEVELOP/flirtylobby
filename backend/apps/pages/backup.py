@@ -18,14 +18,13 @@ def _export(opts):
     for p in Page.objects.select_related("parent"):
         bg = dict(p.background or {})
         media = MediaItem.objects.filter(pk=bg.get("media")).first() if bg.get("media") else None
-        more = []  # the other items of a background of up to 8 (the first one is type/file)
-        for i in (bg.get("items") or [])[1:]:
-            m = MediaItem.objects.filter(pk=i.get("media")).first()
-            if m:
-                more.append({"type": m.kind, "file": m.key})
+        more = []  # the places of a grid background (empty places stay empty): [{type, file} or null]
+        for i in (bg.get("items") or []):
+            m = MediaItem.objects.filter(pk=i.get("media")).first() if isinstance(i, dict) else None
+            more.append({"type": m.kind, "file": m.key} if m else None)
         rows.append({"key": p.key, "kind": p.kind, "title": p.title, "url": p.url, "module": p.module, "enabled": p.enabled, "in_menu": p.in_menu,
                      "new_tab": p.new_tab, "audience": p.audience, "parent": p.parent.key if p.parent_id else None, "order": p.order,
-                     "background": {"type": bg.get("type"), "file": media.key, "overlay": bg.get("overlay", 0.35), **({"more": more, "cells": bg.get("cells")} if more else {}), **pagebg.style_of(bg)} if media else {}})
+                     "background": {"type": bg.get("type"), "file": media.key, "overlay": bg.get("overlay", 0.35), **({"places": more, "cells": bg.get("cells")} if more else {}), **pagebg.style_of(bg)} if media else {}})
     return rows
 
 
@@ -38,13 +37,12 @@ def _apply(data, ctx):
         if bg.get("file"):
             media = MediaItem.objects.filter(key=bg["file"], kind=bg.get("type")).first()
         new_bg = {"type": bg["type"], "media": media.id, "overlay": bg.get("overlay", 0.35), **pagebg.style_of(bg)} if media else {}
-        if media and isinstance(bg.get("more"), list):
-            items = [{"type": media.kind, "media": media.id}]
-            for i in bg["more"][:7]:
+        if media and isinstance(bg.get("places"), list):
+            items = []
+            for i in bg["places"][:8]:
                 m = MediaItem.objects.filter(key=str((i or {}).get("file") or ""), kind=(i or {}).get("type")).first() if isinstance(i, dict) else None
-                if m:
-                    items.append({"type": m.kind, "media": m.id})
-            if len(items) >= 2:
+                items.append({"type": m.kind, "media": m.id} if m else None)
+            if any(items):
                 new_bg.update({"items": items, "cells": pagebg.cells_for(len(items), bg.get("cells"))})
         Page.objects.update_or_create(key=r["key"], defaults={
             "kind": r["kind"], "title": r.get("title") or {}, "url": r.get("url", ""), "module": r.get("module", ""), "enabled": bool(r.get("enabled", True)),

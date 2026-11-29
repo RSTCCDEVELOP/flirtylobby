@@ -7,9 +7,10 @@
 
 """The background of a PAGE (Pagina's -> Instellingen -> Achtergrond): one picture or video, or up to 8 of them in a grid of 2, 4, 6 or 8 places.
 
-Stored in `Page.background`: {"type", "media", "overlay"} is the first item (so everything that knows only one background keeps working), and with two or more items also
-{"items": [{"type": image|video, "media": id}, ...], "cells": 2 | 4 | 6 | 8}. The grid: 2 = 2 x 1, 4 = 2 x 2, 6 = 3 x 2, 8 = 4 x 2 places; the items fill the places in order and,
-when there are fewer items than places, they start again from the first, so every place has a picture or a video. The number of places is never smaller than the number of items."""
+Stored in `Page.background`: {"type", "media", "overlay"} is the first item (so everything that knows only one background keeps working), and for a grid also
+{"items": [{"type": image|video, "media": id} or null, ...], "cells": 2 | 4 | 6 | 8}. The grid: 2 = 2 x 1, 4 = 2 x 2, 6 = 3 x 2, 8 = 4 x 2 places. `items` is a list of PLACES in order: a place that has no
+picture or video is null and stays EMPTY (nothing is repeated). The number of places is never smaller than the number of places that are used (the last one that has an item).
+A grid with one item is possible too (the other places stay empty)."""
 STYLE = {"gap": (0, 48), "padding": (0, 96), "border_width": (0, 16)}  # the space between the tiles, the space around the grid (pixels) and the thickness of the border around every tile (pixels)
 MAX_ITEMS = 8
 CELLS = (2, 4, 6, 8)
@@ -46,25 +47,32 @@ def cells_for(n, wanted=None):
 
 
 def items_of(b):
-    """The items of a stored background: [{type, media}] (an older background of one item gives one)."""
+    """The places of a stored background: [{type, media} or None, ...] (an older background of one item gives one place), trailing empty places are cut off."""
     b = b if isinstance(b, dict) else {}
     raw = b.get("items") if isinstance(b.get("items"), list) and b["items"] else ([{"type": b.get("type"), "media": b.get("media")}] if b.get("type") in ("image", "video") else [])
-    return [{"type": i.get("type"), "media": i.get("media")} for i in raw if isinstance(i, dict)][:MAX_ITEMS]
+    out = [({"type": i.get("type"), "media": i.get("media")} if isinstance(i, dict) and i.get("type") in ("image", "video") and i.get("media") else None) for i in raw][:MAX_ITEMS]
+    while out and out[-1] is None:
+        out.pop()
+    return out
 
 
 def clean(raw):
-    """What the editor sends -> (the background to store, an error text). {} = none. Every item must be a picture or video of the media library (a picture where an image is said, a video where a video is said)."""
+    """What the editor sends -> (the background to store, an error text). {} = none. Every item must be a picture or video of the media library (a picture where an image is said, a video where a video is said);
+    an empty place (null) is allowed. With `cells` (or two or more places) it is a grid."""
     from apps.medialib.models import MediaItem
 
     if not isinstance(raw, dict) or not raw:
         return {}, ""
-    asked = items_of(raw)
-    if not asked or raw.get("type") in (None, "", "none") and not raw.get("items"):
-        return {}, ""
     if isinstance(raw.get("items"), list) and len(raw["items"]) > MAX_ITEMS:
         return None, f"Je kunt hooguit {MAX_ITEMS} afbeeldingen of video's als achtergrond kiezen."
+    asked = items_of(raw)
+    if not asked:
+        return {}, ""
     items = []
     for i in asked:
+        if i is None:
+            items.append(None)
+            continue
         item = MediaItem.objects.filter(pk=i.get("media")).first()
         if i.get("type") not in ("image", "video") or not item or item.kind != i["type"]:
             return None, "Kies een afbeelding of video uit de mediabibliotheek."
@@ -73,15 +81,21 @@ def clean(raw):
         overlay = min(max(float(raw.get("overlay", 0.35)), 0), 0.9)
     except (TypeError, ValueError):
         return None, "Ongeldige donkerte."
-    out = {"type": items[0]["type"], "media": items[0]["media"], "overlay": round(overlay, 2), **style_of(raw)}
-    if len(items) >= 2:
+    first = next(i for i in items if i)
+    out = {"type": first["type"], "media": first["media"], "overlay": round(overlay, 2), **style_of(raw)}
+    try:
+        wants_grid = int(raw.get("cells") or 0) in CELLS
+    except (TypeError, ValueError):
+        wants_grid = False
+    if len(items) >= 2 or wants_grid:
         out["items"] = items
         out["cells"] = cells_for(len(items), raw.get("cells"))
     return out, ""
 
 
 def serialize(b):
-    """For the screens: {type, media, name, url, overlay} of the first item, and with two or more items {items: [{type, media, name, url}], cells, cols, rows}, and the look when it is set: {gap, padding, border_width, border_color}. {} when there is nothing (left)."""
+    """For the screens: {type, media, name, url, overlay} of the first item, and for a grid {items: [{type, media, name, url} or null, ...], cells, cols, rows}, and the look when it is set: {gap, padding,
+    border_width, border_color}. {} when there is nothing (left)."""
     from django.core.files.storage import default_storage
 
     from apps.medialib.models import MediaItem
@@ -89,13 +103,15 @@ def serialize(b):
     b = b if isinstance(b, dict) else {}
     got = []
     for i in items_of(b):
-        item = MediaItem.objects.filter(pk=i["media"]).first()
-        if item and item.kind == i["type"]:
-            got.append({"type": item.kind, "media": item.id, "name": item.name, "url": default_storage.url(item.key)})
-    if not got:
+        item = MediaItem.objects.filter(pk=i["media"]).first() if i else None
+        got.append({"type": item.kind, "media": item.id, "name": item.name, "url": default_storage.url(item.key)} if item and item.kind == i["type"] else None)
+    while got and got[-1] is None:
+        got.pop()
+    first = next((i for i in got if i), None)
+    if not first:
         return {}
-    out = {**got[0], "overlay": b.get("overlay", 0.35), **style_of(b)}
-    if len(got) >= 2:
+    out = {**first, "overlay": b.get("overlay", 0.35), **style_of(b)}
+    if isinstance(b.get("items"), list) and (len(got) >= 2 or b.get("cells")):
         cells = cells_for(len(got), b.get("cells"))
         cols, rows = GRID[cells]
         out.update({"items": got, "cells": cells, "cols": cols, "rows": rows})

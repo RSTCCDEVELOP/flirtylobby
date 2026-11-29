@@ -9835,5 +9835,17 @@
   "Vervang": "Заменить",
   "Voegt alle gekozen afbeeldingen en video's in één keer toe.": "Добавляет все выбранные изображения и видео за один раз.",
   "Zijn er minder afbeeldingen dan vakken, dan beginnen ze weer vooraan.": "Если изображений меньше, чем ячеек, они начинаются сначала.",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "Так выглядит фон с учётом отступа, рамки и затемнения."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "Так выглядит фон с учётом отступа, рамки и затемнения.",
+  "De tussenruimte werkt bij meer dan één vak. De ruimte rondom laat een rand vrij langs de rand van het scherm.": "Промежуток работает, когда ячеек больше одной. Пространство вокруг оставляет поле вдоль края экрана.",
+  "De vakken van de achtergrond. Een leeg vak blijft leeg. Verwijder een tegel met het kruisje, vervang hem, of sleep hem op een ander vak om te wisselen.": "Ячейки фона. Пустая ячейка остаётся пустой. Удалите плитку крестиком, замените её или перетащите на другую ячейку, чтобы поменять их местами.",
+  "Een afbeelding of video uit de mediabibliotheek als achtergrond van deze pagina. Je kunt er tot 8 kiezen en over 2, 4, 6 of 8 vakken verdelen. Een vak dat over is blijft leeg. Je kunt een afbeelding ook uit het kiesvenster op een vak slepen.": "Изображение или видео из медиатеки в качестве фона этой страницы. Можно выбрать до 8 и распределить их по 2, 4, 6 или 8 ячейкам. Оставшаяся ячейка остаётся пустой. Изображение также можно перетащить из окна выбора на ячейку.",
+  "Een vak dat in gebruik is, zou wegvallen": "Ячейка, которая используется, будет удалена",
+  "Een vak dat over is blijft leeg: er wordt niets herhaald.": "Оставшаяся ячейка остаётся пустой: ничего не повторяется.",
+  "Eén": "Одна",
+  "Eén achtergrond": "Один фон",
+  "In hoeveel vakken de achtergrond wordt verdeeld. Een vak zonder afbeelding of video blijft leeg.": "На сколько ячеек делится фон. Ячейка без изображения или видео остаётся пустой.",
+  "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Выберите сразу несколько изображений или видео и добавьте их одним щелчком либо перетащите на ячейку.",
+  "Leeg": "Пусто",
+  "Leeg vak": "Пустая ячейка",
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Так выглядит фон с учётом пространства, границы и затемнения. Перетащите изображение или видео из окна выбора на ячейку."
 }

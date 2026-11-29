@@ -9835,5 +9835,17 @@
   "Vervang": "Remplacer",
   "Voegt alle gekozen afbeeldingen en video's in één keer toe.": "Ajoute en une seule fois toutes les images et vidéos choisies.",
   "Zijn er minder afbeeldingen dan vakken, dan beginnen ze weer vooraan.": "S'il y a moins d'images que de cases, elles reprennent depuis le début.",
-  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "Voici à quoi ressemble l'arrière-plan, avec l'espace, la bordure et l'assombrissement."
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.": "Voici à quoi ressemble l'arrière-plan, avec l'espace, la bordure et l'assombrissement.",
+  "De tussenruimte werkt bij meer dan één vak. De ruimte rondom laat een rand vrij langs de rand van het scherm.": "L'espacement ne s'applique que lorsqu'il y a plus d'une zone. L'espace autour laisse une marge libre le long du bord de l'écran.",
+  "De vakken van de achtergrond. Een leeg vak blijft leeg. Verwijder een tegel met het kruisje, vervang hem, of sleep hem op een ander vak om te wisselen.": "Les zones de l'arrière-plan. Une zone vide reste vide. Supprimez une vignette avec la croix, remplacez-la, ou faites-la glisser sur une autre zone pour les échanger.",
+  "Een afbeelding of video uit de mediabibliotheek als achtergrond van deze pagina. Je kunt er tot 8 kiezen en over 2, 4, 6 of 8 vakken verdelen. Een vak dat over is blijft leeg. Je kunt een afbeelding ook uit het kiesvenster op een vak slepen.": "Une image ou une vidéo de la médiathèque comme arrière-plan de cette page. Vous pouvez en choisir jusqu'à 8 et les répartir sur 2, 4, 6 ou 8 zones. Une zone restante reste vide. Vous pouvez aussi faire glisser une image de la fenêtre de sélection sur une zone.",
+  "Een vak dat in gebruik is, zou wegvallen": "Une zone utilisée disparaîtrait",
+  "Een vak dat over is blijft leeg: er wordt niets herhaald.": "Une zone restante reste vide : rien n'est répété.",
+  "Eén": "Une",
+  "Eén achtergrond": "Un seul arrière-plan",
+  "In hoeveel vakken de achtergrond wordt verdeeld. Een vak zonder afbeelding of video blijft leeg.": "Nombre de zones en lesquelles l'arrière-plan est divisé. Une zone sans image ni vidéo reste vide.",
+  "Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.": "Choisissez plusieurs images ou vidéos à la fois et ajoutez-les en un clic, ou faites-les glisser sur une zone.",
+  "Leeg": "Vide",
+  "Leeg vak": "Zone vide",
+  "Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.": "Voici l'aperçu de l'arrière-plan, avec l'espace, la bordure et l'assombrissement. Faites glisser une image ou une vidéo de la fenêtre de sélection sur une zone."
 }

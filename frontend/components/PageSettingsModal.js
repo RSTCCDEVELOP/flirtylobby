@@ -13,7 +13,7 @@ import { api, errorText, mediaUrl } from "../lib/api";
 import { lvl } from "../lib/perms";
 import { useSession } from "./Session";
 import RightsEditor, { useRightsPeople } from "./RightsEditor";
-import { BG_CELLS, BgGrid } from "./BgGrid";
+import { BG_CELLS, BgGrid, MEDIA_DRAG } from "./BgGrid";
 import { IconImage, IconPlus, IconSearch, IconSliders, IconUser, IconX } from "./Icons";
 import LayoutPresets from "./LayoutPresets";
 import MediaPicker from "./MediaPicker";
@@ -25,11 +25,31 @@ import { alertDialog, confirmDialog } from "../lib/dialog";
 
 const AUDIENCE = { all: "Iedereen", members: "Alleen ingelogde users", guests: "Alleen bezoekers (niet ingelogd)" };
 const BG_MAX = 8;  // up to 8 pictures or videos behind a page
-const bgOf = (b) => {  // what the page has -> the state of the editor: {items: [{type, media, url, name}], cells, overlay}
+const bgOf = (b) => {  // what the page has -> the state of the editor: {items: [place: {type, media, url, name} | null], cells (0 = one background), overlay, the look}
   const items = Array.isArray(b?.items) && b.items.length ? b.items : (b?.type && b.media ? [{ type: b.type, media: b.media, url: b.url, name: b.name }] : []);
-  return { items: items.slice(0, BG_MAX), cells: b?.cells || 0, overlay: b?.overlay ?? 0.35, gap: b?.gap || 0, padding: b?.padding || 0, border_width: b?.border_width || 0, border_color: b?.border_color || "#ffffff" };
+  return { items: items.slice(0, BG_MAX).map((i) => i || null), cells: b?.cells || 0, overlay: b?.overlay ?? 0.35, gap: b?.gap || 0, padding: b?.padding || 0, border_width: b?.border_width || 0, border_color: b?.border_color || "#ffffff" };
 };
 const cellsFor = (n, want) => (BG_CELLS.find(([c]) => c === want && c >= n) || BG_CELLS.find(([c]) => c >= n) || BG_CELLS[3])[0];
+// The places of the background: a place that has no picture or video is null and stays empty.
+const trim = (a) => { const c = [...a]; while (c.length && !c[c.length - 1]) c.pop(); return c; };
+const used = (a) => a.filter(Boolean).length;
+const mk = (i) => ({ type: i.kind === "video" ? "video" : "image", media: i.id, url: i.url, name: i.name });
+// put media in the first empty places; when they are full the grid grows to the next size (2, 4, 6, 8)
+function placeMany(bg, list) {
+  const items = [...bg.items];
+  let cells = bg.cells, cap = cells || 1;
+  for (const m of list) {
+    let idx = Array.from({ length: cap }, (_, i) => i).find((i) => !items[i]);
+    if (idx === undefined) {
+      const next = cells ? BG_CELLS.find(([c]) => c > cap)?.[0] : 2;
+      if (!next || used(items) >= BG_MAX) break;
+      cap = next; cells = next;
+      idx = Array.from({ length: cap }, (_, i) => i).find((i) => !items[i]);
+    }
+    items[idx] = mk(m);
+  }
+  return { ...bg, items: trim(items), cells };
+}
 const emptySeo = { title: "", description: "", og_media: null, og_image: null, noindex: false, canonical: "" };
 
 // Pop-up with the basics of one page: name, audience, SEO per language and a background (picture or video) from the media library.
@@ -117,7 +137,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
   // in the panel of the editor: a changed page setting is saved by itself (the background after a moment) and by the Opslaan of the panel, so nothing is lost
   const dirty = useRef(false);
   const mounted = useRef(false);
-  const bgKey = JSON.stringify([bg.items.map((i) => [i.type, i.media]), bg.cells, bg.overlay, bg.gap, bg.padding, bg.border_width, bg.border_color]);
+  const bgKey = JSON.stringify([bg.items.map((i) => (i ? [i.type, i.media] : null)), bg.cells, bg.overlay, bg.gap, bg.padding, bg.border_width, bg.border_color]);
   useEffect(() => {
     if (!mounted.current) { mounted.current = true; return undefined; }
     if (!docked) return undefined;
@@ -138,7 +158,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
     e?.preventDefault?.();
     setBusy(true); setError("");
     try {
-      const body = { title: form.title, background: bg.items.length ? { items: bg.items.map((i) => ({ type: i.type, media: i.media })), ...(bg.items.length >= 2 ? { cells: cellsFor(bg.items.length, bg.cells) } : {}), overlay: bg.overlay, gap: bg.gap || 0, padding: bg.padding || 0, border_width: bg.border_width || 0, ...(bg.border_width ? { border_color: bg.border_color } : {}) } : {} };
+      const body = { title: form.title, background: used(bg.items) ? { items: trim(bg.items).map((i) => (i ? { type: i.type, media: i.media } : null)), ...(bg.cells ? { cells: cellsFor(bg.items.length, bg.cells) } : {}), overlay: bg.overlay, gap: bg.gap || 0, padding: bg.padding || 0, border_width: bg.border_width || 0, ...(bg.border_width ? { border_color: bg.border_color } : {}) } : {} };
       if (canSetup) body.setup = setup;
       if (page.kind !== "system") { body.audience = form.audience; body.new_tab = form.new_tab; }
       if (canRights) body.rights = rows;
@@ -347,11 +367,13 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
             </div>
           )}
           {tab === "background" && (() => {
-            const n = bg.items.length, cells = cellsFor(n, bg.cells);
+            const n = used(bg.items), slots = bg.items.length, grid = bg.cells || 0;
+            const shown = grid || 1;  // the places that are shown (one for a plain background)
             const look = { gap: bg.gap, padding: bg.padding, border_width: bg.border_width, border_color: bg.border_color };
-            const styled = !!(bg.gap || bg.padding || bg.border_width);
-            const move = (i, d) => setBg((x) => { const a = [...x.items]; const j = i + d; if (j < 0 || j >= a.length) return x; [a[i], a[j]] = [a[j], a[i]]; return { ...x, items: a }; });
-            const one = n ? bg.items[0] : null;
+            const setItems = (fn) => setBg((x) => { const items = trim(fn([...x.items])); return { ...x, items, ...(items.length === 0 ? { cells: 0 } : {}) }; });
+            const swap = (i, j) => setItems((a) => { while (a.length <= Math.max(i, j)) a.push(null); [a[i], a[j]] = [a[j], a[i]]; return a; });
+            const putAt = (i, m) => setItems((a) => { while (a.length <= i) a.push(null); a[i] = mk(m); return a; });
+            const dropAt = (i, d) => { if (d?.kind === "media" && d.item) putAt(i, d.item); else if (d?.kind === "slot" && Number.isInteger(d.from) && d.from !== i) swap(d.from, i); };
             const slider = (key, label, min, max, unit = "px") => (
               <label className="pgs-slide">
                 <span className="pgs-slide-top"><span>{label}</span><strong>{bg[key] || 0} {unit}</strong></span>
@@ -360,31 +382,40 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
             );
             return (
               <>
-                <p className="muted" style={{ margin: 0 }}>{tx("Een afbeelding of video uit de mediabibliotheek als achtergrond van deze pagina. Je kunt er tot 8 kiezen: dan verdeel je ze over 2, 4, 6 of 8 vakken. Uploaden kan in het kiesvenster.")}</p>
-                <div className="pgs-bgprev" data-help={tx("Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte.")}>
-                  {n ? (n >= 2 || styled ? <BgGrid items={bg.items} cells={n >= 2 ? cells : 1} look={look} preview /> : (one.type === "video" ? <video src={mediaUrl(one.url)} autoPlay muted loop playsInline /> : /* eslint-disable-next-line @next/next/no-img-element */ <img loading="lazy" decoding="async" src={mediaUrl(one.url)} alt="" />))
-                    : <div className="muted" style={{ display: "grid", placeItems: "center", height: "100%", color: "#fff" }}>{tx("Nog niets gekozen")}</div>}
+                <p className="muted" style={{ margin: 0 }}>{tx("Een afbeelding of video uit de mediabibliotheek als achtergrond van deze pagina. Je kunt er tot 8 kiezen en over 2, 4, 6 of 8 vakken verdelen. Een vak dat over is blijft leeg. Je kunt een afbeelding ook uit het kiesvenster op een vak slepen.")}</p>
+                <div className="pgs-bgprev" data-help={tx("Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.")}>
+                  <BgGrid items={bg.items} cells={shown} look={look} preview editor onDropAt={dropAt} />
                   {n > 0 && <div className="page-bg-shade" style={{ opacity: bg.overlay }} />}
                 </div>
                 <Tabs className="tabs-one-row" value={bgTab} onChange={setBgTab} tabs={[["media", tx("Media")], ["layout", tx("Indeling")], ["space", tx("Tussenruimte")], ["border", tx("Rand")], ["shade", tx("Donkerte")]]} />
                 {bgTab === "media" && (
                   <div className="pgs-pane">
-                    <div className="pgs-bgitems" data-help={tx("De afbeeldingen en video's van de achtergrond, in de volgorde van de vakken. Verwijder een tegel met het kruisje, vervang hem door een andere, of verander de volgorde met de pijltjes.")}>
-                      {bg.items.map((it, i) => (
-                        <div key={`${it.media}-${i}`} className="pgs-bgitem">
-                          {it.type === "video" ? <video src={mediaUrl(it.url)} muted playsInline preload="metadata" /> : /* eslint-disable-next-line @next/next/no-img-element */ <img loading="lazy" decoding="async" src={mediaUrl(it.url)} alt={it.name || ""} />}
-                          <span className="pgs-bgnum">{i + 1}</span>
-                          <button type="button" className="pgs-bgdel" onClick={() => setBg((x) => ({ ...x, items: x.items.filter((_, j) => j !== i) }))} aria-label={tx("Verwijderen")} title={tx("Verwijderen")}><IconX /></button>
-                          <div className="pgs-bgtools">
-                            <button type="button" className="icon-btn" disabled={i === 0} onClick={() => move(i, -1)} aria-label={tx("Naar voren")} title={tx("Naar voren")}>‹</button>
-                            <button type="button" className="icon-btn txt" onClick={() => { setRepl(i); setPicker("bg-replace"); }} aria-label={tx("Vervangen")} title={tx("Vervangen")}>{tx("Vervang")}</button>
-                            <button type="button" className="icon-btn" disabled={i === n - 1} onClick={() => move(i, 1)} aria-label={tx("Naar achteren")} title={tx("Naar achteren")}>›</button>
+                    <div className="pgs-slots" data-help={tx("De vakken van de achtergrond. Een leeg vak blijft leeg. Verwijder een tegel met het kruisje, vervang hem, of sleep hem op een ander vak om te wisselen.")}>
+                      {Array.from({ length: shown }, (_, i) => {
+                        const it = bg.items[i] || null;
+                        const over = (e) => { e.preventDefault(); e.currentTarget.classList.add("over"); };
+                        const out = (e) => e.currentTarget.classList.remove("over");
+                        const drop = (e) => { e.preventDefault(); e.currentTarget.classList.remove("over"); try { dropAt(i, JSON.parse(e.dataTransfer.getData(MEDIA_DRAG))); } catch { /* not ours */ } };
+                        return it ? (
+                          <div key={i} className="pgs-bgitem pgs-slot" draggable onDragStart={(e) => { e.dataTransfer.setData(MEDIA_DRAG, JSON.stringify({ kind: "slot", from: i })); e.dataTransfer.effectAllowed = "move"; }} onDragOver={over} onDragLeave={out} onDrop={drop}>
+                            {it.type === "video" ? <video src={mediaUrl(it.url)} muted playsInline preload="metadata" /> : /* eslint-disable-next-line @next/next/no-img-element */ <img loading="lazy" decoding="async" src={mediaUrl(it.url)} alt={it.name || ""} />}
+                            <span className="pgs-bgnum">{i + 1}</span>
+                            <button type="button" className="pgs-bgdel" onClick={() => setItems((a) => { a[i] = null; return a; })} aria-label={tx("Verwijderen")} title={tx("Verwijderen")}><IconX /></button>
+                            <div className="pgs-bgtools">
+                              <button type="button" className="icon-btn" disabled={i === 0} onClick={() => swap(i, i - 1)} aria-label={tx("Naar voren")} title={tx("Naar voren")}>‹</button>
+                              <button type="button" className="icon-btn txt" onClick={() => { setRepl(i); setPicker("bg-replace"); }} aria-label={tx("Vervangen")} title={tx("Vervangen")}>{tx("Vervang")}</button>
+                              <button type="button" className="icon-btn" disabled={i >= shown - 1} onClick={() => swap(i, i + 1)} aria-label={tx("Naar achteren")} title={tx("Naar achteren")}>›</button>
+                            </div>
                           </div>
-                        </div>
-                      ))}
+                        ) : (
+                          <button key={i} type="button" className="pgs-bgitem pgs-slot empty" onClick={() => { setRepl(i); setPicker("bg-replace"); }} onDragOver={over} onDragLeave={out} onDrop={drop} aria-label={`${tx("Leeg vak")} ${i + 1}`}>
+                            <span className="pgs-bgnum">{i + 1}</span><IconPlus /><small>{tx("Leeg")}</small>
+                          </button>
+                        );
+                      })}
                     </div>
                     <div className="row" style={{ justifyContent: "flex-start", flexWrap: "wrap", alignItems: "center", gap: ".5rem" }}>
-                      <button type="button" className="btn primary" disabled={n >= BG_MAX} onClick={() => setPicker("bg-add")} data-help={tx("Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe.")}><IconPlus /> {tx("Media toevoegen")}</button>
+                      <button type="button" className="btn primary" disabled={n >= BG_MAX} onClick={() => setPicker("bg-add")} data-help={tx("Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.")}><IconPlus /> {tx("Media toevoegen")}</button>
                       <small className="muted">{n} / {BG_MAX}</small>
                       {n > 0 && <button type="button" className="btn danger" style={{ marginLeft: "auto" }} onClick={() => setBg((x) => ({ ...x, items: [], cells: 0 }))}>{tx("Alles verwijderen")}</button>}
                     </div>
@@ -392,23 +423,21 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
                 )}
                 {bgTab === "layout" && (
                   <div className="pgs-pane">
-                    {n < 2 ? <p className="muted" style={{ margin: 0 }}>{tx("Kies minstens twee afbeeldingen of video's om ze over vakken te verdelen.")}</p> : (
-                      <div className="pgs-cells" role="radiogroup" aria-label={tx("Indeling van de vakken")} data-help={tx("In hoeveel vakken de achtergrond wordt verdeeld. Zijn er minder afbeeldingen dan vakken, dan beginnen ze weer vooraan.")}>
-                        <span style={{ fontWeight: 600 }}>{tx("Indeling in vakken")}</span>
-                        <div className="pgs-cellopts">
-                          {BG_CELLS.map(([c, cols, rows]) => {
-                            const disabled = c < n, on = cells === c;
-                            return (
-                              <button key={c} type="button" role="radio" aria-checked={on} disabled={disabled} className={`pgs-cellopt${on ? " on" : ""}`} onClick={() => setBg((x) => ({ ...x, cells: c }))} title={disabled ? tx("Te weinig vakken voor al je afbeeldingen") : `${c} ${tx("vakken")}`}>
-                                <span className="cell-diagram" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)` }}>{Array.from({ length: c }, (_, i) => <i key={i} />)}</span>
-                                <small>{c} {tx("vakken")}</small>
-                              </button>
-                            );
-                          })}
-                        </div>
-                        <small className="muted">{tx("Zijn er minder afbeeldingen dan vakken, dan beginnen ze weer vooraan.")}</small>
+                    <div className="pgs-cells" role="radiogroup" aria-label={tx("Indeling van de vakken")} data-help={tx("In hoeveel vakken de achtergrond wordt verdeeld. Een vak zonder afbeelding of video blijft leeg.")}>
+                      <span style={{ fontWeight: 600 }}>{tx("Indeling in vakken")}</span>
+                      <div className="pgs-cellopts">
+                        {[[0, 1, 1], ...BG_CELLS].map(([c, cols, rows]) => {
+                          const disabled = c === 0 ? slots > 1 : c < slots, on = grid === c;
+                          return (
+                            <button key={c} type="button" role="radio" aria-checked={on} disabled={disabled} className={`pgs-cellopt${on ? " on" : ""}`} onClick={() => setBg((x) => ({ ...x, cells: c }))} title={disabled ? tx("Een vak dat in gebruik is, zou wegvallen") : c === 0 ? tx("Eén achtergrond") : `${c} ${tx("vakken")}`}>
+                              <span className="cell-diagram" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)` }}>{Array.from({ length: c || 1 }, (_, i) => <i key={i} />)}</span>
+                              <small>{c === 0 ? tx("Eén") : `${c} ${tx("vakken")}`}</small>
+                            </button>
+                          );
+                        })}
                       </div>
-                    )}
+                      <small className="muted">{tx("Een vak dat over is blijft leeg: er wordt niets herhaald.")}</small>
+                    </div>
                   </div>
                 )}
                 {bgTab === "space" && (
@@ -417,7 +446,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
                       {slider("gap", tx("Tussenruimte tussen de vakken"), 0, 48)}
                       {slider("padding", tx("Ruimte rondom (padding)"), 0, 96)}
                     </section>
-                    <small className="muted">{tx("De tussenruimte werkt bij meer dan één afbeelding of video. De ruimte rondom laat een rand vrij langs de rand van het scherm.")}</small>
+                    <small className="muted">{tx("De tussenruimte werkt bij meer dan één vak. De ruimte rondom laat een rand vrij langs de rand van het scherm.")}</small>
                   </div>
                 )}
                 {bgTab === "border" && (
@@ -457,11 +486,11 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
       {picker && (
         <div onClick={(e) => e.stopPropagation()}>
           {picker === "bg-add" ? (
-            <MediaPicker kind="all" multiple max={BG_MAX - bg.items.length} onClose={() => setPicker(null)}
-              onPickMany={(list) => { setBg((x) => ({ ...x, items: [...x.items, ...list.slice(0, BG_MAX - x.items.length).map((i) => ({ type: i.kind === "video" ? "video" : "image", media: i.id, url: i.url, name: i.name }))] })); setPicker(null); }} />
+            <MediaPicker kind="all" dock multiple max={BG_MAX - used(bg.items)} onClose={() => setPicker(null)}
+              onPickMany={(list) => { setBg((x) => placeMany(x, list)); setPicker(null); }} />
           ) : picker === "bg-replace" ? (
-            <MediaPicker kind="all" title={tx("Kies een andere afbeelding of video")} onClose={() => setPicker(null)}
-              onPick={(i) => { setBg((x) => ({ ...x, items: x.items.map((it, j) => (j === repl ? { type: i.kind === "video" ? "video" : "image", media: i.id, url: i.url, name: i.name } : it)) })); setPicker(null); }} />
+            <MediaPicker kind="all" dock title={tx("Kies een andere afbeelding of video")} onClose={() => setPicker(null)}
+              onPick={(i) => { setBg((x) => { const items = [...x.items]; while (items.length <= repl) items.push(null); items[repl] = mk(i); return { ...x, items: trim(items) }; }); setPicker(null); }} />
           ) : (
             <MediaPicker kind="image" onClose={() => setPicker(null)} onPick={(i) => { setCur({ og_media: i.id, og_image: i.url }); setPicker(null); }} />
           )}
