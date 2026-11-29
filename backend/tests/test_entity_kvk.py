@@ -137,7 +137,7 @@ def test_the_search_field_reads_a_website_or_an_email_domain(admin, monkeypatch)
     from apps.integrations import webfind
 
     link()
-    monkeypatch.setattr(webfind, "scan", lambda url: {"pages": 2, "fields": {"company_name": "Bakker BV", "phone": "+31 30 1234567", "email": "info@bakker.nl", "website": "https://bakker.nl", "vat_no": "NL123456789B01", "registration_no": "12345678"}})
+    monkeypatch.setattr(webfind, "scan", lambda url: {"pages": 2, "content": {"title": "Bakker"}, "fields": {"company_name": "Bakker BV", "phone": "+31 30 1234567", "email": "info@bakker.nl", "website": "https://bakker.nl", "vat_no": "NL123456789B01", "registration_no": "12345678"}})
     monkeypatch.setattr(kvk, "_get", lambda path, params, cfg=None: {"resultaten": [{"kvkNummer": "12345678", "naam": "Bakker B.V.", "type": "hoofdvestiging"}]})
     r = admin.post("/api/entities/kvk/search/", {"q": "info@bakker.nl"}, format="json").json()["results"]
     assert r[0]["kvk"] == "12345678" and r[0]["web"]["phone"] == "+31 30 1234567" and r[0]["web"]["vat_no"] == "NL123456789B01"
@@ -160,3 +160,22 @@ def test_webfind_reads_the_structured_data_and_the_texts_of_a_page_and_never_the
     assert f["registration_no"] == "12345678" and f["vat_no"] == "NL123456789B01" and f["website"] == "https://www.bakker.nl"
     with pytest.raises(ValueError):
         webfind.scan("http://127.0.0.1:8001/")  # the own network is never read
+
+
+def test_the_content_of_a_website_is_found_and_kept_with_the_entity(admin, monkeypatch):
+    from apps.integrations import webfind
+
+    page = ('<html><head><title>Bakker | Brood</title><meta name="description" content="Het beste brood van Utrecht."><meta property="og:image" content="/img/hero.jpg"></head><body>'
+            '<nav><p>menu menu menu menu menu menu menu menu menu menu menu menu menu menu menu</p></nav>'
+            '<p>Wij bakken al veertig jaar brood op de ouderwetse manier, met veel liefde en tijd voor elke dag.</p><a href="https://www.linkedin.com/company/bakker">in</a>'
+            '<a href="https://www.facebook.com/bakkerbrood?x=1">fb</a></body></html>')
+    c = webfind.content([page], "https://bakker.nl")
+    assert c["title"] == "Bakker | Brood" and c["description"] == "Het beste brood van Utrecht." and c["image"] == "https://bakker.nl/img/hero.jpg"
+    assert c["social"] == {"linkedin": "https://www.linkedin.com/company/bakker", "facebook": "https://www.facebook.com/bakkerbrood"} and c["about"].startswith("Wij bakken al veertig jaar")
+    monkeypatch.setattr(webfind, "scan", lambda url: {"pages": 1, "fields": {"company_name": "Bakker BV"}, "content": c})
+    r = admin.post("/api/entities/kvk/web/", {"url": "bakker.nl"}, format="json").json()
+    assert r["fields"]["company_name"] == "Bakker BV" and r["content"]["description"] and r["content"]["scanned"]
+    assert admin.post("/api/entities/kvk/web/", {"url": "Bakker"}, format="json").status_code == 400
+    e = admin.post("/api/entities/", {"name": "Bakker BV", "web_info": {**r["content"], "social": {"linkedin": "https://x.nl/a", "evil": "https://e.nl", "x": "javascript:alert(1)"}, "image": "javascript:1"}}, format="json").json()
+    d = admin.get(f"/api/entities/{e['id']}/").json()["data"]["web_info"]
+    assert d["social"] == {"linkedin": "https://x.nl/a"} and "image" not in d and d["title"] == "Bakker | Brood"

@@ -9609,5 +9609,15 @@
   "Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet.": "Yalnızca o şehirde arama yapmak için addan sonra bir virgül ve şehir ekleyin, örneğin RST, Maarssen. Bir web sitesi veya e-posta adresi girildiğinde web sitesi okunur: telefon, e-posta ve KDV numarası da otomatik olarak doldurulur. Telefon numarasıyla arama yapılamaz.",
   "Zoeken op naam, KVK-nummer, postcode met huisnummer, website of e-mailadres": "Ad, KVK numarası, posta kodu ve kapı numarası, web sitesi veya e-posta adresine göre arayın",
   "alleen de gegevens van de website": "yalnızca web sitesinin bilgileri",
-  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "örn. Bakker, RST, Maarssen, 12345678, bakker.nl veya info@bakker.nl"
+  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "örn. Bakker, RST, Maarssen, 12345678, bakker.nl veya info@bakker.nl",
+  "Bedrijfsgegevens uit het Handelsregister": "Ticaret Sicili'nden şirket bilgileri",
+  "Gebruik als omschrijving": "Açıklama olarak kullan",
+  "Gelezen op": "Okunma tarihi",
+  "Gevonden op de website": "Web sitesinde bulundu",
+  "Nog niets gelezen. Vul de website in en kies Website lezen: titel, omschrijving, afbeelding, social media en een stukje tekst worden hier getoond.": "Henüz hiçbir şey okunmadı. Web sitesini girin ve Web sitesini oku'yu seçin: başlık, açıklama, görsel, sosyal medya ve bir metin parçası burada gösterilir.",
+  "Social media": "Sosyal medya",
+  "Tekst van de website": "Web sitesinin metni",
+  "Website lezen": "Web sitesini oku",
+  "Website lezen…": "Web sitesi okunuyor…",
+  "Zoek het bedrijf op het tabblad Algemeen: de gegevens worden dan vanzelf ingevuld.": "Şirketi Genel sekmesinde arayın: bilgiler otomatik olarak doldurulur."
 }

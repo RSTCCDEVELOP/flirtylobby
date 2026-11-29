@@ -9609,5 +9609,15 @@
   "Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet.": "Añade una coma y una localidad después del nombre para buscar solo en esa localidad, por ejemplo RST, Maarssen. Con un sitio web o una dirección de correo electrónico se lee el sitio web: también se rellenan el teléfono, el correo electrónico y el número de IVA. No se puede buscar por número de teléfono.",
   "Zoeken op naam, KVK-nummer, postcode met huisnummer, website of e-mailadres": "Buscar por nombre, número de KVK, código postal con número de casa, sitio web o dirección de correo electrónico",
   "alleen de gegevens van de website": "solo los datos del sitio web",
-  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "p. ej. Bakker, RST, Maarssen, 12345678, bakker.nl o info@bakker.nl"
+  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "p. ej. Bakker, RST, Maarssen, 12345678, bakker.nl o info@bakker.nl",
+  "Bedrijfsgegevens uit het Handelsregister": "Datos de la empresa del Registro Mercantil",
+  "Gebruik als omschrijving": "Usar como descripción",
+  "Gelezen op": "Leído el",
+  "Gevonden op de website": "Encontrado en el sitio web",
+  "Nog niets gelezen. Vul de website in en kies Website lezen: titel, omschrijving, afbeelding, social media en een stukje tekst worden hier getoond.": "Aún no se ha leído nada. Introduce el sitio web y elige Leer sitio web: aquí se mostrarán el título, la descripción, la imagen, las redes sociales y un fragmento de texto.",
+  "Social media": "Redes sociales",
+  "Tekst van de website": "Texto del sitio web",
+  "Website lezen": "Leer sitio web",
+  "Website lezen…": "Leyendo sitio web…",
+  "Zoek het bedrijf op het tabblad Algemeen: de gegevens worden dan vanzelf ingevuld.": "Busca la empresa en la pestaña General: los datos se rellenarán automáticamente."
 }

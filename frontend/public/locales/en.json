@@ -9609,5 +9609,15 @@
   "Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet.": "Add a comma and a town after the name to search only in that town, for example RST, Maarssen. For a website or email address, the website is read: phone, email and VAT number are then filled in too. Searching by phone number is not possible.",
   "Zoeken op naam, KVK-nummer, postcode met huisnummer, website of e-mailadres": "Search by name, KVK number, postcode with house number, website or email address",
   "alleen de gegevens van de website": "only the details from the website",
-  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "e.g. Bakker, RST, Maarssen, 12345678, bakker.nl or info@bakker.nl"
+  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "e.g. Bakker, RST, Maarssen, 12345678, bakker.nl or info@bakker.nl",
+  "Bedrijfsgegevens uit het Handelsregister": "Company details from the Trade Register",
+  "Gebruik als omschrijving": "Use as description",
+  "Gelezen op": "Read on",
+  "Gevonden op de website": "Found on the website",
+  "Nog niets gelezen. Vul de website in en kies Website lezen: titel, omschrijving, afbeelding, social media en een stukje tekst worden hier getoond.": "Nothing read yet. Enter the website and choose Read website: title, description, image, social media and a piece of text will be shown here.",
+  "Social media": "Social media",
+  "Tekst van de website": "Text from the website",
+  "Website lezen": "Read website",
+  "Website lezen…": "Reading website…",
+  "Zoek het bedrijf op het tabblad Algemeen: de gegevens worden dan vanzelf ingevuld.": "Search for the company on the General tab: the details will then be filled in automatically."
 }

@@ -9609,5 +9609,15 @@
   "Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet.": "केवल किसी विशेष स्थान में खोजने के लिए नाम के बाद एक अल्पविराम और स्थान का नाम लिखें, उदाहरण के लिए RST, Maarssen। वेबसाइट या ईमेल पते के मामले में वेबसाइट पढ़ी जाती है: फ़ोन, ईमेल और वैट नंबर भी अपने आप भर दिए जाते हैं। फ़ोन नंबर से खोजना संभव नहीं है।",
   "Zoeken op naam, KVK-nummer, postcode met huisnummer, website of e-mailadres": "नाम, KVK नंबर, मकान नंबर सहित पोस्टकोड, वेबसाइट या ईमेल पते से खोजें",
   "alleen de gegevens van de website": "केवल वेबसाइट का डेटा",
-  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "जैसे Bakker, RST, Maarssen, 12345678, bakker.nl या info@bakker.nl"
+  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "जैसे Bakker, RST, Maarssen, 12345678, bakker.nl या info@bakker.nl",
+  "Bedrijfsgegevens uit het Handelsregister": "व्यापार रजिस्टर से कंपनी का विवरण",
+  "Gebruik als omschrijving": "विवरण के रूप में उपयोग करें",
+  "Gelezen op": "पढ़ने की तिथि",
+  "Gevonden op de website": "वेबसाइट पर मिला",
+  "Nog niets gelezen. Vul de website in en kies Website lezen: titel, omschrijving, afbeelding, social media en een stukje tekst worden hier getoond.": "अभी तक कुछ नहीं पढ़ा गया है। वेबसाइट दर्ज करें और वेबसाइट पढ़ें चुनें: शीर्षक, विवरण, छवि, सोशल मीडिया और पाठ का एक अंश यहाँ दिखाया जाएगा।",
+  "Social media": "सोशल मीडिया",
+  "Tekst van de website": "वेबसाइट का पाठ",
+  "Website lezen": "वेबसाइट पढ़ें",
+  "Website lezen…": "वेबसाइट पढ़ी जा रही है…",
+  "Zoek het bedrijf op het tabblad Algemeen: de gegevens worden dan vanzelf ingevuld.": "सामान्य टैब पर कंपनी खोजें: विवरण अपने आप भर जाएगा।"
 }

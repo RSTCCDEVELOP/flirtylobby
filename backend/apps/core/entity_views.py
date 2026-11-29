@@ -151,6 +151,24 @@ def entity_kvk(request, step):
 
     if step == "status":
         return Response({"linked": bool(kvk.settings())})
+    if step == "web" and request.method == "POST":  # read a website: what it says about the company (no KVK link needed)
+        from django.utils import timezone
+
+        from apps.integrations import webfind
+
+        key = f"kvk:rate:{request.user.pk}"
+        n = (cache.get(key) or 0) + 1
+        cache.set(key, n, 3600)
+        if n > 60:
+            return Response({"detail": "Even rustig: je zoekt te vaak. Probeer het over een uur opnieuw."}, status=429)
+        url = str(request.data.get("url") or "").strip()
+        if not url or webfind.classify(url)[0] not in ("site", "email"):
+            return Response({"detail": "Vul een websiteadres in, bijvoorbeeld bakker.nl."}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            r = webfind.scan(webfind.classify(url)[1])
+        except ValueError as x:
+            return Response({"detail": str(x)}, status=status.HTTP_400_BAD_REQUEST)
+        return Response({"fields": r["fields"], "content": {**r["content"], "scanned": timezone.now().isoformat()}})
     if request.method != "POST" or step not in ("search", "profile"):
         return Response({"detail": "Onbekende stap."}, status=status.HTTP_404_NOT_FOUND)
     if not kvk.settings():
@@ -200,7 +218,11 @@ def web_results(kind, what):
 
     if kind == "email" and what in webfind.FREE_MAIL:
         raise ValueError("Dit is een e-mailadres van een gratis maildienst: daar hoort geen bedrijfswebsite bij. Gebruik het e-mailadres van het bedrijf of de website.")
-    found = webfind.scan(what)["fields"]
+    scanned = webfind.scan(what)
+    found = scanned["fields"]
+    from django.utils import timezone
+
+    content = {**scanned["content"], "scanned": timezone.now().isoformat()}
     web = {k: v for k, v in found.items() if k in ("company_name", "legal_name", "phone", "email", "website", "vat_no", "registration_no", "street", "house_number", "postal_code", "city", "country")}
     rows = []
     try:
@@ -212,7 +234,7 @@ def web_results(kind, what):
                 rows = kvk.search(web["company_name"], limit=6)
     except (ValueError, LookupError):
         rows = []
-    out = [{**r, "web": web} for r in rows]
+    out = [{**r, "web": web, "content": content} for r in rows]
     if not out:
-        out = [{"kvk": "", "naam": web.get("company_name") or what, "straat": web.get("street", ""), "postcode": web.get("postal_code", ""), "plaats": web.get("city", ""), "type": "website", "web": web}]
+        out = [{"kvk": "", "naam": web.get("company_name") or what, "straat": web.get("street", ""), "postcode": web.get("postal_code", ""), "plaats": web.get("city", ""), "type": "website", "web": web, "content": content}]
     return out

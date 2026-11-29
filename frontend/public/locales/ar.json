@@ -9609,5 +9609,15 @@
   "Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet.": "أضف فاصلة واسم مدينة بعد الاسم للبحث في تلك المدينة فقط، على سبيل المثال RST, Maarssen. عند إدخال موقع إلكتروني أو عنوان بريد إلكتروني، تتم قراءة الموقع الإلكتروني: وبذلك يتم أيضًا ملء الهاتف والبريد الإلكتروني ورقم ضريبة القيمة المضافة. لا يمكن البحث برقم الهاتف.",
   "Zoeken op naam, KVK-nummer, postcode met huisnummer, website of e-mailadres": "البحث بالاسم أو رقم KVK أو الرمز البريدي مع رقم المنزل أو الموقع الإلكتروني أو عنوان البريد الإلكتروني",
   "alleen de gegevens van de website": "بيانات الموقع الإلكتروني فقط",
-  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "مثلاً Bakker، RST، Maarssen، 12345678، bakker.nl أو info@bakker.nl"
+  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "مثلاً Bakker، RST، Maarssen، 12345678، bakker.nl أو info@bakker.nl",
+  "Bedrijfsgegevens uit het Handelsregister": "بيانات الشركة من السجل التجاري",
+  "Gebruik als omschrijving": "استخدام كوصف",
+  "Gelezen op": "تمت القراءة في",
+  "Gevonden op de website": "تم العثور عليه على الموقع الإلكتروني",
+  "Nog niets gelezen. Vul de website in en kies Website lezen: titel, omschrijving, afbeelding, social media en een stukje tekst worden hier getoond.": "لم تتم قراءة أي شيء بعد. أدخل الموقع الإلكتروني واختر قراءة الموقع: سيتم عرض العنوان والوصف والصورة ووسائل التواصل الاجتماعي ومقتطف من النص هنا.",
+  "Social media": "وسائل التواصل الاجتماعي",
+  "Tekst van de website": "نص الموقع الإلكتروني",
+  "Website lezen": "قراءة الموقع",
+  "Website lezen…": "جارٍ قراءة الموقع…",
+  "Zoek het bedrijf op het tabblad Algemeen: de gegevens worden dan vanzelf ingevuld.": "ابحث عن الشركة في علامة التبويب «عام»: ستُملأ البيانات تلقائيًا."
 }

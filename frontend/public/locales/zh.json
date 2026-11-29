@@ -9609,5 +9609,15 @@
   "Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet.": "在名称后加上逗号和地点，即可仅在该地点搜索，例如 RST, Maarssen。输入网站或电子邮件地址时，系统会读取该网站：电话、电子邮件和增值税号也会自动填写。无法通过电话号码搜索。",
   "Zoeken op naam, KVK-nummer, postcode met huisnummer, website of e-mailadres": "按名称、KVK 号码、邮政编码加门牌号、网站或电子邮件地址搜索",
   "alleen de gegevens van de website": "仅网站上的数据",
-  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "例如 Bakker, RST, Maarssen, 12345678, bakker.nl 或 info@bakker.nl"
+  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "例如 Bakker, RST, Maarssen, 12345678, bakker.nl 或 info@bakker.nl",
+  "Bedrijfsgegevens uit het Handelsregister": "商业登记册中的公司信息",
+  "Gebruik als omschrijving": "用作描述",
+  "Gelezen op": "读取时间",
+  "Gevonden op de website": "在网站上找到",
+  "Nog niets gelezen. Vul de website in en kies Website lezen: titel, omschrijving, afbeelding, social media en een stukje tekst worden hier getoond.": "尚未读取任何内容。请填写网站并选择“读取网站”:标题、描述、图片、社交媒体和部分文字将显示在此处。",
+  "Social media": "社交媒体",
+  "Tekst van de website": "网站文字",
+  "Website lezen": "读取网站",
+  "Website lezen…": "正在读取网站…",
+  "Zoek het bedrijf op het tabblad Algemeen: de gegevens worden dan vanzelf ingevuld.": "请在“常规”选项卡中搜索公司:信息将自动填入。"
 }

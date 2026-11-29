@@ -9609,5 +9609,15 @@
   "Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet.": "Ajoutez une virgule et une ville après le nom pour chercher uniquement dans cette ville, par exemple RST, Maarssen. Pour un site web ou une adresse e-mail, le site web est lu : le téléphone, l'e-mail et le numéro de TVA sont alors également renseignés. La recherche par numéro de téléphone n'est pas possible.",
   "Zoeken op naam, KVK-nummer, postcode met huisnummer, website of e-mailadres": "Rechercher par nom, numéro KVK, code postal avec numéro de maison, site web ou adresse e-mail",
   "alleen de gegevens van de website": "uniquement les données du site web",
-  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "p. ex. Bakker, RST, Maarssen, 12345678, bakker.nl ou info@bakker.nl"
+  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "p. ex. Bakker, RST, Maarssen, 12345678, bakker.nl ou info@bakker.nl",
+  "Bedrijfsgegevens uit het Handelsregister": "Données de l'entreprise issues du registre du commerce",
+  "Gebruik als omschrijving": "Utiliser comme description",
+  "Gelezen op": "Lu le",
+  "Gevonden op de website": "Trouvé sur le site web",
+  "Nog niets gelezen. Vul de website in en kies Website lezen: titel, omschrijving, afbeelding, social media en een stukje tekst worden hier getoond.": "Rien n'a encore été lu. Renseignez le site web et choisissez Lire le site web : le titre, la description, l'image, les réseaux sociaux et un extrait de texte s'afficheront ici.",
+  "Social media": "Réseaux sociaux",
+  "Tekst van de website": "Texte du site web",
+  "Website lezen": "Lire le site web",
+  "Website lezen…": "Lecture du site web…",
+  "Zoek het bedrijf op het tabblad Algemeen: de gegevens worden dan vanzelf ingevuld.": "Recherchez l'entreprise dans l'onglet Général : les données seront alors remplies automatiquement."
 }

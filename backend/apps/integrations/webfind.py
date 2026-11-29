@@ -185,6 +185,45 @@ def extract(pages, base_url):
     return {k: v[:200] for k, v in f.items() if v}
 
 
+SOCIAL = {"linkedin": r"linkedin\.com/(?:company|in|school)/", "facebook": r"facebook\.com/(?!sharer|share|tr\?|plugins)", "instagram": r"instagram\.com/(?!p/)", "x": r"(?:twitter|x)\.com/(?!share|intent)",
+          "youtube": r"youtube\.com/(?:@|c/|channel/|user/)", "tiktok": r"tiktok\.com/@"}
+
+
+def _meta(page, *names):
+    for n in names:
+        m = (re.search(r'(?is)<meta[^>]+(?:name|property)=["\']%s["\'][^>]+content=["\']([^"\']*)' % re.escape(n), page)
+             or re.search(r'(?is)<meta[^>]+content=["\']([^"\']*)["\'][^>]+(?:name|property)=["\']%s["\']' % re.escape(n), page))
+        if m and m.group(1).strip():
+            return _html.unescape(m.group(1)).strip()
+    return ""
+
+
+def content(pages, base_url):
+    """What a visitor sees of the company on its website: title, description, picture, links to social media and the first paragraphs of the about page."""
+    home = pages[0] if pages else ""
+    out = {"url": base_url, "title": "", "description": "", "image": "", "social": {}, "about": ""}
+    t = _meta(home, "og:title") or (re.search(r"(?is)<title[^>]*>(.*?)</title>", home) or [None, ""])[1]
+    out["title"] = re.sub(r"\s+", " ", _html.unescape(t)).strip()[:160]
+    out["description"] = _meta(home, "description", "og:description")[:500]
+    img = _meta(home, "og:image", "twitter:image")
+    if img:
+        out["image"] = urllib.parse.urljoin(base_url, img)[:300]
+    for pg in pages:
+        for h in re.findall(r'(?is)<a\s[^>]*href=["\']([^"\']+)', pg):
+            for k, rx in SOCIAL.items():
+                if k not in out["social"] and re.search(rx, h, re.I) and h.startswith("http"):
+                    out["social"][k] = h.split("?")[0][:200]
+    best = ""
+    for pg in pages:
+        paras = [re.sub(r"\s+", " ", _html.unescape(re.sub(r"(?s)<[^>]+>", " ", x))).strip() for x in re.findall(r"(?is)<p[^>]*>(.*?)</p>", re.sub(r"(?is)<(script|style|nav|footer|header)[^>]*>.*?</\1>", " ", pg))]
+        paras = [x for x in paras if len(x) >= 60]
+        if paras:
+            best = " ".join(paras[:3])
+            break
+    out["about"] = best[:1500]
+    return {k: v for k, v in out.items() if v}
+
+
 def scan(url):
     """Read a website and give back the company data in it. Raises ValueError when the address cannot be read."""
     if not re.match(r"^https?://", url):
@@ -202,4 +241,4 @@ def scan(url):
         pg = fetch(link)
         if pg:
             pages.append(pg)
-    return {"fields": extract(pages, url), "pages": len(pages)}
+    return {"fields": extract(pages, url), "content": content(pages, url), "pages": len(pages)}

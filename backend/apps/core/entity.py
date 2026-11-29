@@ -124,6 +124,13 @@ def clean_extra(incoming):
             if n and n.lower() not in {x.lower() for x in names}:
                 names.append(n)
         out["trade_names"] = names[:TRADE_MAX]
+    if "web_info" in incoming:
+        w = incoming.get("web_info") if isinstance(incoming.get("web_info"), dict) else {}
+        url_ok = lambda u: str(u or "").strip()[:300] if re.match(r"^https?://\S+$", str(u or "").strip()) else ""  # noqa: E731
+        out["web_info"] = {k: v for k, v in {
+            "url": url_ok(w.get("url")), "title": str(w.get("title") or "").strip()[:160], "description": str(w.get("description") or "").strip()[:500], "image": url_ok(w.get("image")),
+            "social": {k: url_ok(u) for k, u in (w.get("social") or {}).items() if k in ("linkedin", "facebook", "instagram", "x", "youtube", "tiktok") and url_ok(u)} if isinstance(w.get("social"), dict) else {},
+            "about": str(w.get("about") or "").strip()[:1500], "scanned": str(w.get("scanned") or "")[:30]}.items() if v}
     if "activities" in incoming:
         acts = []
         for a in incoming.get("activities") if isinstance(incoming.get("activities"), list) else []:
@@ -223,7 +230,7 @@ def serialize(e, detail=False, actor=None):
            "city": e.city, "email": e.email, "color": e.color or "", "user_count": e.users.count(), "group_count": e.groups.count()}
     if detail:
         out["data"] = {**{k: str(getattr(e, k) or "") for k in FIELDS}, "locations": list(e.locations or []), "employees": e.employees if e.employees is not None else "", "trade_names": list(e.trade_names or []),
-                       "activities": list(e.activities or []), "kvk_synced": e.kvk_synced.isoformat() if e.kvk_synced else ""}
+                       "activities": list(e.activities or []), "web_info": dict(e.web_info or {}), "kvk_synced": e.kvk_synced.isoformat() if e.kvk_synced else ""}
         out["ids"] = {"uid": str(e.uid), "remote_id": e.remote_id or "", "domains": list(e.domains or [])}  # read only: the unique id, the "easy2edit id" and the websites
         users = e.users.order_by("email")
         if actor is not None and not actor.is_staff:  # a delegated manager never sees the beheerders (like the users list)

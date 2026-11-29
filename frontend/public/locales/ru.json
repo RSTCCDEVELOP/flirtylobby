@@ -9609,5 +9609,15 @@
   "Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet.": "Поставьте после названия запятую и населённый пункт, чтобы искать только в этом населённом пункте, например RST, Maarssen. При вводе веб-сайта или адреса электронной почты сайт считывается: телефон, адрес электронной почты и номер НДС также заполняются. Поиск по номеру телефона невозможен.",
   "Zoeken op naam, KVK-nummer, postcode met huisnummer, website of e-mailadres": "Поиск по названию, номеру KVK, почтовому индексу с номером дома, веб-сайту или адресу электронной почты",
   "alleen de gegevens van de website": "только данные с веб-сайта",
-  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "напр. Bakker, RST, Maarssen, 12345678, bakker.nl или info@bakker.nl"
+  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "напр. Bakker, RST, Maarssen, 12345678, bakker.nl или info@bakker.nl",
+  "Bedrijfsgegevens uit het Handelsregister": "Данные компании из торгового реестра",
+  "Gebruik als omschrijving": "Использовать как описание",
+  "Gelezen op": "Прочитано",
+  "Gevonden op de website": "Найдено на сайте",
+  "Nog niets gelezen. Vul de website in en kies Website lezen: titel, omschrijving, afbeelding, social media en een stukje tekst worden hier getoond.": "Пока ничего не прочитано. Укажите сайт и выберите «Прочитать сайт»: здесь будут показаны заголовок, описание, изображение, социальные сети и фрагмент текста.",
+  "Social media": "Социальные сети",
+  "Tekst van de website": "Текст с сайта",
+  "Website lezen": "Прочитать сайт",
+  "Website lezen…": "Чтение сайта…",
+  "Zoek het bedrijf op het tabblad Algemeen: de gegevens worden dan vanzelf ingevuld.": "Найдите компанию на вкладке «Общие»: данные заполнятся автоматически."
 }

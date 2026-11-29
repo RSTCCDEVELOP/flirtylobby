@@ -437,6 +437,7 @@ class Entity(models.Model):
     employees = models.PositiveIntegerField(null=True, blank=True)  # the number of people who work there
     trade_names = models.JSONField(default=list, blank=True)  # the trade names: ["RST Coaching", "RST cc"]
     activities = models.JSONField(default=list, blank=True)  # the activities (SBI): [{code, description, main}]
+    web_info = models.JSONField(default=dict, blank=True)  # what was found on the website of the company: {url, title, description, image, social: {linkedin, ...}, about, scanned}
     kvk_synced = models.DateTimeField(null=True, blank=True)  # the last time the data was taken over from the KVK Handelsregister
     color = models.CharField(max_length=7, blank=True)  # a colour an administrator gives this entity: a coloured dot before the name in the lists (#rrggbb)
     locations = models.JSONField(default=list, blank=True)  # more addresses of this company, each with a location name: [{name, street, house_number, postal_code, city, country, phone, email}] (see entity.clean_locations)

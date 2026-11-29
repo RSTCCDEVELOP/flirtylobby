@@ -9609,5 +9609,15 @@
   "Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet.": "Setzen Sie ein Komma und einen Ort hinter den Namen, um nur in diesem Ort zu suchen, zum Beispiel RST, Maarssen. Bei einer Website oder E-Mail-Adresse wird die Website ausgelesen: Telefon, E-Mail und Umsatzsteuer-Identifikationsnummer werden dann ebenfalls ausgefüllt. Die Suche nach einer Telefonnummer ist nicht möglich.",
   "Zoeken op naam, KVK-nummer, postcode met huisnummer, website of e-mailadres": "Suche nach Name, KVK-Nummer, Postleitzahl mit Hausnummer, Website oder E-Mail-Adresse",
   "alleen de gegevens van de website": "nur die Daten der Website",
-  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "z. B. Bakker, RST, Maarssen, 12345678, bakker.nl oder info@bakker.nl"
+  "bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl": "z. B. Bakker, RST, Maarssen, 12345678, bakker.nl oder info@bakker.nl",
+  "Bedrijfsgegevens uit het Handelsregister": "Unternehmensdaten aus dem Handelsregister",
+  "Gebruik als omschrijving": "Als Beschreibung verwenden",
+  "Gelezen op": "Gelesen am",
+  "Gevonden op de website": "Auf der Website gefunden",
+  "Nog niets gelezen. Vul de website in en kies Website lezen: titel, omschrijving, afbeelding, social media en een stukje tekst worden hier getoond.": "Noch nichts gelesen. Geben Sie die Website ein und wählen Sie Website lesen: Titel, Beschreibung, Bild, Social Media und ein Textauszug werden hier angezeigt.",
+  "Social media": "Social Media",
+  "Tekst van de website": "Text der Website",
+  "Website lezen": "Website lesen",
+  "Website lezen…": "Website lesen…",
+  "Zoek het bedrijf op het tabblad Algemeen: de gegevens worden dan vanzelf ingevuld.": "Suchen Sie das Unternehmen auf dem Tab Allgemein: Die Daten werden dann automatisch ausgefüllt."
 }

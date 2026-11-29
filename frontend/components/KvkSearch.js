@@ -54,7 +54,7 @@ export default function KvkSearch({ onFill, canEdit }) {
   function fill() {
     const chosen = pick.persons.filter((p) => p.on);
     if (chosen.some((p) => !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(p.email))) { setErr(tx("Vul bij elke contactpersoon die je aanmaakt een geldig e-mailadres in, of zet hem uit.")); return; }
-    onFill(pick.fields, pick.kind, chosen.map(({ on: _o, role: _r, ...p }) => p));
+    onFill(pick.fields, pick.kind, chosen.map(({ on: _o, role: _r, ...p }) => p), pick.row.content);
     setPick(null); setResults(null); setErr("");
   }
   const setPerson = (i, patch) => setPick((p) => ({ ...p, persons: p.persons.map((x, j) => (j === i ? { ...x, ...patch } : x)) }));

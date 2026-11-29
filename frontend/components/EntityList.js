@@ -12,7 +12,7 @@ import { useRouter } from "next/navigation";
 import { api, errorText } from "../lib/api";
 import { confirmDialog } from "../lib/dialog";
 import { tx } from "../lib/t";
-import { IconBriefcase, IconCard, IconCheck, IconEdit, IconGroup, IconInfo, IconMail, IconPin, IconPlus, IconTrash, IconUsers, IconX } from "./Icons";
+import { IconGlobe, IconBriefcase, IconCard, IconCheck, IconEdit, IconGroup, IconInfo, IconMail, IconPin, IconPlus, IconTrash, IconUsers, IconX } from "./Icons";
 import KitScope from "../lib/ui-kit/KitScope";
 import PhoneInput from "./PhoneInput";
 import { ColorDot, ColorField, TagChip, TagPicker, useTagMap } from "./Tags";
@@ -31,7 +31,7 @@ const SECTION_TITLE = { margin: 0, fontSize: ".9rem", display: "flex", alignItem
 const ADDR = { display: "grid", gridTemplateColumns: "repeat(12, minmax(0, 1fr))", gap: ".8rem 1rem" };
 const cut = { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0 };
 const nameOf = (u) => [u.first_name, u.last_name].filter(Boolean).join(" ") || u.email;
-const EMPTY = { name: "", color: "", kind: "bedrijf", kind_name: "", legal_name: "", description: "", email: "", phone: "", website: "", street: "", house_number: "", postal_code: "", city: "", country: "", registration_no: "", vat_no: "", legal_form: "", rsin: "", establishment_no: "", registered_on: "", employees: "", trade_names: [], activities: [], kvk_synced: "", locations: [], user_ids: [], group_ids: [] };
+const EMPTY = { name: "", color: "", kind: "bedrijf", kind_name: "", legal_name: "", description: "", email: "", phone: "", website: "", street: "", house_number: "", postal_code: "", city: "", country: "", registration_no: "", vat_no: "", legal_form: "", rsin: "", establishment_no: "", registered_on: "", employees: "", trade_names: [], activities: [], web_info: {}, kvk_synced: "", locations: [], user_ids: [], group_ids: [] };
 
 
 // A list of who is linked, with a "+" in its header: it opens a search; click a result to add it, the cross on a row removes it.
@@ -178,15 +178,29 @@ export function EntityForm({ init, kinds, variables, canEdit, onClose, onSaved }
   };
 
   // the KVK gave the data of a company: fill the screen (only what the KVK has; the kind only for an entity that is not the website's own)
-  const fillFromKvk = (d, kind, persons) => {
+  const fillFromKvk = (d, kind, persons, content) => {
     setF((x) => ({ ...x, name: d.company_name || x.name, legal_name: d.legal_name || x.legal_name, registration_no: d.registration_no || x.registration_no, street: d.street || x.street, house_number: d.house_number || x.house_number,
       postal_code: d.postal_code || x.postal_code, city: d.city || x.city, country: d.country || x.country, phone: d.phone || x.phone, email: d.email || x.email, vat_no: d.vat_no || x.vat_no, website: /^https?:\/\//.test(d.website || "") ? d.website : d.website ? `https://${d.website}` : x.website,
       legal_form: d.legal_form || x.legal_form, rsin: d.rsin || x.rsin, establishment_no: d.establishment_no || x.establishment_no, registered_on: d.registered_on || x.registered_on,
-      employees: d.employees ?? x.employees, trade_names: d.trade_names?.length ? d.trade_names : x.trade_names, activities: d.activities?.length ? d.activities : x.activities, from_kvk: true,
+      employees: d.employees ?? x.employees, trade_names: d.trade_names?.length ? d.trade_names : x.trade_names, activities: d.activities?.length ? d.activities : x.activities, from_kvk: true, ...(content && Object.keys(content).length ? { web_info: content } : {}),
       ...(kind && !x.own && !x.id ? { kind } : {}) }));
     setKvkPersons(persons || []);
     setErrs({});
   };
+  const [webBusy, setWebBusy] = useState(false);
+  const [webMsg, setWebMsg] = useState("");
+  const w = f.web_info || {};
+  const SOCIAL_NAMES = { linkedin: "LinkedIn", facebook: "Facebook", instagram: "Instagram", x: "X", youtube: "YouTube", tiktok: "TikTok" };
+  const putDescription = (t) => set("description", "html:<p>" + String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</p>");
+  // read the website of the company: what it says about itself goes in the tab Content; what is still empty (phone, e-mail, VAT number ...) is filled in
+  async function readWebsite() {
+    setWebBusy(true); setWebMsg("");
+    try {
+      const r = await api("/entities/kvk/web/", { method: "POST", body: { url: f.website } });
+      setF((x) => ({ ...x, web_info: r.content || {}, ...Object.fromEntries(["phone", "email", "vat_no", "registration_no"].filter((k) => r.fields?.[k] && !x[k]).map((k) => [k, r.fields[k]])) }));
+    } catch (e) { setWebMsg(errorText(e)); }
+    setWebBusy(false);
+  }
   const field = (k, label, extra = {}) => (
     <div className="e2e-field" style={extra.wide ? { gridColumn: "1 / -1" } : undefined}>
       <label className="e2e-label" htmlFor={`el-${k}`}><span>{tx(label)}{extra.required && <span style={{ color: "var(--e2e-danger)" }}> *</span>}</span></label>
@@ -198,7 +212,7 @@ export function EntityForm({ init, kinds, variables, canEdit, onClose, onSaved }
   const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 26rem), 1fr))", gap: "1rem 1.4rem" };  // two columns, one on a narrow screen
   return (
       <div className="card entity-form" style={{ padding: "1.2rem 1.4rem" }}>
-        <Tabs value={tab} onChange={setTab} tabs={[["general", tx("Algemeen"), <IconBriefcase key="g" />], ["contact", tx("Contact en adres"), <IconMail key="c" />], ["registration", tx("Registratie"), <IconInfo key="r" />], ...(canEdit ? [["payments", tx("Betaalgegevens"), <IconCard key="p" />]] : []), ["links", `${tx("Gekoppeld")} (${f.user_ids.length + f.group_ids.length})`, <IconUsers key="l" />], ...(f.id && canEdit ? [["notes", tx("Notities"), <IconEdit key="n" />]] : []), ...(f.own ? [["variables", tx("Tekstvariabelen"), <IconCheck key="v" />]] : [])]} />
+        <Tabs value={tab} onChange={setTab} tabs={[["general", tx("Algemeen"), <IconBriefcase key="g" />], ["contact", tx("Contact en adres"), <IconMail key="c" />], ["registration", tx("Registratie"), <IconInfo key="r" />], ["info", tx("Info"), <IconBriefcase key="i" />], ["content", tx("Content"), <IconGlobe key="w" />], ...(canEdit ? [["payments", tx("Betaalgegevens"), <IconCard key="p" />]] : []), ["links", `${tx("Gekoppeld")} (${f.user_ids.length + f.group_ids.length})`, <IconUsers key="l" />], ...(f.id && canEdit ? [["notes", tx("Notities"), <IconEdit key="n" />]] : []), ...(f.own ? [["variables", tx("Tekstvariabelen"), <IconCheck key="v" />]] : [])]} />
         {err && <div className="alert">{err}</div>}
         <div style={{ paddingTop: ".8rem" }}>
           {tab === "general" && (
@@ -293,11 +307,30 @@ export function EntityForm({ init, kinds, variables, canEdit, onClose, onSaved }
                 <h4 style={SECTION_TITLE}><IconInfo width={15} height={15} />{tx("Registratie")}</h4>
                 <div style={grid}>
                   {field("registration_no", "Registratienummer (KvK)", { max: 40 })}{field("vat_no", "Btw-nummer", { max: 40 })}
+                </div>
+              </section>
+              {f.id && f.ids && (
+                <section style={SECTION}>
+                  <h4 style={SECTION_TITLE}><IconInfo width={15} height={15} />{tx("Gegevens van het systeem")}</h4>
+                  <div style={grid}>
+                    <ReadOnly boxed label={tx("Id")} value={f.ids.uid} />
+                    <ReadOnly boxed label={tx("easy2edit id")} value={f.ids.remote_id} empty={tx("Nog niet aangemaakt op de easy2edit server")} />
+                    <ReadOnly boxed label={tx("Websites")} value={(f.ids.domains || []).join(", ")} empty={tx("(geen)")} wide />
+                  </div>
+                </section>
+              )}
+            </div>
+          )}
+          {tab === "info" && (
+            <div style={{ display: "grid", gap: "1rem" }}>
+              <section style={SECTION}>
+                <h4 style={SECTION_TITLE}><IconBriefcase width={15} height={15} />{tx("Bedrijfsgegevens uit het Handelsregister")}</h4>
+                <div style={grid}>
                   {field("legal_form", "Rechtsvorm", { max: 100 })}{field("rsin", "RSIN", { max: 20 })}
                   {field("establishment_no", "Vestigingsnummer", { max: 20 })}{field("registered_on", "Datum van inschrijving", { type: "date", max: 10 })}
                   {field("employees", "Aantal werkzame personen", { type: "number", max: 9 })}
                 </div>
-                {f.kvk_synced && <small className="muted">{tx("Laatst overgenomen uit het Handelsregister van de KVK:")} {new Date(f.kvk_synced).toLocaleString()}</small>}
+                <small className="muted">{f.kvk_synced ? `${tx("Laatst overgenomen uit het Handelsregister van de KVK:")} ${new Date(f.kvk_synced).toLocaleString()}` : tx("Zoek het bedrijf op het tabblad Algemeen: de gegevens worden dan vanzelf ingevuld.")}</small>
               </section>
               <section style={SECTION}>
                 <h4 style={SECTION_TITLE}><IconBriefcase width={15} height={15} />{tx("Handelsnamen")}</h4>
@@ -313,13 +346,46 @@ export function EntityForm({ init, kinds, variables, canEdit, onClose, onSaved }
                   </div>
                 ))}
               </section>
-              {f.id && f.ids && (
+            </div>
+          )}
+          {tab === "content" && (
+            <div style={{ display: "grid", gap: "1rem" }}>
+              <section style={SECTION}>
+                <h4 style={SECTION_TITLE}><IconGlobe width={15} height={15} />{tx("Gevonden op de website")}</h4>
+                <div style={{ display: "flex", gap: ".6rem", alignItems: "flex-end", flexWrap: "wrap" }}>
+                  <div style={{ flex: 1, minWidth: "14rem" }}>{field("website", "Website", { max: 200, placeholder: "https://" })}</div>
+                  {canEdit && <button type="button" className="e2e-btn e2e-btn--primary" disabled={webBusy || !f.website} onClick={readWebsite}>{webBusy ? tx("Website lezen…") : tx("Website lezen")}</button>}
+                </div>
+                {webMsg && <div className="alert">{webMsg}</div>}
+                {!w.url && !webMsg && <p className="muted" style={{ margin: 0 }}>{tx("Nog niets gelezen. Vul de website in en kies Website lezen: titel, omschrijving, afbeelding, social media en een stukje tekst worden hier getoond.")}</p>}
+              </section>
+              {w.url && (
                 <section style={SECTION}>
-                  <h4 style={SECTION_TITLE}><IconInfo width={15} height={15} />{tx("Gegevens van het systeem")}</h4>
-                  <div style={grid}>
-                    <ReadOnly boxed label={tx("Id")} value={f.ids.uid} />
-                    <ReadOnly boxed label={tx("easy2edit id")} value={f.ids.remote_id} empty={tx("Nog niet aangemaakt op de easy2edit server")} />
-                    <ReadOnly boxed label={tx("Websites")} value={(f.ids.domains || []).join(", ")} empty={tx("(geen)")} wide />
+                  <div style={{ display: "flex", gap: "1rem", alignItems: "flex-start", flexWrap: "wrap" }}>
+                    {w.image && <img src={w.image} alt="" style={{ width: 140, maxHeight: 110, objectFit: "cover", borderRadius: 10, border: "1px solid var(--line, rgba(0,0,0,.12))" }} />}
+                    <div style={{ flex: 1, minWidth: "14rem", display: "grid", gap: ".35rem" }}>
+                      {w.title && <strong>{w.title}</strong>}
+                      <a href={w.url} target="_blank" rel="noopener noreferrer" className="muted" style={{ overflowWrap: "anywhere" }}>{w.url}</a>
+                      {w.description && <p style={{ margin: 0 }}>{w.description}</p>}
+                      {canEdit && w.description && <div><button type="button" className="e2e-btn e2e-btn--sm" onClick={() => putDescription(w.description)}>{tx("Gebruik als omschrijving")}</button></div>}
+                    </div>
+                  </div>
+                  {w.about && (
+                    <div style={{ display: "grid", gap: ".4rem" }}>
+                      <small className="muted">{tx("Tekst van de website")}</small>
+                      <p style={{ margin: 0 }}>{w.about}</p>
+                      {canEdit && <div><button type="button" className="e2e-btn e2e-btn--sm" onClick={() => putDescription(w.about)}>{tx("Gebruik als omschrijving")}</button></div>}
+                    </div>
+                  )}
+                  {Object.keys(w.social || {}).length > 0 && (
+                    <div style={{ display: "grid", gap: ".4rem" }}>
+                      <small className="muted">{tx("Social media")}</small>
+                      <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}>{Object.entries(w.social).map(([k, u]) => <a key={k} className="e2e-badge" href={u} target="_blank" rel="noopener noreferrer">{SOCIAL_NAMES[k] || k}</a>)}</div>
+                    </div>
+                  )}
+                  <div style={{ display: "flex", gap: ".6rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+                    <small className="muted">{w.scanned ? `${tx("Gelezen op")} ${new Date(w.scanned).toLocaleString()}` : ""}</small>
+                    {canEdit && <button type="button" className="e2e-btn e2e-btn--ghost e2e-btn--sm" onClick={() => set("web_info", {})}>{tx("Verwijderen")}</button>}
                   </div>
                 </section>
               )}
