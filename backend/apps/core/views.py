@@ -1398,6 +1398,30 @@ def pricing_view(request):
     return Response({"config": {k: cfg.get(k) for k in ("currency", "vat_rate", "rst_share", "note", "base_price", "periods", "includes", "implementation")}, "producer": pricing.producer(), "token_value_eur": __import__("apps.integrations.apicost", fromlist=["eur_per_million"]).eur_per_million(), "hosting": {"config": cfg.get("hosting"), "options": pricing.hosting_options()}, "email": pricing.email_config(), "catalog": pricing.catalog()})
 
 
+@api_view(["GET", "POST"])
+@permission_classes([IsAuthenticated])
+def pricing_master(request):
+    """The prices of this website come from the master site: GET = fetch them now (not for the master itself) and say where they come from; the licence prices follow."""
+    from . import pricing, sitemanager
+
+    if not request.user.is_superplus:
+        return Response({"detail": "Alleen een superadmin+."}, status=status.HTTP_403_FORBIDDEN)
+    r = pricing.master_sync()
+    m = pricing.master_prices()
+    return Response({**r, "is_master": sitemanager.server_enabled(), "fetched_at": (m or {}).get("at") or "", "config": pricing.public_config() if not m else {**pricing.public_config(), **(m.get("data") or {})}})
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def pricing_enduser(request):
+    """What the end user costs and what the reseller and the product earn, in totals per week, month, quarter and year (superadmin+)."""
+    from . import pricing
+
+    if not request.user.is_superplus:
+        return Response({"detail": "Alleen een superadmin+."}, status=status.HTTP_403_FORBIDDEN)
+    return Response(pricing.enduser_report())
+
+
 def _ai_job_file(job):
     import re
     import tempfile

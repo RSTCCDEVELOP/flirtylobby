@@ -9712,5 +9712,15 @@
   "inkoopprijs reseller": "リセラー仕入価格",
   "op de inkoop": "仕入に対して",
   "voor de reseller": "リセラー向け",
-  "voor het product": "製品向け"
+  "voor het product": "製品向け",
+  "De eigen prijslijst geldt.": "独自の価格表が適用されます。",
+  "De licentie is het vaste bedrag per periode (met de korting van die periode). Het gebruik is wat er in de afgelopen week, maand, kwartaal en jaar aan AI-tokens en API's is gebruikt. Alles voor de eindgebruiker is inclusief btw.": "ライセンスは期間ごとの固定金額です(その期間の割引を含む)。使用量とは、過去1週間、1か月、四半期、1年間に使用されたAIトークンとAPIの量です。エンドユーザー向けの金額はすべて消費税込みです。",
+  "De master site is niet bereikbaar": "マスターサイトにアクセスできません",
+  "De prijzen komen van de master site (easy2edit-server).": "価格はマスターサイト(easy2edit-server)から取得されます。",
+  "De prijzen van": "次の価格:",
+  "Deze website is de master: de prijzen staan hier zelf in de prijslijst (Super admin → Prijzen).": "このウェブサイトはマスターです。価格はここの価格表に直接記載されています(スーパー管理者 → 価格)。",
+  "Er is nog geen licentie: de vaste kosten zijn 0. Het gebruik van AI en API's telt wel mee.": "ライセンスはまだありません。固定費用は0です。AIとAPIの使用量は計算に含まれます。",
+  "Nu ophalen": "今すぐ取得",
+  "Opgehaald op": "取得日時:",
+  "blijven gelden.": "は引き続き適用されます。"
 }

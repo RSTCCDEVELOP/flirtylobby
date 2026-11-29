@@ -24,8 +24,93 @@ TWO = Decimal("0.01")
 q2 = lambda v: Decimal(str(v)).quantize(TWO, rounding=ROUND_HALF_UP)  # noqa: E731
 
 
-def load():
+def load_file():
+    """The price list as it is in pricing.json (what this installation has itself; the master site's list is not in it)."""
     return json.loads(PATH.read_text(encoding="utf-8"))
+
+
+_master = {"t": 0.0, "v": None}  # the price list of the master site, kept a minute in memory (load() is called all the time)
+
+
+def master_prices():
+    """The price list that the master site (the site manager, api.easy2edit.com) gave this installation last time: {"at", "data"} or None. Never for the master itself."""
+    import time
+
+    if time.time() - _master["t"] < 60:
+        return _master["v"]
+    v = None
+    try:
+        from . import sitemanager
+        from .models import SystemSettings
+
+        if not sitemanager.server_enabled():
+            row = SystemSettings.objects.filter(pk=1).first()
+            v = ((row.data or {}).get("master_pricing") if row else None) or None
+    except Exception:  # noqa: BLE001  (no database yet: the own list counts)
+        v = None
+    _master.update(t=time.time(), v=v)
+    return v
+
+
+def _overlay(cfg, m):
+    """The own list with what the master site says: the base price, the VAT, the periods (discounts), the prices of the parts, of the hosting and of the e-mail. The share of RST, the costs and the
+    reseller stay as they are here."""
+    out = json.loads(json.dumps(cfg))
+    for k in ("currency", "vat_rate", "base_price", "includes"):
+        if k in m:
+            out[k] = m[k]
+    for k, p in (m.get("periods") or {}).items():
+        if k in out.get("periods", {}):
+            out["periods"][k]["discount"] = p.get("discount", out["periods"][k].get("discount", 0))
+    if isinstance(m.get("items"), dict):
+        out["items"] = {**out.get("items", {}), **m["items"]}
+    for o in (out.get("hosting") or {}).get("options", []):
+        if m.get("hosting_prices", {}).get(o["key"]) is not None and "price" in o:
+            o["price"] = m["hosting_prices"][o["key"]]
+    if isinstance(m.get("email"), dict):
+        out["email"] = {**out.get("email", {}), **m["email"]}
+    return out
+
+
+def load():
+    """The price list that counts here: the own pricing.json, with the prices of the master site over it (an installation takes its prices from the master; the master itself has its own)."""
+    cfg = load_file()
+    m = master_prices()
+    return _overlay(cfg, m["data"]) if m and isinstance(m.get("data"), dict) else cfg
+
+
+def public_config():
+    """What the master site gives to the websites: the prices (no costs, no share of RST, no margins)."""
+    cfg = load_file()
+    hp = {o["key"]: o["price"] for o in (cfg.get("hosting") or {}).get("options", []) if "price" in o}
+    return {"version": cfg.get("version"), "currency": cfg.get("currency"), "vat_rate": cfg.get("vat_rate"), "base_price": cfg.get("base_price"), "includes": cfg.get("includes"),
+            "periods": {k: {"discount": p.get("discount", 0)} for k, p in (cfg.get("periods") or {}).items()}, "items": cfg.get("items") or {}, "hosting_prices": hp, "email": cfg.get("email") or {}}
+
+
+def master_sync():
+    """Fetch the price list of the master site and keep it (then the prices of the licence follow). -> {"source": "master" | "own", "ok", "error", "at"}. The master itself keeps its own list."""
+    from django.utils import timezone
+
+    from . import resources, sitemanager
+    from .models import SystemSettings
+
+    if sitemanager.server_enabled() or sitemanager.disabled():
+        return {"source": "own", "ok": True, "error": "", "at": ""}
+    try:
+        data = json.loads(resources._remote_call("", {}, prefix="pricing/").decode("utf-8"))
+        cfg = data.get("pricing") if isinstance(data, dict) else None
+        if not isinstance(cfg, dict) or not isinstance(cfg.get("items"), dict) or "base_price" not in cfg:
+            raise ValueError("Onverwacht antwoord van de easy2edit-server.")
+        float(cfg["base_price"]), float(cfg["vat_rate"])
+    except (resources.ResourceError, resources.SourceUnavailable, ValueError, TypeError, KeyError) as e:
+        return {"source": "own", "ok": False, "error": str(e), "at": ((master_prices() or {}).get("at") or "")}
+    at = timezone.now().isoformat(timespec="seconds")
+    row, _ = SystemSettings.objects.get_or_create(pk=1)
+    row.data = {**(row.data or {}), "master_pricing": {"at": at, "data": cfg}}
+    row.save()
+    _master.update(t=0.0, v=None)
+    apply_to_license()
+    return {"source": "master", "ok": True, "error": "", "at": at}
 
 
 def producer():
@@ -43,7 +128,7 @@ def producer():
 
 def clean(cfg):
     """A safe config from what the editor sends (only numbers in the prices, periods and base price). Raises ValueError."""
-    cur = load()
+    cur = load_file()  # (what is saved is the own list, never the list of the master)
     out = dict(cur)
 
     def num(v, lo, hi, what):
@@ -117,6 +202,7 @@ def clean(cfg):
 def save(cfg):
     PATH.write_text(json.dumps(clean(cfg), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     logger.warning("Pricing saved")
+    _master.update(t=0.0, v=None)
     return load()
 
 
@@ -690,3 +776,79 @@ def apply_config(cfg):
     apply_to_license()
     return {"modules_on": result["modules_on"], "plugins_on": result["plugins_on"], "plugins_missing": result["plugins_missing"], "preset": key if key != "wizard" else "",
             **{k: result[k] for k in ("defaults", "demo", "demo_error") if k in result}}
+
+
+# ── what the end user pays and what it earns: the tab "Eindgebruiker" of Super admin -> Licence ──
+def enduser_report():
+    """What this installation (the end user) costs, in totals per week, month, quarter and year, incl. VAT, and what the reseller and the product (the producer) earn on it.
+    - fixed: the licence (software, hosting, backups) at the price of that period (the discount of the period counts); the producer gets its share of the software price (rst_share), the reseller
+      the rest of the software and the profit on the hosting (price minus what the host charges).
+    - used: the tokens of the AI and the APIs that were used in the past week, month, quarter and year (what was charged, ex VAT + VAT); the margin on the purchase price is split between the reseller
+      and the product with the producer margins (token margin and reseller margin).
+    -> {"currency", "vat_rate", "periods", "costs": [{key, label, values}], "reseller": [...], "product": [...], "producer": {...}}"""
+    from datetime import timedelta
+
+    from django.db.models import Sum
+    from django.utils import timezone
+
+    from apps.integrations.models import AiUsage
+
+    from . import license_price
+    from .models import License
+
+    cfg = load()
+    vat = Decimal(str(cfg["vat_rate"])) / 100
+    prod = producer()
+    share = Decimal(str(prod["rst_share"])) / 100
+    lic = License.objects.filter(pk=1).first()
+    keys = ("week", "month", "quarter", "year")
+    days = {"week": 7, "month": 30, "quarter": 91, "year": 365}
+    month_incl = license_price.monthly(lic) if lic else Decimal(0)
+    price = {"week": q2(month_incl * 12 / 52), "month": q2(month_incl), "quarter": license_price.for_period(3, lic), "year": license_price.for_period(12, lic)}
+    months = {"week": Decimal(12) / 52, "month": Decimal(1), "quarter": Decimal(3), "year": Decimal(12)}
+    hl = license_price.hosting_line(lic) if lic else None
+    host_incl_m = Decimal(hl["price"]) if hl else Decimal(0)
+    host_cost_ex_m = Decimal(0)
+    if hl:
+        o = next((x for x in hosting_options() if x["key"] == hl["key"]), None)
+        host_cost_ex_m = Decimal(str(o.get("cost") or 0)) if o else Decimal(0)
+    host_frac = (host_incl_m / month_incl) if month_incl else Decimal(0)
+    fixed, f_res, f_prod = {}, {}, {}
+    for k in keys:
+        incl = price[k]
+        ex = incl / (1 + vat)
+        host_ex = ex * host_frac
+        soft_ex = ex - host_ex
+        host_profit = max(host_ex - host_cost_ex_m * months[k], Decimal(0)) if host_ex else Decimal(0)
+        fixed[k] = incl
+        f_prod[k] = q2(soft_ex * share)
+        f_res[k] = q2(soft_ex - soft_ex * share + host_profit)
+    tm, rm = Decimal(str(prod["token_margin"])), Decimal(str(prod["reseller_margin"]))
+    frac = (rm / tm) if tm > 0 else Decimal(0)  # the part of the margin on tokens that is for the reseller
+    used = {"ai": {}, "api": {}}
+    for k in keys:
+        qs = AiUsage.objects.filter(created_at__gte=timezone.now() - timedelta(days=days[k]), ok=True)
+        for kind, sub in (("ai", qs.exclude(provider="api")), ("api", qs.filter(provider="api"))):
+            ch, co = Decimal(0), Decimal(0)
+            for r in sub.values("charged", "cost", "rate"):
+                ch += Decimal(r["charged"])
+                co += Decimal(r["cost"]) * Decimal(r["rate"])
+            used[kind][k] = {"ex": ch, "incl": ch * (1 + vat), "margin": max(ch - co, Decimal(0))}
+    lab = {"fixed": "Licentie (software, hosting en back-ups)", "ai": "AI-tokens (gebruik)", "api": "API's (gebruik)", "total": "Totaal"}
+    costs = [{"key": "fixed", "label": lab["fixed"], "values": {k: str(q2(fixed[k])) for k in keys}},
+             {"key": "ai", "label": lab["ai"], "values": {k: str(q2(used["ai"][k]["incl"])) for k in keys}},
+             {"key": "api", "label": lab["api"], "values": {k: str(q2(used["api"][k]["incl"])) for k in keys}}]
+    costs.append({"key": "total", "label": lab["total"], "values": {k: str(q2(sum(Decimal(c["values"][k]) for c in costs))) for k in keys}})
+
+    def earnings(who):
+        rows = [{"key": "fixed", "label": lab["fixed"], "values": {k: str((f_res if who == "reseller" else f_prod)[k]) for k in keys}}]
+        for kind in ("ai", "api"):
+            vals = {}
+            for k in keys:
+                m = used[kind][k]["margin"]
+                vals[k] = str(q2(m * frac if who == "reseller" else m - m * frac))
+            rows.append({"key": kind, "label": lab[kind], "values": vals})
+        rows.append({"key": "total", "label": lab["total"], "values": {k: str(q2(sum(Decimal(r["values"][k]) for r in rows))) for k in keys}})
+        return rows
+
+    return {"currency": cfg.get("currency", "EUR"), "vat_rate": float(cfg["vat_rate"]), "periods": list(keys), "has_license": bool(lic and month_incl), "costs": costs, "reseller": earnings("reseller"), "product": earnings("product"), "producer": prod}

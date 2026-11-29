@@ -9712,5 +9712,15 @@
   "inkoopprijs reseller": "سعر شراء الموزّع",
   "op de inkoop": "على سعر الشراء",
   "voor de reseller": "للموزّع",
-  "voor het product": "للمنتج"
+  "voor het product": "للمنتج",
+  "De eigen prijslijst geldt.": "تُطبَّق قائمة الأسعار الخاصة.",
+  "De licentie is het vaste bedrag per periode (met de korting van die periode). Het gebruik is wat er in de afgelopen week, maand, kwartaal en jaar aan AI-tokens en API's is gebruikt. Alles voor de eindgebruiker is inclusief btw.": "الترخيص هو المبلغ الثابت لكل فترة (مع خصم تلك الفترة). أما الاستخدام فهو ما تم استهلاكه من رموز الذكاء الاصطناعي (AI tokens) وواجهات API خلال الأسبوع والشهر والربع والسنة الماضية. كل ما يخص المستخدم النهائي شامل ضريبة القيمة المضافة.",
+  "De master site is niet bereikbaar": "الموقع الرئيسي (master) غير متاح",
+  "De prijzen komen van de master site (easy2edit-server).": "الأسعار قادمة من الموقع الرئيسي (master) (خادم easy2edit).",
+  "De prijzen van": "أسعار",
+  "Deze website is de master: de prijzen staan hier zelf in de prijslijst (Super admin → Prijzen).": "هذا الموقع هو الموقع الرئيسي (master): الأسعار موجودة هنا في قائمة الأسعار نفسها (المشرف الأعلى ← الأسعار).",
+  "Er is nog geen licentie: de vaste kosten zijn 0. Het gebruik van AI en API's telt wel mee.": "لا يوجد ترخيص بعد: التكاليف الثابتة تساوي 0. أما استخدام الذكاء الاصطناعي وواجهات API فيُحتسب.",
+  "Nu ophalen": "جلب الآن",
+  "Opgehaald op": "تم الجلب في",
+  "blijven gelden.": "تظل سارية."
 }

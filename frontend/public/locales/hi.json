@@ -9712,5 +9712,15 @@
   "inkoopprijs reseller": "रीसेलर का खरीद मूल्य",
   "op de inkoop": "खरीद पर",
   "voor de reseller": "रीसेलर के लिए",
-  "voor het product": "उत्पाद के लिए"
+  "voor het product": "उत्पाद के लिए",
+  "De eigen prijslijst geldt.": "अपनी स्वयं की मूल्य सूची लागू होती है।",
+  "De licentie is het vaste bedrag per periode (met de korting van die periode). Het gebruik is wat er in de afgelopen week, maand, kwartaal en jaar aan AI-tokens en API's is gebruikt. Alles voor de eindgebruiker is inclusief btw.": "लाइसेंस प्रति अवधि की निश्चित राशि है (उस अवधि की छूट के साथ)। उपयोग वह है जो पिछले सप्ताह, महीने, तिमाही और वर्ष में AI टोकन और API का उपयोग किया गया है। अंतिम उपयोगकर्ता के लिए सब कुछ वैट सहित है।",
+  "De master site is niet bereikbaar": "मास्टर साइट उपलब्ध नहीं है",
+  "De prijzen komen van de master site (easy2edit-server).": "कीमतें मास्टर साइट (easy2edit-server) से आती हैं।",
+  "De prijzen van": "की कीमतें",
+  "Deze website is de master: de prijzen staan hier zelf in de prijslijst (Super admin → Prijzen).": "यह वेबसाइट मास्टर है: कीमतें यहीं मूल्य सूची में हैं (Super admin → कीमतें)।",
+  "Er is nog geen licentie: de vaste kosten zijn 0. Het gebruik van AI en API's telt wel mee.": "अभी कोई लाइसेंस नहीं है: निश्चित लागत 0 है। AI और API का उपयोग फिर भी गिना जाता है।",
+  "Nu ophalen": "अभी प्राप्त करें",
+  "Opgehaald op": "प्राप्त किया गया:",
+  "blijven gelden.": "लागू रहेंगी।"
 }

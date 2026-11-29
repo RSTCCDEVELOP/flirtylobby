@@ -287,6 +287,19 @@ def default_links(request):
     return Response({"links": out})
 
 
+@api_view(["GET"])
+@authentication_classes([])
+@permission_classes([AllowAny])
+def pricing_list(request):
+    """The price list of the master site for the approved websites: the prices only (no costs, no share of RST, no margins)."""
+    site, refusal = _approved(request)
+    if refusal:
+        return refusal
+    from . import pricing
+
+    return Response({"pricing": pricing.public_config()})
+
+
 # ── this website, asked by the easy2edit server (with the callback key) ─────
 def _from_the_server(request):
     return sitemanager.callback_ok(request.META.get("HTTP_X_EASY2EDIT_CALLBACK", ""), _seen_ip(request))

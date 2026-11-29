@@ -40,7 +40,7 @@ function Popup({ onClose }) {
             <Tabs value={tab} onChange={setTab} tabs={[["info", "Info"], ["plugins", "Plugins", null, d.plugins.length], ["modules", "Modules", null, d.modules.length], ...(mods.energy !== false ? [["green", "Green", <IconBolt key="g" />]] : []), ["about", "Over"]]} />
             <div style={{ marginTop: ".8rem" }}>
               {tab === "info" && !d.license?.number && (
-                <div className="alert" style={{ display: "flex", gap: ".8rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", marginBottom: ".6rem" }}>
+                <div className="alert" style={{ display: "grid", gap: ".7rem", justifyItems: "center", textAlign: "center", marginBottom: ".6rem" }}>
                   <span>{tx("Er is nog geen licentie voor deze website.")}</span>
                   <button type="button" className="btn primary" onClick={() => { onClose(); window.dispatchEvent(new CustomEvent("open-setup-wizard")); }}><IconRocket /> {tx("Licentie aanvragen: onboarding starten")}</button>
                 </div>

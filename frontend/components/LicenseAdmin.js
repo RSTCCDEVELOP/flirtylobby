@@ -12,6 +12,7 @@ import { api, errorText } from "../lib/api";
 import { confirmDialog } from "../lib/dialog";
 import { tx } from "../lib/t";
 import Tabs from "./Tabs";
+import Loading from "./Loading";
 import KitScope from "../lib/ui-kit/KitScope";
 import { IconCheck } from "./Icons";
 import { useAuth } from "./AuthContext";
@@ -174,6 +175,57 @@ function ProducerMargins() {
   );
 }
 
+// Tab Prijzen: the prices come from the master site (the easy2edit server); this shows where they come from and fetches them again.
+function MasterPrices({ onSynced }) {
+  const [r, setR] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const fetchNow = async () => {
+    setBusy(true);
+    try { const x = await api("/system/pricing/master/"); setR(x); if (x.source === "master") onSynced?.(); } catch (e) { setR({ ok: false, error: errorText(e) }); }
+    setBusy(false);
+  };
+  useEffect(() => { fetchNow(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!r) return <Loading compact />;
+  return (
+    <div className={`alert${r.ok && r.source === "master" ? " ok" : ""}`} style={{ display: "flex", gap: ".8rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+      <span>
+        {r.is_master ? tx("Deze website is de master: de prijzen staan hier zelf in de prijslijst (Super admin → Prijzen).")
+          : r.ok ? `${tx("De prijzen komen van de master site (easy2edit-server).")} ${r.fetched_at ? `${tx("Opgehaald op")} ${new Date(r.fetched_at).toLocaleString()}.` : ""}`
+          : `${tx("De master site is niet bereikbaar")}: ${r.error || ""} ${r.fetched_at ? `${tx("De prijzen van")} ${new Date(r.fetched_at).toLocaleString()} ${tx("blijven gelden.")}` : tx("De eigen prijslijst geldt.")}`}
+      </span>
+      {!r.is_master && <button type="button" className="btn" disabled={busy} onClick={fetchNow}>{busy ? tx("Ophalen…") : tx("Nu ophalen")}</button>}
+    </div>
+  );
+}
+
+// Tab Eindgebruiker (superadmin+): what the end user costs and has made, in totals per week, month, quarter and year, incl. VAT, and what the reseller and the product earn on it.
+function EndUser() {
+  const [d, setD] = useState(null);
+  const [error, setError] = useState("");
+  useEffect(() => { api("/system/pricing/enduser/").then(setD).catch((e) => setError(errorText(e))); }, []);
+  if (!d) return error ? <div className="alert">{error}</div> : <Loading compact />;
+  const COLS = [["week", "Week"], ["month", "Maand"], ["quarter", "Kwartaal"], ["year", "Jaar"]];
+  const table = (title, rows, hint) => (
+    <section style={BLOCK}>
+      <h4 style={{ margin: 0 }}>{tx(title)}</h4>
+      <div className="e2e-table-wrap"><table className="e2e-table" style={{ width: "100%" }}>
+        <thead><tr><th /> {COLS.map(([k, l]) => <th key={k} style={{ textAlign: "right" }}>{tx(l)}</th>)}</tr></thead>
+        <tbody>{rows.map((r) => <tr key={r.key} style={r.key === "total" ? { fontWeight: 700 } : undefined}><td>{tx(r.label)}</td>{COLS.map(([k]) => <td key={k} style={{ textAlign: "right" }}>{eur(r.values[k])}</td>)}</tr>)}</tbody>
+      </table></div>
+      {hint && <small className="muted">{tx(hint)}</small>}
+    </section>
+  );
+  return (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      {!d.has_license && <div className="alert">{tx("Er is nog geen licentie: de vaste kosten zijn 0. Het gebruik van AI en API's telt wel mee.")}</div>}
+      <p className="muted" style={{ margin: 0 }}>{tx("De licentie is het vaste bedrag per periode (met de korting van die periode). Het gebruik is wat er in de afgelopen week, maand, kwartaal en jaar aan AI-tokens en API's is gebruikt. Alles voor de eindgebruiker is inclusief btw.")}</p>
+      {table("Kosten van de eindgebruiker (incl. btw)", d.costs)}
+      {table("Verdienste van de reseller", d.reseller, "De reseller houdt het deel van de softwareprijs dat niet naar de producent gaat (zonder btw), de winst op de hosting en zijn deel van de marge op tokens en API's.")}
+      {table("Verdienste van het product (producent)", d.product, "De producent krijgt zijn aandeel van de softwareprijs (zonder btw) en de rest van de marge op tokens en API's.")}
+    </div>
+  );
+}
+
 function StripeSettings({ setError }) {
   const [s, setS] = useState(null);
   const [form, setForm] = useState({ secret_key: "", webhook_secret: "" });
@@ -247,7 +299,7 @@ function StripeSettings({ setError }) {
 export default function LicenseAdmin() {
   const [lic, setLic] = useState(null);
   const { user } = useAuth();
-  const [tab, setTab] = useState("license");
+  const [tab, setTab] = useState("prices");
   const [error, setError] = useState("");
   const timer = useRef(null);
   useEffect(() => { api("/system/license/").then(setLic).catch((e) => setError(errorText(e))); }, []);
@@ -279,36 +331,7 @@ export default function LicenseAdmin() {
     <div style={{ display: "grid", gap: ".8rem" }}>
       {error && <div className="alert">{error}</div>}
       {lic.expired && <div className="alert">{tx("De licentie is verlopen: de website toont de onderhoudspagina.")}</div>}
-      <Tabs value={tab} onChange={setTab} tabs={[["license", "Licentie"], ["reseller", "Reseller"], ...(user?.is_superadmin_plus ? [["producer", "Producent"]] : []), ["prices", "Prijzen"], ["pay", "Betalen"]]} />
-      {tab === "license" && (
-        <div className="lic-cols">
-        <section className="lic-col">
-          <h3>{tx("Licentie")}</h3>
-          <label>{tx("Opdrachtgever")}<input value={lic.client} maxLength={200} onChange={(e) => field("client", e.target.value)} placeholder={tx("Naam van de opdrachtgever van deze website")} /></label>
-          <label>{tx("Hoofd-URL")}<input value={lic.main_url || ""} maxLength={300} onChange={(e) => field("main_url", e.target.value)} placeholder="www.voorbeeld.nl" inputMode="url" /></label>
-          <div className="addr-grid">
-            {[["street", "Straat", "a-street", { autoComplete: "address-line1" }], ["house_number", "Huisnummer", "a-nr", { maxLength: 12 }], ["postal_code", "Postcode", "a-zip", { maxLength: 10, autoComplete: "postal-code" }], ["city", "Plaats", "a-city", { autoComplete: "address-level2" }], ["country", "Land", "a-country", { placeholder: "Nederland" }]].map(([k, label, cls, rest]) => (
-              <label key={k} className={cls}>{tx(label)}<input value={lic.client_parts?.[k] || ""} onChange={(e) => field("client_parts", { ...(lic.client_parts || {}), [k]: e.target.value })} {...rest} /></label>
-            ))}
-          </div>
-          <label>{tx("Licentie geldig tot")}<input type="date" value={lic.valid_until || ""} onChange={(e) => field("valid_until", e.target.value)} />
-            <small className="muted" style={{ display: "block" }}>{tx("Leeg = geen einddatum. Na deze datum ziet iedereen de onderhoudspagina; superadmins kunnen nog inloggen om de licentie te verlengen.")}</small></label>
-          {(lic.billing?.methods || []).length > 0 && (
-            <label>{tx("Betaalwijze van deze licentie")}
-              <select value={lic.billing.method || ""} onChange={(e) => setMethod(e.target.value)}>
-                {lic.billing.methods.map((m) => <option key={m.key} value={m.key}>{tx(m.label)}</option>)}
-              </select>
-              <small className="muted" style={{ display: "block" }}>{tx(METHOD_HINT[lic.billing.method] || "")} {tx("Je kunt dit ook instellen op het tabblad Betalen.")}</small></label>
-          )}
-          <div style={{ display: "flex", gap: ".6rem", alignItems: "end", flexWrap: "wrap" }}>
-            <label style={{ flex: 1, minWidth: 180 }}>{tx("Licentienummer")}<input value={lic.number} readOnly placeholder={tx("Nog niet gemaakt")} style={{ fontFamily: "monospace", letterSpacing: ".05em" }} /></label>
-            <button type="button" className="btn primary" onClick={make}>{lic.number ? tx("Nieuw nummer maken") : tx("Nummer maken")}</button>
-          </div>
-          {lic.issued_at && <small className="muted">{tx("Uitgegeven op")} {new Date(lic.issued_at).toLocaleString()}</small>}
-          {lic.has && <div><button type="button" className="btn danger" onClick={remove}>{tx("Licentie leegmaken en verwijderen")}</button></div>}
-        </section>
-        </div>
-      )}
+      <Tabs value={tab} onChange={setTab} tabs={[["prices", "Prijzen"], ...(user?.is_superadmin_plus ? [["enduser", "Eindgebruiker"]] : []), ["reseller", "Reseller"], ...(user?.is_superadmin_plus ? [["producer", "Producent"]] : []), ["pay", "Betalen"]]} />
       {tab === "reseller" && (
         <section className="lic-col">
           <h3>{tx("Reseller")}</h3>
@@ -318,6 +341,8 @@ export default function LicenseAdmin() {
         </section>
       )}
       {tab === "producer" && user?.is_superadmin_plus && <ProducerMargins />}
+      {tab === "enduser" && user?.is_superadmin_plus && <EndUser />}
+      {tab === "prices" && user?.is_superadmin_plus && <MasterPrices onSynced={reload} />}
       {tab === "prices" && (
         <div className="lic-cols">
         <section className="lic-col">

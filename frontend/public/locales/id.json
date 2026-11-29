@@ -9712,5 +9712,15 @@
   "inkoopprijs reseller": "harga beli reseller",
   "op de inkoop": "pada harga beli",
   "voor de reseller": "untuk reseller",
-  "voor het product": "untuk produk"
+  "voor het product": "untuk produk",
+  "De eigen prijslijst geldt.": "Daftar harga sendiri yang berlaku.",
+  "De licentie is het vaste bedrag per periode (met de korting van die periode). Het gebruik is wat er in de afgelopen week, maand, kwartaal en jaar aan AI-tokens en API's is gebruikt. Alles voor de eindgebruiker is inclusief btw.": "Lisensi adalah jumlah tetap per periode (dengan diskon periode tersebut). Penggunaan adalah token AI dan API yang telah digunakan dalam minggu, bulan, kuartal, dan tahun terakhir. Semua untuk pengguna akhir sudah termasuk PPN.",
+  "De master site is niet bereikbaar": "Situs master tidak dapat dijangkau",
+  "De prijzen komen van de master site (easy2edit-server).": "Harga berasal dari situs master (easy2edit-server).",
+  "De prijzen van": "Harga dari",
+  "Deze website is de master: de prijzen staan hier zelf in de prijslijst (Super admin → Prijzen).": "Situs web ini adalah master: harga tercantum langsung di daftar harga di sini (Super admin → Harga).",
+  "Er is nog geen licentie: de vaste kosten zijn 0. Het gebruik van AI en API's telt wel mee.": "Belum ada lisensi: biaya tetap adalah 0. Penggunaan AI dan API tetap dihitung.",
+  "Nu ophalen": "Ambil sekarang",
+  "Opgehaald op": "Diambil pada",
+  "blijven gelden.": "tetap berlaku."
 }

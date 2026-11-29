@@ -9712,5 +9712,15 @@
   "inkoopprijs reseller": "закупочная цена реселлера",
   "op de inkoop": "на закупку",
   "voor de reseller": "для реселлера",
-  "voor het product": "для продукта"
+  "voor het product": "для продукта",
+  "De eigen prijslijst geldt.": "Действует собственный прайс-лист.",
+  "De licentie is het vaste bedrag per periode (met de korting van die periode). Het gebruik is wat er in de afgelopen week, maand, kwartaal en jaar aan AI-tokens en API's is gebruikt. Alles voor de eindgebruiker is inclusief btw.": "Лицензия — это фиксированная сумма за период (с учётом скидки за этот период). Использование — это количество токенов ИИ и API, использованных за последнюю неделю, месяц, квартал и год. Всё для конечного пользователя указано с учётом НДС.",
+  "De master site is niet bereikbaar": "Мастер-сайт недоступен",
+  "De prijzen komen van de master site (easy2edit-server).": "Цены берутся с мастер-сайта (easy2edit-server).",
+  "De prijzen van": "Цены от",
+  "Deze website is de master: de prijzen staan hier zelf in de prijslijst (Super admin → Prijzen).": "Этот сайт является мастером: цены находятся здесь, в самом прайс-листе (Суперадмин → Цены).",
+  "Er is nog geen licentie: de vaste kosten zijn 0. Het gebruik van AI en API's telt wel mee.": "Лицензии пока нет: фиксированные расходы равны 0. Использование ИИ и API при этом учитывается.",
+  "Nu ophalen": "Получить сейчас",
+  "Opgehaald op": "Получено",
+  "blijven gelden.": "продолжают действовать."
 }

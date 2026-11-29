@@ -9712,5 +9712,15 @@
   "inkoopprijs reseller": "bayi alış fiyatı",
   "op de inkoop": "alış fiyatı üzerinden",
   "voor de reseller": "bayi için",
-  "voor het product": "ürün için"
+  "voor het product": "ürün için",
+  "De eigen prijslijst geldt.": "Kendi fiyat listesi geçerlidir.",
+  "De licentie is het vaste bedrag per periode (met de korting van die periode). Het gebruik is wat er in de afgelopen week, maand, kwartaal en jaar aan AI-tokens en API's is gebruikt. Alles voor de eindgebruiker is inclusief btw.": "Lisans, dönem başına sabit tutardır (o dönemin indirimiyle birlikte). Kullanım, geçen hafta, ay, çeyrek ve yıl içinde kullanılan yapay zeka token'ları ve API'lerdir. Son kullanıcı için her şey KDV dahildir.",
+  "De master site is niet bereikbaar": "Ana site (master) erişilebilir değil",
+  "De prijzen komen van de master site (easy2edit-server).": "Fiyatlar ana siteden (easy2edit-server) gelir.",
+  "De prijzen van": "Fiyatları:",
+  "Deze website is de master: de prijzen staan hier zelf in de prijslijst (Super admin → Prijzen).": "Bu web sitesi ana sitedir (master): fiyatlar burada, fiyat listesinde yer alır (Süper yönetici → Fiyatlar).",
+  "Er is nog geen licentie: de vaste kosten zijn 0. Het gebruik van AI en API's telt wel mee.": "Henüz lisans yok: sabit maliyetler 0. Yapay zeka ve API kullanımı yine de hesaba katılır.",
+  "Nu ophalen": "Şimdi getir",
+  "Opgehaald op": "Getirilme zamanı:",
+  "blijven gelden.": "geçerli olmaya devam eder."
 }

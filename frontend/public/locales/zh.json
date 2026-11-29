@@ -9712,5 +9712,15 @@
   "inkoopprijs reseller": "经销商采购价",
   "op de inkoop": "基于采购价",
   "voor de reseller": "归经销商",
-  "voor het product": "归产品"
+  "voor het product": "归产品",
+  "De eigen prijslijst geldt.": "以本站自己的价目表为准。",
+  "De licentie is het vaste bedrag per periode (met de korting van die periode). Het gebruik is wat er in de afgelopen week, maand, kwartaal en jaar aan AI-tokens en API's is gebruikt. Alles voor de eindgebruiker is inclusief btw.": "许可证是每个周期的固定金额(已含该周期的折扣)。使用量是指过去一周、一个月、一个季度和一年内所使用的 AI 令牌和 API。面向最终用户的所有价格均含增值税。",
+  "De master site is niet bereikbaar": "无法连接到主站点",
+  "De prijzen komen van de master site (easy2edit-server).": "价格来自主站点(easy2edit-server)。",
+  "De prijzen van": "以下站点的价格:",
+  "Deze website is de master: de prijzen staan hier zelf in de prijslijst (Super admin → Prijzen).": "本网站即为主站点:价格直接在此处的价目表中设置(超级管理员 → 价格)。",
+  "Er is nog geen licentie: de vaste kosten zijn 0. Het gebruik van AI en API's telt wel mee.": "目前尚无许可证:固定费用为 0。AI 和 API 的使用量仍会计入。",
+  "Nu ophalen": "立即获取",
+  "Opgehaald op": "获取时间:",
+  "blijven gelden.": "继续有效。"
 }

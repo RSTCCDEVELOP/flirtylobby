@@ -9712,5 +9712,15 @@
   "inkoopprijs reseller": "reseller purchase price",
   "op de inkoop": "on the purchase price",
   "voor de reseller": "for the reseller",
-  "voor het product": "for the product"
+  "voor het product": "for the product",
+  "De eigen prijslijst geldt.": "The own price list applies.",
+  "De licentie is het vaste bedrag per periode (met de korting van die periode). Het gebruik is wat er in de afgelopen week, maand, kwartaal en jaar aan AI-tokens en API's is gebruikt. Alles voor de eindgebruiker is inclusief btw.": "The licence is the fixed amount per period (with the discount of that period). Usage is what has been used in AI tokens and APIs over the past week, month, quarter and year. Everything for the end user is including VAT.",
+  "De master site is niet bereikbaar": "The master site is not reachable",
+  "De prijzen komen van de master site (easy2edit-server).": "The prices come from the master site (easy2edit-server).",
+  "De prijzen van": "The prices of",
+  "Deze website is de master: de prijzen staan hier zelf in de prijslijst (Super admin → Prijzen).": "This website is the master: the prices are in its own price list here (Super admin → Prices).",
+  "Er is nog geen licentie: de vaste kosten zijn 0. Het gebruik van AI en API's telt wel mee.": "There is no licence yet: the fixed costs are 0. The use of AI and APIs does count.",
+  "Nu ophalen": "Fetch now",
+  "Opgehaald op": "Fetched on",
+  "blijven gelden.": "remain valid."
 }
