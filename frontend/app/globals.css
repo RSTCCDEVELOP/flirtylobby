@@ -5561,8 +5561,10 @@ html:not([data-tbw="full"]) .site-topbar { max-width: var(--content-w, 1100px); 
 @media (max-width: 640px) { .page-topblock .tb-item { flex-basis: 45%; min-width: 0; } .page-topblock:not(.nodiv) .tb-item:nth-child(odd) { border-left: 0; } }
 
 /* the top bar never scrolls away: it stays at the top of the screen and the header sticks right under it; its height and width are set in Page -> Top bar */
-.site-topbar { position: sticky; top: 0; z-index: 25; flex-wrap: nowrap; overflow: hidden; height: var(--topbar-h, 36px); padding-block: 0; box-sizing: border-box; }
+.site-topbar { position: sticky; top: var(--pb-bar-h, 0px); z-index: 46; flex-wrap: nowrap; overflow: hidden; height: var(--topbar-h, 36px); padding-block: 0; box-sizing: border-box; }
 .site-topbar .topbar-item { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html[data-tbar="show"] .site-header { top: var(--topbar-h, 36px); }
+html[data-tbar="show"] .site-header, html[data-tbar="show"][data-pbbar="1"] .site-header { top: calc(var(--pb-bar-h, 0px) + var(--topbar-h, 36px)); }
 html[data-tbar="show"][data-hsticky="no"] .site-header { top: auto; }
 @media (max-width: 700px) { .site-topbar .topbar-item:nth-child(n+2) { display: none; } .site-topbar { justify-content: center; } }
+/* whatever way the header sticks (always, after some scrolling, fixed menu modes), it sticks right under the top bar */
+html[data-tbar="show"]:not([data-hsticky="no"]) .site-header, html[data-tbar="show"][data-hm]:not([data-hm="none"]) .site-header { top: calc(var(--pb-bar-h, 0px) + var(--topbar-h, 36px)) !important; }
