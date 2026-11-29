@@ -9,7 +9,7 @@
 from apps.core.settings_backup import register
 
 from . import providers
-from .models import Integration
+from .models import ROLES, Integration
 
 
 def _secret_keys(provider):
@@ -21,7 +21,7 @@ def _export(opts):
     for i in Integration.objects.filter(**({"superadmin_only": False} if opts.get("hide_superadmin") else {})):  # a link of the superadmins is not in an export that a non-superadmin makes
         sec = _secret_keys(i.provider)
         cfg = i.config
-        rows.append({"slug": i.slug, "name": i.name, "provider": i.provider, "enabled": i.enabled, "superadmin_only": i.superadmin_only,
+        rows.append({"slug": i.slug, "name": i.name, "provider": i.provider, "enabled": i.enabled, "superadmin_only": i.superadmin_only, **{f"allow_{r}": getattr(i, f"allow_{r}") for r in ROLES},
                      "config": {k: v for k, v in cfg.items() if opts.get("include_secrets") or k not in sec}})
     return rows
 
@@ -41,6 +41,9 @@ def _apply(data, ctx):
             if "superadmin_only" in r:
                 obj.superadmin_only = bool(r["superadmin_only"])
             obj.config = cfg
+            for rl in ROLES:
+                if f"allow_{rl}" in r:
+                    setattr(obj, f"allow_{rl}", bool(r[f"allow_{rl}"]))
             if all(k in cfg for k in sec):
                 obj.enabled = bool(r.get("enabled"))
             obj.save()
@@ -50,6 +53,8 @@ def _apply(data, ctx):
             obj = Integration(slug=r["slug"], name=r.get("name") or r["slug"], provider=r["provider"], enabled=bool(r.get("enabled")) and complete)
             obj.config = incoming
             obj.superadmin_only = bool(r.get("superadmin_only"))
+            for rl in ROLES:
+                obj.__setattr__(f"allow_{rl}", bool(r.get(f"allow_{rl}", True)))
             obj.save()
             created += 1
     return f"{created} koppeling(en) nieuw, {updated} bijgewerkt. Sleutels ontbreken? Vul ze in bij API keys."

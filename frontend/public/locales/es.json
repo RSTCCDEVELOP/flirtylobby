@@ -9565,5 +9565,11 @@
   "Controle nodig": "Comprobación necesaria",
   "Laatst gecontroleerd voor build {0}.": "Última comprobación para la compilación {0}.",
   "Controleert je website en werkt hem bij, net als na een nieuwe versie van easy2edit. Je ziet elke stap met een voortgangsbalk. Er wordt niets van je pagina's, ontwerpen en teksten overschreven.": "Comprueba y actualiza tu sitio web, como después de una nueva versión de easy2edit. Verás cada paso con una barra de progreso. No se sobrescribirá nada de tus páginas, diseños y textos.",
-  "Wat wordt gecontroleerd": "Qué se comprueba"
+  "Wat wordt gecontroleerd": "Qué se comprueba",
+  "Alleen een superadmin kan dit wijzigen.": "Solo un superadmin puede cambiar esto.",
+  "De website zelf: bezoekers, leden en achtergrondtaken zonder inlog.": "El propio sitio web: visitantes, miembros y tareas en segundo plano sin inicio de sesión.",
+  "Een ingelogde beheerder met rechten in het beheergedeelte.": "Un administrador con sesión iniciada y con derechos en el área de administración.",
+  "Een ingelogde superadmin.": "Un superadmin con sesión iniciada.",
+  "Een ingelogde superadmin+.": "Un superadmin+ con sesión iniciada.",
+  "Kies wie deze API mag gebruiken. De API werkt alleen wanneer iemand met zo'n rol is ingelogd (of, bij Systeem, wanneer de website of een achtergrondtaak hem gebruikt). Staat een rol uit, dan doet de API voor die rol niet mee.": "Elige quién puede usar esta API. La API solo funciona cuando alguien con ese rol ha iniciado sesión (o, en el caso de Sistema, cuando el sitio web o una tarea en segundo plano la utiliza). Si un rol está desactivado, la API no participa para ese rol."
 }

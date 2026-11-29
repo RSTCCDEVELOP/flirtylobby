@@ -9565,5 +9565,11 @@
   "Controle nodig": "Потрібна перевірка",
   "Laatst gecontroleerd voor build {0}.": "Востаннє перевірено для збірки {0}.",
   "Controleert je website en werkt hem bij, net als na een nieuwe versie van easy2edit. Je ziet elke stap met een voortgangsbalk. Er wordt niets van je pagina's, ontwerpen en teksten overschreven.": "Перевіряє ваш вебсайт та оновлює його, так само як після нової версії easy2edit. Ви бачите кожен крок за допомогою індикатора виконання. Жодна з ваших сторінок, дизайнів та текстів не буде перезаписана.",
-  "Wat wordt gecontroleerd": "Що перевіряється"
+  "Wat wordt gecontroleerd": "Що перевіряється",
+  "Alleen een superadmin kan dit wijzigen.": "Лише superadmin може це змінити.",
+  "De website zelf: bezoekers, leden en achtergrondtaken zonder inlog.": "Сам вебсайт: відвідувачі, учасники та фонові завдання без входу.",
+  "Een ingelogde beheerder met rechten in het beheergedeelte.": "Адміністратор, який увійшов у систему, з правами в адміністративній частині.",
+  "Een ingelogde superadmin.": "Superadmin, який увійшов у систему.",
+  "Een ingelogde superadmin+.": "Superadmin+, який увійшов у систему.",
+  "Kies wie deze API mag gebruiken. De API werkt alleen wanneer iemand met zo'n rol is ingelogd (of, bij Systeem, wanneer de website of een achtergrondtaak hem gebruikt). Staat een rol uit, dan doet de API voor die rol niet mee.": "Оберіть, хто може використовувати цей API. API працює лише тоді, коли користувач із такою роллю увійшов у систему (або, для Системи, коли його використовує вебсайт чи фонове завдання). Якщо роль вимкнена, API для цієї ролі не діє."
 }

@@ -12,7 +12,38 @@ from django.db import models
 from . import crypto
 
 
+ROLES = ("system", "admin", "superadmin", "superplus")  # who may use a link: the system itself (no login, or a member of the site), an admin (rights in the admin area), a superadmin, a superadmin+
+
+
+def actor_role():
+    """The role that uses a link now: the person who is logged in (the request, or the user a background job runs for); nobody or a plain member = "system"."""
+    from . import aiusage
+
+    u = aiusage.current_user()
+    if u is None:
+        return "system"
+    if getattr(u, "is_superplus", False):
+        return "superplus"
+    if u.is_staff or u.is_superuser:
+        return "superadmin"
+    try:
+        return "admin" if u.permission_keys() else "system"
+    except Exception:  # noqa: BLE001
+        return "system"
+
+
+class IntegrationQuerySet(models.QuerySet):
+    """Every place that asks for the links that are on (filter(enabled=True)) only gets the links that the current role may use."""
+
+    def filter(self, *args, **kwargs):
+        qs = super().filter(*args, **kwargs)
+        if kwargs.get("enabled") is True:
+            qs = qs.exclude(**{f"allow_{actor_role()}": False})
+        return qs
+
+
 class Integration(models.Model):
+    objects = IntegrationQuerySet.as_manager()
     name = models.CharField(max_length=100)
     # Stable key that portal features refer to, e.g. is_active("anthropic")
     slug = models.SlugField(max_length=50, unique=True)
@@ -23,6 +54,10 @@ class Integration(models.Model):
     lock_password = models.CharField(max_length=128, blank=True)  # hashed (never stored or shown as typed)
     always_on = models.BooleanField(default=False)  # superadmin setting: needed to finish the installation: switched on at every start (and cannot be switched off), no password needed (see activation.py)
     in_installation = models.BooleanField(default=False)  # superadmin setting: this link (with its key) goes with every installation and is available at once (see default_links.py)
+    allow_system = models.BooleanField(default=True)  # may be used by the system itself (the website, background work, visitors and members)
+    allow_admin = models.BooleanField(default=True)  # may be used when an admin (rights in the admin area) is logged in
+    allow_superadmin = models.BooleanField(default=True)  # may be used when a superadmin is logged in
+    allow_superplus = models.BooleanField(default=True)  # may be used when a superadmin+ is logged in
     config_encrypted = models.TextField(blank=True)  # all settings incl. secrets, encrypted at rest
     last_test_ok = models.BooleanField(null=True, blank=True)
     last_test_at = models.DateTimeField(null=True, blank=True)

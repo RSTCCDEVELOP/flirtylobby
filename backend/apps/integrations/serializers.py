@@ -26,7 +26,7 @@ class IntegrationSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Integration
-        fields = ["id", "name", "slug", "provider", "provider_label", "enabled", "superadmin_only", "in_installation", "always_on", "locked", "lock_password", "config",
+        fields = ["id", "name", "slug", "provider", "provider_label", "enabled", "superadmin_only", "in_installation", "always_on", "locked", "lock_password", "allow_system", "allow_admin", "allow_superadmin", "allow_superplus", "config",
                   "last_test_ok", "last_test_at", "last_test_message"]
         read_only_fields = ["last_test_ok", "last_test_at", "last_test_message"]
         extra_kwargs = {"lock_password": {"write_only": True, "required": False, "allow_blank": True}}
@@ -39,6 +39,24 @@ class IntegrationSerializer(serializers.ModelSerializer):
                 return self.instance.superadmin_only
             return False
         return value
+
+    def _only_staff(self, name, value):
+        req = self.context.get("request")
+        if req is not None and not req.user.is_staff:
+            return getattr(self.instance, name) if self.instance is not None else True
+        return value
+
+    def validate_allow_system(self, v):
+        return self._only_staff("allow_system", v)
+
+    def validate_allow_admin(self, v):
+        return self._only_staff("allow_admin", v)
+
+    def validate_allow_superadmin(self, v):
+        return self._only_staff("allow_superadmin", v)
+
+    def validate_allow_superplus(self, v):
+        return self._only_staff("allow_superplus", v)
 
     def validate_in_installation(self, value):
         """Only a superadmin may say that a link goes with every installation."""

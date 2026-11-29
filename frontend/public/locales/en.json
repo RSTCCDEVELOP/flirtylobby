@@ -9565,5 +9565,11 @@
   "Controle nodig": "Check needed",
   "Laatst gecontroleerd voor build {0}.": "Last checked for build {0}.",
   "Controleert je website en werkt hem bij, net als na een nieuwe versie van easy2edit. Je ziet elke stap met een voortgangsbalk. Er wordt niets van je pagina's, ontwerpen en teksten overschreven.": "Checks your website and brings it up to date, just like after a new version of easy2edit. You see every step with a progress bar. Nothing of your pages, designs and texts is overwritten.",
-  "Wat wordt gecontroleerd": "What is checked"
+  "Wat wordt gecontroleerd": "What is checked",
+  "Alleen een superadmin kan dit wijzigen.": "Only a superadmin can change this.",
+  "De website zelf: bezoekers, leden en achtergrondtaken zonder inlog.": "The website itself: visitors, members and background tasks without a login.",
+  "Een ingelogde beheerder met rechten in het beheergedeelte.": "A logged-in administrator with rights in the admin area.",
+  "Een ingelogde superadmin.": "A logged-in superadmin.",
+  "Een ingelogde superadmin+.": "A logged-in superadmin+.",
+  "Kies wie deze API mag gebruiken. De API werkt alleen wanneer iemand met zo'n rol is ingelogd (of, bij Systeem, wanneer de website of een achtergrondtaak hem gebruikt). Staat een rol uit, dan doet de API voor die rol niet mee.": "Choose who may use this API. The API only works when someone with such a role is logged in (or, for System, when the website or a background task uses it). If a role is off, the API does not take part for that role."
 }

@@ -14,7 +14,7 @@ import PhoneInput from "../../../../components/PhoneInput";
 import { useAuth } from "../../../../components/AuthContext";
 import { lvl } from "../../../../lib/perms";
 import Collapsible from "../../../../components/Collapsible";
-import { IconKey, IconLock, IconSettings } from "../../../../components/Icons";
+import { IconKey, IconLock, IconSettings, IconShield } from "../../../../components/Icons";
 import Tabs from "../../../../components/Tabs";
 import CodeInput from "../../../../components/CodeInput";
 import { api, errorText } from "../../../../lib/api";
@@ -223,8 +223,8 @@ export default function Integrations() {
   }
 
   const fields = modal && spec(modal.provider)?.fields;
-  const tabbed = (fields || []).length > 3;  // a link with many fields (for example S3) gets tabs: general and settings
-  const itab = modal?.tab === "fields" ? "fields" : "general";
+  const tabbed = true;  // every link has tabs: general, settings and access
+  const itab = ["fields", "access"].includes(modal?.tab) ? modal.tab : "general";
 
   return (
     <>
@@ -407,7 +407,7 @@ export default function Integrations() {
         <div className="overlay" onClick={() => setModal(null)}>
           <form className="card modal form int-modal" onClick={(e) => e.stopPropagation()} onSubmit={save} onInvalidCapture={(e) => { const t = e.target.closest?.("[data-tab]")?.dataset.tab; if (tabbed && t && t !== itab) setModal((m) => ({ ...m, tab: t })); }}>
             <h2>{modal.id ? tx("Koppeling wijzigen") : tx("Nieuwe koppeling")}</h2>
-            {tabbed && <Tabs value={itab} onChange={(k) => setModal({ ...modal, tab: k })} tabs={[["general", "Algemeen", <IconSettings key="g" />], ["fields", "Instellingen", <IconKey key="k" />]]} />}
+            {tabbed && <Tabs value={itab} onChange={(k) => setModal({ ...modal, tab: k })} tabs={[["general", "Algemeen", <IconSettings key="g" />], ["fields", "Instellingen", <IconKey key="k" />], ["access", "Toegang", <IconShield key="a" />]]} />}
             <div className="form-grid" data-tab="general" style={tabbed && itab !== "general" ? { display: "none" } : undefined}>
               <div className="int-system">
                 <span className="muted">{tx("Systeem")}</span>
@@ -469,6 +469,18 @@ export default function Integrations() {
                   )}
                 </label>
               ))}
+            </div>
+            <div className="form-grid" data-tab="access" style={itab !== "access" ? { display: "none" } : undefined}>
+              <p className="muted" style={{ gridColumn: "1 / -1", margin: 0 }}>{tx("Kies wie deze API mag gebruiken. De API werkt alleen wanneer iemand met zo'n rol is ingelogd (of, bij Systeem, wanneer de website of een achtergrondtaak hem gebruikt). Staat een rol uit, dan doet de API voor die rol niet mee.")}</p>
+              <div className="role-grid" style={{ gridColumn: "1 / -1", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: ".8rem 1.2rem" }}>
+                {[["system", "Systeem", "De website zelf: bezoekers, leden en achtergrondtaken zonder inlog."], ["admin", "Admin", "Een ingelogde beheerder met rechten in het beheergedeelte."], ["superadmin", "Superadmin", "Een ingelogde superadmin."], ["superplus", "Superadmin+", "Een ingelogde superadmin+."]].map(([k, label, hint]) => (
+                  <label key={k} className="check sec-toggle" style={{ alignItems: "flex-start" }} data-help={tx(hint)}>
+                    <span className="switch"><input type="checkbox" checked={modal[`allow_${k}`] !== false} disabled={!user?.is_staff} onChange={(e) => setModal({ ...modal, [`allow_${k}`]: e.target.checked })} /><span /></span>
+                    <span>{tx(label)}<small className="muted" style={{ display: "block" }}>{tx(hint)}</small></span>
+                  </label>
+                ))}
+              </div>
+              {!user?.is_staff && <p className="muted" style={{ gridColumn: "1 / -1", margin: 0 }}>{tx("Alleen een superadmin kan dit wijzigen.")}</p>}
             </div>
             <p className="muted" style={{ margin: 0, fontSize: ".8rem" }}>{tx("Sleutels worden versleuteld opgeslagen en nooit meer getoond. Na het opslaan druk je op Test.")}</p>
             {modal.notice && <div className="alert ok">{modal.notice}</div>}
