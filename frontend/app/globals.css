@@ -5496,3 +5496,11 @@ label:has(> .switch):has(small) > .switch, label:has(> .switch):has(.muted) > .s
 .hed-cbox button { position: absolute; width: 30px; height: 30px; padding: 0; border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 8px; font: inherit; font-size: .7rem; font-weight: 700; cursor: pointer; }
 .hed-cbox button.on { background: var(--blue); border-color: var(--blue); color: #fff; }
 .hed-cbox .tl { top: 6px; left: 6px; } .hed-cbox .tr { top: 6px; right: 6px; } .hed-cbox .bl { bottom: 6px; left: 6px; } .hed-cbox .br { bottom: 6px; right: 6px; }
+
+/* the code boxes always fit inside their card: the panels and the boxes shrink, the timer moves under the code when there is no room */
+.code-wrap { width: 100%; max-width: 100%; }
+.code-boxes { max-width: 100%; flex-wrap: wrap; row-gap: .6rem; }
+.code-boxes .code-group-wrap { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+.code-boxes .code-group { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.code-boxes .code-box { flex: 1 1 0; min-width: 0; width: 2.7rem; max-width: 2.7rem; box-sizing: border-box; }
+@media (max-width: 520px) { .code-boxes .code-group { padding: .35rem; gap: .25rem; } .code-boxes .code-box { width: 2.2rem; max-width: 2.2rem; height: 3rem; font-size: 1.3rem; } .code-boxes .code-group-wrap, .code-boxes { gap: .5rem; } }
