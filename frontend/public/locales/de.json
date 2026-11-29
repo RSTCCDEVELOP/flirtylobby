@@ -9920,5 +9920,11 @@
   "Streepjes tussen de teksten": "Trennstriche zwischen den Texten",
   "Tekst toevoegen": "Text hinzufügen",
   "Top block": "Top-Block",
-  "Top block tonen": "Top-Block anzeigen"
+  "Top block tonen": "Top-Block anzeigen",
+  "Breedte van de topbalk": "Breite der Top-Leiste",
+  "Een balk boven de header met maximaal drie korte teksten, bijvoorbeeld gratis verzending of de bedenktijd. De teksten pas je aan op de pagina zelf (klik erop), per taal. De balk scrolt niet weg: hij blijft bovenaan staan.": "Eine Leiste über dem Header mit maximal drei kurzen Texten, zum Beispiel kostenloser Versand oder die Widerrufsfrist. Die Texte passt du direkt auf der Seite an (darauf klicken), pro Sprache. Die Leiste scrollt nicht weg: Sie bleibt oben stehen.",
+  "Hoogte van de topbalk": "Höhe der Top-Leiste",
+  "Iconen en kleuren": "Icons und Farben",
+  "Topbalk: breedte": "Top-Leiste: Breite",
+  "Topbalk: hoogte": "Top-Leiste: Höhe"
 }

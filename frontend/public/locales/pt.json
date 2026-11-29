@@ -9920,5 +9920,11 @@
   "Streepjes tussen de teksten": "Traços entre os textos",
   "Tekst toevoegen": "Adicionar texto",
   "Top block": "Top block",
-  "Top block tonen": "Mostrar top block"
+  "Top block tonen": "Mostrar top block",
+  "Breedte van de topbalk": "Largura da barra superior",
+  "Een balk boven de header met maximaal drie korte teksten, bijvoorbeeld gratis verzending of de bedenktijd. De teksten pas je aan op de pagina zelf (klik erop), per taal. De balk scrolt niet weg: hij blijft bovenaan staan.": "Uma barra acima do cabeçalho com no máximo três textos curtos, por exemplo envio gratuito ou o prazo de reflexão. Os textos são editados na própria página (clique neles), por idioma. A barra não desaparece ao rolar: fica sempre no topo.",
+  "Hoogte van de topbalk": "Altura da barra superior",
+  "Iconen en kleuren": "Ícones e cores",
+  "Topbalk: breedte": "Barra superior: largura",
+  "Topbalk: hoogte": "Barra superior: altura"
 }

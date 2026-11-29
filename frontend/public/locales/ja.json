@@ -9920,5 +9920,11 @@
   "Streepjes tussen de teksten": "テキスト間の区切り線",
   "Tekst toevoegen": "テキストを追加",
   "Top block": "トップブロック",
-  "Top block tonen": "トップブロックを表示"
+  "Top block tonen": "トップブロックを表示",
+  "Breedte van de topbalk": "トップバーの幅",
+  "Een balk boven de header met maximaal drie korte teksten, bijvoorbeeld gratis verzending of de bedenktijd. De teksten pas je aan op de pagina zelf (klik erop), per taal. De balk scrolt niet weg: hij blijft bovenaan staan.": "ヘッダーの上に表示されるバーで、送料無料やクーリングオフ期間など、短いテキストを最大3つまで表示できます。テキストはページ上で直接(クリックして)言語ごとに編集できます。このバーはスクロールしても消えず、常に上部に固定されます。",
+  "Hoogte van de topbalk": "トップバーの高さ",
+  "Iconen en kleuren": "アイコンと色",
+  "Topbalk: breedte": "トップバー:幅",
+  "Topbalk: hoogte": "トップバー:高さ"
 }

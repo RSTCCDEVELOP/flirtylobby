@@ -9920,5 +9920,11 @@
   "Streepjes tussen de teksten": "Риски між текстами",
   "Tekst toevoegen": "Додати текст",
   "Top block": "Верхній блок",
-  "Top block tonen": "Показати верхній блок"
+  "Top block tonen": "Показати верхній блок",
+  "Breedte van de topbalk": "Ширина верхньої панелі",
+  "Een balk boven de header met maximaal drie korte teksten, bijvoorbeeld gratis verzending of de bedenktijd. De teksten pas je aan op de pagina zelf (klik erop), per taal. De balk scrolt niet weg: hij blijft bovenaan staan.": "Панель над шапкою сайту з щонайбільше трьома короткими текстами, наприклад безкоштовна доставка або термін на роздуми. Тексти ви змінюєте на самій сторінці (клікніть на них), окремо для кожної мови. Панель не прокручується: вона залишається вгорі.",
+  "Hoogte van de topbalk": "Висота верхньої панелі",
+  "Iconen en kleuren": "Іконки та кольори",
+  "Topbalk: breedte": "Верхня панель: ширина",
+  "Topbalk: hoogte": "Верхня панель: висота"
 }

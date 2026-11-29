@@ -9920,5 +9920,11 @@
   "Streepjes tussen de teksten": "Garis pemisah di antara teks",
   "Tekst toevoegen": "Tambah teks",
   "Top block": "Top block",
-  "Top block tonen": "Tampilkan top block"
+  "Top block tonen": "Tampilkan top block",
+  "Breedte van de topbalk": "Lebar bilah atas",
+  "Een balk boven de header met maximaal drie korte teksten, bijvoorbeeld gratis verzending of de bedenktijd. De teksten pas je aan op de pagina zelf (klik erop), per taal. De balk scrolt niet weg: hij blijft bovenaan staan.": "Sebuah bilah di atas header dengan maksimal tiga teks pendek, misalnya pengiriman gratis atau masa berpikir. Teksnya Anda ubah langsung di halaman (klik pada teks), per bahasa. Bilah ini tidak ikut bergulir: tetap berada di bagian atas.",
+  "Hoogte van de topbalk": "Tinggi bilah atas",
+  "Iconen en kleuren": "Ikon dan warna",
+  "Topbalk: breedte": "Bilah atas: lebar",
+  "Topbalk: hoogte": "Bilah atas: tinggi"
 }

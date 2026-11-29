@@ -347,6 +347,8 @@ SCHEMA = [
         choice("header_width", "Header: breedte", "content", None, HEADER_WIDTHS),
         choice("topbar", "Topbalk boven de header", "hide", None, SHOWHIDE),
         choice("topbar_align", "Topbalk: uitlijning", "between", None, TOPBAR_ALIGNS),
+        choice("topbar_width", "Topbalk: breedte", "content", None, HEADER_WIDTHS),
+        number("topbar_h", "Topbalk: hoogte", 36, "--topbar-h", "px", 24, 80, 2),
         choice("topbar_icon_1", "Topbalk: icoon van tekst 1", "truck", None, TOPBAR_ICONS),
         choice("topbar_icon_2", "Topbalk: icoon van tekst 2", "calendar", None, TOPBAR_ICONS),
         choice("topbar_icon_3", "Topbalk: icoon van tekst 3", "leaf", None, TOPBAR_ICONS),

@@ -62,7 +62,7 @@ export default function EditorShell({ open, setOpen, view, setView, title, savin
     window.dispatchEvent(new Event("pb-close-hf"));
     setPart(what === "global" ? "global" : "block");
     setView("settings"); setOpen(true);
-    if (what === "header" || what === "footer") setTimeout(() => window.dispatchEvent(new Event(what === "header" ? "pb-open-header" : "pb-open-footer")), 80);
+    if (what === "header" || what === "footer" || what === "topbar") setTimeout(() => window.dispatchEvent(new Event(`pb-open-${what}`)), 80);
   };
   const [headerHidden, setHeaderHidden] = useState(() => { try { return localStorage.getItem("editHideHeader") === "1"; } catch { return false; } });
   useEffect(() => {  // the site header can be hidden while editing, so the top of the page (the first block, the hero) can be edited; it is always back when the editor closes
@@ -111,6 +111,7 @@ export default function EditorShell({ open, setOpen, view, setView, title, savin
                   <button type="button" role="menuitem" onClick={() => { setPgMenu(false); setView("page"); setOpen(true); }}>{ICON.sliders}<span>{tx("Pagina settings")}</span></button>
                   <button type="button" role="menuitem" onClick={() => { setPgMenu(false); setNewPage(true); }}>{ICON.plus}<span>{tx("Nieuwe pagina")}</span></button>
                   <button type="button" role="menuitem" onClick={() => { setPgMenu(false); window.dispatchEvent(new Event("pb-page-templates")); }}>{ICON.sliders}<span>{tx("Page templates")}</span></button>
+                  <button type="button" role="menuitem" onClick={() => { setPgMenu(false); openSettings("topbar"); }}>{ICON.sliders}<span>{tx("Topbalk")}</span></button>
                 </div>
               </>}
             </div>

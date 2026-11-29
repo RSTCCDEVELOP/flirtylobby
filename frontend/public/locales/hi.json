@@ -9920,5 +9920,11 @@
   "Streepjes tussen de teksten": "टेक्स्ट के बीच विभाजक रेखाएँ",
   "Tekst toevoegen": "टेक्स्ट जोड़ें",
   "Top block": "टॉप ब्लॉक",
-  "Top block tonen": "टॉप ब्लॉक दिखाएँ"
+  "Top block tonen": "टॉप ब्लॉक दिखाएँ",
+  "Breedte van de topbalk": "टॉपबार की चौड़ाई",
+  "Een balk boven de header met maximaal drie korte teksten, bijvoorbeeld gratis verzending of de bedenktijd. De teksten pas je aan op de pagina zelf (klik erop), per taal. De balk scrolt niet weg: hij blijft bovenaan staan.": "हेडर के ऊपर एक पट्टी, जिसमें अधिकतम तीन छोटे टेक्स्ट हो सकते हैं, जैसे मुफ़्त शिपिंग या रिटर्न की अवधि। आप टेक्स्ट को पेज पर ही बदल सकते हैं (उस पर क्लिक करें), हर भाषा के लिए अलग। यह पट्टी स्क्रॉल होने पर गायब नहीं होती: यह हमेशा ऊपर बनी रहती है।",
+  "Hoogte van de topbalk": "टॉपबार की ऊँचाई",
+  "Iconen en kleuren": "आइकन और रंग",
+  "Topbalk: breedte": "टॉपबार: चौड़ाई",
+  "Topbalk: hoogte": "टॉपबार: ऊँचाई"
 }

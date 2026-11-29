@@ -9920,5 +9920,11 @@
   "Streepjes tussen de teksten": "فواصل بين النصوص",
   "Tekst toevoegen": "إضافة نص",
   "Top block": "الكتلة العلوية",
-  "Top block tonen": "إظهار الكتلة العلوية"
+  "Top block tonen": "إظهار الكتلة العلوية",
+  "Breedte van de topbalk": "عرض الشريط العلوي",
+  "Een balk boven de header met maximaal drie korte teksten, bijvoorbeeld gratis verzending of de bedenktijd. De teksten pas je aan op de pagina zelf (klik erop), per taal. De balk scrolt niet weg: hij blijft bovenaan staan.": "شريط فوق الترويسة يحتوي على ثلاثة نصوص قصيرة كحد أقصى، مثل الشحن المجاني أو فترة التفكير. تعدّل النصوص في الصفحة نفسها (بالنقر عليها)، لكل لغة. لا يختفي الشريط عند التمرير: بل يبقى في الأعلى.",
+  "Hoogte van de topbalk": "ارتفاع الشريط العلوي",
+  "Iconen en kleuren": "الأيقونات والألوان",
+  "Topbalk: breedte": "الشريط العلوي: العرض",
+  "Topbalk: hoogte": "الشريط العلوي: الارتفاع"
 }

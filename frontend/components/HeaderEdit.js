@@ -367,29 +367,12 @@ export default function HeaderEdit() {
               const fld = (k) => fields.find((x) => x.key === k);
               const pick = (k, draws) => { const f = fld(k); return f ? <div className="hed-pick" role="group" aria-label={tx(f.label)}>{f.choices.map((c) => { const cur = (theme.values[k] || f.default) === c.value; return <button type="button" key={c.value} className={cur ? "on" : ""} aria-pressed={cur} onClick={() => setLook(k, c.value)}><Preview draw={draws[c.value]} /><span>{tx(c.label)}</span></button>; })}</div> : null; };
               const sel = (k, l) => { const f = fld(k); return f ? <label key={k}>{tx(l)}<select value={theme.values[k] || f.default} onChange={(e) => setLook(k, e.target.value)}>{f.choices.map((c) => <option key={c.value} value={c.value}>{tx(c.label)}</option>)}</select></label> : null; };
-              const topOn = theme.values.topbar === "show";
               return (
                 <div className="hed">
-                  <Tabs value={layTab} onChange={setLayTab} className="tabs-one-row" tabs={[["layout", "Indeling"], ["style", "Stijl"], ["menu", "Menu"], ["topbar", "Topbalk"], ["corners", "Hoeken"]]} />
+                  <Tabs value={layTab} onChange={setLayTab} className="tabs-one-row" tabs={[["layout", "Indeling"], ["style", "Stijl"], ["menu", "Menu"], ["corners", "Hoeken"]]} />
                   {layTab === "layout" && <section className="hed-card"><h4>{tx("Indeling van de header")}</h4><small className="muted">{tx("Kies hoe het logo, het menu en de knoppen in de header staan.")}</small>{pick("header_layout", LAYOUT_DRAW)}</section>}
                   {layTab === "style" && <section className="hed-card"><h4>{tx("Stijl van de header")}</h4>{pick("header_style", STYLE_DRAW)}</section>}
                   {layTab === "menu" && <section className="hed-card"><h4>{tx("Opmaak van het menu")}</h4><small className="muted">{tx("Kies hoe de menu-items eruitzien.")}</small>{pick("menu_style", MENU_DRAW)}{sel("menu_case", "Letters van het menu")}</section>}
-                  {layTab === "topbar" && (
-                    <section className="hed-card">
-                      <h4>{tx("Topbalk")}</h4>
-                      <small className="muted">{tx("Een balk boven de header met maximaal drie korte teksten, bijvoorbeeld gratis verzending of de bedenktijd. De teksten pas je aan op de pagina zelf (klik erop), per taal.")}</small>
-                      <label className="hed-sw"><span className="switch"><input type="checkbox" checked={topOn} onChange={(e) => setLook("topbar", e.target.checked ? "show" : "hide")} /><span /></span><span className="hed-sw-t"><b>{tx("Topbalk tonen")}</b></span></label>
-                      {topOn && <>
-                        {sel("topbar_align", "Uitlijning")}
-                        {[1, 2, 3].map((n) => sel(`topbar_icon_${n}`, `${tx("Icoon van tekst")} ${n}`))}
-                        <div className="theme-grid">
-                          <label>{tx("Achtergrond")}<ColorInput value={theme.values.topbar_bg || ""} tokens allowNone onValue={(x) => setLook("topbar_bg", x)} style={{ width: 44, height: 34 }} /></label>
-                          <label>{tx("Tekstkleur")}<ColorInput value={theme.values.topbar_fg || ""} tokens allowNone onValue={(x) => setLook("topbar_fg", x)} style={{ width: 44, height: 34 }} /></label>
-                        </div>
-                        <small className="muted">{tx("De kleuren zie je na het sluiten van dit paneel (de pagina wordt ververst).")}</small>
-                      </>}
-                    </section>
-                  )}
                   {layTab === "corners" && (
                   <section className="hed-card hed-corners">
                     <h4>{tx("Hoeken")}</h4>

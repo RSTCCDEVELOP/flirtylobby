@@ -7,6 +7,7 @@
 
 import { EditableText } from "./EditMode";
 import { ICON_PATHS as PATHS } from "./TopbarIcons";
+import TopbarEdit from "./TopbarEditLazy";
 
 
 // The strip above the header (a shop menu: free shipping, return period ...): up to three short texts with an icon. The texts are edited on the page itself (edit mode) and have a translation per language.
@@ -20,6 +21,7 @@ export default function Topbar() {
           <EditableText id={`header.topbar.${n}`} as="span" fallback={["Gratis verzending", "14 dagen bedenktijd", "Met zorg geselecteerd"][n - 1]} />
         </span>
       ))}
+      <TopbarEdit />
     </div>
   );
 }

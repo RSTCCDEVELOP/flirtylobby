@@ -9920,5 +9920,11 @@
   "Streepjes tussen de teksten": "Metinler arasında çizgiler",
   "Tekst toevoegen": "Metin ekle",
   "Top block": "Top block",
-  "Top block tonen": "Top block'u göster"
+  "Top block tonen": "Top block'u göster",
+  "Breedte van de topbalk": "Üst çubuğun genişliği",
+  "Een balk boven de header met maximaal drie korte teksten, bijvoorbeeld gratis verzending of de bedenktijd. De teksten pas je aan op de pagina zelf (klik erop), per taal. De balk scrolt niet weg: hij blijft bovenaan staan.": "Başlığın üzerinde, en fazla üç kısa metin içeren bir çubuk; örneğin ücretsiz kargo veya cayma süresi. Metinleri sayfanın kendisinde (üzerine tıklayarak) dile göre düzenlersiniz. Çubuk kaybolmaz: her zaman en üstte kalır.",
+  "Hoogte van de topbalk": "Üst çubuğun yüksekliği",
+  "Iconen en kleuren": "Simgeler ve renkler",
+  "Topbalk: breedte": "Üst çubuk: genişlik",
+  "Topbalk: hoogte": "Üst çubuk: yükseklik"
 }

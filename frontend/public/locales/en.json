@@ -9920,5 +9920,11 @@
   "Streepjes tussen de teksten": "Dividers between the texts",
   "Tekst toevoegen": "Add text",
   "Top block": "Top block",
-  "Top block tonen": "Show top block"
+  "Top block tonen": "Show top block",
+  "Breedte van de topbalk": "Top bar width",
+  "Een balk boven de header met maximaal drie korte teksten, bijvoorbeeld gratis verzending of de bedenktijd. De teksten pas je aan op de pagina zelf (klik erop), per taal. De balk scrolt niet weg: hij blijft bovenaan staan.": "A bar above the header with up to three short texts, for example free shipping or the cooling-off period. You edit the texts on the page itself (click them), per language. The bar does not scroll away: it stays at the top.",
+  "Hoogte van de topbalk": "Top bar height",
+  "Iconen en kleuren": "Icons and colors",
+  "Topbalk: breedte": "Top bar: width",
+  "Topbalk: hoogte": "Top bar: height"
 }

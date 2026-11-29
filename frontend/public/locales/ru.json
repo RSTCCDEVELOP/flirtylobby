@@ -9920,5 +9920,11 @@
   "Streepjes tussen de teksten": "Разделители между текстами",
   "Tekst toevoegen": "Добавить текст",
   "Top block": "Top block",
-  "Top block tonen": "Показывать top block"
+  "Top block tonen": "Показывать top block",
+  "Breedte van de topbalk": "Ширина верхней панели",
+  "Een balk boven de header met maximaal drie korte teksten, bijvoorbeeld gratis verzending of de bedenktijd. De teksten pas je aan op de pagina zelf (klik erop), per taal. De balk scrolt niet weg: hij blijft bovenaan staan.": "Панель над шапкой сайта с максимум тремя короткими текстами, например бесплатная доставка или срок на раздумье. Тексты можно изменить прямо на странице (нажмите на них), отдельно для каждого языка. Панель не прокручивается: она всегда остаётся вверху.",
+  "Hoogte van de topbalk": "Высота верхней панели",
+  "Iconen en kleuren": "Значки и цвета",
+  "Topbalk: breedte": "Верхняя панель: ширина",
+  "Topbalk: hoogte": "Верхняя панель: высота"
 }
