@@ -10,6 +10,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { api, errorText } from "../../../lib/api";
+import { confirmDialog } from "../../../lib/dialog";
 import { tx } from "../../../lib/t";
 import AiCreditPopup from "../../../components/AiCreditPopup";
 import { money, num, short } from "../../../components/AiCharts";
@@ -28,7 +29,18 @@ export default function MyAi() {
   useEffect(() => { load(); }, [load]);
   useEffect(() => { // back from Stripe: ask whether it is paid; the credit is added at once
     if (!(paid && ref)) return;
-    api("/ai/me/topup/confirm/", { method: "POST", body: { ref } }).then((r) => { if (r.status === "paid") { setMsg({ ok: true, text: tx("Bedankt! Je tegoed is bijgeschreven.") }); load(); } }).catch(() => {});
+    api("/ai/me/topup/confirm/", { method: "POST", body: { ref } }).then(async (r) => {
+      if (r.status !== "paid") return;
+      setMsg({ ok: true, text: tx("Bedankt! Je tegoed is bijgeschreven.") }); load();
+      // an invoice: asked once, and only when a company is linked to this user (the invoice is made on the main server, on the name of the company)
+      try {
+        const q = await api(`/ai/me/topup/invoice/?ref=${encodeURIComponent(ref)}`);
+        if (q.ask && (await confirmDialog(tx("Wil je een rekening voor dit bedrag ({0}) op naam van {1}?", money(q.amount, "EUR"), q.company), { okLabel: tx("Ja, rekening maken"), cancelLabel: tx("Nee, niet nodig") }))) {
+          const inv = await api("/ai/me/topup/invoice/", { method: "POST", body: { ref } });
+          setMsg({ ok: true, text: inv.number ? tx("De rekening {0} is gemaakt. Je vindt hem bij Facturen.", inv.number) : tx("De rekening wordt gemaakt en staat straks bij Facturen.") });
+        }
+      } catch { /* no invoice: the credit is there */ }
+    }).catch(() => {});
   }, [paid, ref, load]);
   useEffect(() => { if (paid) { setMsg({ ok: true, text: tx("Bedankt! Zodra de betaling binnen is, staat het tegoed hieronder.") }); const t = setTimeout(load, 2500); return () => clearTimeout(t); } return undefined; }, [paid, load]);
   useEffect(() => { if (d && wantBuy) setBuy(true); }, [!!d, wantBuy]); // eslint-disable-line react-hooks/exhaustive-deps

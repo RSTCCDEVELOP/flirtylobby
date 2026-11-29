@@ -11,6 +11,8 @@ import { useEffect, useMemo, useState } from "react";
 import { api, errorText } from "../../../lib/api";
 import { tx } from "../../../lib/t";
 import { money } from "../../../components/AiCharts";
+import Tabs from "../../../components/Tabs";
+import EarningsView from "../../../components/EarningsView";
 
 // The invoices of the easy2edit server (the master): a customer sees his own, a reseller those of the websites he sells, a superadmin+ all of them (and records that one is paid).
 const STATUS = { open: "Open", paid: "Betaald", void: "Vervallen" };
@@ -22,7 +24,9 @@ export default function InvoicesPage() {
   const [open, setOpen] = useState(null);  // the invoice that is shown
   const [q, setQ] = useState("");
   const [st, setSt] = useState("");
-  useEffect(() => { api("/invoices/").then(setD).catch((e) => setErr(errorText(e))); }, []);
+  const [tab, setTab] = useState("invoices");
+  const [earn, setEarn] = useState(null);  // the costs and earnings: only on the main server, for a reseller (his own) and a superadmin+ (all)
+  useEffect(() => { api("/invoices/").then(setD).catch((e) => setErr(errorText(e))); api("/earnings/").then(setEarn).catch(() => {}); }, []);
   const rows = useMemo(() => (d?.invoices || []).filter((i) => (!st || i.status === st) && `${i.number} ${i.bill_name} ${i.site} ${i.reseller}`.toLowerCase().includes(q.trim().toLowerCase())), [d, q, st]);
   const show = async (i) => { setErr(""); try { setOpen(await api(`/invoices/${i.id}/`)); } catch (e) { setErr(errorText(e)); } };
   const paid = async (on) => {
@@ -36,6 +40,9 @@ export default function InvoicesPage() {
       <h1 style={{ margin: 0 }}>{tx("Facturen")}</h1>
       <p className="muted" style={{ margin: 0 }}>{d.role === "superadmin" ? tx("Alle facturen van easy2edit.") : d.role === "reseller" ? tx("De facturen van de websites van jouw klanten.") : tx("Jouw facturen van easy2edit: AI-tegoed, licentie, hosting en meer.")}</p>
       {err && <div className="alert">{err}</div>}
+      {earn && <Tabs value={tab} onChange={setTab} tabs={[["invoices", "Facturen"], ["earnings", "Verdiensten"]]} />}
+      {earn && tab === "earnings" && <EarningsView data={earn} />}
+      {tab === "invoices" && <>
       <div className="wl-top">
         <div className="lg-search" style={{ flex: "1 1 260px", maxWidth: 420 }}><input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Zoek een factuur…")} aria-label={tx("Zoeken")} /></div>
         <div className="lg-seg" role="group" aria-label={tx("Status")}>
@@ -82,6 +89,7 @@ export default function InvoicesPage() {
           </div>
         </div>
       )}
+      </>}
     </div>
   );
 }

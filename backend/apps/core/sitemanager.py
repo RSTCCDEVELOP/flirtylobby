@@ -321,6 +321,9 @@ def report(event="login", role=""):
             if event == "login":
                 site.last_login_at, site.last_login_role, site.login_count = timezone.now(), data["role"], site.login_count + 1
             site.save()
+            from . import ledger
+
+            ledger.push()  # (the main server keeps its own use and licence price directly)
         else:
             api = global_settings.get()["api_url"]
             key = st.get("token") or ""
@@ -342,6 +345,9 @@ def report(event="login", role=""):
                 from . import siteowners
 
                 siteowners.push()  # the owner and the company of this website on this server (once; a website that was not approved yet tries again at the next login)
+                from . import ledger
+
+                ledger.push()  # what this website used and what its licence costs: the costs, earnings and invoices are made on the main server
         _save(last_ok_at=timezone.now().isoformat(timespec="seconds"), last_error="", last_event=event)
         _released()
         return {"ok": True, "error": ""}

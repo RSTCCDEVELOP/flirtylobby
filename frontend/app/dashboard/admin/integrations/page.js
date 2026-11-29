@@ -247,13 +247,26 @@ export default function Integrations() {
     }
   }
 
+  async function setupStripeWebhook() {
+    setModal((m) => ({ ...m, webhookBusy: true, error: "", notice: "" }));
+    try {
+      const r = await api("/system/license/stripe/", { method: "POST", body: { setup_webhook: true } });
+      await load();
+      setModal((m) => ({ ...m, webhookBusy: false, notice: r.message, config: { ...m.config, webhook_secret: "••••" } }));
+    } catch (err) { setModal((m) => ({ ...m, webhookBusy: false, error: errorText(err) })); }
+  }
+
+  const isAi = ["anthropic", "openai", "gemini"].includes(modal?.provider);
+  const loadAi = () => { if (isAi && modal?.id && !modal.ai) calcTokens(); };
+
   // Kosten (superadmin+): the purchase price per request in euros -> tokens, and the credit in tokens
   async function calcTokens() {
     setModal((m) => ({ ...m, calc: true, error: "", calcNote: null, calcErr: "" }));
     try {
       const r = await api(`/admin/integrations/${modal.id}/cost-tokens/`, { method: "POST", body: { lookup: true, in_eur: modal.cost_in_eur || "0", out_eur: modal.cost_out_eur || "0", margin: modal.margin_pct == null ? "" : modal.margin_pct, monthly_eur: modal.monthly_fee_eur || "0", requests_per_month: modal.requests_per_month || 0 } });
+      if (r.ai) { setModal((m) => ({ ...m, calc: false, ai: r.ai, token_value_eur: r.eur_per_million })); return; }  // an AI supplier is priced per token: what it costs the end user
       setModal((m) => ({ ...m, calc: false, cost_in_eur: r.in_eur, cost_out_eur: r.out_eur, monthly_fee_eur: r.monthly_eur, fee_per_request_eur: r.fee_per_request, requests_basis: { value: r.requests_per_month, source: r.requests_source, counted: r.requests_counted }, cost_in_tokens: r.in_tokens ?? 0, cost_out_tokens: r.out_tokens ?? 0, sell: r.sell, margin_default: modal.margin_pct == null ? r.margin : modal.margin_default, token_value_eur: r.eur_per_million,
-        calcNote: r.note ? { note: r.note, source: r.source } : null, calcErr: r.lookup_error || "" }));
+        calcNote: r.note ? { note: r.note, source: r.source, estimated: !!r.estimated } : null, calcErr: r.lookup_error || "" }));
     } catch (err) { setModal((m) => ({ ...m, calc: false, error: errorText(err) })); }
   }
 
@@ -443,7 +456,7 @@ export default function Integrations() {
         <div className="overlay" onClick={() => setModal(null)}>
           <form className="card modal form int-modal" onClick={(e) => e.stopPropagation()} onSubmit={save} onInvalidCapture={(e) => { const t = e.target.closest?.("[data-tab]")?.dataset.tab; if (tabbed && t && t !== itab) setModal((m) => ({ ...m, tab: t })); }}>
             <h2>{modal.id ? tx("Koppeling wijzigen") : tx("Nieuwe koppeling")}</h2>
-            {tabbed && <Tabs value={itab} onChange={(k) => setModal({ ...modal, tab: k })} tabs={[["general", "Algemeen", <IconSettings key="g" />], ["fields", "Instellingen", <IconKey key="k" />], ["access", "Toegang", <IconShield key="a" />], ...(user?.is_superadmin_plus ? [["cost", "Kosten", <IconCard key="c" />]] : [])]} />}
+            {tabbed && <Tabs value={itab} onChange={(k) => { setModal({ ...modal, tab: k }); if (k === "cost") setTimeout(loadAi, 0); }} tabs={[["general", "Algemeen", <IconSettings key="g" />], ["fields", "Instellingen", <IconKey key="k" />], ["access", "Toegang", <IconShield key="a" />], ...(user?.is_superadmin_plus ? [["cost", "Kosten", <IconCard key="c" />]] : [])]} />}
             <div className="int-tab" data-tab="general" style={itab !== "general" ? { display: "none" } : undefined}>
               <div className="int-head">
                 <span className="int-ico" aria-hidden="true">{(spec(modal.provider)?.label || "?").trim()[0]}</span>
@@ -471,7 +484,22 @@ export default function Integrations() {
               )}
             </div>
             <div className="form-grid int-tab" data-tab="fields" style={itab !== "fields" ? { display: "none" } : undefined}>
-              {fields.map((f) => (
+              {fields.map((f) => f.type === "multi" ? (
+                <div key={f.key} style={{ gridColumn: "1 / -1", display: "grid", gap: ".5rem" }}>
+                  <span>{f.label}</span>
+                  <div className="int-opts">
+                    {f.options.map((o) => {
+                      const cur = String(modal.config[f.key] || "").split(",").filter(Boolean);
+                      return (
+                        <label key={o.value} className="check sec-toggle int-opt" style={{ alignItems: "center" }}>
+                          <span className="switch"><input type="checkbox" checked={cur.includes(o.value)} onChange={(e) => setModal({ ...modal, config: { ...modal.config, [f.key]: (e.target.checked ? [...cur, o.value] : cur.filter((x) => x !== o.value)).join(",") } })} /><span /></span>
+                          <span>{tx(o.label)}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
                 <label key={f.key}>{f.label}
                   {f.type === "select" ? (
                     <select value={modal.config[f.key] ?? ""} onChange={(e) => setModal({ ...modal, config: { ...modal.config, [f.key]: e.target.value } })}>
@@ -507,6 +535,12 @@ export default function Integrations() {
                   )}
                 </label>
               ))}
+              {modal.provider === "stripe" && modal.id && user?.is_superadmin_plus && modal.superadmin_only && (
+                <div className="int-status" style={{ gridColumn: "1 / -1", justifyContent: "space-between", flexWrap: "wrap" }}>
+                  <span>{tx("De webhook voor de licentiebetalingen wordt via de Stripe API ingesteld: het webhook-geheim komt hier vanzelf in.")}</span>
+                  <button type="button" className="btn" disabled={modal.webhookBusy} onClick={setupStripeWebhook}>{modal.webhookBusy ? tx("Bezig…") : tx("Webhook instellen in Stripe")}</button>
+                </div>
+              )}
               <p className="int-hint" style={{ gridColumn: "1 / -1" }}>{tx("Sleutels worden versleuteld opgeslagen en nooit meer getoond. Na het opslaan druk je op Test.")}</p>
             </div>
             <div className="int-tab" data-tab="access" style={itab !== "access" ? { display: "none" } : undefined}>
@@ -528,15 +562,46 @@ export default function Integrations() {
                   <span className="switch"><input type="checkbox" checked={!!modal.cost_enabled} onChange={(e) => setModal({ ...modal, cost_enabled: e.target.checked })} /><span /></span>
                   <span>{tx("Kosten bijhouden")}<small className="muted" style={{ display: "block" }}>{tx("Uit = de requests worden niet geteld en er gaat niets van het tegoed af.")}</small></span>
                 </label>
-                <div className="int-two">
-                  <label>{tx("Inkoopprijs per request, input (€)")}<input type="number" min="0" step="0.0001" value={modal.cost_in_eur ?? ""} onChange={(e) => setModal({ ...modal, cost_in_eur: e.target.value })} /></label>
-                  <label>{tx("Inkoopprijs per request, output (€)")}<input type="number" min="0" step="0.0001" value={modal.cost_out_eur ?? ""} onChange={(e) => setModal({ ...modal, cost_out_eur: e.target.value })} /></label>
-                  <label>{tx("Input-tokens per request")}<input type="number" min="0" step="1" value={modal.cost_in_tokens ?? ""} onChange={(e) => setModal({ ...modal, cost_in_tokens: e.target.value })} /></label>
-                  <label>{tx("Output-tokens per request")}<input type="number" min="0" step="1" value={modal.cost_out_tokens ?? ""} onChange={(e) => setModal({ ...modal, cost_out_tokens: e.target.value })} /></label>
-                </div>
-                <div className="int-two">
-                  <label>{tx("Vast bedrag per maand (€)")}<input type="number" min="0" step="0.01" value={modal.monthly_fee_eur ?? ""} onChange={(e) => setModal({ ...modal, monthly_fee_eur: e.target.value })} /></label>
-                  <label>{tx("Verdelen over requests per maand (leeg = gemiddelde van het gebruik)")}<input type="number" min="0" step="1" value={modal.requests_per_month || ""} onChange={(e) => setModal({ ...modal, requests_per_month: e.target.value })} /></label>
+                {isAi ? (
+                  <div style={{ display: "grid", gap: ".6rem" }}>
+                    <div style={{ display: "flex", gap: ".7rem", alignItems: "center", flexWrap: "wrap" }}>
+                      <button type="button" className="btn" disabled={modal.calc || !modal.id} onClick={calcTokens}>{modal.calc ? tx("Bezig…") : tx("Prijzen berekenen")}</button>
+                      <small className="muted">{modal.id ? tx("Een AI-aanbieder rekent per token. De inkoopprijzen en de marges staan bij Admin → AI (prijzen); hier zie je wat het de eindgebruiker kost.") : tx("Sla de koppeling eerst op om te kunnen berekenen.")}</small>
+                    </div>
+                    {modal.ai && (
+                      <div style={{ overflowX: "auto" }}>
+                        <p className="muted" style={{ margin: "0 0 .4rem" }}>{tx("Prijs per 1 miljoen tokens")} · {modal.ai.model} · {tx("btw")} {modal.ai.vat}%{modal.ai.source === "geen" ? ` · ${tx("geen prijs bekend: stel hem in bij Admin → AI")}` : ""}</p>
+                        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: ".82rem" }}>
+                          <thead><tr style={{ borderBottom: "1px solid var(--line, rgba(0,0,0,.12))" }}>
+                            <th style={{ textAlign: "left", padding: ".3rem .4rem" }} />{[tx("Marge"), tx("Input excl. btw"), tx("Input incl. btw"), tx("Output excl. btw"), tx("Output incl. btw")].map((h) => <th key={h} style={{ textAlign: "right", padding: ".3rem .4rem", fontWeight: 600, whiteSpace: "nowrap" }}>{h}</th>)}</tr></thead>
+                          <tbody>
+                            <tr style={{ borderBottom: "1px solid var(--line, rgba(0,0,0,.07))" }}><td style={{ padding: ".35rem .4rem" }}>{tx("Inkoop")}</td><td style={{ textAlign: "right" }}>—</td><td style={{ textAlign: "right" }}>€ {modal.ai.purchase.in}</td><td /><td style={{ textAlign: "right" }}>€ {modal.ai.purchase.out}</td><td /></tr>
+                            {modal.ai.groups.map((g) => (
+                              <tr key={g.key} style={{ borderBottom: "1px solid var(--line, rgba(0,0,0,.07))" }}>
+                                <td style={{ padding: ".35rem .4rem" }}>{tx(g.label)}</td><td style={{ textAlign: "right" }}>{g.margin_in}%</td>
+                                <td style={{ textAlign: "right" }}>€ {g.ex.in}</td><td style={{ textAlign: "right", fontWeight: 600 }}>€ {g.incl.in}</td><td style={{ textAlign: "right" }}>€ {g.ex.out}</td><td style={{ textAlign: "right", fontWeight: 600 }}>€ {g.incl.out}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <>
+                <div className="int-four">
+                  <label>{tx("Inkoop input (€)")}<input type="number" min="0" step="any" value={modal.cost_in_eur ?? ""} onChange={(e) => setModal({ ...modal, cost_in_eur: e.target.value })} /></label>
+                  <label>{tx("Inkoop output (€)")}<input type="number" min="0" step="any" value={modal.cost_out_eur ?? ""} onChange={(e) => setModal({ ...modal, cost_out_eur: e.target.value })} /></label>
+                  <label>{tx("Input-tokens")}<input type="number" min="0" step="1" value={modal.cost_in_tokens ?? ""} onChange={(e) => setModal({ ...modal, cost_in_tokens: e.target.value })} /></label>
+                  <label>{tx("Output-tokens")}<input type="number" min="0" step="1" value={modal.cost_out_tokens ?? ""} onChange={(e) => setModal({ ...modal, cost_out_tokens: e.target.value })} /></label>
+                  <label>{tx("Vast per maand (€)")}<input type="number" min="0" step="any" value={modal.monthly_fee_eur ?? ""} onChange={(e) => setModal({ ...modal, monthly_fee_eur: e.target.value })} /></label>
+                  <label title={tx("Leeg = het gemiddelde van het echte gebruik")}>{tx("Requests per maand")}<input type="number" min="0" step="1" value={modal.requests_per_month || ""} placeholder={tx("gemiddelde")} onChange={(e) => setModal({ ...modal, requests_per_month: e.target.value })} /></label>
+                  <label title={tx("Leeg = de standaard marge van het systeem (Super admin → Licentie → Producent).")}>{tx("Marge (%)")}<input type="number" min="0" max="1000" step="any" value={modal.margin_pct ?? ""} placeholder={`${tx("standaard")} ${modal.margin_default ?? "35"}`} onChange={(e) => setModal({ ...modal, margin_pct: e.target.value === "" ? null : e.target.value, sell: null })} /></label>
+                  <div className="int-sell"><small className="muted">{tx("Verkoop per 1M tokens")}</small>
+                    {modal.sell && Number(modal.sell.in_per_million) + Number(modal.sell.out_per_million) > 0
+                      ? <span>{tx("in")} € {modal.sell.in_per_million} · {tx("uit")} € {modal.sell.out_per_million}</span>
+                      : <span className="muted">—</span>}
+                  </div>
                 </div>
                 <div style={{ display: "flex", gap: ".7rem", alignItems: "center", flexWrap: "wrap" }}>
                   <button type="button" className="btn" disabled={modal.calc || !modal.id} data-help={tx("Vraagt aan Claude wat de aanbieder van deze API per request rekent (de inkoopprijs, van de prijslijst op internet), zet dat in de velden, rekent het om naar input- en output-tokens en berekent de verkoopprijs per token met de marge (standaard 35%). Lukt het opvragen niet, dan worden de ingevulde prijzen omgerekend.")} onClick={calcTokens}>{modal.calc ? tx("Prijs opvragen…") : tx("AI-tokens berekenen")}</button>
@@ -547,16 +612,10 @@ export default function Integrations() {
                   return <small className="muted">{`€ ${modal.monthly_fee_eur} ${tx("per maand verdeeld over")} ${Number(b.value).toLocaleString()} ${tx("requests per maand")} (${b.source === "statistiek" ? `${tx("gemiddelde uit het gebruik")}, ${b.counted} ${tx("requests geteld")}` : b.source === "ingesteld" ? tx("door jou ingesteld") : tx("aanname: er is nog geen gebruik")}) = € ${modal.fee_per_request_eur} ${tx("per request")}`}</small>;
                 })()}
                 {modal.calcErr && <div className="alert">{modal.calcErr} {tx("De ingevulde prijzen zijn omgerekend.")}</div>}
-                {modal.calcNote && <div className="alert ok">{tx("Inkoopprijs gevonden")}: {modal.calcNote.note} {modal.calcNote.source && /^https?:\/\//.test(modal.calcNote.source) && <a href={modal.calcNote.source} target="_blank" rel="noopener noreferrer">{tx("Prijslijst")}</a>}</div>}
-                <div className="int-two">
-                  <label>{tx("Marge op de inkoopprijs (%)")}<input type="number" min="0" max="1000" step="0.5" value={modal.margin_pct ?? ""} placeholder={`${tx("standaard")}: ${modal.margin_default ?? "35"}%`} onChange={(e) => setModal({ ...modal, margin_pct: e.target.value === "" ? null : e.target.value, sell: null })} /><small className="muted">{tx("Leeg = de standaard marge van het systeem (Super admin → Licentie → Producent).")}</small></label>
-                  <div className="int-status" style={{ alignSelf: "end" }}>
-                    {modal.sell && Number(modal.sell.in_per_million) + Number(modal.sell.out_per_million) > 0
-                      ? <span>{tx("Verkoopprijs per 1 miljoen tokens")}: {tx("input")} € {modal.sell.in_per_million} · {tx("output")} € {modal.sell.out_per_million}</span>
-                      : <span className="muted">{tx("Kies AI-tokens berekenen voor de verkoopprijs per token.")}</span>}
-                  </div>
-                </div>
+                {modal.calcNote && <div className="alert ok">{modal.calcNote.estimated ? tx("Schatting van de inkoopprijs") : tx("Inkoopprijs gevonden")}: {modal.calcNote.note} {modal.calcNote.source && /^https?:\/\//.test(modal.calcNote.source) && <a href={modal.calcNote.source} target="_blank" rel="noopener noreferrer">{tx("Prijslijst")}</a>}</div>}
                 {modal.sell && <small className="muted">{tx("Verkoopprijs per request")}: {tx("input")} € {modal.sell.in_eur} · {tx("output")} € {modal.sell.out_eur} ({tx("marge")} {modal.sell.margin}%)</small>}
+                  </>
+                )}
                 <p className="int-hint">{tx("Het tegoed loopt via het centrale tokensysteem (Dashboard → AI): de tokens van elke request komen in het AI-gebruik en gaan af van het tegoed van wie de API gebruikt.")}</p>
                 <div className="int-opts">
                   <label className="check sec-toggle int-opt" data-help={tx("Zet de API uit zodra het tegoed op is, of als de aanbieder zegt dat er geen tegoed meer is.")}>

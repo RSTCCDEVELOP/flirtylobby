@@ -40,14 +40,37 @@ def lic():
     return License.objects.get_or_create(pk=1)[0]
 
 
-def config(l=None):
+EVENTS = ["checkout.session.completed", "invoice.paid", "invoice.payment_failed", "customer.subscription.deleted"]  # what the webhook of the licence listens to
+
+
+def link():
+    """The Stripe API link that serves the licence (Admin -> API keys): the one of the superadmins (the account of whoever sells the licence), else the first Stripe link that is on. None when there is none.
+    The licence has no keys of its own any more: it uses this link (its secret key, webhook secret, payment methods and bank statement description)."""
+    from apps.integrations.models import Integration
+
+    qs = Integration._base_manager.filter(provider="stripe", enabled=True)
+    obj = qs.filter(superadmin_only=True).order_by("id").first() or qs.order_by("id").first()
+    return obj if obj and (obj.config or {}).get("secret_key") else None
+
+
+def _legacy(l=None):
     return crypto.decrypt((l or lic()).stripe_config_encrypted)
+
+
+def config(l=None):
+    """The settings of the licence payments: from the Stripe API link; the old own settings of the licence only count when there is no link (and for a webhook secret that the link does not have yet)."""
+    obj = link()
+    if not obj:
+        return _legacy(l)
+    c = obj.config or {}
+    return {"enabled": True, "secret_key": c.get("secret_key", ""), "webhook_secret": c.get("webhook_secret") or _legacy(l).get("webhook_secret", ""),
+            "payment_methods": [m for m in str(c.get("payment_methods") or "").split(",") if m in dict(METHODS)], "descriptor": str(c.get("descriptor") or "")[:22], "from_link": True}
 
 
 def save_config(patch, l=None):
     """Update the settings; a secret that is left empty keeps its old value."""
     l = l or lic()
-    cur = config(l)
+    cur = _legacy(l)
     for k in ("secret_key", "webhook_secret"):
         v = str(patch.get(k) or "").strip()
         if v:
@@ -72,11 +95,48 @@ def save_config(patch, l=None):
 
 
 def public(l=None):
-    """What the screen may see: never the keys themselves."""
+    """What the screen may see: never the keys themselves. With a Stripe API link: which link, and what it has (the licence has no keys of its own)."""
     c = config(l)
     key = c.get("secret_key", "")
+    obj = link()
+    base = {"from_link": bool(obj), "link": {"id": obj.pk, "name": obj.name, "slug": obj.slug, "last_test_ok": obj.last_test_ok, "last_test_message": obj.last_test_message or ""} if obj else None}
+    return {**base, **_public(c, key)}
+
+
+def _public(c, key):
     return {"enabled": bool(c.get("enabled")), "has_secret_key": bool(key), "secret_key_hint": f"…{key[-4:]}" if key else "", "mode": "test" if key.startswith(("sk_test", "rk_test")) else "live" if key else "",
             "has_webhook_secret": bool(c.get("webhook_secret")), "payment_methods": c.get("payment_methods") or [], "descriptor": c.get("descriptor", ""), "methods": [{"key": k, "label": v} for k, v in METHODS]}
+
+
+def setup_webhook(url, obj=None):
+    """Set up the webhook in Stripe through the API: an endpoint of ours (the same address) is removed first, then a new one is made with the events of the licence; the secret that Stripe gives
+    (it only gives it when it is made) is kept in the Stripe API link. Needs a key that may write Webhook Endpoints. -> {"id", "url", "events"}. Raises StripeError."""
+    from urllib.parse import urlparse
+
+    obj = obj or link()
+    if not obj:
+        raise StripeError("Er is geen Stripe-koppeling die aan staat (Admin → API keys).")
+    host = (urlparse(url).hostname or "").lower()
+    if urlparse(url).scheme != "https" or host in ("localhost", "") or host.startswith(("127.", "192.168.", "10.")) or host.endswith(".local"):
+        raise StripeError("Stripe kan alleen een openbaar https-adres bereiken. Zet de backend-URL van deze website goed (Admin → Systeem) en probeer het op de echte website opnieuw.")
+    key = (obj.config or {}).get("secret_key")
+    try:
+        for e in call("GET", "webhook_endpoints", {"limit": 100}, key=key).get("data", []):
+            if e.get("url") == url:
+                call("DELETE", f"webhook_endpoints/{e['id']}", key=key)
+        made = call("POST", "webhook_endpoints", {"url": url, "enabled_events": EVENTS, "description": "easy2edit licence payments"}, key=key)
+    except StripeError as e:
+        if "permission" in str(e).lower() or "403" in str(e):
+            raise StripeError("De Stripe-sleutel mag geen webhooks maken. Geef de beperkte sleutel het recht 'Webhook Endpoints' (schrijven) of gebruik een geheime sleutel (sk_…).") from e
+        raise
+    secret = made.get("secret") or ""
+    if not secret.startswith("whsec_"):
+        raise StripeError("Stripe gaf geen webhook-geheim terug.")
+    cfg = dict(obj.config or {})
+    cfg["webhook_secret"] = secret
+    obj.config = cfg
+    obj.save(update_fields=["config_encrypted"])
+    return {"id": made.get("id", ""), "url": url, "events": EVENTS}
 
 
 def active(l=None):

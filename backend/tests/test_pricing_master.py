@@ -77,51 +77,6 @@ def test_the_master_itself_keeps_its_own_prices(db, own_prices, monkeypatch):
     assert pricing.master_prices() is None
 
 
-def test_only_a_superadmin_plus_sees_the_end_user_tab_and_the_master_tab(db, plus):
-    sa = User.objects.create(username="sa", email="sa@x.nl", is_staff=True)
-    c = APIClient()
-    c.force_authenticate(sa)
-    assert c.get("/api/system/pricing/enduser/").status_code == 403 and c.get("/api/system/pricing/master/").status_code == 403
-    r = plus.get("/api/system/pricing/enduser/")
-    assert r.status_code == 200 and r.json()["periods"] == ["week", "month", "quarter", "year"]
-
-
-def test_the_end_user_costs_and_what_the_reseller_and_the_product_earn(db, plus, own_prices):
-    from datetime import timedelta
-
-    from django.utils import timezone
-
-    from apps.core.models import License
-    from apps.integrations.models import AiUsage
-
-    License.objects.update_or_create(pk=1, defaults={"number": "123-456", "client": "Bakker"})
-    d = plus.get("/api/system/pricing/enduser/").json()
-    cost = {c["key"]: c["values"] for c in d["costs"]}
-    vat = Decimal(str(d["vat_rate"])) / 100
-    month = Decimal(cost["fixed"]["month"])
-    assert month > 0 and Decimal(cost["fixed"]["quarter"]) <= month * 3 and Decimal(cost["fixed"]["year"]) <= month * 12  # a longer period is cheaper
-    assert abs(Decimal(cost["fixed"]["week"]) - month * 12 / 52) < Decimal("0.02")
-    res = {c["key"]: c["values"] for c in d["reseller"]}
-    prod = {c["key"]: c["values"] for c in d["product"]}
-    ex = month / (1 + vat)
-    assert abs(Decimal(res["fixed"]["month"]) + Decimal(prod["fixed"]["month"]) - ex) < Decimal("0.05")  # software + hosting profit: together not more than the price ex VAT
-    assert Decimal(prod["fixed"]["month"]) > 0
-    # usage: 10 euro of tokens charged (ex VAT), bought for 6 euro: margin 4, split by the producer margins (35% total, 0% reseller: all for the product)
-    AiUsage.objects.create(provider="anthropic", model="sonnet", cost=Decimal("6"), rate=Decimal("1"), charged=Decimal("10"), tokens_in=1000, ok=True)
-    AiUsage.objects.create(provider="api", model="kvk", cost=Decimal("0"), rate=Decimal("1"), charged=Decimal("1"), tokens_in=10, ok=True)
-    old = AiUsage.objects.create(provider="anthropic", model="sonnet", cost=Decimal("1"), rate=Decimal("1"), charged=Decimal("100"), tokens_in=1, ok=True)
-    AiUsage.objects.filter(pk=old.pk).update(created_at=timezone.now() - timedelta(days=100))  # (not in a week, a month or a quarter; wel in the year)
-    d = plus.get("/api/system/pricing/enduser/").json()
-    cost = {c["key"]: c["values"] for c in d["costs"]}
-    prod = {c["key"]: c["values"] for c in d["product"]}
-    res = {c["key"]: c["values"] for c in d["reseller"]}
-    assert Decimal(cost["ai"]["week"]) == (Decimal("10") * (1 + vat)).quantize(Decimal("0.01")) and Decimal(cost["ai"]["year"]) > Decimal(cost["ai"]["quarter"])
-    assert Decimal(cost["api"]["month"]) == (Decimal("1") * (1 + vat)).quantize(Decimal("0.01"))
-    assert Decimal(prod["ai"]["week"]) == Decimal("4.00") and Decimal(res["ai"]["week"]) == Decimal("0.00")  # reseller margin 0: the product has the whole margin
-    assert Decimal(prod["api"]["week"]) == Decimal("1.00")
-    assert Decimal(cost["total"]["week"]) == sum(Decimal(cost[k]["week"]) for k in ("fixed", "ai", "api"))
-
-
 def test_the_master_endpoint_gives_the_prices_to_approved_websites_only(db, monkeypatch):
     from apps.core import sitemanager_views
 
@@ -131,3 +86,19 @@ def test_the_master_endpoint_gives_the_prices_to_approved_websites_only(db, monk
     monkeypatch.setattr(sitemanager_views, "_approved", lambda request: (object(), None))
     r = c.get("/api/easy2edit/pricing/")
     assert r.status_code == 200 and r.json()["pricing"]["base_price"]
+
+
+def test_the_reseller_can_be_changed_with_a_list_from_the_master_and_prices_come_with_the_vat_rate(db, plus, monkeypatch):
+    from apps.core import resellers
+
+    monkeypatch.setattr(resellers, "public_list", lambda q="": [{"id": 3, "name": "Bakker Online", "email": "info@bakker.nl", "website": "https://bakker.nl", "city": "Utrecht", "country": "Nederland", "info": "<p>Websites</p>"}, {"id": 4, "name": ""}])
+    r = plus.get("/api/system/license/resellers/?q=bak").json()
+    assert r["resellers"] == [{"id": 3, "name": "Bakker Online", "email": "info@bakker.nl", "website": "https://bakker.nl", "phone": "", "city": "Utrecht", "country": "Nederland", "info": "Websites"}]
+    sa = User.objects.create(username="sa3", email="sa3@x.nl", is_staff=True)
+    c = APIClient()
+    c.force_authenticate(sa)
+    assert c.get("/api/system/license/resellers/").status_code == 403
+    chosen = r["resellers"][0]
+    x = plus.put("/api/system/license/", {"reseller_name": chosen["name"], "reseller_email": chosen["email"], "reseller_url": chosen["website"]}, format="json")
+    assert x.status_code == 200 and plus.get("/api/system/license/").json()["reseller"] == {"name": "Bakker Online", "email": "info@bakker.nl", "url": "https://bakker.nl"}
+    assert plus.get("/api/system/license/").json()["vat_rate"] == float(pricing.load()["vat_rate"]) and plus.get("/api/system/license/prices/").json()["vat_rate"] == float(pricing.load()["vat_rate"])

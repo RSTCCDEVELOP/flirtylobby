@@ -287,6 +287,19 @@ def default_links(request):
     return Response({"links": out})
 
 
+@api_view(["POST"])
+@authentication_classes([])
+@permission_classes([AllowAny])
+def usage_report(request):
+    """A website tells the main server what it used (tokens of the AI and the APIs per day) and what its licence costs: the costs, the earnings and the invoices are worked out here."""
+    site, refusal = _approved(request)
+    if refusal:
+        return refusal
+    from . import ledger
+
+    return Response({"stored": ledger.store(site, request.data if isinstance(request.data, dict) else {})})
+
+
 @api_view(["GET"])
 @authentication_classes([])
 @permission_classes([AllowAny])

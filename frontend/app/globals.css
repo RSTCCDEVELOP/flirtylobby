@@ -5387,3 +5387,9 @@ label:has(> .switch):has(small) > .switch, label:has(> .switch):has(.muted) > .s
 .int-foot > .btn:first-child { margin-right: auto; }
 .int-modal .modal-tabs, .int-modal [role="tablist"] { margin: 0; }
 @media (max-width: 640px) { .int-two, .int-roles { grid-template-columns: 1fr; } }
+
+.int-four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem .7rem; align-items: end; }
+.int-four > label { display: flex; flex-direction: column; gap: .25rem; margin: 0; min-width: 0; font-size: .78rem; }
+.int-four input { width: 100%; padding: .4rem .5rem; font-size: .85rem; }
+.int-sell { display: flex; flex-direction: column; gap: .25rem; justify-content: flex-end; padding: .45rem .6rem; border-radius: 10px; background: color-mix(in srgb, var(--blue) 8%, var(--card)); font-size: .8rem; min-height: 2.2rem; }
+@media (max-width: 760px) { .int-four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

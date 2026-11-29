@@ -122,6 +122,8 @@ class IntegrationViewSet(viewsets.ModelViewSet):
             return Response({"detail": "Alleen voor een superadmin+."}, status=403)
         obj = self.get_object()
         d = request.data
+        if obj.provider in apicost.AI_PROVIDERS:  # an AI supplier is priced per token: show what that costs the end user (the price table and the margins of Admin -> AI)
+            return Response({"ai": apicost.ai_prices(obj), "eur_per_million": str(apicost.eur_per_million())})
         try:
             ein, eout = Decimal(str(d.get("in_eur") or 0)), Decimal(str(d.get("out_eur") or 0))
             margin = Decimal(str(d.get("margin"))) if d.get("margin") not in (None, "") else apicost.effective_margin(obj)
@@ -142,6 +144,12 @@ class IntegrationViewSet(viewsets.ModelViewSet):
         # a fixed amount per month is spread over the requests of a month: the average of the real use (statistics), or what was set, or an assumption
         avg = apicost.monthly_requests(obj, reqs)
         fee = apicost.fee_per_request(monthly, avg["value"])
+        label = providers.PROVIDERS.get(obj.provider, {}).get("label", obj.provider)
+        if obj.provider not in apicost.AI_PROVIDERS:  # (an AI supplier is priced per token in Admin -> AI)
+            ein, eout, monthly, est_note, estimated = apicost.ensure_cost(obj.provider, label, ein, eout, monthly, avg["value"])
+            if estimated:  # a cost is never 0: an estimate was made and filled in
+                out.update({"estimated": True, "note": est_note, "source": out.get("source", "")})
+                fee = apicost.fee_per_request(monthly, avg["value"])
         total_in = ein + fee  # the price of a request with its share of the fixed amount
         try:
             tin, tout = apicost.tokens_for(total_in), apicost.tokens_for(eout)

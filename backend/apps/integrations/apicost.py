@@ -17,6 +17,7 @@ logger = logging.getLogger(__name__)
 WRITE = ("POST", "PUT", "PATCH", "DELETE")
 DEFAULT_MARGIN = 35  # when the system has no margin set (Super admin -> License -> Producent: pricing.json "producer")
 FALLBACK_REQUESTS = 1000  # a fixed monthly amount is spread over this many requests when there is no use to take the average of
+FLOOR_EUR = Decimal("0.001")  # a request never costs 0: when no price is known this is the least that is taken (an estimate)
 AI_PROVIDERS = ("anthropic", "openai", "gemini")  # these are priced per token in Admin -> AI, not per request
 NO_CREDIT = "Geen tegoed"  # what the test of a provider says when its balance is empty (see providers.test_spryng)
 
@@ -91,7 +92,7 @@ def sell_prices(in_eur, out_eur, in_tokens, out_tokens, margin=DEFAULT_MARGIN):
             "in_per_million": per(ein, int(in_tokens or 0)), "out_per_million": per(eout, int(out_tokens or 0))}
 
 
-def lookup_price(provider, label):
+def lookup_price(provider, label, estimate=False):
     """Ask Claude (with the web search) what the supplier of this API charges per request: the purchase price in euros -> {"in_eur", "out_eur", "note", "source"}.
     in_eur is the price of the request, out_eur only what is charged separately for the answer or data that comes back (mostly 0). Raises ValueError with a readable message."""
     import json
@@ -105,7 +106,7 @@ def lookup_price(provider, label):
               "Reply with ONLY a JSON object: {\"in_eur\": number, \"out_eur\": number, \"note\": \"one short sentence in Dutch about what the price is for\", \"source\": \"url of the price list\"}. "
               "in_eur = the price of one request (0 when requests are free). out_eur = only what is charged separately for the answer or the data that comes back (almost always 0). monthly_eur = a fixed amount per month that the supplier charges for the connection or the subscription, independent of the number of requests (0 if none). If the supplier has tiers, take the standard price of one request at normal use; "
               "if the price is in another currency, convert it to EUR approximately; if there is no price per request but a bundle, divide it by the number of requests in the bundle. "
-              "If you cannot find a price, use null for in_eur.")
+              "If you cannot find a price, use null for in_eur. " + ("A request must never cost 0: if the supplier charges nothing per request or the price is unknown, ESTIMATE yourself what one request really costs us (a comparable API, the fixed monthly amount divided by a realistic number of requests, plus handling and infrastructure) and fill that in; say in the note that it is an estimate." if estimate else ""))
     out = ai.claude("You research prices of web APIs. Reply with ONLY a JSON object, no other text.", prompt, max_tokens=800, timeout=120, web=True)
     m = re.search(r"\{.*\}", out, re.S)
     try:
@@ -120,9 +121,53 @@ def lookup_price(provider, label):
         monthly = Decimal(str(d.get("monthly_eur") or 0))
     except ArithmeticError:
         monthly = Decimal(0)
+    if estimate and ein + eout <= 0 and monthly <= 0:
+        raise ValueError("Claude gaf geen schatting.")
     if ein < 0 or eout < 0 or ein > 5 or eout > 5 or monthly < 0 or monthly > 10000:
         raise ValueError("Claude gaf een prijs die niet klopt. Vul de inkoopprijs zelf in.")
-    return {"in_eur": ein.quantize(Decimal("0.000001")), "out_eur": eout.quantize(Decimal("0.000001")), "monthly_eur": monthly.quantize(Decimal("0.01")), "note": str(d.get("note") or "")[:300], "source": str(d.get("source") or "")[:300]}
+    return {"in_eur": ein.quantize(Decimal("0.000001")), "out_eur": eout.quantize(Decimal("0.000001")), "monthly_eur": monthly.quantize(Decimal("0.01")), "note": str(d.get("note") or "")[:300], "source": str(d.get("source") or "")[:300], "estimated": bool(estimate or d.get("estimated"))}
+
+
+def ensure_cost(provider, label, ein, eout, monthly, requests):
+    """Costs are never 0: when the price of a request (with its share of the fixed monthly amount) comes out at 0, Claude is asked to estimate it, and when that fails the least that is taken (FLOOR_EUR).
+    -> (ein, eout, monthly, note, estimated). The note says what was done (empty when the price was good as it is)."""
+    fee = fee_per_request(monthly, requests)
+    if Decimal(ein) + Decimal(eout) + fee > 0:
+        return ein, eout, monthly, "", False
+    try:
+        est = lookup_price(provider, label, estimate=True)
+        if est["in_eur"] + est["out_eur"] + fee_per_request(est["monthly_eur"], requests) > 0:
+            return est["in_eur"], est["out_eur"], est["monthly_eur"], est["note"] or "Schatting van Claude.", True
+    except ValueError:
+        pass
+    return FLOOR_EUR, Decimal(eout), monthly, "Er is geen prijs gevonden en er kon geen schatting gemaakt worden: het minimum van € 0,001 per request is ingevuld. Pas het aan als je de echte kosten weet.", True
+
+
+def ai_prices(obj):
+    """What an AI supplier costs the end user: the purchase price per 1 million tokens (input and output, from the price table of Admin -> AI, in euros) and the selling price per group (user, admin,
+    superadmin: the margins of Admin -> AI), ex and incl. VAT. A link of its own can have another margin (margin_pct). -> {model, source, vat, purchase: {in, out}, groups: [{key, margin_in, margin_out, ex: {in, out}, incl: {in, out}}]}"""
+    from . import aiusage
+    from .models import AiSettings
+
+    st = AiSettings.load()
+    model = str((obj.config or {}).get("model") or {"anthropic": "claude-sonnet-5-5", "openai": "gpt-4o", "gemini": "gemini-2.5-flash"}.get(obj.provider, ""))
+    pin, pout, source = aiusage.price_of(st, obj.provider, model)
+    rate = Decimal(str(st.rate or 1)) if st.cost_currency != st.currency else Decimal(1)
+    try:
+        from apps.core import pricing
+
+        vat = Decimal(str(pricing.load()["vat_rate"]))
+    except Exception:  # noqa: BLE001
+        vat = Decimal(21)
+    buy_in, buy_out = Decimal(str(pin)) * rate, Decimal(str(pout)) * rate
+    groups = []
+    for key, label in (("user", "Gebruiker"), ("admin", "Admin"), ("super", "Superadmin")):
+        mi, mo = aiusage.margins_of(st, key)
+        mi, mo = (Decimal(str(obj.margin_pct)), Decimal(str(obj.margin_pct))) if obj.margin_pct is not None else (Decimal(str(mi)), Decimal(str(mo)))
+        ex_in, ex_out = buy_in * (1 + mi / 100), buy_out * (1 + mo / 100)
+        f = lambda v: str(v.quantize(Decimal("0.0001")))  # noqa: E731
+        groups.append({"key": key, "label": label, "margin_in": str(mi), "margin_out": str(mo), "ex": {"in": f(ex_in), "out": f(ex_out)}, "incl": {"in": f(ex_in * (1 + vat / 100)), "out": f(ex_out * (1 + vat / 100))}})
+    return {"model": model, "source": source, "vat": str(vat), "purchase": {"in": str(buy_in.quantize(Decimal("0.0001"))), "out": str(buy_out.quantize(Decimal("0.0001")))}, "groups": groups}
 
 
 def track(provider, method="GET", ok=True):

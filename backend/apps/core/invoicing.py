@@ -41,12 +41,12 @@ def vat_rate():
 
 
 # ── website side ──
-def charge(ref, kind, description, amount_incl, payer=None):
+def charge(ref, kind, description, amount_incl, payer=None, paid=False):
     """Put a charge in the outbox and try to send it. payer = {kind: company|person, name, vat, email, address, is_own}. Returns the outbox row; never raises."""
     try:
         row, new = ChargeOutbox.objects.get_or_create(ref=str(ref)[:80], defaults={"payload": {
             "ref": str(ref)[:80], "kind": kind if kind in KINDS else "other", "description": str(description)[:200], "amount_incl": str(Decimal(str(amount_incl)).quantize(Decimal("0.01"))),
-            "vat_rate": str(vat_rate()), "payer": payer or {}}})
+            "vat_rate": str(vat_rate()), "payer": payer or {}, **({"paid": True} if paid else {})}})
         if new:
             send_pending()
         return row
@@ -131,14 +131,15 @@ def add_charge(site, data):
     if p.get("user_email"):
         person = User.objects.filter(email__iexact=str(p["user_email"])[:200]).first()
     person = person or owner
-    entity = company if (bill_kind == "company" and (p.get("is_own") or (company and company.name.lower() == name.lower()))) else None
+    entity = company if (bill_kind == "company" and (p.get("is_own") or (company and name.lower() in {company.name.lower(), (company.legal_name or "").lower()}))) else None
     period = timezone.now().strftime("%Y-%m")
-    key = dict(site=site, bill_kind=bill_kind, bill_name=name, period=period, status="open")
-    inv = Invoice.objects.filter(**key).order_by("-id").first()
+    paid = bool(data.get("paid"))  # a charge that is paid already (a top-up of the AI credit the user asked an invoice for) gets an invoice of its own, marked paid
+    key = dict(site=site, bill_kind=bill_kind, bill_name=name, period=period, status="paid" if paid else "open")
+    inv = None if paid else Invoice.objects.filter(**key).order_by("-id").first()
     if not inv:
         now = timezone.now()
         inv = Invoice.objects.create(number=_number(now), reseller=site.reseller if site else None, entity=entity, person=person, bill_email=str(p.get("email") or "")[:160], bill_vat=str(p.get("vat") or "")[:40],
-                                     bill_address=p.get("address") if isinstance(p.get("address"), dict) else {}, due_at=(now + timedelta(days=DUE_DAYS)).date(), **key)
+                                     bill_address=p.get("address") if isinstance(p.get("address"), dict) else {}, due_at=(now + timedelta(days=DUE_DAYS)).date(), **({**key, "paid_at": now} if paid else key))
     InvoiceLine.objects.create(invoice=inv, kind=kind, description=str(data.get("description") or "")[:200], amount_incl=amount, vat_rate=vr, ref=ref)
     return inv.number
 

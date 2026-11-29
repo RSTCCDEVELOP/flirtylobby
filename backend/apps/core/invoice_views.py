@@ -48,6 +48,18 @@ def invoice_list(request):
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
+def earnings(request):
+    """Costs and earnings per week, month, quarter and year: only on the main server (superadmin+ all, a reseller his own websites). ?reseller=<id> narrows it for a superadmin+."""
+    from . import ledger
+
+    r = ledger.earnings(request.user, request.query_params.get("reseller") or None)
+    if r is None:
+        return Response({"detail": "Niet beschikbaar."}, status=status.HTTP_404_NOT_FOUND)
+    return Response(r)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
 def invoice_detail(request, pk):
     inv = invoicing.visible_to(request.user).filter(pk=pk).first()
     if not inv:

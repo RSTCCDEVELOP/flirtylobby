@@ -733,6 +733,40 @@ def topup_confirm(request):
     return Response({"status": t.status, "amount": F(t.amount)})
 
 
+def _topup_company(user, t):
+    """The company a paid top-up can be invoiced to: the one that paid (on account), else a company that is linked to the user (not the website's own when there is another). None when there is none."""
+    from apps.core.models import Entity
+
+    e = Entity.objects.filter(pk=t.payer_entity).first() if t.payer_entity else None
+    return e or user.entities.order_by("is_own", "name").first()
+
+
+@api_view(["GET", "POST"])
+@permission_classes([IsAuthenticated])
+def topup_invoice(request):
+    """After a top-up was paid: does the user want an invoice? It is only asked when a company is linked to the user. GET ?ref= -> {ask, company, number, amount}; POST {ref} makes the invoice on the main server
+    (it is made out to the company, and it is marked paid)."""
+    from apps.core import invoicing
+    from apps.core.models import ChargeOutbox
+
+    ref = str(request.query_params.get("ref") or request.data.get("ref") or "")
+    t = AiTopup.objects.filter(user=request.user, payment_ref=ref).first()
+    if not t or t.status != "paid":
+        return Response({"ask": False})
+    company = _topup_company(request.user, t)
+    charge_ref = f"topup-{t.payment_ref}"
+    done = ChargeOutbox.objects.filter(ref=charge_ref).first()
+    info = {"company": (company.legal_name or company.name) if company else "", "amount": F(t.amount), "number": done.number if done else ""}
+    if request.method == "GET":
+        return Response({"ask": bool(company) and not done, **info})
+    if not company:
+        return Response({"detail": "Er is geen bedrijf gekoppeld aan jouw account."}, status=status.HTTP_400_BAD_REQUEST)
+    if not done:
+        invoicing.charge(charge_ref, "ai", f"AI-tegoed {t.currency} {t.amount}", t.amount, invoicing.payer_from(request.user, company), paid=True)
+        done = ChargeOutbox.objects.filter(ref=charge_ref).first()
+    return Response({**info, "number": done.number if done else "", "queued": bool(done and not done.sent), "ask": False})
+
+
 @api_view(["GET", "POST"])
 @permission_classes([IsAdminUser])
 def credit(request):

@@ -36,6 +36,16 @@ def _never_write_the_real_defaults(monkeypatch, tmp_path):
 
 
 @pytest.fixture(autouse=True)
+def _no_background_threads_that_talk_to_the_master(monkeypatch):
+    """The threads that tell the master site about this website (the owner, the login) are not started in a test: they used to run on while the next test wrote the same table ("database table is locked").
+    A test that needs them patches or calls the function itself."""
+    from apps.core import siteowners, sitemanager
+
+    monkeypatch.setattr(siteowners, "push_async", lambda fresh=False, force=False: None)
+    monkeypatch.setattr(sitemanager, "report_async", lambda event="login", role="": None)
+
+
+@pytest.fixture(autouse=True)
 def _forget_the_licence_cache():
     """The licence is kept in memory for a few seconds: a test that makes an expired licence must not leave the next test in maintenance mode."""
     from apps.core import system

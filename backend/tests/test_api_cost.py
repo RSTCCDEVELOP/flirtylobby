@@ -198,7 +198,7 @@ def test_the_button_asks_claude_for_the_purchase_price_and_calculates_tokens_and
     p = Integration(name="Claude", slug="a", provider="anthropic", enabled=True)
     p.config = {"api_key": "k"}
     p.save()
-    assert "AI-aanbieder" in c.post(f"/api/admin/integrations/{p.pk}/cost-tokens/", {"lookup": True}, format="json").json()["lookup_error"]
+    assert "ai" in c.post(f"/api/admin/integrations/{p.pk}/cost-tokens/", {"lookup": True}, format="json").json()  # (an AI supplier shows its price per token, there is no price per request to look up)
 
 
 def test_a_superadmin_plus_is_never_stopped_by_the_ai_credit(db, monkeypatch, plus):
@@ -284,3 +284,77 @@ def test_the_margins_of_the_producer_are_set_in_the_license_screen_and_are_the_s
     assert c.post("/api/system/pricing/", {"producer": {"token_margin": 20, "reseller_margin": 30}}, format="json").status_code == 400  # the reseller part cannot be more than the whole
     r = c.post("/api/system/pricing/", {"producer": {"reseller_margin": 0}}, format="json").json()["producer"]
     assert r["product_margin"] == r["token_margin"] == 40  # reseller margin 0: the product margin is higher (the whole margin)
+
+
+def test_a_cost_is_never_zero_claude_estimates_it_and_a_minimum_is_filled_in_when_that_fails(db, plus, monkeypatch):
+    from apps.core import modules
+    from apps.integrations import ai
+
+    monkeypatch.setattr(modules, "enabled", lambda *_a, **_k: True)
+    o = link()
+    c = client(plus)
+    calls = []
+
+    def claude(system, prompt, **kw):
+        calls.append("ESTIMATE yourself" in prompt)
+        if "ESTIMATE yourself" in prompt:
+            return '{"in_eur": 0.004, "out_eur": 0, "monthly_eur": 0, "note": "Schatting: vergelijkbare API\'s rekenen rond een halve cent.", "source": ""}'
+        return '{"in_eur": 0, "out_eur": 0, "monthly_eur": 0, "note": "Gratis per request", "source": "https://x.nl"}'
+
+    monkeypatch.setattr(ai, "claude", claude)
+    r = c.post(f"/api/admin/integrations/{o.pk}/cost-tokens/", {"lookup": True}, format="json").json()
+    assert calls == [False, True] and r["estimated"] is True and Decimal(r["in_eur"]) == Decimal("0.004") and r["in_tokens"] > 0 and "Schatting" in r["note"]
+    # nothing works: the minimum
+    monkeypatch.setattr(ai, "claude", lambda *a, **k: "geen idee")
+    r = c.post(f"/api/admin/integrations/{o.pk}/cost-tokens/", {"lookup": True}, format="json").json()
+    assert r["estimated"] is True and Decimal(r["in_eur"]) == apicost.FLOOR_EUR and r["in_tokens"] > 0 and "minimum" in r["note"]
+    # typed zeros are not accepted either
+    monkeypatch.setattr(ai, "claude", lambda *a, **k: "geen idee")
+    r = c.post(f"/api/admin/integrations/{o.pk}/cost-tokens/", {"in_eur": "0", "out_eur": "0"}, format="json").json()
+    assert Decimal(r["in_eur"]) == apicost.FLOOR_EUR
+    # a good price (or a monthly amount) is left alone
+    r = c.post(f"/api/admin/integrations/{o.pk}/cost-tokens/", {"in_eur": "0.02"}, format="json").json()
+    assert Decimal(r["in_eur"]) == Decimal("0.02") and "estimated" not in r
+    r = c.post(f"/api/admin/integrations/{o.pk}/cost-tokens/", {"in_eur": "0", "monthly_eur": "6.40", "requests_per_month": 1000}, format="json").json()
+    assert Decimal(r["in_eur"]) == 0 and Decimal(r["fee_per_request"]) == Decimal("0.0064") and "estimated" not in r
+
+
+def test_saving_a_link_with_counted_costs_never_leaves_the_costs_at_zero(db, plus, monkeypatch):
+    from apps.core import modules
+
+    monkeypatch.setattr(modules, "enabled", lambda *_a, **_k: True)
+    o = link()
+    c = client(plus)
+    r = c.patch(f"/api/admin/integrations/{o.pk}/", {"cost_enabled": True}, format="json")
+    assert r.status_code == 200, r.content
+    o.refresh_from_db()
+    assert o.cost_in_eur == apicost.FLOOR_EUR and o.cost_in_tokens > 0
+    c.patch(f"/api/admin/integrations/{o.pk}/", {"cost_in_eur": "0.02", "cost_in_tokens": 0}, format="json")
+    o.refresh_from_db()
+    assert o.cost_in_eur == Decimal("0.02") and o.cost_in_tokens == apicost.tokens_for(Decimal("0.02"))  # tokens follow the euros
+    ai = Integration(name="Claude", slug="a", provider="anthropic", enabled=True)
+    ai.config = {"api_key": "k"}
+    ai.save()
+    c.patch(f"/api/admin/integrations/{ai.pk}/", {"cost_enabled": True}, format="json")
+    ai.refresh_from_db()
+    assert ai.cost_in_eur == 0  # (an AI supplier is priced per token in Admin -> AI)
+
+
+def test_an_ai_supplier_shows_what_a_million_tokens_cost_the_end_user(db, plus, monkeypatch):
+    from apps.core import modules
+
+    monkeypatch.setattr(modules, "enabled", lambda *_a, **_k: True)
+    ai = Integration(name="Claude", slug="a", provider="anthropic", enabled=True)
+    ai.config = {"api_key": "k", "model": "claude-sonnet-5-5"}
+    ai.save()
+    r = client(plus).post(f"/api/admin/integrations/{ai.pk}/cost-tokens/", {"lookup": True}, format="json").json()
+    a = r["ai"]
+    assert a["model"] == "claude-sonnet-5-5" and Decimal(a["purchase"]["in"]) > 0 and Decimal(a["purchase"]["out"]) > Decimal(a["purchase"]["in"])
+    assert [g["key"] for g in a["groups"]] == ["user", "admin", "super"] and "lookup_error" not in r
+    g = a["groups"][0]
+    vat = Decimal(a["vat"]) / 100
+    assert Decimal(g["incl"]["in"]) == (Decimal(g["ex"]["in"]) * (1 + vat)).quantize(Decimal("0.0001"), rounding="ROUND_HALF_UP") or abs(Decimal(g["incl"]["in"]) - Decimal(g["ex"]["in"]) * (1 + vat)) < Decimal("0.0002")
+    assert Decimal(g["ex"]["in"]) >= Decimal(a["purchase"]["in"])
+    Integration.objects.filter(pk=ai.pk).update(margin_pct=Decimal("50"))
+    b = client(plus).post(f"/api/admin/integrations/{ai.pk}/cost-tokens/", {}, format="json").json()["ai"]["groups"][0]
+    assert abs(Decimal(b["ex"]["in"]) - Decimal(a["purchase"]["in"]) * Decimal("1.5")) < Decimal("0.0002")  # an own margin wins

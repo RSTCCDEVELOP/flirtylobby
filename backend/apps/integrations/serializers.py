@@ -129,7 +129,30 @@ class IntegrationSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("Kies een wachtwoord van minstens 8 tekens.")
         return value
 
+    def _never_zero(self, attrs):
+        """A link whose costs are counted never costs 0 per request: when the prices are 0 the least that is taken is filled in (an estimate), and the tokens follow the euros."""
+        from . import apicost
+
+        inst = self.instance
+        get = lambda k, d=0: attrs.get(k, getattr(inst, k, d) if inst is not None else d)  # noqa: E731
+        if not get("cost_enabled", False) or not self._is_plus() or get("provider", getattr(inst, "provider", "")) in apicost.AI_PROVIDERS:
+            return
+        ein, eout, fee, monthly = (Decimal(str(get(k) or 0)) for k in ("cost_in_eur", "cost_out_eur", "fee_per_request_eur", "monthly_fee_eur"))
+        if monthly > 0 and fee == 0:
+            fee = apicost.fee_per_request(monthly, apicost.monthly_requests(inst, int(get("requests_per_month") or 0)) ["value"] if inst is not None else apicost.FALLBACK_REQUESTS)
+            attrs["fee_per_request_eur"] = fee
+        if ein + eout + fee <= 0:
+            attrs["cost_in_eur"], ein = apicost.FLOOR_EUR, apicost.FLOOR_EUR
+        try:
+            if not int(get("cost_in_tokens") or 0) and ein + fee > 0:
+                attrs["cost_in_tokens"] = apicost.tokens_for(ein + fee)
+            if not int(get("cost_out_tokens") or 0) and eout > 0:
+                attrs["cost_out_tokens"] = apicost.tokens_for(eout)
+        except ValueError:
+            pass
+
     def validate(self, attrs):
+        self._never_zero(attrs)
         inst = self.instance
         locked = attrs.get("locked", inst.locked if inst is not None else False)
         if locked and not attrs.get("lock_password") and not (inst is not None and inst.lock_password):

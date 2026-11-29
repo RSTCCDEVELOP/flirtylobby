@@ -26,6 +26,7 @@ urlpatterns = [
     path("ai/me/topup/", ai_views.topup),
     path("ai/me/topup/temporary/", ai_views.topup_temporary),
     path("ai/me/topup/confirm/", ai_views.topup_confirm),
+    path("ai/me/topup/invoice/", ai_views.topup_invoice),
     path("admin/ai/credit/", ai_views.credit),
     path("ai/tenant/", ai_views.tenant_view),
     path("admin/ai/pay-status/", ai_views.pay_status),

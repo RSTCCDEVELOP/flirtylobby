@@ -9,6 +9,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import { api, errorText } from "../lib/api";
 import { SPEED_DURATIONS, speed, useSpeed } from "../lib/speedStore";
 import { confirmDialog } from "../lib/dialog";
@@ -117,6 +118,9 @@ export function SpeedTestDock() {
         ))}
       </div>
       {S.samples.length ? <Charts samples={S.samples} /> : <p className="muted" style={{ margin: 0 }}>{tx("Druk op Starten. Elke seconde meten we hoe snel de pagina, de backend, de database en de download zijn. Met › schuif je het venster naar de rand: de test blijft meten terwijl je verder surft.")}</p>}
+      <div style={{ display: "flex", justifyContent: "center", paddingTop: ".4rem", borderTop: "1px solid var(--line, rgba(0,0,0,.1))" }}>
+        <Link href="/dashboard/admin/cache" className="btn" data-help={tx("Opent de beheerpagina van de speedtest: de opnames, de analyse en het geheugen van de website.")}>{tx("Naar het beheer van de speedtest")}</Link>
+      </div>
     </div>, document.body);
 }
 

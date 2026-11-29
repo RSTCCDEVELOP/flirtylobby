@@ -66,6 +66,10 @@ class CoreConfig(AppConfig):
             from . import invoicing
 
             background.register("invoice-outbox", invoicing.send_pending, every=300, first=120)  # charges that could not reach the invoices of the easy2edit server are sent again
+            from . import ledger
+
+            background.register("usage-report", ledger.push, every=21600, first=600)  # what this website used and what its licence costs goes to the main server (the costs, earnings and invoices are made there)
+            background.register("invoice-month", ledger.bill_month, every=21600, first=900)  # on the main server: the invoice lines of last month (licence and use), once per website and month
             background.start()
         except Exception:  # noqa: BLE001
             pass

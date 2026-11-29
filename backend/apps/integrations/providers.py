@@ -284,7 +284,12 @@ PROVIDERS = {
         f("api_key", "API-sleutel (KVK Developer Portal, developers.kvk.nl; leeg bij de testomgeving)", secret=True, required=False),
         f("omgeving", "Omgeving", kind="select", default="production",
           options=[{"value": "production", "label": "Productie (echte bedrijven, het zoeken is gratis, een bedrijfsprofiel kost enkele centen)"}, {"value": "test", "label": "Test (verzonnen bedrijven, gratis)"}], required=False)]},
-    "stripe": {"label": "Stripe", "test": test_stripe, "fields": [f("secret_key", "Secret key", secret=True)]},
+    "stripe": {"label": "Stripe", "test": test_stripe, "fields": [
+        f("secret_key", "Secret key", secret=True),
+        f("webhook_secret", "Webhook-geheim (whsec_…; komt vanzelf met Webhook instellen)", secret=True, required=False),
+        f("payment_methods", "Betaalmethoden in Stripe Checkout (niets kiezen = de instellingen van je Stripe-dashboard)", kind="multi", required=False,
+          options=[{"value": "card", "label": "Creditcard"}, {"value": "ideal", "label": "iDEAL"}, {"value": "sepa_debit", "label": "SEPA-incasso"}, {"value": "bancontact", "label": "Bancontact"}]),
+        f("descriptor", "Omschrijving op het bankafschrift (max. 22 tekens)", default="", required=False)]},
     "mollie": {"label": "Mollie", "test": test_mollie, "fields": [f("api_key", "API-sleutel (live_ of test_)", secret=True)]},
     "postmark": {"label": "Postmark", "test": test_postmark, "fields": [f("server_token", "Server-token", secret=True), f("from_email", "Afzender (e-mailadres, gevalideerd bij Postmark)", required=False)]},
     "bird": {"label": "Bird", "test": test_bird, "fields": [f("workspace_id", "Workspace-ID"), f("access_key", "Access key", secret=True), f("sms_channel_id", "SMS-kanaal-ID (voor het versturen van codes)", required=False)]},

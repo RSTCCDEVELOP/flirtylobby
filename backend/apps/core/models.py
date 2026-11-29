@@ -176,6 +176,7 @@ class EasySite(models.Model):
     notes = models.TextField(blank=True)
     defaults_state = models.JSONField(default=dict, blank=True)  # the standard settings on this website: {"keep": [tabs it does not want overwritten], "reported_at", "pushed_at", "forced", "applied": [], "kept": [], "error"}
     reseller = models.ForeignKey("core.Reseller", null=True, blank=True, on_delete=models.SET_NULL, related_name="sites")  # who sells this website (its logins are made in that website)
+    billing = models.JSONField(default=dict, blank=True)  # what the website reported about its licence price, for the costs, earnings and invoices on this server: {price_incl_month, hosting_incl_month, hosting_cost_ex_month, renew_months, vat_rate}
 
     class Meta:
         ordering = ["-last_seen", "-first_seen"]
@@ -561,3 +562,21 @@ class ChargeOutbox(models.Model):
     last_error = models.CharField(max_length=200, blank=True)
     number = models.CharField(max_length=20, blank=True)  # the invoice number the server gave
     created = models.DateTimeField(auto_now_add=True)
+
+
+class SiteUsage(models.Model):
+    """The use of AI tokens and APIs of one website on one day, as the website reported it to this server (the easy2edit main server). The costs of the end user and the earnings of the reseller and the
+    product are worked out HERE, never on the website itself. One row per website, day and kind (ai | api); a report replaces the rows of the days it contains."""
+
+    site = models.ForeignKey(EasySite, on_delete=models.CASCADE, related_name="usage")
+    day = models.DateField(db_index=True)
+    kind = models.CharField(max_length=3)  # ai | api
+    requests = models.PositiveIntegerField(default=0)
+    tokens_in = models.BigIntegerField(default=0)
+    tokens_out = models.BigIntegerField(default=0)
+    cost_eur = models.DecimalField(max_digits=14, decimal_places=6, default=0)  # what it cost (purchase price, euros)
+    charged_eur = models.DecimalField(max_digits=14, decimal_places=6, default=0)  # what the end user was charged (ex VAT, euros)
+
+    class Meta:
+        unique_together = [("site", "day", "kind")]
+        ordering = ["-day"]

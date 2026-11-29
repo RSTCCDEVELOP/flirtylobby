@@ -1414,12 +1414,17 @@ def pricing_master(request):
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
 def pricing_enduser(request):
-    """What the end user costs and what the reseller and the product earn, in totals per week, month, quarter and year (superadmin+)."""
-    from . import pricing
+    """Costs and earnings. They are worked out and kept on the easy2edit MAIN server only: there a superadmin+ sees everything and a reseller (a login on the main server) his own websites. On a website
+    this answers {"main_only": true} (the invoices of the end user are on the main server too)."""
+    from . import global_settings, ledger, sitemanager
 
-    if not request.user.is_superplus:
-        return Response({"detail": "Alleen een superadmin+."}, status=status.HTTP_403_FORBIDDEN)
-    return Response(pricing.enduser_report())
+    if not sitemanager.server_enabled():
+        base = (global_settings.get().get("site_url") or "").rstrip("/")
+        return Response({"main_only": True, "invoices_url": f"{base}/dashboard/invoices" if base else ""})
+    r = ledger.earnings(request.user, request.query_params.get("reseller") or None)
+    if r is None:
+        return Response({"detail": "Dit is er alleen voor een superadmin+ of een reseller."}, status=status.HTTP_403_FORBIDDEN)
+    return Response(r)
 
 
 def _ai_job_file(job):
@@ -2300,7 +2305,7 @@ def _license_out():
     return {"number": lic.number if lic else "", "client": lic.client if lic else "", "client_address": lic.client_address if lic else "", "client_parts": _client_parts(lic), "main_url": lic.main_url if lic else "", "issued_at": lic.issued_at if lic else None,
             "valid_until": lic.valid_until.isoformat() if lic and lic.valid_until else None, "expired": system.license_info()["expired"],
             "price": str(license_price.refresh()), "base_price": str(license_price.config_base()), "renew_months": lic.renew_months if lic else 12, "has": system.license_info()["has"],
-            "monthly": str(license_price.monthly(lic)), "quarterly": str(license_price.for_period(3, lic)), "yearly": str(license_price.for_period(12, lic)), "periods": license_price.period_overview(lic),
+            "monthly": str(license_price.monthly(lic)), "quarterly": str(license_price.for_period(3, lic)), "yearly": str(license_price.for_period(12, lic)), "vat_rate": float(__import__("apps.core.pricing", fromlist=["load"]).load()["vat_rate"]), "periods": license_price.period_overview(lic),
             "backup_included": lic.backup_included if lic else 5, "backup_slot_price": str(lic.backup_slot_price) if lic else "0.00", "backup_slots": license_price.backup_slots(),
             "reseller": {"name": lic.reseller_name, "email": lic.reseller_email, "url": lic.reseller_url} if lic else {"name": "", "email": "", "url": ""},
             "billing": __import__("apps.core.license_billing", fromlist=["state"]).state(lic) if lic else None}
@@ -2507,7 +2512,22 @@ def license_prices(request):
     items = [{**c, "price": str(c["price"])} for c in license_price.catalog()]
     month = license_price.monthly(lic)
     return Response({"from_file": True, "items": items, "base_price": str(license_price.config_base()), "total": str(price), "in_use": str(month - license_price.config_base()), "months": lic.renew_months, "monthly": str(month),
-                     "quarterly": str(license_price.for_period(3, lic)), "yearly": str(license_price.for_period(12, lic))})
+                     "quarterly": str(license_price.for_period(3, lic)), "yearly": str(license_price.for_period(12, lic)), "vat_rate": float(__import__("apps.core.pricing", fromlist=["load"]).load()["vat_rate"])})
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def license_resellers(request):
+    """The resellers a website can choose from: the list of the master site (the easy2edit server). ?q= searches. Superadmin+ only (it changes who sells the licence)."""
+    from . import resellers
+
+    if not request.user.is_superplus:
+        return Response({"detail": "Alleen een superadmin+."}, status=status.HTTP_403_FORBIDDEN)
+    from apps.core import richtext
+
+    out = [{"id": r.get("id"), "name": str(r.get("name") or "")[:120], "email": str(r.get("email") or "")[:254], "website": str(r.get("website") or "")[:300], "phone": str(r.get("phone") or "")[:40],
+            "city": str(r.get("city") or "")[:80], "country": str(r.get("country") or "")[:80], "info": richtext.plain(str(r.get("info") or ""))[:240]} for r in resellers.public_list(request.query_params.get("q", "")) if isinstance(r, dict) and r.get("name")]
+    return Response({"resellers": out})
 
 
 def extend_license(lic):
@@ -2700,6 +2720,13 @@ def license_stripe_settings(request):
         except license_stripe.StripeError as e:
             return Response({"detail": str(e)}, status=400)
     elif request.method == "POST":
+        if request.data.get("setup_webhook"):  # the API that sets up the webhook in Stripe
+            base = (__import__("apps.core.system", fromlist=["get"]).get().get("backend_url") or "").rstrip("/") or request.build_absolute_uri("/").rstrip("/")
+            try:
+                r = license_stripe.setup_webhook(f"{base}/api/system/license/stripe-webhook/")
+            except license_stripe.StripeError as e:
+                return Response({"detail": str(e)}, status=400)
+            return Response({"ok": True, "message": "De webhook is ingesteld in Stripe.", **r, **license_stripe.public()})
         ok, msg = license_stripe.test()
         return Response({"ok": ok, "message": msg, **license_stripe.public()})
     out = license_stripe.public()
