@@ -9930,5 +9930,10 @@
   "Mee met de header": "Move with the header",
   "Positie van de topbalk": "Position of the top bar",
   "Tegen de bovenkant geplakt (standaard)": "Stuck to the top (default)",
-  "Topbalk: positie": "Top bar: position"
+  "Topbalk: positie": "Top bar: position",
+  "Een lijn boven en/of onder de topbalk. Dikte 0 = geen lijn.": "A line above and/or below the top bar. Thickness 0 = no line.",
+  "Kleur van de lijnen": "Colour of the lines",
+  "Topbalk: kleur van de lijnen (leeg = tekstkleur, doorzichtig)": "Top bar: colour of the lines (empty = text colour, transparent)",
+  "Topbalk: lijn boven (dikte)": "Top bar: line above (thickness)",
+  "Topbalk: lijn onder (dikte)": "Top bar: line below (thickness)"
 }

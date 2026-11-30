@@ -9930,5 +9930,10 @@
   "Mee met de header": "Se mueve con el encabezado",
   "Positie van de topbalk": "Posición de la barra superior",
   "Tegen de bovenkant geplakt (standaard)": "Pegada al borde superior (predeterminado)",
-  "Topbalk: positie": "Barra superior: posición"
+  "Topbalk: positie": "Barra superior: posición",
+  "Een lijn boven en/of onder de topbalk. Dikte 0 = geen lijn.": "Una línea encima y/o debajo de la barra superior. Grosor 0 = sin línea.",
+  "Kleur van de lijnen": "Color de las líneas",
+  "Topbalk: kleur van de lijnen (leeg = tekstkleur, doorzichtig)": "Barra superior: color de las líneas (vacío = color del texto, transparente)",
+  "Topbalk: lijn boven (dikte)": "Barra superior: línea superior (grosor)",
+  "Topbalk: lijn onder (dikte)": "Barra superior: línea inferior (grosor)"
 }

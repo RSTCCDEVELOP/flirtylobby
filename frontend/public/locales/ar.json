@@ -9930,5 +9930,10 @@
   "Mee met de header": "يتحرك مع الترويسة",
   "Positie van de topbalk": "موضع الشريط العلوي",
   "Tegen de bovenkant geplakt (standaard)": "ملتصق بالأعلى (افتراضي)",
-  "Topbalk: positie": "الشريط العلوي: الموضع"
+  "Topbalk: positie": "الشريط العلوي: الموضع",
+  "Een lijn boven en/of onder de topbalk. Dikte 0 = geen lijn.": "خط أعلى و/أو أسفل الشريط العلوي. السماكة 0 = بدون خط.",
+  "Kleur van de lijnen": "لون الخطوط",
+  "Topbalk: kleur van de lijnen (leeg = tekstkleur, doorzichtig)": "الشريط العلوي: لون الخطوط (فارغ = لون النص، شفاف)",
+  "Topbalk: lijn boven (dikte)": "الشريط العلوي: الخط العلوي (السماكة)",
+  "Topbalk: lijn onder (dikte)": "الشريط العلوي: الخط السفلي (السماكة)"
 }

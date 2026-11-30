@@ -46,6 +46,9 @@ export default function TopbarEdit() {
     setTheme({ ...theme, values });
     if (ATTR[key]) root.dataset[ATTR[key]] = v || DEF[key];
     if (key === "topbar_h") root.style.setProperty("--topbar-h", `${v}px`);
+    if (key === "topbar_line_top") root.style.setProperty("--topbar-lt", `${v}px`);
+    if (key === "topbar_line_bottom") root.style.setProperty("--topbar-lb", `${v}px`);
+    if (key === "topbar_line_c") root.style.setProperty("--topbar-line", (v ? tokenVar(v) || v : "") || "color-mix(in srgb, currentColor 40%, transparent)");
     if (key === "topbar_bg" || key === "topbar_fg") { const c = v ? tokenVar(v) || v : ""; root.style.setProperty(key === "topbar_bg" ? "--topbar-bg" : "--topbar-fg", c || (key === "topbar_bg" ? "var(--blue)" : "#fff")); }
     clearTimeout(timer.current);
     timer.current = setTimeout(async () => { try { await api("/theme/", { method: "PUT", body: { values } }); setMsg(null); } catch (e) { setMsg(errorText(e)); } }, delay || 300);
@@ -59,7 +62,7 @@ export default function TopbarEdit() {
       {msg && <div className="alert">{msg}</div>}
       {!theme ? <p className="muted"><Loading /></p> : (
         <div className="hed">
-          <Tabs value={tab} onChange={setTab} className="tabs-one-row" tabs={[["general", "Algemeen"], ["size", "Afmetingen"], ["look", "Iconen en kleuren"]]} />
+          <Tabs value={tab} onChange={setTab} className="tabs-one-row" tabs={[["general", "Algemeen"], ["size", "Afmetingen"], ["look", "Iconen en kleuren"], ["lines", "Layout"]]} />
           {tab === "general" && (
             <section className="hed-card">
               <h4>{tx("Topbalk")}</h4>
@@ -77,6 +80,15 @@ export default function TopbarEdit() {
                 <div className="hed-seg" role="group" aria-label={tx("Breedte van de topbalk")}>{fld("topbar_width").choices.map((c) => <button type="button" key={c.value} className={(theme.values.topbar_width || "content") === c.value ? "on" : ""} aria-pressed={(theme.values.topbar_width || "content") === c.value} onClick={() => set("topbar_width", c.value)}>{tx(c.label)}</button>)}</div></div>}
               {hf && <div className="hed-field"><span className="hed-lbl">{tx("Hoogte van de topbalk")}<b className="hed-val">{Number(theme.values.topbar_h) || 36} px</b></span>
                 <input type="range" min={hf.min} max={hf.max} step={2} value={Number(theme.values.topbar_h) || 36} onChange={(e) => set("topbar_h", Number(e.target.value), 400)} /></div>}
+            </section>
+          )}
+          {tab === "lines" && (
+            <section className="hed-card">
+              <h4>{tx("Lijnen")}</h4>
+              <small className="muted">{tx("Een lijn boven en/of onder de topbalk. Dikte 0 = geen lijn.")}</small>
+              {[["topbar_line_top", "Lijn boven"], ["topbar_line_bottom", "Lijn onder"]].map(([k, l]) => fld(k) && <div className="hed-field" key={k}><span className="hed-lbl">{tx(l)}<b className="hed-val">{Number(theme.values[k]) || 0} px</b></span>
+                <input type="range" min={fld(k).min} max={fld(k).max} step={1} value={Number(theme.values[k]) || 0} onChange={(e) => set(k, Number(e.target.value), 400)} /></div>)}
+              <label>{tx("Kleur van de lijnen")}<ColorInput value={theme.values.topbar_line_c || ""} tokens allowNone onValue={(x) => set("topbar_line_c", x)} style={{ width: 44, height: 34 }} /></label>
             </section>
           )}
           {tab === "look" && (

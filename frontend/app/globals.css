@@ -5580,3 +5580,13 @@ html[data-tbp="header"] .site-topbar { position: sticky; top: 0; left: auto; rig
 html[data-pbbar="1"][data-tbp="header"] .site-topbar { top: var(--pb-bar-h); }
 html[data-tbar="show"][data-tbp="header"] .site { padding-top: 0; }
 html[data-tbp="header"][data-hsticky="no"] .site-topbar { position: relative; top: auto; }
+
+/* lines above and/or under the top bar (thickness and colour: Page -> Topbalk -> Layout) */
+.site-topbar { border-top: var(--topbar-lt, 0px) solid var(--topbar-line, color-mix(in srgb, currentColor 40%, transparent)); border-bottom: var(--topbar-lb, 0px) solid var(--topbar-line, color-mix(in srgb, currentColor 40%, transparent)); }
+
+/* the footer always joins the page: no space, margin or gap between the last block and the footer (fixed, in every layout) */
+.site { row-gap: 0; gap: 0; }
+.site > main, .site > main.uc, .site > main.doc { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+.site > main > :last-child, .site > main > .pb:last-child > .pb-rowwrap:last-child, .site > main .pb-rowwrap:last-child { margin-bottom: 0 !important; }
+.site > main .pb:last-child { margin-bottom: 0; padding-bottom: 0; }
+.site > .site-footer { margin-top: 0 !important; }

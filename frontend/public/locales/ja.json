@@ -9930,5 +9930,10 @@
   "Mee met de header": "ヘッダーと一緒に動く",
   "Positie van de topbalk": "トップバーの位置",
   "Tegen de bovenkant geplakt (standaard)": "上端に固定(デフォルト)",
-  "Topbalk: positie": "トップバー:位置"
+  "Topbalk: positie": "トップバー:位置",
+  "Een lijn boven en/of onder de topbalk. Dikte 0 = geen lijn.": "トップバーの上および/または下に線を表示します。太さ0 = 線なし。",
+  "Kleur van de lijnen": "線の色",
+  "Topbalk: kleur van de lijnen (leeg = tekstkleur, doorzichtig)": "トップバー:線の色(空 = 文字色、透明)",
+  "Topbalk: lijn boven (dikte)": "トップバー:上の線(太さ)",
+  "Topbalk: lijn onder (dikte)": "トップバー:下の線(太さ)"
 }

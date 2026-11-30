@@ -9930,5 +9930,10 @@
   "Mee met de header": "Ikut dengan header",
   "Positie van de topbalk": "Posisi bilah atas",
   "Tegen de bovenkant geplakt (standaard)": "Menempel di bagian atas (standar)",
-  "Topbalk: positie": "Bilah atas: posisi"
+  "Topbalk: positie": "Bilah atas: posisi",
+  "Een lijn boven en/of onder de topbalk. Dikte 0 = geen lijn.": "Garis di atas dan/atau di bawah bilah atas. Ketebalan 0 = tanpa garis.",
+  "Kleur van de lijnen": "Warna garis",
+  "Topbalk: kleur van de lijnen (leeg = tekstkleur, doorzichtig)": "Bilah atas: warna garis (kosong = warna teks, transparan)",
+  "Topbalk: lijn boven (dikte)": "Bilah atas: garis atas (ketebalan)",
+  "Topbalk: lijn onder (dikte)": "Bilah atas: garis bawah (ketebalan)"
 }

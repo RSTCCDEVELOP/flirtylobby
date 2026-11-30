@@ -9930,5 +9930,10 @@
   "Mee met de header": "Mit dem Header",
   "Positie van de topbalk": "Position der oberen Leiste",
   "Tegen de bovenkant geplakt (standaard)": "Am oberen Rand fixiert (Standard)",
-  "Topbalk: positie": "Obere Leiste: Position"
+  "Topbalk: positie": "Obere Leiste: Position",
+  "Een lijn boven en/of onder de topbalk. Dikte 0 = geen lijn.": "Eine Linie oberhalb und/oder unterhalb der Topleiste. Stärke 0 = keine Linie.",
+  "Kleur van de lijnen": "Farbe der Linien",
+  "Topbalk: kleur van de lijnen (leeg = tekstkleur, doorzichtig)": "Topleiste: Farbe der Linien (leer = Textfarbe, transparent)",
+  "Topbalk: lijn boven (dikte)": "Topleiste: Linie oben (Stärke)",
+  "Topbalk: lijn onder (dikte)": "Topleiste: Linie unten (Stärke)"
 }

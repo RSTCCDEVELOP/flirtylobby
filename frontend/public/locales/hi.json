@@ -9930,5 +9930,10 @@
   "Mee met de header": "हेडर के साथ चलता है",
   "Positie van de topbalk": "टॉपबार की स्थिति",
   "Tegen de bovenkant geplakt (standaard)": "ऊपरी किनारे से चिपका हुआ (डिफ़ॉल्ट)",
-  "Topbalk: positie": "टॉपबार: स्थिति"
+  "Topbalk: positie": "टॉपबार: स्थिति",
+  "Een lijn boven en/of onder de topbalk. Dikte 0 = geen lijn.": "टॉपबार के ऊपर और/या नीचे एक रेखा। मोटाई 0 = कोई रेखा नहीं।",
+  "Kleur van de lijnen": "रेखाओं का रंग",
+  "Topbalk: kleur van de lijnen (leeg = tekstkleur, doorzichtig)": "टॉपबार: रेखाओं का रंग (खाली = टेक्स्ट का रंग, पारदर्शी)",
+  "Topbalk: lijn boven (dikte)": "टॉपबार: ऊपर की रेखा (मोटाई)",
+  "Topbalk: lijn onder (dikte)": "टॉपबार: नीचे की रेखा (मोटाई)"
 }
