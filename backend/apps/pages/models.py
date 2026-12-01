@@ -26,6 +26,7 @@ class Page(models.Model):
     audience = models.CharField(max_length=8, choices=AUDIENCE, default="all")
     devices = models.JSONField(default=dict, blank=True)  # on which devices the item is shown: {"desktop": bool, "tablet": bool, "mobile": bool}; missing = shown
     cta = models.BooleanField(default=False)  # the item is shown as a button (call to action)
+    icon = models.CharField(max_length=24, blank=True, default="")  # a one-colour icon before the name in the side menu (a key of components/MenuIcons.js; empty = none)
     label_link = models.BooleanField(default=False)  # a text-only item: its name also opens the overview page of the item
     slugs = models.JSONField(default=dict, blank=True)  # the address in every language: {"nl": "abonnementen", "en": "subscriptions", ...}; they all lead to this one page
     scope = models.CharField(max_length=8, default="public", db_index=True)  # "public": the website (/p/<key>, header menu); "private": behind the login (/dashboard/<key>, menu of the dashboard)

@@ -40,7 +40,7 @@ def _bg(p):
 def _out(p):
     return {"background": _bg(p), "id": p.id, "key": p.key, "kind": p.kind, "title": p.title, "path": p.path, "url": p.url, "module": p.module, "enabled": p.enabled,
             "scope": p.scope, "in_menu": p.in_menu, "new_tab": p.new_tab, "audience": p.audience, "parent": p.parent_id, "order": p.order,
-            "setup": p.setup or {}, "topblock": p.topblock or {}, "slugs": p.slugs or {}, "has_slugs": service.has_slugs(p), "devices": p.devices or {}, "cta": p.cta, "label_link": p.label_link, "available": service.available(p), "locked": p.key in service.ALWAYS_ON, "access": _access(p), "rights": _rights(p), "editable": p.kind == "content" or p.key in service.EDITABLE}
+            "setup": p.setup or {}, "topblock": p.topblock or {}, "slugs": p.slugs or {}, "has_slugs": service.has_slugs(p), "devices": p.devices or {}, "cta": p.cta, "icon": p.icon, "label_link": p.label_link, "available": service.available(p), "locked": p.key in service.ALWAYS_ON, "access": _access(p), "rights": _rights(p), "editable": p.kind == "content" or p.key in service.EDITABLE}
 
 
 def _rights(p):
@@ -324,6 +324,8 @@ def page(request, pk):
             return bad(err)
     if "cta" in d:
         p.cta = bool(d["cta"])
+    if "icon" in d:
+        p.icon = re.sub(r"[^a-z0-9-]", "", str(d["icon"] or "").lower())[:24]
     if "label_link" in d:
         p.label_link = bool(d["label_link"])
     if isinstance(d.get("devices"), dict):

@@ -1,0 +1,120 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "fashion-pills",
+ "name": "Category Pills",
+ "description": "Opening with tilted photo cards and a round badge, a bar of category pills, a band with the heading and products and a promo card, and the story section.",
+ "tags": [
+  "shop",
+  "fashion",
+  "pills",
+  "collage"
+ ],
+ "match": [
+  "category pills"
+ ],
+ "brief": {
+  "business": "Fashion or lifestyle shop",
+  "audience": "women who buy fashion online",
+  "tone": "warm, feminine, premium",
+  "languages": [
+   "nl"
+  ]
+ },
+ "theme": {
+  "topbar": "show",
+  "topbar_items": "3",
+  "topbar_icon_1": "truck",
+  "topbar_icon_2": "return",
+  "topbar_icon_3": "leaf",
+  "topbar_tools": "yes",
+  "topbar_pos": "top",
+  "topbar_align": "between",
+  "header_layout": "split",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "menu_style": "text",
+  "footer_layout": "mega",
+  "footer_tone": "card"
+ },
+ "menu": [
+  {
+   "title": "Nieuw"
+  },
+  {
+   "title": "Collectie",
+   "children": [
+    {
+     "title": "Kleding"
+    },
+    {
+     "title": "Accessoires"
+    }
+   ]
+  },
+  {
+   "title": "Shop"
+  },
+  {
+   "title": "Lookbook"
+  },
+  {
+   "title": "Over ons"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Contemporary fashion with a timeless character.",
+   "sections": [
+    {
+     "tag": "ui-hero-looks",
+     "id": "hero",
+     "goal": "NEW COLLECTION / big heading / line / text / two buttons; tilted photos with a white border, a script ribbon and a round badge"
+    },
+    {
+     "tag": "ui-category-pills",
+     "id": "categorieen",
+     "goal": "Shop by category: Tops, Broeken, Jurken, Jassen, Sets, Favorieten"
+    },
+    {
+     "layout": "band",
+     "id": "fav",
+     "cols": "3-1",
+     "bg": "none",
+     "valign": "center",
+     "cells": [
+      {
+       "tag": "ui-section-heading",
+       "id": "fav-kop",
+       "goal": "'Our favourites' with a short line and a button",
+       "also": [
+        {
+         "tag": "ui-product-cards",
+         "id": "fav",
+         "goal": "Product cards with a label, a heart, colour dots, size buttons and a round cart button"
+        }
+       ]
+      },
+      {
+       "tag": "ui-promo-card",
+       "id": "promo",
+       "goal": "Make your look complete: a short line and a round arrow button"
+      }
+     ]
+    },
+    {
+     "tag": "ui-hero-split-reverse",
+     "id": "verhaal",
+     "goal": "THE STORY / heading / text / button; photo of the team on the left, soft background with a large line heart"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Footer: brand, columns Customer service and About, social icons, payment and delivery promises, legal links"
+    }
+   ]
+  }
+ ]
+}

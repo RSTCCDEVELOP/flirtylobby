@@ -1,0 +1,103 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "shop-classic",
+ "name": "Classic Shop",
+ "description": "Fashion shop with a photo opening on a dark red wall, a strip of promises, a row of popular products with colours and sizes, and the brand story.",
+ "tags": [
+  "shop",
+  "fashion",
+  "horizontal-menu",
+  "slider"
+ ],
+ "match": [
+  "classic shop",
+  "horizontale navigatie",
+  "horizontal navigation"
+ ],
+ "brief": {
+  "business": "Fashion Studio",
+  "audience": "women who want fashion with a timeless, refined character",
+  "tone": "warm, feminine, premium, editorial",
+  "languages": [
+   "nl"
+  ]
+ },
+ "theme": {
+  "header_layout": "shop",
+  "header_style": "plain",
+  "header_sticky": "yes",
+  "header_width": "full",
+  "menu_style": "text",
+  "topbar": "hide"
+ },
+ "menu": [
+  {
+   "title": "Nieuw",
+   "icon": "hanger"
+  },
+  {
+   "title": "Collectie",
+   "icon": "layers",
+   "children": [
+    {
+     "title": "Kleding"
+    },
+    {
+     "title": "Accessoires"
+    }
+   ]
+  },
+  {
+   "title": "Lookbook",
+   "icon": "book"
+  },
+  {
+   "title": "Over ons",
+   "icon": "heart"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Fashion Studio",
+   "description": "Eigentijdse fashion met een verfijnde uitstraling, ontworpen voor elke dag.",
+   "sections": [
+    {
+     "tag": "ui-hero-slider",
+     "id": "hero",
+     "goal": "Photo opening: NIEUWE COLLECTIE, 'Tijdloze stijl, moderne vrouw.', lead text, buttons 'Shop de nieuwe collectie' and 'Bekijk lookbook'"
+    },
+    {
+     "tag": "ui-usp-bar",
+     "id": "usp",
+     "goal": "Gratis verzending in Nederland vanaf EUR 75 | 14 dagen bedenktijd | Duurzame en verantwoorde keuzes | Met zorg geselecteerd"
+    },
+    {
+     "layout": "band",
+     "id": "favorieten",
+     "cols": "1-3",
+     "bg": "soft",
+     "valign": "center",
+     "cells": [
+      {
+       "tag": "ui-section-heading",
+       "id": "favorieten-kop",
+       "goal": "ONZE FAVORIETEN / 'Populaire items' / short text / button 'Bekijk de collectie'"
+      },
+      {
+       "tag": "ui-product-cards",
+       "id": "favorieten-producten",
+       "goal": "Product cards with a label (Nieuw, Bestseller), a heart, colour dots, size buttons XS-XL and 'In winkelwagen'"
+      }
+     ]
+    },
+    {
+     "tag": "ui-hero-split-reverse",
+     "id": "verhaal",
+     "goal": "HET VERHAAL ACHTER ONS MERK / 'Ons verhaal' / text / outline button 'Ontdek ons verhaal'; photo of three women on the left, light pink background with the monogram of the brand"
+    }
+   ]
+  }
+ ]
+}

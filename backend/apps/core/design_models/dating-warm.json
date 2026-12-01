@@ -1,0 +1,95 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "dating-warm",
+ "name": "Warm & Personal",
+ "description": "Warm personal page with a light vertical side menu (logo, items, a button and a login at the bottom), a split hero with a rounded photo, a soft bar with three values and three photo tiles with a caption.",
+ "tags": [
+  "community",
+  "dating",
+  "warm",
+  "sidebar"
+ ],
+ "match": [
+  "warm & persoonlijk",
+  "warm and personal",
+  "warm & personal"
+ ],
+ "brief": {
+  "business": "Dating or community site for a special audience",
+  "audience": "singles who want a calm, serious way to meet",
+  "tone": "warm, trustworthy, personal",
+  "languages": [
+   "nl"
+  ]
+ },
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_side": "left",
+  "header_side_unit": "pct",
+  "header_side_pct": 0,
+  "header_side_anchor": "browser",
+  "header_side_v": "top",
+  "header_side_div": "no",
+  "menu_style": "text",
+  "footer_layout": "minimal",
+  "footer_tone": "dark"
+ },
+ "menu": [
+  {
+   "title": "Home"
+  },
+  {
+   "title": "Ontdek singles"
+  },
+  {
+   "title": "Hoe het werkt"
+  },
+  {
+   "title": "Ontmoetingen"
+  },
+  {
+   "title": "Ons verhaal"
+  },
+  {
+   "title": "Contact"
+  },
+  {
+   "title": "Word lid",
+   "cta": true
+  },
+  {
+   "title": "Inloggen"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Meet people who share your life and values.",
+   "sections": [
+    {
+     "tag": "ui-hero-split",
+     "id": "hero",
+     "goal": "VOOR WIE MEER WIL DELEN / 'Samen verder. Op jouw tempo.' / lead of three short lines / primary button 'Begin jouw verhaal'; a large rounded photo of a couple on the right"
+    },
+    {
+     "tag": "ui-feature-bar",
+     "id": "waarden",
+     "goal": "Three values on a soft rounded bar, each with a title and a line: Jouw ritme (Match op levensstijl), Jouw waarden (Ontdek gedeelde interesses), Jouw privacy (Bepaal wat je deelt)"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "ontmoeten",
+     "goal": "ONTMOETEN IN HET ECHT / 'Van gesprek naar verbinding.'; three photo tiles with a caption: Samen aan tafel, Een ontspannen eerste date, Tijd voor een goed gesprek"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "One simple line: brand, links Privacy, Veilig daten, Contact, Voorwaarden"
+    }
+   ]
+  }
+ ]
+}

@@ -16,8 +16,8 @@ import ColorInput, { tokenVar } from "./ColorInput";
 import Loading from "./Loading";
 import Tabs from "./Tabs";
 
-const ATTR = { topbar: "tbar", topbar_align: "tbal", topbar_pos: "tbp", topbar_width: "tbw", topbar_icon_1: "tbi1", topbar_icon_2: "tbi2", topbar_icon_3: "tbi3" };
-const DEF = { topbar: "hide", topbar_align: "between", topbar_pos: "top", topbar_width: "content", topbar_icon_1: "truck", topbar_icon_2: "calendar", topbar_icon_3: "leaf" };
+const ATTR = { topbar: "tbar", topbar_align: "tbal", topbar_pos: "tbp", topbar_width: "tbw", topbar_icon_1: "tbi1", topbar_icon_2: "tbi2", topbar_icon_3: "tbi3", topbar_icon_4: "tbi4", topbar_icon_5: "tbi5", topbar_items: "tbn", topbar_tools: "tbt" };
+const DEF = { topbar: "hide", topbar_align: "between", topbar_pos: "top", topbar_width: "content", topbar_icon_1: "truck", topbar_icon_2: "calendar", topbar_icon_3: "leaf", topbar_icon_4: "return", topbar_icon_5: "star", topbar_items: "3", topbar_tools: "no" };
 
 // The edit panel of the top bar (the strip above the header): Page menu -> Top bar. It opens in the panel at the left of the editor, like Edit header, and everything follows live on the page.
 export default function TopbarEdit() {
@@ -94,7 +94,9 @@ export default function TopbarEdit() {
           {tab === "look" && (
             <section className="hed-card">
               <h4>{tx("Iconen en kleuren")}</h4>
-              {[1, 2, 3].map((n) => sel(`topbar_icon_${n}`, `${tx("Icoon van tekst")} ${n}`))}
+              {sel("topbar_items", "Aantal teksten")}
+              {sel("topbar_tools", "Taal- en valutakiezer rechts")}
+              {[1, 2, 3, 4, 5].filter((n) => n <= 3 || theme.values.topbar_items === "5").map((n) => sel(`topbar_icon_${n}`, `${tx("Icoon van tekst")} ${n}`))}
               <div className="theme-grid">
                 <label>{tx("Achtergrond")}<ColorInput value={theme.values.topbar_bg || ""} tokens allowNone onValue={(x) => set("topbar_bg", x)} style={{ width: 44, height: 34 }} /></label>
                 <label>{tx("Tekstkleur")}<ColorInput value={theme.values.topbar_fg || ""} tokens allowNone onValue={(x) => set("topbar_fg", x)} style={{ width: 44, height: 34 }} /></label>

@@ -45,6 +45,31 @@ def test_unsplash(c):
     return _http_get("https://api.unsplash.com/search/photos?query=nature&per_page=1", {"Authorization": "Client-ID " + str(c["api_key"])})
 
 
+def _mailchimp_host(key):
+    """https://<dc>.api.mailchimp.com for a key like abc123-us21 (the datacentre is the part after the dash)."""
+    dc = str(key or "").rsplit("-", 1)[-1]
+    return f"https://{dc}.api.mailchimp.com" if dc.isalnum() and 2 <= len(dc) <= 6 and "-" in str(key) else ""
+
+
+def test_mailchimp(c):
+    import base64
+
+    host = _mailchimp_host(c.get("api_key"))
+    if not host:
+        return False, "De API-sleutel van Mailchimp eindigt op een streepje en een datacentrum (bijvoorbeeld -us21)."
+    auth = base64.b64encode(f"easy2edit:{c['api_key']}".encode()).decode()
+    path = f"/3.0/lists/{urllib.parse.quote(str(c['list_id']))}" if c.get("list_id") else "/3.0/ping"
+    return _http_get(host + path, {"Authorization": "Basic " + auth})
+
+
+def test_brevo(c):
+    return _http_get("https://api.brevo.com/v3/account", {"api-key": str(c.get("api_key") or "")})
+
+
+def test_mailerlite(c):
+    return _http_get("https://connect.mailerlite.com/api/subscribers?limit=1", {"Authorization": f"Bearer {c.get('api_key')}", "Accept": "application/json"})
+
+
 def test_anthropic(c):
     if not c.get("api_key"):
         return False, "API-sleutel ontbreekt."
@@ -275,6 +300,9 @@ PROVIDERS = {
         f("public_url", "Publieke URL (bucket-URL of CDN, optioneel)", required=False),
         f("prefix", "Map in de bucket (optioneel, bv. site)", required=False),
         f("encryption_key", "Hoofdsleutel", secret=True, required=False)]},
+    "mailchimp": {"label": "Mailchimp (nieuwsbrief)", "test": test_mailchimp, "fields": [f("api_key", "API-sleutel (Mailchimp → Account → Extras → API keys, eindigt op bijvoorbeeld -us21)", secret=True), f("list_id", "Audience-ID (Mailchimp → Audience → Settings)", required=False)]},
+    "brevo": {"label": "Brevo (nieuwsbrief)", "test": test_brevo, "fields": [f("api_key", "API-sleutel (Brevo → SMTP en API → API keys)", secret=True), f("list_id", "Lijst-ID (nummer van de lijst in Brevo)", required=False)]},
+    "mailerlite": {"label": "MailerLite (nieuwsbrief)", "test": test_mailerlite, "fields": [f("api_key", "API-sleutel (MailerLite → Integrations → API)", secret=True), f("list_id", "Groep-ID (optioneel)", required=False)]},
     "pexels": {"label": "Pexels (gratis foto's en video's)", "test": test_pexels, "fields": [f("api_key", "API-sleutel (gratis aan te vragen op pexels.com/api)", secret=True)]},
     "unsplash": {"label": "Unsplash (gratis foto's, geen video's)", "test": test_unsplash, "fields": [f("api_key", "Access Key (gratis aan te vragen op unsplash.com/developers)", secret=True)]},
     "ecologi": {"label": "Ecologi (bomen planten)", "test": test_ecologi, "fields": [
@@ -318,8 +346,17 @@ PROVIDERS = {
 }
 
 
+KEY_URLS = {  # where a key is asked for, changed or bought (opens in another tab); a system without a page of its own has none
+    "anthropic": "https://console.anthropic.com/settings/keys", "gemini": "https://aistudio.google.com/apikey", "openai": "https://platform.openai.com/api-keys", "elevenlabs": "https://elevenlabs.io/app/settings/api-keys",
+    "s3": "https://console.aws.amazon.com/iam/home#/security_credentials", "mailchimp": "https://admin.mailchimp.com/account/api/", "brevo": "https://app.brevo.com/settings/keys/api", "mailerlite": "https://dashboard.mailerlite.com/integrations/api",
+    "pexels": "https://www.pexels.com/api/new/", "unsplash": "https://unsplash.com/oauth/applications", "ecologi": "https://ecologi.com/", "kvk": "https://developers.kvk.nl/", "stripe": "https://dashboard.stripe.com/apikeys",
+    "mollie": "https://my.mollie.com/dashboard/developers/api-keys", "postmark": "https://account.postmarkapp.com/servers", "bird": "https://app.bird.com/", "spryng": "https://portal.spryngsms.com/", "seven": "https://app.seven.io/settings/api",
+    "google_login": "https://console.cloud.google.com/apis/credentials", "apple_login": "https://developer.apple.com/account/resources/identifiers/list/serviceId",
+}
+
+
 def catalog():
-    return [{"provider": k, "label": v["label"], "fields": v["fields"]} for k, v in PROVIDERS.items()]
+    return [{"provider": k, "label": v["label"], "fields": v["fields"], "key_url": KEY_URLS.get(k, "")} for k, v in PROVIDERS.items()]
 
 
 # ── live model lists (the "Modellen ophalen" button) ─────────────────────────

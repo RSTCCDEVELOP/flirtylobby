@@ -1,0 +1,116 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "fashion-framed-video",
+ "name": "Framed Video",
+ "description": "A framed page on a dark background: video tiles with a player left and right, in the middle a slider, promises, a favourites carousel and the story.",
+ "tags": [
+  "shop",
+  "fashion",
+  "frame",
+  "video"
+ ],
+ "match": [
+  "framed video"
+ ],
+ "brief": {
+  "business": "Fashion or lifestyle shop",
+  "audience": "women who buy fashion online",
+  "tone": "warm, feminine, premium",
+  "languages": [
+   "nl"
+  ]
+ },
+ "theme": {
+  "topbar": "show",
+  "topbar_items": "3",
+  "topbar_icon_1": "truck",
+  "topbar_icon_2": "return",
+  "topbar_icon_3": "leaf",
+  "topbar_tools": "yes",
+  "topbar_pos": "top",
+  "topbar_align": "between",
+  "header_layout": "split",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "menu_style": "text",
+  "footer_layout": "minimal",
+  "footer_tone": "card"
+ },
+ "menu": [
+  {
+   "title": "Nieuw"
+  },
+  {
+   "title": "Collectie",
+   "children": [
+    {
+     "title": "Kleding"
+    },
+    {
+     "title": "Accessoires"
+    }
+   ]
+  },
+  {
+   "title": "Shop"
+  },
+  {
+   "title": "Lookbook"
+  },
+  {
+   "title": "Over ons"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Contemporary fashion with a timeless character.",
+   "sections": [
+    {
+     "layout": "band",
+     "id": "frame",
+     "cols": "1-2-1",
+     "bg": "none",
+     "valign": "top",
+     "screen": true,
+     "cells": [
+      {
+       "tag": "ui-video-tiles",
+       "id": "links",
+       "goal": "Two tall video tiles with a play, pause and mute button and the duration"
+      },
+      {
+       "tag": "ui-hero-slider",
+       "id": "hero",
+       "goal": "Photo hero with slides, buttons, counter and arrows",
+       "also": [
+        {
+         "tag": "ui-usp-bar",
+         "id": "usp",
+         "goal": "Free shipping from a minimum amount | return period | sustainable choices | carefully selected"
+        },
+        {
+         "tag": "ui-carousel",
+         "id": "favorieten",
+         "goal": "'Our favourites' with a link, product tiles with name and price, arrows and dots"
+        },
+        {
+         "tag": "ui-hero-split-reverse",
+         "id": "verhaal",
+         "goal": "THE STORY / heading / text / button; photo of the team on the left, soft background with a large line heart"
+        }
+       ]
+      },
+      {
+       "tag": "ui-video-tiles",
+       "id": "rechts",
+       "goal": "Two tall video tiles with a play, pause and mute button and the duration"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

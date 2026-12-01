@@ -60,6 +60,9 @@ def erase_user(user):
         except OSError:
             pass
     shutil.rmtree(os.path.join(str(settings.MEDIA_ROOT), folder, str(uid)), ignore_errors=True)
+    news = facade.provider("newsletter")  # the plugin Newsletter: the subscription and the proof of consent of this person go too
+    if news is not None:
+        news.forget_user(user)
     with transaction.atomic():
         filecrypt.drop_key(f"user:{uid}")
         from apps import commerce

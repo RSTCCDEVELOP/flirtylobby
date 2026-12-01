@@ -19,6 +19,8 @@ export const ITEM_HELP = {
   "/dashboard/admin/help": "De helpitems van de website: de uitleg die bezoekers en beheerders in de Help zien.",
   "/dashboard/admin/log": "Het logboek: inloggen, uitloggen, belangrijke acties en fouten van de server. Een admin ziet alleen de regels van zijn eigen rang en lager.",
   "/dashboard/admin/onboarding": "De onboarding als reseller: aanmelden bij easy2edit en daarna een installatie inrichten.",
+  "/dashboard/admin/plugin/newsletter": "De nieuwsbrief: je eigen e-maildatabase, categorieën om je voor aan en af te melden, templates die voldoen aan de regels en mailings met controle, test, inplannen en verzending, met statistieken (uit te zetten), bounce-verwerking en een controle van SPF, DKIM en DMARC. Gekoppeld met gebruikers, entiteiten, Mailchimp, Brevo, MailerLite en andere plugins.",
+  "/dashboard/plugins/newsletter": "Je nieuwsbrief: kies waarvoor je je aanmeldt of uitschrijft, download je gegevens of laat ze wissen.",
   "/dashboard/admin/plugin/mcp": "De MCP-koppeling: laat MCP-servers en AI-assistenten veilig met deze website verbinden, met een eigen sleutel en eigen rechten per koppeling.",
   "/dashboard/admin/plugins": "De plugins van de website: installeren, aan- en uitzetten, instellen en verwijderen.",
   "/dashboard/admin/rights": "De rechten van gebruikers en groepen: wie wat mag zien, bewerken of verwijderen per onderdeel van de website.",
@@ -116,6 +118,7 @@ export const HEADER_HELP = [
 
 // Buttons: the text of the button (Dutch, as in the code) -> what it does. Item help finds the button by its (translated) text; a button can also carry data-help="…" itself.
 export const BUTTON_HELP = {
+  "Sleutel aanvragen of wijzigen": "Opent in een nieuw tabblad de pagina van de dienst waar je een sleutel aanvraagt, wijzigt of koopt.",
   "Opslaan": "Bewaart wat je hebt ingevuld.",
   "Annuleren": "Sluit dit scherm zonder iets te bewaren.",
   "Sluiten": "Sluit dit scherm.",

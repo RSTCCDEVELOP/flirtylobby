@@ -422,8 +422,13 @@ function CreatePopup({ job, onClose, onCreate, onReview, onDesign, onLocate }) {
   const [o, setO] = useState({ render: "blocks", theme: true, useTheme: true, modules: true, translate: (job.brief?.langs || []).length > 0, installation: job.brief?.installation || "" });
   const [installs, setInstalls] = useState(null);  // the standard installations (null = not loaded, [] = not allowed for this person)
   useEffect(() => { api("/system/presets/").then((r) => setInstalls(Array.isArray(r) ? r.map((x) => ({ key: x.key, name: x.name, active: !!x.active })) : [])).catch(() => setInstalls([])); }, []);
+  const [step, setStep] = useState("demo");  // the wizard of Alles aanmaken: demo (the standard installation and its demo data) -> photos (the drawn demo pictures) -> main (the choices)
+  const [dp, setDp] = useState(null);  // what the server says about the demo data (null = loading, false = not available)
+  useEffect(() => { api(`/sitecreator/${job.id}/demo-photos/`).then((r) => { setDp(r); setO((v) => ({ ...v, installation: v.installation || (!r.installation?.chosen && r.suggested?.key) || v.installation, demoPhotos: Object.fromEntries((r.kinds || []).filter((k) => k.will_exist && k.left !== 0).map((k) => [k.kind, true])) })); }).catch(() => setDp(false)); }, [job.id]);
   const n = Object.keys(job.files || {}).filter((f) => f.endsWith(".html")).length;
   const photos = (job.brief?.photos || []).length;
+  const PART = { media: "Mediabibliotheek met voorbeeldplaatjes", heroes: "Banners voor de startpagina", users: "Demo-gebruikers met profiel", plans: "Abonnementen", money: "Donatie-acties", faq: "Veelgestelde vragen", pages: "Voorbeeldpagina's", views: "Media-systeemobjecten" };
+  const partLabel = (p) => (p.part.startsWith("plugin:") ? `${tx("Plugin")}: ${p.part.slice(7)}` : tx(PART[p.part] || p.part));
   const sw = (k, l, h) => <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={!!o[k]} onChange={(e) => setO({ ...o, [k]: e.target.checked })} /><span /></span><span>{tx(l)} <small className="muted">{tx(h)}</small></span></label>;
   return createPortal(
     <div className="pb-objback" style={{ zIndex: 1300 }} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
@@ -431,8 +436,45 @@ function CreatePopup({ job, onClose, onCreate, onReview, onDesign, onLocate }) {
       <div className="pb-objpop" role="dialog" aria-label={tx("Alles aanmaken")} style={{ width: "min(640px, 94vw)", maxHeight: "90vh", display: "flex", flexDirection: "column", overflow: "hidden" }}>
         <div className="pb-objhead"><strong>{tx("Alles aanmaken")}</strong><span style={{ flex: 1 }} /><button type="button" className="pb-panelx" onClick={onClose} aria-label={tx("Sluiten")}>×</button></div>
         <div style={{ padding: "1rem 1.3rem 1.3rem", overflowY: "auto", display: "grid", gap: ".9rem" }}>
-          <Tabs value={tab} onChange={setTab} tabs={[["choices", "Keuzes"], ["check", `${tx("Controle")}${rep ? ` (${rep.fouten || 0}/${rep.waarschuwingen || 0})` : ""}`], ["what", "Wat wordt er gemaakt?"]]} />
-          {tab === "choices" && (
+          {step === "demo" && (
+            <div className="form" style={{ display: "grid", gap: ".8rem" }}>
+              <p className="muted" style={{ margin: 0 }}><b>{tx("Stap 1 van 3")}</b> · {tx("De standaard installatie en de demo-gegevens")}</p>
+              {dp === null && <p className="muted"><Loading /></p>}
+              {dp === false && <div className="alert">{tx("De demo-gegevens konden niet worden gecontroleerd. Je kunt gewoon doorgaan.")}</div>}
+              {dp && <>
+                {dp.installation?.chosen
+                  ? <div className="alert ok">{tx("Gekozen standaard installatie")}: <b>{dp.installation.name}</b></div>
+                  : <div className="alert">{tx("Er is nog geen standaard installatie gekozen. Deze past het best bij het ontwerp")}: <b>{dp.suggested?.name}</b> ({tx(dp.suggested?.why || "")}). {tx("Kies hieronder welke je wilt gebruiken.")}</div>}
+                {installs && installs.length > 0 && <label>{tx("Standaard installatie")}
+                  <select value={o.installation || ""} onChange={(e) => setO({ ...o, installation: e.target.value })}>
+                    <option value="">{tx("Geen standaard installatie uitvoeren")}</option>
+                    {installs.map((x) => <option key={x.key} value={x.key}>{x.name}{x.key === dp.suggested?.key ? ` · ${tx("past bij het ontwerp")}` : ""}</option>)}
+                  </select></label>}
+                {o.installation && o.installation === dp.installation?.key && (dp.parts || []).length > 0 && <div className="card" style={{ padding: ".7rem .9rem" }}>
+                  <b>{tx("Dit maken de demo-gegevens")}</b>
+                  <ul style={{ margin: ".4rem 0 0", paddingLeft: "1.1rem" }}>{dp.parts.map((p) => <li key={p.part}>{partLabel(p)}{p.exists && <small className="muted"> · {tx("bestaat al")}</small>}</li>)}</ul>
+                </div>}
+                {o.installation && o.installation !== dp.installation?.key && <p className="muted" style={{ margin: 0 }}>{tx("De demo-gegevens van deze installatie worden gemaakt als je doorgaat.")}</p>}
+              </>}
+              <div className="row" style={{ justifyContent: "flex-end" }}><button type="button" className="btn primary" onClick={() => setStep("photos")}>{tx("Volgende")}</button></div>
+            </div>
+          )}
+          {step === "photos" && (
+            <div className="form" style={{ display: "grid", gap: ".8rem" }}>
+              <p className="muted" style={{ margin: 0 }}><b>{tx("Stap 2 van 3")}</b> · {tx("Foto's van de demo-gegevens")}</p>
+              <p style={{ margin: 0 }}>{tx("De demo-gegevens hebben getekende voorbeeldplaatjes. Vervang ze door echte, rechtenvrije foto's van het web (Pexels of Unsplash), passend bij de naam van het artikel of het plaatje.")}</p>
+              {dp && !dp.ready && <div className="alert">{tx(dp.hint || "Koppel Pexels of Unsplash bij Admin → API keys (een gratis sleutel) om vrije foto's te kunnen zoeken.")}</div>}
+              {dp && (dp.kinds || []).filter((k) => k.will_exist).map((k) => (
+                <label key={k.kind} className="check sec-toggle"><span className="switch"><input type="checkbox" disabled={!dp.ready} checked={!!o.demoPhotos?.[k.kind] && dp.ready} onChange={(e) => setO({ ...o, demoPhotos: { ...(o.demoPhotos || {}), [k.kind]: e.target.checked } })} /><span /></span>
+                  <span>{tx(k.label)}{k.count > 0 && <small className="muted"> · {k.count}</small>} <small className="muted" style={{ display: "block" }}>{tx(k.what)}{dp.source_name && ` ${tx("Bron")}: ${dp.source_name}.`}</small></span></label>
+              ))}
+              {dp && !(dp.kinds || []).some((k) => k.will_exist) && <p className="muted">{tx("Er zijn geen demo-plaatjes om te vervangen.")}</p>}
+              <div className="row" style={{ justifyContent: "space-between" }}><button type="button" className="btn" onClick={() => setStep("demo")}>{tx("Terug")}</button><button type="button" className="btn primary" onClick={() => setStep("main")}>{tx("Volgende")}</button></div>
+            </div>
+          )}
+          {step === "main" && <p className="muted" style={{ margin: 0 }}><b>{tx("Stap 3 van 3")}</b> · {tx("Keuzes")} · <button type="button" className="link-btn" onClick={() => setStep("photos")}>{tx("Terug")}</button></p>}
+          {step === "main" && <Tabs value={tab} onChange={setTab} tabs={[["choices", "Keuzes"], ["check", `${tx("Controle")}${rep ? ` (${rep.fouten || 0}/${rep.waarschuwingen || 0})` : ""}`], ["what", "Wat wordt er gemaakt?"]]} />}
+          {step === "main" && tab === "choices" && (
             <div className="form" style={{ display: "grid", gap: ".9rem" }}>
               <div className="dw-grid" style={{ display: "grid", gap: ".7rem", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
                 {[["blocks", "Bewerkbaar (blokken)", "Alles aan te passen met de pagina-editor, de modules en de systeemobjecten."], ["design", "Exact (1 op 1)", "De pagina ziet er precies uit als het ontwerp."]].map(([k, l, h]) => (
@@ -458,8 +500,8 @@ function CreatePopup({ job, onClose, onCreate, onReview, onDesign, onLocate }) {
               </div>
             </div>
           )}
-          {tab === "check" && <CheckReport rep={rep} checking={checking} onRecheck={recheck} job={job} onLocate={onLocate} onDesign={(d) => { onDesign && onDesign(d); recheck(); }} />}
-          {tab === "what" && (
+          {step === "main" && tab === "check" && <CheckReport rep={rep} checking={checking} onRecheck={recheck} job={job} onLocate={onLocate} onDesign={(d) => { onDesign && onDesign(d); recheck(); }} />}
+          {step === "main" && tab === "what" && (
             <div className="muted" style={{ display: "grid", gap: ".6rem" }}>
               <p style={{ margin: 0 }}>{`${n} ${tx("pagina's")} · ${photos} ${tx("foto's")}`}</p>
               <p style={{ margin: 0 }}>{tx("De pagina's worden aangemaakt en gevuld met de inhoud van het ontwerp, met de afbeeldingen in de mediabibliotheek. Je ziet de voortgang met een percentage.")}</p>
@@ -1436,6 +1478,11 @@ export function AiCreatorPopup({ jobId, onClose, onImport, onApply }) {
       }
     } catch (x) { setErr(errorText(x)); } finally { setUpBusy(false); }
   };
+  const pickPages = async (u, p) => {  // the page(s) of a PDF that are the design: at least one; the colours and the text follow at once
+    const now = u.selected || [1], next = now.includes(p) ? now.filter((x) => x !== p) : [...now, p].sort((a, b) => a - b);
+    if (!next.length) return;
+    try { await api(`/sitecreator/${jobId}/uploads/`, { method: "PATCH", body: { id: u.id, pages: next } }); await reload(true); } catch (x) { setErr(errorText(x)); }
+  };
   const dropUpload = async (id) => { try { await api(`/sitecreator/${jobId}/uploads/`, { method: "DELETE", body: { id } }); await reload(true); } catch (x) { setErr(errorText(x)); } };
   const shoot = async () => {
     setShooting(true); setErr("");
@@ -1738,13 +1785,27 @@ export function AiCreatorPopup({ jobId, onClose, onImport, onApply }) {
               {blocksOpen && (ready || chatMode) && <PartsBlock job={job} catalog={partCat} onOpen={openParts} onChange={changeParts} />}
               {blocksOpen && chatMode && <PhotoSlots job={job} onJob={merge} onAsk={async (t) => { try { merge(await api(`/sitecreator/${jobId}/chat/`, { method: "POST", body: { text: t, page, lang: getLanguage() } })); } catch (x) { setErr(errorText(x)); } }} onShow={(file) => { const p = pages.find((q) => String(job.files?.[q.file] || "").toLowerCase().includes(file)); if (p) setPage(p.file); return p?.title || ""; }} />}
               {blocksOpen && (ready || chatMode) && <div aria-hidden="true" style={{ flex: "none", height: ".6rem" }} />}  {/* room between the last block and the line above the input */}
-              {uploads.length > 0 && <div style={{ display: "flex", gap: ".4rem", flexWrap: "wrap", padding: ".5rem .7rem 0", borderTop: "1px solid var(--line)" }} aria-label={tx("PDF-bestanden bij je bericht")}>{uploads.map((u) => <span key={u.id} className="badge" style={{ display: "inline-flex", alignItems: "center", gap: ".35rem", padding: ".25rem .5rem", borderRadius: 8, border: "1px solid var(--line)", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>PDF · {u.name}{u.pages ? ` (${u.pages} p.)` : ""}{u.images ? ` · ${u.images} ${tx("afbeeldingen")}` : ""}<button type="button" className="pb-panelx" onClick={() => dropUpload(u.id)} aria-label={tx("Bestand weghalen")}>×</button></span>)}</div>}
+              {uploads.length > 0 && <div style={{ display: "flex", gap: ".4rem", flexWrap: "wrap", padding: ".5rem .7rem 0", borderTop: "1px solid var(--line)" }} aria-label={tx("PDF-bestanden bij je bericht")}>{uploads.map((u) => <span key={u.id} className="badge" style={{ display: "inline-flex", alignItems: "center", gap: ".35rem", padding: ".25rem .5rem", borderRadius: 8, border: "1px solid var(--line)", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>PDF · {u.name}{u.pages ? ` (${u.pages} p.)` : ""}{u.images && !u.page_thumbs ? ` · ${u.images} ${tx("afbeeldingen")}` : ""}<button type="button" className="pb-panelx" onClick={() => dropUpload(u.id)} aria-label={tx("Bestand weghalen")}>×</button></span>)}</div>}
+              {uploads.filter((u) => (u.page_thumbs || []).length > 1).map((u) => (
+                <div key={`pg-${u.id}`} style={{ padding: ".4rem .7rem 0" }} role="group" aria-label={tx("Kies de pagina's van het ontwerp")}>
+                  <small className="muted" style={{ display: "block", marginBottom: ".3rem" }}>{tx("Kies de pagina('s) van het ontwerp")} · {u.name}</small>
+                  <div style={{ display: "flex", gap: ".4rem", overflowX: "auto", paddingBottom: ".3rem" }}>
+                    {u.page_thumbs.map((src, i) => { const on = (u.selected || [1]).includes(i + 1); return (
+                      <button type="button" key={i} onClick={() => pickPages(u, i + 1)} aria-pressed={on} aria-label={`${tx("Pagina")} ${i + 1}`} title={`${tx("Pagina")} ${i + 1}`} style={{ flex: "none", position: "relative", padding: 0, border: `2px solid ${on ? "var(--blue)" : "var(--line)"}`, borderRadius: 8, overflow: "hidden", background: "var(--card)", cursor: "pointer", opacity: on ? 1 : .6 }}>
+                        <img src={src} alt="" style={{ display: "block", height: 96, width: "auto" }} />
+                        <span style={{ position: "absolute", left: 4, top: 4, minWidth: 20, height: 20, borderRadius: 10, background: on ? "var(--blue)" : "rgba(0,0,0,.55)", color: "#fff", fontSize: ".72rem", display: "grid", placeItems: "center" }}>{i + 1}</span>
+                      </button>); })}
+                  </div>
+                </div>
+              ))}
               {shots.length > 0 && <div style={{ display: "flex", gap: ".4rem", flexWrap: "wrap", padding: ".5rem .7rem 0", borderTop: "1px solid var(--line)" }} aria-label={tx("Screenshots bij je bericht")}>{shots.map((u, k) => <span key={k} style={{ position: "relative" }}><img loading="lazy" decoding="async" src={u} alt={tx("Screenshot")} style={{ display: "block", height: 54, borderRadius: 8, border: "1px solid var(--line)" }} /><button type="button" className="pb-panelx" onClick={() => setShots((s) => s.filter((_, i) => i !== k))} aria-label={tx("Screenshot weghalen")} style={{ position: "absolute", top: -6, right: -6 }}>×</button></span>)}<small className="muted" style={{ alignSelf: "center" }}>{tx("gaat mee met je volgende bericht")}</small></div>}
               {parts && <PartsPicker job={job} catalog={partCat} onClose={() => setParts(false)} onSaved={savedParts} />}
-              <form onSubmit={send} style={{ padding: ".7rem", borderTop: shots.length || uploads.length ? 0 : "1px solid var(--line)", display: "flex", gap: ".5rem", alignItems: "flex-end" }}>
+              <form onSubmit={send} style={{ padding: ".7rem", borderTop: shots.length || uploads.length ? 0 : "1px solid var(--line)", display: "flex", flexDirection: "column", gap: ".5rem" }}>
                 <input ref={upIn} type="file" accept="image/png,image/jpeg,image/webp,application/pdf,.pdf" multiple hidden onChange={(e) => { pickFiles(e.target.files); e.target.value = ""; }} />
+                <textarea ref={inputEl} rows={3} style={{ width: "100%" }} value={text} maxLength={2000} disabled={running} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && (text.trim() || attached)) send(e); }} placeholder={tx("Wat moet er anders? bv. maak de kop rustiger, voeg een prijzenblok toe")} />
+                <div style={{ display: "flex", gap: ".5rem", alignItems: "center", justifyContent: "space-between" }}>  {/* the buttons stand under the message: add a file at the left, send at the right */}
                 <span style={{ position: "relative", display: "inline-flex" }}>
-                  <button type="button" className="btn" disabled={running || sending || upBusy} onClick={() => setPlus((v) => !v)} aria-haspopup="menu" aria-expanded={plus} aria-label={tx("Toevoegen")} title={tx("Afbeeldingen, PDF-bestanden of systeemonderdelen toevoegen")}>{upBusy ? "…" : <IconPlus />}</button>
+                  <button type="button" className="btn" disabled={running || sending || upBusy} onClick={() => setPlus((v) => !v)} aria-haspopup="menu" aria-expanded={plus} aria-label={tx("Toevoegen")} title={tx("Afbeeldingen, PDF-bestanden of systeemonderdelen toevoegen")} style={{ display: "inline-flex", alignItems: "center", gap: ".45rem" }}>{upBusy ? "…" : <IconPlus />}<span>{tx("Bestand of afbeelding toevoegen")}</span></button>
                   {plus && (
                     <>
                       <span style={{ position: "fixed", inset: 0, zIndex: 30 }} onClick={() => setPlus(false)} aria-hidden="true" />
@@ -1755,8 +1816,8 @@ export function AiCreatorPopup({ jobId, onClose, onImport, onApply }) {
                     </>
                   )}
                 </span>
-                <textarea ref={inputEl} rows={3} style={{ flex: 1 }} value={text} maxLength={2000} disabled={running} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) send(e); }} placeholder={tx("Wat moet er anders? bv. maak de kop rustiger, voeg een prijzenblok toe")} />
-                <button className="btn primary" disabled={running || sending || (!text.trim() && !attached)} aria-label={tx("Aanpassen")}><IconSend /></button>
+                <button className="btn primary" disabled={running || sending || (!text.trim() && !attached)} aria-label={tx("Aanpassen")} title={!text.trim() && !attached ? tx("Schrijf een bericht, of voeg een afbeelding of PDF toe") : tx("Aanpassen")}><IconSend /></button>
+                </div>
               </form>
             </div>
             <div role="separator" aria-orientation="vertical" aria-label={tx("Breedte van de chat aanpassen")} title={tx("Sleep om de chat breder of smaller te maken (dubbelklik: standaard)")} onPointerDown={side.shut ? undefined : dragSide} onDoubleClick={() => saveSide({ ...side, w: 380 })}

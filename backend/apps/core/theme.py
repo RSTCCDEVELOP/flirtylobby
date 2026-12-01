@@ -154,7 +154,7 @@ HEADER_LAYOUTS = [
     {"value": "editorial", "label": "Editorial: menuknop links (zijmenu), logo midden, knoppen rechts", "css": ""},
     {"value": "shop", "label": "Winkel: logo links, menu in het midden, knoppen rechts", "css": ""},
 ]
-TOPBAR_ICONS = [{"value": k, "label": l, "css": ""} for k, l in [("truck", "Bezorgwagen"), ("calendar", "Kalender"), ("leaf", "Blad"), ("heart", "Hart"), ("star", "Ster"), ("shield", "Schild"), ("gift", "Cadeau"), ("none", "Geen icoon")]]
+TOPBAR_ICONS = [{"value": k, "label": l, "css": ""} for k, l in [("truck", "Bezorgwagen"), ("calendar", "Kalender"), ("leaf", "Blad"), ("heart", "Hart"), ("star", "Ster"), ("shield", "Schild"), ("gift", "Cadeau"), ("check", "Vinkje"), ("pin", "Locatie"), ("tools", "Gereedschap"), ("return", "Retour"), ("none", "Geen icoon")]]
 TOPBAR_POS = [{"value": "top", "label": "Tegen de bovenkant geplakt (standaard)", "css": ""}, {"value": "header", "label": "Mee met de header", "css": ""}]
 TOPBAR_ALIGNS = [{"value": "between", "label": "Verdeeld over de breedte", "css": ""}, {"value": "center", "label": "Gecentreerd", "css": ""}]
 HEADER_STYLES = [
@@ -326,6 +326,7 @@ SCHEMA = [
         number("side_menu_float", "Zijmenu: zwevend, afstand tot de rand van het scherm (px)", 0, "--side-menu-float", "", 0, 40, 2),
         number("side_menu_line", "Zijmenu: dikte van de lijnen (px)", 1, "--side-menu-line", "", 0, 4, 1),
         choice("header_side_div", "Zijmenu: lijnen tussen de menu-items", "no", None, YESNO),
+        choice("menu_numbers", "Zijmenu: genummerde menu-items (01, 02 ...)", "no", None, YESNO),
         number("side_menu_shadow", "Zijmenu: schaduw (%)", 40, "--side-menu-shadow", "", 0, 100, 5),
         number("side_menu_igap", "Zijmenu: ruimte tussen de menu-items (px)", 2, "--side-menu-igap", "", 0, 16, 1),
         colorref("side_menu_bg", "Zijmenu: achtergrondkleur (leeg = zoals het thema)", "--side-menu-bg"),
@@ -354,6 +355,10 @@ SCHEMA = [
         choice("topbar_icon_1", "Topbalk: icoon van tekst 1", "truck", None, TOPBAR_ICONS),
         choice("topbar_icon_2", "Topbalk: icoon van tekst 2", "calendar", None, TOPBAR_ICONS),
         choice("topbar_icon_3", "Topbalk: icoon van tekst 3", "leaf", None, TOPBAR_ICONS),
+        choice("topbar_icon_4", "Topbalk: icoon van tekst 4", "return", None, TOPBAR_ICONS),
+        choice("topbar_icon_5", "Topbalk: icoon van tekst 5", "star", None, TOPBAR_ICONS),
+        choice("topbar_tools", "Topbalk: taal- en valutakiezer rechts", "no", None, YESNO),
+        choice("topbar_items", "Topbalk: aantal teksten", "3", None, [{"value": "3", "label": "3 teksten", "css": ""}, {"value": "5", "label": "5 teksten", "css": ""}]),
         colorref("topbar_bg", "Topbalk: achtergrondkleur (leeg = primaire kleur)", "--topbar-bg"),
         colorref("topbar_fg", "Topbalk: tekstkleur (leeg = wit)", "--topbar-fg"),
         number("topbar_line_top", "Topbalk: lijn boven (dikte)", 0, "--topbar-lt", "px", 0, 8, 1),

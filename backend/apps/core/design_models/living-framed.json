@@ -1,0 +1,156 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "living-framed",
+ "name": "Living Framed",
+ "description": "Furniture shop on a dark page with a cream frame: tall category panels left and right, in the middle a rounded photo hero, favourites, a benefit bar, an inspiration band and showroom cards.",
+ "tags": [
+  "shop",
+  "furniture",
+  "frame",
+  "panels",
+  "showrooms"
+ ],
+ "match": [
+  "living framed",
+  "woonwinkel kader"
+ ],
+ "brief": {
+  "business": "Furniture and interior shop with several showrooms",
+  "audience": "people who furnish their home",
+  "tone": "warm, natural, design-minded",
+  "languages": [
+   "nl"
+  ]
+ },
+ "theme": {
+  "topbar": "show",
+  "topbar_items": "5",
+  "topbar_icon_1": "pin",
+  "topbar_icon_2": "truck",
+  "topbar_icon_3": "tools",
+  "topbar_icon_4": "return",
+  "topbar_icon_5": "star",
+  "topbar_pos": "top",
+  "topbar_align": "between",
+  "header_layout": "shop",
+  "header_style": "solid",
+  "header_width": "content",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Nieuw"
+  },
+  {
+   "title": "Woonkamer",
+   "children": [
+    {
+     "title": "Banken"
+    },
+    {
+     "title": "Fauteuils"
+    }
+   ]
+  },
+  {
+   "title": "Eethoek",
+   "children": [
+    {
+     "title": "Eettafels"
+    },
+    {
+     "title": "Stoelen"
+    }
+   ]
+  },
+  {
+   "title": "Slaapkamer",
+   "children": [
+    {
+     "title": "Bedden"
+    },
+    {
+     "title": "Kasten"
+    }
+   ]
+  },
+  {
+   "title": "Verlichting",
+   "children": [
+    {
+     "title": "Tafellampen"
+    }
+   ]
+  },
+  {
+   "title": "Inspiratie"
+  },
+  {
+   "title": "Vestigingen"
+  },
+  {
+   "title": "Over ons"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Timeless design, natural materials and a warm atmosphere for every interior.",
+   "sections": [
+    {
+     "layout": "band",
+     "id": "frame",
+     "cols": "1-2-1",
+     "bg": "none",
+     "valign": "top",
+     "cells": [
+      {
+       "tag": "ui-category-panels",
+       "id": "links",
+       "goal": "Two tall photo panels with a title, a text and an outline button: Woonkamer ('Moderne banken, fauteuils en salontafels.') and Eethoek ('Eettafels, stoelen en stijlvolle combinaties.')"
+      },
+      {
+       "tag": "ui-hero-image",
+       "id": "hero",
+       "goal": "Rounded photo hero: 'Design voor elk interieur.' / lead / olive button 'Shop de collectie' and outline button 'Laat je inspireren'",
+       "also": [
+        {
+         "tag": "ui-section-heading",
+         "id": "favorieten-kop",
+         "goal": "'Onze favorieten' centred, with 'Een selectie van populaire items uit onze collectie.'"
+        },
+        {
+         "tag": "ui-product-cards",
+         "id": "favorieten",
+         "goal": "Four product cards with a label (Nieuw, Bestseller, Populair), a heart, name, short text and price"
+        },
+        {
+         "tag": "ui-feature-bar",
+         "id": "voordelen",
+         "goal": "Gratis bezorging (vanaf 499) | Montageservice (vakkundig en zorgeloos) | 30 dagen bedenktijd | Duurzame keuzes"
+        },
+        {
+         "tag": "ui-inspiration-band",
+         "id": "inspiratie",
+         "goal": "INTERIEUR INSPIRATIE / 'Laat je inspireren' / text / outline button 'Bekijk inspiratie'; a large photo on the left and three small photos on the right"
+        },
+        {
+         "tag": "ui-location-cards",
+         "id": "vestigingen",
+         "goal": "'Onze vestigingen door heel Nederland' / text / button 'Vind een vestiging'; five cards with photo, city and the name of the showroom"
+        }
+       ]
+      },
+      {
+       "tag": "ui-category-panels",
+       "id": "rechts",
+       "goal": "Two tall photo panels with a title, a text and an outline button: Slaapkamer ('Bedden, kasten en rustgevende essentials.') and Verlichting ('Sfeervolle opbergruimte voor elk interieur.')"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

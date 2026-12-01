@@ -1,0 +1,87 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "dating-digital",
+ "name": "Digital First",
+ "description": "Product-like page: a white header with a button, a hero in a rounded soft panel with two portrait cards with a name label, a filter bar to find profiles, three numbered steps and a dark call-to-action band.",
+ "tags": [
+  "community",
+  "dating",
+  "digital",
+  "app"
+ ],
+ "match": [
+  "digital first"
+ ],
+ "brief": {
+  "business": "Dating or community site for a special audience",
+  "audience": "singles who want a calm, serious way to meet",
+  "tone": "warm, trustworthy, personal",
+  "languages": [
+   "nl"
+  ]
+ },
+ "theme": {
+  "header_layout": "split",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "menu_style": "text",
+  "footer_layout": "minimal",
+  "footer_tone": "card"
+ },
+ "menu": [
+  {
+   "title": "Ontdek"
+  },
+  {
+   "title": "Hoe het werkt"
+  },
+  {
+   "title": "Events"
+  },
+  {
+   "title": "Over ons"
+  },
+  {
+   "title": "Inloggen"
+  },
+  {
+   "title": "Word lid",
+   "cta": true
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Meet people who share your life and values.",
+   "sections": [
+    {
+     "tag": "ui-hero-profiles",
+     "id": "hero",
+     "goal": "EEN MATCH DIE BIJ JE LEVEN PAST / 'Grootse plannen. Echte connecties.' / lead of two short lines / button 'Ontdek jouw match'; two tall portrait cards with a name label (name and profession)"
+    },
+    {
+     "tag": "ui-filter-bar",
+     "id": "zoeken",
+     "goal": "'Ontdek wie bij je past': three fields (Leeftijd, Regio, Interesses) and a button 'Bekijk profielen'"
+    },
+    {
+     "tag": "ui-steps-process",
+     "id": "stappen",
+     "goal": "ZO WERKT HET / 'Van profiel tot eerste date.'; three numbered steps: Maak je profiel, Ontdek matches, Spreek af"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "events",
+     "goal": "Dark band: 'Liever eerst offline kennismaken?' / 'Ontdek bijeenkomsten voor ondernemende singles.' / button 'Bekijk events'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "One simple line: brand, links Privacy, Veilig daten, Contact, Voorwaarden"
+    }
+   ]
+  }
+ ]
+}

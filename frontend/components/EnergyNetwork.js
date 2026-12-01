@@ -51,7 +51,7 @@ function SitePopup({ site, onClose, onSaved }) {
           {tab === "link" && (
             <form className="form" onSubmit={submit} style={{ display: "grid", gap: ".9rem" }}>
               {err && <div className="alert">{err}</div>}
-              <label>{tx("Naam")}<input required autoFocus value={f.name} maxLength={120} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="Hebbes Fashion" /></label>
+              <label>{tx("Naam")}<input required autoFocus value={f.name} maxLength={120} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="Voorbeeld Mode" /></label>
               <label>{tx("Adres van de API")}<input required value={f.url} onChange={(e) => setF({ ...f, url: e.target.value })} placeholder="https://localhost:8000/api/energy/public/" /><small className="muted">{tx("Het adres van de website of van de API mag ook.")}</small></label>
               <label>{tx("Sleutel")} <small className="muted">{site?.api_key ? tx("leeg laten = niet wijzigen") : tx("optioneel")}</small><input value={f.api_key} onChange={(e) => setF({ ...f, api_key: e.target.value })} autoComplete="off" placeholder={tx("de sleutel van die website")} /></label>
               <div className="row" style={{ justifyContent: "flex-end" }}>

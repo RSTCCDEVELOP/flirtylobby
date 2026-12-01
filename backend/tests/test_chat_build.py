@@ -1039,3 +1039,28 @@ def test_a_failed_design_asks_to_redo_or_go_on(django_user_model, monkeypatch):
         sitecreator.failed_choice(empty, "retry")  # nothing to redo
     empty.refresh_from_db()
     assert empty.status == "error"
+
+
+def test_the_footer_joins_the_page_in_the_creator():
+    css = sitecreator.layout_css({"max_width": 1100})
+    assert "margin-bottom: 0; padding-bottom: 0" in css and "body > footer { margin-top: 0; }" in css
+    assert "FOOTER JOINS THE PAGE" in sitecreator._RULES
+
+
+def test_the_shop_front_components_are_in_the_kit_and_the_creator():
+    import json
+    import zipfile
+    from pathlib import Path
+
+    z = sorted(Path(__file__).resolve().parents[2].joinpath("resource/components").glob("easy2edit-ui-kit-*.zip"))[-1]
+    zf = zipfile.ZipFile(z)
+    tags = {c["easy2edit_tag"]: c for c in json.loads(zf.read("components.json"))["components"]}
+    assert "ui-hero-slider" in tags and "ui-usp-bar" in tags
+    assert tags["ui-hero-slider"]["html"].count("e2e-heroslide ") == 3 and tags["ui-usp-bar"]["html"].count("e2e-usp__item") == 4
+    assert "data-e2e-heroslider" in zf.read("components.js").decode() and ".e2e-usp" in zf.read("components.css").decode()
+    assert "ui-hero-slider" in sitecreator.DIRECTIONS["photo"]["heroes"] and "SHOP FRONT" in sitecreator._RULES
+
+
+def test_a_band_can_have_three_columns_with_a_wide_middle_one():
+    assert sitecreator.LAYOUT_COLS["1-2-1"] == "1fr 2fr 1fr" and ".cols-1-2-1" in sitecreator.layout_css({"max_width": 1100})
+    assert "PREMIUM FASHION LOOK" in sitecreator._RULES and "ui-hero-arch" in sitecreator.DIRECTIONS["editorial"]["heroes"]

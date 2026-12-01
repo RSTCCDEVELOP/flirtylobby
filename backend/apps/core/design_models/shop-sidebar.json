@@ -1,0 +1,96 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "shop-sidebar",
+ "name": "Modern Sidebar",
+ "description": "Fashion shop with a vertical side menu with icons, a pink text panel with a diagonal edge over a photo with three tilted product cards, and a story section with a diagonal edge.",
+ "tags": [
+  "shop",
+  "fashion",
+  "sidebar",
+  "diagonal"
+ ],
+ "match": [
+  "modern sidebar",
+  "verticale navigatie",
+  "vertical navigation",
+  "side menu"
+ ],
+ "brief": {
+  "business": "Fashion Studio",
+  "audience": "women who want fashion with a timeless, refined character",
+  "tone": "warm, feminine, premium, editorial",
+  "languages": [
+   "nl"
+  ]
+ },
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_side": "left",
+  "header_side_unit": "pct",
+  "header_side_pct": 0,
+  "header_side_anchor": "browser",
+  "header_side_v": "top",
+  "header_side_div": "no",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Home",
+   "icon": "home"
+  },
+  {
+   "title": "Nieuw",
+   "icon": "hanger"
+  },
+  {
+   "title": "Collectie",
+   "icon": "layers"
+  },
+  {
+   "title": "Shop",
+   "icon": "grid",
+   "children": [
+    {
+     "title": "Kleding"
+    },
+    {
+     "title": "Accessoires"
+    }
+   ]
+  },
+  {
+   "title": "Lookbook",
+   "icon": "book"
+  },
+  {
+   "title": "Over ons",
+   "icon": "heart"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Fashion Studio",
+   "description": "Eigentijdse fashion met een verfijnde uitstraling, ontworpen voor elke dag.",
+   "sections": [
+    {
+     "tag": "ui-hero-showcase",
+     "id": "hero",
+     "goal": "Pink text panel with a diagonal edge: NIEUWE COLLECTIE, 'Tijdloze stijl, moderne elegantie.', lead, 'Shop de collectie' and 'Bekijk lookbook'; photo with the script text 'Nieuwe stijlen Nu online' and three tilted product cards (Satijnen Blouse, Gebreide Trui, Midi Jurk) with price and heart"
+    },
+    {
+     "tag": "ui-usp-bar",
+     "id": "usp",
+     "goal": "Gratis verzending in Nederland vanaf EUR 75 | 14 dagen bedenktijd | Duurzame en verantwoorde keuzes | Met zorg geselecteerd"
+    },
+    {
+     "tag": "ui-split-diagonal",
+     "id": "verhaal",
+     "goal": "HET VERHAAL / 'Ons verhaal' / text / button 'Ontdek ons verhaal'; photo with a diagonal edge on the left, pink background with the big monogram of the brand"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "services-classic",
+ "name": "Classic Trust",
+ "description": "Services firm with a top bar, a classic header with a call-to-action button, a dark split hero with a photo, a check bar, practice area cards and a closing call to action.",
+ "tags": [
+  "services",
+  "law",
+  "trust",
+  "horizontal-menu"
+ ],
+ "match": [
+  "classic trust",
+  "klassiek & vertrouwen",
+  "klassiek en vertrouwen"
+ ],
+ "brief": {
+  "business": "Law firm",
+  "audience": "entrepreneurs and private clients",
+  "tone": "calm, trustworthy, personal, premium",
+  "languages": [
+   "nl"
+  ]
+ },
+ "theme": {
+  "topbar": "show",
+  "topbar_icon_1": "none",
+  "topbar_icon_2": "none",
+  "topbar_icon_3": "none",
+  "topbar_pos": "top",
+  "topbar_align": "between",
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Home"
+  },
+  {
+   "title": "Expertise"
+  },
+  {
+   "title": "Ons team"
+  },
+  {
+   "title": "Inzichten"
+  },
+  {
+   "title": "Contact"
+  },
+  {
+   "title": "Plan een gesprek",
+   "cta": true
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Practical legal advice with personal attention and a clear approach.",
+   "sections": [
+    {
+     "tag": "ui-hero-split-dark",
+     "id": "hero",
+     "goal": "HELDER ADVIES. STERKE VERDEDIGING. / 'Uw belangen. Onze toewijding.' / lead text / gold button 'Maak een afspraak' and a text link 'Onze expertise'; a team photo on the right"
+    },
+    {
+     "tag": "ui-check-bar",
+     "id": "kernwaarden",
+     "goal": "Persoonlijke aandacht | Heldere communicatie | Oplossingsgericht | Onafhankelijk advies"
+    },
+    {
+     "tag": "ui-practice-cards",
+     "id": "expertise",
+     "goal": "WAAR WIJ U BIJ HELPEN / 'Onze rechtsgebieden' / link 'Bekijk alle expertise'; four cards: Ondernemingsrecht, Arbeidsrecht, Vastgoed & huurrecht, Geschillen & mediation"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "cta",
+     "goal": "Dark band: 'Een juridische vraag? Wij denken graag met u mee.' and a gold button 'Neem contact op'"
+    }
+   ]
+  }
+ ]
+}

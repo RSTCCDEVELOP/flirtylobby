@@ -21,7 +21,7 @@ from django.utils import timezone
 
 logger = logging.getLogger(__name__)
 
-PAGE_FIELDS = ("key", "kind", "title", "url", "scope", "in_menu", "enabled", "order", "audience", "new_tab", "module", "slugs", "setup", "devices", "cta", "label_link", "access")
+PAGE_FIELDS = ("key", "kind", "title", "url", "scope", "in_menu", "enabled", "order", "audience", "new_tab", "module", "slugs", "setup", "devices", "cta", "icon", "label_link", "access")
 DELAY = 20  # seconds: changes that follow each other become one write
 _state = {"timer": None, "last": 0.0}
 

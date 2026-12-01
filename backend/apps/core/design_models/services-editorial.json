@@ -1,0 +1,105 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "services-editorial",
+ "name": "Editorial Services",
+ "description": "Premium services firm with a top bar, a header with the logo in the middle and a button, photo tiles with labels on both sides around a light card with the heading, tinted practice cards and a closing band.",
+ "tags": [
+  "services",
+  "law",
+  "editorial",
+  "premium",
+  "tiles"
+ ],
+ "match": [
+  "editorial services",
+  "premium & editorial",
+  "premium en editorial"
+ ],
+ "brief": {
+  "business": "Law firm",
+  "audience": "entrepreneurs and private clients",
+  "tone": "calm, trustworthy, personal, premium",
+  "languages": [
+   "nl"
+  ]
+ },
+ "theme": {
+  "topbar": "show",
+  "topbar_icon_1": "none",
+  "topbar_icon_2": "none",
+  "topbar_icon_3": "none",
+  "topbar_pos": "top",
+  "topbar_align": "between",
+  "header_layout": "split",
+  "header_style": "solid",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Expertise"
+  },
+  {
+   "title": "Onze aanpak"
+  },
+  {
+   "title": "Ons team"
+  },
+  {
+   "title": "Inzichten"
+  },
+  {
+   "title": "Over ons"
+  },
+  {
+   "title": "Contact",
+   "cta": true
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Practical legal advice with personal attention and a clear approach.",
+   "sections": [
+    {
+     "layout": "band",
+     "id": "frame",
+     "cols": "1-2-1",
+     "bg": "none",
+     "valign": "center",
+     "screen": true,
+     "cells": [
+      {
+       "tag": "ui-photo-tiles",
+       "id": "links",
+       "goal": "Two tall photos with labels '01 / Ons kantoor' and '03 / Onze mensen'"
+      },
+      {
+       "tag": "ui-hero-card-center",
+       "id": "hero",
+       "goal": "EEN HELDERE BLIK OP COMPLEXE ZAKEN / 'Recht door zee. Met oog voor u.' (second line italic) / gold underline / lead / buttons 'Plan een kennismaking' and 'Onze expertise'",
+       "also": [
+        {
+         "tag": "ui-practice-tint",
+         "id": "specialismen",
+         "goal": "ONZE SPECIALISMEN / 'Kennis die verder helpt.'; four tinted cards in two columns"
+        }
+       ]
+      },
+      {
+       "tag": "ui-photo-tiles",
+       "id": "rechts",
+       "goal": "Two tall photos with labels '02 / Advies' and '04 / Het team'"
+      }
+     ]
+    },
+    {
+     "tag": "ui-cta",
+     "id": "cta",
+     "goal": "Band: 'Van eerste vraag tot de volgende stap.' / 'Samen brengen we uw juridische mogelijkheden in kaart.' / gold button 'Neem contact op'"
+    }
+   ]
+  }
+ ]
+}

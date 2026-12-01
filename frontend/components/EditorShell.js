@@ -99,9 +99,9 @@ export default function EditorShell({ open, setOpen, view, setView, title, savin
               {stMenu && <>
                 <div className="pb-tb-dropbg" onClick={() => setStMenu(false)} />
                 <div className="pb-tb-dropmenu" role="menu">
-                  <button type="button" role="menuitem" onClick={() => openSettings("")}>{ICON.gear}<span>{tx("Instellingen")}</span></button>
-                  <button type="button" role="menuitem" onClick={() => openSettings("global")}>{ICON.globe}<span>{tx("Global")}</span></button>
-                  {typeof document !== "undefined" && document.documentElement.dataset.aiimprove === "1" && <button type="button" role="menuitem" onClick={() => { setStMenu(false); window.dispatchEvent(new Event("pb-ai-improve")); }}>{ICON.ai}<span>{tx("AI gebruiken")}</span></button>}
+                  <button type="button" role="menuitem" data-hk="st-settings" onClick={() => openSettings("")}>{ICON.gear}<span>{tx("Instellingen")}</span></button>
+                  <button type="button" role="menuitem" data-hk="st-global" onClick={() => openSettings("global")}>{ICON.globe}<span>{tx("Global")}</span></button>
+                  {typeof document !== "undefined" && document.documentElement.dataset.aiimprove === "1" && <button type="button" role="menuitem" data-hk="st-ai" onClick={() => { setStMenu(false); window.dispatchEvent(new Event("pb-ai-improve")); }}>{ICON.ai}<span>{tx("AI gebruiken")}</span></button>}
                 </div>
               </>}
             </div>
@@ -111,12 +111,12 @@ export default function EditorShell({ open, setOpen, view, setView, title, savin
               {pgMenu && <>
                 <div className="pb-tb-dropbg" onClick={() => setPgMenu(false)} />
                 <div className="pb-tb-dropmenu" role="menu">
-                  <button type="button" role="menuitem" onClick={() => { setPgMenu(false); setNewPage(true); }}>{ICON.plus}<span>{tx("Nieuwe pagina")}</span></button>
-                  <button type="button" role="menuitem" onClick={() => { setPgMenu(false); setView("page"); setOpen(true); }}>{ICON.file}<span>{tx("Pagina settings")}</span></button>
-                  <button type="button" role="menuitem" onClick={() => { setPgMenu(false); window.dispatchEvent(new Event("pb-page-templates")); }}>{ICON.templates}<span>{tx("Page templates")}</span></button>
-                  <button type="button" role="menuitem" onClick={() => { setPgMenu(false); openSettings("header"); }}>{ICON.header}<span>{tx("Header bewerken")}</span></button>
-                  <button type="button" role="menuitem" onClick={() => { setPgMenu(false); openSettings("footer"); }}>{ICON.footer}<span>{tx("Footer bewerken")}</span></button>
-                  <button type="button" role="menuitem" onClick={() => { setPgMenu(false); openSettings("topbar"); }}>{ICON.topbar}<span>{tx("Topbalk")}</span></button>
+                  <button type="button" role="menuitem" data-hk="pg-new" onClick={() => { setPgMenu(false); setNewPage(true); }}>{ICON.plus}<span>{tx("Nieuwe pagina")}</span></button>
+                  <button type="button" role="menuitem" data-hk="pg-settings" onClick={() => { setPgMenu(false); setView("page"); setOpen(true); }}>{ICON.file}<span>{tx("Pagina settings")}</span></button>
+                  <button type="button" role="menuitem" data-hk="pg-templates" onClick={() => { setPgMenu(false); window.dispatchEvent(new Event("pb-page-templates")); }}>{ICON.templates}<span>{tx("Page templates")}</span></button>
+                  <button type="button" role="menuitem" data-hk="pg-header" onClick={() => { setPgMenu(false); openSettings("header"); }}>{ICON.header}<span>{tx("Header bewerken")}</span></button>
+                  <button type="button" role="menuitem" data-hk="pg-footer" onClick={() => { setPgMenu(false); openSettings("footer"); }}>{ICON.footer}<span>{tx("Footer bewerken")}</span></button>
+                  <button type="button" role="menuitem" data-hk="pg-topbar" onClick={() => { setPgMenu(false); openSettings("topbar"); }}>{ICON.topbar}<span>{tx("Topbalk")}</span></button>
                 </div>
               </>}
             </div>

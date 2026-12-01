@@ -123,7 +123,7 @@ def build(page, menus=False, system=False):
             missing.append(ref)
 
     manifest = {"format": FORMAT, "version": VERSION, "key": page.key, "missing_files": missing, "scope": page.scope, "kind": "content", "title": page.title,
-                "audience": page.audience, "in_menu": page.in_menu, "new_tab": page.new_tab, "cta": page.cta, "label_link": page.label_link, "devices": page.devices or {},
+                "audience": page.audience, "in_menu": page.in_menu, "new_tab": page.new_tab, "cta": page.cta, "icon": page.icon, "label_link": page.label_link, "devices": page.devices or {},
                 "background": bg(page.background), "layout": data, "content": content, "objects": sorted(slugs), "requires": requirements(sorted(slugs), bool(files)),
                 "media": {p: {"kind": kind_of(p)} for p in files}}
     if menus:
@@ -147,7 +147,7 @@ def as_zip(page, keep=True, system=False):
 
 BUNDLE = "selected_pages.zip"
 MENU_FILE = "menu.json"
-MENU_FIELDS = ("key", "kind", "title", "url", "in_menu", "new_tab", "audience", "devices", "cta", "label_link", "slugs", "order", "enabled")
+MENU_FIELDS = ("key", "kind", "title", "url", "in_menu", "new_tab", "audience", "devices", "cta", "icon", "label_link", "slugs", "order", "enabled")
 
 
 def menu_row(page, with_parent=False):
@@ -432,7 +432,7 @@ def _import_zip(data, user, scope=None, mode="copy", menus=False, source=None):
     last = Page.objects.order_by("-order").first()
     devices = man.get("devices") if isinstance(man.get("devices"), dict) else {}
     p = Page.objects.create(key=key, kind="content", scope=scope, title=title, audience="members" if scope == "private" else (man.get("audience") if man.get("audience") in ("all", "members", "guests") else "all"),
-                            in_menu=bool(man.get("in_menu")), new_tab=bool(man.get("new_tab")), cta=bool(man.get("cta")), label_link=bool(man.get("label_link")),
+                            in_menu=bool(man.get("in_menu")), new_tab=bool(man.get("new_tab")), cta=bool(man.get("cta")), icon=str(man.get("icon") or "")[:24], label_link=bool(man.get("label_link")),
                             devices={k: bool(devices.get(k, True)) for k in service.DEVICES}, background=bg(man.get("background")), order=(last.order + 1) if last else 0)
     service.fill_slugs(p)
     if prev:
@@ -472,7 +472,7 @@ def apply_menu(rows, mapping):
             dev = it.get("devices") if isinstance(it.get("devices"), dict) else {}
             Page.objects.create(key=k, kind=it["kind"], title=it.get("title") if isinstance(it.get("title"), dict) else {"nl": k}, url=str(it.get("url") or "")[:300], scope="public",
                                 in_menu=bool(it.get("in_menu")), new_tab=bool(it.get("new_tab")), audience=it.get("audience") if it.get("audience") in ("all", "members", "guests") else "all",
-                                devices={x: bool(dev.get(x, True)) for x in service.DEVICES}, cta=bool(it.get("cta")), label_link=bool(it.get("label_link")), order=int(it.get("order") or 0))
+                                devices={x: bool(dev.get(x, True)) for x in service.DEVICES}, cta=bool(it.get("cta")), icon=str(it.get("icon") or "")[:24], label_link=bool(it.get("label_link")), order=int(it.get("order") or 0))
             made.add(k)
     placed = 0
     touch = {local(k) for k in mapping} | set(mapping.values()) | made

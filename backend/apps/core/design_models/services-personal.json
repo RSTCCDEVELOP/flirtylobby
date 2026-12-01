@@ -1,0 +1,91 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "services-personal",
+ "name": "Personal Modern",
+ "description": "Services firm with a dark vertical menu with numbered items and a button at the bottom, a light split hero with a meeting photo, a process strip, practice areas as a list and a photo band with the team.",
+ "tags": [
+  "services",
+  "law",
+  "personal",
+  "sidebar"
+ ],
+ "match": [
+  "personal modern",
+  "persoonlijk & modern",
+  "persoonlijk en modern"
+ ],
+ "brief": {
+  "business": "Law firm",
+  "audience": "entrepreneurs and private clients",
+  "tone": "calm, trustworthy, personal, premium",
+  "languages": [
+   "nl"
+  ]
+ },
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_side": "left",
+  "header_side_unit": "pct",
+  "header_side_pct": 0,
+  "header_side_anchor": "browser",
+  "header_side_v": "top",
+  "header_side_div": "no",
+  "menu_numbers": "yes",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Home"
+  },
+  {
+   "title": "Rechtsgebieden"
+  },
+  {
+   "title": "Ons team"
+  },
+  {
+   "title": "Over ons"
+  },
+  {
+   "title": "Artikelen"
+  },
+  {
+   "title": "Contact"
+  },
+  {
+   "title": "Plan een gesprek",
+   "cta": true
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Practical legal advice with personal attention and a clear approach.",
+   "sections": [
+    {
+     "tag": "ui-hero-split",
+     "id": "hero",
+     "goal": "RECHT MET AANDACHT / 'Samen verder. Met zekerheid.' / lead text / dark button 'Ontdek onze aanpak'; photo of a conversation on the right"
+    },
+    {
+     "tag": "ui-process-strip",
+     "id": "aanpak",
+     "goal": "Luisteren 01 | Analyseren 02 | Handelen 03 | Samen verder 04"
+    },
+    {
+     "tag": "ui-practice-list",
+     "id": "expertise",
+     "goal": "RECHTSGEBIEDEN / 'Waar kunnen we u mee helpen?'; four rows with an icon, title and short text"
+    },
+    {
+     "tag": "ui-photo-band",
+     "id": "team",
+     "goal": "DE MENS ACHTER HET RECHT / 'Een advocaat die naast u staat.' / short text / gold button 'Ontmoet ons team'; small portrait photo on the left"
+    }
+   ]
+  }
+ ]
+}

@@ -16,6 +16,9 @@ export const ICON_PATHS = {
   return: <path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" />,
   lock: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>,
   phone: <path d="M6 4h4l2 5-2.5 1.5a11 11 0 0 0 4.5 4.5L15 12l5 2v4a2 2 0 0 1-2 2A14 14 0 0 1 4 6a2 2 0 0 1 2-2z" />,
+  pin: <><path d="M12 21s-6-5.6-6-11a6 6 0 0112 0c0 5.4-6 11-6 11z" /><circle cx="12" cy="10" r="2.2" /></>,
+  tools: <><path d="M4 20l8-8M14 4l6 6M15 9l-6 6" /><path d="M18 3l3 3-3 3M3 6l3-3 3 3" /></>,
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   gift: <><rect x="4" y="9" width="16" height="11" rx="1" /><path d="M3 9h18M12 9v11M12 9c-3 0-4-4-1.5-4C12 5 12 9 12 9zm0 0c3 0 4-4 1.5-4C12 5 12 9 12 9z" /></>,
 };
 

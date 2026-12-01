@@ -11,6 +11,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { tx } from "../lib/t";
+import { MenuIcon } from "./MenuIcons";
 import { IconMenu, IconX } from "./Icons";
 import { getLanguage } from "../lib/t";
 import { useSession } from "./Session";
@@ -56,8 +57,9 @@ function Leaf({ it, pathname, onNavigate, cls = "", preview = false, top = false
   const active = url === "/" ? pathname === "/" : !!url && !external && (pathname.startsWith(url) || pathname.startsWith(it.url) || Object.values(it.urls || {}).some((u) => u !== "/" && pathname.startsWith(u)));
   const c = `${active ? "active " : ""}${it.cta ? "cta " : ""}${cls}`.trim();
   const label = menuLabel(it.titles);
-  if (preview) return <a href="#" className={c} data-mid={it.id} data-top={top ? "1" : "0"} draggable={!!preview.draggable} onClick={(e) => e.preventDefault()}>{label}</a>;
-  return external ? <a href={url} className={c} onClick={onNavigate} {...target}>{label}</a> : <Link href={url || "#"} className={c} onClick={onNavigate} {...target}>{label}</Link>;
+  const shown = it.icon ? <><MenuIcon name={it.icon} />{label}</> : label;  // (the icon only shows in the side menu: css .hm-ico)
+  if (preview) return <a href="#" className={c} data-mid={it.id} data-top={top ? "1" : "0"} draggable={!!preview.draggable} onClick={(e) => e.preventDefault()}>{shown}</a>;
+  return external ? <a href={url} className={c} onClick={onNavigate} {...target}>{shown}</a> : <Link href={url || "#"} className={c} onClick={onNavigate} {...target}>{shown}</Link>;
 }
 
 function Item({ it, ctx }) {

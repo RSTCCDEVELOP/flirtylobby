@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
+import { MENU_ICONS } from "./MenuIcons";
 import Tabs from "./Tabs";
 
 const AUD = { all: "Iedereen", members: "Ingelogd", guests: "Bezoekers" };  // who sees the item in the menu
@@ -108,6 +109,7 @@ export default function MenuEditorPopup({ onClose }) {
         const e = edits[p.id];
         if (e?.title !== undefined && p.kind !== "content") { const main = e.title.trim() || name(p); body.title = Object.fromEntries((lang.languages.length ? lang.languages : [{ code: lang.default }]).map((l) => [l.code, main])); }
         if (e?.audience !== undefined && e.audience !== p.audience) body.audience = e.audience;
+        if (e?.icon !== undefined && e.icon !== (p.icon || "")) body.icon = e.icon;
         if (e?.url !== undefined && p.kind === "link") body.url = e.url;
         if (Object.keys(body).length) await api(`/pages/${p.id}/`, { method: "PATCH", body });
       }
@@ -155,6 +157,7 @@ export default function MenuEditorPopup({ onClose }) {
         {p.kind === "link" && <input className="mnu-url" value={edits[p.id]?.url ?? p.url ?? ""} placeholder="https://… of /pad" onChange={(e) => setEdits({ ...edits, [p.id]: { ...edits[p.id], url: e.target.value } })} aria-label={tx("Link")} />}
         {empty && <span className="mnu-warn" title={tx("Een menu-item zonder subitems staat niet in de header. Sleep een item op het midden van dit item om er een submenu van te maken.")}>{tx("Nog leeg: niet zichtbaar")}</span>}
         {notLive && <span className="mnu-warn" title={tx("Deze pagina staat niet live: hij staat pas in de header als je hem live zet bij Admin → Pagina's.")}>{tx("Niet live")}</span>}
+        <select className="mnu-icon" value={edits[p.id]?.icon ?? p.icon ?? ""} onChange={(e) => setEdits({ ...edits, [p.id]: { ...edits[p.id], icon: e.target.value } })} aria-label={tx("Icoon in het zijmenu")} title={tx("Icoon voor de naam in het zijmenu")}><option value="">{tx("Geen icoon")}</option>{Object.entries(MENU_ICONS).map(([k, v]) => <option key={k} value={k}>{tx(v[0])}</option>)}</select>
         <select className="mnu-aud" value={aud} onChange={(e) => setEdits({ ...edits, [p.id]: { ...edits[p.id], audience: e.target.value } })} aria-label={tx("Wie ziet dit item")} title={tx("Wie ziet dit item in het menu")}>{Object.entries(AUD).map(([k, v]) => <option key={k} value={k}>{tx(v)}</option>)}</select>
         <span className="mnu-kind">{tx(KIND[p.kind] || "Pagina")}</span>
         {free && <button type="button" className="mnu-del" onClick={() => remove(p)} title={tx("Verwijderen")} aria-label={tx("Verwijderen")}>×</button>}

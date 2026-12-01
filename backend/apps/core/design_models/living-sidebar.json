@@ -1,0 +1,114 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "living-sidebar",
+ "name": "Living Sidebar",
+ "description": "Furniture shop with a light vertical menu with icons and an account, wishlist and cart row, a photo hero, a strip of five promises, featured products with a raised middle card, showroom cards, an inspiration band and a newsletter bar.",
+ "tags": [
+  "shop",
+  "furniture",
+  "sidebar",
+  "showrooms"
+ ],
+ "match": [
+  "living sidebar",
+  "woonwinkel zijmenu"
+ ],
+ "brief": {
+  "business": "Furniture and interior shop with several showrooms",
+  "audience": "people who furnish their home",
+  "tone": "warm, natural, design-minded",
+  "languages": [
+   "nl"
+  ]
+ },
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_side": "left",
+  "header_side_unit": "pct",
+  "header_side_pct": 0,
+  "header_side_anchor": "browser",
+  "header_side_v": "top",
+  "header_side_div": "no",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Home",
+   "icon": "home"
+  },
+  {
+   "title": "Nieuw",
+   "icon": "star"
+  },
+  {
+   "title": "Woonkamer",
+   "icon": "layers",
+   "children": [
+    {
+     "title": "Banken"
+    }
+   ]
+  },
+  {
+   "title": "Eethoek",
+   "icon": "grid"
+  },
+  {
+   "title": "Slaapkamer",
+   "icon": "layers"
+  },
+  {
+   "title": "Verlichting",
+   "icon": "star"
+  },
+  {
+   "title": "Inspiratie",
+   "icon": "book"
+  },
+  {
+   "title": "Vestigingen",
+   "icon": "info"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Timeless design, natural materials and a warm atmosphere for every interior.",
+   "sections": [
+    {
+     "tag": "ui-hero-image",
+     "id": "hero",
+     "goal": "Large photo hero: 'Trendy wonen, natuurlijk thuis.' / lead / olive button 'Shop de collectie' and outline button 'Laat je inspireren'"
+    },
+    {
+     "tag": "ui-usp-bar",
+     "id": "usp",
+     "goal": "Snelle levering aan huis | Montageservice mogelijk | 30 dagen bedenktijd | Klantbeoordeling 4,8 / 5 met sterren | Duurzame en verantwoorde keuze"
+    },
+    {
+     "tag": "ui-featured-products",
+     "id": "uitgelicht",
+     "goal": "Three product cards on a soft blurred photo (the middle one bigger and higher) with label, heart, name, text, price and a round cart button; on the right 'Over ons' / 'Een Nederlands design woonmerk met karakter.' / button 'Ontdek ons verhaal'"
+    },
+    {
+     "tag": "ui-location-cards",
+     "id": "vestigingen",
+     "goal": "'Onze vestigingen door heel Nederland' / text / button 'Vind een vestiging'; five cards with photo, city and the name of the showroom"
+    },
+    {
+     "tag": "ui-inspiration-band",
+     "id": "inspiratie",
+     "goal": "INTERIEUR INSPIRATIE / 'Laat je inspireren' / text / outline button 'Bekijk inspiratie'; a large photo on the left and three small photos on the right"
+    },
+    {
+     "tag": "ui-newsletter",
+     "id": "nieuwsbrief",
+     "goal": "Olive bar: 'Blijf op de hoogte' / 'Ontvang wooninspiratie, nieuwe collecties en exclusieve acties.' / e-mail field with an arrow button"
+    }
+   ]
+  }
+ ]
+}

@@ -33,7 +33,7 @@ const STATUS_TEXT = { ok: "Verbinding OK", fail: "Test mislukt", none: "Nog niet
 
 // the groups of the picker ("+ Nieuwe koppeling"): which system belongs where
 const CATS = [["ai", "AI en stem"], ["pay", "Betalen"], ["msg", "E-mail en sms"], ["store", "Opslag"], ["media", "Foto's en video's"], ["login", "Inloggen"], ["green", "Duurzaamheid"], ["biz", "Bedrijfsgegevens"], ["other", "Overig"]];
-const CAT_OF = { anthropic: "ai", gemini: "ai", openai: "ai", elevenlabs: "ai", stripe: "pay", mollie: "pay", postmark: "msg", smtp: "msg", bird: "msg", spryng: "msg", seven: "msg", s3: "store", pexels: "media", unsplash: "media", google_login: "login", apple_login: "login", ecologi: "green", kvk: "biz", custom: "other" };
+const CAT_OF = { anthropic: "ai", gemini: "ai", openai: "ai", elevenlabs: "ai", stripe: "pay", mollie: "pay", postmark: "msg", mailchimp: "msg", brevo: "msg", mailerlite: "msg", smtp: "msg", bird: "msg", spryng: "msg", seven: "msg", s3: "store", pexels: "media", unsplash: "media", google_login: "login", apple_login: "login", ecologi: "green", kvk: "biz", custom: "other" };
 
 export default function Integrations() {
   const { user, setUser } = useAuth();
@@ -342,6 +342,7 @@ export default function Integrations() {
                   {L >= 2 && <button className="btn sm" onClick={() => setModal({ ...i })}>{tx("Wijzig")}</button>}
                   {L >= 3 && !i.enabled && (!(i.always_on || i.in_installation) || user?.is_superadmin_plus) && <button className="btn sm danger" onClick={() => remove(i)}>{tx("Verwijder")}</button>}
                   {i.locked && L >= 2 && <button className="btn sm" onClick={() => closeLink(i)}>{tx("Vergrendelen")}</button>}
+                  {spec(i.provider)?.key_url && <a className="btn sm key-link" href={spec(i.provider).key_url} target="_blank" rel="noopener noreferrer" title={tx("Opent de pagina waar je een sleutel aanvraagt, wijzigt of koopt, in een nieuw tabblad")}>{tx("Sleutel aanvragen of wijzigen")} <IconKey /></a>}
                 </>)}
               </div>
             </div>
@@ -637,6 +638,7 @@ export default function Integrations() {
             <div className="row int-foot">
               {L >= 2 && <button type="button" className="btn" disabled={modal.testing} data-help={tx("Test de verbinding met dit systeem. Wijzigingen die je nog niet hebt opgeslagen worden eerst opgeslagen. Het resultaat zie je direct onder in dit scherm.")} onClick={testModal}>{modal.testing ? tx("Testen…") : dirty ? tx("Opslaan en testen") : tx("Test")}</button>}
               <span style={{ flex: 1 }} />
+              {spec(modal.provider)?.key_url && <a className="btn key-link" href={spec(modal.provider).key_url} target="_blank" rel="noopener noreferrer" title={tx("Opent de pagina waar je een sleutel aanvraagt, wijzigt of koopt, in een nieuw tabblad")}>{tx("Sleutel aanvragen of wijzigen")} <IconKey /></a>}
               <button type="button" className="btn" onClick={() => setModal(null)}>{tx("Annuleren")}</button>
               <button className="btn primary">{tx("Opslaan")}</button>
             </div>

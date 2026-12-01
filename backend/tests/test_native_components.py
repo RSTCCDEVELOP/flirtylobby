@@ -69,7 +69,14 @@ def _kit(tag):
     import os
 
     path = os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "lib", "ui-kit", "components.json")
-    return next(c["html"] for c in json.load(open(path)) if c.get("easy2edit_tag") == tag)
+    found = next((c["html"] for c in json.load(open(path)) if c.get("easy2edit_tag") == tag), None)
+    if found:
+        return found
+    import glob
+    import zipfile
+
+    z = sorted(glob.glob(os.path.join(os.path.dirname(__file__), "..", "..", "resource", "components", "easy2edit-ui-kit-*.zip")))[-1]  # the newer components are only in the library set
+    return next(c["html"] for c in json.loads(zipfile.ZipFile(z).read("components.json"))["components"] if c.get("easy2edit_tag") == tag)
 
 
 COLORS = {"primary": "#1b97d3", "secondary": "#f08a35", "card": "#f5f4f0", "muted": "#777777"}
@@ -295,3 +302,10 @@ def test_a_card_can_have_a_theme_colour_in_the_layout():
     clean = layout._cell_style({"bg": "card", "border": "#cccccc", "radius": 10})
     assert clean["bg"] == "card" and clean["border"] == "#cccccc"
     assert layout._cell_style({"bg": "not-a-colour"}).get("bg") is None
+
+
+def test_the_usp_bar_becomes_a_row_with_an_icon_and_a_text_per_promise(taken_apart):
+    rows = _expand("ui-usp-bar")
+    assert len(rows) == 1 and "code" not in _types(rows) and rows[0]["anchor"] == "sec"
+    assert len(rows[0]["cells"]) == 4 and _types(rows).count("icon") == 4 and _types(rows).count("text") == 4
+    assert "14 dagen bedenktijd" in rows[0]["cells"][1]["items"][1]["html"]

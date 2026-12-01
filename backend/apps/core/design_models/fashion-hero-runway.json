@@ -1,0 +1,107 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "fashion-hero-runway",
+ "name": "Runway Energy",
+ "description": "A dark hero with a statement heading in capitals, a button and a row of model photos.",
+ "tags": [
+  "shop",
+  "fashion",
+  "hero-concept"
+ ],
+ "match": [
+  "runway energy"
+ ],
+ "brief": {
+  "business": "Fashion or lifestyle shop",
+  "audience": "women who buy fashion online",
+  "tone": "warm, feminine, premium",
+  "languages": [
+   "nl"
+  ]
+ },
+ "theme": {
+  "topbar": "show",
+  "topbar_items": "3",
+  "topbar_icon_1": "truck",
+  "topbar_icon_2": "return",
+  "topbar_icon_3": "leaf",
+  "topbar_tools": "yes",
+  "topbar_pos": "top",
+  "topbar_align": "between",
+  "header_layout": "classic",
+  "header_style": "plain",
+  "header_sticky": "yes",
+  "menu_style": "text",
+  "footer_layout": "mega",
+  "footer_tone": "card"
+ },
+ "menu": [
+  {
+   "title": "Nieuw"
+  },
+  {
+   "title": "Collectie",
+   "children": [
+    {
+     "title": "Kleding"
+    },
+    {
+     "title": "Accessoires"
+    }
+   ]
+  },
+  {
+   "title": "Shop"
+  },
+  {
+   "title": "Lookbook"
+  },
+  {
+   "title": "Over ons"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Contemporary fashion with a timeless character.",
+   "sections": [
+    {
+     "tag": "ui-hero-dark",
+     "id": "hero",
+     "goal": "A dark hero with a statement heading in capitals, a button and a row of model photos"
+    },
+    {
+     "tag": "ui-usp-bar",
+     "id": "usp",
+     "goal": "Free shipping from a minimum amount | return period | sustainable choices | carefully selected"
+    },
+    {
+     "layout": "band",
+     "id": "fav",
+     "cols": "1-3",
+     "bg": "none",
+     "valign": "center",
+     "cells": [
+      {
+       "tag": "ui-section-heading",
+       "id": "fav-kop",
+       "goal": "'Our favourites' with a short line and a button"
+      },
+      {
+       "tag": "ui-product-cards",
+       "id": "fav",
+       "goal": "Product cards with a label, a heart, colour dots, size buttons and a round cart button"
+      }
+     ]
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Footer: brand, columns Customer service and About, social icons, payment and delivery promises, legal links"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "dating-signature",
+ "name": "Signature Premium",
+ "description": "Calm premium sign-up page: a header with centred menu and a button, a split hero with a large rounded photo, a heading with three photo cards with a caption, and a simple footer line.",
+ "tags": [
+  "community",
+  "dating",
+  "premium",
+  "horizontal-menu"
+ ],
+ "match": [
+  "signature premium"
+ ],
+ "brief": {
+  "business": "Dating or community site for a special audience",
+  "audience": "singles who want a calm, serious way to meet",
+  "tone": "warm, trustworthy, personal",
+  "languages": [
+   "nl"
+  ]
+ },
+ "theme": {
+  "header_layout": "split",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "menu_style": "text",
+  "footer_layout": "minimal",
+  "footer_tone": "dark"
+ },
+ "menu": [
+  {
+   "title": "Ontdek"
+  },
+  {
+   "title": "Hoe het werkt"
+  },
+  {
+   "title": "Events"
+  },
+  {
+   "title": "Over ons"
+  },
+  {
+   "title": "Inloggen"
+  },
+  {
+   "title": "Word lid",
+   "cta": true
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Meet people who share your life and values.",
+   "sections": [
+    {
+     "tag": "ui-hero-split",
+     "id": "hero",
+     "goal": "DATING VOOR ONDERNEMERS / 'Ambitie verbindt. Liefde gaat verder.' / lead / primary button 'Maak een profiel' and a text link 'Ontdek hoe het werkt'; a large rounded photo of a couple on the right"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "profielen",
+     "goal": "EEN NIEUWE CONNECTIE / 'Meer dan een eerste indruk.'; three cards with a photo, a title and a line: two member profiles (name, age, profession) and 'Ontmoet elkaar / Kleinschalige ontmoetingen'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "One simple line: brand, links Privacy, Veilig daten, Contact, Voorwaarden"
+    }
+   ]
+  }
+ ]
+}

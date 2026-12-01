@@ -3107,7 +3107,7 @@ def sitecreator_chat(request, pk):
     return Response(sitecreator.public(job))
 
 
-@api_view(["POST", "DELETE"])
+@api_view(["POST", "DELETE", "PATCH"])
 @permission_classes(DESIGN_PERM)
 @parser_classes([JSONParser, MultiPartParser, FormParser])
 def sitecreator_uploads(request, pk):
@@ -3120,6 +3120,8 @@ def sitecreator_uploads(request, pk):
     try:
         if request.method == "DELETE":
             return Response({"uploads": sitecreator.remove_upload(job, str(request.data.get("id") or ""))})
+        if request.method == "PATCH":  # the page(s) of a PDF that are the design
+            return Response({"uploads": sitecreator.set_upload_pages(job, str(request.data.get("id") or ""), request.data.get("pages"))})
         f = request.FILES.get("file")
         if not f:
             return _bad("Kies een PDF-bestand.")
@@ -3406,6 +3408,23 @@ def sitecreator_controle(request, pk):
     sitecreator._store_controle(job.pk)
     job.refresh_from_db()
     return Response((job.brief or {}).get("controle") or {"geldig": True, "fouten": 0, "waarschuwingen": 0, "paginas": []})
+
+
+@api_view(["GET", "POST"])
+@permission_classes(DESIGN_PERM)
+def sitecreator_demo_photos(request, pk):
+    """The wizard of "Alles aanmaken": GET = the standard installation that fits, its demo data and what can be replaced; POST {kind} = replace one batch of the drawn demo pictures by free photos."""
+    from . import demophotos
+
+    job = _design(request, pk)
+    if not job:
+        return _gone()
+    if request.method == "GET":
+        return Response(demophotos.overview(job))
+    try:
+        return Response(demophotos.replace(job, str(request.data.get("kind") or ""), request.user))
+    except ValueError as e:
+        return Response({"detail": str(e)}, status=400)
 
 
 @api_view(["GET"])

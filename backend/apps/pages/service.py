@@ -138,7 +138,7 @@ def _tree(qs, user=None):
     ok = {p.id: p for p in pages if available(p) and p.in_menu and can_see(user, p)}
 
     def item(p):
-        return {"id": p.id, "key": p.key, "titles": p.title, "url": p.path, "urls": {l: p.path_in(l) for l in lang_codes()}, "new_tab": p.new_tab, "audience": p.audience, "kind": p.kind, "devices": p.devices or {}, "cta": p.cta, "label_link": p.label_link, "children": []}
+        return {"id": p.id, "key": p.key, "titles": p.title, "url": p.path, "urls": {l: p.path_in(l) for l in lang_codes()}, "new_tab": p.new_tab, "audience": p.audience, "kind": p.kind, "devices": p.devices or {}, "cta": p.cta, "icon": p.icon, "label_link": p.label_link, "children": []}
 
     top = [item(p) for p in ok.values() if p.parent_id is None]
     by_id = {t["id"]: t for t in top}

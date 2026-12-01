@@ -59,7 +59,7 @@ def email_integration(slug=None):
     return None
 
 
-def send_email(to, subject, body, purpose=None, from_addr=None, base_url=None, api_base=None, code=None, attachments=None, integration=None, reply_to=None, force_real=False):
+def send_email(to, subject, body, purpose=None, from_addr=None, base_url=None, api_base=None, code=None, attachments=None, integration=None, reply_to=None, force_real=False, headers=None, html=None):
     """Send an e-mail (plain text or HTML, see Communicatie -> E-mailopmaak). Sender and reply-to come from the communication page (fallback: the integration's own sender).
     force_real=True: the e-mail is really sent, also in the sandbox and on a development computer (the onboarding as a reseller: the code and the password must arrive); when no e-mail is linked it is an error, never a silent "logged"."""
     from apps.sandbox import service as sandbox
@@ -78,6 +78,8 @@ def send_email(to, subject, body, purpose=None, from_addr=None, base_url=None, a
     from . import layout
 
     text, html_body, inline = layout.build_full(subject, body, base_url, api_base, code=code)
+    if html is not None:  # a message that brings its own html (a newsletter): the text part is the body as it is, nothing of the system layout is added
+        text, html_body, inline = body, html, []
     c = obj.config
     frm = from_addr or sender("email_from", purpose) or c.get("from_email")
     if not frm:
@@ -93,6 +95,8 @@ def send_email(to, subject, body, purpose=None, from_addr=None, base_url=None, a
                 payload["Attachments"] = [{"Name": f"{cid}.{mime.split('/')[-1]}", "Content": base64.b64encode(data).decode(), "ContentType": mime, "ContentID": f"cid:{cid}"} for cid, data, mime in inline]
         if reply:
             payload["ReplyTo"] = reply
+        if headers:
+            payload["Headers"] = [{"Name": k, "Value": str(v)} for k, v in headers.items()]
         if attachments:
             import base64 as _b64
 
@@ -102,6 +106,8 @@ def send_email(to, subject, body, purpose=None, from_addr=None, base_url=None, a
     msg["From"], msg["To"], msg["Subject"] = frm, to, subject
     if reply:
         msg["Reply-To"] = reply
+    for hk, hv in (headers or {}).items():
+        msg[hk] = str(hv)
     msg.set_content(text)
     if html_body:
         msg.add_alternative(html_body, subtype="html")

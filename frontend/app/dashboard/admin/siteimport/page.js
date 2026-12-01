@@ -602,6 +602,21 @@ export default function SiteImport() {
         try { await api(`/system/presets/${o.installation}/apply/`, { method: "POST", body: { overwrite_pages: false } }); installNote = tx("Standaard installatie uitgevoerd"); }
         catch (e) { installNote = `${tx("De standaard installatie kon niet worden uitgevoerd")}: ${errorText(e)}`; }
       }
+      let photoNote = "";
+      const wantKinds = Object.entries(o.demoPhotos || {}).filter(([, v]) => v).map(([k]) => k);
+      for (const kind of wantKinds) { // the drawn demo pictures (articles, media, users) become free photos of the web, one batch at a time
+        let guard = 0, done = 0, last = null;
+        try {
+          for (;;) {
+            setProg((p) => ({ ...p, percent: 43.5, step: `${tx("Foto's van de demo-gegevens vervangen")}: ${tx(kind === "products" ? "artikelen" : kind === "users" ? "gebruikers" : "media")} (${done})…` }));
+            last = await api(`/sitecreator/${job.id}/demo-photos/`, { method: "POST", body: { kind } });
+            done += last.done || 0;
+            if (!last.left || !last.done || ++guard > 30) break;
+          }
+          photoNote = [photoNote, `${tx(kind === "products" ? "artikelen" : kind === "users" ? "gebruikers" : "media")}: ${done} ${tx("foto's vervangen")}`].filter(Boolean).join(", ");
+        } catch (e) { photoNote = [photoNote, `${tx("Foto's vervangen mislukt")}: ${errorText(e)}`].filter(Boolean).join(", "); break; }
+      }
+      if (photoNote) installNote = [installNote, photoNote].filter(Boolean).join(" · ");
       const off = o.off || [];
       const ap = await api(`/siteimport/${r.id}/approve/`, { method: "POST", body: {
         name: wname, profile: pr.profile?.key || null,

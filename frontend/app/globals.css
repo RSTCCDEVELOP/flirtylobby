@@ -5590,3 +5590,77 @@ html[data-tbp="header"][data-hsticky="no"] .site-topbar { position: relative; to
 .site > main > :last-child, .site > main > .pb:last-child > .pb-rowwrap:last-child, .site > main .pb-rowwrap:last-child { margin-bottom: 0 !important; }
 .site > main .pb:last-child { margin-bottom: 0; padding-bottom: 0; }
 .site > .site-footer { margin-top: 0 !important; }
+
+/* the icon of a menu item (Menu ontwerpen -> Icoon): it only shows in the side menu, in front of the name */
+.hm-ico { display: none; flex: none; }
+.side-menu .hm-ico { display: inline-block; margin-right: .6rem; vertical-align: -4px; opacity: .85; }
+.mnu-icon { max-width: 8.5rem; }
+
+/* side menu: numbered items (01, 02 ...) and a call to action item that stands as a button at the bottom (theme: Zijmenu -> genummerde menu-items; a menu item with "Als knop") */
+html[data-mnum="yes"] .side-menu .hmenu.f-bar { counter-reset: smn; }
+html[data-mnum="yes"] .side-menu .hmenu.f-bar > :not(:has(> a.cta)):not(a.cta) { counter-increment: smn; }
+html[data-mnum="yes"] .side-menu .hmenu.f-bar > a:not(.cta)::before, html[data-mnum="yes"] .side-menu .hmenu.f-bar > .hm-drop > a::before, html[data-mnum="yes"] .side-menu .hmenu.f-bar > .hm-drop > .hm-label::before, html[data-mnum="yes"] .side-menu .hmenu.f-bar > .hm-label::before { content: counter(smn, decimal-leading-zero); display: inline-block; min-width: 1.8rem; margin-right: .5rem; font-size: .72rem; letter-spacing: .06em; color: var(--side-menu-accent, var(--blue)); opacity: .9; }
+.side-menu .hmenu a.cta { margin-top: 1.2rem; text-align: center; border-radius: 6px; }
+
+/* top bar with up to five texts: the icons of text 4 and 5 and the new icons for every text; 3 or 5 texts (theme: Topbalk -> aantal teksten) */
+html:not([data-tbn="5"]) .topbar-item.n4, html:not([data-tbn="5"]) .topbar-item.n5 { display: none; }
+html[data-tbi1="check"] .topbar-item.n1 .ti-check { display: inline; }
+html[data-tbi1="pin"] .topbar-item.n1 .ti-pin { display: inline; }
+html[data-tbi1="tools"] .topbar-item.n1 .ti-tools { display: inline; }
+html[data-tbi1="return"] .topbar-item.n1 .ti-return { display: inline; }
+html[data-tbi1="lock"] .topbar-item.n1 .ti-lock { display: inline; }
+html[data-tbi1="phone"] .topbar-item.n1 .ti-phone { display: inline; }
+html[data-tbi2="check"] .topbar-item.n2 .ti-check { display: inline; }
+html[data-tbi2="pin"] .topbar-item.n2 .ti-pin { display: inline; }
+html[data-tbi2="tools"] .topbar-item.n2 .ti-tools { display: inline; }
+html[data-tbi2="return"] .topbar-item.n2 .ti-return { display: inline; }
+html[data-tbi2="lock"] .topbar-item.n2 .ti-lock { display: inline; }
+html[data-tbi2="phone"] .topbar-item.n2 .ti-phone { display: inline; }
+html[data-tbi3="check"] .topbar-item.n3 .ti-check { display: inline; }
+html[data-tbi3="pin"] .topbar-item.n3 .ti-pin { display: inline; }
+html[data-tbi3="tools"] .topbar-item.n3 .ti-tools { display: inline; }
+html[data-tbi3="return"] .topbar-item.n3 .ti-return { display: inline; }
+html[data-tbi3="lock"] .topbar-item.n3 .ti-lock { display: inline; }
+html[data-tbi3="phone"] .topbar-item.n3 .ti-phone { display: inline; }
+html[data-tbi4="truck"] .topbar-item.n4 .ti-truck { display: inline; }
+html[data-tbi4="calendar"] .topbar-item.n4 .ti-calendar { display: inline; }
+html[data-tbi4="leaf"] .topbar-item.n4 .ti-leaf { display: inline; }
+html[data-tbi4="heart"] .topbar-item.n4 .ti-heart { display: inline; }
+html[data-tbi4="star"] .topbar-item.n4 .ti-star { display: inline; }
+html[data-tbi4="shield"] .topbar-item.n4 .ti-shield { display: inline; }
+html[data-tbi4="gift"] .topbar-item.n4 .ti-gift { display: inline; }
+html[data-tbi4="check"] .topbar-item.n4 .ti-check { display: inline; }
+html[data-tbi4="pin"] .topbar-item.n4 .ti-pin { display: inline; }
+html[data-tbi4="tools"] .topbar-item.n4 .ti-tools { display: inline; }
+html[data-tbi4="return"] .topbar-item.n4 .ti-return { display: inline; }
+html[data-tbi4="lock"] .topbar-item.n4 .ti-lock { display: inline; }
+html[data-tbi4="phone"] .topbar-item.n4 .ti-phone { display: inline; }
+html[data-tbi5="truck"] .topbar-item.n5 .ti-truck { display: inline; }
+html[data-tbi5="calendar"] .topbar-item.n5 .ti-calendar { display: inline; }
+html[data-tbi5="leaf"] .topbar-item.n5 .ti-leaf { display: inline; }
+html[data-tbi5="heart"] .topbar-item.n5 .ti-heart { display: inline; }
+html[data-tbi5="star"] .topbar-item.n5 .ti-star { display: inline; }
+html[data-tbi5="shield"] .topbar-item.n5 .ti-shield { display: inline; }
+html[data-tbi5="gift"] .topbar-item.n5 .ti-gift { display: inline; }
+html[data-tbi5="check"] .topbar-item.n5 .ti-check { display: inline; }
+html[data-tbi5="pin"] .topbar-item.n5 .ti-pin { display: inline; }
+html[data-tbi5="tools"] .topbar-item.n5 .ti-tools { display: inline; }
+html[data-tbi5="return"] .topbar-item.n5 .ti-return { display: inline; }
+html[data-tbi5="lock"] .topbar-item.n5 .ti-lock { display: inline; }
+html[data-tbi5="phone"] .topbar-item.n5 .ti-phone { display: inline; }
+
+/* the button that opens the page for a key (request, change, buy) in another tab: always at the right of the buttons, the icon behind the text */
+.api-actions .key-link { margin-left: auto; display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; }
+.api-actions .key-link svg, .int-foot .key-link svg { width: 1rem; height: 1rem; flex: none; }
+.int-foot .key-link { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; }
+
+/* whatever is dropped in a block (an element or a component of the left menu) is never wider than the content of the website: a block over the whole screen has its background edge to edge, its content stays in the content width (also in the editor with the panel) */
+.pb-rowwrap[data-screen] > .pb-row, .pb-rowwrap[data-screen] > .pb-hero-title { max-width: 100%; box-sizing: border-box; }
+.pb-cell { min-width: 0; } .pb-cell > .pb-item, .pb-cell .pb-w-kit, .pb-cell .e2e-scope { max-width: 100%; box-sizing: border-box; }
+.pb-w-kit .e2e-scope > * { max-width: 100%; }
+
+/* the language and the currency at the right of the top bar (theme: Topbalk -> taal- en valutakiezer) */
+.topbar-tools { display: none; margin-left: auto; align-items: center; gap: .8rem; font-size: .85rem; }
+html[data-tbt="yes"] .topbar-tools { display: inline-flex; }
+.topbar-tools .topbar-cur { padding-left: .8rem; border-left: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.topbar-tools select, .topbar-tools .lang-switch select { background: transparent; color: inherit; border: 0; font: inherit; padding: 0; }

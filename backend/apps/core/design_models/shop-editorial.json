@@ -1,0 +1,109 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "shop-editorial",
+ "name": "Premium Editorial",
+ "description": "Premium fashion shop with a top bar of promises, a centred logo, tall photo or video tiles left and right and in the middle a light card with an arched photo, promises and a favourites carousel.",
+ "tags": [
+  "shop",
+  "fashion",
+  "editorial",
+  "premium",
+  "tiles"
+ ],
+ "match": [
+  "premium editorial",
+  "editorial premium"
+ ],
+ "brief": {
+  "business": "Fashion Studio",
+  "audience": "women who want fashion with a timeless, refined character",
+  "tone": "warm, feminine, premium, editorial",
+  "languages": [
+   "nl"
+  ]
+ },
+ "theme": {
+  "topbar": "show",
+  "topbar_icon_1": "check",
+  "topbar_icon_2": "check",
+  "topbar_icon_3": "check",
+  "topbar_pos": "top",
+  "topbar_align": "between",
+  "header_layout": "split",
+  "header_style": "plain",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Nieuw",
+   "icon": "hanger"
+  },
+  {
+   "title": "Collectie",
+   "icon": "layers",
+   "children": [
+    {
+     "title": "Kleding"
+    },
+    {
+     "title": "Accessoires"
+    }
+   ]
+  },
+  {
+   "title": "Lookbook",
+   "icon": "book"
+  },
+  {
+   "title": "Over ons",
+   "icon": "heart"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Fashion Studio",
+   "description": "Eigentijdse fashion met een verfijnde uitstraling, ontworpen voor elke dag.",
+   "sections": [
+    {
+     "layout": "band",
+     "id": "frame",
+     "cols": "1-2-1",
+     "bg": "none",
+     "valign": "center",
+     "screen": true,
+     "cells": [
+      {
+       "tag": "ui-media-tiles",
+       "id": "links",
+       "goal": "Two tall photo or video tiles with a play button, labels '01 / Collectie' and '03 / Ons verhaal' and a thin progress line"
+      },
+      {
+       "tag": "ui-hero-arch",
+       "id": "hero",
+       "goal": "Light card: NIEUWE COLLECTIE between two lines, 'Tijdloze stijl, moderne elegantie.', lead, 'Shop de collectie' and 'Bekijk lookbook', the model photo in an arch on the right",
+       "also": [
+        {
+         "tag": "ui-usp-bar",
+         "id": "usp",
+         "goal": "Gratis verzending in Nederland vanaf EUR 75 | 14 dagen bedenktijd | Duurzame en verantwoorde keuzes | Met zorg geselecteerd"
+        },
+        {
+         "tag": "ui-carousel",
+         "id": "favorieten",
+         "goal": "'Onze favorieten' with a link 'Bekijk alle favorieten'; product tiles with name, price and heart, arrows and dots"
+        }
+       ]
+      },
+      {
+       "tag": "ui-media-tiles",
+       "id": "rechts",
+       "goal": "Two tall photo or video tiles with a play button, labels '02 / Lookbook' and '04 / Styling & Details' and a thin progress line"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
