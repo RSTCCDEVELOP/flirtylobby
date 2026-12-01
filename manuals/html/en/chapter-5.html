@@ -39,93 +39,79 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color
 @media(max-width:1180px){.wrap{grid-template-columns:272px minmax(0,1fr)}aside.toc{display:none}}
 @media(max-width:820px){.wrap{display:block}.menu{display:inline-block}nav.side{display:none;position:fixed;inset:60px 0 0 0;z-index:15;height:auto;background:var(--bg);border-right:0}body.open nav.side{display:block}.top .ver{display:none}.top input{width:100%;flex:1}.pager{grid-template-columns:1fr}}
 @media print{.top,nav.side,aside.toc,.pager{display:none}.wrap{display:block}main{padding:0}}
-</style></head><body><header class="top"><button class="menu" id="menu" aria-label="Menu">&#9776;</button><a class="brand" href="index.html">easy2<b>edit</b></a><nav class="tabs"><a href="index.html" class="on">Manual</a><a href="videos.html" class="">Videos</a></nav><span class="ver">Manual &middot; version 1.1.0 build 165</span><span class="sp"></span><input id="q" type="search" placeholder="Search chapters" aria-label="Search chapters"><span class="langsw"><b>EN</b><a href="../nl/chapter-5.html" hreflang="nl" title="Nederlands">NL</a></span><a class="btn" id="pdf" href="../../pdf/manual_en.pdf" download>PDF</a></header><div class="wrap"><nav class="side"><h4>Manual</h4><a href="index.html" data-t="contents" class=""><span>&#9776;</span>Contents</a><a href="chapter-1.html" data-t="introduction welcome to easy2edit, a simple, modular management system (cms) for building and running portals, websites, webshops and communities. this manual explains how the system works and how to manage it from the admin screens.
+</style></head><body><header class="top"><button class="menu" id="menu" aria-label="Menu">&#9776;</button><a class="brand" href="index.html">easy2<b>edit</b></a><nav class="tabs"><a href="index.html" class="on">Manual</a><a href="videos.html" class="">Videos</a></nav><span class="ver">Manual &middot; version 1.1.0 build 487</span><span class="sp"></span><input id="q" type="search" placeholder="Search chapters" aria-label="Search chapters"><span class="langsw"><b>EN</b><a href="../nl/chapter-5.html" hreflang="nl" title="Nederlands">NL</a></span><a class="btn" id="pdf" href="../../pdf/manual_en.pdf" download>PDF</a></header><div class="wrap"><nav class="side"><h4>Manual</h4><a href="index.html" data-t="contents" class=""><span>&#9776;</span>Contents</a><a href="chapter-1.html" data-t="introduction welcome to easy2edit, the simple, modular management system (cms) that you can use to build and run portals, websites, webshops and communities. this manual explains how the system works and how to manage it from day to day. this first chapter gives you the background you need before you start clicking around: what easy2edit is, who does what, how the dashboard is organised, and where to find help" class=""><span>1</span>Introduction</a><a href="chapter-2.html" data-t="getting started the very first time you log in to easy2edit, use the superadmin account. superadmin access gives you full control over the system, including settings that other roles cannot reach.
 
-## what is easy2edit
+if the site is running on your own computer (localhost), the system will first ask whether you want to switch the sandbox on. the sandbox is a safe testing mode: payments, e-mail, sms and api link tests are simulated, " class=""><span>2</span>Getting started</a><a href="chapter-3.html" data-t="pages, menu and edit mode this chapter explains how pages and the menu are organised, and how to build and style pages with edit mode.
 
-easy2edit lets you build a website from blocks. instead of writing code, you switch modules and plugins on or off, and arrange blocks on your pages to creat" class=""><span>1</span>Introduction</a><a href="chapter-2.html" data-t="getting started ## logging in for the first time
+## pages and menu
 
-the very first time you open easy2edit, log in as superadmin. this account has full access to every setting and is the one you will use to set up the website.
+go to admin &gt; pages to manage everything that appears as a page or menu item. you will find:
 
-if the site is running on your own computer (localhost), the system first asks whether you want to switch the sandbox on. with the sandbox on, payments, e-mail, sms and tests of api links are only simulated" class=""><span>2</span>Getting started</a><a href="chapter-3.html" data-t="pages, menu and edit mode this chapter explains how pages are organised in easy2edit, how the menu works, and how to build and edit page content using edit mode and the page editor.
+- system pages, such as home and products, which belong to the platform itself.
+- own pages, which are text pages reachable at /p/&lt;key&gt;.
+- links and menu items, which point else" class=""><span>3</span>Pages, menu and edit mode</a><a href="chapter-4.html" data-t="importing a website (site import) ## overview
 
-## pages overview
+site import lets you bring an existing website into easy2edit. you can drop one or more html files, or give an address, a folder or a zip file. the ai reads what you provide and makes a proposal: a theme (colours, fonts, radius, content width), pages, content, icons and images, and the modules that are needed to support the content (for example the faq module for a list of questions)." class=""><span>4</span>Importing a website (Site import)</a><a href="chapter-5.html" data-t="media, theme, languages and branding ## media library
 
-go to admin &gt; pages to see all the pages on your site. there are several kinds of pages:
+the media library (admin &gt; media) is where you manage all images and videos for your website. files can be stored locally or on s3, depending on how your website is set up. you can organise your files with tags, which makes it easier to find the right picture later.
 
-- system pages, such as home or products, which belong to the system itself.
-- own pages: text pages that live at /p/&lt;key&gt;.
-- links an" class=""><span>3</span>Pages, menu and edit mode</a><a href="chapter-4.html" data-t="importing a website (site import) site import lets you turn an existing website, a set of html files or a prompt built with an external ai into a ready-made easy2edit site. nothing is created on your website until you have seen the proposal and approved it.
-
-you find this feature under admin &gt; imported. the button is called &#x27;site import&#x27; until you have imported a site for the first time; after that it is called &#x27;imported&#x27;.
-
-## sta" class=""><span>4</span>Importing a website (Site import)</a><a href="chapter-5.html" data-t="media, theme, languages and branding ## media library
-
-the media library is where you manage all images and videos for your website, whether they are stored locally or on amazon s3. you can add tags to your files to keep them organised and easy to find.
-
-once a file is in the media library, it becomes available everywhere in the system. whenever you open a pop-up to choose a picture, for example when editing a page, a component or yo" class="on"><span>5</span>Media, theme, languages and branding</a><a href="chapter-6.html" data-t="users, roles and security easy2edit gives you fine control over who can access your site, what they are allowed to do once they are in, and how the site protects itself and its visitors. this chapter explains users, user groups, roles and the security tools available in the admin area.
+once a file is in the media library, you can choose it from any pop-up in the system. this means that whenever you" class="on"><span>5</span>Media, theme, languages and branding</a><a href="chapter-6.html" data-t="users, roles and security this chapter explains how easy2edit manages who can log in, what they are allowed to do, and how the website protects itself and its visitors. it covers user accounts, user groups, roles and rights, and the security modules that control access, content and privacy.
 
 ## users
 
-every person who needs access to the admin area or a personal presence on the website has an account under users. from here you " class=""><span>6</span>Users, roles and security</a><a href="chapter-7.html" data-t="shop, orders, payments, subscriptions and donations easy2edit offers a set of connected plugins that together turn your website into a fully working shop, membership system or donation platform. depending on what you want to achieve, you combine the webshop, orders, financieel and abonnementen plugins. this chapter explains what each plugin does and how they work together.
+every person who needs access to the admin area or a public profile on the website has a user account. accounts are managed" class=""><span>6</span>Users, roles and security</a><a href="chapter-7.html" data-t="shop, orders, payments, subscriptions and donations easy2edit offers a complete set of plugins to sell products, collect subscription fees and accept donations. these plugins work together: the webshop, abonnementen (subscriptions) and financieel (finance) plugins all rely on the orders plugin to manage orders, and orders in turn works together with financieel to arrange payments, vat and documents. this chapter explains how the pieces fit together" class=""><span>7</span>Shop, orders, payments, subscriptions and donations</a><a href="chapter-8.html" data-t="community, marketplace, agenda, documents and games this chapter covers the plugins that help you build an active, social website: the community plugin with its profiles, dating-style matching, messaging and chat, the marketplace, agenda, document management, games, showcase, and the related safety settings for age, country and gambling checks.
 
-## how the plugins relate to each other
+## community
 
-these four plugins are designed to" class=""><span>7</span>Shop, orders, payments, subscriptions and donations</a><a href="chapter-8.html" data-t="community, marketplace, agenda, documents and games this chapter covers the plugins that turn your site into a place where members connect, trade, plan, share files and play. together they can power a full community or dating site, a marketplace, a shared calendar, a document library and a small games arcade.
+the community plugin brings together everything you need for a community or dating site. i" class=""><span>8</span>Community, marketplace, agenda, documents and games</a><a href="chapter-9.html" data-t="seo, faq and statistics ## seo
 
-## community overview
+easy2edit helps search engines, bots and ai agents understand and index your website correctly. this is handled through a combination of technical files and page-level settings:
 
-the community plugin bundles everything you need for a community or dating site: profile pages with photos, a member " class=""><span>8</span>Community, marketplace, agenda, documents and games</a><a href="chapter-9.html" data-t="seo, faq and statistics ## overview
+- robots.txt, which tells search engines and bots which parts of your site they may or may not visit.
+- a sitemap, which lists all your pages so search engines can find and index them efficiently.
+- llms.txt, a fi" class=""><span>9</span>SEO, FAQ and statistics</a><a href="chapter-10.html" data-t="ai and ai credit easy2edit uses artificial intelligence (claude, by anthropic) throughout the system to help with tasks such as translating content, writing page texts, importing websites, researching prices and more. this chapter explains how ai access is set up, how it is monitored, and how ai credit works for users, admins, and superadmins.
 
-this chapter covers three related tools that help you understand and improve how your website performs: seo settings, the faq module, and the statistics dashboard. together they help search engines, bots and ai agents find and understand your content, let you answer common visitor questions directly on your site, and give you insight into how your site is actually being used.
+## how ai is monitored
 
-## seo
-" class=""><span>9</span>SEO, FAQ and statistics</a><a href="chapter-10.html" data-t="ai and ai credit easy2edit uses artificial intelligence, powered by claude (anthropic), throughout the system. it helps with translating content, writing page texts, importing websites, researching prices and more. because ai calls have a real cost, every call is logged and, in most cases, paid for with ai credit.
-
-## how ai is switched on
-
-ai is a core module. it becomes active automatically as soon as an ai link" class=""><span>10</span>AI and AI credit</a><a href="chapter-11.html" data-t="plugins, backups, licence and deployment this chapter explains how to manage plugins, protect your site with backups, understand your licence and pricing, and deploy and maintain easy2edit, including the system&#x27;s built-in tree-planting features.
+every single call made to the ai is logged in " class=""><span>10</span>AI and AI credit</a><a href="chapter-11.html" data-t="plugins, backups, licence and deployment this chapter explains how to manage plugins, keep your website backed up, understand your licence costs, and how easy2edit is deployed and kept up to date. it also covers the optional tree-planting feature that is part of easy2edit&#x27;s approach to sustainability.
 
 ## plugins
 
-plugins are managed from admin &gt; plugins. they are signed packages stored in /plugins and can be installed from the library (resource/plugins), switched on or off, and updated.
-
-a pl" class=""><span>11</span>Plugins, backups, licence and deployment</a></nav><main><article><div class="crumb"><a href="index.html">Manual</a> / Chapter 5</div><h1>5. Media, theme, languages and branding</h1>
+plugins extend easy2edit with extra pages, modules, translations (available in 44 languages) and admin screens. you manage th" class=""><span>11</span>Plugins, backups, licence and deployment</a></nav><main><article><div class="crumb"><a href="index.html">Manual</a> / Chapter 5</div><h1>5. Media, theme, languages and branding</h1>
 
 <div class="video"><video controls preload="metadata" poster="../../video/en/theme-media-languages.jpg" width="1280" height="800" data-dark="../../video/en/theme-media-languages-dark.mp4" data-dark-poster="../../video/en/theme-media-languages-dark.jpg"><source src="../../video/en/theme-media-languages.mp4" type="video/mp4"></video><p>Video: Theme, media and languages <span>(English voice-over also in <a href="../../video/nl/theme-media-languages.mp4" target="_blank" rel="noopener">Nederlands</a>)</span></p></div>
 <figure><a href="images/theme.jpg" target="_blank" rel="noopener"><picture><source srcset="images/theme-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/theme.jpg" alt="Admin &gt; Theme: colours, fonts, roundings and theme packs." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 1. Admin &gt; Theme: colours, fonts, roundings and theme packs.</figcaption></figure>
 <h2 id="media-library">Media library<a class="anc" href="#media-library" aria-label="Link to this section">#</a></h2>
-<p>The media library is where you manage all images and videos for your website, whether they are stored locally or on Amazon S3. You can add tags to your files to keep them organised and easy to find.</p>
-<p>Once a file is in the media library, it becomes available everywhere in the system. Whenever you open a pop-up to choose a picture, for example when editing a page, a component or your branding settings, you can pick directly from the library instead of uploading the same file again.</p>
+<p>The media library (Admin &gt; Media) is where you manage all images and videos for your website. Files can be stored locally or on S3, depending on how your website is set up. You can organise your files with tags, which makes it easier to find the right picture later.</p>
+<p>Once a file is in the media library, you can choose it from any pop-up in the system. This means that whenever you add an image to a page, a component or a branding setting, you simply pick it from the library instead of uploading it again each time.</p>
 <figure><a href="images/media.jpg" target="_blank" rel="noopener"><picture><source srcset="images/media-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/media.jpg" alt="The media library with all images and videos." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 2. The media library with all images and videos.</figcaption></figure>
 <h2 id="logos-and-images-branding">Logos and images (branding)<a class="anc" href="#logos-and-images-branding" aria-label="Link to this section">#</a></h2>
-<p>Go to Admin &gt; Website &gt; Logos &amp; images to manage the visual identity of your site:</p>
+<p>Admin &gt; Branding (Logos &amp; beeld) is where you set the visual identity elements that appear across your website:</p>
 <ul>
-<li>Logo for light mode and logo for dark mode</li>
+<li>Logo, with separate versions for light and dark mode</li>
 <li>Favicon</li>
 <li>App icon</li>
 <li>The photos shown on the home page</li>
 </ul>
-<p>Because light and dark versions of the logo are managed separately, your branding stays consistent no matter which mode a visitor is using.</p>
+<p>Because these settings are centralised here, you only need to update your logo or favicon in one place, and the change applies wherever that element is used.</p>
 <figure><a href="images/languages.jpg" target="_blank" rel="noopener"><picture><source srcset="images/languages-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/languages.jpg" alt="Admin &gt; Languages: the languages of the website." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 3. Admin &gt; Languages: the languages of the website.</figcaption></figure>
-<h2 id="theme-admin-theme">Theme (Admin &gt; Theme)<a class="anc" href="#theme-admin-theme" aria-label="Link to this section">#</a></h2>
-<p>The theme controls the overall look and feel of your website. When the theme is switched off, the website uses the standard style. When it is switched on, you can configure:</p>
+<h2 id="theme-vormgeving">Theme (Vormgeving)<a class="anc" href="#theme-vormgeving" aria-label="Link to this section">#</a></h2>
+<p>Admin &gt; Theme controls the overall look and feel of your website. If the theme is switched off, the website uses the standard style. When switched on, you can configure:</p>
 <ul>
-<li>Colours for light mode and dark mode</li>
+<li>Colours for both light mode and dark mode</li>
 <li>Fonts</li>
-<li>Roundings (how sharp or soft corners appear)</li>
+<li>Roundings (how sharp or rounded corners and elements appear)</li>
 <li>Content width</li>
 <li>Header layout, including the editorial layout with a side menu</li>
 <li>Pop-up style</li>
-<li>Theme packs, which you can switch with a single click</li>
-<li>Export and import of themes, useful for reusing a look on another site or keeping a backup</li>
+<li>Theme packs, which you can switch between with a single click</li>
+<li>Export and import of themes, so you can reuse a theme on another website or share it</li>
 </ul>
-<p>Because components are built directly into the page and follow the active theme, changing the theme updates the colours, fonts and corners of every component automatically. There is no need to redesign each component separately.</p>
+<p>The tabs you see under Admin &gt; Theme &gt; Appearance follow the same structure as the component tabs described below, so the two work hand in hand.</p>
 <figure><a href="images/components.jpg" target="_blank" rel="noopener"><picture><source srcset="images/components-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/components.jpg" alt="Admin &gt; Components: the components of the set in the colours of the theme, in groups, with Copy HTML and Copy easy2edit_tag." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 4. Admin &gt; Components: the components of the set in the colours of the theme, in groups, with Copy HTML and Copy easy2edit_tag.</figcaption></figure>
-<h2 id="components-admin-components">Components (Admin &gt; Components)<a class="anc" href="#components-admin-components" aria-label="Link to this section">#</a></h2>
-<p>Components are ready-made building blocks for your pages, such as navigation bars, content blocks, data tables, charts and footers. They automatically pick up the colours, fonts and corner styles of your active theme, and they can also be reached as a tab inside Admin &gt; Theme.</p>
-<p>Every component has its own easy2edit_tag. This tag is used when you export or import components, when you design them, and when you write AI prompts that reference a specific component.</p>
-<p>The standard set, easy2edit UI-kit, contains 100 components organised in groups:</p>
+<h2 id="components">Components<a class="anc" href="#components" aria-label="Link to this section">#</a></h2>
+<p>Admin &gt; Components (also available as a tab inside Admin &gt; Theme) contains ready-made parts of your website, already styled in the colours, fonts and corner roundings of your active theme. Every component carries an easy2edit_tag, which is used by exports, imports, theme designs and AI prompts to identify it.</p>
+<p>The standard set, easy2edit UI-kit, includes 100 components organised in groups:</p>
 <ul>
 <li>Start</li>
 <li>Basic</li>
@@ -134,39 +120,51 @@ a pl" class=""><span>11</span>Plugins, backups, licence and deployment</a></nav>
 <li>Database and lists (including a data table with search and sorting, a table with selection and bulk actions, a list of records, a grid of cards with search and filters, a search page, a filter bar, record detail, record form, and list with detail)</li>
 <li>Web shop</li>
 <li>Data and feedback</li>
-<li>Charts and statistics (including bar, horizontal bar, stacked bar, line, area, multiple lines, pie, gauge, rings, trend figures, heat map, funnel, progress bars, target bar, leaderboard, radar, comparison, and chart with period choice)</li>
-<li>Planning and agenda (calendars, schedule, year view, kanban, planning)</li>
+<li>Charts and statistics (bar, horizontal bar, stacked bar, line, area, several lines, pie, gauge, rings, trend figures, heat map, funnel, progress bars, target bar, leaderboard, radar, comparison, and chart with period choice)</li>
+<li>Planning and agenda (calendars, schedule, year, kanban, planning)</li>
 <li>Business</li>
 <li>Media</li>
 <li>Footer</li>
 </ul>
-<p>The tabs you see for components follow the settings in Theme &gt; Appearance &gt; Tabs.</p>
+<p>Because components are built directly into the page, the theme and the components always work together consistently.</p>
+<p>### Component sets</p>
+<p>Besides the standard UI-kit, easy2edit offers alternative component sets with the same 100 components in a different style:</p>
+<ul>
+<li>easy2edit Zacht (soft)</li>
+<li>easy2edit Strak (sharp)</li>
+<li>easy2edit Speels (playful)</li>
+<li>easy2edit Glas (glass)</li>
+</ul>
+<p>Each set is delivered as a zip file (containing components.json, components.css and components.js) stored in resource/components.</p>
+<p>To manage sets:</p>
+<ol start="1">
+<li>Go to the Sets tab.</li>
+<li>Here you see the sets already installed on your website, and a library of available sets.</li>
+<li>Install, choose or remove a set as needed.</li>
+<li>You can also upload your own zip file if you have a custom set.</li>
+</ol>
+<p>To use components on a page, open the page editor and choose Elements &gt; Components.</p>
+<p>The List tab provides a ready-made list showing the easy2edit_tag of every component. This is useful for copying into an AI prompt when you want help designing or adjusting components.</p>
 <figure><a href="images/templates.jpg" target="_blank" rel="noopener"><picture><source srcset="images/templates-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/templates.jpg" alt="Admin &gt; Website &gt; Templates: complete starting websites with example pictures; choose one and use it." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 5. Admin &gt; Website &gt; Templates: complete starting websites with example pictures; choose one and use it.</figcaption></figure>
-<h2 id="more-component-sets">More component sets<a class="anc" href="#more-component-sets" aria-label="Link to this section">#</a></h2>
-<p>Besides the UI-kit, easy2edit offers alternative sets with the same 100 components in a different style: Zacht (soft), Strak (sharp), Speels (playful) and Glas (glass).</p>
-<p>Each set is delivered as a zip file containing components.json, components.css and components.js, stored in resource/components. In the Sets tab you can see which sets are installed on your website, browse the library of available sets, install or remove a set, choose the active one, or upload your own zip file.</p>
-<p>To use a component on a page, open the page editor and go to Elements &gt; Components. If you want to reference components in an AI prompt, the List tab provides a ready-made list with the easy2edit_tag of every component, which you can copy straight into your prompt.</p>
-<h2 id="web-templates-admin-website-templates">Web templates (Admin &gt; Website &gt; Templates)<a class="anc" href="#web-templates-admin-website-templates" aria-label="Link to this section">#</a></h2>
-<p>A web template is a complete starting website delivered as a single zip file in resource/templates, including pages, pictures, menu structure and example images, and sometimes a theme or component set as well.</p>
+<h2 id="web-templates">Web templates<a class="anc" href="#web-templates" aria-label="Link to this section">#</a></h2>
+<p>Admin &gt; Website &gt; Templates lets you start a website quickly using a complete template. A template is a zip file (stored in resource/templates) containing pages, pictures, menu structure, and sometimes a theme or component set, along with example pictures so you can preview the result.</p>
 <p>To use a template:</p>
 <ol start="1">
-<li>Go to Admin &gt; Website &gt; Templates and browse the available templates.</li>
-<li>Preview the example pictures to see what the template looks like.</li>
-<li>Choose to add the template next to your existing pages, or replace pages that share the same address.</li>
+<li>Browse the available templates and look at the example pictures.</li>
+<li>Choose to use the template either alongside your existing pages, or in place of pages that share the same address.</li>
+<li>Once applied, everything from the template is yours to edit freely in the page editor.</li>
 </ol>
-<p>Once applied, everything from the template is fully yours to edit in the page editor.</p>
-<p>Templates are added or removed by a superadmin, either through the Templates tab in Super admin &gt; Library or directly on the Templates page.</p>
+<p>Templates themselves are added or removed by a superadmin, either through the Templates tab in Super admin &gt; Library, or directly on the Templates page.</p>
 <h2 id="languages">Languages<a class="anc" href="#languages" aria-label="Link to this section">#</a></h2>
-<p>Go to Admin &gt; Website &gt; Languages to manage multilingual support. When languages are switched off, the website shows only the default language.</p>
-<p>When switched on, you can:</p>
+<p>Admin &gt; Languages controls whether your website is multilingual. If switched off, only the default language is used. When switched on, you can:</p>
 <ul>
-<li>Choose which languages your website offers</li>
+<li>Choose which languages the website offers</li>
 <li>Set the default language</li>
 <li>Translate texts using the built-in AI translation</li>
 </ul>
-<p>The system interface itself is already available in 44 languages.</p>
+<p>The system&#x27;s own interface texts are already available in 44 languages.</p>
 <h2 id="loading-animation">Loading animation<a class="anc" href="#loading-animation" aria-label="Link to this section">#</a></h2>
-<p>The standard loader in easy2edit is a green tree inside a circle, configured at Admin &gt; Website &gt; Theme &gt; Loading, under the kind &quot;Green tree (standard)&quot;. Loading is always shown as an animation, never as text.</p><div class="pager"><a href="chapter-4.html"><small>Previous</small><strong>&larr; Importing a website (Site import)</strong></a><a class="nx" href="chapter-6.html"><small>Next</small><strong>Users, roles and security &rarr;</strong></a></div><footer>easy2edit manual &middot; version 1.1.0 build 165 &middot; English</footer></article></main><aside class="toc"><h4>On this page</h4><a href="#media-library">Media library</a><a href="#logos-and-images-branding">Logos and images (branding)</a><a href="#theme-admin-theme">Theme (Admin &gt; Theme)</a><a href="#components-admin-components">Components (Admin &gt; Components)</a><a href="#more-component-sets">More component sets</a><a href="#web-templates-admin-website-templates">Web templates (Admin &gt; Website &gt; Templates)</a><a href="#languages">Languages</a><a href="#loading-animation">Loading animation</a></aside></div><script>
+<p>The standard loader shown while easy2edit is loading is a green tree inside a circle. You can find and change this under Admin &gt; Website &gt; Theme &gt; Loading, where this standard option is labelled &quot;Green tree (standard)&quot;. Loading is always shown as an animation, never as text.</p><div class="pager"><a href="chapter-4.html"><small>Previous</small><strong>&larr; Importing a website (Site import)</strong></a><a class="nx" href="chapter-6.html"><small>Next</small><strong>Users, roles and security &rarr;</strong></a></div><footer>easy2edit manual &middot; version 1.1.0 build 487 &middot; English</footer></article></main><aside class="toc"><h4>On this page</h4><a href="#media-library">Media library</a><a href="#logos-and-images-branding">Logos and images (branding)</a><a href="#theme-vormgeving">Theme (Vormgeving)</a><a href="#components">Components</a><a href="#web-templates">Web templates</a><a href="#languages">Languages</a><a href="#loading-animation">Loading animation</a></aside></div><script>
 document.querySelectorAll("video[data-dark]").forEach(function(v){var q=window.matchMedia("(prefers-color-scheme: dark)");function pick(){var d=q.matches;var u=d?v.dataset.dark:v.querySelector("source").getAttribute("src");if(d){var t=v.currentTime,p=v.paused;v.poster=v.dataset.darkPoster;v.src=u;v.currentTime=t||0;if(!p)v.play()}}pick();q.addEventListener&&q.addEventListener("change",pick)});
 (function(){var q=document.getElementById('q'),links=[].slice.call(document.querySelectorAll('nav.side a[data-t]'));
 var cards=[].slice.call(document.querySelectorAll('.vcard[data-t]')),none=document.getElementById('vnone');

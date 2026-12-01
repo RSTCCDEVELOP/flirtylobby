@@ -39,163 +39,156 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color
 @media(max-width:1180px){.wrap{grid-template-columns:272px minmax(0,1fr)}aside.toc{display:none}}
 @media(max-width:820px){.wrap{display:block}.menu{display:inline-block}nav.side{display:none;position:fixed;inset:60px 0 0 0;z-index:15;height:auto;background:var(--bg);border-right:0}body.open nav.side{display:block}.top .ver{display:none}.top input{width:100%;flex:1}.pager{grid-template-columns:1fr}}
 @media print{.top,nav.side,aside.toc,.pager{display:none}.wrap{display:block}main{padding:0}}
-</style></head><body><header class="top"><button class="menu" id="menu" aria-label="Menu">&#9776;</button><a class="brand" href="index.html">easy2<b>edit</b></a><nav class="tabs"><a href="index.html" class="on">Manual</a><a href="videos.html" class="">Videos</a></nav><span class="ver">Manual &middot; version 1.1.0 build 165</span><span class="sp"></span><input id="q" type="search" placeholder="Search chapters" aria-label="Search chapters"><span class="langsw"><b>EN</b><a href="../nl/chapter-3.html" hreflang="nl" title="Nederlands">NL</a></span><a class="btn" id="pdf" href="../../pdf/manual_en.pdf" download>PDF</a></header><div class="wrap"><nav class="side"><h4>Manual</h4><a href="index.html" data-t="contents" class=""><span>&#9776;</span>Contents</a><a href="chapter-1.html" data-t="introduction welcome to easy2edit, a simple, modular management system (cms) for building and running portals, websites, webshops and communities. this manual explains how the system works and how to manage it from the admin screens.
+</style></head><body><header class="top"><button class="menu" id="menu" aria-label="Menu">&#9776;</button><a class="brand" href="index.html">easy2<b>edit</b></a><nav class="tabs"><a href="index.html" class="on">Manual</a><a href="videos.html" class="">Videos</a></nav><span class="ver">Manual &middot; version 1.1.0 build 487</span><span class="sp"></span><input id="q" type="search" placeholder="Search chapters" aria-label="Search chapters"><span class="langsw"><b>EN</b><a href="../nl/chapter-3.html" hreflang="nl" title="Nederlands">NL</a></span><a class="btn" id="pdf" href="../../pdf/manual_en.pdf" download>PDF</a></header><div class="wrap"><nav class="side"><h4>Manual</h4><a href="index.html" data-t="contents" class=""><span>&#9776;</span>Contents</a><a href="chapter-1.html" data-t="introduction welcome to easy2edit, the simple, modular management system (cms) that you can use to build and run portals, websites, webshops and communities. this manual explains how the system works and how to manage it from day to day. this first chapter gives you the background you need before you start clicking around: what easy2edit is, who does what, how the dashboard is organised, and where to find help" class=""><span>1</span>Introduction</a><a href="chapter-2.html" data-t="getting started the very first time you log in to easy2edit, use the superadmin account. superadmin access gives you full control over the system, including settings that other roles cannot reach.
 
-## what is easy2edit
+if the site is running on your own computer (localhost), the system will first ask whether you want to switch the sandbox on. the sandbox is a safe testing mode: payments, e-mail, sms and api link tests are simulated, " class=""><span>2</span>Getting started</a><a href="chapter-3.html" data-t="pages, menu and edit mode this chapter explains how pages and the menu are organised, and how to build and style pages with edit mode.
 
-easy2edit lets you build a website from blocks. instead of writing code, you switch modules and plugins on or off, and arrange blocks on your pages to creat" class=""><span>1</span>Introduction</a><a href="chapter-2.html" data-t="getting started ## logging in for the first time
+## pages and menu
 
-the very first time you open easy2edit, log in as superadmin. this account has full access to every setting and is the one you will use to set up the website.
+go to admin &gt; pages to manage everything that appears as a page or menu item. you will find:
 
-if the site is running on your own computer (localhost), the system first asks whether you want to switch the sandbox on. with the sandbox on, payments, e-mail, sms and tests of api links are only simulated" class=""><span>2</span>Getting started</a><a href="chapter-3.html" data-t="pages, menu and edit mode this chapter explains how pages are organised in easy2edit, how the menu works, and how to build and edit page content using edit mode and the page editor.
+- system pages, such as home and products, which belong to the platform itself.
+- own pages, which are text pages reachable at /p/&lt;key&gt;.
+- links and menu items, which point else" class="on"><span>3</span>Pages, menu and edit mode</a><a href="chapter-4.html" data-t="importing a website (site import) ## overview
 
-## pages overview
+site import lets you bring an existing website into easy2edit. you can drop one or more html files, or give an address, a folder or a zip file. the ai reads what you provide and makes a proposal: a theme (colours, fonts, radius, content width), pages, content, icons and images, and the modules that are needed to support the content (for example the faq module for a list of questions)." class=""><span>4</span>Importing a website (Site import)</a><a href="chapter-5.html" data-t="media, theme, languages and branding ## media library
 
-go to admin &gt; pages to see all the pages on your site. there are several kinds of pages:
+the media library (admin &gt; media) is where you manage all images and videos for your website. files can be stored locally or on s3, depending on how your website is set up. you can organise your files with tags, which makes it easier to find the right picture later.
 
-- system pages, such as home or products, which belong to the system itself.
-- own pages: text pages that live at /p/&lt;key&gt;.
-- links an" class="on"><span>3</span>Pages, menu and edit mode</a><a href="chapter-4.html" data-t="importing a website (site import) site import lets you turn an existing website, a set of html files or a prompt built with an external ai into a ready-made easy2edit site. nothing is created on your website until you have seen the proposal and approved it.
-
-you find this feature under admin &gt; imported. the button is called &#x27;site import&#x27; until you have imported a site for the first time; after that it is called &#x27;imported&#x27;.
-
-## sta" class=""><span>4</span>Importing a website (Site import)</a><a href="chapter-5.html" data-t="media, theme, languages and branding ## media library
-
-the media library is where you manage all images and videos for your website, whether they are stored locally or on amazon s3. you can add tags to your files to keep them organised and easy to find.
-
-once a file is in the media library, it becomes available everywhere in the system. whenever you open a pop-up to choose a picture, for example when editing a page, a component or yo" class=""><span>5</span>Media, theme, languages and branding</a><a href="chapter-6.html" data-t="users, roles and security easy2edit gives you fine control over who can access your site, what they are allowed to do once they are in, and how the site protects itself and its visitors. this chapter explains users, user groups, roles and the security tools available in the admin area.
+once a file is in the media library, you can choose it from any pop-up in the system. this means that whenever you" class=""><span>5</span>Media, theme, languages and branding</a><a href="chapter-6.html" data-t="users, roles and security this chapter explains how easy2edit manages who can log in, what they are allowed to do, and how the website protects itself and its visitors. it covers user accounts, user groups, roles and rights, and the security modules that control access, content and privacy.
 
 ## users
 
-every person who needs access to the admin area or a personal presence on the website has an account under users. from here you " class=""><span>6</span>Users, roles and security</a><a href="chapter-7.html" data-t="shop, orders, payments, subscriptions and donations easy2edit offers a set of connected plugins that together turn your website into a fully working shop, membership system or donation platform. depending on what you want to achieve, you combine the webshop, orders, financieel and abonnementen plugins. this chapter explains what each plugin does and how they work together.
+every person who needs access to the admin area or a public profile on the website has a user account. accounts are managed" class=""><span>6</span>Users, roles and security</a><a href="chapter-7.html" data-t="shop, orders, payments, subscriptions and donations easy2edit offers a complete set of plugins to sell products, collect subscription fees and accept donations. these plugins work together: the webshop, abonnementen (subscriptions) and financieel (finance) plugins all rely on the orders plugin to manage orders, and orders in turn works together with financieel to arrange payments, vat and documents. this chapter explains how the pieces fit together" class=""><span>7</span>Shop, orders, payments, subscriptions and donations</a><a href="chapter-8.html" data-t="community, marketplace, agenda, documents and games this chapter covers the plugins that help you build an active, social website: the community plugin with its profiles, dating-style matching, messaging and chat, the marketplace, agenda, document management, games, showcase, and the related safety settings for age, country and gambling checks.
 
-## how the plugins relate to each other
+## community
 
-these four plugins are designed to" class=""><span>7</span>Shop, orders, payments, subscriptions and donations</a><a href="chapter-8.html" data-t="community, marketplace, agenda, documents and games this chapter covers the plugins that turn your site into a place where members connect, trade, plan, share files and play. together they can power a full community or dating site, a marketplace, a shared calendar, a document library and a small games arcade.
+the community plugin brings together everything you need for a community or dating site. i" class=""><span>8</span>Community, marketplace, agenda, documents and games</a><a href="chapter-9.html" data-t="seo, faq and statistics ## seo
 
-## community overview
+easy2edit helps search engines, bots and ai agents understand and index your website correctly. this is handled through a combination of technical files and page-level settings:
 
-the community plugin bundles everything you need for a community or dating site: profile pages with photos, a member " class=""><span>8</span>Community, marketplace, agenda, documents and games</a><a href="chapter-9.html" data-t="seo, faq and statistics ## overview
+- robots.txt, which tells search engines and bots which parts of your site they may or may not visit.
+- a sitemap, which lists all your pages so search engines can find and index them efficiently.
+- llms.txt, a fi" class=""><span>9</span>SEO, FAQ and statistics</a><a href="chapter-10.html" data-t="ai and ai credit easy2edit uses artificial intelligence (claude, by anthropic) throughout the system to help with tasks such as translating content, writing page texts, importing websites, researching prices and more. this chapter explains how ai access is set up, how it is monitored, and how ai credit works for users, admins, and superadmins.
 
-this chapter covers three related tools that help you understand and improve how your website performs: seo settings, the faq module, and the statistics dashboard. together they help search engines, bots and ai agents find and understand your content, let you answer common visitor questions directly on your site, and give you insight into how your site is actually being used.
+## how ai is monitored
 
-## seo
-" class=""><span>9</span>SEO, FAQ and statistics</a><a href="chapter-10.html" data-t="ai and ai credit easy2edit uses artificial intelligence, powered by claude (anthropic), throughout the system. it helps with translating content, writing page texts, importing websites, researching prices and more. because ai calls have a real cost, every call is logged and, in most cases, paid for with ai credit.
-
-## how ai is switched on
-
-ai is a core module. it becomes active automatically as soon as an ai link" class=""><span>10</span>AI and AI credit</a><a href="chapter-11.html" data-t="plugins, backups, licence and deployment this chapter explains how to manage plugins, protect your site with backups, understand your licence and pricing, and deploy and maintain easy2edit, including the system&#x27;s built-in tree-planting features.
+every single call made to the ai is logged in " class=""><span>10</span>AI and AI credit</a><a href="chapter-11.html" data-t="plugins, backups, licence and deployment this chapter explains how to manage plugins, keep your website backed up, understand your licence costs, and how easy2edit is deployed and kept up to date. it also covers the optional tree-planting feature that is part of easy2edit&#x27;s approach to sustainability.
 
 ## plugins
 
-plugins are managed from admin &gt; plugins. they are signed packages stored in /plugins and can be installed from the library (resource/plugins), switched on or off, and updated.
-
-a pl" class=""><span>11</span>Plugins, backups, licence and deployment</a></nav><main><article><div class="crumb"><a href="index.html">Manual</a> / Chapter 3</div><h1>3. Pages, menu and edit mode</h1>
-<p class="lead">This chapter explains how pages are organised in easy2edit, how the menu works, and how to build and edit page content using edit mode and the page editor.</p>
+plugins extend easy2edit with extra pages, modules, translations (available in 44 languages) and admin screens. you manage th" class=""><span>11</span>Plugins, backups, licence and deployment</a></nav><main><article><div class="crumb"><a href="index.html">Manual</a> / Chapter 3</div><h1>3. Pages, menu and edit mode</h1>
+<p class="lead">This chapter explains how pages and the menu are organised, and how to build and style pages with edit mode.</p>
 <div class="video"><video controls preload="metadata" poster="../../video/en/pages-edit.jpg" width="1280" height="800" data-dark="../../video/en/pages-edit-dark.mp4" data-dark-poster="../../video/en/pages-edit-dark.jpg"><source src="../../video/en/pages-edit.mp4" type="video/mp4"></video><p>Video: Pages and edit mode <span>(English voice-over also in <a href="../../video/nl/pages-edit.mp4" target="_blank" rel="noopener">Nederlands</a>)</span></p></div>
 <figure><a href="images/pages.jpg" target="_blank" rel="noopener"><picture><source srcset="images/pages-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/pages.jpg" alt="Admin &gt; Pages: the pages and the menu of the website." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 1. Admin &gt; Pages: the pages and the menu of the website.</figcaption></figure>
-<h2 id="pages-overview">Pages overview<a class="anc" href="#pages-overview" aria-label="Link to this section">#</a></h2>
-<p>Go to Admin &gt; Pages to see all the pages on your site. There are several kinds of pages:</p>
+<h2 id="pages-and-menu">Pages and menu<a class="anc" href="#pages-and-menu" aria-label="Link to this section">#</a></h2>
+<p>Go to Admin &gt; Pages to manage everything that appears as a page or menu item. You will find:</p>
 <ul>
-<li>System pages, such as Home or products, which belong to the system itself.</li>
-<li>Own pages: text pages that live at /p/&lt;key&gt;.</li>
+<li>System pages, such as Home and products, which belong to the platform itself.</li>
+<li>Own pages, which are text pages reachable at /p/&lt;key&gt;.</li>
 <li>Links and menu items, which point elsewhere or organise the menu.</li>
 </ul>
-<p>For each page you can set:</p>
+<p>Each page has its own set of settings:</p>
 <ul>
 <li>Names per language, with AI translation available to fill in all languages at once.</li>
-<li>The address per language.</li>
+<li>An address per language.</li>
 <li>Who may see the page: everybody, logged-in users, guests, or specific users or groups.</li>
 <li>Whether it shows in the header menu.</li>
 <li>Whether it opens in a new tab.</li>
 <li>Which devices it appears on: desktop, tablet or mobile.</li>
-<li>A page-specific theme, header or footer.</li>
+<li>A page-specific theme, header or footer, if you want this page to differ from the rest of the site.</li>
 <li>SEO settings per language.</li>
 <li>A background, which can be an image or a video.</li>
 </ul>
 <figure><a href="images/sysobjects.jpg" target="_blank" rel="noopener"><picture><source srcset="images/sysobjects-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/sysobjects.jpg" alt="System objects: parts of other modules that you can place on a page in edit mode." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 2. System objects: parts of other modules that you can place on a page in edit mode.</figcaption></figure>
-<h2 id="switching-on-edit-mode">Switching on edit mode<a class="anc" href="#switching-on-edit-mode" aria-label="Link to this section">#</a></h2>
-<p>To start editing a page, switch on the pencil icon in the header. This puts the page into edit mode, where you can add, move and change content directly on the page.</p>
-<p>Pages are built from rows, also called blocks. Each row has cells, with one to four columns, and each cell holds items such as headings, text, images, buttons and more.</p>
+<h2 id="menu-settings">Menu settings<a class="anc" href="#menu-settings" aria-label="Link to this section">#</a></h2>
+<p>Under Admin &gt; Pages &gt; Menu you control how the menu looks and behaves:</p>
+<ul>
+<li>Menu items in lower case or capitals.</li>
+<li>The font size of menu items.</li>
+<li>When the menu turns into a hamburger menu: when it no longer fits, below a certain width, when there are more than a set number of items, or always.</li>
+</ul>
+<p>A live example shows the effect of your choices as you make them.</p>
 <figure><a href="images/editor.jpg" target="_blank" rel="noopener"><picture><source srcset="images/editor-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/editor.jpg" alt="Edit mode: the panel at the left with the elements, and the page next to it. Drag an element onto the page, or click it to add it." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 3. Edit mode: the panel at the left with the elements, and the page next to it. Drag an element onto the page, or click it to add it.</figcaption></figure>
-<h2 id="row-and-cell-settings">Row and cell settings<a class="anc" href="#row-and-cell-settings" aria-label="Link to this section">#</a></h2>
-<p>Click the gear icon in the corner of a row to adjust:</p>
-<ul>
-<li>Background colour, image or video, with an optional overlay.</li>
-<li>Padding and width (column, wide, or full screen).</li>
-<li>Hero height.</li>
-<li>Text colour.</li>
-<li>Rounded corners.</li>
-<li>Space above the row.</li>
-</ul>
-<p>Cell settings let you control width, alignment and card style, including background, border, radius and shadow.</p>
-<p>Text items have their own settings: style, size, colour, font, padding and background (shown as a label or pill). Buttons can be set per language for their label, link, style (primary, outline or ghost), colours, size and icon.</p>
+<h2 id="switching-on-edit-mode">Switching on edit mode<a class="anc" href="#switching-on-edit-mode" aria-label="Link to this section">#</a></h2>
+<p>Click the pencil icon in the header to switch on edit mode. This turns the page into a live builder: what you see is what visitors will see, and every change is saved at once.</p>
+<p>Pages are built from rows, also called blocks. Each row holds one to four columns (cells), and each cell holds items such as headings, text, images, buttons, spacers, lines, system objects, ready-made parts, or an HTML/CSS code block.</p>
 <figure><a href="images/editor-structure.jpg" target="_blank" rel="noopener"><picture><source srcset="images/editor-structure-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/editor-structure.jpg" alt="The tab Structure of the panel: the blocks and columns of the page, with Up and Down." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 4. The tab Structure of the panel: the blocks and columns of the page, with Up and Down.</figcaption></figure>
-<h2 id="items-you-can-add">Items you can add<a class="anc" href="#items-you-can-add" aria-label="Link to this section">#</a></h2>
-<p>Within a cell you can add:</p>
-<ul>
-<li>Heading, text (rich text), image, button, spacer and line.</li>
-<li>System objects (see below).</li>
-<li>Ready-made parts: contact data, social media, map, video, quote, figures, logo and opening hours.</li>
-<li>The HTML / CSS code part.</li>
-</ul>
-<figure><a href="images/editor-components.jpg" target="_blank" rel="noopener"><picture><source srcset="images/editor-components-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/editor-components.jpg" alt="Elements &gt; Components: the ready-made components of the component set, in groups with a search box." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 5. Elements &gt; Components: the ready-made components of the component set, in groups with a search box.</figcaption></figure>
-<h2 id="the-html-css-code-part">The HTML / CSS code part<a class="anc" href="#the-html-css-code-part" aria-label="Link to this section">#</a></h2>
-<p>This part opens in a large pop-up with three tabs: Visual, HTML and CSS. In the Visual tab you click directly into the text and type what you see is what you get, using a toolbar with bold, italic, underline, list, link and clear formatting. You can also switch between a light and dark background for editing. The code runs in a sandboxed frame and has no rights on the rest of the site.</p>
-<h2 id="system-objects">System objects<a class="anc" href="#system-objects" aria-label="Link to this section">#</a></h2>
-<p>System objects include donation buttons, subscriptions, media views, plugin parts and, for superadmins, AI dashboard blocks. The relevant module must be switched on in Admin &gt; System objects. In edit mode, add them through + Add &gt; System objects.</p>
-<h2 id="pages-imported-from-html">Pages imported from HTML<a class="anc" href="#pages-imported-from-html" aria-label="Link to this section">#</a></h2>
-<p>If a page was taken over 1 to 1 from an HTML file during site import, every text and button shows a pencil in edit mode. Click the pencil to open an editor that displays the text as it appears on the page, with bold, italic, underline and link options, plus the button&#x27;s link if applicable. Click Save to write your changes back into the page.</p>
-<h2 id="the-page-editor">The page editor<a class="anc" href="#the-page-editor" aria-label="Link to this section">#</a></h2>
-<p>The page editor works like a page builder, with a bar on top and a panel on the left, next to the page itself.</p>
-<p>The top bar has:</p>
+<h2 id="the-page-editor-layout">The page editor layout<a class="anc" href="#the-page-editor-layout" aria-label="Link to this section">#</a></h2>
+<p>The editor has a bar on top and a panel on the left, with the page itself shown beside it.</p>
+<p>The top bar contains:</p>
 <ul>
 <li>Elements, Structure, Page and Settings tabs.</li>
 <li>The name of the page.</li>
-<li>A Saved indicator, since every change is saved at once.</li>
-<li>The Done button.</li>
+<li>A Saved indicator, confirming changes are stored immediately.</li>
+<li>The Done button, to leave edit mode.</li>
 </ul>
-<p>The left panel can be collapsed to a narrow strip, which stays visible so you can reopen it, and can be dragged wider or narrower.</p>
-<p>### Elements tab</p>
-<p>Elements are grouped into Basic (heading, text, image, button, quote), Media (logo, map, video, and the Media library as an unfolding button), About the company, Layout, Components (searchable, from your component set) and System (system objects grouped per module or plugin).</p>
-<p>Click an element to add it at the bottom of the chosen column, or drag it onto the page. You can drop it into a column, before or after another part, or onto the line between two blocks to start a new block. While dragging, the lines between blocks and columns highlight to show where the element will land.</p>
-<p>### Structure tab</p>
-<p>Shows the list of blocks and columns, with Up and Down controls to reorder them.</p>
-<p>### Page tab</p>
-<p>Shows the settings for the whole page: names per language, address, SEO, background, width and items per page.</p>
-<p>### Settings tab</p>
-<p>Shows the settings for whatever you have selected on the page: a text or heading (style, size, colour, font, space), an image (alignment, size, opacity, rounded corners, zoom, shadow and mouse-over effect), a button, a part, the header or the footer.</p>
-<h2 id="editing-parts-directly-on-the-page">Editing parts directly on the page<a class="anc" href="#editing-parts-directly-on-the-page" aria-label="Link to this section">#</a></h2>
-<p>When you hover over a part, a pencil and a cross appear at its top right corner, in that order. The pencil opens it for editing in the panel, the cross deletes it.</p>
+<p>The left panel can be collapsed to a narrow strip, which stays visible so you can reopen it, and it can be dragged wider or narrower.</p>
+<figure><a href="images/editor-components.jpg" target="_blank" rel="noopener"><picture><source srcset="images/editor-components-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/editor-components.jpg" alt="Elements &gt; Components: the ready-made components of the component set, in groups with a search box." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 5. Elements &gt; Components: the ready-made components of the component set, in groups with a search box.</figcaption></figure>
+<h2 id="adding-elements">Adding elements<a class="anc" href="#adding-elements" aria-label="Link to this section">#</a></h2>
+<p>The Elements tab groups everything you can add to a page:</p>
 <ul>
-<li>A column has its own pencil and cross at its top right corner. The cross empties the column; an empty column then disappears.</li>
-<li>A block or hero has its pencil and cross in its top right corner.</li>
-<li>Between two blocks is a thin line with three controls: + to add a new block (choose the structure, including hero options), a pencil to edit the block above, and a cross to delete it.</li>
+<li>Basic: heading, text, image, button, quote.</li>
+<li>Media: logo, map, video, and the Media library (opens as a button).</li>
+<li>About the company.</li>
+<li>Layout.</li>
+<li>Components: ready-made pieces from your component set, searchable.</li>
+<li>System: system objects, grouped by module or plugin (the relevant module must be switched on, see Admin &gt; System objects).</li>
 </ul>
-<h2 id="display-and-other-tools">Display and other tools<a class="anc" href="#display-and-other-tools" aria-label="Link to this section">#</a></h2>
-<p>At the foot of the panel, Display lets you preview the page as it would look on computer, iPad or phone. The page next to the panel updates to that width and refreshes after every change.</p>
-<p>The question mark at the top right switches on Help: point at any control to read what it does.</p>
-<p>In every colour picker you can save your own colours with +, up to 16 per user, available on every computer you use. Change a saved colour with the pencil or remove it with the cross. Sliders and tabs follow your theme.</p>
-<h2 id="menu-settings">Menu settings<a class="anc" href="#menu-settings" aria-label="Link to this section">#</a></h2>
-<p>Go to Admin &gt; Pages &gt; Menu to configure the header menu:</p>
+<p>Click an element to add it at the bottom of the chosen column, or drag it onto the page. You can drop it into a column, before or after another item, or onto the line between two blocks to create a new block. While dragging, guide lines appear between blocks and columns to show exactly where the item will land.</p>
+<h2 id="structure-page-and-settings-tabs">Structure, Page and Settings tabs<a class="anc" href="#structure-page-and-settings-tabs" aria-label="Link to this section">#</a></h2>
 <ul>
-<li>Menu items can be shown in lower case or capitals.</li>
-<li>Set the font size.</li>
-<li>Decide when the menu becomes a hamburger menu: when it does not fit, below a certain width, when there are more than a set number of items, or always.</li>
+<li>Structure lists all blocks and columns on the page, with Up and Down controls to reorder them.</li>
+<li>Page holds the settings for the whole page: names per language, address, SEO, background, width and items per page.</li>
+<li>Settings shows the settings of whatever is currently selected on the page: a text or heading, an image, a button, a part, the header or the footer.</li>
 </ul>
-<p>A live example shows your settings as you adjust them.</p>
-<h2 id="using-the-ai-button-in-the-page-editor">Using the AI button in the page editor<a class="anc" href="#using-the-ai-button-in-the-page-editor" aria-label="Link to this section">#</a></h2>
-<p>The AI button in the top bar of the page editor improves the page as a whole, adjusting space, alignment, sizes, colours and hero height.</p>
-<p>Changes are shown as css and html differences, with old code in red and new code in green, alongside a progress bar and a live counter of the AI cost.</p>
-<p>The AI panel has these tabs:</p>
+<h2 id="editing-deleting-and-reordering-on-the-page">Editing, deleting and reordering on the page<a class="anc" href="#editing-deleting-and-reordering-on-the-page" aria-label="Link to this section">#</a></h2>
+<p>When you hover over a part, a pencil and a cross appear at its top right corner: the pencil opens its settings in the panel, the cross deletes it.</p>
+<ul>
+<li>A column has its own pencil and cross in its top right corner. The cross empties the column; an empty column then disappears.</li>
+<li>A block or hero has pencil and cross in its top right corner too.</li>
+<li>Between two blocks is a thin line with three controls: + to insert a new block (choose the structure, including hero options), a pencil to edit the block above, and a cross to delete it. The order is always pencil, then cross.</li>
+</ul>
+<h2 id="row-and-cell-settings">Row and cell settings<a class="anc" href="#row-and-cell-settings" aria-label="Link to this section">#</a></h2>
+<p>Click the gear in the corner of a row to set its background (colour, image or video), overlay, padding, width (column, wide or full screen), hero height, text colour, rounded corners and space above. A block can also use a gradient as background, under Style of this block &gt; Gradient to.</p>
+<p>Cell settings cover width, alignment and card style (background, border, radius, shadow).</p>
+<p>Text items offer style, size, colour, font, padding and background (label or pill). Buttons offer a label per language, link, style (primary, outline or ghost), colours, size and icon.</p>
+<h2 id="html-css-code-part">HTML/CSS code part<a class="anc" href="#html-css-code-part" aria-label="Link to this section">#</a></h2>
+<p>The HTML/CSS code item opens a large pop-up with three tabs: Visual, HTML and CSS.</p>
+<ul>
+<li>In Visual, you click into the text and type directly, seeing the result as you go. A toolbar offers bold, italic, underline, list, link and clear formatting, plus a light or dark background switch.</li>
+<li>The code runs inside a sandboxed frame with no rights on the rest of the site, keeping it safe to experiment.</li>
+</ul>
+<h2 id="system-objects">System objects<a class="anc" href="#system-objects" aria-label="Link to this section">#</a></h2>
+<p>System objects such as donation buttons, subscriptions, media views, plugin parts and, for superadmins, AI dashboard blocks, are managed under Admin &gt; System objects (the relevant module must be switched on). In edit mode, add them through + Add &gt; System objects.</p>
+<h2 id="pages-taken-over-from-html-import">Pages taken over from HTML import<a class="anc" href="#pages-taken-over-from-html-import" aria-label="Link to this section">#</a></h2>
+<p>If a page was taken over 1 to 1 from an HTML file (see Site import), edit mode shows a pencil at every text and button. Click it to open an editor showing the text as it appears on the page, with bold, italic, underline and link options, plus the link target for buttons. Save writes your changes straight into the page.</p>
+<h2 id="preview-on-different-devices">Preview on different devices<a class="anc" href="#preview-on-different-devices" aria-label="Link to this section">#</a></h2>
+<p>At the foot of the panel is a Display switcher: computer, iPad or phone. The page then displays next to the panel at that device width and refreshes after every change, so you can check your layout as you work.</p>
+<h2 id="help-and-colour-tools">Help and colour tools<a class="anc" href="#help-and-colour-tools" aria-label="Link to this section">#</a></h2>
+<p>Click the question mark at the top right to switch on Help: point at any control to read what it does.</p>
+<p>Every colour picker lets you save your own colours with +, up to sixteen per user, available on every computer you use. Change a saved colour with the pencil, or remove it with the cross. Sliders and tabs follow your active theme.</p>
+<h2 id="page-and-container-backgrounds">Page and container backgrounds<a class="anc" href="#page-and-container-backgrounds" aria-label="Link to this section">#</a></h2>
+<p>Under edit mode &gt; Settings &gt; Global, the Page and Container tabs let you set:</p>
+<ul>
+<li>The background around the whole website: colour, gradient with an angle, a picture (with size, placement, repeat and scrolling) and an optional coloured layer.</li>
+<li>For a boxed website, the container itself: its own colour, gradient, picture, opacity, radius, shadow, border and inside/outside spacing.</li>
+</ul>
+<p>These two are independent settings and both show immediately. In the Page settings Background tab, you can also give a picture rounded corners per corner and position up to four images at the sides of the page.</p>
+<h2 id="hero-components">Hero components<a class="anc" href="#hero-components" aria-label="Link to this section">#</a></h2>
+<p>A wide choice of hero components is available for page openings, including picture, card, collage, typography, panorama, bento grid, asymmetric with an overlapping card, organic shapes, magazine, vertical, layered and graphic styles, along with a floating header style.</p>
+<h2 id="using-ai-to-improve-a-page">Using AI to improve a page<a class="anc" href="#using-ai-to-improve-a-page" aria-label="Link to this section">#</a></h2>
+<p>The AI button in the top bar of the page editor improves the overall page: spacing, alignment, sizes, colours and hero height.</p>
+<p>Changes are shown as HTML/CSS differences, with old code in red and new code in green, alongside a progress bar and a live running cost counter.</p>
+<p>The AI panel has four tabs:</p>
 <ul>
 <li>Instruction, where you describe what you want.</li>
 <li>Page, showing the current page.</li>
 <li>Photos and videos, with suggestions and search terms.</li>
-<li>Stock, offering free Pexels and Unsplash photos and Pexels videos; click Use to place one into the page.</li>
+<li>Stock, offering free Pexels and Unsplash photos and Pexels videos; click Use to place one straight into the page.</li>
 </ul>
-<p>Every AI action counts as a single undo step. Undo it with the arrow at the top right or with Ctrl/Cmd+Z.</p>
-<p>To use the AI button, Claude must be linked to your site. The Stock tab additionally needs Pexels or Unsplash linked.</p><div class="pager"><a href="chapter-2.html"><small>Previous</small><strong>&larr; Getting started</strong></a><a class="nx" href="chapter-4.html"><small>Next</small><strong>Importing a website (Site import) &rarr;</strong></a></div><footer>easy2edit manual &middot; version 1.1.0 build 165 &middot; English</footer></article></main><aside class="toc"><h4>On this page</h4><a href="#pages-overview">Pages overview</a><a href="#switching-on-edit-mode">Switching on edit mode</a><a href="#row-and-cell-settings">Row and cell settings</a><a href="#items-you-can-add">Items you can add</a><a href="#the-html-css-code-part">The HTML / CSS code part</a><a href="#system-objects">System objects</a><a href="#pages-imported-from-html">Pages imported from HTML</a><a href="#the-page-editor">The page editor</a><a href="#editing-parts-directly-on-the-page">Editing parts directly on the page</a><a href="#display-and-other-tools">Display and other tools</a><a href="#menu-settings">Menu settings</a><a href="#using-the-ai-button-in-the-page-editor">Using the AI button in the page editor</a></aside></div><script>
+<p>Every AI action counts as a single undo step, so you can step back with the arrow at the top right or with Ctrl/Cmd+Z.</p>
+<p>Using the AI button requires Claude to be linked to your site; the Stock tab additionally requires Pexels or Unsplash to be linked.</p><div class="pager"><a href="chapter-2.html"><small>Previous</small><strong>&larr; Getting started</strong></a><a class="nx" href="chapter-4.html"><small>Next</small><strong>Importing a website (Site import) &rarr;</strong></a></div><footer>easy2edit manual &middot; version 1.1.0 build 487 &middot; English</footer></article></main><aside class="toc"><h4>On this page</h4><a href="#pages-and-menu">Pages and menu</a><a href="#menu-settings">Menu settings</a><a href="#switching-on-edit-mode">Switching on edit mode</a><a href="#the-page-editor-layout">The page editor layout</a><a href="#adding-elements">Adding elements</a><a href="#structure-page-and-settings-tabs">Structure, Page and Settings tabs</a><a href="#editing-deleting-and-reordering-on-the-page">Editing, deleting and reordering on the page</a><a href="#row-and-cell-settings">Row and cell settings</a><a href="#html-css-code-part">HTML/CSS code part</a><a href="#system-objects">System objects</a><a href="#pages-taken-over-from-html-import">Pages taken over from HTML import</a><a href="#preview-on-different-devices">Preview on different devices</a><a href="#help-and-colour-tools">Help and colour tools</a><a href="#page-and-container-backgrounds">Page and container backgrounds</a><a href="#hero-components">Hero components</a><a href="#using-ai-to-improve-a-page">Using AI to improve a page</a></aside></div><script>
 document.querySelectorAll("video[data-dark]").forEach(function(v){var q=window.matchMedia("(prefers-color-scheme: dark)");function pick(){var d=q.matches;var u=d?v.dataset.dark:v.querySelector("source").getAttribute("src");if(d){var t=v.currentTime,p=v.paused;v.poster=v.dataset.darkPoster;v.src=u;v.currentTime=t||0;if(!p)v.play()}}pick();q.addEventListener&&q.addEventListener("change",pick)});
 (function(){var q=document.getElementById('q'),links=[].slice.call(document.querySelectorAll('nav.side a[data-t]'));
 var cards=[].slice.call(document.querySelectorAll('.vcard[data-t]')),none=document.getElementById('vnone');

@@ -39,120 +39,132 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color
 @media(max-width:1180px){.wrap{grid-template-columns:272px minmax(0,1fr)}aside.toc{display:none}}
 @media(max-width:820px){.wrap{display:block}.menu{display:inline-block}nav.side{display:none;position:fixed;inset:60px 0 0 0;z-index:15;height:auto;background:var(--bg);border-right:0}body.open nav.side{display:block}.top .ver{display:none}.top input{width:100%;flex:1}.pager{grid-template-columns:1fr}}
 @media print{.top,nav.side,aside.toc,.pager{display:none}.wrap{display:block}main{padding:0}}
-</style></head><body><header class="top"><button class="menu" id="menu" aria-label="Menu">&#9776;</button><a class="brand" href="index.html">easy2<b>edit</b></a><nav class="tabs"><a href="index.html" class="on">Handleiding</a><a href="videos.html" class="">Video's</a></nav><span class="ver">Handleiding &middot; versie 1.1.0 build 165</span><span class="sp"></span><input id="q" type="search" placeholder="Zoek in hoofdstukken" aria-label="Zoek in hoofdstukken"><span class="langsw"><b>NL</b><a href="../en/chapter-10.html" hreflang="en" title="English">EN</a></span><a class="btn" id="pdf" href="../../pdf/manual_nl.pdf" download>PDF</a></header><div class="wrap"><nav class="side"><h4>Handleiding</h4><a href="index.html" data-t="inhoud" class=""><span>&#9776;</span>Inhoud</a><a href="chapter-1.html" data-t="introductie welkom bij easy2edit, een eenvoudig, modulair beheersysteem (cms) voor het bouwen en runnen van portals, websites, webshops en communities. deze handleiding legt uit hoe het systeem werkt en hoe je het beheert vanuit de adminschermen.
+</style></head><body><header class="top"><button class="menu" id="menu" aria-label="Menu">&#9776;</button><a class="brand" href="index.html">easy2<b>edit</b></a><nav class="tabs"><a href="index.html" class="on">Handleiding</a><a href="videos.html" class="">Video's</a></nav><span class="ver">Handleiding &middot; versie 1.1.0 build 487</span><span class="sp"></span><input id="q" type="search" placeholder="Zoek in hoofdstukken" aria-label="Zoek in hoofdstukken"><span class="langsw"><b>NL</b><a href="../en/chapter-10.html" hreflang="en" title="English">EN</a></span><a class="btn" id="pdf" href="../../pdf/manual_nl.pdf" download>PDF</a></header><div class="wrap"><nav class="side"><h4>Handleiding</h4><a href="index.html" data-t="inhoud" class=""><span>&#9776;</span>Inhoud</a><a href="chapter-1.html" data-t="introductie welkom bij easy2edit, het eenvoudige, modulaire managementsysteem (cms) waarmee je portals, websites, webshops en communities kunt bouwen en beheren. deze handleiding legt uit hoe het systeem werkt en hoe je het dagelijks beheert. dit eerste hoofdstuk geeft je de achtergrond die je nodig hebt voordat je gaat klikken: wat easy2edit is, wie wat doet, hoe het dashboard is opgebouwd, en waar je hulp v" class=""><span>1</span>Introductie</a><a href="chapter-2.html" data-t="aan de slag de allereerste keer dat je inlogt bij easy2edit, gebruik je het superadmin-account. met superadmintoegang heb je volledige controle over het systeem, inclusief instellingen die andere rollen niet kunnen bereiken.
 
-## wat is easy2edit
+als de site op je eigen computer draait (localhost), vraagt het systeem eerst of je de sandbox wilt aanzetten. de sandbox is een veilige testmodus: betalingen, e-mail, sms en api-linktes" class=""><span>2</span>Aan de slag</a><a href="chapter-3.html" data-t="pagina&#x27;s, menu en edit mode dit hoofdstuk legt uit hoe pagina&#x27;s en het menu zijn georganiseerd, en hoe je pagina&#x27;s bouwt en stylet met edit mode.
 
-met easy2edit bouw je een website uit blokken. in plaats van code te schrijven, zet je modules en plugins aan of uit, en rangschik je blokken o" class=""><span>1</span>Introductie</a><a href="chapter-2.html" data-t="aan de slag ## voor het eerst inloggen
+## pagina&#x27;s en menu
 
-de allereerste keer dat je easy2edit opent, log je in als superadmin. dit account heeft volledige toegang tot alle instellingen en is het account waarmee je de website inricht.
+ga naar admin &gt; pagina&#x27;s om alles te beheren wat als pagina of menu-item verschijnt. je vindt hier:
 
-als de site op je eigen computer draait (localhost), vraagt het systeem eerst of je de sandbox wilt aanzetten. met de sandbox aan worden betalingen, e-mail, sms en tests van api-koppelingen alle" class=""><span>2</span>Aan de slag</a><a href="chapter-3.html" data-t="pagina&#x27;s, menu en edit mode dit hoofdstuk legt uit hoe pagina&#x27;s in easy2edit zijn georganiseerd, hoe het menu werkt, en hoe je pagina-inhoud opbouwt en bewerkt met edit mode en de pagina-editor.
+- systeempagina&#x27;s, zoals home en producten, die bij het platform zelf horen.
+- eigen pagina&#x27;s, dit zijn tekstpagina&#x27;s die bereikbaar zijn via /p/&lt;key&gt;.
+- links" class=""><span>3</span>Pagina&#x27;s, menu en edit mode</a><a href="chapter-4.html" data-t="een website importeren (site-import) ## overzicht
 
-## overzicht van pagina&#x27;s
+site-import laat je een bestaande website importeren in easy2edit. je kunt een of meer html-bestanden slepen, of een adres, een map of een zip-bestand opgeven. de ai leest wat je aanlevert en doet een voorstel: een thema (kleuren, lettertypes, radius, inhoudsbreedte), pagina&#x27;s, inhoud, iconen en afbeeldingen, en de modules die nodig zijn om de inhoud te ondersteunen (bijvoorbeeld de " class=""><span>4</span>Een website importeren (Site-import)</a><a href="chapter-5.html" data-t="media, thema, talen en branding ## media bibliotheek
 
-ga naar admin &gt; pagina&#x27;s om alle pagina&#x27;s op jouw site te zien. er zijn verschillende soorten pagina&#x27;s:
+de media bibliotheek (admin &gt; media) is waar je alle afbeeldingen en video&#x27;s voor je website beheert. bestanden kunnen lokaal of op s3 worden opgeslagen, afhankelijk van hoe je website is ingesteld. je kunt je bestanden organiseren met tags, waardoor je later makkelijker de juiste foto terugvindt.
 
-- systeempagina&#x27;s, zoals home of producten, die bij het systeem zelf horen.
-- eigen pagina&#x27;s: tekstp" class=""><span>3</span>Pagina&#x27;s, menu en edit mode</a><a href="chapter-4.html" data-t="een website importeren (site import) met site import zet je een bestaande website, een set html-bestanden of een prompt die je hebt gemaakt met een externe ai om in een kant-en-klare easy2edit-site. er wordt niets op je website aangemaakt voordat je het voorstel hebt gezien en goedgekeurd.
-
-je vindt deze functie onder admin &gt; geïmporteerd. de knop heet &#x27;site import&#x27; totdat je voor het eerst een site hebt geïmporteerd; daarna heet hij" class=""><span>4</span>Een website importeren (Site import)</a><a href="chapter-5.html" data-t="media, thema, talen en branding ## media bibliotheek
-
-de media bibliotheek is de plek waar je alle afbeeldingen en video&#x27;s voor je website beheert, of ze nu lokaal zijn opgeslagen of op amazon s3. je kunt tags toevoegen aan je bestanden om ze georganiseerd en makkelijk vindbaar te houden.
-
-zodra een bestand in de media bibliotheek staat, is het overal in het systeem beschikbaar. wanneer je een pop-up open om een afbeelding te ki" class=""><span>5</span>Media, thema, talen en branding</a><a href="chapter-6.html" data-t="gebruikers, rollen en beveiliging easy2edit geeft je fijnmazige controle over wie toegang heeft tot je site, wat ze mogen doen zodra ze binnen zijn, én hoe de site zichzelf en haar bezoekers beschermt. dit hoofdstuk legt gebruikers, groepen van users, rollen en de beveiligingstools in het adminpaneel uit.
+zodra een bestand in de media bibliotheek staat, kun je het kiezen in elke pop" class=""><span>5</span>Media, thema, talen en branding</a><a href="chapter-6.html" data-t="gebruikers, rollen en beveiliging dit hoofdstuk legt uit hoe easy2edit beheert wie kan inloggen, wat ze mogen doen en hoe de website zichzelf en haar bezoekers beschermt. het behandelt gebruikersaccounts, groepen van users, rollen en rechten, en de beveiligingsmodules die toegang, inhoud en privacy regelen.
 
 ## gebruikers
 
-iedere persoon die toegang nodig heeft tot het adminpaneel of een persoonlijke aanwezigheid op de website heeft" class=""><span>6</span>Gebruikers, rollen en beveiliging</a><a href="chapter-7.html" data-t="webwinkel, bestellingen, betalingen, abonnementen en donaties easy2edit biedt een reeks onderling verbonden plugins die samen van je website een volledig werkende webwinkel, ledensysteem of donatieplatform maken. afhankelijk van wat je wilt bereiken, combineer je de plugins webwinkel, bestellingen, financieel en abonnementen. dit hoofdstuk legt uit wat elke plugin doet en hoe ze samenwerken.
+iedereen die toegang nodig heeft tot het adminbereik of een openbaar profiel op de website, heeft een gebruik" class=""><span>6</span>Gebruikers, rollen en beveiliging</a><a href="chapter-7.html" data-t="webwinkel, bestellingen, betalingen, abonnementen en donaties easy2edit biedt een compleet pakket plugins om producten te verkopen, abonnementsgelden te innen en donaties te ontvangen. deze plugins werken samen: de plugins webwinkel, abonnementen en financieel maken allemaal gebruik van de plugin bestellingen om bestellingen te beheren, en bestellingen werkt op zijn beurt samen met financieel om betalingen, btw en documenten te regelen. dit hoofdstuk legt ui" class=""><span>7</span>Webwinkel, bestellingen, betalingen, abonnementen en donaties</a><a href="chapter-8.html" data-t="community, marktplaats, agenda, documenten en spelletjes dit hoofdstuk behandelt de plugins die je helpen een actieve, sociale website te bouwen: de community plugin met zijn profielen, dating-achtige matching, berichten en chatten, de marktplaats, agenda, documentbeheer, spelletjes, showcase, en de bijbehorende veiligheidsinstellingen voor leeftijds-, land- en gokcontroles.
 
-## hoe de plugins met elkaar samenhangen
+## community
 
-deze vier plugins zijn o" class=""><span>7</span>Webwinkel, bestellingen, betalingen, abonnementen en donaties</a><a href="chapter-8.html" data-t="community, marktplaats, agenda, documenten en spellen dit hoofdstuk behandelt de plugins die van jouw site een plek maken waar leden met elkaar in contact komen, handelen, plannen, bestanden delen en spelen. samen kunnen ze een volledige community- of datingsite, een marktplaats, een gedeelde agenda, een documentenbibliotheek en een kleine spellenarcade aandrijven.
+de community plugin brengt alles samen wat je nodig hebt voor ee" class=""><span>8</span>Community, marktplaats, agenda, documenten en spelletjes</a><a href="chapter-9.html" data-t="seo, faq en statistieken ## seo
 
-## community overzicht
+easy2edit helpt zoekmachines, bots en ai-agents om je website correct te begrijpen en te indexeren. dit wordt geregeld via een combinatie van technische bestanden en instellingen per pagina:
 
-de community-plugin bundelt alles wat je nodig hebt voor een " class=""><span>8</span>Community, marktplaats, agenda, documenten en spellen</a><a href="chapter-9.html" data-t="seo, faq en statistieken ## overzicht
+- robots.txt, dat zoekmachines en bots vertelt welke delen van je site ze wel of niet mogen bezoeken.
+- een sitemap, die al je pagina&#x27;s vermeldt zodat zoekmachines ze efficiënt kunnen vinden en indexe" class=""><span>9</span>SEO, FAQ en statistieken</a><a href="chapter-10.html" data-t="ai en ai-tegoed easy2edit gebruikt kunstmatige intelligentie (claude, van anthropic) overal in het systeem om te helpen bij taken zoals het vertalen van content, het schrijven van paginateksten, het importeren van websites, het onderzoeken van prijzen en meer. dit hoofdstuk legt uit hoe ai-toegang is ingesteld, hoe dit wordt gemonitord, en hoe ai-tegoed werkt voor gebruikers, admins en superadmins.
 
-dit hoofdstuk behandelt drie gerelateerde tools die je helpen te begrijpen en verbeteren hoe je website presteert: seo-instellingen, de faq-module en het statistieken-dashboard. samen helpen ze zoekmachines, bots en ai-agents om je content te vinden en te begrijpen, laten ze je veelgestelde vragen van bezoekers direct op je site beantwoorden, en geven ze je inzicht in hoe je site daa" class=""><span>9</span>SEO, FAQ en statistieken</a><a href="chapter-10.html" data-t="ai en ai-tegoed easy2edit gebruikt kunstmatige intelligentie, aangedreven door claude (anthropic), door het hele systeem heen. het helpt bij het vertalen van content, het schrijven van paginateksten, het importeren van websites, het opzoeken van prijzen en meer. omdat ai-aanroepen echte kosten met zich meebrengen, wordt elke aanroep gelogd en in de meeste gevallen betaald met ai-tegoed.
-
-## hoe ai wordt ingeschak" class="on"><span>10</span>AI en AI-tegoed</a><a href="chapter-11.html" data-t="plugins, back-ups, licentie en implementatie dit hoofdstuk legt uit hoe je plugins beheert, je site beschermt met back-ups, je licentie en prijzen begrijpt, en easy2edit implementeert en onderhoudt, inclusief de ingebouwde boom-plant-functies van het systeem.
+## hoe ai wor" class="on"><span>10</span>AI en AI-tegoed</a><a href="chapter-11.html" data-t="plugins, back-ups, licentie en uitrol dit hoofdstuk legt uit hoe je plugins beheert, je website back-upt, je licentiekosten begrijpt, en hoe easy2edit wordt uitgerold en up-to-date gehouden. ook komt de optionele boomplantfunctie aan bod, die onderdeel is van de aanpak van easy2edit op het gebied van duurzaamheid.
 
 ## plugins
 
-plugins worden beheerd vanuit admin &gt; plugins. het zijn ondertekende pakketten die worden opgeslagen in /plugins en kunnen worden geïnstalleerd vanuit de bibliotheek (resou" class=""><span>11</span>Plugins, back-ups, licentie en implementatie</a></nav><main><article><div class="crumb"><a href="index.html">Handleiding</a> / Hoofdstuk 10</div><h1>10. AI en AI-tegoed</h1>
-<p class="lead">easy2edit gebruikt kunstmatige intelligentie, aangedreven door Claude (Anthropic), door het hele systeem heen. Het helpt bij het vertalen van content, het schrijven van paginateksten, het importeren van websites, het opzoeken van prijzen en meer. Omdat AI-aanroepen echte kosten met zich meebrengen, wordt elke aanroep gelogd en in de meeste gevallen betaald met AI-tegoed.</p>
+plugins breiden easy2edit uit met extra pagina&#x27;s, modules, vertalingen (beschikbaar in 44 talen) en adminsche" class=""><span>11</span>Plugins, back-ups, licentie en uitrol</a></nav><main><article><div class="crumb"><a href="index.html">Handleiding</a> / Hoofdstuk 10</div><h1>10. AI en AI-tegoed</h1>
+<p class="lead">easy2edit gebruikt kunstmatige intelligentie (Claude, van Anthropic) overal in het systeem om te helpen bij taken zoals het vertalen van content, het schrijven van paginateksten, het importeren van websites, het onderzoeken van prijzen en meer. Dit hoofdstuk legt uit hoe AI-toegang is ingesteld, hoe dit wordt gemonitord, en hoe AI-tegoed werkt voor gebruikers, admins en superadmins.</p>
 <div class="video"><video controls preload="metadata" poster="../../video/nl/ai-credit.jpg" width="1280" height="800" data-dark="../../video/nl/ai-credit-dark.mp4" data-dark-poster="../../video/nl/ai-credit-dark.jpg"><source src="../../video/nl/ai-credit.mp4" type="video/mp4"></video><p>Video: AI en AI-tegoed <span>(Nederlandse voice-over ook in <a href="../../video/en/ai-credit.mp4" target="_blank" rel="noopener">English</a>)</span></p></div>
 <figure><a href="images/ai-overview.jpg" target="_blank" rel="noopener"><picture><source srcset="images/ai-overview-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/ai-overview.jpg" alt="Super admin &gt; AI &gt; Overzicht: kerncijfers, kosten over tijd per groep en de laatste aanroepen." width="1440" height="900" loading="lazy"></picture></a><figcaption>Afbeelding 1. Super admin &gt; AI &gt; Overzicht: kerncijfers, kosten over tijd per groep en de laatste aanroepen.</figcaption></figure>
-<h2 id="hoe-ai-wordt-ingeschakeld">Hoe AI wordt ingeschakeld<a class="anc" href="#hoe-ai-wordt-ingeschakeld" aria-label="Link to this section">#</a></h2>
-<p>AI is een kernmodule. Het wordt automatisch actief zodra er een AI-link (een API-sleutel) is geïnstalleerd en ingeschakeld onder Admin &gt; API-sleutels.</p>
-<p>Een link kan worden gemarkeerd als een Superadmin-koppeling. In dat geval kunnen alleen superadmins deze zien of wijzigen. Dit wordt bijvoorbeeld gebruikt voor de easy2edit AI-link en de Stripe-link van de reseller, die buiten bereik van gewone admins moeten blijven.</p>
-<p>Wanneer een superadmin een easy2edit AI-link heeft geïnstalleerd, lopen alle AI-aanroepen van gebruikers en admins via die link. Dit houdt facturering en monitoring gecentraliseerd, tenzij een admin een eigen AI-link heeft ingesteld, zoals verderop beschreven.</p>
-<figure><a href="images/ai-users.jpg" target="_blank" rel="noopener"><picture><source srcset="images/ai-users-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/ai-users.jpg" alt="AI &gt; Gebruikers: zware gebruikers, hoogste kosten en een PDF-rapport per gebruiker." width="1440" height="900" loading="lazy"></picture></a><figcaption>Afbeelding 2. AI &gt; Gebruikers: zware gebruikers, hoogste kosten en een PDF-rapport per gebruiker.</figcaption></figure>
-<h2 id="elke-aanroep-monitoren">Elke aanroep monitoren<a class="anc" href="#elke-aanroep-monitoren" aria-label="Link to this section">#</a></h2>
-<p>Elke aanroep naar de AI wordt vastgelegd, inclusief:</p>
+<h2 id="hoe-ai-wordt-gemonitord">Hoe AI wordt gemonitord<a class="anc" href="#hoe-ai-wordt-gemonitord" aria-label="Link to this section">#</a></h2>
+<p>Elke aanroep die naar de AI wordt gedaan, wordt tot in detail gelogd. Voor elke aanroep registreert het systeem:</p>
 <ul>
-<li>Wie de aanroep deed: een gebruiker, een admin, een superadmin, of het systeem zelf</li>
-<li>Van welk onderdeel van het systeem de aanroep kwam</li>
+<li>Wie het verzoek deed (gebruiker, admin, superadmin, of het systeem zelf)</li>
+<li>Vanuit welk onderdeel van het systeem de aanroep kwam</li>
 <li>Welk AI-model is gebruikt</li>
-<li>Verzonden tokens in en ontvangen tokens uit</li>
+<li>Het aantal verzonden en ontvangen tokens</li>
 <li>Hoe lang de aanroep duurde</li>
 <li>Of het gelukt is</li>
 <li>Wat het heeft gekost</li>
 </ul>
-<p>Deze informatie voedt het Super admin &gt; AI-dashboard.</p>
+<p>Dit geeft volledige transparantie over hoe AI binnen het platform wordt gebruikt en vormt de basis voor alle rapportage en facturering.</p>
+<figure><a href="images/ai-users.jpg" target="_blank" rel="noopener"><picture><source srcset="images/ai-users-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/ai-users.jpg" alt="AI &gt; Gebruikers: zware gebruikers, hoogste kosten en een PDF-rapport per gebruiker." width="1440" height="900" loading="lazy"></picture></a><figcaption>Afbeelding 2. AI &gt; Gebruikers: zware gebruikers, hoogste kosten en een PDF-rapport per gebruiker.</figcaption></figure>
+<h2 id="de-ai-module-activeren">De AI-module activeren<a class="anc" href="#de-ai-module-activeren" aria-label="Link to this section">#</a></h2>
+<p>AI is een kernmodule. Deze wordt automatisch ingeschakeld zodra een AI-link (een API-sleutel) is geïnstalleerd en ingeschakeld onder Admin &gt; API-sleutels.</p>
+<p>Een link kan worden gemarkeerd als een &quot;Superadmin-koppeling&quot;. Als dit is gedaan, kunnen alleen superadmins deze zien of wijzigen. Dit wordt doorgaans gebruikt voor de easy2edit AI-link en de easy2edit Stripe-link die bij de reseller horen.</p>
+<p>AI-aanroepen van gebruikers en admins lopen altijd via een easy2edit AI-link van de superadmin, wanneer die beschikbaar is.</p>
 <figure><a href="images/ai-credit.jpg" target="_blank" rel="noopener"><picture><source srcset="images/ai-credit-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/ai-credit.jpg" alt="AI &gt; Tegoed: de tegoedregels, de bedragen van een opwaardering en het tegoed per gebruiker." width="1440" height="900" loading="lazy"></picture></a><figcaption>Afbeelding 3. AI &gt; Tegoed: de tegoedregels, de bedragen van een opwaardering en het tegoed per gebruiker.</figcaption></figure>
 <h2 id="het-super-admin-ai-dashboard">Het Super admin AI-dashboard<a class="anc" href="#het-super-admin-ai-dashboard" aria-label="Link to this section">#</a></h2>
-<p>Superadmins beheren AI via Super admin &gt; AI, dat de volgende tabbladen heeft:</p>
+<p>Superadmins beheren en monitoren alle AI-activiteit vanuit Super admin &gt; AI. Het dashboard bevat de volgende tabbladen:</p>
 <ul>
-<li>Overzicht: kerncijfers, kosten in de tijd per groep, aandeel in gebruik per groep, en de laatste gemaakte aanroepen</li>
-<li>Waar: waar AI het meest wordt gebruikt, wat het meest kost, welke taken en modellen erbij betrokken zijn, en de drukste uren en weekdagen</li>
-<li>Gebruikers: zware gebruikers, hoogste kosten, en een tabel per gebruiker met een PDF-knop op elke rij</li>
-<li>Kosten: kosten uitgesplitst per maand of week, per groep, en per gebruiker</li>
-<li>Tegoed: beheer van AI-tegoedsaldi</li>
-<li>Blokken: dashboardblokken die op pagina&#x27;s geplaatst kunnen worden</li>
-<li>Instellingen: configuratie van prijzen en marges</li>
+<li>Overzicht: belangrijke cijfers, kosten over tijd per groep, aandeel in gebruik per groep, en de meest recente aanroepen</li>
+<li>Waar: waar AI het meest wordt gebruikt, wat het meest kost, welke taken en modellen erbij betrokken zijn, en de drukste uren en dagen van de week</li>
+<li>Gebruikers: zware gebruikers, hoogste kosten, een tabel per gebruiker, met op elke rij een PDF-exportknop</li>
+<li>Kosten: kostenoverzichten per maand of week, per groep en per gebruiker</li>
+<li>Tegoed: beheer van AI-tegoed</li>
+<li>Blokken: AI-dashboardblokken die op pagina&#x27;s geplaatst kunnen worden</li>
+<li>Instellingen: inkoop- en verkoopprijzen, marges, en de tegoedschakelaar</li>
 </ul>
-<p>Het dashboard kan worden gefilterd op periode, op maand (de huidige maand plus de twaalf daarvoor), en op groep. De PDF-knop genereert een samenvatting; door &#x27;Gedetailleerd&#x27; te kiezen krijg je een volledige lijst van elke aanroep met tokens in en uit, duur en kosten.</p>
+<p>Overal in het dashboard zijn filters beschikbaar voor periode, maand (de huidige maand plus de twaalf daarvoor) en groep. De PDF-knop op een rij levert een samenvattend rapport op, of, wanneer &quot;Gedetailleerd&quot; is geselecteerd, een volledige lijst van elke aanroep inclusief tokens in en uit, duur en kosten.</p>
 <figure><a href="images/ai-settings.jpg" target="_blank" rel="noopener"><picture><source srcset="images/ai-settings-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/ai-settings.jpg" alt="AI &gt; Instellingen: marges per groep, valuta&#x27;s en de koers." width="1440" height="900" loading="lazy"></picture></a><figcaption>Afbeelding 4. AI &gt; Instellingen: marges per groep, valuta&#x27;s en de koers.</figcaption></figure>
-<h2 id="kosten-prijzen-en-marges">Kosten, prijzen en marges<a class="anc" href="#kosten-prijzen-en-marges" aria-label="Link to this section">#</a></h2>
-<p>Superadmins stellen inkoopprijzen per miljoen tokens per model in onder de tabbladen Claude, OpenAI en Gemini, overeenkomstig de modellen die actief zijn in de gekoppelde API. De knop &#x27;Modellen verversen&#x27; haalt de actuele prijzen rechtstreeks op bij de AI-provider.</p>
-<p>Inkoopprijzen worden ingesteld in de inkoopvaluta (bijvoorbeeld USD), terwijl verkoopprijzen worden ingesteld in de verkoopvaluta (bijvoorbeeld EUR), met een wisselkoers die kan worden bijgewerkt via een knop die de AI om de actuele koers vraagt.</p>
-<p>Er kunnen drie aparte marges worden ingesteld, elk opgesplitst in tokens in en tokens uit:</p>
+<h2 id="prijzen-en-marges">Prijzen en marges<a class="anc" href="#prijzen-en-marges" aria-label="Link to this section">#</a></h2>
+<p>Inkoopprijzen worden per miljoen tokens per model ingesteld, georganiseerd in tabbladen voor Claude, OpenAI en Gemini, waarbij alleen de modellen die momenteel actief zijn in de API worden getoond. De knop &quot;Modellen verversen&quot; haalt actuele prijzen rechtstreeks op bij de AI-provider. Inkoopprijzen worden getoond in de inkoopvaluta (bijvoorbeeld USD).</p>
+<p>Verkoopprijzen worden getoond in de verkoopvaluta (bijvoorbeeld EUR), met gebruik van een wisselkoers die je kunt bijwerken met een knop die de koers via de AI opvraagt.</p>
+<p>Er zijn drie aparte marges ingesteld, in procenten, elk opgesplitst tussen tokens in en tokens uit:</p>
 <ul>
 <li>Gebruikers</li>
 <li>Admins</li>
-<li>Reseller/superadmin</li>
+<li>Reseller / superadmin</li>
 </ul>
-<p>Een schakelaar bepaalt of het gebruik door superadmin en systeem ook aan de klant wordt doorbelast. Wanneer deze aan staat, wordt dit gebruik geboekt op een groep die is genoemd naar de website, met toepassing van de reseller-marge. Wanneer deze uitgezet is, is dit gebruik een kostenpost voor de reseller zonder marge, apart getoond.</p>
-<p>Prijzen, wisselkoers en marges worden opgeslagen bij elke individuele aanroep, zodat een latere wijziging van de instellingen alleen van invloed is op nieuwe aanroepen, nooit op eerdere. Alleen superadmins kunnen deze AI-instellingen wijzigen.</p>
+<p>Een schakelaar bepaalt of superadmin- en systeemgebruik ook bij de klant in rekening wordt gebracht. Als deze aan staat, wordt dit gebruik geboekt op een groep die vernoemd is naar de website, met de reseller-marge. Als deze uit staat, is dit gebruik een kostenpost voor de reseller, zonder marge, en wordt het apart getoond in de rapportages.</p>
+<p>Prijzen, wisselkoers en marges worden bij elke aanroep opgeslagen op het moment dat deze plaatsvindt, zodat latere wijzigingen alleen invloed hebben op nieuwe aanroepen, niet op historische.</p>
+<p>Alleen superadmins kunnen deze AI-instellingen wijzigen.</p>
 <figure><a href="images/ai-models.jpg" target="_blank" rel="noopener"><picture><source srcset="images/ai-models-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/ai-models.jpg" alt="AI &gt; Instellingen &gt; Claude: de modellen die actief zijn in de API, met de prijs per miljoen tokens en per token." width="1440" height="900" loading="lazy"></picture></a><figcaption>Afbeelding 5. AI &gt; Instellingen &gt; Claude: de modellen die actief zijn in de API, met de prijs per miljoen tokens en per token.</figcaption></figure>
-<h2 id="ai-tegoed">AI-tegoed<a class="anc" href="#ai-tegoed" aria-label="Link to this section">#</a></h2>
-<p>Standaard moeten gebruikers en admins AI-tegoed kopen voordat ze AI-functies kunnen gebruiken. Superadmins en het systeem zelf hebben nooit tegoed nodig.</p>
-<p>Voor elke AI-aanroep schat het systeem de kosten in en controleert deze aan de hand van het beschikbare tegoed. Als er onvoldoende tegoed is, wordt er niets verzonden en legt een bericht uit hoeveel er nodig is.</p>
-<p>Nadat de aanroep is voltooid, worden de werkelijke kosten afgetrokken van het tegoedsaldo.</p>
-<p>Wanneer het tegoed van een gebruiker laag is, verschijnt er een pop-up met een schuifregelaar om bij te storten, die een minimum van 25, 50 of 100 aanbiedt op basis van het gebruik van de gebruiker over de afgelopen 30 dagen, samen met een voorgesteld bedrag.</p>
-<p>Betaling verloopt altijd via Stripe met een easy2edit-link die bij de superadmin hoort, nooit via de eigen shop-Stripe van de website. Tegoed wordt toegevoegd zodra de betaling is bevestigd, wat gebeurt wanneer de klant terugkeert vanaf Stripe en opnieuw wanneer het AI-scherm wordt geopend.</p>
-<p>Superadmins stellen de bijstortbedragen in en kunnen handmatig tegoed toevoegen of aftrekken per gebruiker via Super admin &gt; AI &gt; Tegoed.</p>
-<p>Elke admin ziet bij de eerste keer inloggen een welkomstpop-up die uitlegt hoe AI en AI-tegoed werken.</p>
-<p>Op elke computer waar de sandbox is aangezet, wordt AI-tegoed nooit betaald met een echte betaling. In plaats daarvan wordt de gesimuleerde betaalpagina gebruikt.</p>
-<p>Elke standaardinstallatie heeft een tabblad AI dat toont of AI bij die installatie hoort, of tegoed nodig is, en wat de kleinste en grootste toegestane bijstortbedragen zijn.</p>
-<figure><a href="images/ai-admin.jpg" target="_blank" rel="noopener"><picture><source srcset="images/ai-admin-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/ai-admin.jpg" alt="Admin &gt; AI: het gebruik van je gebruikers, zonder inkoopprijzen." width="1440" height="900" loading="lazy"></picture></a><figcaption>Afbeelding 6. Admin &gt; AI: het gebruik van je gebruikers, zonder inkoopprijzen.</figcaption></figure>
-<h2 id="wat-admins-kunnen-zien">Wat admins kunnen zien<a class="anc" href="#wat-admins-kunnen-zien" aria-label="Link to this section">#</a></h2>
-<p>Admin &gt; AI toont het AI-gebruik van gebruikers en admins, zonder inkoopprijzen, margedetails of re</p>
-<figure><a href="images/ai-buy.jpg" target="_blank" rel="noopener"><picture><source srcset="images/ai-buy-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/ai-buy.jpg" alt="AI-tegoed kopen: een schuifbalk met een suggestie op basis van je gebruik." width="1440" height="900" loading="lazy"></picture></a><figcaption>Afbeelding 7. AI-tegoed kopen: een schuifbalk met een suggestie op basis van je gebruik.</figcaption></figure>
-<h2 id="admins-met-een-eigen-ai-koppeling">Admins met een eigen AI-koppeling<a class="anc" href="#admins-met-een-eigen-ai-koppeling" aria-label="Link to this section">#</a></h2>
-<p>Een admin die een eigen Anthropic AI-koppeling en een eigen Stripe-koppeling heeft ingesteld, waarbij geen van beide is gemarkeerd als superadmin-koppeling, kan via Admin &gt; AI &gt; Tegoed voor gebruikers een eigen tegoedsysteem voor zijn gebruikers inschakelen.</p>
-<p>In dat geval:</p>
+<h2 id="ai-tegoed-voor-gebruikers-en-admins">AI-tegoed voor gebruikers en admins<a class="anc" href="#ai-tegoed-voor-gebruikers-en-admins" aria-label="Link to this section">#</a></h2>
+<p>Standaard moeten gebruikers en admins AI-tegoed hebben voordat ze AI-functies kunnen gebruiken (deze schakelaar staat standaard aan). Superadmins en het systeem zelf hebben nooit tegoed nodig.</p>
+<p>Voor elke AI-aanroep schat het systeem de kosten in en controleert het dit tegen het beschikbare tegoed. Als er niet genoeg tegoed is, wordt er niets naar de AI gestuurd, en krijgt de gebruiker een bericht te zien wat er nodig is.</p>
+<p>Nadat de aanroep is voltooid, worden de werkelijke kosten afgeschreven van het tegoedsaldo.</p>
+<p>Wanneer het tegoed van een gebruiker laag is, verschijnt er een pop-up met een schuifregelaar om bij te laden. Het minimale bedrag om bij te laden is 25, 50 of 100, gebaseerd op het AI-gebruik van die gebruiker in de afgelopen 30 dagen, met een voorgesteld bedrag.</p>
+<p>Betaling verloopt altijd via Stripe, met gebruik van een easy2edit Stripe-link die bij de superadmin hoort. Het eigen shop Stripe-account van de website wordt hiervoor nooit gebruikt. Tegoed wordt toegevoegd zodra de betaling is bevestigd, wat zowel gebeurt wanneer de klant terugkeert van Stripe als wanneer het AI-scherm wordt geopend.</p>
+<p>Superadmins stellen de beschikbare oplaadbedragen in en kunnen handmatig tegoed toevoegen of aftrekken voor elke gebruiker, via Super admin &gt; AI &gt; Tegoed.</p>
+<p>Als de sandbox is ingeschakeld op een computer, wordt AI-tegoed nooit gekocht met een echte betaling. In plaats daarvan wordt de gesimuleerde betaalpagina gebruikt.</p>
+<p>Elke admin krijgt de eerste keer dat hij of zij inlogt een welkomstpop-up te zien, die uitlegt hoe AI en AI-tegoed werken.</p>
+<p>Elke standaardinstallatie heeft een tabblad AI dat het volgende toont:</p>
 <ul>
-<li>Hun gebruikers gebruiken de eigen AI-koppeling van de admin</li>
-<li>Betalingen lopen via het eigen Stripe-account van de admin</li>
-<li>De marge is voor de admin</li>
-<li>De admin stelt de tegoedregels, oplaadbedragen en marge in</li>
-<li>De admin kan handmatig tegoed toevoegen per gebruiker</li>
+<li>Of AI is ingeschakeld voor deze installatie</li>
+<li>Of tegoed verplicht is</li>
+<li>Het kleinste en grootste bedrag om bij te laden</li>
 </ul>
-<h2 id="ai-blokken-op-pagina-s">AI-blokken op pagina&#x27;s<a class="anc" href="#ai-blokken-op-pagina-s" aria-label="Link to this section">#</a></h2>
-<p>Onderdelen van het AI-dashboard, zoals kerncijfers, kosten over tijd, gebruik per groep, waar AI wordt gebruikt, zware gebruikers, hoogste kosten, modellen en drukke uren, kunnen worden ingeschakeld als systeemobjecten onder Super admin &gt; AI &gt; Blokken en op elke pagina in edit-modus worden geplaatst. Alleen superadmins kunnen de cijfers in deze blokken zien.</p><div class="pager"><a href="chapter-9.html"><small>Vorige</small><strong>&larr; SEO, FAQ en statistieken</strong></a><a class="nx" href="chapter-11.html"><small>Volgende</small><strong>Plugins, back-ups, licentie en implementatie &rarr;</strong></a></div><footer>easy2edit handleiding &middot; versie 1.1.0 build 165 &middot; Nederlands</footer></article></main><aside class="toc"><h4>Op deze pagina</h4><a href="#hoe-ai-wordt-ingeschakeld">Hoe AI wordt ingeschakeld</a><a href="#elke-aanroep-monitoren">Elke aanroep monitoren</a><a href="#het-super-admin-ai-dashboard">Het Super admin AI-dashboard</a><a href="#kosten-prijzen-en-marges">Kosten, prijzen en marges</a><a href="#ai-tegoed">AI-tegoed</a><a href="#wat-admins-kunnen-zien">Wat admins kunnen zien</a><a href="#admins-met-een-eigen-ai-koppeling">Admins met een eigen AI-koppeling</a><a href="#ai-blokken-op-pagina-s">AI-blokken op pagina&#x27;s</a></aside></div><script>
+<figure><a href="images/ai-admin.jpg" target="_blank" rel="noopener"><picture><source srcset="images/ai-admin-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/ai-admin.jpg" alt="Admin &gt; AI: het gebruik van je gebruikers, zonder inkoopprijzen." width="1440" height="900" loading="lazy"></picture></a><figcaption>Afbeelding 6. Admin &gt; AI: het gebruik van je gebruikers, zonder inkoopprijzen.</figcaption></figure>
+<h2 id="adminweergave-van-ai-gebruik">Adminweergave van AI-gebruik<a class="anc" href="#adminweergave-van-ai-gebruik" aria-label="Link to this section">#</a></h2>
+<p>Admins kunnen het AI-gebruik van hun gebruikers bekijken via Admin &gt; AI. Deze weergave toont gebruiksinformatie, maar bevat geen inkoopprijzen, marges of resellerkosten.</p>
+<p>De startpagina van Admin bevat een blok &quot;AI-gebruik&quot; met het eigen tegoedsaldo van de admin, samen met een tabel van gebruik per gebruiker en een PDF-export per gebruiker (dit rapport bevat geen inkoopprijzen).</p>
+<p>Om deze informatie te zien, heeft een admin het recht &quot;AI-gebruik van gebruikers bekijken&quot; nodig, toegewezen onder Rollen.</p>
+<figure><a href="images/ai-buy.jpg" target="_blank" rel="noopener"><picture><source srcset="images/ai-buy-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/ai-buy.jpg" alt="AI-tegoed kopen: een schuifbalk met een suggestie op basis van je gebruik." width="1440" height="900" loading="lazy"></picture></a><figcaption>Afbeelding 7. AI-tegoed kopen: een schuifbalk met een suggestie op basis van je gebruik.</figcaption></figure>
+<h2 id="admins-met-een-eigen-ai-en-stripe-koppeling">Admins met een eigen AI- en Stripe-koppeling<a class="anc" href="#admins-met-een-eigen-ai-en-stripe-koppeling" aria-label="Link to this section">#</a></h2>
+<p>Een admin die een eigen AI-koppeling (Anthropic) en een eigen Stripe-koppeling heeft ingesteld, waarbij geen van beide als superadmin-koppeling is gemarkeerd, kan voor zijn gebruikers een eigen tegoedsysteem inschakelen, via Admin &gt; AI &gt; Tegoed voor gebruikers.</p>
+<p>In dit geval:</p>
+<ul>
+<li>Gebruiken de gebruikers van de admin de eigen AI-koppeling van de admin</li>
+<li>Verloopt de betaling via het eigen Stripe-account van de admin</li>
+<li>Komt de marge toe aan de admin</li>
+</ul>
+<p>De admin stelt de tegoedregels, oplaadbedragen en marge in, en kan handmatig tegoed toevoegen aan individuele gebruikers.</p>
+<h2 id="ai-dashboardblokken">AI-dashboardblokken<a class="anc" href="#ai-dashboardblokken" aria-label="Link to this section">#</a></h2>
+<p>Onderdelen van het AI-dashboard van de superadmin kunnen worden omgezet in systeemobjecten en op een pagina in edit-modus worden geplaatst. Dit wordt beheerd via Super admin &gt; AI &gt; Blokken en omvat:</p>
+<ul>
+<li>Kerncijfers</li>
+<li>Kosten over tijd</li>
+<li>Gebruik per groep</li>
+<li>Waar wordt AI gebruikt</li>
+<li>Zware gebruikers</li>
+<li>Hoogste kosten</li>
+<li>Modellen</li>
+<li>Drukke uren</li>
+</ul>
+<p>Deze blokken tonen cijfers alleen aan superadmins.</p><div class="pager"><a href="chapter-9.html"><small>Vorige</small><strong>&larr; SEO, FAQ en statistieken</strong></a><a class="nx" href="chapter-11.html"><small>Volgende</small><strong>Plugins, back-ups, licentie en uitrol &rarr;</strong></a></div><footer>easy2edit handleiding &middot; versie 1.1.0 build 487 &middot; Nederlands</footer></article></main><aside class="toc"><h4>Op deze pagina</h4><a href="#hoe-ai-wordt-gemonitord">Hoe AI wordt gemonitord</a><a href="#de-ai-module-activeren">De AI-module activeren</a><a href="#het-super-admin-ai-dashboard">Het Super admin AI-dashboard</a><a href="#prijzen-en-marges">Prijzen en marges</a><a href="#ai-tegoed-voor-gebruikers-en-admins">AI-tegoed voor gebruikers en admins</a><a href="#adminweergave-van-ai-gebruik">Adminweergave van AI-gebruik</a><a href="#admins-met-een-eigen-ai-en-stripe-koppeling">Admins met een eigen AI- en Stripe-koppeling</a><a href="#ai-dashboardblokken">AI-dashboardblokken</a></aside></div><script>
 document.querySelectorAll("video[data-dark]").forEach(function(v){var q=window.matchMedia("(prefers-color-scheme: dark)");function pick(){var d=q.matches;var u=d?v.dataset.dark:v.querySelector("source").getAttribute("src");if(d){var t=v.currentTime,p=v.paused;v.poster=v.dataset.darkPoster;v.src=u;v.currentTime=t||0;if(!p)v.play()}}pick();q.addEventListener&&q.addEventListener("change",pick)});
 (function(){var q=document.getElementById('q'),links=[].slice.call(document.querySelectorAll('nav.side a[data-t]'));
 var cards=[].slice.call(document.querySelectorAll('.vcard[data-t]')),none=document.getElementById('vnone');

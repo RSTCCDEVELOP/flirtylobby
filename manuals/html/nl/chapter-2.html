@@ -39,110 +39,84 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color
 @media(max-width:1180px){.wrap{grid-template-columns:272px minmax(0,1fr)}aside.toc{display:none}}
 @media(max-width:820px){.wrap{display:block}.menu{display:inline-block}nav.side{display:none;position:fixed;inset:60px 0 0 0;z-index:15;height:auto;background:var(--bg);border-right:0}body.open nav.side{display:block}.top .ver{display:none}.top input{width:100%;flex:1}.pager{grid-template-columns:1fr}}
 @media print{.top,nav.side,aside.toc,.pager{display:none}.wrap{display:block}main{padding:0}}
-</style></head><body><header class="top"><button class="menu" id="menu" aria-label="Menu">&#9776;</button><a class="brand" href="index.html">easy2<b>edit</b></a><nav class="tabs"><a href="index.html" class="on">Handleiding</a><a href="videos.html" class="">Video's</a></nav><span class="ver">Handleiding &middot; versie 1.1.0 build 165</span><span class="sp"></span><input id="q" type="search" placeholder="Zoek in hoofdstukken" aria-label="Zoek in hoofdstukken"><span class="langsw"><b>NL</b><a href="../en/chapter-2.html" hreflang="en" title="English">EN</a></span><a class="btn" id="pdf" href="../../pdf/manual_nl.pdf" download>PDF</a></header><div class="wrap"><nav class="side"><h4>Handleiding</h4><a href="index.html" data-t="inhoud" class=""><span>&#9776;</span>Inhoud</a><a href="chapter-1.html" data-t="introductie welkom bij easy2edit, een eenvoudig, modulair beheersysteem (cms) voor het bouwen en runnen van portals, websites, webshops en communities. deze handleiding legt uit hoe het systeem werkt en hoe je het beheert vanuit de adminschermen.
+</style></head><body><header class="top"><button class="menu" id="menu" aria-label="Menu">&#9776;</button><a class="brand" href="index.html">easy2<b>edit</b></a><nav class="tabs"><a href="index.html" class="on">Handleiding</a><a href="videos.html" class="">Video's</a></nav><span class="ver">Handleiding &middot; versie 1.1.0 build 487</span><span class="sp"></span><input id="q" type="search" placeholder="Zoek in hoofdstukken" aria-label="Zoek in hoofdstukken"><span class="langsw"><b>NL</b><a href="../en/chapter-2.html" hreflang="en" title="English">EN</a></span><a class="btn" id="pdf" href="../../pdf/manual_nl.pdf" download>PDF</a></header><div class="wrap"><nav class="side"><h4>Handleiding</h4><a href="index.html" data-t="inhoud" class=""><span>&#9776;</span>Inhoud</a><a href="chapter-1.html" data-t="introductie welkom bij easy2edit, het eenvoudige, modulaire managementsysteem (cms) waarmee je portals, websites, webshops en communities kunt bouwen en beheren. deze handleiding legt uit hoe het systeem werkt en hoe je het dagelijks beheert. dit eerste hoofdstuk geeft je de achtergrond die je nodig hebt voordat je gaat klikken: wat easy2edit is, wie wat doet, hoe het dashboard is opgebouwd, en waar je hulp v" class=""><span>1</span>Introductie</a><a href="chapter-2.html" data-t="aan de slag de allereerste keer dat je inlogt bij easy2edit, gebruik je het superadmin-account. met superadmintoegang heb je volledige controle over het systeem, inclusief instellingen die andere rollen niet kunnen bereiken.
 
-## wat is easy2edit
+als de site op je eigen computer draait (localhost), vraagt het systeem eerst of je de sandbox wilt aanzetten. de sandbox is een veilige testmodus: betalingen, e-mail, sms en api-linktes" class="on"><span>2</span>Aan de slag</a><a href="chapter-3.html" data-t="pagina&#x27;s, menu en edit mode dit hoofdstuk legt uit hoe pagina&#x27;s en het menu zijn georganiseerd, en hoe je pagina&#x27;s bouwt en stylet met edit mode.
 
-met easy2edit bouw je een website uit blokken. in plaats van code te schrijven, zet je modules en plugins aan of uit, en rangschik je blokken o" class=""><span>1</span>Introductie</a><a href="chapter-2.html" data-t="aan de slag ## voor het eerst inloggen
+## pagina&#x27;s en menu
 
-de allereerste keer dat je easy2edit opent, log je in als superadmin. dit account heeft volledige toegang tot alle instellingen en is het account waarmee je de website inricht.
+ga naar admin &gt; pagina&#x27;s om alles te beheren wat als pagina of menu-item verschijnt. je vindt hier:
 
-als de site op je eigen computer draait (localhost), vraagt het systeem eerst of je de sandbox wilt aanzetten. met de sandbox aan worden betalingen, e-mail, sms en tests van api-koppelingen alle" class="on"><span>2</span>Aan de slag</a><a href="chapter-3.html" data-t="pagina&#x27;s, menu en edit mode dit hoofdstuk legt uit hoe pagina&#x27;s in easy2edit zijn georganiseerd, hoe het menu werkt, en hoe je pagina-inhoud opbouwt en bewerkt met edit mode en de pagina-editor.
+- systeempagina&#x27;s, zoals home en producten, die bij het platform zelf horen.
+- eigen pagina&#x27;s, dit zijn tekstpagina&#x27;s die bereikbaar zijn via /p/&lt;key&gt;.
+- links" class=""><span>3</span>Pagina&#x27;s, menu en edit mode</a><a href="chapter-4.html" data-t="een website importeren (site-import) ## overzicht
 
-## overzicht van pagina&#x27;s
+site-import laat je een bestaande website importeren in easy2edit. je kunt een of meer html-bestanden slepen, of een adres, een map of een zip-bestand opgeven. de ai leest wat je aanlevert en doet een voorstel: een thema (kleuren, lettertypes, radius, inhoudsbreedte), pagina&#x27;s, inhoud, iconen en afbeeldingen, en de modules die nodig zijn om de inhoud te ondersteunen (bijvoorbeeld de " class=""><span>4</span>Een website importeren (Site-import)</a><a href="chapter-5.html" data-t="media, thema, talen en branding ## media bibliotheek
 
-ga naar admin &gt; pagina&#x27;s om alle pagina&#x27;s op jouw site te zien. er zijn verschillende soorten pagina&#x27;s:
+de media bibliotheek (admin &gt; media) is waar je alle afbeeldingen en video&#x27;s voor je website beheert. bestanden kunnen lokaal of op s3 worden opgeslagen, afhankelijk van hoe je website is ingesteld. je kunt je bestanden organiseren met tags, waardoor je later makkelijker de juiste foto terugvindt.
 
-- systeempagina&#x27;s, zoals home of producten, die bij het systeem zelf horen.
-- eigen pagina&#x27;s: tekstp" class=""><span>3</span>Pagina&#x27;s, menu en edit mode</a><a href="chapter-4.html" data-t="een website importeren (site import) met site import zet je een bestaande website, een set html-bestanden of een prompt die je hebt gemaakt met een externe ai om in een kant-en-klare easy2edit-site. er wordt niets op je website aangemaakt voordat je het voorstel hebt gezien en goedgekeurd.
-
-je vindt deze functie onder admin &gt; geïmporteerd. de knop heet &#x27;site import&#x27; totdat je voor het eerst een site hebt geïmporteerd; daarna heet hij" class=""><span>4</span>Een website importeren (Site import)</a><a href="chapter-5.html" data-t="media, thema, talen en branding ## media bibliotheek
-
-de media bibliotheek is de plek waar je alle afbeeldingen en video&#x27;s voor je website beheert, of ze nu lokaal zijn opgeslagen of op amazon s3. je kunt tags toevoegen aan je bestanden om ze georganiseerd en makkelijk vindbaar te houden.
-
-zodra een bestand in de media bibliotheek staat, is het overal in het systeem beschikbaar. wanneer je een pop-up open om een afbeelding te ki" class=""><span>5</span>Media, thema, talen en branding</a><a href="chapter-6.html" data-t="gebruikers, rollen en beveiliging easy2edit geeft je fijnmazige controle over wie toegang heeft tot je site, wat ze mogen doen zodra ze binnen zijn, én hoe de site zichzelf en haar bezoekers beschermt. dit hoofdstuk legt gebruikers, groepen van users, rollen en de beveiligingstools in het adminpaneel uit.
+zodra een bestand in de media bibliotheek staat, kun je het kiezen in elke pop" class=""><span>5</span>Media, thema, talen en branding</a><a href="chapter-6.html" data-t="gebruikers, rollen en beveiliging dit hoofdstuk legt uit hoe easy2edit beheert wie kan inloggen, wat ze mogen doen en hoe de website zichzelf en haar bezoekers beschermt. het behandelt gebruikersaccounts, groepen van users, rollen en rechten, en de beveiligingsmodules die toegang, inhoud en privacy regelen.
 
 ## gebruikers
 
-iedere persoon die toegang nodig heeft tot het adminpaneel of een persoonlijke aanwezigheid op de website heeft" class=""><span>6</span>Gebruikers, rollen en beveiliging</a><a href="chapter-7.html" data-t="webwinkel, bestellingen, betalingen, abonnementen en donaties easy2edit biedt een reeks onderling verbonden plugins die samen van je website een volledig werkende webwinkel, ledensysteem of donatieplatform maken. afhankelijk van wat je wilt bereiken, combineer je de plugins webwinkel, bestellingen, financieel en abonnementen. dit hoofdstuk legt uit wat elke plugin doet en hoe ze samenwerken.
+iedereen die toegang nodig heeft tot het adminbereik of een openbaar profiel op de website, heeft een gebruik" class=""><span>6</span>Gebruikers, rollen en beveiliging</a><a href="chapter-7.html" data-t="webwinkel, bestellingen, betalingen, abonnementen en donaties easy2edit biedt een compleet pakket plugins om producten te verkopen, abonnementsgelden te innen en donaties te ontvangen. deze plugins werken samen: de plugins webwinkel, abonnementen en financieel maken allemaal gebruik van de plugin bestellingen om bestellingen te beheren, en bestellingen werkt op zijn beurt samen met financieel om betalingen, btw en documenten te regelen. dit hoofdstuk legt ui" class=""><span>7</span>Webwinkel, bestellingen, betalingen, abonnementen en donaties</a><a href="chapter-8.html" data-t="community, marktplaats, agenda, documenten en spelletjes dit hoofdstuk behandelt de plugins die je helpen een actieve, sociale website te bouwen: de community plugin met zijn profielen, dating-achtige matching, berichten en chatten, de marktplaats, agenda, documentbeheer, spelletjes, showcase, en de bijbehorende veiligheidsinstellingen voor leeftijds-, land- en gokcontroles.
 
-## hoe de plugins met elkaar samenhangen
+## community
 
-deze vier plugins zijn o" class=""><span>7</span>Webwinkel, bestellingen, betalingen, abonnementen en donaties</a><a href="chapter-8.html" data-t="community, marktplaats, agenda, documenten en spellen dit hoofdstuk behandelt de plugins die van jouw site een plek maken waar leden met elkaar in contact komen, handelen, plannen, bestanden delen en spelen. samen kunnen ze een volledige community- of datingsite, een marktplaats, een gedeelde agenda, een documentenbibliotheek en een kleine spellenarcade aandrijven.
+de community plugin brengt alles samen wat je nodig hebt voor ee" class=""><span>8</span>Community, marktplaats, agenda, documenten en spelletjes</a><a href="chapter-9.html" data-t="seo, faq en statistieken ## seo
 
-## community overzicht
+easy2edit helpt zoekmachines, bots en ai-agents om je website correct te begrijpen en te indexeren. dit wordt geregeld via een combinatie van technische bestanden en instellingen per pagina:
 
-de community-plugin bundelt alles wat je nodig hebt voor een " class=""><span>8</span>Community, marktplaats, agenda, documenten en spellen</a><a href="chapter-9.html" data-t="seo, faq en statistieken ## overzicht
+- robots.txt, dat zoekmachines en bots vertelt welke delen van je site ze wel of niet mogen bezoeken.
+- een sitemap, die al je pagina&#x27;s vermeldt zodat zoekmachines ze efficiënt kunnen vinden en indexe" class=""><span>9</span>SEO, FAQ en statistieken</a><a href="chapter-10.html" data-t="ai en ai-tegoed easy2edit gebruikt kunstmatige intelligentie (claude, van anthropic) overal in het systeem om te helpen bij taken zoals het vertalen van content, het schrijven van paginateksten, het importeren van websites, het onderzoeken van prijzen en meer. dit hoofdstuk legt uit hoe ai-toegang is ingesteld, hoe dit wordt gemonitord, en hoe ai-tegoed werkt voor gebruikers, admins en superadmins.
 
-dit hoofdstuk behandelt drie gerelateerde tools die je helpen te begrijpen en verbeteren hoe je website presteert: seo-instellingen, de faq-module en het statistieken-dashboard. samen helpen ze zoekmachines, bots en ai-agents om je content te vinden en te begrijpen, laten ze je veelgestelde vragen van bezoekers direct op je site beantwoorden, en geven ze je inzicht in hoe je site daa" class=""><span>9</span>SEO, FAQ en statistieken</a><a href="chapter-10.html" data-t="ai en ai-tegoed easy2edit gebruikt kunstmatige intelligentie, aangedreven door claude (anthropic), door het hele systeem heen. het helpt bij het vertalen van content, het schrijven van paginateksten, het importeren van websites, het opzoeken van prijzen en meer. omdat ai-aanroepen echte kosten met zich meebrengen, wordt elke aanroep gelogd en in de meeste gevallen betaald met ai-tegoed.
-
-## hoe ai wordt ingeschak" class=""><span>10</span>AI en AI-tegoed</a><a href="chapter-11.html" data-t="plugins, back-ups, licentie en implementatie dit hoofdstuk legt uit hoe je plugins beheert, je site beschermt met back-ups, je licentie en prijzen begrijpt, en easy2edit implementeert en onderhoudt, inclusief de ingebouwde boom-plant-functies van het systeem.
+## hoe ai wor" class=""><span>10</span>AI en AI-tegoed</a><a href="chapter-11.html" data-t="plugins, back-ups, licentie en uitrol dit hoofdstuk legt uit hoe je plugins beheert, je website back-upt, je licentiekosten begrijpt, en hoe easy2edit wordt uitgerold en up-to-date gehouden. ook komt de optionele boomplantfunctie aan bod, die onderdeel is van de aanpak van easy2edit op het gebied van duurzaamheid.
 
 ## plugins
 
-plugins worden beheerd vanuit admin &gt; plugins. het zijn ondertekende pakketten die worden opgeslagen in /plugins en kunnen worden geïnstalleerd vanuit de bibliotheek (resou" class=""><span>11</span>Plugins, back-ups, licentie en implementatie</a></nav><main><article><div class="crumb"><a href="index.html">Handleiding</a> / Hoofdstuk 2</div><h1>2. Aan de slag</h1>
-
+plugins breiden easy2edit uit met extra pagina&#x27;s, modules, vertalingen (beschikbaar in 44 talen) en adminsche" class=""><span>11</span>Plugins, back-ups, licentie en uitrol</a></nav><main><article><div class="crumb"><a href="index.html">Handleiding</a> / Hoofdstuk 2</div><h1>2. Aan de slag</h1>
+<p class="lead">De allereerste keer dat je inlogt bij easy2edit, gebruik je het superadmin-account. Met superadmintoegang heb je volledige controle over het systeem, inclusief instellingen die andere rollen niet kunnen bereiken.</p>
+<p>Als de site op je eigen computer draait (localhost), vraagt het systeem eerst of je de sandbox wilt aanzetten. De sandbox is een veilige testmodus: betalingen, e-mail, sms en API-linktests worden gesimuleerd, zodat er niets echt wordt verstuurd of in rekening gebracht, zelfs niet als je live sleutels hebt ingevoerd. Je antwoord wordt onthouden, maar je kunt het op elk moment wijzigen bij Admin &gt; Sandbox.</p>
 <div class="video"><video controls preload="metadata" poster="../../video/nl/standard-install.jpg" width="1280" height="800" data-dark="../../video/nl/standard-install-dark.mp4" data-dark-poster="../../video/nl/standard-install-dark.jpg"><source src="../../video/nl/standard-install.mp4" type="video/mp4"></video><p>Video: Een standaard installatie kiezen <span>(Nederlandse voice-over ook in <a href="../../video/en/standard-install.mp4" target="_blank" rel="noopener">English</a>)</span></p></div>
 <figure><a href="images/installation-settings.jpg" target="_blank" rel="noopener"><picture><source srcset="images/installation-settings-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/installation-settings.jpg" alt="De instellingen van een standaard installatie in een popup met tabs: Algemeen, AI, Modules, Plugins en Demo-gegevens." width="1440" height="900" loading="lazy"></picture></a><figcaption>Afbeelding 1. De instellingen van een standaard installatie in een popup met tabs: Algemeen, AI, Modules, Plugins en Demo-gegevens.</figcaption></figure>
-<h2 id="voor-het-eerst-inloggen">Voor het eerst inloggen<a class="anc" href="#voor-het-eerst-inloggen" aria-label="Link to this section">#</a></h2>
-<p>De allereerste keer dat je easy2edit opent, log je in als superadmin. Dit account heeft volledige toegang tot alle instellingen en is het account waarmee je de website inricht.</p>
-<p>Als de site op je eigen computer draait (localhost), vraagt het systeem eerst of je de sandbox wilt aanzetten. Met de sandbox aan worden betalingen, e-mail, sms en tests van API-koppelingen alleen gesimuleerd: er wordt niets echt verstuurd of in rekening gebracht, zelfs niet als je al live sleutels hebt ingevoerd. Je antwoord wordt onthouden en je kunt dit later nog wijzigen bij Admin &gt; Sandbox.</p>
-<figure><a href="images/superadmin-home.jpg" target="_blank" rel="noopener"><picture><source srcset="images/superadmin-home-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/superadmin-home.jpg" alt="De Super admin startpagina: modules, plugins, prijzen, AI en de systeemtools." width="1440" height="900" loading="lazy"></picture></a><figcaption>Afbeelding 2. De Super admin startpagina: modules, plugins, prijzen, AI en de systeemtools.</figcaption></figure>
 <h2 id="standaard-installatie">Standaard installatie<a class="anc" href="#standaard-installatie" aria-label="Link to this section">#</a></h2>
-<p>Als er nog niets is geïnstalleerd, verschijnt er een pop-up die een standaard installatie aanbiedt. Deze heeft twee tabbladen:</p>
+<p>Als er nog niets is geïnstalleerd, krijg je een pop-up met een standaard installatie. Deze pop-up heeft twee tabbladen:</p>
 <ul>
 <li>Installatie: kies een kant-en-klare opzet om mee te starten.</li>
-<li>Vullen met AI: legt uit dat de website met AI gevuld kan worden, bijvoorbeeld door een bestaande website te importeren, content te vertalen of te verbeteren met een instructie. Dit tabblad laat ook zien of er al een AI-koppeling beschikbaar is.</li>
+<li>Vullen met AI: legt uit dat de website gevuld kan worden met AI, bijvoorbeeld door een bestaande website te importeren, inhoud te vertalen of teksten te verbeteren met een instructie. Dit tabblad laat ook zien of er al een AI-link beschikbaar is.</li>
 </ul>
-<p>Je kunt een standaard installatie ook later starten of wijzigen bij Super admin-overzicht of bij Admin &gt; Standaard installaties.</p>
+<p>Zodra je een installatie hebt gekozen, vraagt het systeem of je AI wilt gebruiken om de site te vullen. Als je ja antwoordt, kom je direct bij het kopen van AI-tegoed terecht. Een welkomstpop-up legt dan uit wat AI-tegoed is en laat de superadmin de tegoedinstellingen instellen. Voor meer details, zie het hoofdstuk over AI.</p>
+<figure><a href="images/superadmin-home.jpg" target="_blank" rel="noopener"><picture><source srcset="images/superadmin-home-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/superadmin-home.jpg" alt="De Super admin startpagina: modules, plugins, prijzen, AI en de systeemtools." width="1440" height="900" loading="lazy"></picture></a><figcaption>Afbeelding 2. De Super admin startpagina: modules, plugins, prijzen, AI en de systeemtools.</figcaption></figure>
+<h2 id="bomen-planten-met-easy2edit-optioneel">Bomen planten met easy2edit (optioneel)<a class="anc" href="#bomen-planten-met-easy2edit-optioneel" aria-label="Link to this section">#</a></h2>
+<p>Tijdens de onboarding zie je mogelijk ook een optionele stap genaamd &quot;Bomen planten met easy2edit&quot;. Als je Ja kiest, zet je de standaardbijdragen aan in testmodus en koppel je je website aan de easy2edit-server. Kies je Nee, dan gebeurt er niets en kun je deze stap volledig overslaan.</p>
+<p>Als je verdergaat met bomen planten, vraagt de prijswizard of je bomen wilt planten met easy2edit. Er is een kleine maandelijkse vergoeding voor beheer en overzicht, terwijl de bomen zelf ongeveer EUR 0,80 per stuk kosten en maandelijks door Ecologi in rekening worden gebracht.</p>
 <figure><a href="images/modules.jpg" target="_blank" rel="noopener"><picture><source srcset="images/modules-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/modules.jpg" alt="Super admin &gt; Modules: modules aan- of uitzetten en toekennen aan gebruikers en groepen." width="1440" height="900" loading="lazy"></picture></a><figcaption>Afbeelding 3. Super admin &gt; Modules: modules aan- of uitzetten en toekennen aan gebruikers en groepen.</figcaption></figure>
-<h2 id="de-site-vullen-met-ai">De site vullen met AI<a class="anc" href="#de-site-vullen-met-ai" aria-label="Link to this section">#</a></h2>
-<p>Zodra er een standaard installatie is ingesteld, vraagt het systeem of je AI wilt gebruiken om de site te vullen. Kies je voor ja, dan ga je direct door naar het aankopen van AI-tegoed. Een welkomstpop-up legt vervolgens uit wat AI-tegoed is en laat de superadmin de tegoedinstellingen instellen. Zie het AI-hoofdstuk voor meer informatie over hoe dit werkt en hoe je het daarna beheert.</p>
-<figure><a href="images/installation-plugins.jpg" target="_blank" rel="noopener"><picture><source srcset="images/installation-plugins-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/installation-plugins.jpg" alt="De tab Plugins van een standaard installatie: de plugins en modules van de installatie. Een superadmin heeft er een schakelaar bij; een wijziging wordt meteen bewaard als standaard voor de volgende installatie." width="1440" height="900" loading="lazy"></picture></a><figcaption>Afbeelding 4. De tab Plugins van een standaard installatie: de plugins en modules van de installatie. Een superadmin heeft er een schakelaar bij; een wijziging wordt meteen bewaard als standaard voor de volgende installatie.</figcaption></figure>
-<h2 id="bomen-planten-met-easy2edit">Bomen planten met easy2edit<a class="anc" href="#bomen-planten-met-easy2edit" aria-label="Link to this section">#</a></h2>
-<p>Tijdens de onboarding zie je mogelijk ook een optionele stap genaamd &quot;Bomen planten met easy2edit&quot;:</p>
-<ul>
-<li>Kies je Ja, dan worden de standaard bijdragen aangezet in testmodus en wordt je website gekoppeld aan de easy2edit-server.</li>
-<li>Kies je Nee, dan gebeurt er niets en kun je dit later alsnog doen.</li>
-</ul>
-<p>Ga je verder, dan vraagt de prijswizard of je bomen wilt planten met easy2edit. Er is een kleine maandelijkse vergoeding voor beheer en overzicht, en de bomen zelf kosten ongeveer EUR 0,80 per stuk, maandelijks gefactureerd door Ecologi. Je kunt dit later altijd nog bekijken en beheren via de bijbehorende Ecologi-schermen zodra de Ecologi-koppeling actief is.</p>
 <h2 id="de-basis-instellen">De basis instellen<a class="anc" href="#de-basis-instellen" aria-label="Link to this section">#</a></h2>
-<p>Nadat je de eerste pop-ups hebt doorlopen, doorloop je de volgende instellingen om je site klaar te maken:</p>
+<p>Na de eerste keuzes is het tijd om de kerninstellingen van je website te configureren.</p>
 <ol start="1">
-<li>Admin &gt; Systeem: voer de basisinformatie over je site in, zoals de sitenaam, bedrijfsgegevens, contactgegevens en adressen.</li>
+<li>Ga naar Admin &gt; Systeem om de basis in te stellen: sitenaam, bedrijfsgegevens, contactgegevens en adressen.</li>
+<li>Kies een standaard installatie als je dat nog niet hebt gedaan, via het Super admin-overzicht of bij Admin &gt; Standaard installaties.</li>
+<li>Ga naar Admin &gt; Thema / Logo&#x27;s &amp; afbeeldingen om een thema te kiezen en je logo&#x27;s te uploaden.</li>
+<li>Ga naar Admin &gt; Talen om te kiezen welke talen je website gebruikt.</li>
+<li>Ga naar Admin &gt; Gebruikers en rollen om gebruikers aan te maken en rollen toe te wijzen.</li>
 </ol>
-<ol start="2">
-<li>Super admin-overzicht of Admin &gt; Standaard installaties: kies de standaard installatie die bij jouw website past, als je dit nog niet hebt gedaan.</li>
-</ol>
-<ol start="3">
-<li>Admin &gt; Thema: kies een thema voor de uitstraling van de site.</li>
-</ol>
-<ol start="4">
-<li>Admin &gt; Logo&#x27;s / afbeeldingen: upload je logo&#x27;s en afbeeldingen.</li>
-</ol>
-<ol start="5">
-<li>Admin &gt; Talen: kies welke talen je website moet aanbieden.</li>
-</ol>
-<ol start="6">
-<li>Admin &gt; Gebruikers en Rollen: maak de gebruikersaccounts en rollen aan die je nodig hebt, en bepaal wie wat mag doen.</li>
-</ol>
-<h2 id="je-weg-vinden-in-modules">Je weg vinden in modules<a class="anc" href="#je-weg-vinden-in-modules" aria-label="Link to this section">#</a></h2>
-<p>easy2edit is opgebouwd uit modules, die elk een deel van het systeem dekken, zoals pagina&#x27;s, media, talen, gebruikers, betalingen of beveiliging. Modules kunnen afzonderlijk aan- of uitgezet en geconfigureerd worden. Terwijl je de bovenstaande stappen doorloopt, kom je er direct een aantal tegen, bijvoorbeeld Admin &gt; Systeem, Admin &gt; Thema, Admin &gt; Talen en Admin &gt; Gebruikers en Rollen.</p>
-<p>Een volledig overzicht van alle beschikbare modules, wat ze doen en hoe je ze beheert, vind je in een later hoofdstuk. Ben je superadmin, dan kun je in het adminvenster altijd de complete lijst met modules en hun instellingen bekijken.</p>
-<h2 id="een-goede-startchecklist">Een goede startchecklist<a class="anc" href="#een-goede-startchecklist" aria-label="Link to this section">#</a></h2>
-<p>Samengevat ziet een soepele eerste installatie er meestal zo uit:</p>
+<p>Deze stappen geven je website zijn identiteit en bereiden hem voor op de mensen die hem gaan beheren en bezoeken.</p>
+<figure><a href="images/installation-plugins.jpg" target="_blank" rel="noopener"><picture><source srcset="images/installation-plugins-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/installation-plugins.jpg" alt="De tab Plugins van een standaard installatie: de plugins en modules van de installatie. Een superadmin heeft er een schakelaar bij; een wijziging wordt meteen bewaard als standaard voor de volgende installatie." width="1440" height="900" loading="lazy"></picture></a><figcaption>Afbeelding 4. De tab Plugins van een standaard installatie: de plugins en modules van de installatie. Een superadmin heeft er een schakelaar bij; een wijziging wordt meteen bewaard als standaard voor de volgende installatie.</figcaption></figure>
+<h2 id="modules-begrijpen">Modules begrijpen<a class="anc" href="#modules-begrijpen" aria-label="Link to this section">#</a></h2>
+<p>easy2edit is opgebouwd uit modules, die elk verantwoordelijk zijn voor een deel van het systeem. Sommige modules staan altijd aan omdat ze essentieel zijn voor de werking van het systeem, zoals Rechten (rights), Energie &amp; uitstoot (energy), easy2edit admin setup (admin_setup) en Systeemobjecten (sysobjects). Andere kun je aan- of uitzetten, afhankelijk van wat jouw website nodig heeft, zoals Talen (languages), Vormgeving (theme), Donaties (donations) of Chatten (chat).</p>
+<p>Een paar modules zijn afhankelijk van elkaar. Donaties (donations) werkt bijvoorbeeld zonder webshop, maar heeft de plugins Bestellingen en Betalen nodig. Betalen (payments) heeft op zijn beurt Bestellingen nodig om te werken. Plugins zoals Bestellingen en Betalen zet je aan of uit bij Plugins; bij de modules Bestellingen en Betalen bepaal je alleen wie ze mag gebruiken.</p>
+<p>Sommige modules zijn alleen zichtbaar voor superadmins, zoals Plugins, Modulebeheer (modules) en de beheerschermen van Ecologi in het menu Super admin. Andere, zoals easy2edit-help, tonen andere inhoud afhankelijk van welke rechten een gebruiker heeft.</p>
+<p>Neem in het begin de tijd om te bekijken welke modules bij jouw site passen. Je hoeft niet alles in één keer aan te zetten: begin met de basis (Pagina&#x27;s, Media, Thema, Talen, Gebruikers en Rollen) en voeg meer gespecialiseerde modules toe, zoals Abonnementen, Chatten of Discover, naarmate je website groeit.</p>
+<h2 id="volgende-stappen">Volgende stappen<a class="anc" href="#volgende-stappen" aria-label="Link to this section">#</a></h2>
+<p>Zodra de basis staat, kun je de rest van het admin-gedeelte verkennen om je website verder te verfijnen:</p>
 <ul>
-<li>Log in als superadmin.</li>
-<li>Beslis over de sandbox-instelling als je op localhost werkt.</li>
-<li>Kies een standaardinstallatie en beslis of je AI wilt laten helpen bij het vullen van de site.</li>
-<li>Stel AI-tegoed in als je AI-functies wilt gebruiken.</li>
-<li>Beslis of je bomen wilt planten met easy2edit.</li>
-<li>Vul je basisinformatie over de site in bij Admin &gt; Systeem.</li>
-<li>Kies een thema en upload je logo&#x27;s en afbeeldingen.</li>
-<li>Kies je talen.</li>
-<li>Maak de gebruikers en rollen aan die je nodig hebt.</li>
+<li>Admin &gt; Pagina&#x27;s om je paginastructuur en menu op te bouwen.</li>
+<li>Admin &gt; Media om afbeeldingen en video&#x27;s te beheren.</li>
+<li>Admin &gt; SEO om je site voor te bereiden op zoekmachines, bots en AI-agents.</li>
+<li>Admin &gt; Beveiliging en Admin &gt; Communicatie om inlogregels aan te scherpen en e-mail- en sms-instellingen te beheren.</li>
+<li>Admin &gt; Backups om je werk te beschermen met regelmatige back-ups.</li>
 </ul>
-<p>Zodra deze stappen zijn voltooid, heeft je website haar kernidentiteit, inhoudsstructuur en toegangsregels op orde, en ben je klaar om te beginnen met het bouwen van pagina&#x27;s en het toevoegen van inhoud.</p><div class="pager"><a href="chapter-1.html"><small>Vorige</small><strong>&larr; Introductie</strong></a><a class="nx" href="chapter-3.html"><small>Volgende</small><strong>Pagina&#x27;s, menu en edit mode &rarr;</strong></a></div><footer>easy2edit handleiding &middot; versie 1.1.0 build 165 &middot; Nederlands</footer></article></main><aside class="toc"><h4>Op deze pagina</h4><a href="#voor-het-eerst-inloggen">Voor het eerst inloggen</a><a href="#standaard-installatie">Standaard installatie</a><a href="#de-site-vullen-met-ai">De site vullen met AI</a><a href="#bomen-planten-met-easy2edit">Bomen planten met easy2edit</a><a href="#de-basis-instellen">De basis instellen</a><a href="#je-weg-vinden-in-modules">Je weg vinden in modules</a><a href="#een-goede-startchecklist">Een goede startchecklist</a></aside></div><script>
+<p>Aan de slag gaan met easy2edit komt vooral neer op het maken van een paar belangrijke keuzes aan het begin: sandbox of live, welke standaardinstallatie je gebruikt, of je de site met AI wilt vullen, en welke modules je nodig hebt. Zodra deze basis staat, ben je klaar om te beginnen met het bouwen en aanpassen van je website.</p><div class="pager"><a href="chapter-1.html"><small>Vorige</small><strong>&larr; Introductie</strong></a><a class="nx" href="chapter-3.html"><small>Volgende</small><strong>Pagina&#x27;s, menu en edit mode &rarr;</strong></a></div><footer>easy2edit handleiding &middot; versie 1.1.0 build 487 &middot; Nederlands</footer></article></main><aside class="toc"><h4>Op deze pagina</h4><a href="#standaard-installatie">Standaard installatie</a><a href="#bomen-planten-met-easy2edit-optioneel">Bomen planten met easy2edit (optioneel)</a><a href="#de-basis-instellen">De basis instellen</a><a href="#modules-begrijpen">Modules begrijpen</a><a href="#volgende-stappen">Volgende stappen</a></aside></div><script>
 document.querySelectorAll("video[data-dark]").forEach(function(v){var q=window.matchMedia("(prefers-color-scheme: dark)");function pick(){var d=q.matches;var u=d?v.dataset.dark:v.querySelector("source").getAttribute("src");if(d){var t=v.currentTime,p=v.paused;v.poster=v.dataset.darkPoster;v.src=u;v.currentTime=t||0;if(!p)v.play()}}pick();q.addEventListener&&q.addEventListener("change",pick)});
 (function(){var q=document.getElementById('q'),links=[].slice.call(document.querySelectorAll('nav.side a[data-t]'));
 var cards=[].slice.call(document.querySelectorAll('.vcard[data-t]')),none=document.getElementById('vnone');

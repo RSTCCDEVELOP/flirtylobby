@@ -521,5 +521,12 @@
   "chapter": 11,
   "settle": 6000,
   "caption": "The energy page with advice in two columns, a switch per advice and the energy label of the website."
+ },
+ {
+  "id": "designer-service",
+  "file": "designer-service",
+  "path": "/dashboard/admin/plugin/designer-service",
+  "chapter": 4,
+  "caption": "Designer service: the library with versions, concept models that a person approves, and the websites with their limits."
  }
 ]

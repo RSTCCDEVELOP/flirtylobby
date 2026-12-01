@@ -39,109 +39,97 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color
 @media(max-width:1180px){.wrap{grid-template-columns:272px minmax(0,1fr)}aside.toc{display:none}}
 @media(max-width:820px){.wrap{display:block}.menu{display:inline-block}nav.side{display:none;position:fixed;inset:60px 0 0 0;z-index:15;height:auto;background:var(--bg);border-right:0}body.open nav.side{display:block}.top .ver{display:none}.top input{width:100%;flex:1}.pager{grid-template-columns:1fr}}
 @media print{.top,nav.side,aside.toc,.pager{display:none}.wrap{display:block}main{padding:0}}
-</style></head><body><header class="top"><button class="menu" id="menu" aria-label="Menu">&#9776;</button><a class="brand" href="index.html">easy2<b>edit</b></a><nav class="tabs"><a href="index.html" class="on">Manual</a><a href="videos.html" class="">Videos</a></nav><span class="ver">Manual &middot; version 1.1.0 build 165</span><span class="sp"></span><input id="q" type="search" placeholder="Search chapters" aria-label="Search chapters"><span class="langsw"><b>EN</b><a href="../nl/chapter-1.html" hreflang="nl" title="Nederlands">NL</a></span><a class="btn" id="pdf" href="../../pdf/manual_en.pdf" download>PDF</a></header><div class="wrap"><nav class="side"><h4>Manual</h4><a href="index.html" data-t="contents" class=""><span>&#9776;</span>Contents</a><a href="chapter-1.html" data-t="introduction welcome to easy2edit, a simple, modular management system (cms) for building and running portals, websites, webshops and communities. this manual explains how the system works and how to manage it from the admin screens.
+</style></head><body><header class="top"><button class="menu" id="menu" aria-label="Menu">&#9776;</button><a class="brand" href="index.html">easy2<b>edit</b></a><nav class="tabs"><a href="index.html" class="on">Manual</a><a href="videos.html" class="">Videos</a></nav><span class="ver">Manual &middot; version 1.1.0 build 487</span><span class="sp"></span><input id="q" type="search" placeholder="Search chapters" aria-label="Search chapters"><span class="langsw"><b>EN</b><a href="../nl/chapter-1.html" hreflang="nl" title="Nederlands">NL</a></span><a class="btn" id="pdf" href="../../pdf/manual_en.pdf" download>PDF</a></header><div class="wrap"><nav class="side"><h4>Manual</h4><a href="index.html" data-t="contents" class=""><span>&#9776;</span>Contents</a><a href="chapter-1.html" data-t="introduction welcome to easy2edit, the simple, modular management system (cms) that you can use to build and run portals, websites, webshops and communities. this manual explains how the system works and how to manage it from day to day. this first chapter gives you the background you need before you start clicking around: what easy2edit is, who does what, how the dashboard is organised, and where to find help" class="on"><span>1</span>Introduction</a><a href="chapter-2.html" data-t="getting started the very first time you log in to easy2edit, use the superadmin account. superadmin access gives you full control over the system, including settings that other roles cannot reach.
 
-## what is easy2edit
+if the site is running on your own computer (localhost), the system will first ask whether you want to switch the sandbox on. the sandbox is a safe testing mode: payments, e-mail, sms and api link tests are simulated, " class=""><span>2</span>Getting started</a><a href="chapter-3.html" data-t="pages, menu and edit mode this chapter explains how pages and the menu are organised, and how to build and style pages with edit mode.
 
-easy2edit lets you build a website from blocks. instead of writing code, you switch modules and plugins on or off, and arrange blocks on your pages to creat" class="on"><span>1</span>Introduction</a><a href="chapter-2.html" data-t="getting started ## logging in for the first time
+## pages and menu
 
-the very first time you open easy2edit, log in as superadmin. this account has full access to every setting and is the one you will use to set up the website.
+go to admin &gt; pages to manage everything that appears as a page or menu item. you will find:
 
-if the site is running on your own computer (localhost), the system first asks whether you want to switch the sandbox on. with the sandbox on, payments, e-mail, sms and tests of api links are only simulated" class=""><span>2</span>Getting started</a><a href="chapter-3.html" data-t="pages, menu and edit mode this chapter explains how pages are organised in easy2edit, how the menu works, and how to build and edit page content using edit mode and the page editor.
+- system pages, such as home and products, which belong to the platform itself.
+- own pages, which are text pages reachable at /p/&lt;key&gt;.
+- links and menu items, which point else" class=""><span>3</span>Pages, menu and edit mode</a><a href="chapter-4.html" data-t="importing a website (site import) ## overview
 
-## pages overview
+site import lets you bring an existing website into easy2edit. you can drop one or more html files, or give an address, a folder or a zip file. the ai reads what you provide and makes a proposal: a theme (colours, fonts, radius, content width), pages, content, icons and images, and the modules that are needed to support the content (for example the faq module for a list of questions)." class=""><span>4</span>Importing a website (Site import)</a><a href="chapter-5.html" data-t="media, theme, languages and branding ## media library
 
-go to admin &gt; pages to see all the pages on your site. there are several kinds of pages:
+the media library (admin &gt; media) is where you manage all images and videos for your website. files can be stored locally or on s3, depending on how your website is set up. you can organise your files with tags, which makes it easier to find the right picture later.
 
-- system pages, such as home or products, which belong to the system itself.
-- own pages: text pages that live at /p/&lt;key&gt;.
-- links an" class=""><span>3</span>Pages, menu and edit mode</a><a href="chapter-4.html" data-t="importing a website (site import) site import lets you turn an existing website, a set of html files or a prompt built with an external ai into a ready-made easy2edit site. nothing is created on your website until you have seen the proposal and approved it.
-
-you find this feature under admin &gt; imported. the button is called &#x27;site import&#x27; until you have imported a site for the first time; after that it is called &#x27;imported&#x27;.
-
-## sta" class=""><span>4</span>Importing a website (Site import)</a><a href="chapter-5.html" data-t="media, theme, languages and branding ## media library
-
-the media library is where you manage all images and videos for your website, whether they are stored locally or on amazon s3. you can add tags to your files to keep them organised and easy to find.
-
-once a file is in the media library, it becomes available everywhere in the system. whenever you open a pop-up to choose a picture, for example when editing a page, a component or yo" class=""><span>5</span>Media, theme, languages and branding</a><a href="chapter-6.html" data-t="users, roles and security easy2edit gives you fine control over who can access your site, what they are allowed to do once they are in, and how the site protects itself and its visitors. this chapter explains users, user groups, roles and the security tools available in the admin area.
+once a file is in the media library, you can choose it from any pop-up in the system. this means that whenever you" class=""><span>5</span>Media, theme, languages and branding</a><a href="chapter-6.html" data-t="users, roles and security this chapter explains how easy2edit manages who can log in, what they are allowed to do, and how the website protects itself and its visitors. it covers user accounts, user groups, roles and rights, and the security modules that control access, content and privacy.
 
 ## users
 
-every person who needs access to the admin area or a personal presence on the website has an account under users. from here you " class=""><span>6</span>Users, roles and security</a><a href="chapter-7.html" data-t="shop, orders, payments, subscriptions and donations easy2edit offers a set of connected plugins that together turn your website into a fully working shop, membership system or donation platform. depending on what you want to achieve, you combine the webshop, orders, financieel and abonnementen plugins. this chapter explains what each plugin does and how they work together.
+every person who needs access to the admin area or a public profile on the website has a user account. accounts are managed" class=""><span>6</span>Users, roles and security</a><a href="chapter-7.html" data-t="shop, orders, payments, subscriptions and donations easy2edit offers a complete set of plugins to sell products, collect subscription fees and accept donations. these plugins work together: the webshop, abonnementen (subscriptions) and financieel (finance) plugins all rely on the orders plugin to manage orders, and orders in turn works together with financieel to arrange payments, vat and documents. this chapter explains how the pieces fit together" class=""><span>7</span>Shop, orders, payments, subscriptions and donations</a><a href="chapter-8.html" data-t="community, marketplace, agenda, documents and games this chapter covers the plugins that help you build an active, social website: the community plugin with its profiles, dating-style matching, messaging and chat, the marketplace, agenda, document management, games, showcase, and the related safety settings for age, country and gambling checks.
 
-## how the plugins relate to each other
+## community
 
-these four plugins are designed to" class=""><span>7</span>Shop, orders, payments, subscriptions and donations</a><a href="chapter-8.html" data-t="community, marketplace, agenda, documents and games this chapter covers the plugins that turn your site into a place where members connect, trade, plan, share files and play. together they can power a full community or dating site, a marketplace, a shared calendar, a document library and a small games arcade.
+the community plugin brings together everything you need for a community or dating site. i" class=""><span>8</span>Community, marketplace, agenda, documents and games</a><a href="chapter-9.html" data-t="seo, faq and statistics ## seo
 
-## community overview
+easy2edit helps search engines, bots and ai agents understand and index your website correctly. this is handled through a combination of technical files and page-level settings:
 
-the community plugin bundles everything you need for a community or dating site: profile pages with photos, a member " class=""><span>8</span>Community, marketplace, agenda, documents and games</a><a href="chapter-9.html" data-t="seo, faq and statistics ## overview
+- robots.txt, which tells search engines and bots which parts of your site they may or may not visit.
+- a sitemap, which lists all your pages so search engines can find and index them efficiently.
+- llms.txt, a fi" class=""><span>9</span>SEO, FAQ and statistics</a><a href="chapter-10.html" data-t="ai and ai credit easy2edit uses artificial intelligence (claude, by anthropic) throughout the system to help with tasks such as translating content, writing page texts, importing websites, researching prices and more. this chapter explains how ai access is set up, how it is monitored, and how ai credit works for users, admins, and superadmins.
 
-this chapter covers three related tools that help you understand and improve how your website performs: seo settings, the faq module, and the statistics dashboard. together they help search engines, bots and ai agents find and understand your content, let you answer common visitor questions directly on your site, and give you insight into how your site is actually being used.
+## how ai is monitored
 
-## seo
-" class=""><span>9</span>SEO, FAQ and statistics</a><a href="chapter-10.html" data-t="ai and ai credit easy2edit uses artificial intelligence, powered by claude (anthropic), throughout the system. it helps with translating content, writing page texts, importing websites, researching prices and more. because ai calls have a real cost, every call is logged and, in most cases, paid for with ai credit.
-
-## how ai is switched on
-
-ai is a core module. it becomes active automatically as soon as an ai link" class=""><span>10</span>AI and AI credit</a><a href="chapter-11.html" data-t="plugins, backups, licence and deployment this chapter explains how to manage plugins, protect your site with backups, understand your licence and pricing, and deploy and maintain easy2edit, including the system&#x27;s built-in tree-planting features.
+every single call made to the ai is logged in " class=""><span>10</span>AI and AI credit</a><a href="chapter-11.html" data-t="plugins, backups, licence and deployment this chapter explains how to manage plugins, keep your website backed up, understand your licence costs, and how easy2edit is deployed and kept up to date. it also covers the optional tree-planting feature that is part of easy2edit&#x27;s approach to sustainability.
 
 ## plugins
 
-plugins are managed from admin &gt; plugins. they are signed packages stored in /plugins and can be installed from the library (resource/plugins), switched on or off, and updated.
-
-a pl" class=""><span>11</span>Plugins, backups, licence and deployment</a></nav><main><article><div class="crumb"><a href="index.html">Manual</a> / Chapter 1</div><h1>1. Introduction</h1>
-<p class="lead">Welcome to easy2edit, a simple, modular management system (CMS) for building and running portals, websites, webshops and communities. This manual explains how the system works and how to manage it from the admin screens.</p>
+plugins extend easy2edit with extra pages, modules, translations (available in 44 languages) and admin screens. you manage th" class=""><span>11</span>Plugins, backups, licence and deployment</a></nav><main><article><div class="crumb"><a href="index.html">Manual</a> / Chapter 1</div><h1>1. Introduction</h1>
+<p class="lead">Welcome to easy2edit, the simple, modular management system (CMS) that you can use to build and run portals, websites, webshops and communities. This manual explains how the system works and how to manage it from day to day. This first chapter gives you the background you need before you start clicking around: what easy2edit is, who does what, how the dashboard is organised, and where to find help whenever you need it.</p>
 <div class="video"><video controls preload="metadata" poster="../../video/en/welcome.jpg" width="1280" height="800" data-dark="../../video/en/welcome-dark.mp4" data-dark-poster="../../video/en/welcome-dark.jpg"><source src="../../video/en/welcome.mp4" type="video/mp4"></video><p>Video: Welcome to easy2edit <span>(English voice-over also in <a href="../../video/nl/welcome.mp4" target="_blank" rel="noopener">Nederlands</a>)</span></p></div>
 <div class="video"><video controls preload="metadata" poster="../../video/en/reset-sandbox.jpg" width="1280" height="800" data-dark="../../video/en/reset-sandbox-dark.mp4" data-dark-poster="../../video/en/reset-sandbox-dark.jpg"><source src="../../video/en/reset-sandbox.mp4" type="video/mp4"></video><p>Video: Reset and sandbox mode <span>(English voice-over also in <a href="../../video/nl/reset-sandbox.mp4" target="_blank" rel="noopener">Nederlands</a>)</span></p></div>
 <figure><a href="images/dashboard.jpg" target="_blank" rel="noopener"><picture><source srcset="images/dashboard-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/dashboard.jpg" alt="The dashboard of a user: profile, notifications and the left menu with Admin and Super admin." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 1. The dashboard of a user: profile, notifications and the left menu with Admin and Super admin.</figcaption></figure>
-<h2 id="what-is-easy2edit">What is easy2edit<a class="anc" href="#what-is-easy2edit" aria-label="Link to this section">#</a></h2>
-<p>easy2edit lets you build a website from blocks. Instead of writing code, you switch modules and plugins on or off, and arrange blocks on your pages to create the site you need. Under the hood, easy2edit runs on a Django (REST) backend with a Next.js frontend, but as an administrator you do not need to know the technical details to manage your site day to day.</p>
-<p>Because the system is modular, you only use the parts you actually need. A simple website can run with just a handful of modules switched on, while a larger community or marketplace can use many more. Plugins extend this further by adding signed extension packages that bring their own pages and modules.</p>
+<h2 id="what-easy2edit-is">What easy2edit is<a class="anc" href="#what-easy2edit-is" aria-label="Link to this section">#</a></h2>
+<p>easy2edit is built from a Django (REST) backend and a Next.js frontend. You do not need to know these technologies to use the system, but it helps to understand the idea behind them: the backend takes care of data, logic and security, while the frontend takes care of what visitors and administrators actually see and click on.</p>
+<p>The system is modular. Instead of one fixed website, you build your site from blocks, and you switch modules and plugins on or off depending on what your site needs. This means a simple brochure website and a full web shop or community platform can run on the very same system, just with different parts switched on.</p>
 <figure><a href="images/admin-home.jpg" target="_blank" rel="noopener"><picture><source srcset="images/admin-home-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/admin-home.jpg" alt="The Admin start page with the blocks My admin parts, AI use, Standard installations and About easy2edit." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 2. The Admin start page with the blocks My admin parts, AI use, Standard installations and About easy2edit.</figcaption></figure>
 <h2 id="who-uses-easy2edit">Who uses easy2edit<a class="anc" href="#who-uses-easy2edit" aria-label="Link to this section">#</a></h2>
-<p>There are three kinds of people who work with the system:</p>
+<p>There are three kinds of people working with the system:</p>
 <ul>
-<li>Users: visitors who have created an account on the site. They use the front end of the site, such as viewing pages, taking part in a community or placing orders in a webshop.</li>
+<li>Users are visitors who have created an account. They can log in, manage their own profile and use the parts of the site that are open to them.</li>
+<li>Admins manage parts of the site. What they are allowed to do depends on the roles they have been given. One admin might only manage pages and content, while another might also manage orders or members, depending on their role.</li>
+<li>Superadmins are the owners or resellers of the installation. They have full control, including system settings, modules, plugins, prices and the licence itself.</li>
 </ul>
-<ul>
-<li>Admins: people who manage parts of the site. What an admin can see and do depends on the roles assigned to them. One admin might manage only pages and content, while another might manage users or orders, depending on their role.</li>
-</ul>
-<ul>
-<li>Superadmins: the owner or reseller of the installation. A superadmin has access to everything, including system settings, modules, plugins, pricing and the licence. This is the highest level of control in easy2edit.</li>
-</ul>
+<p>This manual is written mainly for admins and superadmins, since they are the people responsible for setting up and maintaining the site.</p>
 <figure><a href="images/installations.jpg" target="_blank" rel="noopener"><picture><source srcset="images/installations-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/installations.jpg" alt="Standard installations: one small tile per type of website, with Set and a gear for the settings." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 3. Standard installations: one small tile per type of website, with Set and a gear for the settings.</figcaption></figure>
 <h2 id="the-dashboard">The dashboard<a class="anc" href="#the-dashboard" aria-label="Link to this section">#</a></h2>
-<p>When you log in, you work from the dashboard. It is organised into three areas:</p>
+<p>After logging in, administrators and superadmins work from the dashboard. It is organised into three areas:</p>
 <ul>
-<li>Dashboard: your own profile, notifications and your own AI credit.</li>
+<li>Dashboard: your own profile, your notifications and your own AI credit.</li>
+<li>Admin: the management area, where day to day site management happens.</li>
+<li>Super admin: the system area, available to superadmins, where modules, plugins, pricing and licence settings are managed.</li>
 </ul>
-<ul>
-<li>Admin: the management area, where admins and superadmins manage the parts of the site they are responsible for.</li>
-</ul>
-<ul>
-<li>Super admin: the system area, available to superadmins only, for system-wide settings such as modules, plugins, pricing and the licence.</li>
-</ul>
+<p>Which of these areas you see, and what you can do inside them, depends on whether you are an admin or a superadmin, and which roles have been assigned to you.</p>
 <h2 id="modules-and-plugins">Modules and plugins<a class="anc" href="#modules-and-plugins" aria-label="Link to this section">#</a></h2>
-<p>Modules are parts of the system that can be switched on or off. You manage them at Super admin &gt; Modules. Switching a module on makes its features available on the site; switching it off hides them again.</p>
-<p>Plugins are signed extension packages that bring their own pages and modules. You manage plugins at Admin &gt; Plugins. Installing and activating a plugin can add new modules and new pages to your site, extending what easy2edit can do beyond the core system.</p>
-<p>Two modules are always part of every site and cannot be switched off: Energy &amp; emissions and Energy: collector module. These are core modules and are on by default at every installation.</p>
+<p>Modules are parts of the system that can be switched on or off. You manage them under Super admin &gt; Modules. Switching a module off hides the functionality it provides; switching it on makes it available again.</p>
+<p>Plugins are signed extension packages, managed under Admin &gt; Plugins. A plugin can bring its own pages and its own modules along with it, extending what your installation can do beyond the standard set.</p>
+<p>Two modules are core modules and are always on: Energy &amp; emissions and Energy: collector module. These cannot be switched off on any site.</p>
 <h2 id="standard-installations">Standard installations<a class="anc" href="#standard-installations" aria-label="Link to this section">#</a></h2>
-<p>To make it easy to start a new site, easy2edit offers standard installations. With one click, a standard installation sets the modules, plugins and theme for a particular type of website, such as a standard website, web shop, company website, business network, intranet, dating platform, sports club, foundation, marketplace or game hall.</p>
-<p>There is also a test installation called &quot;easy2edit max&quot;, which switches on everything: all modules and all plugins, with demo data everywhere. This is useful for exploring the full range of what easy2edit can do.</p>
-<p>Each installation is shown as a small tile with a settings pop-up. This pop-up is visible in the admin area, and it is also offered the first time an installation is set up. It lets you configure AI credit settings, modules, plugins and demo data for that installation. The pop-up has five tabs: General, AI, Modules, Plugins and Demo data.</p>
-<p>On the Plugins tab, a superadmin sees a switch for every plugin and every module belonging to the installation. Any change made here is saved immediately as the standard setup for the next time that type of installation is set up, and it is written to the installations file (backend/apps/core/installations.json) that other sites receive with an update. An administrator viewing the same tab sees the same list, but read-only, so they can see what is configured without being able to change it.</p>
-<h2 id="the-header">The header<a class="anc" href="#the-header" aria-label="Link to this section">#</a></h2>
-<p>At the top of the screen, the header gives you quick access to:</p>
+<p>To make setup fast, easy2edit offers standard installations for common types of websites, such as a standard website, web shop, company website, business network, intranet, dating platform, sports club, foundation, marketplace or game hall. Choosing one of these sets the matching modules, plugins and theme in a single click.</p>
+<p>There is also a test installation called easy2edit max, which switches on everything: all modules and all plugins, filled with demo data throughout, so you can explore the full system at once.</p>
+<p>Each installation is shown as a small tile with a settings pop-up. This pop-up is visible in the admin area and is also offered the first time an installation is set up. It has five tabs:</p>
 <ul>
-<li>The language switcher, to change the display language.</li>
-<li>The edit-mode switch (pencil icon), to turn page editing on or off.</li>
-<li>Light and dark mode, to change the visual theme.</li>
-<li>The user menu, for your account options.</li>
+<li>General</li>
+<li>AI (AI credit settings)</li>
+<li>Modules</li>
+<li>Plugins</li>
+<li>Demo data</li>
+</ul>
+<p>On the Plugins tab, a superadmin sees a switch for every plugin and every module belonging to that installation, and can turn them on or off. Every change here is saved immediately as the standard setup for the next time that installation type is used, and is written to the installations file (backend/apps/core/installations.json), which other sites receive as part of an update. An administrator sees the same list, but read only, so they can check what is active without being able to change it.</p>
+<h2 id="the-header">The header<a class="anc" href="#the-header" aria-label="Link to this section">#</a></h2>
+<p>At the top of the screen, the header gives you quick access to a few settings wherever you are in the system:</p>
+<ul>
+<li>A language switcher</li>
+<li>The edit-mode switch (shown as a pencil icon)</li>
+<li>Light or dark mode</li>
+<li>The user menu</li>
 </ul>
 <h2 id="getting-help">Getting help<a class="anc" href="#getting-help" aria-label="Link to this section">#</a></h2>
-<p>Help is always close at hand. On every page in the Admin and Super admin areas, a Help button (a question mark icon next to the back button) opens this manual in a pop-up, directly at the chapter relevant to the page you are viewing.</p>
-<p>On the Admin start page, under About easy2edit, you will find two large buttons that give you the full manual: one opens the HTML version, either in a pop-up or in a new browser tab, and the other offers a PDF download. The manual is written in English.</p><div class="pager"><span></span><a class="nx" href="chapter-2.html"><small>Next</small><strong>Getting started &rarr;</strong></a></div><footer>easy2edit manual &middot; version 1.1.0 build 165 &middot; English</footer></article></main><aside class="toc"><h4>On this page</h4><a href="#what-is-easy2edit">What is easy2edit</a><a href="#who-uses-easy2edit">Who uses easy2edit</a><a href="#the-dashboard">The dashboard</a><a href="#modules-and-plugins">Modules and plugins</a><a href="#standard-installations">Standard installations</a><a href="#the-header">The header</a><a href="#getting-help">Getting help</a></aside></div><script>
+<p>Help is always close at hand. On every page in the Admin and Super admin areas, a Help button (a question mark icon, next to the back button) opens this manual in a pop-up, directly at the chapter that matches the page you are on.</p>
+<p>You can also reach the full manual from the Admin start page. Under About easy2edit you will find two buttons: one opens the HTML version of the manual, either in a pop-up or in a new browser tab, and the other lets you download the manual as a PDF. The manual itself is written in English.</p><div class="pager"><span></span><a class="nx" href="chapter-2.html"><small>Next</small><strong>Getting started &rarr;</strong></a></div><footer>easy2edit manual &middot; version 1.1.0 build 487 &middot; English</footer></article></main><aside class="toc"><h4>On this page</h4><a href="#what-easy2edit-is">What easy2edit is</a><a href="#who-uses-easy2edit">Who uses easy2edit</a><a href="#the-dashboard">The dashboard</a><a href="#modules-and-plugins">Modules and plugins</a><a href="#standard-installations">Standard installations</a><a href="#the-header">The header</a><a href="#getting-help">Getting help</a></aside></div><script>
 document.querySelectorAll("video[data-dark]").forEach(function(v){var q=window.matchMedia("(prefers-color-scheme: dark)");function pick(){var d=q.matches;var u=d?v.dataset.dark:v.querySelector("source").getAttribute("src");if(d){var t=v.currentTime,p=v.paused;v.poster=v.dataset.darkPoster;v.src=u;v.currentTime=t||0;if(!p)v.play()}}pick();q.addEventListener&&q.addEventListener("change",pick)});
 (function(){var q=document.getElementById('q'),links=[].slice.call(document.querySelectorAll('nav.side a[data-t]'));
 var cards=[].slice.call(document.querySelectorAll('.vcard[data-t]')),none=document.getElementById('vnone');

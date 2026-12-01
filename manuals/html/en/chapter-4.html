@@ -39,129 +39,92 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color
 @media(max-width:1180px){.wrap{grid-template-columns:272px minmax(0,1fr)}aside.toc{display:none}}
 @media(max-width:820px){.wrap{display:block}.menu{display:inline-block}nav.side{display:none;position:fixed;inset:60px 0 0 0;z-index:15;height:auto;background:var(--bg);border-right:0}body.open nav.side{display:block}.top .ver{display:none}.top input{width:100%;flex:1}.pager{grid-template-columns:1fr}}
 @media print{.top,nav.side,aside.toc,.pager{display:none}.wrap{display:block}main{padding:0}}
-</style></head><body><header class="top"><button class="menu" id="menu" aria-label="Menu">&#9776;</button><a class="brand" href="index.html">easy2<b>edit</b></a><nav class="tabs"><a href="index.html" class="on">Manual</a><a href="videos.html" class="">Videos</a></nav><span class="ver">Manual &middot; version 1.1.0 build 165</span><span class="sp"></span><input id="q" type="search" placeholder="Search chapters" aria-label="Search chapters"><span class="langsw"><b>EN</b><a href="../nl/chapter-4.html" hreflang="nl" title="Nederlands">NL</a></span><a class="btn" id="pdf" href="../../pdf/manual_en.pdf" download>PDF</a></header><div class="wrap"><nav class="side"><h4>Manual</h4><a href="index.html" data-t="contents" class=""><span>&#9776;</span>Contents</a><a href="chapter-1.html" data-t="introduction welcome to easy2edit, a simple, modular management system (cms) for building and running portals, websites, webshops and communities. this manual explains how the system works and how to manage it from the admin screens.
+</style></head><body><header class="top"><button class="menu" id="menu" aria-label="Menu">&#9776;</button><a class="brand" href="index.html">easy2<b>edit</b></a><nav class="tabs"><a href="index.html" class="on">Manual</a><a href="videos.html" class="">Videos</a></nav><span class="ver">Manual &middot; version 1.1.0 build 487</span><span class="sp"></span><input id="q" type="search" placeholder="Search chapters" aria-label="Search chapters"><span class="langsw"><b>EN</b><a href="../nl/chapter-4.html" hreflang="nl" title="Nederlands">NL</a></span><a class="btn" id="pdf" href="../../pdf/manual_en.pdf" download>PDF</a></header><div class="wrap"><nav class="side"><h4>Manual</h4><a href="index.html" data-t="contents" class=""><span>&#9776;</span>Contents</a><a href="chapter-1.html" data-t="introduction welcome to easy2edit, the simple, modular management system (cms) that you can use to build and run portals, websites, webshops and communities. this manual explains how the system works and how to manage it from day to day. this first chapter gives you the background you need before you start clicking around: what easy2edit is, who does what, how the dashboard is organised, and where to find help" class=""><span>1</span>Introduction</a><a href="chapter-2.html" data-t="getting started the very first time you log in to easy2edit, use the superadmin account. superadmin access gives you full control over the system, including settings that other roles cannot reach.
 
-## what is easy2edit
+if the site is running on your own computer (localhost), the system will first ask whether you want to switch the sandbox on. the sandbox is a safe testing mode: payments, e-mail, sms and api link tests are simulated, " class=""><span>2</span>Getting started</a><a href="chapter-3.html" data-t="pages, menu and edit mode this chapter explains how pages and the menu are organised, and how to build and style pages with edit mode.
 
-easy2edit lets you build a website from blocks. instead of writing code, you switch modules and plugins on or off, and arrange blocks on your pages to creat" class=""><span>1</span>Introduction</a><a href="chapter-2.html" data-t="getting started ## logging in for the first time
+## pages and menu
 
-the very first time you open easy2edit, log in as superadmin. this account has full access to every setting and is the one you will use to set up the website.
+go to admin &gt; pages to manage everything that appears as a page or menu item. you will find:
 
-if the site is running on your own computer (localhost), the system first asks whether you want to switch the sandbox on. with the sandbox on, payments, e-mail, sms and tests of api links are only simulated" class=""><span>2</span>Getting started</a><a href="chapter-3.html" data-t="pages, menu and edit mode this chapter explains how pages are organised in easy2edit, how the menu works, and how to build and edit page content using edit mode and the page editor.
+- system pages, such as home and products, which belong to the platform itself.
+- own pages, which are text pages reachable at /p/&lt;key&gt;.
+- links and menu items, which point else" class=""><span>3</span>Pages, menu and edit mode</a><a href="chapter-4.html" data-t="importing a website (site import) ## overview
 
-## pages overview
+site import lets you bring an existing website into easy2edit. you can drop one or more html files, or give an address, a folder or a zip file. the ai reads what you provide and makes a proposal: a theme (colours, fonts, radius, content width), pages, content, icons and images, and the modules that are needed to support the content (for example the faq module for a list of questions)." class="on"><span>4</span>Importing a website (Site import)</a><a href="chapter-5.html" data-t="media, theme, languages and branding ## media library
 
-go to admin &gt; pages to see all the pages on your site. there are several kinds of pages:
+the media library (admin &gt; media) is where you manage all images and videos for your website. files can be stored locally or on s3, depending on how your website is set up. you can organise your files with tags, which makes it easier to find the right picture later.
 
-- system pages, such as home or products, which belong to the system itself.
-- own pages: text pages that live at /p/&lt;key&gt;.
-- links an" class=""><span>3</span>Pages, menu and edit mode</a><a href="chapter-4.html" data-t="importing a website (site import) site import lets you turn an existing website, a set of html files or a prompt built with an external ai into a ready-made easy2edit site. nothing is created on your website until you have seen the proposal and approved it.
-
-you find this feature under admin &gt; imported. the button is called &#x27;site import&#x27; until you have imported a site for the first time; after that it is called &#x27;imported&#x27;.
-
-## sta" class="on"><span>4</span>Importing a website (Site import)</a><a href="chapter-5.html" data-t="media, theme, languages and branding ## media library
-
-the media library is where you manage all images and videos for your website, whether they are stored locally or on amazon s3. you can add tags to your files to keep them organised and easy to find.
-
-once a file is in the media library, it becomes available everywhere in the system. whenever you open a pop-up to choose a picture, for example when editing a page, a component or yo" class=""><span>5</span>Media, theme, languages and branding</a><a href="chapter-6.html" data-t="users, roles and security easy2edit gives you fine control over who can access your site, what they are allowed to do once they are in, and how the site protects itself and its visitors. this chapter explains users, user groups, roles and the security tools available in the admin area.
+once a file is in the media library, you can choose it from any pop-up in the system. this means that whenever you" class=""><span>5</span>Media, theme, languages and branding</a><a href="chapter-6.html" data-t="users, roles and security this chapter explains how easy2edit manages who can log in, what they are allowed to do, and how the website protects itself and its visitors. it covers user accounts, user groups, roles and rights, and the security modules that control access, content and privacy.
 
 ## users
 
-every person who needs access to the admin area or a personal presence on the website has an account under users. from here you " class=""><span>6</span>Users, roles and security</a><a href="chapter-7.html" data-t="shop, orders, payments, subscriptions and donations easy2edit offers a set of connected plugins that together turn your website into a fully working shop, membership system or donation platform. depending on what you want to achieve, you combine the webshop, orders, financieel and abonnementen plugins. this chapter explains what each plugin does and how they work together.
+every person who needs access to the admin area or a public profile on the website has a user account. accounts are managed" class=""><span>6</span>Users, roles and security</a><a href="chapter-7.html" data-t="shop, orders, payments, subscriptions and donations easy2edit offers a complete set of plugins to sell products, collect subscription fees and accept donations. these plugins work together: the webshop, abonnementen (subscriptions) and financieel (finance) plugins all rely on the orders plugin to manage orders, and orders in turn works together with financieel to arrange payments, vat and documents. this chapter explains how the pieces fit together" class=""><span>7</span>Shop, orders, payments, subscriptions and donations</a><a href="chapter-8.html" data-t="community, marketplace, agenda, documents and games this chapter covers the plugins that help you build an active, social website: the community plugin with its profiles, dating-style matching, messaging and chat, the marketplace, agenda, document management, games, showcase, and the related safety settings for age, country and gambling checks.
 
-## how the plugins relate to each other
+## community
 
-these four plugins are designed to" class=""><span>7</span>Shop, orders, payments, subscriptions and donations</a><a href="chapter-8.html" data-t="community, marketplace, agenda, documents and games this chapter covers the plugins that turn your site into a place where members connect, trade, plan, share files and play. together they can power a full community or dating site, a marketplace, a shared calendar, a document library and a small games arcade.
+the community plugin brings together everything you need for a community or dating site. i" class=""><span>8</span>Community, marketplace, agenda, documents and games</a><a href="chapter-9.html" data-t="seo, faq and statistics ## seo
 
-## community overview
+easy2edit helps search engines, bots and ai agents understand and index your website correctly. this is handled through a combination of technical files and page-level settings:
 
-the community plugin bundles everything you need for a community or dating site: profile pages with photos, a member " class=""><span>8</span>Community, marketplace, agenda, documents and games</a><a href="chapter-9.html" data-t="seo, faq and statistics ## overview
+- robots.txt, which tells search engines and bots which parts of your site they may or may not visit.
+- a sitemap, which lists all your pages so search engines can find and index them efficiently.
+- llms.txt, a fi" class=""><span>9</span>SEO, FAQ and statistics</a><a href="chapter-10.html" data-t="ai and ai credit easy2edit uses artificial intelligence (claude, by anthropic) throughout the system to help with tasks such as translating content, writing page texts, importing websites, researching prices and more. this chapter explains how ai access is set up, how it is monitored, and how ai credit works for users, admins, and superadmins.
 
-this chapter covers three related tools that help you understand and improve how your website performs: seo settings, the faq module, and the statistics dashboard. together they help search engines, bots and ai agents find and understand your content, let you answer common visitor questions directly on your site, and give you insight into how your site is actually being used.
+## how ai is monitored
 
-## seo
-" class=""><span>9</span>SEO, FAQ and statistics</a><a href="chapter-10.html" data-t="ai and ai credit easy2edit uses artificial intelligence, powered by claude (anthropic), throughout the system. it helps with translating content, writing page texts, importing websites, researching prices and more. because ai calls have a real cost, every call is logged and, in most cases, paid for with ai credit.
-
-## how ai is switched on
-
-ai is a core module. it becomes active automatically as soon as an ai link" class=""><span>10</span>AI and AI credit</a><a href="chapter-11.html" data-t="plugins, backups, licence and deployment this chapter explains how to manage plugins, protect your site with backups, understand your licence and pricing, and deploy and maintain easy2edit, including the system&#x27;s built-in tree-planting features.
+every single call made to the ai is logged in " class=""><span>10</span>AI and AI credit</a><a href="chapter-11.html" data-t="plugins, backups, licence and deployment this chapter explains how to manage plugins, keep your website backed up, understand your licence costs, and how easy2edit is deployed and kept up to date. it also covers the optional tree-planting feature that is part of easy2edit&#x27;s approach to sustainability.
 
 ## plugins
 
-plugins are managed from admin &gt; plugins. they are signed packages stored in /plugins and can be installed from the library (resource/plugins), switched on or off, and updated.
+plugins extend easy2edit with extra pages, modules, translations (available in 44 languages) and admin screens. you manage th" class=""><span>11</span>Plugins, backups, licence and deployment</a></nav><main><article><div class="crumb"><a href="index.html">Manual</a> / Chapter 4</div><h1>4. Importing a website (Site import)</h1>
 
-a pl" class=""><span>11</span>Plugins, backups, licence and deployment</a></nav><main><article><div class="crumb"><a href="index.html">Manual</a> / Chapter 4</div><h1>4. Importing a website (Site import)</h1>
-<p class="lead">Site import lets you turn an existing website, a set of HTML files or a prompt built with an external AI into a ready-made easy2edit site. Nothing is created on your website until you have seen the proposal and approved it.</p>
-<p>You find this feature under Admin &gt; Imported. The button is called &#x27;Site import&#x27; until you have imported a site for the first time; after that it is called &#x27;Imported&#x27;.</p>
 <div class="video"><video controls preload="metadata" poster="../../video/en/site-import.jpg" width="1280" height="800" data-dark="../../video/en/site-import-dark.mp4" data-dark-poster="../../video/en/site-import-dark.jpg"><source src="../../video/en/site-import.mp4" type="video/mp4"></video><p>Video: Importing a website <span>(English voice-over also in <a href="../../video/nl/site-import.mp4" target="_blank" rel="noopener">Nederlands</a>)</span></p></div>
 <div class="video"><video controls preload="metadata" poster="../../video/en/ai-fill-site.jpg" width="1280" height="800" data-dark="../../video/en/ai-fill-site-dark.mp4" data-dark-poster="../../video/en/ai-fill-site-dark.jpg"><source src="../../video/en/ai-fill-site.mp4" type="video/mp4"></video><p>Video: Fill your website with AI <span>(English voice-over also in <a href="../../video/nl/ai-fill-site.mp4" target="_blank" rel="noopener">Nederlands</a>)</span></p></div>
 <figure><a href="images/siteimport.jpg" target="_blank" rel="noopener"><picture><source srcset="images/siteimport-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/siteimport.jpg" alt="Site import: drop HTML files, check the proposal, then apply it to your pages." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 1. Site import: drop HTML files, check the proposal, then apply it to your pages.</figcaption></figure>
-<h2 id="starting-an-import">Starting an import<a class="anc" href="#starting-an-import" aria-label="Link to this section">#</a></h2>
-<p>You can start from an HTML file, several HTML files, a web address, a folder or a ZIP file. Drop or point to the source and the AI reads it. It then makes a proposal containing:</p>
-<ul>
-<li>a theme (colours, fonts, corner roundings, content width)</li>
-<li>pages and their content</li>
-<li>icons and images, which are placed in the media library with the tag &#x27;import&#x27;</li>
-<li>the modules that are needed, for example the FAQ module for a list of questions</li>
-</ul>
-<p>Review the proposal. Nothing is built on your site until you approve it.</p>
+<h2 id="overview">Overview<a class="anc" href="#overview" aria-label="Link to this section">#</a></h2>
+<p>Site import lets you bring an existing website into easy2edit. You can drop one or more HTML files, or give an address, a folder or a ZIP file. The AI reads what you provide and makes a proposal: a theme (colours, fonts, radius, content width), pages, content, icons and images, and the modules that are needed to support the content (for example the FAQ module for a list of questions). Nothing is created until you approve the proposal.</p>
+<p>You find this feature in Admin &gt; Imported. Before a first import the button is called &#x27;Site import&#x27;; once something has been imported it becomes &#x27;Imported&#x27;.</p>
 <figure><a href="images/design-start.jpg" target="_blank" rel="noopener"><picture><source srcset="images/design-start-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/design-start.jpg" alt="The first step of the website design wizard with the quick start: copy the AI prompt for an external AI, choose the modules and plugins, and see the price per month." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 2. The first step of the website design wizard with the quick start: copy the AI prompt for an external AI, choose the modules and plugins, and see the price per month.</figcaption></figure>
-<h2 id="designing-a-website-with-ai-website-design">Designing a website with AI (Website design)<a class="anc" href="#designing-a-website-with-ai-website-design" aria-label="Link to this section">#</a></h2>
-<p>Under Admin &gt; Imported, tab AI creator, the button New design opens a wizard with seven steps: Start, Style, Colours, Pages, Modules, Photos, Preview. The design is saved automatically while you work. If you close the window while the design is still a concept, you are asked whether to save it under My designs, delete it, or go back and continue.</p>
+<h2 id="starting-a-design-with-the-ai-creator">Starting a design with the AI creator<a class="anc" href="#starting-a-design-with-the-ai-creator" aria-label="Link to this section">#</a></h2>
+<p>In Admin &gt; Imported, open the tab AI creator and choose New design to start the wizard. It has seven steps: Start, Style, Colours, Pages, Modules, Photos and Preview. The design is saved automatically while you type. If you close the window while the design is still a concept, you are asked whether to save it (it will wait under My designs), delete it, or continue working.</p>
+<p>The Start step has a block called &#x27;Quick start with an external AI&#x27;. It explains three steps: choose the modules and plugins you want, copy the generated prompt and paste it into an external AI such as Claude, ChatGPT or Gemini, then bring the ZIP file it produces back into easy2edit.</p>
+<ul>
+<li>Copy AI prompt builds the prompt from all your choices and places it on the clipboard.</li>
+<li>Modules and plugins (n/m) opens a list with a switch per module and plugin. Items that are part of the active standard installation are already switched on. Switching on an item that is not part of the standard installation shows a warning that the monthly price goes up, and by how much (ex VAT); the total monthly price of the installation plus the extras is shown under the list.</li>
+</ul>
+<p>Only what is switched on is used by the prompt, by the external AI and by the import itself.</p>
 <figure><a href="images/prompt-wizard.jpg" target="_blank" rel="noopener"><picture><source srcset="images/prompt-wizard-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/prompt-wizard.jpg" alt="The AI prompt wizard: steps with questions about the website, a theme and a component set. Every answer goes into the prompt." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 3. The AI prompt wizard: steps with questions about the website, a theme and a component set. Every answer goes into the prompt.</figcaption></figure>
-<h2 id="quick-start-with-an-external-ai">Quick start with an external AI<a class="anc" href="#quick-start-with-an-external-ai" aria-label="Link to this section">#</a></h2>
-<p>The first step of the wizard has a block called &#x27;Quick start with an external AI&#x27;. It explains three steps:</p>
-<ol start="1">
-<li>Choose which modules and plugins the site needs.</li>
-<li>Copy the prompt and paste it into an external AI such as Claude, ChatGPT or Gemini.</li>
-<li>Read the resulting ZIP file back into easy2edit.</li>
-</ol>
-<p>The button &#x27;Copy AI prompt&#x27; builds the full prompt from all your choices and copies it to the clipboard. The button &#x27;Modules and plugins (n/m)&#x27; lets you switch each module and plugin on or off. Modules and plugins that are part of your active standard installation are switched on by default. Switching on something extra shows a warning that your monthly price will go up, and by how much (ex VAT); the new total monthly price is shown under the list. Only what is switched on is used in the prompt, by the AI, and later by the import.</p>
-<p>The prompt itself includes the design guidelines of the page editor (bands, hero, cells, cards, blocks), the rules for building the ZIP file, and, for every extra language of the website, the format of a translation file.</p>
-<h2 id="the-zip-file">The ZIP file<a class="anc" href="#the-zip-file" aria-label="Link to this section">#</a></h2>
-<p>The ZIP you read back in (tab ZIP file, or &#x27;Read ZIP file&#x27; in the design wizard) must follow these rules:</p>
+<h2 id="what-the-prompt-and-zip-contain">What the prompt and ZIP contain<a class="anc" href="#what-the-prompt-and-zip-contain" aria-label="Link to this section">#</a></h2>
+<p>The prompt includes the design guidelines of the page editor (bands, hero, cells, cards, blocks), the rules for the ZIP file, and, for every extra language of the website, the format of a translation file.</p>
+<p>The ZIP file (built from the prompt, or read in the tab ZIP file or via &#x27;Read ZIP file&#x27; in the wizard) follows strict rules:</p>
 <ul>
-<li>at most 12 HTML pages, each HTML file becomes one page, including pages only linked from the footer</li>
-<li>one style.css</li>
-<li>a folder img/ with at most 40 pictures (jpg, png, webp or svg), each at most 5 MB, with file names in lowercase letters, digits, - and _, at most 40 characters long</li>
-<li>everything must sit in the top folder of the ZIP; other folders are skipped, and a note tells you so</li>
+<li>At most 12 HTML pages; every html file becomes a page, including pages only linked from the footer.</li>
+<li>One style.css file.</li>
+<li>A folder img/ with at most 40 pictures (jpg, png, webp or svg), each at most 5 MB, with file names in lowercase letters, digits, - and _ and at most 40 characters.</li>
+<li>Everything must sit in the top folder of the ZIP; other folders are skipped, with a note about it.</li>
+<li>CSS backgrounds, including those set through CSS variables, are taken along, and svg files are cleaned.</li>
+<li>File names that break the rules are renamed automatically, and every reference to them in the HTML and CSS is rewritten.</li>
 </ul>
-<p>Backgrounds referenced from the CSS, including through CSS variables, are taken along, and SVG files are cleaned. A file name that breaks the rules is renamed automatically, and every reference to it in the HTML and CSS is rewritten to match.</p>
-<p>For every extra language, the ZIP can include a file vertalingen-&lt;code&gt;.json, in the format easy2edit-vertalingen/1. It states the source language, the target language, and per page a list of items with the element, the source text and the translation. When the site is translated, these texts are used first; only what is missing is translated by the AI. The import notes report what was skipped, and how many texts came from the file versus from the AI.</p>
+<p>For each extra language the ZIP can include a file vertalingen-&lt;code&gt;.json, in the format easy2edit-vertalingen/1, listing the source and target language and, per page, the element, source text and translation. When a site is translated, texts from this file are used first; only missing texts are translated by the AI. The import notes report what was skipped and how many texts came from the file versus the AI.</p>
+<figure><a href="images/designer-service.jpg" target="_blank" rel="noopener"><picture><source srcset="images/designer-service-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/designer-service.jpg" alt="Designer service: the library with versions, concept models that a person approves, and the websites with their limits." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 4. Designer service: the library with versions, concept models that a person approves, and the websites with their limits.</figcaption></figure>
 <h2 id="applying-the-import">Applying the import<a class="anc" href="#applying-the-import" aria-label="Link to this section">#</a></h2>
-<p>Once you approve the proposal, the theme is installed and put to use. Then the Apply panel opens, with tabs Pages, Links, Buttons, Header, Footer and Theme.</p>
-<p>Pages: drag pages from the file (left column) onto pages of your website (right column), for example onto Home, or leave a file page as its own new page. Choose the view:</p>
-<ul>
-<li>Exact: the page looks exactly like the HTML file; texts and buttons can still be edited with the pencil in edit mode</li>
-<li>Editable: the AI rebuilds the page using the blocks of the page builder (cards, label pills, band colours, rows, hero); anything the blocks cannot reproduce, such as a progress bar, check list or preview cards, becomes an &#x27;HTML / CSS code&#x27; block</li>
-</ul>
-<p>You can give the AI an optional instruction, for example &quot;make the headings bigger&quot;. Choose what happens to content already on the page: clear it first, replace only the blocks from this import, or add the new content below. You can also choose whether the pages should be translated into the other languages of the site.</p>
-<p>Links and Buttons: drag and drop to connect the links and buttons from the file to pages or parts of your website.</p>
-<p>Header: switch the system header to the header from the file, giving a bigger menu with the file&#x27;s links and buttons.</p>
-<p>Footer: show the system footer under the imported pages.</p>
-<p>Theme: adjust colours, default mode, content width and corner roundings.</p>
-<p>Progress is shown in a pop-up with a percentage; when the import is ready, a &#x27;Go to page&#x27; button appears. The original HTML is always kept, so you can apply the import again later with a new instruction. Each import has a status, Pending or Active, and its page list shows, per page: name, whether it is in the menu, whether it is visible, and which view is used.</p>
-<p>In Admin &gt; Pages, under page settings, an imported page has an extra tab called Import, where you can give the AI a new instruction and rebuild just that one page from the original file.</p>
-<h2 id="removing-an-import">Removing an import<a class="anc" href="#removing-an-import" aria-label="Link to this section">#</a></h2>
-<p>Removing an import restores the theme and content that were on the pages before, or, if that is not possible, advises you to reinstall via the superadmin; it also removes everything the import created. The standard home page (logo, title, text, photos) is always left empty and is overwritten by an import, so it never shows through behind an imported homepage.</p>
-<h2 id="building-an-ai-prompt-from-scratch">Building an AI prompt from scratch<a class="anc" href="#building-an-ai-prompt-from-scratch" aria-label="Link to this section">#</a></h2>
-<p>Admin &gt; Imported, tab AI creator, button Make AI prompt opens an 11-step wizard that helps you describe what a good website needs:</p>
+<p>After you approve the proposal, the theme is installed and put to use, then the Apply panel opens with tabs Pages, Links, Buttons, Header, Footer and Theme.</p>
 <ol start="1">
-<li>the company</li>
-<li>goal and visitors</li>
-<li>pages and content</li>
-<li>contact details</li>
-<li>style</li>
-<li>theme, colours and components</li>
-<li>imagery</li>
-<li>functions (modules)</li>
-<li>language and findability</li>
-<li>inspiration and extra wishes</li>
-<li>design files</li>
+<li>Pages: drag files from the left column onto pages on the right to link an HTML file to an existing page (for example Home), or leave it as its own new page. Choose the view: Exact keeps the page looking exactly like the HTML file, with texts and buttons still editable using the pencil in edit mode; Editable has the AI rebuild the page with page builder blocks (cards, label pills, band colours, rows, hero); anything the blocks cannot reproduce, such as a progress bar, check list or preview cards, becomes an HTML / CSS code block. You can add an instruction for the AI, decide what happens to existing page content (clear first, replace only this import&#x27;s blocks, or add below), and choose whether pages are translated into other languages.</li>
+<li>Links and Buttons: drag links and buttons from the file onto pages or parts of your site.</li>
+<li>Header: switch the system header to the file&#x27;s header.</li>
+<li>Footer: show the system footer under the imported pages.</li>
+<li>Theme: adjust colours, default mode, content width and roundings.</li>
 </ol>
-<p>At step 6 you choose a theme and a component set; the colours of the theme automatically fill the colour fields. Every answer you give is added to the prompt as &#x27;the brief&#x27;. The button &#x27;To the prompt&#x27; on each step sends your answers straight to the prompt tab.</p>
-<p>If you do not provide design files, the AI designs the entire website from the brief and delivers an import ZIP.</p>
-<p>A chosen theme adds its CSS variables for light and dark mode, its fonts and its corner roundings to the prompt as mandatory conditions. A chosen component set adds the list of its components, each with its easy2edit_tag and the set key. During import, easy2edit recognises data-easy2edit-tag and data-easy2edit-set attributes in the HTML, turns each into a matching component block, and draws it using your theme while ignoring the component&#x27;s own CSS. The import report lists which components were recognised, which set the design used, and which tags were unknown.</p><div class="pager"><a href="chapter-3.html"><small>Previous</small><strong>&larr; Pages, menu and edit mode</strong></a><a class="nx" href="chapter-5.html"><small>Next</small><strong>Media, theme, languages and branding &rarr;</strong></a></div><footer>easy2edit manual &middot; version 1.1.0 build 165 &middot; English</footer></article></main><aside class="toc"><h4>On this page</h4><a href="#starting-an-import">Starting an import</a><a href="#designing-a-website-with-ai-website-design">Designing a website with AI (Website design)</a><a href="#quick-start-with-an-external-ai">Quick start with an external AI</a><a href="#the-zip-file">The ZIP file</a><a href="#applying-the-import">Applying the import</a><a href="#removing-an-import">Removing an import</a><a href="#building-an-ai-prompt-from-scratch">Building an AI prompt from scratch</a></aside></div><script>
+<p>Progress shows in a pop-up with a percentage; when finished, a Go to page button appears. The original HTML is kept, so you can apply again later with a new instruction. Each import shows a status of Pending or Active, and its page list shows name, in menu, visible and view per page. In Pages &gt; page settings, an imported page has an Import tab with an instruction field for the AI and a button to rebuild only that page from the original file.</p>
+<p>The standard home page is always empty by design, so an import can safely overwrite it without anything showing through behind the imported page.</p>
+<h2 id="the-ai-creator-chat-and-the-ai-prompt-wizard">The AI creator chat and the AI prompt wizard<a class="anc" href="#the-ai-creator-chat-and-the-ai-prompt-wizard" aria-label="Link to this section">#</a></h2>
+<p>The AI creator also works as a chat: you can add files (PDF or pictures up to 40 MB; PDF pages show as thumbnails you can open large and copy to the clipboard) while the designer asks questions. A &#x27;?&#x27; in the top right switches on item help, so pointing at a button shows its explanation. You can drag a colour or a photo from the list onto the preview and drop it on &#x27;Background of the page&#x27; or &#x27;Background of the content&#x27; (a photo can only be a page background).</p>
+<p>Admin &gt; Imported &gt; AI creator also has a Make AI prompt button, opening an 11-step wizard covering company, goal and visitors, pages and content, contact details, style, theme and colours and components, imagery, functions, language and findability, inspiration and extra wishes, and design files. Every answer feeds &#x27;the brief&#x27;, and To the prompt on each step sends it straight to the prompt tab. A chosen theme adds its CSS variables, fonts and corners as mandatory conditions; a chosen component set adds its components with their tags. Without design files, the AI designs the whole site from the brief and delivers an import ZIP.</p>
+<p>The importer recognises data-easy2edit-tag and data-easy2edit-set in a design, turns each into one component block drawn with the theme, and ignores the component&#x27;s own CSS. The import report lists which components were recognised, which set was used, and which tags were unknown.</p>
+<h2 id="removing-an-import">Removing an import<a class="anc" href="#removing-an-import" aria-label="Link to this section">#</a></h2>
+<p>Removing an import restores the theme and content that was on the pages before, or advises reinstalling via the superadmin, and removes everything the import created.</p><div class="pager"><a href="chapter-3.html"><small>Previous</small><strong>&larr; Pages, menu and edit mode</strong></a><a class="nx" href="chapter-5.html"><small>Next</small><strong>Media, theme, languages and branding &rarr;</strong></a></div><footer>easy2edit manual &middot; version 1.1.0 build 487 &middot; English</footer></article></main><aside class="toc"><h4>On this page</h4><a href="#overview">Overview</a><a href="#starting-a-design-with-the-ai-creator">Starting a design with the AI creator</a><a href="#what-the-prompt-and-zip-contain">What the prompt and ZIP contain</a><a href="#applying-the-import">Applying the import</a><a href="#the-ai-creator-chat-and-the-ai-prompt-wizard">The AI creator chat and the AI prompt wizard</a><a href="#removing-an-import">Removing an import</a></aside></div><script>
 document.querySelectorAll("video[data-dark]").forEach(function(v){var q=window.matchMedia("(prefers-color-scheme: dark)");function pick(){var d=q.matches;var u=d?v.dataset.dark:v.querySelector("source").getAttribute("src");if(d){var t=v.currentTime,p=v.paused;v.poster=v.dataset.darkPoster;v.src=u;v.currentTime=t||0;if(!p)v.play()}}pick();q.addEventListener&&q.addEventListener("change",pick)});
 (function(){var q=document.getElementById('q'),links=[].slice.call(document.querySelectorAll('nav.side a[data-t]'));
 var cards=[].slice.call(document.querySelectorAll('.vcard[data-t]')),none=document.getElementById('vnone');

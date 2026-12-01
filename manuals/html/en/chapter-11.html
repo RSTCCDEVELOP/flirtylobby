@@ -39,127 +39,108 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color
 @media(max-width:1180px){.wrap{grid-template-columns:272px minmax(0,1fr)}aside.toc{display:none}}
 @media(max-width:820px){.wrap{display:block}.menu{display:inline-block}nav.side{display:none;position:fixed;inset:60px 0 0 0;z-index:15;height:auto;background:var(--bg);border-right:0}body.open nav.side{display:block}.top .ver{display:none}.top input{width:100%;flex:1}.pager{grid-template-columns:1fr}}
 @media print{.top,nav.side,aside.toc,.pager{display:none}.wrap{display:block}main{padding:0}}
-</style></head><body><header class="top"><button class="menu" id="menu" aria-label="Menu">&#9776;</button><a class="brand" href="index.html">easy2<b>edit</b></a><nav class="tabs"><a href="index.html" class="on">Manual</a><a href="videos.html" class="">Videos</a></nav><span class="ver">Manual &middot; version 1.1.0 build 165</span><span class="sp"></span><input id="q" type="search" placeholder="Search chapters" aria-label="Search chapters"><span class="langsw"><b>EN</b><a href="../nl/chapter-11.html" hreflang="nl" title="Nederlands">NL</a></span><a class="btn" id="pdf" href="../../pdf/manual_en.pdf" download>PDF</a></header><div class="wrap"><nav class="side"><h4>Manual</h4><a href="index.html" data-t="contents" class=""><span>&#9776;</span>Contents</a><a href="chapter-1.html" data-t="introduction welcome to easy2edit, a simple, modular management system (cms) for building and running portals, websites, webshops and communities. this manual explains how the system works and how to manage it from the admin screens.
+</style></head><body><header class="top"><button class="menu" id="menu" aria-label="Menu">&#9776;</button><a class="brand" href="index.html">easy2<b>edit</b></a><nav class="tabs"><a href="index.html" class="on">Manual</a><a href="videos.html" class="">Videos</a></nav><span class="ver">Manual &middot; version 1.1.0 build 487</span><span class="sp"></span><input id="q" type="search" placeholder="Search chapters" aria-label="Search chapters"><span class="langsw"><b>EN</b><a href="../nl/chapter-11.html" hreflang="nl" title="Nederlands">NL</a></span><a class="btn" id="pdf" href="../../pdf/manual_en.pdf" download>PDF</a></header><div class="wrap"><nav class="side"><h4>Manual</h4><a href="index.html" data-t="contents" class=""><span>&#9776;</span>Contents</a><a href="chapter-1.html" data-t="introduction welcome to easy2edit, the simple, modular management system (cms) that you can use to build and run portals, websites, webshops and communities. this manual explains how the system works and how to manage it from day to day. this first chapter gives you the background you need before you start clicking around: what easy2edit is, who does what, how the dashboard is organised, and where to find help" class=""><span>1</span>Introduction</a><a href="chapter-2.html" data-t="getting started the very first time you log in to easy2edit, use the superadmin account. superadmin access gives you full control over the system, including settings that other roles cannot reach.
 
-## what is easy2edit
+if the site is running on your own computer (localhost), the system will first ask whether you want to switch the sandbox on. the sandbox is a safe testing mode: payments, e-mail, sms and api link tests are simulated, " class=""><span>2</span>Getting started</a><a href="chapter-3.html" data-t="pages, menu and edit mode this chapter explains how pages and the menu are organised, and how to build and style pages with edit mode.
 
-easy2edit lets you build a website from blocks. instead of writing code, you switch modules and plugins on or off, and arrange blocks on your pages to creat" class=""><span>1</span>Introduction</a><a href="chapter-2.html" data-t="getting started ## logging in for the first time
+## pages and menu
 
-the very first time you open easy2edit, log in as superadmin. this account has full access to every setting and is the one you will use to set up the website.
+go to admin &gt; pages to manage everything that appears as a page or menu item. you will find:
 
-if the site is running on your own computer (localhost), the system first asks whether you want to switch the sandbox on. with the sandbox on, payments, e-mail, sms and tests of api links are only simulated" class=""><span>2</span>Getting started</a><a href="chapter-3.html" data-t="pages, menu and edit mode this chapter explains how pages are organised in easy2edit, how the menu works, and how to build and edit page content using edit mode and the page editor.
+- system pages, such as home and products, which belong to the platform itself.
+- own pages, which are text pages reachable at /p/&lt;key&gt;.
+- links and menu items, which point else" class=""><span>3</span>Pages, menu and edit mode</a><a href="chapter-4.html" data-t="importing a website (site import) ## overview
 
-## pages overview
+site import lets you bring an existing website into easy2edit. you can drop one or more html files, or give an address, a folder or a zip file. the ai reads what you provide and makes a proposal: a theme (colours, fonts, radius, content width), pages, content, icons and images, and the modules that are needed to support the content (for example the faq module for a list of questions)." class=""><span>4</span>Importing a website (Site import)</a><a href="chapter-5.html" data-t="media, theme, languages and branding ## media library
 
-go to admin &gt; pages to see all the pages on your site. there are several kinds of pages:
+the media library (admin &gt; media) is where you manage all images and videos for your website. files can be stored locally or on s3, depending on how your website is set up. you can organise your files with tags, which makes it easier to find the right picture later.
 
-- system pages, such as home or products, which belong to the system itself.
-- own pages: text pages that live at /p/&lt;key&gt;.
-- links an" class=""><span>3</span>Pages, menu and edit mode</a><a href="chapter-4.html" data-t="importing a website (site import) site import lets you turn an existing website, a set of html files or a prompt built with an external ai into a ready-made easy2edit site. nothing is created on your website until you have seen the proposal and approved it.
-
-you find this feature under admin &gt; imported. the button is called &#x27;site import&#x27; until you have imported a site for the first time; after that it is called &#x27;imported&#x27;.
-
-## sta" class=""><span>4</span>Importing a website (Site import)</a><a href="chapter-5.html" data-t="media, theme, languages and branding ## media library
-
-the media library is where you manage all images and videos for your website, whether they are stored locally or on amazon s3. you can add tags to your files to keep them organised and easy to find.
-
-once a file is in the media library, it becomes available everywhere in the system. whenever you open a pop-up to choose a picture, for example when editing a page, a component or yo" class=""><span>5</span>Media, theme, languages and branding</a><a href="chapter-6.html" data-t="users, roles and security easy2edit gives you fine control over who can access your site, what they are allowed to do once they are in, and how the site protects itself and its visitors. this chapter explains users, user groups, roles and the security tools available in the admin area.
+once a file is in the media library, you can choose it from any pop-up in the system. this means that whenever you" class=""><span>5</span>Media, theme, languages and branding</a><a href="chapter-6.html" data-t="users, roles and security this chapter explains how easy2edit manages who can log in, what they are allowed to do, and how the website protects itself and its visitors. it covers user accounts, user groups, roles and rights, and the security modules that control access, content and privacy.
 
 ## users
 
-every person who needs access to the admin area or a personal presence on the website has an account under users. from here you " class=""><span>6</span>Users, roles and security</a><a href="chapter-7.html" data-t="shop, orders, payments, subscriptions and donations easy2edit offers a set of connected plugins that together turn your website into a fully working shop, membership system or donation platform. depending on what you want to achieve, you combine the webshop, orders, financieel and abonnementen plugins. this chapter explains what each plugin does and how they work together.
+every person who needs access to the admin area or a public profile on the website has a user account. accounts are managed" class=""><span>6</span>Users, roles and security</a><a href="chapter-7.html" data-t="shop, orders, payments, subscriptions and donations easy2edit offers a complete set of plugins to sell products, collect subscription fees and accept donations. these plugins work together: the webshop, abonnementen (subscriptions) and financieel (finance) plugins all rely on the orders plugin to manage orders, and orders in turn works together with financieel to arrange payments, vat and documents. this chapter explains how the pieces fit together" class=""><span>7</span>Shop, orders, payments, subscriptions and donations</a><a href="chapter-8.html" data-t="community, marketplace, agenda, documents and games this chapter covers the plugins that help you build an active, social website: the community plugin with its profiles, dating-style matching, messaging and chat, the marketplace, agenda, document management, games, showcase, and the related safety settings for age, country and gambling checks.
 
-## how the plugins relate to each other
+## community
 
-these four plugins are designed to" class=""><span>7</span>Shop, orders, payments, subscriptions and donations</a><a href="chapter-8.html" data-t="community, marketplace, agenda, documents and games this chapter covers the plugins that turn your site into a place where members connect, trade, plan, share files and play. together they can power a full community or dating site, a marketplace, a shared calendar, a document library and a small games arcade.
+the community plugin brings together everything you need for a community or dating site. i" class=""><span>8</span>Community, marketplace, agenda, documents and games</a><a href="chapter-9.html" data-t="seo, faq and statistics ## seo
 
-## community overview
+easy2edit helps search engines, bots and ai agents understand and index your website correctly. this is handled through a combination of technical files and page-level settings:
 
-the community plugin bundles everything you need for a community or dating site: profile pages with photos, a member " class=""><span>8</span>Community, marketplace, agenda, documents and games</a><a href="chapter-9.html" data-t="seo, faq and statistics ## overview
+- robots.txt, which tells search engines and bots which parts of your site they may or may not visit.
+- a sitemap, which lists all your pages so search engines can find and index them efficiently.
+- llms.txt, a fi" class=""><span>9</span>SEO, FAQ and statistics</a><a href="chapter-10.html" data-t="ai and ai credit easy2edit uses artificial intelligence (claude, by anthropic) throughout the system to help with tasks such as translating content, writing page texts, importing websites, researching prices and more. this chapter explains how ai access is set up, how it is monitored, and how ai credit works for users, admins, and superadmins.
 
-this chapter covers three related tools that help you understand and improve how your website performs: seo settings, the faq module, and the statistics dashboard. together they help search engines, bots and ai agents find and understand your content, let you answer common visitor questions directly on your site, and give you insight into how your site is actually being used.
+## how ai is monitored
 
-## seo
-" class=""><span>9</span>SEO, FAQ and statistics</a><a href="chapter-10.html" data-t="ai and ai credit easy2edit uses artificial intelligence, powered by claude (anthropic), throughout the system. it helps with translating content, writing page texts, importing websites, researching prices and more. because ai calls have a real cost, every call is logged and, in most cases, paid for with ai credit.
-
-## how ai is switched on
-
-ai is a core module. it becomes active automatically as soon as an ai link" class=""><span>10</span>AI and AI credit</a><a href="chapter-11.html" data-t="plugins, backups, licence and deployment this chapter explains how to manage plugins, protect your site with backups, understand your licence and pricing, and deploy and maintain easy2edit, including the system&#x27;s built-in tree-planting features.
+every single call made to the ai is logged in " class=""><span>10</span>AI and AI credit</a><a href="chapter-11.html" data-t="plugins, backups, licence and deployment this chapter explains how to manage plugins, keep your website backed up, understand your licence costs, and how easy2edit is deployed and kept up to date. it also covers the optional tree-planting feature that is part of easy2edit&#x27;s approach to sustainability.
 
 ## plugins
 
-plugins are managed from admin &gt; plugins. they are signed packages stored in /plugins and can be installed from the library (resource/plugins), switched on or off, and updated.
-
-a pl" class="on"><span>11</span>Plugins, backups, licence and deployment</a></nav><main><article><div class="crumb"><a href="index.html">Manual</a> / Chapter 11</div><h1>11. Plugins, backups, licence and deployment</h1>
-<p class="lead">This chapter explains how to manage plugins, protect your site with backups, understand your licence and pricing, and deploy and maintain easy2edit, including the system&#x27;s built-in tree-planting features.</p>
+plugins extend easy2edit with extra pages, modules, translations (available in 44 languages) and admin screens. you manage th" class="on"><span>11</span>Plugins, backups, licence and deployment</a></nav><main><article><div class="crumb"><a href="index.html">Manual</a> / Chapter 11</div><h1>11. Plugins, backups, licence and deployment</h1>
+<p class="lead">This chapter explains how to manage plugins, keep your website backed up, understand your licence costs, and how easy2edit is deployed and kept up to date. It also covers the optional tree-planting feature that is part of easy2edit&#x27;s approach to sustainability.</p>
 <div class="video"><video controls preload="metadata" poster="../../video/en/backup-restore.jpg" width="1280" height="800" data-dark="../../video/en/backup-restore-dark.mp4" data-dark-poster="../../video/en/backup-restore-dark.jpg"><source src="../../video/en/backup-restore.mp4" type="video/mp4"></video><p>Video: Backup and restore <span>(English voice-over also in <a href="../../video/nl/backup-restore.mp4" target="_blank" rel="noopener">Nederlands</a>)</span></p></div>
 <div class="video"><video controls preload="metadata" poster="../../video/en/plugins-license.jpg" width="1280" height="800" data-dark="../../video/en/plugins-license-dark.mp4" data-dark-poster="../../video/en/plugins-license-dark.jpg"><source src="../../video/en/plugins-license.mp4" type="video/mp4"></video><p>Video: Plugins and licence <span>(English voice-over also in <a href="../../video/nl/plugins-license.mp4" target="_blank" rel="noopener">Nederlands</a>)</span></p></div>
 <figure><a href="images/integrations.jpg" target="_blank" rel="noopener"><picture><source srcset="images/integrations-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/integrations.jpg" alt="Admin &gt; API keys: the links to external systems, with the Superadmin label." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 1. Admin &gt; API keys: the links to external systems, with the Superadmin label.</figcaption></figure>
 <h2 id="plugins">Plugins<a class="anc" href="#plugins" aria-label="Link to this section">#</a></h2>
-<p>Plugins are managed from Admin &gt; Plugins. They are signed packages stored in /plugins and can be installed from the library (resource/plugins), switched on or off, and updated.</p>
-<p>A plugin can bring its own pages, modules, translations (44 languages) and admin screens. If a plugin has demo content, its page in Admin &gt; Plugins (tab Overview) shows a button:</p>
+<p>Plugins extend easy2edit with extra pages, modules, translations (available in 44 languages) and admin screens. You manage them in Admin &gt; Plugins.</p>
 <ul>
-<li>&#x27;Make demo content&#x27; when no demo content exists yet.</li>
-<li>&#x27;Remove demo content&#x27; once it has been created, letting you take it away again.</li>
+<li>Plugins are signed packages that live in the /plugins folder.</li>
+<li>New plugins are installed from the library (resource/plugins).</li>
+<li>Each plugin can be switched on or off, and updated when a new version is available.</li>
+<li>A plugin that comes with demo content shows a button labelled &#x27;Make demo content&#x27; on its page in the Overview tab of Admin &gt; Plugins. Once the demo content has been created, the same button changes to &#x27;Remove demo content&#x27;, letting you take it away again.</li>
+<li>Resetting the whole system also removes any demo content that plugins created.</li>
 </ul>
-<p>Resetting the system also removes any demo content.</p>
-<p>The module API keys is always on in every standard installation. The superadmin links (AI, Stripe, mail, storage) are switched on automatically when an installation is set up, so they keep working, but the secret keys themselves are never stored in the installations file. A link marked Superadmin link is only visible and editable by superadmins.</p>
-<p>Resetting the system (Super admin &gt; System &gt; Reset) asks whether AI data in the database should be removed too, meaning all AI calls with costs plus the credit history and credit of superadmins (the AI settings themselves stay). The credit of normal users disappears automatically when those users are removed.</p>
+<p>One module, API keys, is always switched on in every standard installation. The superadmin links for AI, Stripe, mail and storage are switched on automatically whenever an installation is set up, so these integrations keep working. The secret keys themselves are never stored in the installations file. Links marked as a Superadmin link are only visible to, and changeable by, superadmins.</p>
 <figure><a href="images/plugins.jpg" target="_blank" rel="noopener"><picture><source srcset="images/plugins-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/plugins.jpg" alt="Admin &gt; Plugins: install, switch on and update plugins." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 2. Admin &gt; Plugins: install, switch on and update plugins.</figcaption></figure>
-<h2 id="importing-a-site">Importing a site<a class="anc" href="#importing-a-site" aria-label="Link to this section">#</a></h2>
-<p>Admin lets you import another website from an address, folder, ZIP file or a single HTML file, bringing in its theme, pages, home page, icons and images. When importing a single HTML file, Claude builds the theme, pages and content, and switches on the modules that are needed. An imported site can be removed again, together with everything that came with it.</p>
+<h2 id="resetting-the-system">Resetting the system<a class="anc" href="#resetting-the-system" aria-label="Link to this section">#</a></h2>
+<p>Super admin &gt; System &gt; Reset lets you reset the installation. During reset you are asked whether AI data in the database should also be removed, meaning all AI calls with their costs, plus the credit history and credit of superadmins (the AI settings themselves are kept). The credit of normal users disappears automatically whenever those users are removed.</p>
 <figure><a href="images/backups.jpg" target="_blank" rel="noopener"><picture><source srcset="images/backups-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/backups.jpg" alt="Admin &gt; Backups: back up and restore the site." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 3. Admin &gt; Backups: back up and restore the site.</figcaption></figure>
 <h2 id="backups">Backups<a class="anc" href="#backups" aria-label="Link to this section">#</a></h2>
-<p>Backups are available in Admin &gt; Backups, with daily, weekly and monthly backups covering pages, menus, texts, images, the theme and the settings of modules and plugins.</p>
-<p>Practical steps:</p>
-<ol start="1">
-<li>In the backup list, click Download to download a backup at once; progress is shown with a progress bar.</li>
-<li>Click Make backup now to create a fresh backup. You will then be asked whether to download it, keep it locally, or both.</li>
-<li>After uploading a backup file, easy2edit immediately asks whether you want to restore it.</li>
-</ol>
-<p>A restore brings back the logo, base data, theme and licence data exactly, and shows them right away. Back office loaders stay small during these actions; the large loader appears as its own layer in the middle of the window only for bigger operations.</p>
-<p>The standard installations basis (installations.json) is part of the system itself. As with plugins and API keys, secret keys are never stored in this file.</p>
+<p>Admin &gt; Backups keeps backups on a daily, weekly and monthly basis, covering pages, menus, texts, images, the theme and the settings of modules and plugins.</p>
+<ul>
+<li>The Download button in the backups list starts the download immediately, with a progress bar.</li>
+<li>After choosing Make backup now, you are asked whether to download the backup, keep it locally, or both.</li>
+<li>If you upload a backup file, easy2edit immediately asks whether you want to restore it.</li>
+<li>A restore brings back the logo, base data, theme and licence data exactly as they were, and shows them straight away.</li>
+</ul>
+<p>The standard installations basis (installations.json) is part of the system itself. Secret keys are never written into this file, in backups or elsewhere.</p>
 <figure><a href="images/cache.jpg" target="_blank" rel="noopener"><picture><source srcset="images/cache-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/cache.jpg" alt="The Cache page: where the cache is kept (database, memory or Redis), how many seconds it lasts and a restart button." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 4. The Cache page: where the cache is kept (database, memory or Redis), how many seconds it lasts and a restart button.</figcaption></figure>
-<h2 id="licence-and-pricing">Licence and pricing<a class="anc" href="#licence-and-pricing" aria-label="Link to this section">#</a></h2>
-<p>Admin &gt; Licence shows the cost and payment method of your licence, either Stripe or invoice. The price follows directly from the modules and plugins that are switched on.</p>
-<p>Super admin &gt; Prices holds the full price list per month, quarter and year, together with quotations as PDF, marketing tiles and the sales calculation used to work out pricing.</p>
+<h2 id="licence">Licence<a class="anc" href="#licence" aria-label="Link to this section">#</a></h2>
+<p>Admin &gt; Licence shows the cost and payment method of your licence, either through Stripe or by invoice. The price is based on which modules and plugins are switched on.</p>
+<p>Super admin &gt; Prices holds the full price list per month, quarter and year, lets you generate quotations as PDF, manage marketing tiles, and run sales calculations.</p>
 <figure><a href="images/trees-gifts.jpg" target="_blank" rel="noopener"><picture><source srcset="images/trees-gifts-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/trees-gifts.jpg" alt="Trees and gifts: your own monthly contribution, one tree per N for each easy2edit function, a maximum per month and the button to give trees now." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 5. Trees and gifts: your own monthly contribution, one tree per N for each easy2edit function, a maximum per month and the button to give trees now.</figcaption></figure>
 <h2 id="deployment">Deployment<a class="anc" href="#deployment" aria-label="Link to this section">#</a></h2>
-<p>easy2edit is deployed with Docker, using separate compose files for development and production. A reverse proxy and certificates handle secure access, and the backend runs database migrations automatically on start.</p>
-<p>Every installation shows its version in the format &#x27;easy2edit version 1.0.0 build X&#x27;, sourced from one central place: backend/BUILD.</p>
+<p>easy2edit is deployed using Docker, with separate compose files for development and production. A reverse proxy handles routing and certificates. When the backend starts, it automatically runs any pending database migrations.</p>
+<p>Every installation shows its version as &#x27;easy2edit version 1.0.0 build X&#x27;. This information comes from one central place: backend/BUILD.</p>
 <figure><a href="images/ecologi.jpg" target="_blank" rel="noopener"><picture><source srcset="images/ecologi-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/ecologi.jpg" alt="Super admin &gt; easy2edit: the trees that are planted, the contributions per source, the costs and the history." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 6. Super admin &gt; easy2edit: the trees that are planted, the contributions per source, the costs and the history.</figcaption></figure>
-<h2 id="seo-and-site-visibility">SEO and site visibility<a class="anc" href="#seo-and-site-visibility" aria-label="Link to this section">#</a></h2>
-<p>easy2edit helps search engines, bots and AI agents understand your site through robots.txt, a sitemap, llms.txt, page titles, descriptions and structured data.</p>
+<h2 id="cache-and-energy">Cache and energy<a class="anc" href="#cache-and-energy" aria-label="Link to this section">#</a></h2>
+<p>The cache is shared across the system. By default it uses the database, but Redis or memory can also be used. Redis is installed automatically by the deployment script as a service and becomes the standard option whenever it responds; if Redis is unavailable, the system falls back to the database.</p>
+<p>On the Cache page (Admin &gt; Cache) you choose where the cache is kept (database, memory or Redis), set how many seconds the system cache lasts (5 minutes by default), and restart the cache with a button.</p>
+<p>The Energy page (Admin &gt; Energy) shows the energy label of your website together with energy advice, organised in two columns with a switch per piece of advice. It includes a run window with progress, cache advice, and AI prompt buttons for every open point. The energy label can optionally be shown on the website itself.</p>
 <figure><a href="images/sites-trees.jpg" target="_blank" rel="noopener"><picture><source srcset="images/sites-trees-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/sites-trees.jpg" alt="Plant trees: all websites, per company and per website, with totals." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 7. Plant trees: all websites, per company and per website, with totals.</figcaption></figure>
-<h2 id="statistics">Statistics<a class="anc" href="#statistics" aria-label="Link to this section">#</a></h2>
-<p>Admin statistics show graphs and figures for the whole website: visitors, SEO, bots and AI calls, plus a separate tab per module and plugin. Modules and plugins write their own figures here; if a plugin is switched off, nothing is counted for it.</p>
-<figure><a href="images/energy-advice.jpg" target="_blank" rel="noopener"><picture><source srcset="images/energy-advice-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/energy-advice.jpg" alt="The energy page with advice in two columns, a switch per advice and the energy label of the website." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 8. The energy page with advice in two columns, a switch per advice and the energy label of the website.</figcaption></figure>
-<h2 id="trees-and-gifts">Trees and gifts<a class="anc" href="#trees-and-gifts" aria-label="Link to this section">#</a></h2>
-<p>easy2edit can plant trees through Ecologi, reflecting the site&#x27;s own energy and growth.</p>
-<p>At superadmin level, the module &#x27;ecologi&#x27; adds a Super admin menu item &#x27;easy2edit&#x27; with a page containing the tabs Overview, Plant trees, Contributions, Costs, History and Settings, plus a block &#x27;easy2edit: trees and contributions&#x27; on the Super admin overview, showing a growing tree, tiles, charts and costs. This requires an Ecologi link in Admin &gt; API keys (Impact API key, with an optional username for public figures).</p>
-<p>Four sources contribute trees:</p>
+<h2 id="planting-trees-with-ecologi">Planting trees with Ecologi<a class="anc" href="#planting-trees-with-ecologi" aria-label="Link to this section">#</a></h2>
+<p>easy2edit can plant real trees through Ecologi, based on your website&#x27;s activity. This needs an Ecologi link set up in Admin &gt; API keys (an Impact API key, plus optionally a username for public figures).</p>
+<p>Trees are planted from four sources:</p>
 <ul>
-<li>Website visitors, one tree per N page views.</li>
-<li>Machine and energy use, offsetting estimated CO2.</li>
-<li>Use of easy2edit by the user, a fixed number of trees per month.</li>
-<li>Trees planted by easy2edit itself.</li>
+<li>Website visitors (one tree per N page views)</li>
+<li>Machine and energy use (trees to offset estimated CO2)</li>
+<li>Use of easy2edit by the user (a fixed number of trees per month)</li>
+<li>Trees planted by easy2edit itself</li>
 </ul>
-<p>A monthly maximum limits automatic settlement, and test mode is on by default, so nothing is actually purchased until switched off. Trees are named after the website or after easy2edit.</p>
-<p>At site level, Admin &gt; System &gt; Trees and gifts (module &#x27;ecologi_admin&#x27;) lets an administrator set a monthly contribution, choose per function, visitors, new users, AI use, energy use, a &#x27;one tree per N&#x27; rate, set a maximum per month, and give trees immediately. Its tabs are My contribution, Costs and result, and History.</p>
-<p>On the easy2edit server, the Site manager shows a Trees tab per website (status, trees, expected costs per part, costs per month, switches and monthly maximum), and an overview &#x27;Plant trees: all websites&#x27; reachable from the Site manager page, listing figures per company and per website with totals. The Site manager also has a Websites tab to update websites or force an update.</p>
-<p>On the public website, next to &#x27;powered by (c) easy2edit &lt;year&gt;&#x27;, a leaf icon opens an energy window with two tabs: &#x27;Plant trees&#x27; (showing a tree filling toward its next milestone, the donated amount, this month&#x27;s figures, sources, a chart and a &#x27;More info&#x27; link to https://easy2edit.com/#groen) and &#x27;Energy&#x27;.</p>
-<p>The installation wizard includes a step &#x27;Plant trees&#x27;; the Ecologi link to easy2edit is always on.</p>
-<h2 id="cache-and-energy-advice">Cache and energy advice<a class="anc" href="#cache-and-energy-advice" aria-label="Link to this section">#</a></h2>
-<p>The cache can be shared across the system, using the database by default, or Redis or memory, configured in Admin &gt; System, alongside a system cache for speed and related energy advice.</p>
-<p>Admin &gt; Cache lets you choose where the cache is kept (database, memory or Redis), set how many seconds the system cache lasts (5 minutes by default), and restart the cache with a button. Redis is installed by the deployment script as a service and is used by default when it responds; if Redis is unavailable, the system falls back to the database.</p>
-<p>Admin &gt; Energy shows the website&#x27;s energy label, energy advice in two columns with a switch per piece of advice, a run window with progress, cache advice, and AI prompt buttons for every open point. The energy label can also be shown on the website itself.</p>
-<h2 id="api-keys-and-reseller-defaults">API keys and reseller defaults<a class="anc" href="#api-keys-and-reseller-defaults" aria-label="Link to this section">#</a></h2>
-<p>In Admin &gt; API keys, a super admin has an Update button that checks keys against the easy2edit server and updates them when needed. This requires either a code sent by e-mail or SMS, or an account on easy2edit.com, the master server. During installation, keys travel encrypted inside an installation file locked with a password, and are unpacked and installed at the destination.</p>
-<p>The default reseller tab always requires phone numbers with a country code, and the default settings tabs include a &#x27;do not overwrite&#x27; option per tab, both standard parts of the settings.</p>
-<h2 id="website-design">Website design<a class="anc" href="#website-design" aria-label="Link to this section">#</a></h2>
-<p>Admin &gt; Website &gt; Design is always present in the menu and as a tile. If a part of it is not installed or switched on, easy2edit prompts you to install and switch it on, showing the cost and the steps with progress. This section cannot be switched off.</p>
-<h2 id="light-and-dark-mode">Light and dark mode<a class="anc" href="#light-and-dark-mode" aria-label="Link to this section">#</a></h2>
-<p>Screenshots, videos and help content in easy2edit exist in both light and dark mode. The HTML manual and Help show whichever mode the reader is using, while the PDF manual is always shown in light mode.</p><div class="pager"><a href="chapter-10.html"><small>Previous</small><strong>&larr; AI and AI credit</strong></a><span></span></div><footer>easy2edit manual &middot; version 1.1.0 build 165 &middot; English</footer></article></main><aside class="toc"><h4>On this page</h4><a href="#plugins">Plugins</a><a href="#importing-a-site">Importing a site</a><a href="#backups">Backups</a><a href="#licence-and-pricing">Licence and pricing</a><a href="#deployment">Deployment</a><a href="#seo-and-site-visibility">SEO and site visibility</a><a href="#statistics">Statistics</a><a href="#trees-and-gifts">Trees and gifts</a><a href="#cache-and-energy-advice">Cache and energy advice</a><a href="#api-keys-and-reseller-defaults">API keys and reseller defaults</a><a href="#website-design">Website design</a><a href="#light-and-dark-mode">Light and dark mode</a></aside></div><script>
+<p>A monthly maximum limits automatic settlement, and test mode is switched on by default, meaning nothing is actually purchased until you turn it off. Trees are planted in the name of your website, or in the name of easy2edit if no website name is set.</p>
+<p>You manage your own contribution in Admin &gt; System &gt; Trees and gifts (module ecologi_admin), with tabs My contribution, Costs and result, and History:</p>
+<ul>
+<li>Set your own monthly contribution.</li>
+<li>Choose, per function (visitors, new users, AI use, energy use), to plant one tree per N.</li>
+<li>Set a maximum amount per month.</li>
+<li>Give trees immediately with the Give trees now button.</li>
+</ul>
+<p>The Costs and result tab shows expected costs per part and total monthly costs; the History tab lists everything that was done.</p>
+<p>At the bottom of the website, next to &#x27;powered by (c) easy2edit&#x27;, a leaf icon opens an energy window with two tabs: Plant trees (showing a tree filling up towards its next milestone, the amount donated this month, the sources, a chart, and a More info link) and Energy.</p>
+<p>Superadmins see the bigger picture in Super admin &gt; easy2edit, with tabs Overview, Plant trees, Contributions, Costs, History and Settings, plus a block on the Super admin overview showing a growing tree, tiles, charts and costs. On the easy2edit server, the Site manager shows a Trees tab per website (status, trees, expected costs, monthly costs, switches and maximum), and an overview called Plant trees: all websites summarises contributions per company and per website, with totals.</p>
+<p>The installation wizard includes a Plant trees step, during which the Ecologi link is always switched on.</p>
+<figure><a href="images/energy-advice.jpg" target="_blank" rel="noopener"><picture><source srcset="images/energy-advice-dark.jpg" media="(prefers-color-scheme: dark)"><img src="images/energy-advice.jpg" alt="The energy page with advice in two columns, a switch per advice and the energy label of the website." width="1440" height="900" loading="lazy"></picture></a><figcaption>Figure 8. The energy page with advice in two columns, a switch per advice and the energy label of the website.</figcaption></figure><div class="pager"><a href="chapter-10.html"><small>Previous</small><strong>&larr; AI and AI credit</strong></a><span></span></div><footer>easy2edit manual &middot; version 1.1.0 build 487 &middot; English</footer></article></main><aside class="toc"><h4>On this page</h4><a href="#plugins">Plugins</a><a href="#resetting-the-system">Resetting the system</a><a href="#backups">Backups</a><a href="#licence">Licence</a><a href="#deployment">Deployment</a><a href="#cache-and-energy">Cache and energy</a><a href="#planting-trees-with-ecologi">Planting trees with Ecologi</a></aside></div><script>
 document.querySelectorAll("video[data-dark]").forEach(function(v){var q=window.matchMedia("(prefers-color-scheme: dark)");function pick(){var d=q.matches;var u=d?v.dataset.dark:v.querySelector("source").getAttribute("src");if(d){var t=v.currentTime,p=v.paused;v.poster=v.dataset.darkPoster;v.src=u;v.currentTime=t||0;if(!p)v.play()}}pick();q.addEventListener&&q.addEventListener("change",pick)});
 (function(){var q=document.getElementById('q'),links=[].slice.call(document.querySelectorAll('nav.side a[data-t]'));
 var cards=[].slice.call(document.querySelectorAll('.vcard[data-t]')),none=document.getElementById('vnone');
