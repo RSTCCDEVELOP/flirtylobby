@@ -1,0 +1,87 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "florist-botanical-organic",
+ "name": "Florist Botanical Organic",
+ "description": "Florist, full width: natural shapes and calm botanical colours: organic masked photographs, a strip of promises, arch-shaped bouquet cards and a subscription feature.",
+ "tags": [
+  "florist",
+  "shop",
+  "full-width"
+ ],
+ "match": [
+  "florist botanical organic",
+  "florist botanical organic"
+ ],
+ "brief": {
+  "business": "Florist",
+  "audience": "visitors who want to get in touch",
+  "tone": "florist botanical organic",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "full",
+ "max_width": 0,
+ "hero_concept": "H07",
+ "navigation_type": "horizontal",
+ "design_style": "Organic Design",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "full",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Flowers"
+  },
+  {
+   "title": "Occasions"
+  },
+  {
+   "title": "Subscriptions"
+  },
+  {
+   "title": "Our story"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Florist, full width: natural shapes and calm botanical colours: organic masked photographs, a strip of promises, arch-shaped bouquet cards and a subscription feature.",
+   "sections": [
+    {
+     "tag": "ui-hero-organic",
+     "id": "hero",
+     "goal": "FLOWERS IN THEIR SEASON / 'Let nature speak.' / 'Thoughtfully arranged blooms for everyday joys and the moments that matter.' / button 'Explore bouquets'; an arched photograph and a round one on a soft green shape"
+    },
+    {
+     "tag": "ui-usp-bar",
+     "id": "promises",
+     "goal": "SEASONAL STEMS | HAND-TIED WITH CARE | DELIVERY & COLLECTION"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Choose a little joy'; repeatable cards with a photograph, title and an Explore link: Garden colour, Quiet whites, Spring tulips"
+    },
+    {
+     "tag": "ui-promo-card",
+     "id": "repeat",
+     "goal": "'Flowers, on repeat.' a fresh arrangement at a rhythm that suits you; button 'Explore subscriptions'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, visit the studio, delivery information, contact"
+    }
+   ]
+  }
+ ]
+}

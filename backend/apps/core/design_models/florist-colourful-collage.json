@@ -1,0 +1,91 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "florist-colourful-collage",
+ "name": "Florist Colourful Editorial Collage",
+ "description": "Florist, boxed 1100 px on a floral photograph: a large centered masthead, a layered colourful collage, four occasion tiles and a made-by-hand story.",
+ "tags": [
+  "florist",
+  "shop",
+  "boxed"
+ ],
+ "match": [
+  "florist colourful editorial collage",
+  "florist colourful collage"
+ ],
+ "brief": {
+  "business": "Florist",
+  "audience": "visitors who want to get in touch",
+  "tone": "florist colourful editorial collage",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "boxed",
+ "max_width": 1100,
+ "container": {
+  "radius": 0,
+  "shadow": "strong",
+  "padding": 0,
+  "margin": 0
+ },
+ "page_photo": {
+  "overlay": 0.2
+ },
+ "hero_concept": "H05",
+ "navigation_type": "centered-logo",
+ "design_style": "Playful and Colourful",
+ "theme": {
+  "header_layout": "centered",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "content",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Bouquets"
+  },
+  {
+   "title": "Gifts"
+  },
+  {
+   "title": "Weddings"
+  },
+  {
+   "title": "Bag"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Florist, boxed 1100 px on a floral photograph: a large centered masthead, a layered colourful collage, four occasion tiles and a made-by-hand story.",
+   "sections": [
+    {
+     "tag": "ui-hero-collage",
+     "id": "hero",
+     "goal": "THE COLOUR ISSUE / 'Make their day bloom!' / 'Bright stems, thoughtful gifts and a little unexpected joy.' / button 'Send flowers'; a layered floral collage with a framed photograph"
+    },
+    {
+     "tag": "ui-category-tiles",
+     "id": "occasions",
+     "goal": "What are we celebrating? four colour tiles: Birthday | Just because | Thank you | Congratulations"
+    },
+    {
+     "tag": "ui-split",
+     "id": "story",
+     "goal": "Made by hand.: the florists behind every bunch, with two photographs and the link 'Meet our florists'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Compact burgundy utility footer: Delivery & collection, Gift messages, Contact the studio"
+    }
+   ]
+  }
+ ]
+}

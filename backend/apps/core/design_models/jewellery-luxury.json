@@ -1,0 +1,80 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "jewellery-luxury",
+ "name": "Jewellery and watches Luxury",
+ "description": "Jewellery and watches website, full width; Luxury style.",
+ "tags": [
+  "jewellery",
+  "full-width"
+ ],
+ "match": [
+  "jewellery and watches luxury",
+  "jewellery luxury"
+ ],
+ "brief": {
+  "business": "Jewellery and watch boutique",
+  "audience": "visitors who want to get in touch",
+  "tone": "jewellery and watches luxury",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "full",
+ "max_width": 0,
+ "navigation_type": "horizontal",
+ "design_style": "Art Deco",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "full",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Jewellery"
+  },
+  {
+   "title": "Watches"
+  },
+  {
+   "title": "Gifts"
+  },
+  {
+   "title": "Boutique"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Jewellery and watches website, full width; Luxury style.",
+   "sections": [
+    {
+     "tag": "ui-hero-split-dark",
+     "id": "hero",
+     "goal": "JEWELLERY AND WATCHES / 'For moments that last.' / 'Discover fine jewellery and timeless watches, chosen to mark your story.' / button 'Explore collections'; text on a deep brand-colour panel at the left, photograph at the right"
+    },
+    {
+     "tag": "ui-category-tiles",
+     "id": "cards",
+     "goal": "'Discover our collections'; repeatable cards with a photograph, title and an Explore link: Signature ring, Classic timepiece, Everyday gold, Private viewing"
+    },
+    {
+     "tag": "ui-split",
+     "id": "craft",
+     "goal": "Crafted with care: text with a photograph and the buttons 'Meet the atelier' and an appointment request"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "electronics-dark-showcase",
+ "name": "Electronics Dark Immersive Product Showcase",
+ "description": "Electronics shop, 1440 px: a dark cinematic showcase with a layered hero around one hero product, two unequal feature panels, a gaming setup collection and a floating navigation.",
+ "tags": [
+  "electronics",
+  "shop",
+  "floating"
+ ],
+ "match": [
+  "electronics dark immersive product showcase",
+  "electronics dark showcase"
+ ],
+ "brief": {
+  "business": "Electronics shop",
+  "audience": "visitors who want to get in touch",
+  "tone": "electronics dark immersive product showcase",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "primary-dark"
+ },
+ "layout_type": "custom",
+ "max_width": 1440,
+ "custom": "floating",
+ "hero_concept": "H14",
+ "navigation_type": "floating",
+ "design_style": "Dark Cinematic",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "floating",
+  "header_width": "content",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Discover"
+  },
+  {
+   "title": "Audio"
+  },
+  {
+   "title": "Gaming"
+  },
+  {
+   "title": "Collections"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Electronics shop, 1440 px: a dark cinematic showcase with a layered hero around one hero product, two unequal feature panels, a gaming setup collection and a floating navigation.",
+   "sections": [
+    {
+     "tag": "ui-hero-layered",
+     "id": "hero",
+     "goal": "ENTER THE NEXT LEVEL. / 'Discover audio, gaming and connected gear in a new light.' / a layered stage around a headphones photograph with a purple glow"
+    },
+    {
+     "tag": "ui-split",
+     "id": "panels",
+     "goal": "Two unequal feature panels with product stories: 01 / Audio 'Immersive sound.' and 02 / The setup 'Make it yours.'"
+    },
+    {
+     "tag": "ui-gallery",
+     "id": "gaming",
+     "goal": "Gaming setup collection with quick-view actions"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "support",
+     "goal": "Support strip"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Minimal dark footer: Support, Shipping, Returns, Privacy"
+    }
+   ]
+  }
+ ]
+}

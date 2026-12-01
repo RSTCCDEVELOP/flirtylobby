@@ -1,0 +1,83 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "florist-chic-typography",
+ "name": "Florist Chic Typography-first Boutique",
+ "description": "Florist, 960 px: a large centered serif statement without a hero photograph, quiet luxury and alternating catalogue rows with fine rules.",
+ "tags": [
+  "florist",
+  "shop",
+  "typography"
+ ],
+ "match": [
+  "florist chic typography-first boutique",
+  "florist chic typography"
+ ],
+ "brief": {
+  "business": "Florist",
+  "audience": "visitors who want to get in touch",
+  "tone": "florist chic typography-first boutique",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "custom",
+ "max_width": 960,
+ "custom": "asymmetric",
+ "hero_concept": "H13",
+ "navigation_type": "minimal",
+ "design_style": "Contemporary Classic",
+ "theme": {
+  "header_layout": "minimal",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "content",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Collection"
+  },
+  {
+   "title": "Atelier"
+  },
+  {
+   "title": "Events"
+  },
+  {
+   "title": "Visit"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Florist, 960 px: a large centered serif statement without a hero photograph, quiet luxury and alternating catalogue rows with fine rules.",
+   "sections": [
+    {
+     "tag": "ui-hero-type",
+     "id": "hero",
+     "goal": "A STUDY IN FLOWERS / 'Beauty in the everyday.' / 'Sculptural stems. Considered arrangements. Quietly extraordinary.' / link 'Discover the collection'; typography only, no photograph"
+    },
+    {
+     "tag": "ui-split",
+     "id": "atelier",
+     "goal": "01 / The atelier edit: 'The sculptural stem', a photograph at the left, price and link"
+    },
+    {
+     "tag": "ui-split",
+     "id": "occasion",
+     "goal": "02 / Bespoke flowers: 'For your occasion', text at the left, a photograph at the right, link 'Arrange a consultation'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Studio, delivery, flower care, contact"
+    }
+   ]
+  }
+ ]
+}

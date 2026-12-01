@@ -1,0 +1,85 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "sports-urban-bento",
+ "name": "Sports Urban Product-first Bento",
+ "description": "Sports shop, 1280 px: product-first bento tiles with bold colour, a floating category rail and a search field; no conventional hero banner.",
+ "tags": [
+  "sports",
+  "shop",
+  "bento"
+ ],
+ "match": [
+  "sports urban product-first bento",
+  "sports urban bento"
+ ],
+ "brief": {
+  "business": "Sports shop",
+  "audience": "visitors who want to get in touch",
+  "tone": "sports urban product-first bento",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "custom",
+ "max_width": 1280,
+ "custom": "bento",
+ "hero_concept": "H06",
+ "navigation_type": "floating",
+ "design_style": "Bold Graphic",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "floating",
+  "header_width": "content",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "All gear"
+  },
+  {
+   "title": "Sneakers"
+  },
+  {
+   "title": "Apparel"
+  },
+  {
+   "title": "Court"
+  },
+  {
+   "title": "Accessories"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Sports shop, 1280 px: product-first bento tiles with bold colour, a floating category rail and a search field; no conventional hero banner.",
+   "sections": [
+    {
+     "tag": "ui-hero-bento",
+     "id": "stage",
+     "goal": "GEAR FOR THE CITY. / a bento of product tiles: a large shoe tile, a tall court tile, a training kit tile and graphic modules (Find your fit, In store)"
+    },
+    {
+     "tag": "ui-category-pills",
+     "id": "rail",
+     "goal": "Floating category rail: All gear | Sneakers | Apparel | Court | Accessories"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "store",
+     "goal": "IN STORE. Try your next pair and get practical advice; button 'Find a shop'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, customer care, delivery and returns"
+    }
+   ]
+  }
+ ]
+}

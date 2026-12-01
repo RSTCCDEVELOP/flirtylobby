@@ -1,0 +1,105 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "installation-sustainable",
+ "name": "Installation Sustainable",
+ "description": "Installation website, boxed 1100 px on a photographic page background; Sustainable style.",
+ "tags": [
+  "installation",
+  "boxed"
+ ],
+ "match": [
+  "installation sustainable",
+  "installation sustainable"
+ ],
+ "brief": {
+  "business": "Installation company",
+  "audience": "visitors who want to get in touch",
+  "tone": "installation sustainable",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "boxed",
+ "max_width": 1100,
+ "container": {
+  "radius": 0,
+  "shadow": "strong",
+  "padding": 0,
+  "margin": 0
+ },
+ "page_photo": {
+  "overlay": 0.55
+ },
+ "hero_concept": "H08",
+ "navigation_type": "editorial",
+ "design_style": "Organic Design",
+ "theme": {
+  "header_layout": "editorial",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "content",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Home"
+  },
+  {
+   "title": "Solutions"
+  },
+  {
+   "title": "Projects"
+  },
+  {
+   "title": "Contact"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Installation website, boxed 1100 px on a photographic page background; Sustainable style.",
+   "sections": [
+    {
+     "tag": "ui-hero-card",
+     "id": "hero",
+     "goal": "INSTALLATION / 'Comfort with a lighter footprint.' / 'Explore practical energy upgrades for your home or business.' / button 'Explore your options'; inside the 1100 px column, a hero in its own concept"
+    },
+    {
+     "tag": "ui-usp-bar",
+     "id": "value",
+     "goal": "Value strip: Assess your needs | Install with care | Maintain your system"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Our solutions'; repeatable cards with a photograph, title and an Explore link: Heat pumps, Solar energy, Energy-efficient heating"
+    },
+    {
+     "tag": "ui-gallery",
+     "id": "projects",
+     "goal": "Project gallery with detail links and optional filters"
+    },
+    {
+     "tag": "ui-process-strip",
+     "id": "process",
+     "goal": "From assessment to aftercare: 01 Consult | 02 Plan | 03 Build | 04 Handover"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "enquiry",
+     "goal": "Enquiry band with a button"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

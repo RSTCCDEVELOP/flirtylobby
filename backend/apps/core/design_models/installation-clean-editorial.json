@@ -1,0 +1,105 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "installation-clean-editorial",
+ "name": "Installation Clean Editorial",
+ "description": "Installation website, 1440 px with a vertical sidebar; Clean Editorial style.",
+ "tags": [
+  "installation",
+  "sidebar"
+ ],
+ "match": [
+  "installation clean editorial",
+  "installation clean editorial"
+ ],
+ "brief": {
+  "business": "Installation company",
+  "audience": "visitors who want to get in touch",
+  "tone": "installation clean editorial",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "custom",
+ "max_width": 1440,
+ "custom": "sidebar",
+ "hero_concept": "H03",
+ "navigation_type": "sidebar",
+ "design_style": "Architectural Minimalism",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_side": "left",
+  "header_side_unit": "pct",
+  "header_side_pct": 0,
+  "header_side_anchor": "browser",
+  "header_side_v": "top",
+  "header_side_div": "no",
+  "menu_numbers": "no",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Overview"
+  },
+  {
+   "title": "Expertise"
+  },
+  {
+   "title": "Portfolio"
+  },
+  {
+   "title": "Our approach"
+  },
+  {
+   "title": "Contact"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Installation website, 1440 px with a vertical sidebar; Clean Editorial style.",
+   "sections": [
+    {
+     "tag": "ui-hero-bento",
+     "id": "hero",
+     "goal": "INSTALLATION / 'Systems that work together.' / 'Thoughtful installation, ongoing maintenance and clear communication.' / button 'Plan a service visit'; asymmetric, next to the persistent sidebar"
+    },
+    {
+     "tag": "ui-usp-bar",
+     "id": "value",
+     "goal": "Value strip: Assess your needs | Install with care | Maintain your system"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Service & maintenance'; repeatable cards with a photograph, title and an Explore link: Climate systems, Electrical upgrades, Planned maintenance"
+    },
+    {
+     "tag": "ui-gallery",
+     "id": "projects",
+     "goal": "Project gallery with detail links and optional filters"
+    },
+    {
+     "tag": "ui-process-strip",
+     "id": "process",
+     "goal": "From assessment to aftercare: 01 Consult | 02 Plan | 03 Build | 04 Handover"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "enquiry",
+     "goal": "Enquiry band with a button"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

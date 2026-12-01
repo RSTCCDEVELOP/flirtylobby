@@ -1,0 +1,93 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "accounting-digital",
+ "name": "Accounting firm Digital",
+ "description": "Accounting firm website, 1440 px with a vertical sidebar; Digital style.",
+ "tags": [
+  "accounting",
+  "sidebar"
+ ],
+ "match": [
+  "accounting firm digital",
+  "accounting digital"
+ ],
+ "brief": {
+  "business": "Accounting firm",
+  "audience": "visitors who want to get in touch",
+  "tone": "accounting firm digital",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "custom",
+ "max_width": 1440,
+ "custom": "sidebar",
+ "hero_concept": "H12",
+ "navigation_type": "sidebar",
+ "design_style": "App First",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_side": "left",
+  "header_side_unit": "pct",
+  "header_side_pct": 0,
+  "header_side_anchor": "browser",
+  "header_side_v": "top",
+  "header_side_div": "no",
+  "menu_numbers": "no",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Home"
+  },
+  {
+   "title": "Services"
+  },
+  {
+   "title": "Industries"
+  },
+  {
+   "title": "Our team"
+  },
+  {
+   "title": "Insights"
+  },
+  {
+   "title": "Contact"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Accounting firm website, 1440 px with a vertical sidebar; Digital style.",
+   "sections": [
+    {
+     "tag": "ui-hero-promos",
+     "id": "hero",
+     "goal": "ACCOUNTING FIRM / 'Make your numbers work.' / 'Digital accounting and practical insights for ambitious teams.' / button 'Book a consultation'; asymmetric, next to the persistent sidebar"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Expertise for every stage'; repeatable cards with a photograph, title and an Explore link: Accounting, Tax advisory, Payroll, Business advisory"
+    },
+    {
+     "tag": "ui-split",
+     "id": "partner",
+     "goal": "A partner for your business: text with a photograph and the button 'Meet our team'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

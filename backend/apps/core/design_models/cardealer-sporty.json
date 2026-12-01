@@ -1,0 +1,85 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "cardealer-sporty",
+ "name": "Car dealership Sporty",
+ "description": "Car dealership website, full width; Sporty style.",
+ "tags": [
+  "cardealer",
+  "full-width"
+ ],
+ "match": [
+  "car dealership sporty",
+  "cardealer sporty"
+ ],
+ "brief": {
+  "business": "Car dealership",
+  "audience": "visitors who want to get in touch",
+  "tone": "car dealership sporty",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "full",
+ "max_width": 0,
+ "navigation_type": "horizontal",
+ "design_style": "Bold Graphic",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "full",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Inventory"
+  },
+  {
+   "title": "Sell your car"
+  },
+  {
+   "title": "Service"
+  },
+  {
+   "title": "About"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Car dealership website, full width; Sporty style.",
+   "sections": [
+    {
+     "tag": "ui-hero-split-dark",
+     "id": "hero",
+     "goal": "CAR DEALERSHIP / 'Find your next drive.' / 'Discover a curated selection of cars and book a test drive.' / button 'Browse inventory'; text on a deep brand-colour panel at the left, photograph at the right"
+    },
+    {
+     "tag": "ui-search-bar",
+     "id": "search",
+     "goal": "Inventory search: Make | Body | Budget | Fuel and the button 'Search cars'"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Featured vehicles'; repeatable cards with a photograph, title and an Explore link: Sport sedan, Urban SUV, City crossover"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "next",
+     "goal": "Your next step: Test drive / Trade-in / Workshop"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "winedeli-french",
+ "name": "Wine and delicatessen French",
+ "description": "Wine and delicatessen website, full width; French style.",
+ "tags": [
+  "winedeli",
+  "full-width"
+ ],
+ "match": [
+  "wine and delicatessen french",
+  "winedeli french"
+ ],
+ "brief": {
+  "business": "Wine and delicatessen shop",
+  "audience": "visitors who want to get in touch",
+  "tone": "wine and delicatessen french",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "full",
+ "max_width": 0,
+ "navigation_type": "horizontal",
+ "design_style": "Mediterranean",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "full",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Wine"
+  },
+  {
+   "title": "Deli"
+  },
+  {
+   "title": "Gifts"
+  },
+  {
+   "title": "Our store"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Wine and delicatessen website, full width; French style.",
+   "sections": [
+    {
+     "tag": "ui-hero-split-dark",
+     "id": "hero",
+     "goal": "WINE AND DELICATESSEN / 'The art of good taste.' / 'Discover fine wines, artisan delicacies and thoughtful gifts.' / button 'Explore collections'; text on a deep brand-colour panel at the left, photograph at the right"
+    },
+    {
+     "tag": "ui-category-tiles",
+     "id": "cards",
+     "goal": "'Discover our collections'; repeatable cards with a photograph, title and an Explore link: Cellar selection, Artisan cheese & deli, Gourmet gift crate, Visit the boutique"
+    },
+    {
+     "tag": "ui-split",
+     "id": "selected",
+     "goal": "Thoughtfully selected: text with a photograph of the shop and the button 'Meet the shop'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

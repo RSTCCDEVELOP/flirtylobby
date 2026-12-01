@@ -1,0 +1,93 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "funeral-classic",
+ "name": "Funeral services Classic",
+ "description": "Funeral services website, 1440 px with a vertical sidebar; Classic style.",
+ "tags": [
+  "funeral",
+  "sidebar"
+ ],
+ "match": [
+  "funeral services classic",
+  "funeral classic"
+ ],
+ "brief": {
+  "business": "Funeral services",
+  "audience": "visitors who want to get in touch",
+  "tone": "funeral services classic",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "custom",
+ "max_width": 1440,
+ "custom": "sidebar",
+ "hero_concept": "H11",
+ "navigation_type": "sidebar",
+ "design_style": "Artisan and Heritage",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_side": "left",
+  "header_side_unit": "pct",
+  "header_side_pct": 0,
+  "header_side_anchor": "browser",
+  "header_side_v": "top",
+  "header_side_div": "no",
+  "menu_numbers": "no",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Home"
+  },
+  {
+   "title": "Immediate help"
+  },
+  {
+   "title": "Arrangements"
+  },
+  {
+   "title": "Planning ahead"
+  },
+  {
+   "title": "Remembrance"
+  },
+  {
+   "title": "Contact"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Funeral services website, 1440 px with a vertical sidebar; Classic style.",
+   "sections": [
+    {
+     "tag": "ui-hero-vertical",
+     "id": "hero",
+     "goal": "FUNERAL SERVICES / 'Honouring a life. Remembering a story.' / 'Dignified ceremonies and guidance for every family.' / button 'How we can help'; asymmetric, next to the persistent sidebar"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Support for every step'; repeatable cards with a photograph, title and an Explore link: Immediate guidance, Funeral arrangements, Planning ahead, Aftercare"
+    },
+    {
+     "tag": "ui-split",
+     "id": "listening",
+     "goal": "A listening ear. A steady hand.: text with a photograph and the button 'Speak with us'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

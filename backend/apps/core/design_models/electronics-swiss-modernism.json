@@ -1,0 +1,91 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "electronics-swiss-modernism",
+ "name": "Electronics Clean Swiss Modernism",
+ "description": "Electronics shop, boxed 1100 px on a showroom photograph: a minimal masthead with a very large typographic statement, numbered categories and a buying guide.",
+ "tags": [
+  "electronics",
+  "shop",
+  "boxed"
+ ],
+ "match": [
+  "electronics clean swiss modernism",
+  "electronics swiss modernism"
+ ],
+ "brief": {
+  "business": "Electronics shop",
+  "audience": "visitors who want to get in touch",
+  "tone": "electronics clean swiss modernism",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "boxed",
+ "max_width": 1100,
+ "container": {
+  "radius": 0,
+  "shadow": "strong",
+  "padding": 0,
+  "margin": 0
+ },
+ "page_photo": {
+  "overlay": 0.3
+ },
+ "hero_concept": "H04",
+ "navigation_type": "minimal",
+ "design_style": "Swiss Modernism",
+ "theme": {
+  "header_layout": "minimal",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "content",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Shop"
+  },
+  {
+   "title": "Journal"
+  },
+  {
+   "title": "Visit"
+  },
+  {
+   "title": "Bag"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Electronics shop, boxed 1100 px on a showroom photograph: a minimal masthead with a very large typographic statement, numbered categories and a buying guide.",
+   "sections": [
+    {
+     "tag": "ui-hero-type",
+     "id": "hero",
+     "goal": "01 / THE ESSENTIALS / 'TECH. SIMPLIFIED.' / 'Thoughtfully selected devices for everyday life.'; Swiss grid, typography first, a red rule"
+    },
+    {
+     "tag": "ui-numbered-cards",
+     "id": "catalogue",
+     "goal": "Three-column catalogue grid with numbered categories: 01 Computing | 02 Mobile | 03 Audio, each with a photograph and 'From' price"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "guide",
+     "goal": "02 / BUY BETTER: 'A clear guide to your next device.' button 'Read buying guide'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Contact, delivery, brand"
+    }
+   ]
+  }
+ ]
+}

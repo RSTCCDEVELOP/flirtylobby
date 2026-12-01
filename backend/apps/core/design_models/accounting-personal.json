@@ -1,0 +1,93 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "accounting-personal",
+ "name": "Accounting firm Personal",
+ "description": "Accounting firm website, boxed 1100 px on a photographic page background; Personal style.",
+ "tags": [
+  "accounting",
+  "boxed"
+ ],
+ "match": [
+  "accounting firm personal",
+  "accounting personal"
+ ],
+ "brief": {
+  "business": "Accounting firm",
+  "audience": "visitors who want to get in touch",
+  "tone": "accounting firm personal",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "boxed",
+ "max_width": 1100,
+ "container": {
+  "radius": 0,
+  "shadow": "strong",
+  "padding": 0,
+  "margin": 0
+ },
+ "page_photo": {
+  "overlay": 0.55
+ },
+ "hero_concept": "H08",
+ "navigation_type": "centered-logo",
+ "design_style": "Contemporary Classic",
+ "theme": {
+  "header_layout": "centered",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "content",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Services"
+  },
+  {
+   "title": "Industries"
+  },
+  {
+   "title": "About"
+  },
+  {
+   "title": "Insights"
+  },
+  {
+   "title": "Contact"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Accounting firm website, boxed 1100 px on a photographic page background; Personal style.",
+   "sections": [
+    {
+     "tag": "ui-hero-card-center",
+     "id": "hero",
+     "goal": "ACCOUNTING FIRM / 'Your business. Your numbers.' / 'Personal advice for every stage of your business.' / button 'Book a consultation'; inside the 1100 px column, a hero in its own concept"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Expertise for every stage'; repeatable cards with a photograph, title and an Explore link: Accounting, Tax advisory, Payroll, Business advisory"
+    },
+    {
+     "tag": "ui-split",
+     "id": "partner",
+     "goal": "A partner for your business: text with a photograph and the button 'Meet our team'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

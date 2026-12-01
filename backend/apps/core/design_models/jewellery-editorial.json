@@ -1,0 +1,93 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "jewellery-editorial",
+ "name": "Jewellery and watches Editorial",
+ "description": "Jewellery and watches website, 1440 px with a vertical sidebar; Editorial style.",
+ "tags": [
+  "jewellery",
+  "sidebar"
+ ],
+ "match": [
+  "jewellery and watches editorial",
+  "jewellery editorial"
+ ],
+ "brief": {
+  "business": "Jewellery and watch boutique",
+  "audience": "visitors who want to get in touch",
+  "tone": "jewellery and watches editorial",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "custom",
+ "max_width": 1440,
+ "custom": "sidebar",
+ "hero_concept": "H04",
+ "navigation_type": "sidebar",
+ "design_style": "Magazine Editorial",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_side": "left",
+  "header_side_unit": "pct",
+  "header_side_pct": 0,
+  "header_side_anchor": "browser",
+  "header_side_v": "top",
+  "header_side_div": "no",
+  "menu_numbers": "no",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Discover"
+  },
+  {
+   "title": "Jewellery"
+  },
+  {
+   "title": "Watches"
+  },
+  {
+   "title": "Collections"
+  },
+  {
+   "title": "Our boutique"
+  },
+  {
+   "title": "Contact"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Jewellery and watches website, 1440 px with a vertical sidebar; Editorial style.",
+   "sections": [
+    {
+     "tag": "ui-hero-type",
+     "id": "hero",
+     "goal": "JEWELLERY AND WATCHES / 'Wear your own story.' / 'Explore distinctive jewellery, watches and the craft behind each piece.' / button 'Explore collections'; asymmetric, next to the persistent sidebar"
+    },
+    {
+     "tag": "ui-category-tiles",
+     "id": "cards",
+     "goal": "'Discover our collections'; repeatable cards with a photograph, title and an Explore link: Signature ring, Classic timepiece, Everyday gold, Private viewing"
+    },
+    {
+     "tag": "ui-split",
+     "id": "craft",
+     "goal": "Crafted with care: text with a photograph and the buttons 'Meet the atelier' and an appointment request"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

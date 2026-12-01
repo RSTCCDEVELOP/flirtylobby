@@ -1,0 +1,80 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "funeral-serene",
+ "name": "Funeral services Serene",
+ "description": "Funeral services website, full width; Serene style.",
+ "tags": [
+  "funeral",
+  "full-width"
+ ],
+ "match": [
+  "funeral services serene",
+  "funeral serene"
+ ],
+ "brief": {
+  "business": "Funeral services",
+  "audience": "visitors who want to get in touch",
+  "tone": "funeral services serene",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "full",
+ "max_width": 0,
+ "navigation_type": "horizontal",
+ "design_style": "Scandinavian Minimalism",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "full",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Immediate help"
+  },
+  {
+   "title": "Arrangements"
+  },
+  {
+   "title": "About"
+  },
+  {
+   "title": "Contact"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Funeral services website, full width; Serene style.",
+   "sections": [
+    {
+     "tag": "ui-hero-split-dark",
+     "id": "hero",
+     "goal": "FUNERAL SERVICES / 'Here for you, one step at a time.' / 'Compassionate guidance when you need it most.' / button 'How we can help'; text on a deep brand-colour panel at the left, photograph at the right"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Support for every step'; repeatable cards with a photograph, title and an Explore link: Immediate guidance, Funeral arrangements, Planning ahead, Aftercare"
+    },
+    {
+     "tag": "ui-split",
+     "id": "listening",
+     "goal": "A listening ear. A steady hand.: text with a photograph and the button 'Speak with us'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

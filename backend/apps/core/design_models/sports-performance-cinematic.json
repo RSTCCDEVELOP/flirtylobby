@@ -1,0 +1,89 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "sports-performance-cinematic",
+ "name": "Sports Performance Cinematic",
+ "description": "Sports shop, full width: a dark athletic campaign with a cinematic photograph and a very large headline, a category strip, a product row and a newsletter strip.",
+ "tags": [
+  "sports",
+  "shop",
+  "full-width"
+ ],
+ "match": [
+  "sports performance cinematic",
+  "sports performance cinematic"
+ ],
+ "brief": {
+  "business": "Sports shop",
+  "audience": "visitors who want to get in touch",
+  "tone": "sports performance cinematic",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "full",
+ "max_width": 0,
+ "hero_concept": "H01",
+ "navigation_type": "utility",
+ "design_style": "Dark Cinematic",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "full",
+  "menu_style": "text",
+  "topbar": "show",
+  "topbar_tools": "yes"
+ },
+ "menu": [
+  {
+   "title": "Running"
+  },
+  {
+   "title": "Training"
+  },
+  {
+   "title": "Team sports"
+  },
+  {
+   "title": "New gear"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Sports shop, full width: a dark athletic campaign with a cinematic photograph and a very large headline, a category strip, a product row and a newsletter strip.",
+   "sections": [
+    {
+     "tag": "ui-hero-image",
+     "id": "hero",
+     "goal": "THE PERFORMANCE EDIT / 'BUILT TO MOVE.' / 'Gear for the work you put in.' / button 'Explore running'; a full-bleed athlete photograph on a dark layer, the headline very large"
+    },
+    {
+     "tag": "ui-category-pills",
+     "id": "rail",
+     "goal": "Category strip: Running | Training | Outdoor | Court | Accessories"
+    },
+    {
+     "tag": "ui-product-cards",
+     "id": "cards",
+     "goal": "'Ready for your next session'; repeatable cards with a photograph, title and an Explore link: Pace running shoe, Training essentials, Trail kit, Court collection"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "notes",
+     "goal": "Strip: 'Get training notes'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

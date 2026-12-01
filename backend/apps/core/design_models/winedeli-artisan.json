@@ -1,0 +1,90 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "winedeli-artisan",
+ "name": "Wine and delicatessen Artisan",
+ "description": "Wine and delicatessen website, boxed 1100 px on a photographic page background; Artisan style.",
+ "tags": [
+  "winedeli",
+  "boxed"
+ ],
+ "match": [
+  "wine and delicatessen artisan",
+  "winedeli artisan"
+ ],
+ "brief": {
+  "business": "Wine and delicatessen shop",
+  "audience": "visitors who want to get in touch",
+  "tone": "wine and delicatessen artisan",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "boxed",
+ "max_width": 1100,
+ "container": {
+  "radius": 0,
+  "shadow": "strong",
+  "padding": 0,
+  "margin": 0
+ },
+ "page_photo": {
+  "overlay": 0.55
+ },
+ "hero_concept": "H05",
+ "navigation_type": "editorial",
+ "design_style": "Artisan and Heritage",
+ "theme": {
+  "header_layout": "editorial",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "content",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Wine"
+  },
+  {
+   "title": "Deli"
+  },
+  {
+   "title": "Gifts"
+  },
+  {
+   "title": "Our store"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Wine and delicatessen website, boxed 1100 px on a photographic page background; Artisan style.",
+   "sections": [
+    {
+     "tag": "ui-hero-collage",
+     "id": "hero",
+     "goal": "WINE AND DELICATESSEN / 'From the cellar to your table.' / 'Explore carefully selected flavours and gifts for every occasion.' / button 'Explore collections'; inside the 1100 px column, a hero in its own concept"
+    },
+    {
+     "tag": "ui-category-tiles",
+     "id": "cards",
+     "goal": "'Discover our collections'; repeatable cards with a photograph, title and an Explore link: Cellar selection, Artisan cheese & deli, Gourmet gift crate, Visit the boutique"
+    },
+    {
+     "tag": "ui-split",
+     "id": "selected",
+     "goal": "Thoughtfully selected: text with a photograph of the shop and the button 'Meet the shop'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

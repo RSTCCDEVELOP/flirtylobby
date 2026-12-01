@@ -1,0 +1,90 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "jewellery-minimal",
+ "name": "Jewellery and watches Minimal",
+ "description": "Jewellery and watches website, boxed 1100 px on a photographic page background; Minimal style.",
+ "tags": [
+  "jewellery",
+  "boxed"
+ ],
+ "match": [
+  "jewellery and watches minimal",
+  "jewellery minimal"
+ ],
+ "brief": {
+  "business": "Jewellery and watch boutique",
+  "audience": "visitors who want to get in touch",
+  "tone": "jewellery and watches minimal",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "boxed",
+ "max_width": 1100,
+ "container": {
+  "radius": 0,
+  "shadow": "strong",
+  "padding": 0,
+  "margin": 0
+ },
+ "page_photo": {
+  "overlay": 0.55
+ },
+ "hero_concept": "H14",
+ "navigation_type": "transparent",
+ "design_style": "Japanese Minimalism",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "glass",
+  "header_sticky": "yes",
+  "header_width": "content",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Jewellery"
+  },
+  {
+   "title": "Watches"
+  },
+  {
+   "title": "Gifts"
+  },
+  {
+   "title": "Boutique"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Jewellery and watches website, boxed 1100 px on a photographic page background; Minimal style.",
+   "sections": [
+    {
+     "tag": "ui-hero-layered",
+     "id": "hero",
+     "goal": "JEWELLERY AND WATCHES / 'Less, but more meaningful.' / 'Quiet details, considered materials and pieces to wear every day.' / button 'Explore collections'; inside the 1100 px column, a hero in its own concept"
+    },
+    {
+     "tag": "ui-category-tiles",
+     "id": "cards",
+     "goal": "'Discover our collections'; repeatable cards with a photograph, title and an Explore link: Signature ring, Classic timepiece, Everyday gold, Private viewing"
+    },
+    {
+     "tag": "ui-split",
+     "id": "craft",
+     "goal": "Crafted with care: text with a photograph and the buttons 'Meet the atelier' and an appointment request"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

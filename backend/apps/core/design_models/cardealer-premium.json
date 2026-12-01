@@ -1,0 +1,95 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "cardealer-premium",
+ "name": "Car dealership Premium",
+ "description": "Car dealership website, boxed 1100 px on a photographic page background; Premium style.",
+ "tags": [
+  "cardealer",
+  "boxed"
+ ],
+ "match": [
+  "car dealership premium",
+  "cardealer premium"
+ ],
+ "brief": {
+  "business": "Car dealership",
+  "audience": "visitors who want to get in touch",
+  "tone": "car dealership premium",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "boxed",
+ "max_width": 1100,
+ "container": {
+  "radius": 0,
+  "shadow": "strong",
+  "padding": 0,
+  "margin": 0
+ },
+ "page_photo": {
+  "overlay": 0.55
+ },
+ "hero_concept": "H01",
+ "navigation_type": "transparent",
+ "design_style": "Luxury Editorial",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "glass",
+  "header_sticky": "yes",
+  "header_width": "content",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Collection"
+  },
+  {
+   "title": "Trade-in"
+  },
+  {
+   "title": "About"
+  },
+  {
+   "title": "Visit"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Car dealership website, boxed 1100 px on a photographic page background; Premium style.",
+   "sections": [
+    {
+     "tag": "ui-hero-image-center",
+     "id": "hero",
+     "goal": "CAR DEALERSHIP / 'Drive something exceptional.' / 'Thoughtfully selected vehicles and personal showroom advice.' / button 'Explore collection'; inside the 1100 px column, a hero in its own concept"
+    },
+    {
+     "tag": "ui-search-bar",
+     "id": "search",
+     "goal": "Inventory search: Make | Body | Budget | Fuel and the button 'Search cars'"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Featured vehicles'; repeatable cards with a photograph, title and an Explore link: Grand SUV, Sport sedan, City crossover"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "next",
+     "goal": "Your next step: Test drive / Trade-in / Workshop"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

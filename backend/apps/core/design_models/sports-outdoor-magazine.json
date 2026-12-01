@@ -1,0 +1,91 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "sports-outdoor-magazine",
+ "name": "Sports Outdoor Adventure Magazine",
+ "description": "Sports shop, boxed 1100 px on a mountain photograph: a magazine masthead, an outdoor issue feature with a caption, a gear guide and a compact shop strip.",
+ "tags": [
+  "sports",
+  "shop",
+  "boxed"
+ ],
+ "match": [
+  "sports outdoor adventure magazine",
+  "sports outdoor magazine"
+ ],
+ "brief": {
+  "business": "Sports shop",
+  "audience": "visitors who want to get in touch",
+  "tone": "sports outdoor adventure magazine",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "boxed",
+ "max_width": 1100,
+ "container": {
+  "radius": 0,
+  "shadow": "strong",
+  "padding": 0,
+  "margin": 0
+ },
+ "page_photo": {
+  "overlay": 0.15
+ },
+ "hero_concept": "H10",
+ "navigation_type": "editorial",
+ "design_style": "Magazine Editorial",
+ "theme": {
+  "header_layout": "editorial",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "content",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Gear"
+  },
+  {
+   "title": "Guides"
+  },
+  {
+   "title": "Journal"
+  },
+  {
+   "title": "Shop"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Sports shop, boxed 1100 px on a mountain photograph: a magazine masthead, an outdoor issue feature with a caption, a gear guide and a compact shop strip.",
+   "sections": [
+    {
+     "tag": "ui-hero-magazine",
+     "id": "hero",
+     "goal": "THE OUTDOOR ISSUE / 'Go further, stay curious.' / a framed landscape with a caption, unequal columns; a centered wordmark masthead"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Pack light. Go far.'; repeatable cards with a photograph, title and an Explore link: Trail essentials, All-terrain footwear, Layering essentials"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "shop",
+     "goal": "Compact green shop strip: Visit our shop / Gear advice / Returns and 'Join field notes'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

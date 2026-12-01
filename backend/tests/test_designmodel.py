@@ -166,7 +166,7 @@ def test_a_design_model_is_layout_only_and_nothing_of_a_site_is_in_it():
 def test_a_design_is_picked_for_the_kind_of_website_and_the_library_goes_to_the_designer():
     import random
 
-    assert designmodel.pick({"kind": "shop"}, random.Random(1)).startswith(("shop-", "living-", "fashion-"))
+    assert designmodel.pick({"kind": "shop"}, random.Random(1)).startswith(("shop-", "living-", "fashion-", "electronics-", "sports-", "florist-", "winedeli-", "jewellery-", "cardealer-"))
     assert designmodel.pick({"kind": "company"}, random.Random(1)).startswith("services-") and designmodel.pick({"kind": "blog"}) == ""
     seen = {designmodel.pick({"kind": "shop"}, random.Random(i)) for i in range(40)}
     assert len(seen) >= 6  # not always the same design
@@ -443,3 +443,17 @@ def test_master_prompt_parameters_are_checked_against_the_system_and_the_diversi
         v["pages"] = [{**v["pages"][0], "sections": [{"tag": t, "id": t} for t in secs]}]
     assert dm.diversity_issues(varied) == []
     assert dm.overview()["master"]["parameters"] and "master_prompt" in dm.overview()["texts"]
+
+
+def test_the_nine_newer_industry_pdfs_give_three_different_designs_each():
+    """Installation, car dealership, accounting, funeral, wine, jewellery, sports, florist, electronics: three layout types, different hero concepts and navigation (master prompt)."""
+    from apps.core import designmodel as dm
+
+    for ind in ("installation", "cardealer", "accounting", "funeral", "winedeli", "jewellery", "sports", "florist", "electronics"):
+        mods = [dm.get(m["key"]) for m in dm.library() if m["key"].startswith(ind + "-")]
+        assert len(mods) == 3, ind
+        by = {dm.layout_type(m): m for m in mods}
+        assert set(by) == {"full", "boxed", "custom"} and dm.content_width(by["full"]) == 0 and dm.content_width(by["boxed"]) == 1100 and dm.page_photo(by["boxed"]), ind
+        assert dm.content_width(by["custom"]) in (960, 1280, 1440) and by["custom"].get("custom"), ind
+        assert all(dm.check(m)["ok"] for m in mods) and dm.diversity_issues(mods) == [], ind
+    assert dm.content_width(dm.get("florist-chic-typography")) == 960 and dm.content_width(dm.get("sports-urban-bento")) == 1280  # the creative PDFs have their own widths

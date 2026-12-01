@@ -1,0 +1,83 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "accounting-corporate",
+ "name": "Accounting firm Corporate",
+ "description": "Accounting firm website, full width; Corporate style.",
+ "tags": [
+  "accounting",
+  "full-width"
+ ],
+ "match": [
+  "accounting firm corporate",
+  "accounting corporate"
+ ],
+ "brief": {
+  "business": "Accounting firm",
+  "audience": "visitors who want to get in touch",
+  "tone": "accounting firm corporate",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "full",
+ "max_width": 0,
+ "navigation_type": "horizontal",
+ "design_style": "Corporate Executive",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "full",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Services"
+  },
+  {
+   "title": "Industries"
+  },
+  {
+   "title": "About"
+  },
+  {
+   "title": "Insights"
+  },
+  {
+   "title": "Contact"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Accounting firm website, full width; Corporate style.",
+   "sections": [
+    {
+     "tag": "ui-hero-split-dark",
+     "id": "hero",
+     "goal": "ACCOUNTING FIRM / 'More than accounting.' / 'Financial clarity and strategic advice for your business.' / button 'Book a consultation'; text on a deep brand-colour panel at the left, photograph at the right"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Expertise for every stage'; repeatable cards with a photograph, title and an Explore link: Accounting, Tax advisory, Payroll, Business advisory"
+    },
+    {
+     "tag": "ui-split",
+     "id": "partner",
+     "goal": "A partner for your business: text with a photograph and the button 'Meet our team'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

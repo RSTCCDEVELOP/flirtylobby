@@ -1,0 +1,90 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "electronics-tech-finder",
+ "name": "Electronics Tech Interactive Product Finder",
+ "description": "Electronics shop, full width: the product finder is the opening (category, budget, use case), a row of popular products and a comparison strip.",
+ "tags": [
+  "electronics",
+  "shop",
+  "full-width"
+ ],
+ "match": [
+  "electronics tech interactive product finder",
+  "electronics tech finder"
+ ],
+ "brief": {
+  "business": "Electronics shop",
+  "audience": "visitors who want to get in touch",
+  "tone": "electronics tech interactive product finder",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "full",
+ "max_width": 0,
+ "hero_concept": "H09",
+ "navigation_type": "utility",
+ "design_style": "App First",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "full",
+  "menu_style": "text",
+  "topbar": "show",
+  "topbar_tools": "yes"
+ },
+ "menu": [
+  {
+   "title": "Shop"
+  },
+  {
+   "title": "Laptops"
+  },
+  {
+   "title": "Audio"
+  },
+  {
+   "title": "Mobile"
+  },
+  {
+   "title": "Gaming"
+  },
+  {
+   "title": "Support"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Electronics shop, full width: the product finder is the opening (category, budget, use case), a row of popular products and a comparison strip.",
+   "sections": [
+    {
+     "tag": "ui-search-bar",
+     "id": "finder",
+     "goal": "SMARTER SHOPPING / 'Find your perfect tech.' / 'Choose a category, budget and intended use to discover relevant devices.' / fields Category | Budget | Use case and the button 'Find products'"
+    },
+    {
+     "tag": "ui-product-cards",
+     "id": "cards",
+     "goal": "'Popular right now'; repeatable cards with a photograph, title and an Explore link: Studio Wireless, Everyday Laptop, Mobile Essentials, Gaming Desktop Kit"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "compare",
+     "goal": "Compare with confidence: buying guides, product comparison, delivery and returns"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, shop, support, about, privacy"
+    }
+   ]
+  }
+ ]
+}

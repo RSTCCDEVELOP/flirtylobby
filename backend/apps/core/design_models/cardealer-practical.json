@@ -1,0 +1,95 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "cardealer-practical",
+ "name": "Car dealership Practical",
+ "description": "Car dealership website, 1440 px with a vertical sidebar; Practical style.",
+ "tags": [
+  "cardealer",
+  "sidebar"
+ ],
+ "match": [
+  "car dealership practical",
+  "cardealer practical"
+ ],
+ "brief": {
+  "business": "Car dealership",
+  "audience": "visitors who want to get in touch",
+  "tone": "car dealership practical",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "custom",
+ "max_width": 1440,
+ "custom": "sidebar",
+ "hero_concept": "H02",
+ "navigation_type": "sidebar",
+ "design_style": "Contemporary Classic",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_side": "left",
+  "header_side_unit": "pct",
+  "header_side_pct": 0,
+  "header_side_anchor": "browser",
+  "header_side_v": "top",
+  "header_side_div": "no",
+  "menu_numbers": "no",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Overview"
+  },
+  {
+   "title": "Inventory"
+  },
+  {
+   "title": "Trade-in"
+  },
+  {
+   "title": "Workshop"
+  },
+  {
+   "title": "Contact"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Car dealership website, 1440 px with a vertical sidebar; Practical style.",
+   "sections": [
+    {
+     "tag": "ui-hero-offset",
+     "id": "hero",
+     "goal": "CAR DEALERSHIP / 'A simpler way to buy a car.' / 'Compare vehicles, arrange a test drive or plan your next service.' / button 'Find your car'; asymmetric, next to the persistent sidebar"
+    },
+    {
+     "tag": "ui-search-bar",
+     "id": "search",
+     "goal": "Inventory search: Make | Body | Budget | Fuel and the button 'Search cars'"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Vehicles & workshop'; repeatable cards with a photograph, title and an Explore link: City crossover, Urban SUV, Workshop & maintenance"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "next",
+     "goal": "Your next step: Test drive / Trade-in / Workshop"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

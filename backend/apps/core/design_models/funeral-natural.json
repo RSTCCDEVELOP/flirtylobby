@@ -1,0 +1,90 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "funeral-natural",
+ "name": "Funeral services Natural",
+ "description": "Funeral services website, boxed 1100 px on a photographic page background; Natural style.",
+ "tags": [
+  "funeral",
+  "boxed"
+ ],
+ "match": [
+  "funeral services natural",
+  "funeral natural"
+ ],
+ "brief": {
+  "business": "Funeral services",
+  "audience": "visitors who want to get in touch",
+  "tone": "funeral services natural",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "boxed",
+ "max_width": 1100,
+ "container": {
+  "radius": 0,
+  "shadow": "strong",
+  "padding": 0,
+  "margin": 0
+ },
+ "page_photo": {
+  "overlay": 0.55
+ },
+ "hero_concept": "H13",
+ "navigation_type": "minimal",
+ "design_style": "Organic Design",
+ "theme": {
+  "header_layout": "minimal",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "content",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Immediate help"
+  },
+  {
+   "title": "Arrangements"
+  },
+  {
+   "title": "About"
+  },
+  {
+   "title": "Contact"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Funeral services website, boxed 1100 px on a photographic page background; Natural style.",
+   "sections": [
+    {
+     "tag": "ui-hero-center",
+     "id": "hero",
+     "goal": "FUNERAL SERVICES / 'A farewell as unique as a life.' / 'Personal choices, thoughtful care and time to reflect.' / button 'How we can help'; inside the 1100 px column, a hero in its own concept"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Support for every step'; repeatable cards with a photograph, title and an Explore link: Immediate guidance, Funeral arrangements, Planning ahead, Aftercare"
+    },
+    {
+     "tag": "ui-split",
+     "id": "listening",
+     "goal": "A listening ear. A steady hand.: text with a photograph and the button 'Speak with us'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

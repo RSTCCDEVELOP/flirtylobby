@@ -343,8 +343,8 @@ def ensure_loaded(force=False):
             presets.repair_active()  # the plugins of the active standard installation stay (after an update they come back from the library)
         except Exception:  # noqa: BLE001
             logger.exception("Plugins of the active installation could not be repaired")
-    try:  # Website ontwerpen and the Designer-service are always on (a standard installation, an update or an earlier error may have switched them off): they come back and are started again
-        Plugin.objects.filter(name__in=installer.ALWAYS_ON, enabled=False).update(enabled=True, error="")
+    try:  # Website ontwerpen and the Designer-service are always on (a standard installation, an update or an earlier error may have switched them off): they come back (a plugin that failed to start keeps its error until it is repaired)
+        Plugin.objects.filter(name__in=installer.ALWAYS_ON, enabled=False, error="").update(enabled=True)
     except Exception:  # noqa: BLE001
         pass
     try:

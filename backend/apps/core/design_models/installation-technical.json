@@ -1,0 +1,95 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "installation-technical",
+ "name": "Installation Technical",
+ "description": "Installation website, full width; Technical style.",
+ "tags": [
+  "installation",
+  "full-width"
+ ],
+ "match": [
+  "installation technical",
+  "installation technical"
+ ],
+ "brief": {
+  "business": "Installation company",
+  "audience": "visitors who want to get in touch",
+  "tone": "installation technical",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "full",
+ "max_width": 0,
+ "navigation_type": "horizontal",
+ "design_style": "Industrial",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "full",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Services"
+  },
+  {
+   "title": "Projects"
+  },
+  {
+   "title": "Maintenance"
+  },
+  {
+   "title": "About"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Installation website, full width; Technical style.",
+   "sections": [
+    {
+     "tag": "ui-hero-split-dark",
+     "id": "hero",
+     "goal": "INSTALLATION / 'Engineering everyday comfort.' / 'Heating, electrical and ventilation solutions for homes and businesses.' / button 'Request a quote'; text on a deep brand-colour panel at the left, photograph at the right"
+    },
+    {
+     "tag": "ui-usp-bar",
+     "id": "value",
+     "goal": "Value strip: Assess your needs | Install with care | Maintain your system"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Our solutions'; repeatable cards with a photograph, title and an Explore link: Heating & hot water, Electrical installations, Ventilation & cooling"
+    },
+    {
+     "tag": "ui-gallery",
+     "id": "projects",
+     "goal": "Project gallery with detail links and optional filters"
+    },
+    {
+     "tag": "ui-process-strip",
+     "id": "process",
+     "goal": "From assessment to aftercare: 01 Consult | 02 Plan | 03 Build | 04 Handover"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "enquiry",
+     "goal": "Enquiry band with a button"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

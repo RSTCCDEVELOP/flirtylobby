@@ -1,0 +1,93 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "winedeli-modern",
+ "name": "Wine and delicatessen Modern",
+ "description": "Wine and delicatessen website, 1440 px with a vertical sidebar; Modern style.",
+ "tags": [
+  "winedeli",
+  "sidebar"
+ ],
+ "match": [
+  "wine and delicatessen modern",
+  "winedeli modern"
+ ],
+ "brief": {
+  "business": "Wine and delicatessen shop",
+  "audience": "visitors who want to get in touch",
+  "tone": "wine and delicatessen modern",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "custom",
+ "max_width": 1440,
+ "custom": "sidebar",
+ "hero_concept": "H10",
+ "navigation_type": "sidebar",
+ "design_style": "Contemporary Classic",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_side": "left",
+  "header_side_unit": "pct",
+  "header_side_pct": 0,
+  "header_side_anchor": "browser",
+  "header_side_v": "top",
+  "header_side_div": "no",
+  "menu_numbers": "no",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Discover"
+  },
+  {
+   "title": "Wine"
+  },
+  {
+   "title": "Delicatessen"
+  },
+  {
+   "title": "Gift collections"
+  },
+  {
+   "title": "Our store"
+  },
+  {
+   "title": "Contact"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Wine and delicatessen website, 1440 px with a vertical sidebar; Modern style.",
+   "sections": [
+    {
+     "tag": "ui-hero-magazine",
+     "id": "hero",
+     "goal": "WINE AND DELICATESSEN / 'Curated for your table.' / 'A fresh way to explore wine, food and curated collections.' / button 'Explore collections'; asymmetric, next to the persistent sidebar"
+    },
+    {
+     "tag": "ui-category-tiles",
+     "id": "cards",
+     "goal": "'Discover our collections'; repeatable cards with a photograph, title and an Explore link: Cellar selection, Artisan cheese & deli, Gourmet gift crate, Visit the boutique"
+    },
+    {
+     "tag": "ui-split",
+     "id": "selected",
+     "goal": "Thoughtfully selected: text with a photograph of the shop and the button 'Meet the shop'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}
