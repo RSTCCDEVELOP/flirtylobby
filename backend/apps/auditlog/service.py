@@ -23,6 +23,7 @@ logger = logging.getLogger(__name__)
 
 # event -> (label, category). A new event can be written without being listed here; it then shows its own name.
 EVENTS = {
+    "designer.approve": ("Designer: model goedgekeurd", "Designer"), "designer.reject": ("Designer: concept afgewezen", "Designer"), "designer.rollback": ("Designer: versie teruggezet", "Designer"), "designer.limit": ("Designer: limiet van een website gewijzigd", "Designer"), "designer.job": ("Designer: analyse gestart", "Designer"),
     "auth.login": ("Ingelogd", "Inloggen"), "auth.logout": ("Uitgelogd", "Inloggen"), "auth.login_failed": ("Inloggen mislukt", "Inloggen"),
     "auth.password_changed": ("Wachtwoord gewijzigd", "Inloggen"), "auth.password_reset": ("Wachtwoord opnieuw ingesteld", "Inloggen"),
     "user.created": ("Gebruiker aangemaakt", "Gebruikers"), "user.deleted": ("Gebruiker verwijderd", "Gebruikers"), "user.changed": ("Gebruiker gewijzigd", "Gebruikers"),

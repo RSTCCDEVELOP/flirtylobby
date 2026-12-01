@@ -28,6 +28,37 @@ def link():
     return obj if obj and obj.config.get("api_key") else None
 
 
+import threading as _threading
+from contextlib import contextmanager
+
+_designer = _threading.local()
+
+
+@contextmanager
+def designer(purpose="design"):
+    """Everything that the designer asks Claude inside this block goes to the designer service on the easy2edit server when this website uses it (plugin designer-service, a client): the AI key stays on
+    the server, the website only sends the request. Without that plugin (or on the server itself) it runs here as before."""
+    old = getattr(_designer, "purpose", "")
+    _designer.purpose = purpose
+    try:
+        yield
+    finally:
+        _designer.purpose = old
+
+
+def remote():
+    """The designer service of a client website (an object with ask(system, prompt, ...)) when it must be used for this call, else None."""
+    if not getattr(_designer, "purpose", ""):
+        return None
+    try:
+        from apps.plugins import facade
+
+        p = facade.provider("designer_service")
+        return p if p is not None and p.use_remote() else None
+    except Exception:  # noqa: BLE001 - never break the AI call
+        return None
+
+
 def available():
     """True when Claude is linked and switched on."""
     return link() is not None
@@ -42,6 +73,9 @@ def body_model(body):
 
 def claude(system, prompt, max_tokens=2500, timeout=90, web=False, images=None):
     """The text Claude answers. images = [(media_type, base64 data)] are sent along with the prompt. Raises ValueError with a readable message."""
+    rem = remote()
+    if rem:
+        return rem.ask(system, prompt, max_tokens=max_tokens, timeout=timeout, images=images, purpose=_designer.purpose)
     obj = link()
     if not obj:
         raise ValueError("Koppel Claude eerst bij Admin → API keys (Anthropic) en zet de koppeling aan.")
@@ -84,6 +118,9 @@ def claude_stream(system, prompt, max_tokens=4000, timeout=300, web=False, on_ev
     """Like claude(), but streamed so the caller can show what happens: on_event(kind, text) with kind "search" (a web search: the query), "found" (results came in) and "write" (the answer is being written).
     Returns the text. Raises ValueError with a readable message.
     cancel: a function that is called for every piece that comes in; when it raises (a ValueError), the answer is stopped at once: the connection is closed, so nothing more is written (and paid)."""
+    rem = remote()
+    if rem:
+        return rem.ask(system, prompt, max_tokens=max_tokens, timeout=timeout, images=images, purpose=_designer.purpose, cancel=cancel, on_event=on_event)
     obj = link()
     if not obj:
         raise ValueError("Koppel Claude eerst bij Admin → API keys (Anthropic) en zet de koppeling aan.")

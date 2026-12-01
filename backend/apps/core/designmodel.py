@@ -154,8 +154,12 @@ from pathlib import Path  # noqa: E402
 LIB_DIR = Path(__file__).parent / "design_models"
 
 
-def library():
-    """[{key, name, description, tags, match, source}] of every design model of the library (sorted by name)."""
+EXTRA_SOURCES = {}   # name -> function() -> [model dict]: models that are not in the files (the designer service: approved and synchronised models). An extra model with the key of a file model replaces it.
+_PREVIEW = {}        # key -> model: a model that is checked before it is approved (see preview())
+
+
+def file_models():
+    """The design models in the files of the library (apps/core/design_models), sorted by file name."""
     import json
 
     out = []
@@ -165,20 +169,52 @@ def library():
         except ValueError:
             continue
         if m.get("model") == MODEL and m.get("key"):
-            out.append({"key": m["key"], "name": m.get("name") or m["key"], "description": m.get("description", ""), "tags": m.get("tags") or [], "match": m.get("match") or [], "source": m.get("source", "")})
+            out.append(m)
+    return out
+
+
+def all_models():
+    """Every model of the library: the files, with the extra sources on top (same key = the extra model wins)."""
+    by = {m["key"]: m for m in file_models()}
+    for name, fn in list(EXTRA_SOURCES.items()):
+        try:
+            for m in fn() or []:
+                if isinstance(m, dict) and m.get("model") == MODEL and m.get("key"):
+                    by[m["key"]] = m
+        except Exception:  # noqa: BLE001 - a source that fails never breaks the library
+            continue
+    return list(by.values())
+
+
+class preview:
+    """with preview(model): the model can be found with get() and is used by the creator code (a draft that is checked before it is approved)."""
+
+    def __init__(self, model):
+        self.model = model
+
+    def __enter__(self):
+        _PREVIEW[self.model["key"]] = self.model
+        return self.model
+
+    def __exit__(self, *a):
+        _PREVIEW.pop(self.model["key"], None)
+
+
+def library():
+    """[{key, name, description, tags, match, source}] of every design model of the library (sorted by name)."""
+    out = []
+    for m in all_models():
+        out.append({"key": m["key"], "name": m.get("name") or m["key"], "description": m.get("description", ""), "tags": m.get("tags") or [], "match": m.get("match") or [], "source": m.get("source", "")})
     return sorted(out, key=lambda x: x["name"].lower())
 
 
 def get(key):
     """The design model with this key, or None."""
-    import json
-
-    for f in LIB_DIR.glob("*.json"):
-        try:
-            m = json.loads(f.read_text())
-        except ValueError:
-            continue
-        if m.get("model") == MODEL and m.get("key") == str(key or ""):
+    key = str(key or "")
+    if key in _PREVIEW:
+        return _PREVIEW[key]
+    for m in all_models():
+        if m["key"] == key:
             return m
     return None
 
@@ -398,7 +434,7 @@ def knowledge():
     except Exception:  # noqa: BLE001
         wids = []
     layout = sorted(k for k in theme.FIELDS if k in LAYOUT_THEME_KEYS)
-    return {"components": comps, "plugins": plugins, "modules": mods, "widgets": wids, "layout_theme_keys": layout, "column_ratios": list(COLS), "menu_icons": list(MENU_ICONS), "models": [m["key"] for m in library()]}
+    return {"components": comps, "plugins": plugins, "modules": mods, "widgets": wids, "layout_theme_keys": layout, "column_ratios": list(COLS), "menu_icons": list(MENU_ICONS), "models": [m["key"] for m in file_models()]}
 
 
 def sync():

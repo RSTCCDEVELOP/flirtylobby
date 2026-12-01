@@ -72,7 +72,7 @@ def _rights(v):
     return {"models": models} if models else {}
 
 
-PROVIDES = ("catalog", "parts", "newsletter", "orders", "payments", "finance", "community", "subscriptions", "profilethemes", "demo", "stats", "age-gates", "statistics", "siteimport", "faq", "seo", "design_import")  # what a plugin may offer the system: catalog = the products that subscriptions can grant and the stock the dashboard shows; parts = blocks for pages that change while the plugin runs (the events of the agenda); demo = example data for "Demo-gegevens" (counts, create, remove); design_import = makes projects of the example cards of an imported design (create(cards))
+PROVIDES = ("catalog", "parts", "newsletter", "orders", "payments", "finance", "community", "subscriptions", "profilethemes", "demo", "stats", "age-gates", "statistics", "siteimport", "faq", "seo", "design_import", "designer_service")  # what a plugin may offer the system: catalog = the products that subscriptions can grant and the stock the dashboard shows; parts = blocks for pages that change while the plugin runs (the events of the agenda); demo = example data for "Demo-gegevens" (counts, create, remove); design_import = makes projects of the example cards of an imported design (create(cards))
 
 
 def _public_pages(v):

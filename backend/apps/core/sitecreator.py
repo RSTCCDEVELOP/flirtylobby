@@ -1580,7 +1580,7 @@ def _ask(system, prompt, max_tokens=24000, pk=None, images=None):
         raise Stopped("Gestopt.")
     from apps.integrations import aiusage
 
-    with aiusage.for_ref(_ref_of(pk) if pk else ""):  # the costs of this design are counted
+    with aiusage.for_ref(_ref_of(pk) if pk else ""), ai.designer("plan"):  # the costs of this design are counted; a website with the designer service asks the server
         return ai.claude_stream(system, prompt, max_tokens=max_tokens, timeout=600, cancel=cancel if pk else None, images=images)
 
 

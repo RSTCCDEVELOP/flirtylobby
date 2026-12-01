@@ -219,6 +219,32 @@ def install_from_library(name):
         return False
 
 
+AUTO_AFTER_LICENCE = ("designer-service",)  # plugins that are installed and switched on by themselves once the website has a licence (the owner can switch them off afterwards; that choice stays)
+
+
+def auto_start():
+    """Install and switch on the plugins of AUTO_AFTER_LICENCE that this website never had (no row = never chosen). Cheap when nothing is to do; never raises. -> the names that were started."""
+    done = []
+    try:
+        from apps.core import system as core_system
+
+        if not core_system.license_info().get("has"):
+            return done
+        from . import switch
+
+        for name in AUTO_AFTER_LICENCE:
+            if Plugin.objects.filter(name=name).exists():
+                continue
+            if install_from_library(name):
+                p = Plugin.objects.filter(name=name).first()
+                if p and not p.enabled:
+                    switch.set_enabled(p, True)
+                    done.append(name)
+    except Exception:  # noqa: BLE001 - a start after the licence never breaks anything
+        logging.getLogger(__name__).warning("auto start of plugins failed", exc_info=True)
+    return done
+
+
 def repair_chain(p, seen=None):
     """Before a plugin is switched on: its folder, and the folders of the plugins it needs, are put back from the library when they are missing, half there or not signed right (a plugin that was removed by mistake or by a failed installation)."""
     seen = seen if seen is not None else set()
