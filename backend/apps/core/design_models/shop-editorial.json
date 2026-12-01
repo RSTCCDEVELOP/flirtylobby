@@ -23,6 +23,9 @@
    "nl"
   ]
  },
+ "max_width": 1100,
+ "layout_type": "boxed",
+ "container": {"radius": 16, "shadow": "soft", "padding": 0, "margin": 24},
  "theme": {
   "topbar": "show",
   "topbar_icon_1": "check",

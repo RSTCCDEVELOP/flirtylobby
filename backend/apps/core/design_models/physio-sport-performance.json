@@ -1,0 +1,85 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "physio-sport-performance",
+ "name": "Physiotherapy Sport & Performance",
+ "description": "Physiotherapy website, full width: text on a deep brand-colour panel on the left, photograph on the right, accent button; finder, three cards, a closing band and the footer.",
+ "tags": [
+  "physiotherapy",
+  "health",
+  "care",
+  "full-width"
+ ],
+ "match": [
+  "physiotherapy sport & performance",
+  "physio sport performance"
+ ],
+ "brief": {
+  "business": "Physiotherapy practice",
+  "audience": "visitors who want to get in touch",
+  "tone": "sport & performance",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "full",
+ "max_width": 0,
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "full",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Treatments"
+  },
+  {
+   "title": "Our approach"
+  },
+  {
+   "title": "Team"
+  },
+  {
+   "title": "Contact"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Physiotherapy website, full width: text on a deep brand-colour panel on the left, photograph on the right, accent button; finder, three cards, a closing band and the footer.",
+   "sections": [
+    {
+     "tag": "ui-hero-split-dark",
+     "id": "hero",
+     "goal": "PHYSIOTHERAPY / 'Move with confidence.' / 'Physiotherapy for active lives, with care tailored to your goals.' / button 'Request appointment'; text on a deep brand-colour panel on the left, photograph on the right, accent button"
+    },
+    {
+     "tag": "ui-booking",
+     "id": "finder",
+     "goal": "'Your first visit' with the fields Treatment / Preferred location / Date and the button 'Request appointment'"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Explore our treatments'; three repeatable cards with a photograph, title and an Explore link: Sports rehabilitation, Strength & mobility, Return to activity"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "band",
+     "goal": "Band: 'Your care journey' / 'From first assessment to return to activity.' / button 'Contact us'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

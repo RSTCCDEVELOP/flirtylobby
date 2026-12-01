@@ -1,0 +1,94 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "physio-calm-recovery",
+ "name": "Physiotherapy Calm & Recovery",
+ "description": "Physiotherapy website, boxed 1100 px on a photographic page background: text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column; finder, three cards, a closing band and the footer.",
+ "tags": [
+  "physiotherapy",
+  "health",
+  "care",
+  "boxed"
+ ],
+ "match": [
+  "physiotherapy calm & recovery",
+  "physio calm recovery"
+ ],
+ "brief": {
+  "business": "Physiotherapy practice",
+  "audience": "visitors who want to get in touch",
+  "tone": "calm & recovery",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "boxed",
+ "max_width": 1100,
+ "container": {
+  "radius": 0,
+  "shadow": "strong",
+  "padding": 0,
+  "margin": 0
+ },
+ "page_photo": {
+  "overlay": 0.55
+ },
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "content",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Treatments"
+  },
+  {
+   "title": "Our approach"
+  },
+  {
+   "title": "Team"
+  },
+  {
+   "title": "Contact"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Physiotherapy website, boxed 1100 px on a photographic page background: text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column; finder, three cards, a closing band and the footer.",
+   "sections": [
+    {
+     "tag": "ui-hero-split",
+     "id": "hero",
+     "goal": "PHYSIOTHERAPY / 'Find your way back to movement.' / 'Personalised support for everyday movement, at your pace.' / button 'Request appointment'; text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column"
+    },
+    {
+     "tag": "ui-booking",
+     "id": "finder",
+     "goal": "'Your first visit' with the fields Treatment / Preferred location / Date and the button 'Request appointment'"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Explore our treatments'; three repeatable cards with a photograph, title and an Explore link: Everyday movement, Mobility & flexibility, Rehabilitation"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "band",
+     "goal": "Band: 'Your care journey' / 'From first assessment to return to activity.' / button 'Contact us'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

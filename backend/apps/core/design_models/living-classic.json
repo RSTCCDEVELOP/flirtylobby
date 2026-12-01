@@ -22,6 +22,7 @@
    "nl"
   ]
  },
+ "max_width": 0,
  "theme": {
   "topbar": "show",
   "topbar_items": "5",

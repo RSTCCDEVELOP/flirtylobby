@@ -1,0 +1,100 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "construction-minimal-editorial",
+ "name": "Construction Minimal Editorial",
+ "description": "Construction website, 1440 px with a vertical sidebar: asymmetric hero next to a persistent dark sidebar, staggered portfolio and a contact panel; value strip, services, projects, process and quote.",
+ "tags": [
+  "construction",
+  "building",
+  "sidebar"
+ ],
+ "match": [
+  "construction minimal editorial",
+  "construction minimal editorial"
+ ],
+ "brief": {
+  "business": "Construction company",
+  "audience": "private and business clients",
+  "tone": "minimal editorial",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "custom",
+ "max_width": 1440,
+ "custom": "sidebar",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_side": "left",
+  "header_side_unit": "pct",
+  "header_side_pct": 0,
+  "header_side_anchor": "browser",
+  "header_side_v": "top",
+  "header_side_div": "no",
+  "menu_numbers": "no",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Services"
+  },
+  {
+   "title": "Projects"
+  },
+  {
+   "title": "Our approach"
+  },
+  {
+   "title": "About"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Construction website, 1440 px with a vertical sidebar: asymmetric hero next to a persistent dark sidebar, staggered portfolio and a contact panel; value strip, services, projects, process and quote.",
+   "sections": [
+    {
+     "tag": "ui-hero-split",
+     "id": "hero",
+     "goal": "CONSTRUCTION / 'Thoughtfully built.' / 'Architecture, craftsmanship and construction in balance.' / button 'Start a conversation'; asymmetric hero next to a persistent dark sidebar, staggered portfolio and a contact panel"
+    },
+    {
+     "tag": "ui-usp-bar",
+     "id": "value",
+     "goal": "Value strip: Plan with care | Build with skill | Hand over with confidence"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "services",
+     "goal": "'Our expertise'; three repeatable service cards with a photograph, title and link: Residential builds, Workplace interiors, Sustainable renovation"
+    },
+    {
+     "tag": "ui-gallery",
+     "id": "projects",
+     "goal": "Project gallery with detail links and optional filters (repeatable collection: title, summary, category, images, location)"
+    },
+    {
+     "tag": "ui-process-strip",
+     "id": "process",
+     "goal": "From concept to completion: 01 Consult | 02 Plan | 03 Build | 04 Handover; with the quote button"
+    },
+    {
+     "tag": "ui-contact",
+     "id": "quote",
+     "goal": "Quote: contact form with name, email, project type and message"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, services, projects, contact, privacy and social links"
+    }
+   ]
+  }
+ ]
+}

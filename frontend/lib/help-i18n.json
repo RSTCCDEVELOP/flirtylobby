@@ -989,24 +989,6 @@
   "uk": "Налаштування: налаштування блоку або елемента, на який ви натиснули.",
   "zh": "设置：你所点击的区块或部分的设置。"
  },
- "st-global": {
-  "nl": "Global: de instellingen van de hele website, zoals de muiseffecten.",
-  "en": "Global: the settings of the whole website, such as the mouse effects.",
-  "ar": "عام: إعدادات الموقع بالكامل، مثل تأثيرات الفأرة.",
-  "de": "Global: die Einstellungen der gesamten Website, zum Beispiel die Mauseffekte.",
-  "es": "Global: los ajustes de todo el sitio web, como los efectos del ratón.",
-  "fr": "Global : les paramètres de l'ensemble du site, comme les effets de souris.",
-  "hi": "ग्लोबल: पूरी वेबसाइट की सेटिंग्स, जैसे माउस इफ़ेक्ट।",
-  "id": "Global: pengaturan untuk seluruh situs web, seperti efek mouse.",
-  "it": "Globale: le impostazioni dell'intero sito web, come gli effetti del mouse.",
-  "ja": "グローバル：マウスエフェクトなど、ウェブサイト全体の設定です。",
-  "pl": "Globalne: ustawienia całej witryny, takie jak efekty myszy.",
-  "pt": "Global: as definições de todo o website, como os efeitos do rato.",
-  "ru": "Глобальные: настройки всего сайта, например эффекты мыши.",
-  "tr": "Genel: tüm web sitesinin ayarları, örneğin fare efektleri.",
-  "uk": "Глобальні: налаштування всього сайту, наприклад ефекти миші.",
-  "zh": "全局：整个网站的设置，例如鼠标效果。"
- },
  "st-ai": {
   "nl": "AI gebruiken: laat de AI deze pagina verbeteren.",
   "en": "Use AI: let the AI improve this page.",
@@ -1042,5 +1024,41 @@
   "tr": "Simge: yan menüde bu menü öğesinin adının önünde görünecek bir simge seçin.",
   "uk": "Іконка: оберіть іконку, яка стоятиме перед назвою цього пункту в бічному меню.",
   "zh": "图标：选择一个图标，显示在侧边菜单中此菜单项名称的前面。"
+ },
+ "st-global": {
+  "nl": "Global: de instellingen van de hele website: de achtergrond van de pagina en de container (boxed, verloop, afbeelding, ronde hoeken, schaduw) en de muiseffecten.",
+  "tr": "Genel: tüm web sitesinin ayarları: sayfanın ve kapsayıcının arka planı (kutulu, geçiş, görsel, yuvarlak köşeler, gölge) ve fare efektleri.",
+  "pl": "Globalne: ustawienia całej witryny: tło strony i kontenera (boxed, gradient, obraz, zaokrąglone rogi, cień) oraz efekty myszy.",
+  "uk": "Загальні: налаштування всього сайту: фон сторінки та контейнера (у рамці, градієнт, зображення, заокруглені кути, тінь) і ефекти миші.",
+  "id": "Global: pengaturan untuk seluruh situs web: latar belakang halaman dan kontainer (boxed, gradien, gambar, sudut membulat, bayangan) serta efek kursor mouse.",
+  "en": "Global: the settings for the entire website: the background of the page and the container (boxed, gradient, image, rounded corners, shadow) and the mouse effects.",
+  "zh": "全局:整个网站的设置,包括页面和容器的背景(盒装、渐变、图片、圆角、阴影)以及鼠标效果。",
+  "ar": "عام: إعدادات الموقع بأكمله: خلفية الصفحة والحاوية (صندوق، تدرج، صورة، زوايا مستديرة، ظل) وتأثيرات الماوس.",
+  "pt": "Global: as configurações de todo o site: o fundo da página e do contêiner (caixa, gradiente, imagem, cantos arredondados, sombra) e os efeitos do mouse.",
+  "es": "Global: la configuración de todo el sitio web: el fondo de la página y del contenedor (en caja, degradado, imagen, esquinas redondeadas, sombra) y los efectos del ratón.",
+  "de": "Global: die Einstellungen der gesamten Website: der Hintergrund der Seite und des Containers (boxed, Verlauf, Bild, abgerundete Ecken, Schatten) sowie die Mauseffekte.",
+  "fr": "Global : les paramètres de l'ensemble du site : l'arrière-plan de la page et du conteneur (boxed, dégradé, image, coins arrondis, ombre) et les effets de la souris.",
+  "it": "Globale: le impostazioni dell'intero sito web: lo sfondo della pagina e del contenitore (boxed, sfumatura, immagine, angoli arrotondati, ombra) e gli effetti del mouse.",
+  "ru": "Глобально: настройки всего сайта: фон страницы и контейнера (boxed, градиент, изображение, скругленные углы, тень) и эффекты мыши.",
+  "ja": "グローバル:サイト全体の設定:ページとコンテナの背景(ボックス、グラデーション、画像、角丸、影)およびマウスエフェクト。",
+  "hi": "ग्लोबल: पूरी वेबसाइट की सेटिंग्स: पेज और कंटेनर की पृष्ठभूमि (बॉक्स्ड, ग्रेडिएंट, इमेज, गोल कोने, शैडो) और माउस इफेक्ट्स।"
+ },
+ "box-settings": {
+  "nl": "Pagina en container: de achtergrond om de website heen (pagina) en de kolom van een boxed website (container) staan los van elkaar. Kies een kleur, een verloop of een afbeelding; de wijziging zie je direct en blijft bewaard.",
+  "tr": "Sayfa ve kapsayıcı: web sitesinin etrafındaki arka plan (sayfa) ile kutulu bir web sitesinin sütunu (kapsayıcı) birbirinden bağımsızdır. Bir renk, geçiş veya görsel seçin; değişikliği hemen görürsün ve kaydedilir.",
+  "pl": "Strona i kontener: tło wokół witryny (strona) oraz kolumna witryny typu boxed (kontener) są od siebie niezależne. Wybierz kolor, gradient lub obraz; zmianę widzisz od razu i zostaje ona zapisana.",
+  "uk": "Сторінка та контейнер: фон навколо сайту (сторінка) та колонка сайту у рамці (контейнер) є незалежними одне від одного. Виберіть колір, градієнт або зображення; зміну видно одразу, і вона зберігається.",
+  "id": "Halaman dan kontainer: latar belakang di sekitar situs web (halaman) dan kolom situs web boxed (kontainer) terpisah satu sama lain. Pilih warna, gradien, atau gambar; perubahan langsung terlihat dan tersimpan.",
+  "en": "Page and container: the background around the website (page) and the column of a boxed website (container) are independent of each other. Choose a color, a gradient, or an image; you'll see the change immediately and it will be saved.",
+  "zh": "页面和容器:网站周围的背景(页面)与装箱网站的列(容器)是相互独立的。选择颜色、渐变或图片;更改会立即显示并自动保存。",
+  "ar": "الصفحة والحاوية: الخلفية المحيطة بالموقع (الصفحة) وعمود الموقع المحصور في صندوق (الحاوية) مستقلان عن بعضهما. اختر لونًا أو تدرجًا أو صورة؛ سترى التغيير فورًا وسيتم حفظه.",
+  "pt": "Página e contêiner: o fundo ao redor do site (página) e a coluna de um site em caixa (contêiner) são independentes um do outro. Escolha uma cor, um gradiente ou uma imagem; a alteração é vista imediatamente e é salva.",
+  "es": "Página y contenedor: el fondo alrededor del sitio web (página) y la columna de un sitio web en caja (contenedor) son independientes entre sí. Elige un color, un degradado o una imagen; verás el cambio de inmediato y se guardará.",
+  "de": "Seite und Container: der Hintergrund rund um die Website (Seite) und die Spalte einer boxed Website (Container) sind unabhängig voneinander. Wähle eine Farbe, einen Verlauf oder ein Bild; die Änderung siehst du sofort und wird gespeichert.",
+  "fr": "Page et conteneur : l'arrière-plan autour du site (page) et la colonne d'un site boxed (conteneur) sont indépendants l'un de l'autre. Choisissez une couleur, un dégradé ou une image ; le changement s'affiche immédiatement et est enregistré.",
+  "it": "Pagina e contenitore: lo sfondo intorno al sito web (pagina) e la colonna di un sito boxed (contenitore) sono indipendenti tra loro. Scegli un colore, una sfumatura o un'immagine; vedrai subito la modifica e verrà salvata.",
+  "ru": "Страница и контейнер: фон вокруг сайта (страница) и колонка сайта в формате boxed (контейнер) независимы друг от друга. Выберите цвет, градиент или изображение; изменения отобразятся сразу и будут сохранены.",
+  "ja": "ページとコンテナ:ウェブサイト周りの背景(ページ)とボックス型サイトの列(コンテナ)は互いに独立しています。色、グラデーション、画像から選択してください。変更はすぐに表示され、保存されます。",
+  "hi": "पेज और कंटेनर: वेबसाइट के चारों ओर की पृष्ठभूमि (पेज) और बॉक्स्ड वेबसाइट का कॉलम (कंटेनर) एक-दूसरे से स्वतंत्र हैं। एक रंग, ग्रेडिएंट या इमेज चुनें; बदलाव तुरंत दिखाई देगा और सेव हो जाएगा।"
  }
 }

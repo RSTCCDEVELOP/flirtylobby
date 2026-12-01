@@ -44,6 +44,7 @@ export const IconCamera = I(<><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z" /><circle 
 export const IconEdit = I(<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" />);
 export const IconCheck = I(<path d="M4.5 12.5l5 5 10-11" />);
 export const IconX = I(<path d="M6 6l12 12M18 6L6 18" />);
+export const IconCopy = I(<><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></>);
 export const IconPlus = I(<path d="M12 5v14M5 12h14" />);
 export const IconCart = I(<><path d="M3 4h2.5l2 11h10l2-8H7" /><circle cx="9" cy="19.5" r="1.2" /><circle cx="17" cy="19.5" r="1.2" /></>);
 export const IconSend = I(<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" />);

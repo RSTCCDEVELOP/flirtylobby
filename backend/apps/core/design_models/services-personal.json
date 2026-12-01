@@ -23,6 +23,7 @@
    "nl"
   ]
  },
+ "max_width": 0,
  "theme": {
   "header_layout": "classic",
   "header_style": "solid",

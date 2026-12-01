@@ -3107,7 +3107,7 @@ def sitecreator_chat(request, pk):
     return Response(sitecreator.public(job))
 
 
-@api_view(["POST", "DELETE", "PATCH"])
+@api_view(["GET", "POST", "DELETE", "PATCH"])
 @permission_classes(DESIGN_PERM)
 @parser_classes([JSONParser, MultiPartParser, FormParser])
 def sitecreator_uploads(request, pk):
@@ -3118,6 +3118,8 @@ def sitecreator_uploads(request, pk):
     if not job:
         return _gone()
     try:
+        if request.method == "GET":  # one page of a PDF in full size: ?id=<upload>&page=<n>
+            return Response(sitecreator.upload_page_image(job, str(request.query_params.get("id") or ""), request.query_params.get("page")))
         if request.method == "DELETE":
             return Response({"uploads": sitecreator.remove_upload(job, str(request.data.get("id") or ""))})
         if request.method == "PATCH":  # the page(s) of a PDF that are the design
@@ -3327,6 +3329,15 @@ def sitecreator_missing(request, pk):
     except ValueError as e:
         return _bad(str(e))
     return Response({"melding": msg, "ontwerp": sitecreator.public(job, files=True)})  # (with the files: the preview shows the change at once)
+
+
+@api_view(["GET"])
+@permission_classes([IsSuperPlus])
+def designer_llm(request):
+    """Admin -> Designer LLM (superadmin+ only): everything the designer LLM knows and offers, to read (see designmodel.overview)."""
+    from . import designmodel
+
+    return Response(designmodel.overview())
 
 
 @api_view(["GET"])

@@ -199,3 +199,21 @@ def test_unsplash_is_the_standard_photo_source_and_istock_gets_a_notice(db, monk
     sitecreator.auto_photos(job.pk, job)
     msgs = SiteDesignJob.objects.get(pk=job.pk).messages
     assert any(m.get("istock_notice") and "niet rechtenvrij" in m["text"] for m in msgs)
+
+
+def test_upload_page_image_gives_full_size_data_url(db):
+    from django.core.files.base import ContentFile
+    from django.core.files.storage import default_storage
+
+    from apps.core import sitecreator
+
+    key = default_storage.save("designs/test-pg-1.jpg", ContentFile(b"\xff\xd8\xff\xd9"))
+    job = type("J", (), {"brief": {"uploads": [{"id": "u1", "page_keys": [key]}]}})()
+    assert sitecreator.upload_page_image(job, "u1", "1")["image"].startswith("data:image/jpeg;base64,")
+    for bad in ("0", "2", "x"):
+        try:
+            sitecreator.upload_page_image(job, "u1", bad)
+            assert False
+        except ValueError:
+            pass
+    default_storage.delete(key)

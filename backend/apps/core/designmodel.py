@@ -10,6 +10,11 @@ customer's input, and so that a design that was handed over (for example a PDF) 
 
   {"model": "easy2edit-design", "version": 1, "name": "...",
    "brief":  {"business": "...", "audience": "...", "tone": "...", "languages": ["nl"], "direction": "photo|editorial|visual|classic|bold", "component_set": ""},
+   "layout_type": "full|boxed|custom"   A: full = 100% of the browser (max_width 0); B: boxed = a centred column of 1100 px with its OWN page background around it and its own container (container: radius, shadow,
+                                         border_w, padding, margin, optional bg/border_c as #rrggbb); C: custom = another structure, named in "custom": sidebar, split, asymmetric, bento, floating, overlap, dashboard, columns
+                                         (with its width 960, 1280 or 1440 in max_width). Always say the type, the width, the page background (surfaces) and the container separately.
+   "page_photo": {"overlay": 0.55}   the page background is ONE photograph behind the whole page (darkened by a layer), as a boxed design shows next to its column (use it with layout_type boxed)
+   "max_width": 0|960|1100|1280|1440   the width of the content: 0 = page-wide (bands and pictures run edge to edge, as in most PDFs), a number = a centred column; a framed design (page background around it) has a column,
    "theme":  {<the real keys of the theme, for example "header_layout": "split", "header_style": "plain", "header_side": "left", "topbar": "show", "font_heading": "Fraunces", "radius": 14>},
    "menu":   [{"title": "Home", "icon": "home", "children": [{"title": "...", "icon": ""}]}]       the menu; an icon shows in the side menu (home, hanger, layers, grid, book, heart, user, search, bag, star, tag, gift, info, mail, calendar, leaf)
    "pages":  [{"file": "index.html", "title": "...", "description": "...", "sections": [ SECTION, ... ]}]}
@@ -21,6 +26,8 @@ customer's input, and so that a design that was handed over (for example a PDF) 
 
 `check(model)` returns what is valid and what is missing (`needs`): a tag that is not in the component set, a column ratio, an option or a theme value that the system does not know. The creator
 turns the needs into component requests (Admin -> Component requests), `to_plan(model)` gives the plan in the format that the creator uses."""
+import re
+
 from . import componentpacks, theme
 
 MODEL = "easy2edit-design"
@@ -51,10 +58,27 @@ def _walk(sections, where, depth=0):
 
 def check(model, set_key=None):
     """{"ok": bool, "theme": clean values, "errors": {...}, "needs": [...], "sections": n}. ok = nothing is missing and nothing is wrong."""
-    errors, needs = {}, []
+    errors, needs, notes = {}, [], []  # notes: properties that the theme cannot store yet (reported, they do not block the design)
     if not isinstance(model, dict) or model.get("model") != MODEL:
         return {"ok": False, "theme": {}, "errors": {"model": f'Not a design model (model must be "{MODEL}").'}, "needs": [], "sections": 0}
     tags = {c["easy2edit_tag"] for c in componentpacks.get(set_key or None)["components"]}
+    if "max_width" in model and content_width(model) is None:
+        errors["max_width"] = "Use 0 (page-wide), 960, 1100, 1280 or 1440."
+    if model.get("page_photo") is not None and not isinstance(model["page_photo"], dict):
+        errors["page_photo"] = 'Use {"overlay": 0-0.9}.'
+    if "layout_type" in model and model["layout_type"] not in LAYOUT_TYPES:
+        errors["layout_type"] = "Use one of: " + ", ".join(LAYOUT_TYPES)
+    if model.get("custom") is not None and model["custom"] not in CUSTOM_KINDS:
+        errors["custom"] = "Use one of: " + ", ".join(CUSTOM_KINDS)
+    if layout_type(model) == "custom" and not model.get("custom"):
+        needs.append(_need("layout", "design", "custom layout without a name", "say which structure: " + ", ".join(CUSTOM_KINDS)))
+    if isinstance(model.get("container"), dict):
+        for k, v in model["container"].items():
+            if k not in CONTAINER_KEYS or (k not in container(model) and v is not None):
+                errors[f"container.{k}"] = "Unknown or invalid container setting (valid: " + ", ".join(CONTAINER_KEYS) + ")."
+        for k in container(model):
+            if k not in CONTAINER_LIVE:
+                notes.append(f"container {k}: shows in the creator design only (the theme of easy2edit does not store it yet)")
     sf = (model.get("surfaces") or {}).get("page")
     if sf is not None and sf not in SURFACE_ROLES:
         errors["surfaces.page"] = "Unknown role: " + ", ".join(SURFACE_ROLES)
@@ -97,7 +121,7 @@ def check(model, set_key=None):
                     needs.append(_need("option", here, opt, f"setting {opt!r} of {s.get('tag') or s.get('sysobject') or 'the section'} does not exist"))
                 elif opt in OPTION_VALUES and val not in OPTION_VALUES[opt]:
                     needs.append(_need("option", here, f"{opt}={val}", f"{opt} knows: " + ", ".join(OPTION_VALUES[opt])))
-    return {"ok": not errors and not needs, "theme": clean, "errors": errors, "needs": needs, "sections": count}
+    return {"ok": not errors and not needs, "theme": clean, "errors": errors, "needs": needs, "notes": notes, "sections": count}
 
 
 def to_plan(model):
@@ -190,6 +214,59 @@ def surfaces(model):
     return r if r in SURFACE_ROLES else "neutral-tint"
 
 
+LAYOUT_TYPES = ("full", "boxed", "custom")  # A: 100% of the browser; B: a centred column (1100 px) with its own page background around it; C: another structure (sidebar, split, bento ...)
+CONTAINER_KEYS = {"bg": "hex", "border_w": (0, 12), "border_c": "hex", "radius": (0, 60), "shadow": ("none", "soft", "strong"), "padding": (0, 120), "margin": (0, 120)}
+# What the theme of easy2edit can store of a container today: nothing of these is lost in the creator (the static design), but a property that is not in this list is NOT carried to the live website.
+CONTAINER_LIVE = ("bg", "border_w", "border_c", "radius", "shadow", "padding", "margin")  # all of them are theme settings now (Pagina en container): they also hold on the live website
+CUSTOM_KINDS = ("sidebar", "split", "asymmetric", "bento", "floating", "overlap", "dashboard", "columns")
+
+
+def layout_type(model):
+    """full / boxed / custom: what the design says (`layout_type`), else derived from its width (0 = full, 1100 = boxed, another width or a side menu = custom)."""
+    t = (model or {}).get("layout_type")
+    if t in LAYOUT_TYPES:
+        return t
+    w = content_width(model)
+    if w == 0:
+        return "full"
+    if w == 1100 or w is None:
+        return "boxed"
+    return "custom"
+
+
+def container(model):
+    """The settings of the content container of a boxed or custom design: {bg, border_w, border_c, radius, shadow, padding, margin} (only the valid ones)."""
+    c = (model or {}).get("container")
+    out = {}
+    for k, rule in CONTAINER_KEYS.items():
+        v = c.get(k) if isinstance(c, dict) else None
+        if rule == "hex" and isinstance(v, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", v):
+            out[k] = v.lower()
+        elif isinstance(rule, tuple) and rule and isinstance(rule[0], int) and isinstance(v, int) and not isinstance(v, bool) and rule[0] <= v <= rule[1]:
+            out[k] = v
+        elif isinstance(rule, tuple) and rule and isinstance(rule[0], str) and v in rule:
+            out[k] = v
+    return out
+
+
+def content_width(model):
+    """The width of the content that the design shows, in px: 0 = the whole width of the page (a design whose bands and pictures run edge to edge), 960/1100/1280/1440 = a column; None = the design does not say
+    (the choice of the customer or 1100). A design from a PDF that is page-wide says 0: the creator must not fix it to a column."""
+    w = (model or {}).get("max_width")
+    return w if w in (0, 960, 1100, 1280, 1440) and not isinstance(w, bool) else None
+
+
+def page_photo(model):
+    """{"overlay": 0-0.9} when the page background of the design is ONE photograph behind the whole page (darkened by a layer), as a boxed design shows next to its column; else {}."""
+    pp = (model or {}).get("page_photo")
+    if isinstance(pp, dict):
+        try:
+            return {"overlay": min(max(float(pp.get("overlay", 0.5)), 0), 0.9)}
+        except (TypeError, ValueError):
+            return {"overlay": 0.5}
+    return {}
+
+
 def page_background(model):
     """{"layout": "sides"|"grid", "places": 2|4|6|8} when the design has pictures or videos IN the page background (behind the content, left and right of it), else {}."""
     pb = (model or {}).get("page_background")
@@ -227,7 +304,8 @@ def layout_library_text(limit=60):
         full = get(m["key"])
         th = layout_theme(full)
         head = ", ".join(f"{k}={th[k]}" for k in ("header_layout", "header_side", "topbar", "topbar_items", "menu_numbers") if k in th)
-        head += f"; page background: {surfaces(full)}" + (f", pictures {page_background(full)['layout']} in the page background" if page_background(full) else "")
+        head += f"; layout: {layout_type(full)}" + (f" {full.get('custom')}" if full.get("custom") else "") + (", page-wide" if content_width(full) == 0 else f", content {content_width(full) or 1100}px") + (f", container {container(full)}" if container(full) else "")
+        head += f"; page background: {surfaces(full)}" + (f", pictures {page_background(full)['layout']} in the page background" if page_background(full) else "") + (", one darkened photo as the page background" if page_photo(full) else "")
         lines.append(f"- {m['name']} ({', '.join(m['tags'])}): {m['description'][:140]} Header/menu: {head or 'standard'}. Start page: " + " -> ".join(one(s) for s in home_sections(full)))
     return "\n".join(lines)
 
@@ -364,3 +442,33 @@ def knowledge_text(limit_plugins=40, limit_modules=60):
     if mods:
         lines.append("MODULES THAT EXIST (on or off): " + "; ".join(f"{m['key']} ({str(m.get('label') or '')[:40]})" for m in mods[:limit_modules]))
     return "\n".join(lines)
+
+
+
+def overview():
+    """Everything the designer LLM knows and offers, to READ (Admin -> Designer LLM, superadmin+ only): the library with the layout, width, container, backgrounds, header and the sections of every design (and what is missing),
+    the options and their allowed values, the components, the questions that the designer asks, and the texts that the designer is given. Read-only."""
+    from . import materialread, sitecreator
+
+    th = {f["key"]: f for g in theme.SCHEMA for f in g["fields"]}
+    models = []
+    for m in library():
+        full = get(m["key"])
+        res = check(full)
+        models.append({**m, "layout_type": layout_type(full), "custom": full.get("custom") or "", "max_width": content_width(full), "container": container(full), "surfaces": surfaces(full),
+                       "page_background": page_background(full), "theme": layout_theme(full), "menu": [x.get("title") for x in full.get("menu") or [] if isinstance(x, dict)],
+                       "pages": [{"file": p.get("file"), "title": p.get("title"), "sections": [(x.get("tag") or x.get("sysobject") or "band " + str(x.get("cols") or "")) for x in p.get("sections") or [] if isinstance(x, dict)]} for p in full.get("pages") or []],
+                       "ok": res["ok"], "needs": [f"{n['kind']}: {n['what']} ({n['where']})" for n in res["needs"]], "notes": res.get("notes") or [], "errors": res["errors"], "questions": ask_text(full)})
+    comps = [{"tag": c["easy2edit_tag"], "name": str(c.get("name") or ""), "category": str(c.get("category") or c.get("group") or ""), "description": str(c.get("description") or "")[:200]}
+             for c in componentpacks.get(None)["components"] if c.get("easy2edit_tag")]
+    used = {t for m in models for p in m["pages"] for t in [x for x in p["sections"]]}
+    options = {"layout_types": list(LAYOUT_TYPES), "custom_kinds": list(CUSTOM_KINDS), "max_widths": [0, 960, 1100, 1280, 1440], "surfaces": list(SURFACE_ROLES), "page_background_layouts": list(PAGE_BG_LAYOUTS),
+               "column_ratios": list(COLS), "menu_icons": list(MENU_ICONS), "container": {k: (list(v) if isinstance(v, tuple) else v) for k, v in CONTAINER_KEYS.items()},
+               "theme": [{"key": k, "label": th[k]["label"], "type": th[k]["type"], "default": th[k].get("default"), "choices": [c["value"] for c in th[k].get("choices") or []]} for k in LAYOUT_THEME_KEYS if k in th]}
+    try:
+        ask = {k: v for k, v in COMPONENT_ASK.items()}
+    except Exception:  # noqa: BLE001
+        ask = {}
+    return {"models": models, "components": [{**c, "in_design": c["tag"] in used} for c in comps], "options": options, "ask": ask, "knowledge": knowledge(),
+            "texts": {"schema": schema_text(), "library": layout_library_text(), "knowledge": knowledge_text(), "material_rule": materialread.MATERIAL_RULE},
+            "counts": {"models": len(models), "components": len(comps), "buildable": sum(1 for m in models if m["ok"])}}

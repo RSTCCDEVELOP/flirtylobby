@@ -1,0 +1,93 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "restaurant-fine-dining",
+ "name": "Restaurant Fine Dining",
+ "description": "Restaurant website, boxed 1100 px on a photographic page background: text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column; finder, three cards, a closing band and the footer.",
+ "tags": [
+  "restaurant",
+  "hospitality",
+  "boxed"
+ ],
+ "match": [
+  "restaurant fine dining",
+  "restaurant fine dining"
+ ],
+ "brief": {
+  "business": "Restaurant and brasserie",
+  "audience": "visitors who want to get in touch",
+  "tone": "fine dining",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "boxed",
+ "max_width": 1100,
+ "container": {
+  "radius": 0,
+  "shadow": "strong",
+  "padding": 0,
+  "margin": 0
+ },
+ "page_photo": {
+  "overlay": 0.55
+ },
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "content",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Menu"
+  },
+  {
+   "title": "Locations"
+  },
+  {
+   "title": "Groups"
+  },
+  {
+   "title": "About"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Restaurant website, boxed 1100 px on a photographic page background: text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column; finder, three cards, a closing band and the footer.",
+   "sections": [
+    {
+     "tag": "ui-hero-split",
+     "id": "hero",
+     "goal": "RESTAURANT / 'An evening to remember.' / 'Thoughtful flavours, seasonal ingredients and an intimate setting.' / button 'Request a table'; text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column"
+    },
+    {
+     "tag": "ui-booking",
+     "id": "finder",
+     "goal": "'Plan your visit' with the fields Location / Date / Guests / Time and the button 'Request a table'"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Explore our menu'; three repeatable cards with a photograph, title and an Explore link: Tasting menu, Seasonal dishes, Wine pairing"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "band",
+     "goal": "Band: 'Our locations' / 'Explore menus, opening hours and group dining.' / button 'Contact us'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

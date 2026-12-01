@@ -21,6 +21,7 @@
    "nl"
   ]
  },
+ "max_width": 0,
  "theme": {
   "header_layout": "split",
   "header_style": "solid",

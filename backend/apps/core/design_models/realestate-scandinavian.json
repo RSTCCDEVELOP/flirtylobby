@@ -1,0 +1,87 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "realestate-scandinavian",
+ "name": "Real Estate Scandinavian",
+ "description": "Real Estate website, full width: text on a deep brand-colour panel on the left, photograph on the right, accent button; finder, three cards, a closing band and the footer.",
+ "tags": [
+  "real-estate",
+  "property",
+  "full-width"
+ ],
+ "match": [
+  "real estate scandinavian",
+  "realestate scandinavian"
+ ],
+ "brief": {
+  "business": "Real estate agency",
+  "audience": "visitors who want to get in touch",
+  "tone": "scandinavian",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "full",
+ "max_width": 0,
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "full",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Properties"
+  },
+  {
+   "title": "Buying"
+  },
+  {
+   "title": "Selling"
+  },
+  {
+   "title": "Valuation"
+  },
+  {
+   "title": "About"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Real Estate website, full width: text on a deep brand-colour panel on the left, photograph on the right, accent button; finder, three cards, a closing band and the footer.",
+   "sections": [
+    {
+     "tag": "ui-hero-split-dark",
+     "id": "hero",
+     "goal": "REAL ESTATE / 'Space for a new beginning.' / 'Find a home that fits your life. Local guidance from first viewing to moving day.' / button 'Request a valuation'; text on a deep brand-colour panel on the left, photograph on the right, accent button"
+    },
+    {
+     "tag": "ui-search-bar",
+     "id": "finder",
+     "goal": "'Property finder' with the fields Location / Property type / Price range and the button 'Search properties'"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Explore our properties'; three repeatable cards with a photograph, title and an Explore link: Detached villa, City townhouse, Modern apartment"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "band",
+     "goal": "Band: 'Buying & selling' / 'Explore listings and request a valuation.' / button 'Contact us'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

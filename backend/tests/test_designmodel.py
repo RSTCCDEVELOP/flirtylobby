@@ -319,3 +319,108 @@ def test_importer_takes_side_pictures_as_page_background(db):
         MediaItem.objects.create(key=r, name=r, kind="image", mime="image/jpeg", size=1, storage="local")
     bg = importer.sides_background(rels)
     assert bg["layout"] == "sides" and bg["cells"] == 4 and len(bg["items"]) == 4
+
+
+def test_page_wide_design_sets_the_content_width_to_the_whole_page():
+    from apps.core import designmodel, sitecreator
+
+    assert designmodel.content_width(designmodel.get("shop-classic")) == 0
+    assert sitecreator.max_width_of({"design_model": "shop-classic", "max_width": 1100}) == 0  # the design is page-wide: not fixed to 1100
+    assert sitecreator.max_width_of({"design_model": "shop-classic", "max_width": 960, "locked": ["max_width"]}) == 960  # the customer's own width stays
+    assert sitecreator.max_width_of({"design_model": "shop-editorial", "max_width": 1280}) == 1100  # a boxed design has its own column
+    assert "max_width" in designmodel.check({**designmodel.get("shop-classic"), "max_width": 777})["errors"]
+
+
+def test_photo_as_page_background():
+    from apps.core import sitecreator
+
+    b = {"photos": [{"id": 7, "file": "wall.jpg"}], "page_photo": 7}
+    assert "url(img/wall.jpg)" in sitecreator.layout_css(b) and "url(img/" not in sitecreator.layout_css({"photos": b["photos"]})
+
+
+def test_three_layout_types_container_and_notes():
+    from apps.core import designmodel as dm, sitecreator
+
+    types = {m["key"]: dm.layout_type(dm.get(m["key"])) for m in dm.library()}
+    assert {"full", "boxed", "custom"} <= set(types.values())  # A full width, B boxed 1100, C custom
+    assert dm.layout_type(dm.get("shop-sidebar")) == "custom" and dm.get("shop-sidebar")["custom"] == "sidebar"
+    box = dm.get("shop-editorial")
+    assert dm.content_width(box) == 1100 and dm.container(box)["shadow"] == "soft"
+    res = dm.check(box)
+    assert res["ok"] and res["notes"] == []  # the container settings are theme settings now: nothing is left unsupported
+    v = sitecreator.theme_values({"design_model": "shop-editorial"})
+    assert v["layout_box"] == "boxed" and v["box_shadow"] == "soft" and v["box_radius"] == 16 and v["content_w"] == 1100  # the model reaches the theme (and so the live website)
+    assert sitecreator.theme_values({"design_model": "shop-classic"})["layout_box"] == "full"
+    assert "box-shadow: 0 8px 30px" in sitecreator.layout_css({"design_model": "shop-editorial"})
+    assert "layout_type" in dm.check({**box, "layout_type": "wide"})["errors"] and "container.radius" in dm.check({**box, "container": {"radius": 999}})["errors"]
+
+
+def test_designer_llm_overview_is_for_superplus_only(client, django_user_model):
+    from rest_framework.test import APIClient
+
+    plain = django_user_model.objects.create_user(username="plainadmin", email="p@x.nl", password="pw-12345-Zz", is_staff=True)
+    c = APIClient()
+    c.force_authenticate(plain)
+    assert c.get("/api/designer-llm/").status_code == 403  # a superadmin without the plus
+    plus = django_user_model.objects.create_user(username="plus1", email="plus@x.nl", password="pw-12345-Zz", is_staff=True, is_superuser=True, is_superadmin_plus=True)
+    c.force_authenticate(plus)
+    r = c.get("/api/designer-llm/")
+    assert r.status_code == 200 and r.json()["counts"]["models"] >= 29 and "texts" in r.json() and r.json()["options"]["layout_types"] == ["full", "boxed", "custom"]
+
+
+def test_design_llm_check_report_every_model_makes_pages_with_right_layout_values(tmp_path):
+    from django.core.management import call_command
+
+    out = tmp_path / "report.md"
+    call_command("design_llm_check", report=str(out))
+    text = out.read_text()
+    assert "ATTENTION" not in text and "| full |" in text and "| boxed |" in text and "| custom |" in text
+
+
+def test_theme_page_and_container_settings_become_css_layers(db):
+    from apps.core import theme
+
+    v = theme.merged({"layout_box": "boxed", "box_bg": "#ffffff", "box_bg_to": "#eeeeee", "box_radius": 20, "box_shadow": "strong", "box_border_w": 2, "box_border_c": "#111111", "page_bg_to": "#223344", "page_bg_attach": "scroll"})
+    css, _ = theme.build(v)
+    assert "--page-layers:linear-gradient(180deg,var(--page),#223344)" in css and "--page-attach:scroll" in css
+    assert "--box-layers:linear-gradient(180deg,#ffffff,#eeeeee)" in css and "--box-radius:20px" in css and "--box-border:2px solid #111111" in css
+    plain, _ = theme.build(theme.merged({}))
+    assert "--page-layers" not in plain and "--box-radius" not in plain  # nothing set = the theme looks as before
+    assert theme.validate({"page_bg_image": 999999})[1] and not theme.validate({"box_radius": 16, "layout_box": "boxed"})[1]
+
+
+def test_the_six_industry_pdfs_give_three_designs_each_with_the_right_layout_values():
+    """Real estate, restaurant, salon, dental, physiotherapy and construction: full width, boxed 1100 on a photographic page background, 1440 with a sidebar."""
+    from apps.core import designmodel as dm, sitecreator
+
+    for ind in ("realestate", "restaurant", "salon", "dental", "physio", "construction"):
+        mods = [dm.get(m["key"]) for m in dm.library() if m["key"].startswith(ind + "-")]
+        assert len(mods) == 3, ind
+        by = {dm.layout_type(m): m for m in mods}
+        assert set(by) == {"full", "boxed", "custom"}, ind
+        assert dm.content_width(by["full"]) == 0 and dm.content_width(by["boxed"]) == 1100 and dm.content_width(by["custom"]) == 1440 and by["custom"]["custom"] == "sidebar"
+        assert dm.page_photo(by["boxed"]) and not dm.page_photo(by["full"]) and dm.container(by["boxed"])["shadow"] == "strong"
+        assert all(dm.check(m)["ok"] for m in mods), ind
+        assert by["custom"]["theme"]["header_side"] == "left" and by["boxed"]["theme"]["header_width"] == "content"
+    boxed = "realestate-luxury-editorial"
+    css = sitecreator.layout_css({"design_model": boxed})
+    assert ".pagebg-photo" in css and "max-width: 1100px" in css and "img/page-photo.jpg" in sitecreator._side_slots({"design_model": boxed})
+    assert sitecreator._side_slots({"design_model": "realestate-scandinavian"}) == ""
+    assert sitecreator.theme_values({"design_model": "construction-robust"})["layout_box"] == "boxed"
+
+
+def test_importer_takes_one_page_photo_as_the_page_background(db):
+    import sys
+    import pathlib
+
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "plugins" / "siteimport"))
+    from siteimport_lib import importer
+    from apps.medialib.models import MediaItem
+
+    html = '<body><div class="pagebg-photo"><img src="__MEDIA__/img/page-photo.jpg"></div><main>x</main></body>'
+    out, rel = importer.take_photo(html)
+    assert "pagebg-photo" not in out and rel == "img/page-photo.jpg"
+    assert importer.photo_background(rel) == {}
+    MediaItem.objects.create(key=rel, name="page-photo.jpg", kind="image", mime="image/jpeg", size=1, storage="local")
+    bg = importer.photo_background(rel, 0.5)
+    assert bg["type"] == "image" and bg["overlay"] == 0.5

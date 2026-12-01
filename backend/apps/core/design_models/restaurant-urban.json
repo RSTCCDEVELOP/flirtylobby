@@ -1,0 +1,90 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "restaurant-urban",
+ "name": "Restaurant Urban",
+ "description": "Restaurant website, 1440 px with a vertical sidebar: asymmetric: a large heading with the photograph on the right, accent button, next to the sidebar; finder, three cards, a closing band and the footer.",
+ "tags": [
+  "restaurant",
+  "hospitality",
+  "sidebar"
+ ],
+ "match": [
+  "restaurant urban",
+  "restaurant urban"
+ ],
+ "brief": {
+  "business": "Restaurant and brasserie",
+  "audience": "visitors who want to get in touch",
+  "tone": "urban",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "custom",
+ "max_width": 1440,
+ "custom": "sidebar",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_side": "left",
+  "header_side_unit": "pct",
+  "header_side_pct": 0,
+  "header_side_anchor": "browser",
+  "header_side_v": "top",
+  "header_side_div": "no",
+  "menu_numbers": "no",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Menu"
+  },
+  {
+   "title": "Locations"
+  },
+  {
+   "title": "Groups"
+  },
+  {
+   "title": "About"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Restaurant website, 1440 px with a vertical sidebar: asymmetric: a large heading with the photograph on the right, accent button, next to the sidebar; finder, three cards, a closing band and the footer.",
+   "sections": [
+    {
+     "tag": "ui-hero-split",
+     "id": "hero",
+     "goal": "RESTAURANT / 'Good food. Good company.' / 'Shared plates, lively evenings and a place to meet in the city.' / button 'Request a table'; asymmetric: a large heading with the photograph on the right, accent button, next to the sidebar"
+    },
+    {
+     "tag": "ui-booking",
+     "id": "finder",
+     "goal": "'Plan your visit' with the fields Location / Date / Guests / Time and the button 'Request a table'"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Explore our menu'; three repeatable cards with a photograph, title and an Explore link: Shared plates, Cocktails, Group dining"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "band",
+     "goal": "Band: 'Our locations' / 'Explore menus, opening hours and group dining.' / button 'Contact us'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

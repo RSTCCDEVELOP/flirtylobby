@@ -1,0 +1,103 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "construction-robust",
+ "name": "Construction Robust",
+ "description": "Construction website, boxed 1100 px on a photographic page background: split hero on a cream container, photograph on the right; sits in the 1100 px column; value strip, services, projects, process and quote.",
+ "tags": [
+  "construction",
+  "building",
+  "boxed"
+ ],
+ "match": [
+  "construction robust",
+  "construction robust"
+ ],
+ "brief": {
+  "business": "Construction company",
+  "audience": "private and business clients",
+  "tone": "robust",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "boxed",
+ "max_width": 1100,
+ "container": {
+  "radius": 0,
+  "shadow": "strong",
+  "padding": 0,
+  "margin": 0
+ },
+ "page_photo": {
+  "overlay": 0.55
+ },
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "content",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Services"
+  },
+  {
+   "title": "Projects"
+  },
+  {
+   "title": "Our approach"
+  },
+  {
+   "title": "About"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Construction website, boxed 1100 px on a photographic page background: split hero on a cream container, photograph on the right; sits in the 1100 px column; value strip, services, projects, process and quote.",
+   "sections": [
+    {
+     "tag": "ui-hero-split",
+     "id": "hero",
+     "goal": "CONSTRUCTION / 'Strong foundations. Lasting results.' / 'Practical expertise and a personal approach to every build.' / button 'Request a quote'; split hero on a cream container, photograph on the right; sits in the 1100 px column"
+    },
+    {
+     "tag": "ui-usp-bar",
+     "id": "value",
+     "goal": "Value strip: Plan with care | Build with skill | Hand over with confidence"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "services",
+     "goal": "'Our expertise'; three repeatable service cards with a photograph, title and link: Home extensions, Renovation & restoration, Project management"
+    },
+    {
+     "tag": "ui-gallery",
+     "id": "projects",
+     "goal": "Project gallery with detail links and optional filters (repeatable collection: title, summary, category, images, location)"
+    },
+    {
+     "tag": "ui-process-strip",
+     "id": "process",
+     "goal": "From concept to completion: 01 Consult | 02 Plan | 03 Build | 04 Handover; with the quote button"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "quote",
+     "goal": "Band: 'From concept to completion' / button 'Request a quote'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, services, projects, contact, privacy and social links"
+    }
+   ]
+  }
+ ]
+}

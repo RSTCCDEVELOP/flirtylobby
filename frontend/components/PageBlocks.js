@@ -64,7 +64,7 @@ const autoFg = (st) => {
 const styleCss = (st) => {
   if (!st) return {};
   const out = {};
-  if (st.bg) out.background = `color-mix(in srgb, ${colorOf(st.bg)} ${st.bg_a ?? 100}%, transparent)`;
+  if (st.bg) out.background = st.bg2 ? `linear-gradient(${st.bg_angle ?? 180}deg, color-mix(in srgb, ${colorOf(st.bg)} ${st.bg_a ?? 100}%, transparent), color-mix(in srgb, ${colorOf(st.bg2)} ${st.bg_a ?? 100}%, transparent))` : `color-mix(in srgb, ${colorOf(st.bg)} ${st.bg_a ?? 100}%, transparent)`;
   const fg = autoFg(st);
   if (fg) { out.color = fg; out["--text"] = fg; }
   if (st.color) { out.color = colorOf(st.color); out["--text"] = colorOf(st.color); }
@@ -1039,6 +1039,8 @@ export default function PageBlocks({ pageKey, title = "" }) {
                 <strong>{tx("Opmaak van dit blok")}</strong>
                 <div className="pb-stylerow"><span>{tx("Achtergrondkleur")}</span><ColorPick value={r.style?.bg || ""} onChange={(v) => setRow(r.id, { style: { ...(r.style || {}), bg: v, bg_a: r.style?.bg_a ?? 100 } })} />
                   {r.style?.bg && <label className="pb-alpha">{tx("Doorzichtigheid")}<input type="range" min={0} max={100} step={5} value={r.style?.bg_a ?? 100} onChange={(e) => setRow(r.id, { style: { ...r.style, bg_a: Number(e.target.value) } })} /><small>{r.style?.bg_a ?? 100}% {tx("zichtbaar")}</small></label>}</div>
+                {r.style?.bg && <div className="pb-stylerow"><span>{tx("Verloop naar")}</span><ColorPick value={r.style?.bg2 || ""} onChange={(v) => setRow(r.id, { style: { ...(r.style || {}), bg2: v, bg_angle: r.style?.bg_angle ?? 180 } })} />
+                  {r.style?.bg2 && <label className="pb-alpha">{tx("Hoek van het verloop")}<input type="range" min={0} max={360} step={15} value={r.style?.bg_angle ?? 180} onChange={(e) => setRow(r.id, { style: { ...r.style, bg_angle: Number(e.target.value) } })} /><small>{r.style?.bg_angle ?? 180}°</small></label>}</div>}
                 <div className="pb-stylerow"><span>{tx("Tekstkleur")}</span><ColorPick value={r.style?.color || ""} onChange={(v) => setRow(r.id, { style: { ...(r.style || {}), color: v } })} /></div>
                 <div className="pb-stylerow"><span>{tx("Ronde hoeken")}</span>
                   <input type="number" min={0} max={200} step={2} value={r.style?.radius ?? ""} placeholder={tx("Thema")} onChange={(e) => setRow(r.id, { style: { ...(r.style || {}), radius: e.target.value === "" ? "" : Number(e.target.value) } })} style={{ width: "6rem" }} /><small className="muted">px</small>

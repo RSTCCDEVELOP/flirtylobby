@@ -1,0 +1,94 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "construction-industrial",
+ "name": "Construction Industrial",
+ "description": "Construction website, full width: full-bleed dark hero with a construction photograph on the right and an accent button; value strip, services, projects, process and quote.",
+ "tags": [
+  "construction",
+  "building",
+  "full-width"
+ ],
+ "match": [
+  "construction industrial",
+  "construction industrial"
+ ],
+ "brief": {
+  "business": "Construction company",
+  "audience": "private and business clients",
+  "tone": "industrial",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "full",
+ "max_width": 0,
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "full",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Services"
+  },
+  {
+   "title": "Projects"
+  },
+  {
+   "title": "Our approach"
+  },
+  {
+   "title": "About"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Construction website, full width: full-bleed dark hero with a construction photograph on the right and an accent button; value strip, services, projects, process and quote.",
+   "sections": [
+    {
+     "tag": "ui-hero-split-dark",
+     "id": "hero",
+     "goal": "CONSTRUCTION / 'Built for what comes next.' / 'From first plans to final handover, we build spaces that work.' / button 'Discuss your project'; full-bleed dark hero with a construction photograph on the right and an accent button"
+    },
+    {
+     "tag": "ui-usp-bar",
+     "id": "value",
+     "goal": "Value strip: Plan with care | Build with skill | Hand over with confidence"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "services",
+     "goal": "'Our expertise'; three repeatable service cards with a photograph, title and link: Commercial construction, Steel & structural works, Fit-outs & renovation"
+    },
+    {
+     "tag": "ui-gallery",
+     "id": "projects",
+     "goal": "Project gallery with detail links and optional filters (repeatable collection: title, summary, category, images, location)"
+    },
+    {
+     "tag": "ui-process-strip",
+     "id": "process",
+     "goal": "From concept to completion: 01 Consult | 02 Plan | 03 Build | 04 Handover; with the quote button"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "quote",
+     "goal": "Band: 'From concept to completion' / button 'Discuss your project'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, services, projects, contact, privacy and social links"
+    }
+   ]
+  }
+ ]
+}

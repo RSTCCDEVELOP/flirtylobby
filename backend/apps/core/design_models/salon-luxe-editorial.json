@@ -1,0 +1,91 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "salon-luxe-editorial",
+ "name": "Salon Luxe Editorial",
+ "description": "Salon website, 1440 px with a vertical sidebar: asymmetric: a large heading with the photograph on the right, accent button, next to the sidebar; finder, three cards, a closing band and the footer.",
+ "tags": [
+  "salon",
+  "beauty",
+  "hair",
+  "sidebar"
+ ],
+ "match": [
+  "salon luxe editorial",
+  "salon luxe editorial"
+ ],
+ "brief": {
+  "business": "Hair and beauty salon",
+  "audience": "visitors who want to get in touch",
+  "tone": "luxe editorial",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "custom",
+ "max_width": 1440,
+ "custom": "sidebar",
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_side": "left",
+  "header_side_unit": "pct",
+  "header_side_pct": 0,
+  "header_side_anchor": "browser",
+  "header_side_v": "top",
+  "header_side_div": "no",
+  "menu_numbers": "no",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Services"
+  },
+  {
+   "title": "Stylists"
+  },
+  {
+   "title": "Gallery"
+  },
+  {
+   "title": "Pricing"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Salon website, 1440 px with a vertical sidebar: asymmetric: a large heading with the photograph on the right, accent button, next to the sidebar; finder, three cards, a closing band and the footer.",
+   "sections": [
+    {
+     "tag": "ui-hero-split",
+     "id": "hero",
+     "goal": "SALON / 'Beauty with a signature finish.' / 'Discover refined styling, bespoke treatments and a curated salon experience.' / button 'Book a visit'; asymmetric: a large heading with the photograph on the right, accent button, next to the sidebar"
+    },
+    {
+     "tag": "ui-booking",
+     "id": "finder",
+     "goal": "'Find your treatment' with the fields Service / Stylist / Preferred date and the button 'Request a visit'"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Explore our services'; three repeatable cards with a photograph, title and an Explore link: Signature styling, Colour & highlights, Beauty packages"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "band",
+     "goal": "Band: 'Meet the studio' / 'Meet the stylists and see the studio.' / button 'Contact us'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "dental-warm-family",
+ "name": "Dental Warm Family Practice",
+ "description": "Dental website, boxed 1100 px on a photographic page background: text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column; finder, three cards, a closing band and the footer.",
+ "tags": [
+  "dental",
+  "health",
+  "care",
+  "boxed"
+ ],
+ "match": [
+  "dental warm family practice",
+  "dental warm family"
+ ],
+ "brief": {
+  "business": "Dental practice",
+  "audience": "visitors who want to get in touch",
+  "tone": "warm family practice",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "boxed",
+ "max_width": 1100,
+ "container": {
+  "radius": 0,
+  "shadow": "strong",
+  "padding": 0,
+  "margin": 0
+ },
+ "page_photo": {
+  "overlay": 0.55
+ },
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "content",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Treatments"
+  },
+  {
+   "title": "Team"
+  },
+  {
+   "title": "Patient information"
+  },
+  {
+   "title": "Contact"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Dental website, boxed 1100 px on a photographic page background: text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column; finder, three cards, a closing band and the footer.",
+   "sections": [
+    {
+     "tag": "ui-hero-split",
+     "id": "hero",
+     "goal": "DENTAL / 'Gentle care for every generation.' / 'A welcoming practice for children, adults and older patients.' / button 'Request appointment'; text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column"
+    },
+    {
+     "tag": "ui-booking",
+     "id": "finder",
+     "goal": "'Your first visit' with the fields New patient / Preferred location / Date and the button 'Request appointment'"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Explore our services'; three repeatable cards with a photograph, title and an Explore link: Family dentistry, Preventive care, Patient information"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "band",
+     "goal": "Band: 'Patient information' / 'Everything to know before your appointment.' / button 'Contact us'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

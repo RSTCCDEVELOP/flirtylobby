@@ -1,0 +1,85 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "salon-minimal-calm",
+ "name": "Salon Minimal Calm",
+ "description": "Salon website, full width: text on a deep brand-colour panel on the left, photograph on the right, accent button; finder, three cards, a closing band and the footer.",
+ "tags": [
+  "salon",
+  "beauty",
+  "hair",
+  "full-width"
+ ],
+ "match": [
+  "salon minimal calm",
+  "salon minimal calm"
+ ],
+ "brief": {
+  "business": "Hair and beauty salon",
+  "audience": "visitors who want to get in touch",
+  "tone": "minimal calm",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "full",
+ "max_width": 0,
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "full",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Services"
+  },
+  {
+   "title": "Stylists"
+  },
+  {
+   "title": "Gallery"
+  },
+  {
+   "title": "Pricing"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Salon website, full width: text on a deep brand-colour panel on the left, photograph on the right, accent button; finder, three cards, a closing band and the footer.",
+   "sections": [
+    {
+     "tag": "ui-hero-split-dark",
+     "id": "hero",
+     "goal": "SALON / 'Effortless beauty, tailored to you.' / 'Expert hair and beauty care in a calm, welcoming studio.' / button 'Book a visit'; text on a deep brand-colour panel on the left, photograph on the right, accent button"
+    },
+    {
+     "tag": "ui-booking",
+     "id": "finder",
+     "goal": "'Find your treatment' with the fields Service / Stylist / Preferred date and the button 'Request a visit'"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Explore our services'; three repeatable cards with a photograph, title and an Explore link: Cut & style, Colour, Skincare"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "band",
+     "goal": "Band: 'Meet the studio' / 'Meet the stylists and see the studio.' / button 'Contact us'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

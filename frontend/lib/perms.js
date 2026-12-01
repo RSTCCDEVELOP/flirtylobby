@@ -15,6 +15,7 @@ export const ADMIN_PAGES = [
   { href: "/dashboard/admin/admin-setup", module: "system", always: true },
   { href: "/dashboard/admin/entity", module: "entities" },
   { href: "/dashboard/admin/component-requests", module: "component_requests" },
+  { href: "/dashboard/admin/designer-llm", superplus: true },  // everything the designer LLM knows: only a superadmin+
   { href: "/dashboard/admin/rights", module: "rights" },
   { href: "/dashboard/admin/tags", module: "tags", anyAdmin: true },
   { href: "/dashboard/admin/users", module: "users" },
@@ -65,6 +66,7 @@ export const setupHidden = (href, mods = {}) => (mods.setup_users === false && (
 export const pageAllowed = (user, page, mods = {}) => {
   if (setupHidden(page.href, mods)) return false;
   if (page.anyAdmin) return !!user && (user.is_staff || Object.values(user.module_levels || {}).some((v) => v >= 2));  // everybody who administers (an administrator up to a superadmin+)
+  if (page.superplus) return !!user?.is_superadmin_plus;
   if (page.superadmin) return !!user?.is_staff;
   if (page.perm) return mods[page.module] !== false && (!!user?.is_staff || can(user, page.perm));  // a page that a right from a role opens (Rollen)
   if (page.always) return !!user?.is_staff || lvl(user, "system") >= 1;  // not tied to a module that an installation can switch off (the page that sets the installations)

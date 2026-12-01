@@ -1,0 +1,85 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "dental-clinical-care",
+ "name": "Dental Clinical Care",
+ "description": "Dental website, full width: text on a deep brand-colour panel on the left, photograph on the right, accent button; finder, three cards, a closing band and the footer.",
+ "tags": [
+  "dental",
+  "health",
+  "care",
+  "full-width"
+ ],
+ "match": [
+  "dental clinical care",
+  "dental clinical care"
+ ],
+ "brief": {
+  "business": "Dental practice",
+  "audience": "visitors who want to get in touch",
+  "tone": "clinical care",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "full",
+ "max_width": 0,
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "full",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Treatments"
+  },
+  {
+   "title": "Team"
+  },
+  {
+   "title": "Patient information"
+  },
+  {
+   "title": "Contact"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Dental website, full width: text on a deep brand-colour panel on the left, photograph on the right, accent button; finder, three cards, a closing band and the footer.",
+   "sections": [
+    {
+     "tag": "ui-hero-split-dark",
+     "id": "hero",
+     "goal": "DENTAL / 'Confident smiles, expert care.' / 'Explore dental care options and meet the team before your first visit.' / button 'Request appointment'; text on a deep brand-colour panel on the left, photograph on the right, accent button"
+    },
+    {
+     "tag": "ui-booking",
+     "id": "finder",
+     "goal": "'Your first visit' with the fields New patient / Preferred location / Date and the button 'Request appointment'"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Explore our services'; three repeatable cards with a photograph, title and an Explore link: Check-ups, Dental hygiene, Restorative care"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "band",
+     "goal": "Band: 'Patient information' / 'Everything to know before your appointment.' / button 'Contact us'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

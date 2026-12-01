@@ -5980,6 +5980,150 @@
     "ja": "ページ設定の「背景」タブで、プレビュー内の画像をクリックします。次に、丸くしたい角（左上、右上、左下、右下）を選び、「角丸」スライダーでどのくらい丸くするかを設定します。画像ごとに角の設定は個別です。",
     "hi": "पृष्ठ सेटिंग्स में, पृष्ठभूमि टैब में, पूर्वावलोकन में किसी छवि पर क्लिक करें। फिर वह कोना या कोने चुनें जिन्हें गोल करना है (ऊपर बाएं, ऊपर दाएं, नीचे बाएं, नीचे दाएं) और गोलाई स्लाइडर से सेट करें कि कितना गोल होना चाहिए। हर छवि के अपने कोने होते हैं।"
    }
+  },
+  "boxlayout": {
+   "q": {
+    "tr": "Kendi arka planıma sahip boxed (kutulu) bir web sitesini nasıl oluştururum?",
+    "pl": "Jak stworzyć stronę w układzie boxed (w ramce) z własnym tłem?",
+    "uk": "Як створити вебсайт у форматі boxed (у рамці) з власним фоном?",
+    "id": "Bagaimana cara membuat situs web boxed dengan latar belakang sendiri?",
+    "en": "How do I create a boxed website with its own background?",
+    "de": "Wie erstelle ich eine Boxed-Website mit einem eigenen Hintergrund?",
+    "fr": "Comment créer un site en mode Boxed avec son propre arrière-plan ?",
+    "es": "¿Cómo creo un sitio web en formato Boxed con su propio fondo?",
+    "pt": "Como crio um site em formato Boxed com um fundo próprio?",
+    "zh": "如何创建一个带有独立背景的盒状(Boxed)网站？",
+    "ar": "كيف أقوم بإنشاء موقع ويب بتنسيق Boxed مع خلفية خاصة به؟",
+    "it": "Come creo un sito web in formato Boxed con uno sfondo proprio?",
+    "ru": "Как создать сайт в формате Boxed с собственным фоном?",
+    "ja": "独自の背景を持つボックス型（Boxed）ウェブサイトはどうやって作りますか？",
+    "hi": "अपनी खुद की पृष्ठभूमि के साथ Boxed वेबसाइट कैसे बनाएं?"
+   },
+   "a": {
+    "tr": "Düzenleme modunda Ayarlar → Global sekmesine git, Container sekmesinde, Web Sitesi Düzeni altında Boxed seçeneğini seç. Web sitesi bir sütun içinde görüntülenir (genişliği burada ayarlayabilirsin, varsayılan 1100 px) ve her iki tarafında sayfa arka planı bulunur. Container'ın kendi arka plan rengi, geçişi veya görseli, yuvarlatılmış köşeleri, gölgesi, kenarlığı ve boşluğu vardır. Her şey sayfa arka planından bağımsızdır ve değişiklikleri hemen görürsün.",
+    "pl": "W trybie edycji wybierz Ustawienia → Global, zakładka Container, a następnie przy Układ strony wybierz Boxed. Strona zostanie wyświetlona w kolumnie (jej szerokość ustawisz tutaj, domyślnie 1100 px), z tłem strony widocznym po obu stronach. Container ma własny kolor tła, gradient lub obraz, zaokrąglone rogi, cień, obramowanie i odstęp. Wszystko to jest niezależne od tła strony i od razu widać efekt.",
+    "uk": "У режимі редагування перейди до Налаштування → Global, вкладка Container, і в розділі Макет сайту вибери Boxed. Сайт буде відображатися у колонці (ширину можна налаштувати тут, за замовчуванням 1100 пікселів), з фоном сторінки з обох боків. Контейнер має власний колір фону, градієнт або зображення, закруглені кути, тінь, рамку та відступ. Усе це незалежно від фону сторінки, і зміни видно одразу.",
+    "id": "Dalam mode edit, pilih Pengaturan → Global, tab Container, lalu pada Tata Letak Situs Web pilih Boxed. Situs web akan ditampilkan dalam satu kolom (lebar dapat diatur di sini, defaultnya 1100 px) dengan latar belakang halaman di kedua sisinya. Container memiliki warna latar belakang, gradien, atau gambar sendiri, sudut membulat, bayangan, batas, dan jarak. Semuanya terpisah dari latar belakang halaman dan kamu bisa langsung melihat hasilnya.",
+    "en": "In edit mode, choose Instellingen → Global, tab Container, and under Website layout select Boxed. The website will then be displayed in a column (you set the width there, 1100 px by default) with the page background showing on both sides. The container has its own background color, gradient or image, rounded corners, shadow, border and spacing. Everything is separate from the page background and you'll see it immediately.",
+    "de": "Wählen Sie im Bearbeitungsmodus Instellingen → Global, Reiter Container, und stellen Sie bei Website-Layout auf Boxed. Die Website wird dann in einer Spalte angezeigt (die Breite legen Sie dort fest, standardmäßig 1100 px), wobei der Seitenhintergrund auf beiden Seiten sichtbar bleibt. Der Container hat eine eigene Hintergrundfarbe, einen Verlauf oder ein Bild, abgerundete Ecken, Schatten, Rand und Abstand. Alles ist unabhängig vom Seitenhintergrund und Sie sehen die Änderung sofort.",
+    "fr": "En mode édition, choisissez Instellingen → Global, onglet Container, puis sous Mise en page du site sélectionnez Boxed. Le site s'affiche alors dans une colonne (dont vous définissez la largeur, 1100 px par défaut) avec l'arrière-plan de la page visible des deux côtés. Le conteneur possède sa propre couleur de fond, un dégradé ou une image, des coins arrondis, une ombre, une bordure et un espacement. Tout est indépendant de l'arrière-plan de la page et le résultat est visible immédiatement.",
+    "es": "En el modo de edición, elige Instellingen → Global, pestaña Container, y en Diseño del sitio web selecciona Boxed. El sitio se mostrará entonces en una columna (allí defines el ancho, 1100 px por defecto) con el fondo de la página visible a ambos lados. El contenedor tiene su propio color de fondo, degradado o imagen, esquinas redondeadas, sombra, borde y espaciado. Todo es independiente del fondo de la página y lo verás al instante.",
+    "pt": "No modo de edição, escolha Instellingen → Global, aba Container, e em Layout do site selecione Boxed. O site será então exibido numa coluna (onde você define a largura, 1100 px por padrão) com o fundo da página visível em ambos os lados. O contêiner tem sua própria cor de fundo, gradiente ou imagem, cantos arredondados, sombra, borda e espaçamento. Tudo é independente do fundo da página e você verá o resultado imediatamente.",
+    "zh": "在编辑模式下，选择 Instellingen → Global，Container 选项卡，在网站布局中选择 Boxed。网站将显示在一列中（您可以在那里设置宽度，默认 1100 px），页面背景会在两侧显示出来。容器拥有自己的背景颜色、渐变或图片、圆角、阴影、边框和间距。这些都与页面背景独立，您可以立即看到效果。",
+    "ar": "في وضع التحرير، اختر Instellingen → Global، علامة التبويب Container، وفي تخطيط الموقع اختر Boxed. سيظهر الموقع حينها في عمود (يمكنك ضبط عرضه هناك، الافتراضي 1100 بكسل) مع ظهور خلفية الصفحة على الجانبين. يحتوي الحاوية (Container) على لون خلفية خاص بها، أو تدرج، أو صورة، وزوايا مستديرة، وظل، وحدود، ومسافة. كل هذا منفصل عن خلفية الصفحة وستراه فورًا.",
+    "it": "In modalità modifica, scegli Instellingen → Global, scheda Container, e in Layout del sito seleziona Boxed. Il sito verrà quindi visualizzato in una colonna (di cui imposti la larghezza, 1100 px di default) con lo sfondo della pagina visibile su entrambi i lati. Il contenitore ha un proprio colore di sfondo, sfumatura o immagine, angoli arrotondati, ombra, bordo e spaziatura. Tutto è indipendente dallo sfondo della pagina e vedrai subito il risultato.",
+    "ru": "В режиме редактирования выберите Instellingen → Global, вкладку Container, и в разделе Макет сайта выберите Boxed. Сайт будет отображаться в колонке (там вы задаёте ширину, по умолчанию 1100 px), а фон страницы будет виден с обеих сторон. Контейнер имеет собственный цвет фона, градиент или изображение, скруглённые углы, тень, рамку и отступы. Всё это независимо от фона страницы, и вы сразу увидите результат.",
+    "ja": "編集モードで、Instellingen → Global を選び、Container タブの「ウェブサイトのレイアウト」で Boxed を選択します。すると、ウェブサイトは列の中に表示され（幅はそこで設定でき、デフォルトは1100px）、ページの背景が両側に表示されます。コンテナには独自の背景色、グラデーション、画像、角丸、影、枠線、余白を設定できます。これらはすべてページの背景とは独立しており、すぐに結果を確認できます。",
+    "hi": "संपादन मोड में, Instellingen → Global चुनें, Container टैब में, वेबसाइट लेआउट में Boxed चुनें। इसके बाद वेबसाइट एक कॉलम में दिखाई देगी (जिसकी चौड़ाई आप वहां सेट कर सकते हैं, डिफ़ॉल्ट 1100 px) जिसमें पेज की पृष्ठभूमि दोनों तरफ दिखाई देगी। कंटेनर का अपना बैकग्राउंड रंग, ग्रेडिएंट या इमेज, गोल कोने, शैडो, बॉर्डर और स्पेसिंग होता है। सब कुछ पेज की पृष्ठभूमि से स्वतंत्र है और आप इसे तुरंत देख सकते हैं।"
+   }
+  },
+  "pagebackground": {
+   "q": {
+    "en": "How do I set the background of the page?",
+    "de": "Wie stelle ich den Hintergrund der Seite ein?",
+    "fr": "Comment définir l'arrière-plan de la page ?",
+    "es": "¿Cómo configuro el fondo de la página?",
+    "pt": "Como defino o fundo da página?",
+    "zh": "如何设置页面的背景？",
+    "ar": "كيف أقوم بتعيين خلفية الصفحة؟",
+    "it": "Come imposto lo sfondo della pagina?",
+    "ru": "Как настроить фон страницы?",
+    "ja": "ページの背景を設定するにはどうすればよいですか？",
+    "hi": "पेज की बैकग्राउंड कैसे सेट करूं?",
+    "tr": "Sayfanın arka planını nasıl ayarlarım?",
+    "pl": "Jak ustawić tło strony?",
+    "uk": "Як налаштувати фон сторінки?",
+    "id": "Bagaimana cara mengatur latar belakang halaman?"
+   },
+   "a": {
+    "en": "Go to Settings → Global in edit mode, tab Page. Choose a color, a second color for a gradient with an angle, and optionally an image from the media library with size, position, repeat and scroll (along or fixed), plus a colored layer on top with a transparency. This is the background around the content; the background of the container and of a block are set separately.",
+    "de": "Gehe im Bearbeitungsmodus zu Einstellungen → Global, Reiter Seite. Wähle eine Farbe, eine zweite Farbe für einen Verlauf mit einem Winkel, und optional ein Bild aus der Mediathek mit Größe, Position, Wiederholung und Scrollverhalten (mitscrollend oder fixiert), sowie eine farbige Ebene darüber mit einer Transparenz. Dies ist der Hintergrund rund um den Inhalt; der Hintergrund des Containers und eines Blocks werden separat eingestellt.",
+    "fr": "Allez dans le mode édition vers Paramètres → Global, onglet Page. Choisissez une couleur, une deuxième couleur pour un dégradé avec un angle, et éventuellement une image de la médiathèque avec taille, position, répétition et défilement (fixe ou non), ainsi qu'une couche colorée par-dessus avec une transparence. Ceci est l'arrière-plan autour du contenu ; l'arrière-plan du conteneur et d'un bloc se règlent séparément.",
+    "es": "Ve en el modo de edición a Ajustes → Global, pestaña Página. Elige un color, un segundo color para un degradado con un ángulo, y opcionalmente una imagen de la biblioteca de medios con tamaño, posición, repetición y desplazamiento (fijo o no), además de una capa de color encima con una transparencia. Este es el fondo alrededor del contenido; el fondo del contenedor y de un bloque se configuran por separado.",
+    "pt": "Vá no modo de edição para Configurações → Global, aba Página. Escolha uma cor, uma segunda cor para um degradê com um ângulo, e opcionalmente uma imagem da biblioteca de mídia com tamanho, posição, repetição e rolagem (fixa ou não), além de uma camada colorida por cima com uma transparência. Este é o fundo ao redor do conteúdo; o fundo do contêiner e de um bloco são definidos separadamente.",
+    "zh": "在编辑模式下，进入设置 → Global，页面标签。选择一种颜色，第二种颜色用于带角度的渐变，并可选择从媒体库中选取一张图片，设置大小、位置、重复和滚动方式（随页面滚动或固定），以及在上面添加一层带透明度的颜色层。这是内容周围的背景；容器和区块的背景需要单独设置。",
+    "ar": "اذهب في وضع التحرير إلى الإعدادات → Global، علامة التبويب الصفحة. اختر لونًا، ولونًا ثانيًا للتدرج بزاوية معينة، واختياريًا صورة من مكتبة الوسائط مع الحجم والموضع والتكرار والتمرير (متحرك أو ثابت)، بالإضافة إلى طبقة ملونة فوقها بدرجة شفافية. هذه هي الخلفية المحيطة بالمحتوى؛ أما خلفية الحاوية وخلفية الكتلة فيتم ضبطهما بشكل منفصل.",
+    "it": "Vai in modalità modifica su Impostazioni → Global, scheda Pagina. Scegli un colore, un secondo colore per una sfumatura con un'angolazione, ed eventualmente un'immagine dalla libreria multimediale con dimensione, posizione, ripetizione e scorrimento (fisso o meno), più uno strato colorato sopra con una trasparenza. Questo è lo sfondo attorno al contenuto; lo sfondo del contenitore e di un blocco si impostano separatamente.",
+    "ru": "В режиме редактирования перейдите в Настройки → Global, вкладка Страница. Выберите цвет, второй цвет для градиента с углом, и при желании изображение из медиабиблиотеки с размером, положением, повторением и прокруткой (фиксированное или прокручивающееся), плюс цветной слой поверх с прозрачностью. Это фон вокруг содержимого; фон контейнера и блока настраиваются отдельно.",
+    "ja": "編集モードで「設定 → Global」のページタブに移動します。色を選び、角度付きグラデーション用の2番目の色を選び、必要に応じてメディアライブラリから画像を選択してサイズ、位置、繰り返し、スクロール（固定またはスクロール追従）を設定し、さらに透明度のある色付きレイヤーを重ねます。これはコンテンツの周りの背景です。コンテナやブロックの背景は別途設定します。",
+    "hi": "संपादन मोड में सेटिंग्स → Global, टैब पेज पर जाएं। एक रंग चुनें, एक कोण के साथ ग्रेडिएंट के लिए दूसरा रंग चुनें, और वैकल्पिक रूप से मीडिया लाइब्रेरी से एक छवि चुनें जिसमें आकार, स्थिति, दोहराव और स्क्रॉल (साथ चलने वाला या स्थिर) शामिल हो, साथ ही पारदर्शिता के साथ ऊपर एक रंगीन परत। यह सामग्री के चारों ओर की पृष्ठभूमि है; कंटेनर और ब्लॉक की पृष्ठभूमि अलग से सेट की जाती है।",
+    "tr": "Düzenleme modunda Ayarlar → Global bölümüne gidin, Sayfa sekmesine tıklayın. Bir renk, açılı bir geçiş için ikinci bir renk ve isteğe bağlı olarak medya kütüphanesinden boyut, konum, tekrarlama ve kaydırma (içerikle birlikte hareket eden veya sabit kalan) ayarlarıyla bir görsel seçin; ayrıca üzerine şeffaflığı ayarlanabilen renkli bir katman ekleyin. Bu, içeriğin etrafındaki arka plandır; container'ın ve bir bloğun arka planını ayrı olarak ayarlarsınız.",
+    "pl": "W trybie edycji przejdź do Ustawienia → Global, zakładka Strona. Wybierz kolor, drugi kolor dla gradientu pod określonym kątem oraz opcjonalnie obraz z biblioteki mediów z rozmiarem, pozycją, powtarzaniem i przewijaniem (przewija się razem z treścią lub pozostaje nieruchomy), a także kolorową warstwę nałożoną na wierzch z regulowaną przezroczystością. To jest tło wokół treści; tło kontenera i bloku ustawiasz osobno.",
+    "uk": "У режимі редагування перейдіть до Налаштування → Global, вкладка Сторінка. Виберіть колір, другий колір для градієнта під кутом, а також, за бажанням, зображення з медіатеки з розміром, положенням, повторенням і прокручуванням (рухається разом із вмістом або залишається нерухомим), а також кольоровий шар поверх нього з можливістю налаштування прозорості. Це фон навколо вмісту; фон контейнера та блоку налаштовується окремо.",
+    "id": "Di mode edit, buka Pengaturan → Global, tab Halaman. Pilih warna, warna kedua untuk gradien dengan sudut tertentu, dan jika diinginkan gambar dari pustaka media dengan ukuran, posisi, pengulangan, dan gulir (ikut bergulir atau tetap diam), serta lapisan berwarna di atasnya dengan transparansi yang dapat diatur. Ini adalah latar belakang di sekitar konten; latar belakang container dan blok diatur secara terpisah."
+   }
+  },
+  "rowgradient": {
+   "q": {
+    "tr": "Bir blok, arka plan olarak renk geçişine sahip olabilir mi?",
+    "pl": "Czy blok może mieć gradient kolorów jako tło?",
+    "uk": "Чи може блок мати градієнт кольорів як фон?",
+    "id": "Bisakah sebuah blok memiliki gradien warna sebagai latar belakang?",
+    "en": "Can a block have a color gradient as background?",
+    "de": "Kann ein Block einen Farbverlauf als Hintergrund haben?",
+    "fr": "Un bloc peut-il avoir un dégradé de couleur comme arrière-plan ?",
+    "es": "¿Puede un bloque tener un degradado de color como fondo?",
+    "pt": "Um bloco pode ter um gradiente de cor como fundo?",
+    "zh": "一个区块可以使用颜色渐变作为背景吗？",
+    "ar": "هل يمكن أن تحتوي الكتلة على تدرج لوني كخلفية؟",
+    "it": "Un blocco può avere un gradiente di colore come sfondo?",
+    "ru": "Может ли у блока быть цветовой градиент в качестве фона?",
+    "ja": "ブロックの背景にグラデーションを使用できますか？",
+    "hi": "क्या एक ब्लॉक की पृष्ठभूमि में रंग ग्रेडिएंट हो सकता है?"
+   },
+   "a": {
+    "tr": "Evet. Bir bloğun ayarlarını açın, Bu bloğun biçimlendirmesi bölümünde bir Arka plan rengi seçin ve ardından ikinci bir renk için Geçiş seçeneğine tıklayın. Geçişin Açısı ile yönünü değiştirebilirsiniz. Saydamlık ayarı her iki renk için de geçerlidir.",
+    "pl": "Tak. Otwórz ustawienia bloku, w sekcji Formatowanie tego bloku wybierz Kolor tła, a następnie kliknij Gradient, aby dodać drugi kolor. Za pomocą opcji Kąt gradientu możesz zmienić jego kierunek. Przezroczystość dotyczy obu kolorów.",
+    "uk": "Так. Відкрийте налаштування блоку, у розділі Форматування цього блоку виберіть Колір фону, а потім натисніть Градієнт, щоб додати другий колір. За допомогою опції Кут градієнта можна змінити його напрямок. Прозорість застосовується до обох кольорів.",
+    "id": "Ya. Buka pengaturan blok, pada bagian Format blok ini pilih Warna latar belakang, lalu pilih Gradien untuk menambahkan warna kedua. Gunakan Sudut gradien untuk mengubah arahnya. Transparansi berlaku untuk kedua warna tersebut.",
+    "en": "Yes. Open the settings of a block, choose a Background color under Layout of this block, and then Gradient to for a second color. Use Gradient angle to rotate the direction. The transparency applies to both colors.",
+    "de": "Ja. Öffnen Sie die Einstellungen eines Blocks, wählen Sie unter Layout dieses Blocks eine Hintergrundfarbe und danach Verlauf zu für eine zweite Farbe. Mit Verlaufswinkel drehen Sie die Richtung. Die Transparenz gilt für beide Farben.",
+    "fr": "Oui. Ouvrez les paramètres d'un bloc, choisissez une Couleur de fond sous Mise en forme de ce bloc, puis Dégradé vers pour une seconde couleur. Avec Angle du dégradé, vous modifiez la direction. La transparence s'applique aux deux couleurs.",
+    "es": "Sí. Abre la configuración de un bloque, elige un Color de fondo en Formato de este bloque y después Degradado hacia para un segundo color. Con Ángulo del degradado giras la dirección. La transparencia se aplica a ambos colores.",
+    "pt": "Sim. Abra as configurações de um bloco, escolha uma Cor de fundo em Formatação deste bloco e, em seguida, Gradiente para uma segunda cor. Com Ângulo do gradiente você gira a direção. A transparência se aplica a ambas as cores.",
+    "zh": "可以。打开区块的设置，在“此区块的格式”中选择一个背景颜色，然后选择“渐变至”以设置第二种颜色。使用“渐变角度”来旋转方向。透明度适用于两种颜色。",
+    "ar": "نعم. افتح إعدادات الكتلة، واختر لون الخلفية ضمن تنسيق هذه الكتلة، ثم التدرج إلى لتحديد لون ثانٍ. استخدم زاوية التدرج لتدوير الاتجاه. تنطبق الشفافية على كلا اللونين.",
+    "it": "Sì. Apri le impostazioni di un blocco, scegli un Colore di sfondo in Formattazione di questo blocco e poi Gradiente verso per un secondo colore. Con Angolo del gradiente ruoti la direzione. La trasparenza si applica a entrambi i colori.",
+    "ru": "Да. Откройте настройки блока, выберите Цвет фона в разделе Оформление этого блока, а затем Градиент к для второго цвета. С помощью Угол градиента вы изменяете направление. Прозрачность применяется к обоим цветам.",
+    "ja": "はい。ブロックの設定を開き、「このブロックのレイアウト」で背景色を選択し、その後「グラデーション先」で2つ目の色を選択します。「グラデーションの角度」で方向を回転できます。透明度は両方の色に適用されます。",
+    "hi": "हाँ। किसी ब्लॉक की सेटिंग्स खोलें, इस ब्लॉक का लेआउट में पृष्ठभूमि रंग चुनें और फिर दूसरे रंग के लिए ग्रेडिएंट की ओर चुनें। ग्रेडिएंट कोण से आप दिशा घुमा सकते हैं। पारदर्शिता दोनों रंगों पर लागू होती है।"
+   }
+  },
+  "designerllm": {
+   "q": {
+    "tr": "Yönetimdeki Designer LLM nedir?",
+    "pl": "Czym jest Designer LLM w panelu administracyjnym?",
+    "uk": "Що таке Designer LLM в адмініструванні?",
+    "id": "Apa itu Designer LLM di bagian admin?",
+    "en": "What is the Designer LLM in the admin area?",
+    "de": "Was ist die Designer LLM im Verwaltungsbereich?",
+    "fr": "Qu'est-ce que le Designer LLM dans l'administration ?",
+    "es": "¿Qué es el Designer LLM en el panel de administración?",
+    "pt": "O que é o Designer LLM na administração?",
+    "zh": "管理后台中的Designer LLM是什么？",
+    "ar": "ما هو Designer LLM في لوحة الإدارة؟",
+    "it": "Cos'è il Designer LLM nell'area amministrativa?",
+    "ru": "Что такое Designer LLM в разделе администрирования?",
+    "ja": "管理画面にあるDesigner LLMとは何ですか？",
+    "hi": "एडमिन में Designer LLM क्या है?"
+   },
+   "a": {
+    "tr": "Yönetim altında Designer LLM bulunur, yalnızca süper yöneticiler (superadmin+) içindir. Burada tasarımcının bildiği her şeyi okuyabilirsin: tasarımlar ve düzen türleri (tam genişlik, kutulu veya özel düzen), genişlik, kapsayıcı ve arka planlar, seçenekler ve değerleri, bileşenler, sorular ve tasarımcıya verilen metinler. Bu alan yalnızca okunabilir.",
+    "pl": "W sekcji Administracja znajduje się Designer LLM, dostępny tylko dla superadministratora+. Możesz tam przeczytać wszystko, co wie projektant: style projektów wraz z typem układu (pełna szerokość, w ramce lub własny układ), szerokość, kontener i tła, opcje wraz z ich wartościami, komponenty, pytania oraz teksty przekazywane projektantowi. Sekcja ta jest tylko do odczytu.",
+    "uk": "У розділі Адміністрування є Designer LLM, доступний лише для супер-адміністратора+. Тут можна переглянути все, що знає дизайнер: дизайни з типом макета (повна ширина, в рамці або власне розташування), ширину, контейнер і фони, опції з їхніми значеннями, компоненти, запитання та тексти, які отримує дизайнер. Цей розділ призначений лише для перегляду.",
+    "id": "Di bagian Admin terdapat Designer LLM, hanya untuk superadmin+. Di sini kamu bisa membaca semua yang diketahui oleh desainer: desain dengan jenis tata letak (lebar penuh, boxed, atau tata letak khusus), lebar, kontainer dan latar belakang, opsi beserta nilainya, komponen, pertanyaan, dan teks yang diberikan kepada desainer. Bagian ini hanya untuk dibaca.",
+    "en": "Under Admin you'll find Designer LLM, available only for a super admin+. Here you can read everything the designer knows: the designs with their layout type (full width, boxed, or custom layout), width, container and backgrounds, the options with their values, the components, the questions, and the texts the designer receives. It's read-only.",
+    "de": "Unter Verwaltung findest du Designer LLM, nur verfügbar für einen Super-Administrator+. Hier kannst du alles einsehen, was der Designer weiß: die Designs mit Layouttyp (volle Breite, Boxed oder eigenes Layout), Breite, Container und Hintergründe, die Optionen mit ihren Werten, die Komponenten, die Fragen und die Texte, die der Designer erhält. Es ist nur lesbar.",
+    "fr": "Sous Administration se trouve Designer LLM, réservé aux super administrateurs+. Vous y trouverez tout ce que le designer sait : les designs avec leur type de mise en page (pleine largeur, boxed ou mise en page personnalisée), la largeur, le conteneur et les arrière-plans, les options avec leurs valeurs, les composants, les questions et les textes que reçoit le designer. C'est uniquement en lecture seule.",
+    "es": "En Administración encontrarás Designer LLM, disponible solo para un superadministrador+. Allí puedes consultar todo lo que el designer conoce: los diseños con su tipo de diseño (ancho completo, boxed o diseño personalizado), ancho, contenedor y fondos, las opciones con sus valores, los componentes, las preguntas y los textos que recibe el designer. Es solo de lectura.",
+    "pt": "Em Administração encontra-se o Designer LLM, disponível apenas para um superadministrador+. Aqui você pode consultar tudo o que o designer sabe: os designs com o tipo de layout (largura total, boxed ou layout personalizado), largura, contentor e fundos, as opções com os seus valores, os componentes, as perguntas e os textos que o designer recebe. É apenas para leitura.",
+    "zh": "在管理后台中可以找到Designer LLM，仅超级管理员+可用。在这里你可以查看设计器所了解的一切：包括布局类型的设计（全宽、盒装或自定义布局）、宽度、容器和背景、带有数值的选项、组件、问题以及设计器收到的文本。此功能仅供查看。",
+    "ar": "ضمن الإدارة ستجد Designer LLM، وهو متاح فقط للمشرف الأعلى+. هنا يمكنك الاطلاع على كل ما يعرفه المصمم: التصاميم مع نوع التخطيط (عرض كامل، محاط بصندوق، أو تخطيط مخصص)، العرض، الحاوية والخلفيات، الخيارات بقيمها، المكونات، الأسئلة والنصوص التي يتلقاها المصمم. هذه الميزة للقراءة فقط.",
+    "it": "Sotto Amministrazione trovi Designer LLM, disponibile solo per un super amministratore+. Qui puoi leggere tutto ciò che il designer conosce: i design con il tipo di layout (larghezza intera, boxed o layout personalizzato), larghezza, contenitore e sfondi, le opzioni con i loro valori, i componenti, le domande e i testi che il designer riceve. È solo in sola lettura.",
+    "ru": "В разделе Администрирование находится Designer LLM, доступный только для супер администратора+. Здесь вы можете просматривать всё, что знает дизайнер: дизайны с типом макета (на всю ширину, в рамке или собственная компоновка), ширину, контейнер и фоны, параметры с их значениями, компоненты, вопросы и тексты, которые получает дизайнер. Это только для просмотра.",
+    "ja": "管理画面にはDesigner LLMがあり、スーパー管理者以上のみが利用できます。ここでは、デザイナーが把握しているすべての情報を確認できます：レイアウトタイプ（全幅、ボックス、またはカスタムレイアウト）を含むデザイン、幅、コンテナと背景、値を持つオプション、コンポーネント、質問、そしてデザイナーが受け取るテキストです。これは閲覧専用です。",
+    "hi": "एडमिन के अंतर्गत Designer LLM है, जो केवल सुपर एडमिन+ के लिए उपलब्ध है। यहाँ आप डिज़ाइनर जो कुछ भी जानता है वह पढ़ सकते हैं: लेआउट प्रकार (पूरी चौड़ाई, बॉक्स्ड या कस्टम लेआउट) वाले डिज़ाइन, चौड़ाई, कंटेनर और बैकग्राउंड, मानों के साथ विकल्प, घटक, प्रश्न, और डिज़ाइनर को मिलने वाले टेक्स्ट। यह केवल पढ़ने के लिए है।"
+   }
   }
  }
 }

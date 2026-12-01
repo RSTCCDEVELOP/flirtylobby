@@ -687,6 +687,12 @@ def clean_brief(patch, old):
             pass
     if "photos" in p:
         b["photos"] = _clean_photos(p["photos"], b.get("photos"))
+    if "page_photo" in p:  # a photo of the list as the background of the PAGE (dragged onto the preview); "" removes it
+        ok = {str(x.get("id")) for x in b.get("photos") or []}
+        if str(p["page_photo"] or "") in ok:
+            b["page_photo"] = int(p["page_photo"])
+        elif not p["page_photo"]:
+            b.pop("page_photo", None)
     if "modules_off" in p:  # the modules and plugins that the user does NOT want (all others are used, also the ones that are added later)
         known = {i["key"] for i in module_items()}
         b["modules_off"] = [k for k in (p["modules_off"] if isinstance(p["modules_off"], list) else []) if k in known][:80]
@@ -730,6 +736,8 @@ def clean_brief(patch, old):
     if key and b.get("design_model") != key:
         b["design_model"] = key  # (only the layout: the colours, fonts and photos stay those of the customer)
         b.pop("design_model_auto", None)
+        if designmodel.content_width(designmodel.get(key)) is not None and "max_width" not in (b.get("locked") or []):
+            b["max_width"] = designmodel.content_width(designmodel.get(key))  # the width of the design (page-wide or a column) is shown in the settings
     return b
 
 
@@ -1265,6 +1273,12 @@ def theme_values(b):
     if dm:  # the header, menu, top bar and fonts of the chosen design model (the colours stay those of the brief)
         extra, _e = T.validate(designmodel.layout_theme(dm))  # layout only
         v.update({k: x for k, x in extra.items() if not (k == "header_width" and b.get("header_wide"))})
+        if designmodel.layout_type(dm) == "boxed":  # a boxed design: the column with its own container, the page background around it (separate settings of the theme)
+            c = designmodel.container(dm)
+            v["layout_box"] = "boxed"
+            v.update({f"box_{k}": c[k] for k in ("radius", "shadow", "border_w", "border_c", "bg") if k in c} | ({"box_pad": c["padding"]} if "padding" in c else {}) | ({"box_margin": c["margin"]} if "margin" in c else {}))
+        else:
+            v["layout_box"] = "full"
     clean, _errors = T.validate(TI._complete(v))
     return clean
 
@@ -1324,6 +1338,12 @@ MAX_WIDTHS = (960, 1100, 1280, 1440, 0)  # the maximum width of the content in p
 
 
 def max_width_of(b):
+    """The maximum width of the content. A design model that is page-wide (or a column) decides it, unless the customer locked his own width; else the width of the brief (1100 by default)."""
+    from . import designmodel as _dmw
+
+    mw = _dmw.content_width(_dmw.get((b or {}).get("design_model"))) if (b or {}).get("design_model") else None
+    if mw is not None and "max_width" not in ((b or {}).get("locked") or []):
+        return mw
     try:
         w = int((b or {}).get("max_width", 1100))
     except (TypeError, ValueError):
@@ -1349,7 +1369,20 @@ def layout_css(b):
         side_css = (".pagebg-sides{position:fixed;inset:0;z-index:0;display:grid;grid-template-columns:1fr min(var(--content-w,1100px),60%) 1fr;grid-template-rows:1fr 1fr;gap:.8rem;padding:.8rem;pointer-events:none}"
                     ".pagebg-sides>img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius,14px)}.pagebg-sides>img:nth-child(1){grid-column:1;grid-row:1}.pagebg-sides>img:nth-child(2){grid-column:1;grid-row:2}.pagebg-sides>img:nth-child(3){grid-column:3;grid-row:1}.pagebg-sides>img:nth-child(4){grid-column:3;grid-row:2}"
                     "body>header,body>main,body>footer{position:relative;z-index:1}body>main{border-radius:var(--radius,14px)}@media (max-width:900px){.pagebg-sides{display:none}}\n")
-    return side_css + LAYOUT_CSS.replace("__MAXW__", mw) + f"body {{ background: var(--page, var(--bg)); }}  /* the page colour: the whole page, 100% wide */\nbody > main {{ max-width: {mw}; margin-left: auto; margin-right: auto; margin-bottom: 0; padding-bottom: 0; background: var(--bg); }}  /* the frontend: the column up to the maximum width, with its own colour: the elements, blocks and heroes stand in it. The header has the same width as the column (and the footer too), unless the customer asked for a wider header / footer (brief header_wide, footer_wide) */\n" + ("" if (b or {}).get("header_wide") else f"body > header {{ max-width: {mw}; margin-left: auto; margin-right: auto; box-sizing: border-box; }}\n") + ("" if (b or {}).get("footer_wide") else f"body > footer {{ max-width: {mw}; margin-left: auto; margin-right: auto; box-sizing: border-box; }}\n") + "body > footer { margin-top: 0; }\n" + f".container, .band .container {{ max-width: {mw}; margin: 0 auto; padding: 0 1.25rem; box-sizing: border-box; width: 100%; }}\n" + GALLERY_CSS
+    photo_css = ""
+    if _dmm is not None and _dmz.page_photo(_dmm):
+        photo_css += (".pagebg-photo{position:fixed;inset:0;z-index:0;pointer-events:none}.pagebg-photo>img{width:100%;height:100%;object-fit:cover;display:block}"
+                      f".pagebg-photo::after{{content:'';position:absolute;inset:0;background:rgba(0,0,0,{_dmz.page_photo(_dmm)['overlay']})}}body>header,body>main,body>footer{{position:relative;z-index:1}}@media (max-width:900px){{.pagebg-photo{{display:none}}}}\n")
+    box_css = ""
+    if _dmm is not None and _dmz.layout_type(_dmm) in ("boxed", "custom") and _dmz.container(_dmm):  # the content container of a boxed design: its own radius, shadow, border, padding and margin (separate from the page background)
+        c = _dmz.container(_dmm)
+        shadow = {"soft": "0 8px 30px rgba(0,0,0,.12)", "strong": "0 18px 60px rgba(0,0,0,.28)"}.get(c.get("shadow"), "none")
+        box_css = (f"body > main {{ background: var(--bg); border-radius: {c.get('radius', 0)}px; box-shadow: {shadow}; padding: {c.get('padding', 0)}px; margin-top: {c.get('margin', 0)}px; margin-bottom: {c.get('margin', 0)}px;"
+                   + (f" border: {c['border_w']}px solid {c.get('border_c', 'var(--line)')};" if c.get("border_w") else "") + " }  /* container of the design */\n").replace("{ background", "{ background")
+    pp = next((x for x in b.get("photos") or [] if str(x.get("id")) == str(b.get("page_photo") or "x") and x.get("file")), None)
+    if pp:  # a photo is the background of the page (behind the content): it covers the page and stays when scrolling
+        photo_css = f"body {{ background: var(--page, var(--bg)) url(img/{pp['file']}) center / cover fixed no-repeat; }}  /* a photo as the page background */\n"
+    return side_css + LAYOUT_CSS.replace("__MAXW__", mw) + f"body {{ background: var(--page, var(--bg)); }}  /* the page colour: the whole page, 100% wide */\nbody > main {{ max-width: {mw}; margin-left: auto; margin-right: auto; margin-bottom: 0; padding-bottom: 0; background: var(--bg); }}  /* the frontend: the column up to the maximum width, with its own colour: the elements, blocks and heroes stand in it. The header has the same width as the column (and the footer too), unless the customer asked for a wider header / footer (brief header_wide, footer_wide) */\n" + ("" if (b or {}).get("header_wide") else f"body > header {{ max-width: {mw}; margin-left: auto; margin-right: auto; box-sizing: border-box; }}\n") + ("" if (b or {}).get("footer_wide") else f"body > footer {{ max-width: {mw}; margin-left: auto; margin-right: auto; box-sizing: border-box; }}\n") + "body > footer { margin-top: 0; }\n" + f".container, .band .container {{ max-width: {mw}; margin: 0 auto; padding: 0 1.25rem; box-sizing: border-box; width: 100%; }}\n" + GALLERY_CSS + box_css + photo_css
 
 
 def themed(files, b):
@@ -2074,8 +2107,9 @@ def _site_plan(pk, job, pages):
     if not b.get("design_model"):  # nothing named: a design that fits the kind of website (another one each time) gives the header and the menu, and a recommended structure; the designer still plans the sections
         picked = _dm0.pick(b)
         if picked:
-            b = {**b, "design_model": picked, "design_model_auto": True}
-            SiteDesignJob.objects.filter(pk=pk).update(brief={**(SiteDesignJob.objects.get(pk=pk).brief or {}), "design_model": picked, "design_model_auto": True})
+            _w = _dm0.content_width(_dm0.get(picked)) if "max_width" not in (b.get("locked") or []) else None
+            b = {**b, "design_model": picked, "design_model_auto": True, **({"max_width": _w} if _w is not None else {})}
+            SiteDesignJob.objects.filter(pk=pk).update(brief={**(SiteDesignJob.objects.get(pk=pk).brief or {}), "design_model": picked, "design_model_auto": True, **({"max_width": _w} if _w is not None else {})})
     if b.get("design_model_auto") and _dm0.get(b.get("design_model")):
         prompt += "\n\nRECOMMENDED STRUCTURE of the start page (a design that fits this kind of website; follow its rhythm, adapt the content, you may change sections): " + " -> ".join(
             (x.get("tag") or x.get("sysobject") or "band[" + " | ".join(c.get("tag") or "?" for c in x.get("cells") or []) + "]") for x in _dm0.home_sections(_dm0.get(b["design_model"])))
@@ -2246,6 +2280,8 @@ def _side_slots(brief):
     from . import designmodel as _dmz
 
     dm = _dmz.get((brief or {}).get("design_model")) if (brief or {}).get("design_model") else None
+    if _dmz.page_photo(dm):  # one photograph behind the whole page (a boxed design): the PAGE background, darkened by a layer
+        return '<div class="pagebg-photo" aria-hidden="true"><img src="img/page-photo.jpg" alt="Photographic background of the page, matching the business and the mood of the design"></div>\n'
     if _dmz.page_background(dm).get("layout") != "sides":
         return ""
     alts = ("Lifestyle portrait for the page background, left top", "Lifestyle group photo for the page background, left bottom", "Lifestyle portrait for the page background, right top", "Lifestyle detail photo for the page background, right bottom")
@@ -3910,6 +3946,18 @@ def _thumb(raw, w=170):
         return ""
 
 
+def upload_page_image(job, upload_id, page):
+    """The full size picture of one page of an uploaded PDF as a data url (to look at it large and to copy it): {image}."""
+    import base64
+
+    u = next((x for x in (job.brief or {}).get("uploads") or [] if x.get("id") == upload_id), None)
+    keys = (u or {}).get("page_keys") or []
+    if not keys or not str(page).isdigit() or not 1 <= int(page) <= len(keys):
+        raise ValueError("Deze pagina is er niet.")
+    with default_storage.open(keys[int(page) - 1], "rb") as f:
+        return {"image": "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()}
+
+
 def _apply_pages(u, pages):
     """The chosen pages of a PDF become the design material: their pictures, their text, their colours and facts. u is changed (and returned)."""
     keys, texts = u.get("page_keys") or [], u.get("page_texts") or []
@@ -4067,7 +4115,7 @@ def remove_upload(job, upload_id):
 
 
 def uploads_public(b):
-    return [{"id": u.get("id"), "name": u.get("name"), "pages": u.get("pages"), "images": len(u.get("images") or []), **({"thumbs": u.get("page_thumbs") or [], "selected": u.get("selected") or [1]} if u.get("page_keys") else {})} for u in (b or {}).get("uploads") or []]
+    return [{"id": u.get("id"), "name": u.get("name"), "pages": u.get("pages"), "images": len(u.get("images") or []), **({"thumbs": u.get("page_thumbs") or [], "page_thumbs": u.get("page_thumbs") or [], "selected": u.get("selected") or [1]} if u.get("page_keys") else {})} for u in (b or {}).get("uploads") or []]
 
 
 def upload_shots(b, limit=6):
@@ -4122,7 +4170,7 @@ def chat(job, text, shots=None, ui_lang=""):
     if pg:  # the first question is only which page of the PDF is the design (no AI call yet)
         n = len(pg["page_keys"])
         msgs.append({"role": "ai", "text": "Je PDF heeft meerdere pagina's. Eerst één vraag: welke pagina('s) moet ik voor het ontwerp gebruiken?",
-                     "questions": [{"id": SOURCE_QID, "q": "Welke pagina('s) van de PDF zijn het ontwerp?", "type": "multi", "options": [f"Pagina {i}" for i in range(1, n + 1)], "default": [f"Pagina {i}" for i in (pg.get("selected") or [1])]}]})
+                     "questions": [{"id": SOURCE_QID, "q": "Welke pagina('s) van de PDF zijn het ontwerp?", "type": "multi", "options": [f"Pagina {i}" for i in range(1, n + 1)], "default": [f"Pagina {i}" for i in (pg.get("selected") or [1])], "thumbs": list(pg.get("page_thumbs") or []), "upload": pg.get("id")}]})
         SiteDesignJob.objects.filter(pk=job.pk).update(brief=b, status="done", progress=100, step="", error="", messages=msgs, updated_at=timezone.now())
         return
     if material and not has and b.get("prefill") is None and not any(m.get("questions") or m.get("ask") for m in (job.messages or [])):

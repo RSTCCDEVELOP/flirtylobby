@@ -309,3 +309,33 @@ def test_the_usp_bar_becomes_a_row_with_an_icon_and_a_text_per_promise(taken_apa
     assert len(rows) == 1 and "code" not in _types(rows) and rows[0]["anchor"] == "sec"
     assert len(rows[0]["cells"]) == 4 and _types(rows).count("icon") == 4 and _types(rows).count("text") == 4
     assert "14 dagen bedenktijd" in rows[0]["cells"][1]["items"][1]["html"]
+
+
+GEN_COLORS = {"card": "#ffffff", "primary": "#800000"}
+
+
+def test_cards_component_becomes_a_picture_heading_text_and_button_per_card(taken_apart):
+    root = parse_html('<div data-easy2edit-tag="ui-cards"><section><div class="e2e-grid">'
+                      '<article class="e2e-card"><img src="img/a.jpg"><h3>Een</h3><p>Tekst een</p><a class="e2e-btn" href="x.html">Meer</a></article>'
+                      '<article class="e2e-card"><img src="img/b.jpg"><h3>Twee</h3><p>Tekst twee</p></article></div></section></div>')
+    rows = [{"title": "c", "cells": [{"items": [{"type": "code", "kit": True, "tag": "ui-cards"}]}]}]
+    out = DR.expand_native(rows, root, {"img/a.jpg": 0, "img/b.jpg": 1}, GEN_COLORS)
+    cells = out[-1]["cells"]
+    assert len(cells) == 2 and [i["type"] for i in cells[0]["items"]] == ["image", "heading", "text", "button"] and cells[1]["items"][0]["img"] == 1
+    assert all(i["type"] != "code" for r in out for c in r["cells"] for i in c["items"])
+
+
+def test_stack_of_headings_stays_one_vertical_cell_and_pills_become_buttons(taken_apart):
+    root = parse_html('<div data-easy2edit-tag="ui-section-heading"><div class="e2e-stack"><header><h2>A</h2></header><header><h2>B</h2></header></div></div>')
+    rows = [{"cells": [{"items": [{"type": "code", "kit": True, "tag": "ui-section-heading"}]}]}]
+    out = DR.expand_native(rows, root, {}, GEN_COLORS)
+    assert len(out[-1]["cells"]) == 1 and len(out[-1]["cells"][0]["items"]) == 2
+    root = parse_html('<div data-easy2edit-tag="ui-category-pills"><div><a href="a.html">Jurken</a><a href="b.html">Tops</a></div></div>')
+    out = DR.expand_native([{"cells": [{"items": [{"type": "code", "kit": True, "tag": "ui-category-pills"}]}]}], root, {}, GEN_COLORS)
+    assert [c["items"][0]["type"] for c in out[-1]["cells"]] == ["button", "button"]
+
+
+def test_other_hero_designs_become_text_and_picture_objects():
+    node = _node('<div data-easy2edit-tag="ui-hero-bold"><section class="e2e-hero"><div class="e2e-hero__body"><h1>Titel</h1><p>Tekst</p><a class="e2e-btn" href="x.html">Ga</a></div><img src="img/h.jpg"></section></div>')
+    rows = DR.native_component_rows(node, {"img/h.jpg": 5})
+    assert rows and [i["type"] for c in rows[0]["cells"] for i in c["items"]] == ["heading", "text", "button", "image"]

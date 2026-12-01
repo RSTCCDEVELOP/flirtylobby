@@ -277,6 +277,7 @@ urlpatterns = [
     path("sitecreator/<uuid:pk>/failed/", views.sitecreator_failed),
     path("sitecreator/<uuid:pk>/prefill/", views.sitecreator_prefill),
     path("sitecreator/<uuid:pk>/missing/", views.sitecreator_missing),
+    path("designer-llm/", views.designer_llm),
     path("component-requests/", views.component_requests),
     path("component-requests/<int:pk>/", views.component_request_item),
     path("sitecreator/<uuid:pk>/more-photos/", views.sitecreator_more_photos),

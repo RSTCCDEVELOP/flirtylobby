@@ -14,8 +14,9 @@ import { BUTTON_HELP, HEADER_HELP, ITEM_HELP, KIND_HELP } from "../lib/item-help
 // Item help in the dashboard: the "?" at the top right > Item help switches it on (the event "item-help"). The page is dimmed and every tile, menu item and button that is pointed at tells what it does,
 // like the help in edit mode. Esc, or Item help again, switches it off.
 const SIDEBAR = ".sidebar a[href]";
-const BUTTONS = ".content .btn, .content button, .overlay .btn, .overlay button";
-const SELECTOR = ["[data-help]", "[data-help-text]", "[data-help-key]", SIDEBAR, BUTTONS, ...HEADER_HELP.map(([s]) => s)].join(",");
+const BUTTONS = ".content .btn, .content button, .overlay .btn, .overlay button, .pb-objpop .btn, .pb-objpop button";
+const CREATOR = ".pb-objpop [title], .pb-objpop [aria-label]";  // the creator and other pop-ups: a part without its own help text explains itself with its title
+const SELECTOR = ["[data-help]", CREATOR, "[data-help-text]", "[data-help-key]", SIDEBAR, BUTTONS, ...HEADER_HELP.map(([s]) => s)].join(",");
 
 const labelOf = (el) => (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim();
 const textOf = (el) => {
@@ -36,7 +37,9 @@ const textOf = (el) => {
   const a = el.closest(SIDEBAR);
   if (a) { const h = (a.getAttribute("href") || "").split("?")[0]; if (ITEM_HELP[h]) return ITEM_HELP[h]; }
   const hit = HEADER_HELP.find(([s]) => el.closest(s));
-  return hit ? hit[1] : "";
+  if (hit) return hit[1];
+  const own3 = el.closest(CREATOR);  // a pop-up (the creator): its title is the explanation, else its label
+  return own3 ? (own3.getAttribute("title") || "") : "";
 };
 
 export default function ItemHelp() {

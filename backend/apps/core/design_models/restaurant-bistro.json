@@ -1,0 +1,84 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "restaurant-bistro",
+ "name": "Restaurant Bistro",
+ "description": "Restaurant website, full width: text on a deep brand-colour panel on the left, photograph on the right, accent button; finder, three cards, a closing band and the footer.",
+ "tags": [
+  "restaurant",
+  "hospitality",
+  "full-width"
+ ],
+ "match": [
+  "restaurant bistro",
+  "restaurant bistro"
+ ],
+ "brief": {
+  "business": "Restaurant and brasserie",
+  "audience": "visitors who want to get in touch",
+  "tone": "bistro",
+  "languages": [
+   "en"
+  ]
+ },
+ "surfaces": {
+  "page": "neutral-tint"
+ },
+ "layout_type": "full",
+ "max_width": 0,
+ "theme": {
+  "header_layout": "classic",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "header_width": "full",
+  "menu_style": "text"
+ },
+ "menu": [
+  {
+   "title": "Menu"
+  },
+  {
+   "title": "Locations"
+  },
+  {
+   "title": "Groups"
+  },
+  {
+   "title": "About"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Restaurant website, full width: text on a deep brand-colour panel on the left, photograph on the right, accent button; finder, three cards, a closing band and the footer.",
+   "sections": [
+    {
+     "tag": "ui-hero-split-dark",
+     "id": "hero",
+     "goal": "RESTAURANT / 'A table for every occasion.' / 'From a relaxed lunch to an evening with friends, make yourself at home.' / button 'Request a table'; text on a deep brand-colour panel on the left, photograph on the right, accent button"
+    },
+    {
+     "tag": "ui-booking",
+     "id": "finder",
+     "goal": "'Plan your visit' with the fields Location / Date / Guests / Time and the button 'Request a table'"
+    },
+    {
+     "tag": "ui-cards",
+     "id": "cards",
+     "goal": "'Explore our menu'; three repeatable cards with a photograph, title and an Explore link: Bistro classics, Seasonal lunch, Chef's selection"
+    },
+    {
+     "tag": "ui-cta",
+     "id": "band",
+     "goal": "Band: 'Our locations' / 'Explore menus, opening hours and group dining.' / button 'Contact us'"
+    },
+    {
+     "tag": "ui-footer",
+     "id": "footer",
+     "goal": "Brand, links, contact and privacy"
+    }
+   ]
+  }
+ ]
+}

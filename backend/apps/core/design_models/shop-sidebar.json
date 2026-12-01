@@ -24,6 +24,9 @@
    "nl"
   ]
  },
+ "max_width": 1440,
+ "layout_type": "custom",
+ "custom": "sidebar",
  "theme": {
   "header_layout": "classic",
   "header_style": "solid",

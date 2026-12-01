@@ -20,6 +20,7 @@ import { tx, getLanguage } from "../../../../lib/t";
 import { useAuth } from "../../../../components/AuthContext";
 import { setActiveDesign } from "../../../../lib/activeDesign";
 import Loading from "../../../../components/Loading";
+import ImageLightbox from "../../../../components/ImageLightbox";
 import { captureFrame, saveAsJpg, saveAsPdf } from "../../../../lib/screenshot";
 import { COLOR_ROLES, DARK_ROLES, DEFAULT_COLORS, DEFAULT_DARK, DEVICES, DW_CSS, FONT_NAMES, HexField, MODES, ModulePicker, previewHtml, STEPS, elementOfPath } from "./designKit";
 import { analyseDesign, buildConvertPrompt } from "./aiPrompt";
@@ -546,7 +547,7 @@ function useSource() {  // one choice for the whole screen: every search field, 
 }
 const SourceSelect = ({ value, onChange, style }) => !FREE_ON || !freeList().length ? null : <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={tx("Zoeken bij")} style={style}>{freeList().map((k) => <option key={k} value={k}>{srcLabel(k)}</option>)}<option value="istock">iStock</option></select>;
 
-function Fold({ title, defaultOpen, children, shut, listen }) {
+function Fold({ title, defaultOpen, children, shut, listen, help }) {
   const [open, setOpen] = useState(!!defaultOpen);
   const me = useRef(Math.random().toString(36).slice(2));
   // only ONE block is open at a time (room): opening one folds the others away
@@ -558,7 +559,7 @@ function Fold({ title, defaultOpen, children, shut, listen }) {
   const toggle = () => (open ? setOpen(false) : show());
   return (
     <div data-easy2edit-tag="ui-fold" style={{ margin: ".4rem .7rem 0", border: "1px solid var(--line)", borderRadius: 14, overflow: "hidden", display: "flex", flexDirection: "column", minHeight: 0, minWidth: 0, maxHeight: open ? "45%" : "none", flex: "none" }}>
-      <div role="button" tabIndex={0} aria-expanded={open} onClick={toggle} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(); } }}
+      <div role="button" tabIndex={0} aria-expanded={open} data-help={help ? tx(help) : undefined} onClick={toggle} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(); } }}
         style={{ cursor: "pointer", fontWeight: 600, display: "flex", alignItems: "center", gap: ".4rem", padding: ".5rem .8rem", background: "var(--blue)", color: "#fff", userSelect: "none", flex: "none" }}>
         {title}
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: "auto", flex: "none" }}>{open ? <path d="M6 15l6-6 6 6" /> : <path d="M6 9l6 6 6-6" />}</svg>
@@ -622,7 +623,7 @@ function PhotoSlots({ job, onJob, onShow, onAsk }) {
   const hide = async (slot) => { setBusy(slot.file); try { onJob(await api(`/sitecreator/${job.id}/slot/`, { method: "POST", body: { file: slot.file, hide: true } })); } catch (x) { setErr(errorText(x)); } finally { setBusy(""); } };
   const clear = async (slot) => { setBusy(slot.file); try { onJob(await api(`/sitecreator/${job.id}/slot/`, { method: "DELETE", body: { file: slot.file } })); } catch (x) { setErr(errorText(x)); } finally { setBusy(""); } };
   return (
-    <Fold listen="photos" shut={job.status === "running" || job.status === "stopping"} defaultOpen={open > 0} title={<><IconImage /> {tx("Foto's en video's")} <span className={open ? "badge" : "badge ok"}>{slots.length - open}/{slots.length}</span> <button type="button" className="btn sm" style={{ marginLeft: ".4rem" }} disabled={looking} onClick={(e) => { e.preventDefault(); e.stopPropagation(); look(); }} title={`${tx("Zoek passende foto's en video's op")} ${srcName}`}><IconSearch /> {looking ? tx("Bezig…") : tx("Zoeken")}</button></>}>
+    <Fold help="Foto's en video's: zoek gratis foto's op Unsplash of Pexels, zet ze in je lijst en sleep een foto naar het voorbeeld om hem als achtergrond van de pagina te zetten." listen="photos" shut={job.status === "running" || job.status === "stopping"} defaultOpen={open > 0} title={<><IconImage /> {tx("Foto's en video's")} <span className={open ? "badge" : "badge ok"}>{slots.length - open}/{slots.length}</span> <button type="button" className="btn sm" style={{ marginLeft: ".4rem" }} disabled={looking} onClick={(e) => { e.preventDefault(); e.stopPropagation(); look(); }} title={`${tx("Zoek passende foto's en video's op")} ${srcName}`}><IconSearch /> {looking ? tx("Bezig…") : tx("Zoeken")}</button></>}>
       {source === "istock" && <div className="alert" role="note" style={{ margin: ".4rem 0" }}>{tx("Let op: iStock-foto's zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Kies liever Unsplash: die foto's zijn gratis te gebruiken.")}</div>}
       <p className="muted" style={{ margin: ".4rem 0", fontSize: ".85rem" }}>{source !== "istock" ? freeTx(source, "Zoek foto's en video's op Pexels: die zijn gratis te gebruiken. Een gekozen foto komt meteen in je ontwerp.") : tx("Zoek elke foto of video op iStock, download hem zelf (daar heb je een licentie voor nodig) en zet hem hier in de plek. Tot die tijd staat er een grijs vlak.")}</p>
       <AiCreditAlert text={err} />
@@ -658,7 +659,7 @@ function PhotoSlots({ job, onJob, onShow, onAsk }) {
           const ph = [...(job.brief?.photos || []), ...(job.brief?.videos || [])].find((p) => p.file === x.file);
           const vid = x.kind === "video";
           return (
-            <div key={x.file} className="card" style={{ display: "grid", gap: ".5rem", padding: ".55rem .65rem", minWidth: 0 }}>
+            <div key={x.file} className="card" {...(!vid && ph?.id && !x.extra ? { draggable: true, onDragStart: (e) => { e.dataTransfer.setData("application/x-e2e-photo", String(ph.id)); e.dataTransfer.setData("text/plain", x.file); e.dataTransfer.effectAllowed = "copy"; }, title: tx("Sleep deze foto naar het voorbeeld om hem als achtergrond van de pagina te zetten") } : {})} style={{ display: "grid", gap: ".5rem", padding: ".55rem .65rem", minWidth: 0, ...(!vid && ph?.id && !x.extra ? { cursor: "grab" } : {}) }}>
               <div style={{ display: "flex", gap: ".65rem", alignItems: "flex-start", minWidth: 0 }}>
                 <span style={{ flex: "none", width: 72, height: 72, borderRadius: 10, overflow: "hidden", background: "var(--line)", display: "grid", placeItems: "center", color: "var(--muted)" }}>{ph ? (vid ? <video src={mediaUrl(ph.url)} muted playsInline preload="metadata" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <img loading="lazy" decoding="async" src={mediaUrl(ph.url)} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />) : x.preview ? <a href={x.preview} target="_blank" rel="noopener noreferrer" title={x.source === "pexels" || x.source === "unsplash" ? freeTx(x.source, "Foto van Pexels (gratis te gebruiken)") : tx("Voorbeeld (iStock, met watermerk)")} style={{ display: "block", width: "100%", height: "100%" }}><img src={x.preview} alt={x.title || ""} referrerPolicy="no-referrer" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover" }} /></a> : <IconImage />}</span>
                 <span style={{ flex: 1, minWidth: 0 }}>
@@ -1101,6 +1102,7 @@ function darkAccent(c) {
 }
 
 function QuestionForm({ questions: first, onSend, disabled, accent, jobId, onJob, onChanged, queryHint, firstRound, saved, onSave, picked, colors, mode, onRefView, refViewId }) {
+  const [lightQ, setLightQ] = useState(null);  // a page of the PDF that is shown large
   // the first questionnaire always has a question for the logo and one for photos and videos (own files and iStock), also when the AI did not think of them: two separate drop zones
   const given = [...first];
   const isName = (q) => /^(name|naam|company_?name|business_?name|bedrijfs_?naam|brand)$/i.test(q.id || "");
@@ -1236,6 +1238,13 @@ function QuestionForm({ questions: first, onSend, disabled, accent, jobId, onJob
           : q.type === "text"
             ? <input value={ans[q.id]} maxLength={300} disabled={disabled || filling === q.id} onKeyDown={atEnter(q)} onChange={(e) => set(q.id, e.target.value)} placeholder={filling === q.id ? tx("De AI bedenkt gegevens…") : tx("Jouw antwoord (of laat leeg)")}
               onBlur={bizQ && q.id === bizQ.id && jobId ? () => { const what = String(ans[q.id] || "").trim(); if (what.length >= 8 && asked.current !== what && questions.some(isMedia)) { asked.current = what; askPhotos(what); } } : undefined} />
+            : (q.thumbs || []).length > 0 ? <div style={{ display: "flex", gap: ".5rem", overflowX: "auto", paddingBottom: ".3rem" }}>{q.options.map((o, i) => { const on = q.type === "multi" ? ans[q.id].includes(o) : ans[q.id] === o; return (
+              <div key={o} style={{ flex: "none", position: "relative", border: `2px solid ${on ? "var(--blue)" : "var(--line)"}`, borderRadius: 8, overflow: "hidden", background: "var(--card)", opacity: on ? 1 : .7 }}>
+                <button type="button" onClick={() => setLightQ && setLightQ({ src: q.thumbs[i], title: o, load: jobId ? () => api(`/sitecreator/${jobId}/uploads/?id=${encodeURIComponent(q.upload || "")}&page=${i + 1}`) : null })} title={tx("Klik om groot te bekijken")} aria-label={`${o} ${tx("vergroten")}`} style={{ display: "block", padding: 0, border: 0, background: "none", cursor: "zoom-in" }}>
+                  {q.thumbs[i] ? <img src={q.thumbs[i]} alt={o} style={{ display: "block", height: 150, width: "auto" }} /> : <span style={{ display: "block", height: 150, width: 100 }} />}
+                </button>
+                <button type="button" disabled={disabled} aria-pressed={on} onClick={() => (q.type === "multi" ? toggle(q, o) : set(q.id, on ? "" : o))} style={{ position: "absolute", left: 4, top: 4, padding: "0 .5rem", height: 22, borderRadius: 11, border: 0, cursor: disabled ? "default" : "pointer", background: on ? "var(--blue)" : "rgba(0,0,0,.55)", color: "#fff", fontSize: ".72rem" }}>{on ? "✓ " : ""}{o}</button>
+              </div>); })}{lightQ && <ImageLightbox src={lightQ.src} title={lightQ.title} load={lightQ.load} onClose={() => setLightQ(null)} />}</div>
             : <div style={{ display: "flex", flexWrap: "wrap", gap: ".35rem" }}>{optsOf(q).map((o) => { const on = q.type === "multi" ? ans[q.id].includes(o) : ans[q.id] === o; return <button key={o} type="button" disabled={disabled} aria-pressed={on} onClick={() => (q.type === "multi" ? toggle(q, o) : set(q.id, on ? "" : o))} style={chip(on)}>{o}</button>; })}</div>}
         </div>
       ))}
@@ -1276,7 +1285,7 @@ function PartsBlock({ job, catalog, onOpen, onChange }) {
   const list = partsOf(b);
   const running = job.status === "running" || job.status === "stopping";
   return (
-    <Fold shut={running} defaultOpen={list.length > 0} title={<><IconGrid /> {tx("Objecten")} <span className={list.length ? "badge ok" : "badge"}>{list.length}</span></>}>
+    <Fold help="Objecten: de systeemonderdelen (zoals een webshop, agenda of formulier) die in je ontwerp komen. Open dit blok om ze aan of uit te zetten." shut={running} defaultOpen={list.length > 0} title={<><IconGrid /> {tx("Objecten")} <span className={list.length ? "badge ok" : "badge"}>{list.length}</span></>}>
       <div style={{ display: "grid", gap: ".6rem", marginTop: ".3rem" }} data-easy2edit-tag="ui-parts-block">
         <small className="muted">{tx("Componenten, systeemobjecten en widgets die in je website moeten zitten. De ontwerper neemt ze mee en installeert wat nodig is.")}</small>
         {list.length > 0 && (
@@ -1372,7 +1381,7 @@ function ThemeBlock({ job, onChanged, onRecolor }) {
   const setColor = (k, v) => push({ ...vals, colors: { ...vals.colors, [k]: v } });
   const roles = [...COLOR_ROLES, ...(vals.color_mode !== "light" ? DARK_ROLES : [])];
   return (
-    <Fold shut={job.status === "running" || job.status === "stopping"} title={<>
+    <Fold help="Kleuren: kies een kleurthema of stel je eigen kleuren in. Sleep het bolletje naast een kleur naar het voorbeeld om hem als achtergrond van de pagina of de inhoud te zetten." shut={job.status === "running" || job.status === "stopping"} title={<>
         <IconPalette /> {tx("Kleuren")}
         <span aria-hidden="true" style={{ display: "inline-flex", gap: 3, marginLeft: ".2rem" }}>{["primary", "secondary", "bg", "text"].map((k) => <i key={k} style={{ width: 14, height: 14, borderRadius: "50%", background: vals.colors[k], border: "1px solid var(--line)" }} />)}</span>
         {busy && <small style={{ opacity: .85 }}>· {tx("Bezig…")}</small>}
@@ -1382,7 +1391,8 @@ function ThemeBlock({ job, onChanged, onRecolor }) {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: ".45rem .8rem" }}>
           {roles.map(([k, l]) => (
             <div key={k} style={{ display: "grid", gap: ".25rem", fontSize: ".85rem", minWidth: 0 }}>
-              <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{tx(l)}</span>
+              <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: ".35rem" }}>
+                <i draggable onDragStart={(e) => { e.dataTransfer.setData("application/x-e2e-color", vals.colors[k] || "#000000"); e.dataTransfer.setData("text/plain", vals.colors[k] || ""); e.dataTransfer.effectAllowed = "copy"; }} title={tx("Sleep deze kleur naar het voorbeeld om hem als achtergrond te zetten")} aria-label={tx("Sleep deze kleur naar het voorbeeld om hem als achtergrond te zetten")} style={{ flex: "none", width: 14, height: 14, borderRadius: "50%", background: vals.colors[k] || "#000", border: "1px solid var(--line)", cursor: "grab" }} />{tx(l)}</span>
               <span style={{ display: "flex", alignItems: "center", gap: ".4rem", minWidth: 0 }}>
                 <ColorInput value={vals.colors[k] || "#000000"} onChange={(e) => setColor(k, e.target.value)} aria-label={tx(l)} style={{ flex: "none", width: 34, height: 28, padding: 0, border: "1px solid var(--line)", borderRadius: 6, cursor: "pointer" }} />
                 <HexField value={vals.colors[k] || ""} onChange={(v) => setColor(k, v)} label={`${tx(l)} (${tx("hex-code")})`} />
@@ -1426,6 +1436,28 @@ export function AiCreatorPopup({ jobId, onClose, onImport, onApply }) {
   useEffect(() => { if (jobId && job?.name) setActiveDesign({ id: jobId, name: job.name }); }, [jobId, job?.name]);
   const [err, setErr] = useState("");
   const [moreOff, setMoreOff] = useState("");  // "not now" for the question about more pictures (per number of missing pictures)
+  const [helpOn, setHelpOn] = useState(false);
+  useEffect(() => { const f = (e) => setHelpOn(!!e.detail); window.addEventListener("item-help-state", f); return () => window.removeEventListener("item-help-state", f); }, []);
+  const [dragKind, setDragKind] = useState("");  // "color" or "photo" while one is dragged: the preview then shows where to drop it
+  useEffect(() => {
+    const start = (e) => { const t = Array.from(e.dataTransfer?.types || []); setDragKind(t.includes("application/x-e2e-color") ? "color" : t.includes("application/x-e2e-photo") ? "photo" : ""); };
+    const end = () => setDragKind("");
+    document.addEventListener("dragstart", start); document.addEventListener("dragend", end); document.addEventListener("drop", end);
+    return () => { document.removeEventListener("dragstart", start); document.removeEventListener("dragend", end); document.removeEventListener("drop", end); };
+  }, []);
+  const dropBg = async (zone, e) => {  // a colour or a photo dropped on the preview: the background of the PAGE (around the content) or of the CONTENT (the sections)
+    e.preventDefault(); setDragKind("");
+    const hex = e.dataTransfer.getData("application/x-e2e-color"), photo = e.dataTransfer.getData("application/x-e2e-photo");
+    try {
+      if (hex) {
+        const c = { ...(job.brief?.colors || {}) };
+        if (zone === "page") { c.page = hex; if (job.brief?.color_mode === "dark") c.dpage = hex; } else { c.bg = hex; if (job.brief?.color_mode === "dark") c.dbg = hex; }
+        await api(`/sitecreator/${jobId}/`, { method: "PATCH", body: { colors: c, ...(zone === "page" ? { page_photo: "" } : {}) } });
+      } else if (photo && zone === "page") await api(`/sitecreator/${jobId}/`, { method: "PATCH", body: { page_photo: Number(photo) } });
+      await reload(true);
+    } catch (x) { setErr(errorText(x)); }
+  };
+  const [light, setLight] = useState(null);  // a picture that is shown large (with a copy button)
   const [reopen, setReopen] = useState(-1);  // an earlier questionnaire that is opened again with the answers of the customer
   const [page, setPage] = useState("index.html");
   const [dev, setDev] = useState("web");
@@ -1494,10 +1526,11 @@ export function AiCreatorPopup({ jobId, onClose, onImport, onApply }) {
       const full = shots.length >= 3;
       const what = await confirmDialog(tx("Wat wil je met deze screenshot doen?"), {
         title: tx("Screenshot"), okLabel: tx("Doorgaan"), cancelLabel: tx("Annuleren"),
-        choices: [...(full ? [] : [{ value: "chat", label: tx("Gebruiken in de chat"), hint: tx("De screenshot gaat mee met je volgende bericht aan de ontwerper.") }]), { value: "copy", label: tx("Kopiëren naar het klembord"), hint: tx("Daarna kun je hem overal plakken (Ctrl+V of Cmd+V).") },
+        choices: [...(full ? [] : [{ value: "chat", label: tx("Gebruiken in de chat"), hint: tx("De screenshot gaat mee met je volgende bericht aan de ontwerper.") }]), { value: "view", label: tx("Bekijken in een popup"), hint: tx("De hele pagina groot in een venster, met een knop om hem te kopiëren.") }, { value: "copy", label: tx("Kopiëren naar het klembord"), hint: tx("Daarna kun je hem overal plakken (Ctrl+V of Cmd+V).") },
           { value: "pdf", label: tx("Opslaan als PDF"), hint: tx("Een PDF van de hele pagina, in één stuk.") }, { value: "jpg", label: tx("Opslaan als JPG"), hint: tx("Een afbeelding van de hele pagina.") }],
       });
       if (what === "chat") setShots((s) => [...s, d]);
+      else if (what === "view") setLight({ src: d, title: tx("Screenshot") });
       else if (what === "pdf" || what === "jpg") {
         try { await (what === "pdf" ? saveAsPdf : saveAsJpg)(d, job?.name || "ontwerp"); } catch (x) { setErr(errorText(x)); }
       }
@@ -1714,6 +1747,7 @@ export function AiCreatorPopup({ jobId, onClose, onImport, onApply }) {
           {!wizard && ready && !running && (onApply
             ? <button type="button" className="btn primary sm" style={{ marginRight: ".6rem" }} onClick={() => setCreateOpen(true)}><IconCheck /> {tx("Alles aanmaken")}</button>
             : <button type="button" className="btn primary sm" style={{ marginRight: ".6rem" }} onClick={() => onImport(job)}>{tx("Importeren in easy2edit")}</button>)}
+          <button type="button" className={`pb-panelx creator-help-btn${helpOn ? " on" : ""}`} onClick={() => window.dispatchEvent(new Event("item-help"))} aria-pressed={helpOn} aria-label={tx("Help")} title={helpOn ? tx("Help uit") : tx("Help: wijs een knop of onderdeel aan voor uitleg")} data-help={tx("Help: zet de uitleg aan of uit. Wijs daarna een knop of onderdeel aan om te zien wat het doet. Esc sluit de help.")} style={{ marginRight: ".3rem", fontWeight: 700, ...(helpOn ? { background: "var(--blue)", color: "#fff", borderRadius: "50%" } : {}) }}>?</button>
           <button type="button" className="pb-panelx" onClick={requestClose} aria-label={tx("Sluiten")}>×</button></div>
         {redoOpen && <RedoPopup busy={!!busy} onClose={() => setRedoOpen(false)} onNew={redesign} onImprove={improveNow} onFocus={() => { setRedoOpen(false); setImproveOpen(true); }} />}
         {improveOpen && <ImprovePopup onClose={() => setImproveOpen(false)} onStart={improve} busy={busy === "improve"} />}
@@ -1726,7 +1760,7 @@ export function AiCreatorPopup({ jobId, onClose, onImport, onApply }) {
               <div ref={chat} style={{ flex: 1, overflowY: "auto", overflowX: "hidden", minWidth: 0, padding: ".9rem", display: "flex", flexDirection: "column", gap: ".6rem" }}>
                 {chatMode && !(job.messages || []).length && <div style={{ alignSelf: "flex-start", maxWidth: "92%", padding: ".55rem .8rem", borderRadius: 12, background: "var(--card)", border: "1px solid var(--line)" }}>{tx("Hoi! Vertel in je eigen woorden wat voor website je wilt: waar is hij voor en voor wie? Ik ontwerp hem met de componenten en modules van easy2edit en je ziet het resultaat rechts. Foto's zoek je zelf op iStock; ik laat zien welke ik nodig heb.")}</div>}
                 {(job.messages || []).map((m, i) => (
-                  <div key={i} {...(m.questions?.length > 0 && i === (job.messages || []).length - 1 ? { "data-questionnaire": "1" } : {})} style={{ alignSelf: m.role === "user" ? "flex-end" : "flex-start", maxWidth: "92%", ...(m.questions?.length ? { width: "92%", boxSizing: "border-box", minWidth: 0 } : {}), padding: ".55rem .8rem", borderRadius: 12, background: m.role === "user" ? "color-mix(in srgb, var(--blue) 18%, var(--card))" : "var(--card)", border: "1px solid var(--line)", whiteSpace: "pre-wrap", overflowWrap: "anywhere", boxSizing: "border-box" }}>{(m.img || []).map((u, k) => <a key={k} href={u} target="_blank" rel="noopener noreferrer" style={{ display: "block", marginBottom: ".4rem" }}><img loading="lazy" decoding="async" src={u} alt={tx("Screenshot")} style={{ display: "block", maxWidth: "100%", borderRadius: 8, border: "1px solid var(--line)" }} /></a>)}{m.role === "ai" && m.ask === "prefill" ? tx(m.text) : m.role === "ai" && m.ask === "photos" ? `${m.placed ? `${tx("Ik heb {0} afbeeldingen ingevuld.", String(m.placed))} ` : ""}${tx("Er zijn nog {0} afbeeldingen leeg.", String(m.n || 0))} ${m.why ? `${tx("Automatisch zoeken lukte niet")}: ${tx(m.why)} ` : ""}${tx("Zoek er meer via stockfoto's: kies bij Foto's en video's voor elke lege plek een foto, en ik vul ze dan in.")}` : m.text}{m.role === "user" && m.text && !m.questions?.length && <button type="button" className="btn sm" style={{ display: "block", marginTop: ".4rem", marginLeft: "auto" }} disabled={running} onClick={() => reloadPrompt(m.text)} title={tx("Zet deze tekst terug in het invoerveld om te wijzigen en opnieuw te sturen")}>{tx("Prompt opnieuw laden")}</button>}{m.questions?.length > 0 && (i === (job.messages || []).length - 1 || reopen === i) && <QuestionForm key={i} onRefView={setRefView} refViewId={refView?.id} picked={job.brief?.picked} colors={job.brief?.colors} mode={job.brief?.color_mode} saved={m.answers} onSave={(a, o) => api(`/sitecreator/${jobId}/answers/`, { method: "POST", body: { index: i, ans: a, own: o } }).catch(() => {})} questions={m.questions} disabled={running || sending} onSend={(t) => sendWith(t)} accent={job.brief?.colors?.primary} jobId={jobId} onJob={merge} onChanged={() => reload(true)} queryHint={job.brief?.name || ""} firstRound={(job.messages || []).filter((x) => x.questions?.length).length === 1} />}{m.questions?.length > 0 && i !== (job.messages || []).length - 1 && <button type="button" className="btn sm" style={{ marginTop: ".5rem" }} onClick={() => setReopen(reopen === i ? -1 : i)}>{reopen === i ? tx("Vragen verbergen") : tx("Vragen opnieuw openen met mijn antwoorden")}</button>}</div>
+                  <div key={i} {...(m.questions?.length > 0 && i === (job.messages || []).length - 1 ? { "data-questionnaire": "1" } : {})} style={{ alignSelf: m.role === "user" ? "flex-end" : "flex-start", maxWidth: "92%", ...(m.questions?.length ? { width: "92%", boxSizing: "border-box", minWidth: 0 } : {}), padding: ".55rem .8rem", borderRadius: 12, background: m.role === "user" ? "color-mix(in srgb, var(--blue) 18%, var(--card))" : "var(--card)", border: "1px solid var(--line)", whiteSpace: "pre-wrap", overflowWrap: "anywhere", boxSizing: "border-box" }}>{(m.img || []).map((u, k) => <a key={k} href={u} onClick={(e) => { e.preventDefault(); setLight({ src: u, title: tx("Screenshot") }); }} style={{ display: "block", marginBottom: ".4rem", cursor: "zoom-in" }}><img loading="lazy" decoding="async" src={u} alt={tx("Screenshot")} style={{ display: "block", maxWidth: "100%", borderRadius: 8, border: "1px solid var(--line)" }} /></a>)}{m.role === "ai" && m.ask === "prefill" ? tx(m.text) : m.role === "ai" && m.ask === "photos" ? `${m.placed ? `${tx("Ik heb {0} afbeeldingen ingevuld.", String(m.placed))} ` : ""}${tx("Er zijn nog {0} afbeeldingen leeg.", String(m.n || 0))} ${m.why ? `${tx("Automatisch zoeken lukte niet")}: ${tx(m.why)} ` : ""}${tx("Zoek er meer via stockfoto's: kies bij Foto's en video's voor elke lege plek een foto, en ik vul ze dan in.")}` : m.text}{m.role === "user" && m.text && !m.questions?.length && <button type="button" className="btn sm" style={{ display: "block", marginTop: ".4rem", marginLeft: "auto" }} disabled={running} onClick={() => reloadPrompt(m.text)} title={tx("Zet deze tekst terug in het invoerveld om te wijzigen en opnieuw te sturen")}>{tx("Prompt opnieuw laden")}</button>}{m.questions?.length > 0 && (i === (job.messages || []).length - 1 || reopen === i) && <QuestionForm key={i} onRefView={setRefView} refViewId={refView?.id} picked={job.brief?.picked} colors={job.brief?.colors} mode={job.brief?.color_mode} saved={m.answers} onSave={(a, o) => api(`/sitecreator/${jobId}/answers/`, { method: "POST", body: { index: i, ans: a, own: o } }).catch(() => {})} questions={m.questions} disabled={running || sending} onSend={(t) => sendWith(t)} accent={job.brief?.colors?.primary} jobId={jobId} onJob={merge} onChanged={() => reload(true)} queryHint={job.brief?.name || ""} firstRound={(job.messages || []).filter((x) => x.questions?.length).length === 1} />}{m.questions?.length > 0 && i !== (job.messages || []).length - 1 && <button type="button" className="btn sm" style={{ marginTop: ".5rem" }} onClick={() => setReopen(reopen === i ? -1 : i)}>{reopen === i ? tx("Vragen verbergen") : tx("Vragen opnieuw openen met mijn antwoorden")}</button>}</div>
                 ))}
                 {(() => { // pictures are still empty after the search: the customer is asked to search more stock photos (opens the block Foto's en video's)
                   const last = (job.messages || [])[(job.messages || []).length - 1];
@@ -1787,15 +1821,18 @@ export function AiCreatorPopup({ jobId, onClose, onImport, onApply }) {
               {blocksOpen && chatMode && <PhotoSlots job={job} onJob={merge} onAsk={async (t) => { try { merge(await api(`/sitecreator/${jobId}/chat/`, { method: "POST", body: { text: t, page, lang: getLanguage() } })); } catch (x) { setErr(errorText(x)); } }} onShow={(file) => { const p = pages.find((q) => String(job.files?.[q.file] || "").toLowerCase().includes(file)); if (p) setPage(p.file); return p?.title || ""; }} />}
               {blocksOpen && (ready || chatMode) && <div aria-hidden="true" style={{ flex: "none", height: ".6rem" }} />}  {/* room between the last block and the line above the input */}
               {uploads.length > 0 && <div style={{ display: "flex", gap: ".4rem", flexWrap: "wrap", padding: ".5rem .7rem 0", borderTop: "1px solid var(--line)" }} aria-label={tx("PDF-bestanden bij je bericht")}>{uploads.map((u) => <span key={u.id} className="badge" style={{ display: "inline-flex", alignItems: "center", gap: ".35rem", padding: ".25rem .5rem", borderRadius: 8, border: "1px solid var(--line)", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>PDF · {u.name}{u.pages ? ` (${u.pages} p.)` : ""}{u.images && !u.page_thumbs ? ` · ${u.images} ${tx("afbeeldingen")}` : ""}<button type="button" className="pb-panelx" onClick={() => dropUpload(u.id)} aria-label={tx("Bestand weghalen")}>×</button></span>)}</div>}
+              {light && <ImageLightbox src={light.src} title={light.title} load={light.load} onClose={() => setLight(null)} />}
               {uploads.filter((u) => (u.page_thumbs || []).length > 1).map((u) => (
                 <div key={`pg-${u.id}`} style={{ padding: ".4rem .7rem 0" }} role="group" aria-label={tx("Kies de pagina's van het ontwerp")}>
                   <small className="muted" style={{ display: "block", marginBottom: ".3rem" }}>{tx("Kies de pagina('s) van het ontwerp")} · {u.name}</small>
                   <div style={{ display: "flex", gap: ".4rem", overflowX: "auto", paddingBottom: ".3rem" }}>
                     {u.page_thumbs.map((src, i) => { const on = (u.selected || [1]).includes(i + 1); return (
-                      <button type="button" key={i} onClick={() => pickPages(u, i + 1)} aria-pressed={on} aria-label={`${tx("Pagina")} ${i + 1}`} title={`${tx("Pagina")} ${i + 1}`} style={{ flex: "none", position: "relative", padding: 0, border: `2px solid ${on ? "var(--blue)" : "var(--line)"}`, borderRadius: 8, overflow: "hidden", background: "var(--card)", cursor: "pointer", opacity: on ? 1 : .6 }}>
-                        <img src={src} alt="" style={{ display: "block", height: 96, width: "auto" }} />
-                        <span style={{ position: "absolute", left: 4, top: 4, minWidth: 20, height: 20, borderRadius: 10, background: on ? "var(--blue)" : "rgba(0,0,0,.55)", color: "#fff", fontSize: ".72rem", display: "grid", placeItems: "center" }}>{i + 1}</span>
-                      </button>); })}
+                      <div key={i} style={{ flex: "none", position: "relative", border: `2px solid ${on ? "var(--blue)" : "var(--line)"}`, borderRadius: 8, overflow: "hidden", background: "var(--card)", opacity: on ? 1 : .7 }}>
+                        <button type="button" onClick={() => setLight({ src, title: `${u.name} · ${tx("Pagina")} ${i + 1}`, load: () => api(`/sitecreator/${jobId}/uploads/?id=${encodeURIComponent(u.id)}&page=${i + 1}`) })} aria-label={`${tx("Pagina")} ${i + 1} ${tx("vergroten")}`} title={tx("Klik om groot te bekijken")} style={{ display: "block", padding: 0, border: 0, background: "none", cursor: "zoom-in" }}>
+                          <img src={src} alt="" style={{ display: "block", height: 96, width: "auto" }} />
+                        </button>
+                        <button type="button" onClick={() => pickPages(u, i + 1)} aria-pressed={on} aria-label={`${tx("Pagina")} ${i + 1}`} title={on ? tx("Pagina gebruiken voor het ontwerp (aan)") : tx("Pagina gebruiken voor het ontwerp")} style={{ position: "absolute", left: 4, top: 4, minWidth: 22, height: 22, borderRadius: 11, border: 0, cursor: "pointer", background: on ? "var(--blue)" : "rgba(0,0,0,.55)", color: "#fff", fontSize: ".72rem", display: "grid", placeItems: "center" }}>{on ? <IconCheck /> : i + 1}</button>
+                      </div>); })}
                   </div>
                 </div>
               ))}
@@ -1803,7 +1840,7 @@ export function AiCreatorPopup({ jobId, onClose, onImport, onApply }) {
               {parts && <PartsPicker job={job} catalog={partCat} onClose={() => setParts(false)} onSaved={savedParts} />}
               <form onSubmit={send} style={{ padding: ".7rem", borderTop: shots.length || uploads.length ? 0 : "1px solid var(--line)", display: "flex", flexDirection: "column", gap: ".5rem" }}>
                 <input ref={upIn} type="file" accept="image/png,image/jpeg,image/webp,application/pdf,.pdf" multiple hidden onChange={(e) => { pickFiles(e.target.files); e.target.value = ""; }} />
-                <textarea ref={inputEl} rows={3} style={{ width: "100%" }} value={text} maxLength={2000} disabled={running} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && (text.trim() || attached)) send(e); }} placeholder={tx("Wat moet er anders? bv. maak de kop rustiger, voeg een prijzenblok toe")} />
+                <textarea ref={inputEl} rows={3} data-help={tx("Typ hier wat je wilt veranderen of toevoegen, bijvoorbeeld: maak de kop rustiger of voeg een prijsblok toe. Ctrl of Cmd + Enter verstuurt.")} style={{ width: "100%" }} value={text} maxLength={2000} disabled={running} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && (text.trim() || attached)) send(e); }} placeholder={tx("Wat moet er anders? bv. maak de kop rustiger, voeg een prijzenblok toe")} />
                 <div style={{ display: "flex", gap: ".5rem", alignItems: "center", justifyContent: "space-between" }}>  {/* the buttons stand under the message: add a file at the left, send at the right */}
                 <span style={{ position: "relative", display: "inline-flex" }}>
                   <button type="button" className="btn" disabled={running || sending || upBusy} onClick={() => setPlus((v) => !v)} aria-haspopup="menu" aria-expanded={plus} aria-label={tx("Toevoegen")} title={tx("Afbeeldingen, PDF-bestanden of systeemonderdelen toevoegen")} style={{ display: "inline-flex", alignItems: "center", gap: ".45rem" }}>{upBusy ? "…" : <IconPlus />}<span>{tx("Bestand of afbeelding toevoegen")}</span></button>
@@ -1844,6 +1881,12 @@ export function AiCreatorPopup({ jobId, onClose, onImport, onApply }) {
               </div>}
               <div style={{ position: "relative", flex: 1, minHeight: 0, display: "flex", justifyContent: "center", background: "var(--bg)", padding: ".6rem" }}>
                 {refView && <RefPreview jobId={jobId} view={refView} onClose={() => setRefView(null)} />}
+                {dragKind && <div style={{ position: "absolute", inset: 0, zIndex: 20, display: "grid", gridTemplateColumns: "1fr 1fr", gap: ".6rem", padding: ".6rem", background: "rgba(0,0,0,.35)" }} aria-label={tx("Hier neerzetten")}>
+                  {[["page", "Achtergrond van de pagina", "De kleur of foto om de inhoud heen."], ["content", "Achtergrond van de inhoud", dragKind === "photo" ? "Een foto kan alleen op de achtergrond van de pagina." : "De kleur van de vlakken en kaarten."]].map(([zone, t, h]) => {
+                    const off = zone === "content" && dragKind === "photo";
+                    return <div key={zone} onDragOver={(e) => { if (!off) e.preventDefault(); }} onDrop={(e) => (off ? e.preventDefault() : dropBg(zone, e))} style={{ display: "grid", placeItems: "center", textAlign: "center", padding: "1rem", borderRadius: 14, border: "2px dashed #fff", background: "rgba(0,0,0,.45)", color: "#fff", opacity: off ? .45 : 1 }}><span><strong style={{ display: "block", fontSize: "1rem" }}>{tx(t)}</strong><small>{tx(h)}</small></span></div>;
+                  })}
+                </div>}
                 {ready && view === "live" && job.applied ? (
                   <div style={{ width, maxWidth: "100%", height: "100%", boxSizing: "border-box", background: "#fff", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", ...(dev === "web" ? {} : { border: `${dev === "phone" || dev === "mobile" ? 10 : 12}px solid #1e293b`, borderRadius: dev === "phone" || dev === "mobile" ? 34 : 24 }) }}>
                     {job.applied

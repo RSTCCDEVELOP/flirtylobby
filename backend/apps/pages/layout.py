@@ -173,6 +173,12 @@ def _style(st):
             out["bg_a"] = min(max(int(st.get("bg_a", 100)), 0), 100)
         except (TypeError, ValueError):
             out["bg_a"] = 100
+    if out.get("bg") and _col(st.get("bg2")):  # a gradient from the background colour to a second colour
+        out["bg2"] = _col(st["bg2"])
+        try:
+            out["bg_angle"] = min(max(int(st.get("bg_angle", 180)), 0), 360)
+        except (TypeError, ValueError):
+            out["bg_angle"] = 180
     if _col(st.get("color")):
         out["color"] = _col(st["color"])
     if st.get("font") in FONTS:

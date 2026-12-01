@@ -13,6 +13,7 @@ import { tx } from "../lib/t";
 import MenuEditorPopup from "./MenuEditorPopup";
 import NewPagePopup from "./NewPagePopup";
 import PageSettingsPanel from "./PageSettingsPanel";
+import SiteBoxSettings from "./SiteBoxSettings";
 import SiteFxSettings from "./SiteFxSettings";
 import { useSession } from "./Session";
 
@@ -154,6 +155,7 @@ export default function EditorShell({ open, setOpen, view, setView, title, savin
             <div className="pb-sb-pane" hidden={view !== "structure"}>{structure}</div>
             <div className="pb-sb-pane" hidden={view !== "page"}><PageSettingsPanel lead={<div ref={setPageTarget} className="pb-sb-page" />} /></div>
             <div className="pb-sb-pane" hidden={view !== "settings"}>
+              {part === "global" && <SiteBoxSettings />}
               {part === "global" && <SiteFxSettings />}
               {part !== "global" && !hasSettings && <p className="muted pb-sb-hint">{tx("Klik op het tandwiel van een blok of onderdeel op de pagina: de instellingen staan dan hier.")}</p>}
               {actions}

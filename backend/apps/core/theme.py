@@ -271,6 +271,18 @@ def _mode_colors(prefix, mode, d):
     ]
 
 
+def media(key, label):
+    """A picture of the media library (the id of the item; 0 = none). The page and the container background use it (see build())."""
+    return {"key": key, "label": label, "type": "media", "default": 0, "css": None, "mode": "both"}
+
+
+BOX_LAYOUTS = [{"value": "full", "label": "Volledige breedte (100%)", "css": ""}, {"value": "boxed", "label": "Boxed: een kolom met eigen achtergrond eromheen", "css": ""}]
+BG_SIZES = [{"value": "cover", "label": "Vullen (cover)", "css": ""}, {"value": "contain", "label": "Passend (contain)", "css": ""}, {"value": "auto", "label": "Origineel", "css": ""}, {"value": "custom", "label": "Eigen formaat", "css": ""}]
+BG_POS = [{"value": v, "label": l, "css": ""} for v, l in (("center", "Midden"), ("top", "Boven"), ("bottom", "Onder"), ("left", "Links"), ("right", "Rechts"))]
+BG_REPEAT = [{"value": v, "label": l, "css": ""} for v, l in (("no-repeat", "Niet herhalen"), ("repeat", "Herhalen"), ("repeat-x", "Horizontaal herhalen"), ("repeat-y", "Verticaal herhalen"))]
+BG_ATTACH = [{"value": "scroll", "label": "Scrolt mee", "css": ""}, {"value": "fixed", "label": "Blijft staan", "css": ""}]
+BOX_SHADOWS = [{"value": "none", "label": "Geen", "css": ""}, {"value": "soft", "label": "Zacht", "css": ""}, {"value": "strong", "label": "Sterk", "css": ""}]
+
 SCHEMA = [
     {"key": "devices", "label": "Weergave per apparaat", "fields": [
         choice("device_mobile", "Mobiel (telefoon in de browser)", "yes", None, YESNO),
@@ -305,6 +317,34 @@ SCHEMA = [
         number("fx_glow_size", "Lichtvlek: grootte", 260, None, "px", 120, 500, 20),
         number("fx_glow_strength", "Lichtvlek: sterkte", 22, None, "%", 5, 50, 1),
         number("fx_parallax_amount", "Meebewegende afbeeldingen: afstand", 8, None, "px", 2, 24, 1),
+    ]},
+    {"key": "page_box", "label": "Pagina en container", "fields": [  # the page background (around the site) and the container (the column of a boxed website): each with its own colour, gradient and picture
+        choice("layout_box", "Indeling van de website", "full", None, BOX_LAYOUTS),
+        colorref("page_bg_to", "Pagina-achtergrond: tweede kleur (verloop)", None),
+        number("page_bg_angle", "Pagina-achtergrond: hoek van het verloop", 180, None, "°", 0, 360, 15),
+        media("page_bg_image", "Pagina-achtergrond: afbeelding"),
+        choice("page_bg_size", "Pagina-achtergrond: formaat", "cover", None, BG_SIZES),
+        number("page_bg_size_pct", "Pagina-achtergrond: eigen formaat (breedte)", 60, None, "%", 5, 200, 5),
+        choice("page_bg_pos", "Pagina-achtergrond: plek", "center", None, BG_POS),
+        choice("page_bg_repeat", "Pagina-achtergrond: herhalen", "no-repeat", None, BG_REPEAT),
+        choice("page_bg_attach", "Pagina-achtergrond: scrollen", "fixed", None, BG_ATTACH),
+        colorref("page_bg_overlay", "Pagina-achtergrond: laag eroverheen", None),
+        number("page_bg_overlay_op", "Pagina-achtergrond: doorzichtigheid van de laag", 30, None, "%", 0, 90, 5),
+        colorref("box_bg", "Container: achtergrondkleur", None),
+        colorref("box_bg_to", "Container: tweede kleur (verloop)", None),
+        number("box_bg_angle", "Container: hoek van het verloop", 180, None, "°", 0, 360, 15),
+        number("box_op", "Container: dekking van de achtergrond", 100, None, "%", 0, 100, 5),
+        media("box_bg_image", "Container: achtergrondafbeelding"),
+        choice("box_bg_size", "Container: formaat van de afbeelding", "cover", None, BG_SIZES),
+        number("box_bg_size_pct", "Container: eigen formaat (breedte)", 60, None, "%", 5, 200, 5),
+        choice("box_bg_pos", "Container: plek van de afbeelding", "center", None, BG_POS),
+        choice("box_bg_repeat", "Container: herhalen", "no-repeat", None, BG_REPEAT),
+        number("box_radius", "Container: ronde hoeken", 0, None, "px", 0, 60, 2),
+        choice("box_shadow", "Container: schaduw", "none", None, BOX_SHADOWS),
+        number("box_border_w", "Container: randdikte", 0, None, "px", 0, 12, 1),
+        colorref("box_border_c", "Container: randkleur", None),
+        number("box_pad", "Container: ruimte binnenin", 0, None, "px", 0, 120, 4),
+        number("box_margin", "Container: ruimte buitenom (boven en onder)", 0, None, "px", 0, 120, 4),
     ]},
     {"key": "page_layout", "label": "Pagina-indeling", "fields": [  # part of a theme: edited in Thema -> Layout
         choice("header_layout", "Header: indeling", "classic", None, HEADER_LAYOUTS),
@@ -508,6 +548,13 @@ def validate(values):
                 clean[key] = value.lower() if value and value not in COLOR_TOKENS else value
             else:
                 errors[key] = "Kies een kleur van het thema of een eigen kleur (#rrggbb)."
+        elif f["type"] == "media":
+            from apps.medialib.models import MediaItem
+
+            if value in (0, "", None) or (isinstance(value, int) and not isinstance(value, bool) and MediaItem.objects.filter(pk=value, kind="image").exists()):
+                clean[key] = value or 0
+            else:
+                errors[key] = "Kies een afbeelding uit de mediabibliotheek."
         elif f["type"] == "number":
             if isinstance(value, (int, float)) and not isinstance(value, bool) and f["min"] <= value <= f["max"]:
                 clean[key] = value
@@ -548,6 +595,7 @@ def build(values):
         {"light": light, "dark": dark}.get(f["mode"], root).append(decl)
         if dark_val:
             dark.append(f"{f['css']}:{dark_val};")
+    root += _box_vars(values)
     css = (
         f"html:root{{{''.join(root)}}}"
         f'html:root,html:root[data-theme="light"]{{{"".join(light)}}}'
@@ -558,6 +606,58 @@ def build(values):
         fam = "&".join(f"family={n.replace(' ', '+')}:wght@{families[n]}" for n in sorted(families))
         fonts_url = f"https://fonts.googleapis.com/css2?{fam}&display=swap"
     return css, fonts_url
+
+
+def _media_url(pk):
+    try:
+        from django.core.files.storage import default_storage
+
+        from apps.medialib.models import MediaItem
+
+        it = MediaItem.objects.filter(pk=pk, kind="image").first()
+        return default_storage.url(it.key) if it else ""
+    except Exception:  # noqa: BLE001 - no picture: no layer
+        return ""
+
+
+def _box_vars(v):
+    """The page background and the container as css variables: the layers of colour, gradient, picture and a coloured layer over it (--page-layers / --box-layers), and the container look (radius, shadow, border, padding, margin).
+    Only what is set is written, so a theme without these settings looks as it always did."""
+    def ref(x):
+        return COLOR_TOKENS.get(x, x)
+
+    def layers(prefix, base):
+        out = []
+        if prefix == "page" and v.get("page_bg_overlay") and v.get("page_bg_overlay_op"):
+            c = f"color-mix(in srgb, {ref(v['page_bg_overlay'])} {v['page_bg_overlay_op']}%, transparent)"
+            out.append(f"linear-gradient({c},{c})")
+        url = _media_url(v.get(f"{prefix}_bg_image") or 0)
+        if url:
+            out.append(f'url("{url}")')
+        to = v.get(f"{prefix}_bg_to")
+        if to:
+            out.append(f"linear-gradient({v.get(f'{prefix}_bg_angle', 180)}deg,{base},{ref(to)})")
+        return out
+
+    decl = []
+    page = layers("page", "var(--page)")
+    if page:
+        size = v.get("page_bg_size")
+        decl += [f"--page-layers:{','.join(page)};", f"--page-size:{(str(v.get('page_bg_size_pct', 60)) + '%') if size == 'custom' else size};", f"--page-pos:{v.get('page_bg_pos', 'center')};",
+                 f"--page-repeat:{v.get('page_bg_repeat', 'no-repeat')};", f"--page-attach:{v.get('page_bg_attach', 'fixed')};"]
+    box_base = ref(v["box_bg"]) if v.get("box_bg") else "var(--bg)"
+    box = layers("box", box_base)
+    if v.get("box_bg"):
+        decl.append(f"--box-bg:{ref(v['box_bg'])};")
+    if box:
+        size = v.get("box_bg_size")
+        decl += [f"--box-layers:{','.join(box)};", f"--box-size:{(str(v.get('box_bg_size_pct', 60)) + '%') if size == 'custom' else size};", f"--box-pos:{v.get('box_bg_pos', 'center')};", f"--box-repeat:{v.get('box_bg_repeat', 'no-repeat')};"]
+    if v.get("layout_box") == "boxed":
+        shadow = {"soft": "0 8px 30px rgba(0,0,0,.12)", "strong": "0 18px 60px rgba(0,0,0,.28)"}.get(v.get("box_shadow"), "none")
+        decl += [f"--box-op:{v.get('box_op', 100)}%;", f"--box-radius:{v.get('box_radius', 0)}px;", f"--box-shadow:{shadow};", f"--box-pad:{v.get('box_pad', 0)}px;", f"--box-margin:{v.get('box_margin', 0)}px;"]
+        if v.get("box_border_w"):
+            decl.append(f"--box-border:{v['box_border_w']}px solid {ref(v['box_border_c']) if v.get('box_border_c') else 'var(--line)'};")
+    return decl
 
 
 # ── Helpers for making themes (also used by Site importeren and the theme import) ──

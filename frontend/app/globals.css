@@ -5676,3 +5676,14 @@ html[data-tbt="yes"] .topbar-tools { display: inline-flex; }
 .pgs-corners .pgs-cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; max-width: 18rem; }
 .pgs-corners .pgs-cgrid button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .45rem .5rem; font-size: .82rem; }
 .pgs-corners .pgs-cgrid button.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+
+/* Page and container (Pagina en container): the page background (colour, gradient, picture, layer) sits on the page itself; a boxed website is a centred column (the body) with its own background, radius,
+   shadow, border and space. Both are separate: the page around the column and the column itself. Nothing is set = the page looks as before. */
+html[data-pgfx="1"] { background-color: var(--page); background-image: var(--page-layers); background-size: var(--page-size, cover); background-position: var(--page-pos, center); background-repeat: var(--page-repeat, no-repeat); background-attachment: var(--page-attach, fixed); }
+html[data-pgfx="1"] body, html[data-box="boxed"] body { background: transparent; }
+html[data-box="boxed"] body { width: 100%; max-width: var(--content-w, 1100px); margin: var(--box-margin, 0px) auto; box-sizing: border-box; min-height: calc(100vh - 2 * var(--box-margin, 0px)); padding: var(--box-pad, 0px); border: var(--box-border, 0); border-radius: var(--box-radius, 0); box-shadow: var(--box-shadow, none); overflow-x: clip;
+  background-color: color-mix(in srgb, var(--box-bg, var(--bg)) var(--box-op, 100%), transparent); }
+html[data-box="boxed"][data-boxfx="1"] body { background-image: var(--box-layers); background-size: var(--box-size, cover); background-position: var(--box-pos, center); background-repeat: var(--box-repeat, no-repeat); }
+html[data-box="boxed"] .site-header, html[data-box="boxed"] .site-footer { max-width: 100%; }
+@media (max-width: 1100px) { html[data-box="boxed"] body { margin-left: 0; margin-right: 0; border-radius: 0; } }
