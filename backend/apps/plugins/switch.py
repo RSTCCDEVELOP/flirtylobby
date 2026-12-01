@@ -14,7 +14,7 @@ class SwitchError(ValueError):
     pass
 
 
-ALWAYS_ON = ("siteimport",)  # Website ontwerpen: how a website gets its pages; it is always there
+ALWAYS_ON = installer.ALWAYS_ON  # Website ontwerpen and the Designer-service: how a website gets its design; they are always there
 
 
 def set_enabled(p, want, with_requires=False):
@@ -34,7 +34,7 @@ def set_enabled(p, want, with_requires=False):
                 raise SwitchError(f"{dep.title} kon niet worden gestart: {err}")
             Plugin.objects.filter(pk=dep.pk).update(enabled=True, error="")
     if not want and p.name in ALWAYS_ON:
-        raise SwitchError("Website ontwerpen is een vast onderdeel en kan niet worden uitgezet.")
+        raise SwitchError(f"{p.title} is een vast onderdeel en kan niet worden uitgezet.")
     if not want and (need := runtime.dependents(p.name)):
         names = dict(Plugin.objects.filter(name__in=need).values_list("name", "title"))
         raise SwitchError("Eerst deze plugins uitzetten: " + ", ".join(names.get(n, n) for n in need) + ". Zij hebben deze plugin nodig.")

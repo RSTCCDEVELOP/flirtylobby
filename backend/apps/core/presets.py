@@ -18,7 +18,7 @@ BASE = ["pages", "edit_mode", "media", "branding", "theme", "languages", "privac
 # the parts of the admin itself (system settings, licence, plugins, storage, back-ups, and with them the page Standaard installaties): never switched off by an installation
 ALWAYS_ON = ["admin_setup", "system", "plugins", "storage", "backups", "templates", "integrations", "twofa", "communication"]  # two-step verification (OTP) must be possible in every installation, so its module and the communication module (the code goes by e-mail) never go off; "integrations" = the API links module: the links of the superadmin (AI, Stripe, mail, storage) must keep working in every installation
 
-DEFAULT_PLUGINS = ["siteimport"]  # in every standard installation from the start: Website ontwerpen (design a website, import one) is how a new website gets its pages; a superadmin can still take it out of an installation
+DEFAULT_PLUGINS = ["siteimport", "designer-service"]  # in every standard installation from the start: Website ontwerpen (design a website, import one) is how a new website gets its pages; a superadmin can still take it out of an installation
 
 PRESETS = [
     {"key": "standaard-website", "name": "Standaard website", "icon": "globe", "theme": "normal", "plugins": ["documents"],
@@ -1031,7 +1031,7 @@ def unapply(key):
         if not m.get("core"):
             ModuleState.objects.update_or_create(key=m["key"], defaults={"enabled": m["key"] in keep})
     modules.invalidate()
-    Plugin.objects.filter(enabled=True).exclude(name__in=("siteimport",)).update(enabled=False)  # (Website ontwerpen stays on)
+    Plugin.objects.filter(enabled=True).exclude(name__in=("siteimport", "designer-service")).update(enabled=False)  # (Website ontwerpen stays on)
     runtime.ensure_loaded(True)
     try:
         from apps.pages.models import Page

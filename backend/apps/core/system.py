@@ -426,18 +426,7 @@ def license_info():
 
 def license_changed():
     _lic["v"] = None
-    try:  # a website that has a licence now gets the plugins that come with it (the designer service)
-        import os
-        import threading
 
-        if os.environ.get("PYTEST_CURRENT_TEST"):
-            return
-
-        from apps.plugins import installer
-
-        threading.Thread(target=installer.auto_start, daemon=True).start()
-    except Exception:  # noqa: BLE001
-        pass
 
 
 def currency():

@@ -46,7 +46,7 @@ FONTS = [
     # more fonts: sans serif
     _font("Raleway"), _font("Work Sans"), _font("DM Sans"), _font("Manrope"), _font("Outfit"), _font("Plus Jakarta Sans"), _font("Space Grotesk", w="400;500;600;700"),
     _font("Rubik"), _font("Karla"), _font("Mulish"), _font("Source Sans 3"), _font("Noto Sans"), _font("Fira Sans"), _font("Josefin Sans", w="400;500;600;700"),
-    _font("Quicksand", w="400;500;600;700"), _font("Barlow"), _font("Archivo"), _font("Libre Franklin"), _font("Oswald", w="400;500;600;700"), _font("Montserrat Alternates"),
+    _font("Quicksand", w="400;500;600;700"), _font("Barlow"), _font("Barlow Condensed", w="400;500;600;700"), _font("Archivo"), _font("Libre Franklin"), _font("Oswald", w="400;500;600;700"), _font("Montserrat Alternates"),
     # serif
     _font("Lora", serif=True, w="400;500;600;700"), _font("Crimson Pro", serif=True), _font("Source Serif 4", serif=True), _font("Noto Serif", serif=True), _font("Bitter", serif=True),
     _font("Roboto Slab", serif=True), _font("Spectral", serif=True), _font("Fraunces", serif=True), _font("Cormorant Garamond", serif=True, w="400;500;600;700"),

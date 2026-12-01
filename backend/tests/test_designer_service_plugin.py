@@ -34,7 +34,6 @@ def svc(transactional_db, settings, tmp_path, media):
     shutil.copytree(SRC, settings.PLUGINS_DIR / "designer-service", ignore=shutil.ignore_patterns("__pycache__", "plugin.sig"))
     signing.dev_mode_allowed = lambda: True
     p = installer.register(manifest.parse((settings.PLUGINS_DIR / "designer-service" / "plugin.json").read_bytes()))
-    assert p.enabled is False  # off by default (it is switched on after the licence)
     p.enabled = True
     p.save()
     cache.clear()
@@ -264,15 +263,73 @@ def test_outside_the_designer_the_ai_runs_as_before(svc, monkeypatch):
         ai.claude("s", "p")  # not inside ai.designer(): never routed to the service
 
 
-def test_the_plugin_starts_by_itself_after_the_licence(transactional_db, monkeypatch):
-    from apps.core import system
-    from apps.core.models import License
-    from apps.plugins import installer
+def test_the_service_is_a_fixed_part_of_every_website(svc):
+    from apps.plugins import installer, switch
+    from apps.plugins.models import Plugin
 
-    started = []
-    monkeypatch.setattr(installer, "install_from_library", lambda name: started.append(name) or False)
-    assert installer.auto_start() == [] and started == []  # no licence: nothing happens
-    License.objects.update_or_create(pk=1, defaults={"number": "123-456", "client": "X"})
-    system.license_changed()
-    installer.auto_start()
-    assert started == ["designer-service"]  # with a licence the service is installed (and then switched on)
+    assert "designer-service" in installer.ALWAYS_ON and "designer-service" in switch.ALWAYS_ON
+    from apps.core import presets
+
+    assert "designer-service" in presets.DEFAULT_PLUGINS  # installed with the configuration
+    with pytest.raises(switch.SwitchError, match="vast onderdeel"):
+        switch.set_enabled(Plugin.objects.get(name="designer-service"), False)  # it cannot be switched off
+
+
+def test_the_tile_and_the_page_are_for_a_superadmin_plus_only(svc, plus):
+    from django.contrib.auth import get_user_model
+
+    staff = APIClient()
+    staff.force_authenticate(get_user_model().objects.create(username="st2", email="st2@example.com", is_staff=True, is_superuser=True))
+    names = lambda c: [x["name"] for x in c.get("/api/plugins/menu/?scope=admin").json()]  # noqa: E731
+    assert "designer-service" not in names(staff) and "designer-service" in names(plus)
+    assert staff.get(RUN + "admin/overview").status_code == 403 and plus.get(RUN + "admin/overview").status_code == 200
+
+
+def test_models_of_the_code_become_versions_after_an_update_with_the_control(svc, plus, monkeypatch):
+    """"do design LLM learning" changes the files: the master makes versions of them, the websites get them with their next sync, nobody runs the learning again."""
+    from apps.core import designmodel
+    from apps.plugins import facade
+
+    svc_ = facade.provider("designer_service")
+    new = {**GOOD, "key": "learned-one", "name": "Learned One"}
+    monkeypatch.setattr(designmodel, "file_models", lambda: [new])
+    r = plus.post(RUN + "admin/publish", {"note": "learned from a PDF"}, format="json").json()
+    assert r["added"] == 1 and r["changed"] == 0 and r["blocked"] == {}
+    key = make_site(iid="1" * 32)
+    lib = APIClient().get(RUN + "library", HTTP_X_EASY2EDIT_KEY=key).json()["models"]
+    assert [(m["key"], m["version"]) for m in lib] == [("learned-one", 1)]  # a website gets it with its next sync
+    assert plus.post(RUN + "admin/publish", {}, format="json").json()["same"] == 1  # nothing changed: no new version
+    changed = {**new, "description": "Improved after a new PDF."}
+    monkeypatch.setattr(designmodel, "file_models", lambda: [changed])
+    assert plus.get(RUN + "admin/publish").json()["changed"] == ["learned-one"]  # the report
+    assert plus.post(RUN + "admin/publish", {}, format="json").json()["changed"] == 1
+    versions = plus.get(RUN + "admin/models").json()["models"][0]["versions"]
+    assert [v["version"] for v in versions] == [2, 1] and versions[0]["state"] == "active" and versions[0]["source"] == "file"  # versions are kept: a wrong one can be rolled back
+    assert APIClient().get(RUN + "library", HTTP_X_EASY2EDIT_KEY=key).json()["models"][0]["version"] == 2
+    # the control: a model that does not pass the check is not published
+    broken = {**new, "key": "learned-bad", "name": "Bad", "pages": [{"file": "index.html", "title": "H", "description": "x", "sections": [{"tag": "ui-nope", "id": "x", "goal": "?"}]}]}
+    monkeypatch.setattr(designmodel, "file_models", lambda: [changed, broken])
+    r = plus.post(RUN + "admin/publish", {}, format="json").json()
+    assert "learned-bad" in r["blocked"] and r["added"] == 0
+    assert svc_.preview_files()["blocked"].keys() == {"learned-bad"}
+
+
+def test_the_publish_command_reports_first_and_publishes_only_with_approval(svc, monkeypatch):
+    from django.core.management import call_command
+    from django.core.management.base import CommandError
+
+    from apps.core import designmodel
+    from apps.plugins.models import Plugin  # noqa: F401
+
+    new = {**GOOD, "key": "learned-two", "name": "Learned Two"}
+    monkeypatch.setattr(designmodel, "file_models", lambda: [new])
+    call_command("design_llm_publish")  # the report only
+    from apps.plugins import facade
+
+    assert facade.provider("designer_service").preview_files()["new"] == ["learned-two"]
+    call_command("design_llm_publish", approve=True, note="x")
+    assert facade.provider("designer_service").preview_files() == {"new": [], "changed": [], "same": 1, "blocked": {}}
+    bad = {**new, "key": "learned-three", "pages": [{"file": "index.html", "title": "H", "description": "x", "sections": [{"tag": "ui-nope", "id": "x", "goal": "?"}]}]}
+    monkeypatch.setattr(designmodel, "file_models", lambda: [new, bad])
+    with pytest.raises(CommandError, match="Not published"):
+        call_command("design_llm_publish", approve=True)

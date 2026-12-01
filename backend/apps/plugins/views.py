@@ -433,7 +433,7 @@ def menu(request):
     if request.query_params.get("scope") == "admin":
         if not request.user.is_staff:
             return Response([])
-        return Response([{"name": p.name, "label": p.title, "title": p.title, "section": installer.admin_section(p), "has_admin": bool(p.manifest.get("admin_web")), "admin_web": p.manifest.get("admin_web", ""), "inline": bool(p.manifest.get("inline")), "entries": p.manifest.get("admin_entries", [])} for p in Plugin.objects.filter(enabled=True)])
+        return Response([{"name": p.name, "label": p.title, "title": p.title, "section": installer.admin_section(p), "has_admin": bool(p.manifest.get("admin_web")), "admin_web": p.manifest.get("admin_web", ""), "inline": bool(p.manifest.get("inline")), "entries": p.manifest.get("admin_entries", [])} for p in Plugin.objects.filter(enabled=True) if not p.manifest.get("plus_only") or request.user.is_superplus])
     for p in Plugin.objects.filter(enabled=True):
         m, web = p.manifest.get("menu"), p.manifest.get("web")
         if m and web and (m["access"] == "members" or request.user.is_staff):  # the page of the plugin in the menu

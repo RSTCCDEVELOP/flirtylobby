@@ -219,30 +219,7 @@ def install_from_library(name):
         return False
 
 
-AUTO_AFTER_LICENCE = ("designer-service",)  # plugins that are installed and switched on by themselves once the website has a licence (the owner can switch them off afterwards; that choice stays)
-
-
-def auto_start():
-    """Install and switch on the plugins of AUTO_AFTER_LICENCE that this website never had (no row = never chosen). Cheap when nothing is to do; never raises. -> the names that were started."""
-    done = []
-    try:
-        from apps.core import system as core_system
-
-        if not core_system.license_info().get("has"):
-            return done
-        from . import switch
-
-        for name in AUTO_AFTER_LICENCE:
-            if Plugin.objects.filter(name=name).exists():
-                continue
-            if install_from_library(name):
-                p = Plugin.objects.filter(name=name).first()
-                if p and not p.enabled:
-                    switch.set_enabled(p, True)
-                    done.append(name)
-    except Exception:  # noqa: BLE001 - a start after the licence never breaks anything
-        logging.getLogger(__name__).warning("auto start of plugins failed", exc_info=True)
-    return done
+ALWAYS_ON = ("siteimport", "designer-service")  # parts of a website that are always there (installed with the configuration, never switched off): Website ontwerpen and the Designer-service (needed to design a site)
 
 
 def repair_chain(p, seen=None):
@@ -287,6 +264,9 @@ def adopt_from_library():
     """A part that used to be built into the system is a plugin now: a website that had it switched on gets the plugin from the library (once) and keeps it on."""
     for name in ADOPT:
         if not plugin_dir(name).is_dir() and _adopt(name):
+            install_from_library(name)
+    for name in ALWAYS_ON:  # the parts that are always there come from the library when their folder is not here yet (a new website, a new container after an update)
+        if not plugin_dir(name).is_dir() and in_library(name):
             install_from_library(name)
 
 

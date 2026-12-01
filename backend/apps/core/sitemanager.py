@@ -348,12 +348,6 @@ def report(event="login", role=""):
                 from . import ledger
 
                 ledger.push()  # what this website used and what its licence costs: the costs, earnings and invoices are made on the main server
-        try:
-            from apps.plugins import installer
-
-            installer.auto_start()  # (a website that had its licence before this update gets the designer service at its next login)
-        except Exception:  # noqa: BLE001
-            pass
         _save(last_ok_at=timezone.now().isoformat(timespec="seconds"), last_error="", last_event=event)
         _released()
         return {"ok": True, "error": ""}
