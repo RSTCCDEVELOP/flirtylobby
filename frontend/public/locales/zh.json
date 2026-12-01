@@ -10144,5 +10144,7 @@
   "Het document is te groot (maximaal 40 MB).": "文档太大（最大 40 MB）。",
   "Het bestand is te groot (maximaal 40 MB).": "文件太大（最大 40 MB）。",
   "Het bestand is leeg.": "文件为空。",
-  "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "请选择一个 PDF 文件。图片可直接添加。"
+  "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "请选择一个 PDF 文件。图片可直接添加。",
+  "Zoekt in de naam, de sleutel, de beschrijving en de labels.": "搜索名称、键、描述和标签。",
+  "Klik om alle gegevens van dit design te zien: lay-out, breedte, container, achtergronden, hero, navigatie, secties en wat ontbreekt.": "点击查看此设计的所有详情:布局、宽度、容器、背景、主图(hero)、导航、各部分以及缺失的内容。"
 }

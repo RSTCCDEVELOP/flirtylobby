@@ -10144,5 +10144,7 @@
   "Het document is te groot (maximaal 40 MB).": "Le document est trop volumineux (40 Mo maximum).",
   "Het bestand is te groot (maximaal 40 MB).": "Le fichier est trop volumineux (40 Mo maximum).",
   "Het bestand is leeg.": "Le fichier est vide.",
-  "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "Choisissez un fichier PDF. Ajoutez les images directement."
+  "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "Choisissez un fichier PDF. Ajoutez les images directement.",
+  "Zoekt in de naam, de sleutel, de beschrijving en de labels.": "Recherche dans le nom, la clé, la description et les étiquettes.",
+  "Klik om alle gegevens van dit design te zien: lay-out, breedte, container, achtergronden, hero, navigatie, secties en wat ontbreekt.": "Cliquez pour voir toutes les données de ce design : mise en page, largeur, conteneur, arrière-plans, hero, navigation, sections et ce qui manque."
 }

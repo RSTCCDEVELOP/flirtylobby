@@ -89,24 +89,6 @@
   "uk": "Виберіть колір із палітри теми або свій власний колір за допомогою вибору кольору. Хрестик означає: як у темі.",
   "id": "Pilih warna dari palet tema, atau warna sendiri dengan pemilih warna. Tanda silang berarti: seperti tema."
  },
- "stylebox": {
-  "nl": "Opmaak: kleuren, doorzichtigheid, lettertype en ronde hoeken. Met Terug naar thema zet je alles weer op de standaard van het thema.",
-  "en": "Style: colors, transparency, font and rounded corners. Use 'Back to theme' to reset everything to the theme's default.",
-  "zh": "样式：颜色、透明度、字体和圆角。点击“恢复主题”可将所有设置重置为主题默认值。",
-  "ar": "التنسيق: الألوان، الشفافية، الخط، والزوايا المستديرة. استخدم 'الرجوع إلى القالب' لإعادة ضبط كل شيء إلى الإعدادات الافتراضية للقالب.",
-  "pt": "Estilo: cores, transparência, fonte e cantos arredondados. Use 'Voltar ao tema' para redefinir tudo ao padrão do tema.",
-  "es": "Estilo: colores, transparencia, tipografía y esquinas redondeadas. Usa 'Volver al tema' para restablecer todo a los valores predeterminados del tema.",
-  "de": "Stil: Farben, Transparenz, Schriftart und abgerundete Ecken. Mit 'Zurück zum Theme' setzt du alles auf die Theme-Standardwerte zurück.",
-  "fr": "Style : couleurs, transparence, police et coins arrondis. Utilisez « Retour au thème » pour tout réinitialiser aux valeurs par défaut du thème.",
-  "it": "Stile: colori, trasparenza, carattere e angoli arrotondati. Con Torna al tema riporti tutto alle impostazioni predefinite del tema.",
-  "ru": "Оформление: цвета, прозрачность, шрифт и скруглённые углы. С помощью кнопки «Вернуться к теме» вы вернёте всё к настройкам темы по умолчанию.",
-  "ja": "スタイル:色、透明度、フォント、角の丸みを設定します。「テーマに戻す」を使うと、すべてテーマの初期設定に戻ります。",
-  "hi": "स्टाइल: रंग, पारदर्शिता, फ़ॉन्ट और गोल कोने। \"थीम पर वापस जाएं\" से आप सब कुछ फिर से थीम की डिफ़ॉल्ट सेटिंग पर सेट कर सकते हैं।",
-  "tr": "Biçimlendirme: renkler, saydamlık, yazı tipi ve yuvarlak köşeler. \"Temaya dön\" ile her şeyi yeniden temanın varsayılan ayarına döndürebilirsiniz.",
-  "pl": "Styl: kolory, przezroczystość, czcionka i zaokrąglone rogi. Za pomocą opcji \"Powrót do motywu\" przywrócisz wszystko do ustawień domyślnych motywu.",
-  "uk": "Оформлення: кольори, прозорість, шрифт та заокруглені кути. За допомогою кнопки Повернутися до теми ви скидаєте все до стандартних налаштувань теми.",
-  "id": "Tata letak: warna, transparansi, font, dan sudut membulat. Dengan Kembali ke tema, semua akan diatur ulang ke pengaturan standar tema."
- },
  "alpha": {
   "nl": "Doorzichtigheid: schuif naar links voor meer doorzichtig, naar rechts voor meer zichtbaar.",
   "en": "Transparency: slide left for more transparent, right for more visible.",
@@ -1060,5 +1042,41 @@
   "ru": "Страница и контейнер: фон вокруг сайта (страница) и колонка сайта в формате boxed (контейнер) независимы друг от друга. Выберите цвет, градиент или изображение; изменения отобразятся сразу и будут сохранены.",
   "ja": "ページとコンテナ:ウェブサイト周りの背景(ページ)とボックス型サイトの列(コンテナ)は互いに独立しています。色、グラデーション、画像から選択してください。変更はすぐに表示され、保存されます。",
   "hi": "पेज और कंटेनर: वेबसाइट के चारों ओर की पृष्ठभूमि (पेज) और बॉक्स्ड वेबसाइट का कॉलम (कंटेनर) एक-दूसरे से स्वतंत्र हैं। एक रंग, ग्रेडिएंट या इमेज चुनें; बदलाव तुरंत दिखाई देगा और सेव हो जाएगा।"
+ },
+ "stylebox": {
+  "nl": "Opmaak: kleuren (ook een verloop naar een tweede kleur met een hoek), doorzichtigheid, lettertype en ronde hoeken. Met Terug naar thema zet je alles weer op de standaard van het thema.",
+  "tr": "Biçim: renkler (ayrıca ikinci bir renge açılı bir geçiş), saydamlık, yazı tipi ve yuvarlak köşeler. Temaya Geri Dön ile her şeyi temanın varsayılan ayarlarına döndürürsünüz.",
+  "pl": "Formatowanie: kolory (w tym przejście do drugiego koloru pod kątem), przezroczystość, czcionka i zaokrąglone rogi. Za pomocą opcji Powrót do motywu przywrócisz wszystko do ustawień domyślnych motywu.",
+  "uk": "Оформлення: кольори (у тому числі градієнт до другого кольору під певним кутом), прозорість, шрифт і заокруглені кути. За допомогою кнопки Повернутися до теми ви повертаєте всі налаштування до стандартних значень теми.",
+  "id": "Format: warna (termasuk gradasi ke warna kedua dengan sudut tertentu), transparansi, jenis huruf, dan sudut membulat. Dengan Kembali ke tema, semua pengaturan dikembalikan ke standar tema.",
+  "en": "Formatting: colors (including a gradient to a second color with an angle), transparency, font, and rounded corners. Use Back to theme to reset everything to the theme's default.",
+  "zh": "排版:颜色(包括带角度的渐变到第二种颜色)、透明度、字体和圆角。点击“恢复主题默认”可将所有内容重置为主题的默认设置。",
+  "ar": "التنسيق: الألوان (بما في ذلك تدرج لوني إلى لون ثانٍ بزاوية معينة)، الشفافية، الخط، والزوايا المستديرة. باستخدام العودة إلى القالب تتم إعادة ضبط كل شيء إلى الإعدادات الافتراضية للقالب.",
+  "pt": "Formatação: cores (incluindo um degradê para uma segunda cor com um ângulo), transparência, fonte e cantos arredondados. Com Voltar ao tema você redefine tudo para o padrão do tema.",
+  "es": "Formato: colores (incluyendo un degradado hacia un segundo color con un ángulo), transparencia, fuente y esquinas redondeadas. Con Volver al tema restableces todo a los valores predeterminados del tema.",
+  "de": "Formatierung: Farben (auch ein Verlauf zu einer zweiten Farbe mit einem Winkel), Transparenz, Schriftart und abgerundete Ecken. Mit Zurück zum Thema setzt du alles wieder auf den Standard des Themas zurück.",
+  "fr": "Mise en forme : couleurs (y compris un dégradé vers une deuxième couleur avec un angle), transparence, police et coins arrondis. Avec Retour au thème, vous remettez tout aux valeurs par défaut du thème.",
+  "it": "Formattazione: colori (anche una sfumatura verso un secondo colore con un angolo), trasparenza, font e angoli arrotondati. Con Torna al tema riporti tutto alle impostazioni predefinite del tema.",
+  "ru": "Оформление: цвета (включая градиент ко второму цвету под определённым углом), прозрачность, шрифт и скруглённые углы. С помощью «Вернуться к теме» вы сбрасываете всё обратно к настройкам темы по умолчанию.",
+  "ja": "書式設定:色(角度付きで第2色へのグラデーションも含む)、透明度、フォント、角丸。「テーマに戻す」を使うと、すべてテーマの初期設定に戻ります。",
+  "hi": "फ़ॉर्मेटिंग: रंग (एक कोण के साथ दूसरे रंग की ओर ग्रेडिएंट सहित), पारदर्शिता, फ़ॉन्ट और गोल कोने। थीम पर वापस जाएं का उपयोग करके आप सब कुछ थीम की डिफ़ॉल्ट सेटिंग्स पर वापस सेट कर सकते हैं।"
+ },
+ "pg-corners": {
+  "nl": "Afgeronde hoeken per afbeelding: klik op een afbeelding in het voorbeeld, kies de hoek of hoeken die rond moeten zijn en stel met de schuif in hoe rond. Elke afbeelding heeft zijn eigen hoeken.",
+  "tr": "Görsel başına yuvarlatılmış köşeler: önizlemede bir görsele tıklayın, yuvarlak olması gereken köşe veya köşeleri seçin ve kaydırıcıyla ne kadar yuvarlak olacağını ayarlayın. Her görselin kendi köşeleri vardır.",
+  "pl": "Zaokrąglone rogi dla każdego obrazu: kliknij obraz w podglądzie, wybierz róg lub rogi, które mają być zaokrąglone, i ustaw suwakiem stopień zaokrąglenia. Każdy obraz ma swoje własne rogi.",
+  "uk": "Заокруглені кути для кожного зображення: натисніть на зображення в попередньому перегляді, виберіть кут або кути, які мають бути заокругленими, і налаштуйте повзунком ступінь заокруглення. Кожне зображення має свої власні кути.",
+  "id": "Sudut membulat per gambar: klik gambar di pratinjau, pilih sudut atau sudut-sudut yang ingin dibulatkan, lalu atur tingkat kebulatannya dengan penggeser. Setiap gambar memiliki sudutnya sendiri.",
+  "en": "Rounded corners per image: click an image in the preview, choose which corner(s) should be rounded, and use the slider to set how rounded. Each image has its own corners.",
+  "zh": "每张图片的圆角:在预览中点击一张图片,选择需要变圆的一个或多个角,并使用滑块设置圆角程度。每张图片都有自己的圆角设置。",
+  "ar": "الزوايا المستديرة لكل صورة: انقر على صورة في المعاينة، اختر الزاوية أو الزوايا التي تريد تدويرها، واستخدم شريط التمرير لتحديد درجة الاستدارة. لكل صورة زواياها الخاصة.",
+  "pt": "Cantos arredondados por imagem: clique em uma imagem na pré-visualização, escolha o(s) canto(s) que devem ser arredondados e use o controle deslizante para definir o quanto. Cada imagem tem seus próprios cantos.",
+  "es": "Esquinas redondeadas por imagen: haz clic en una imagen en la vista previa, elige la esquina o esquinas que deben ser redondeadas y usa el control deslizante para ajustar cuánto. Cada imagen tiene sus propias esquinas.",
+  "de": "Abgerundete Ecken pro Bild: Klicke auf ein Bild in der Vorschau, wähle die Ecke(n), die rund sein sollen, und stelle mit dem Schieberegler ein, wie rund. Jedes Bild hat seine eigenen Ecken.",
+  "fr": "Coins arrondis par image : cliquez sur une image dans l'aperçu, choisissez le ou les coins à arrondir et réglez le degré d'arrondi avec le curseur. Chaque image a ses propres coins.",
+  "it": "Angoli arrotondati per immagine: clicca su un'immagine nell'anteprima, scegli l'angolo o gli angoli da arrotondare e usa il cursore per impostare quanto arrotondati. Ogni immagine ha i propri angoli.",
+  "ru": "Скруглённые углы для каждого изображения: нажмите на изображение в предпросмотре, выберите угол или углы, которые нужно скруглить, и с помощью ползунка настройте степень скругления. У каждого изображения свои углы.",
+  "ja": "画像ごとの角丸:プレビューで画像をクリックし、丸くしたい角を選び、スライダーでどのくらい丸くするか設定します。各画像にはそれぞれ独自の角丸設定があります。",
+  "hi": "प्रति छवि गोल कोने: पूर्वावलोकन में किसी छवि पर क्लिक करें, वह कोना या कोने चुनें जिन्हें गोल करना है, और स्लाइडर से तय करें कि कितना गोल करना है। हर छवि के अपने कोने होते हैं।"
  }
 }

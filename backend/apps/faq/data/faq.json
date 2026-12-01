@@ -6124,6 +6124,114 @@
     "ja": "管理画面にはDesigner LLMがあり、スーパー管理者以上のみが利用できます。ここでは、デザイナーが把握しているすべての情報を確認できます：レイアウトタイプ（全幅、ボックス、またはカスタムレイアウト）を含むデザイン、幅、コンテナと背景、値を持つオプション、コンポーネント、質問、そしてデザイナーが受け取るテキストです。これは閲覧専用です。",
     "hi": "एडमिन के अंतर्गत Designer LLM है, जो केवल सुपर एडमिन+ के लिए उपलब्ध है। यहाँ आप डिज़ाइनर जो कुछ भी जानता है वह पढ़ सकते हैं: लेआउट प्रकार (पूरी चौड़ाई, बॉक्स्ड या कस्टम लेआउट) वाले डिज़ाइन, चौड़ाई, कंटेनर और बैकग्राउंड, मानों के साथ विकल्प, घटक, प्रश्न, और डिज़ाइनर को मिलने वाले टेक्स्ट। यह केवल पढ़ने के लिए है।"
    }
+  },
+  "herovariants": {
+   "q": {
+    "en": "What kinds of heroes can I use?",
+    "de": "Welche Arten von Heroes kann ich verwenden?",
+    "fr": "Quels types de héros puis-je utiliser ?",
+    "es": "¿Qué tipos de hero puedo usar?",
+    "pt": "Que tipos de hero posso usar?",
+    "zh": "我可以使用哪些类型的主视觉（Hero）？",
+    "ar": "ما هي أنواع الهيرو التي يمكنني استخدامها؟",
+    "it": "Quali tipi di hero posso utilizzare?",
+    "ru": "Какие виды hero-блоков я могу использовать?",
+    "ja": "どんな種類のヒーローを使用できますか？",
+    "hi": "मैं किस प्रकार के हीरो का उपयोग कर सकता हूँ?",
+    "tr": "Hangi hero türlerini kullanabilirim?",
+    "pl": "Jakich rodzajów hero mogę używać?",
+    "uk": "Які види hero я можу використовувати?",
+    "id": "Jenis hero apa saja yang bisa saya gunakan?"
+   },
+   "a": {
+    "en": "A hero is the opening section of a page. Besides the regular hero with text and a photo, there are heroes with a full-screen photo, a text card on a photo, a collage, large typography only, a wide panorama, a bento grid of separate blocks, an asymmetric hero with an overlapping card, an organic hero with soft shapes, a magazine-style opening, a vertical composition, a layered hero with overlapping photos, and a graphic hero without a photo. You add them under Componenten; every bit of text, every button and every image can be edited individually.",
+    "de": "Ein Hero ist der Eröffnungsbereich einer Seite. Neben dem gewöhnlichen Hero mit Text und Foto gibt es Heroes mit einem vollflächigen Foto, einer Textkarte auf einem Foto, einer Collage, nur großer Typografie, einem breiten Panorama, einem Bento-Raster aus einzelnen Flächen, einem asymmetrischen Hero mit überlappender Karte, einem organischen Hero mit weichen Formen, einer Magazin-Eröffnung, einer vertikalen Komposition, einem geschichteten Hero mit überlappenden Fotos und einem grafischen Hero ohne Foto. Du fügst sie unter Componenten hinzu; jeder Text, jeder Button und jedes Bild lässt sich einzeln bearbeiten.",
+    "fr": "Un hero est la section d'ouverture d'une page. Outre le hero classique avec texte et photo, il existe des heroes avec une photo plein écran, une carte de texte sur une photo, un collage, uniquement une grande typographie, un panorama large, une grille bento de blocs distincts, un hero asymétrique avec une carte superposée, un hero organique aux formes douces, une ouverture façon magazine, une composition verticale, un hero en couches avec des photos superposées, et un hero graphique sans photo. Vous les ajoutez dans Componenten ; chaque texte, chaque bouton et chaque image est modifiable séparément.",
+    "es": "Un hero es la sección de apertura de una página. Además del hero habitual con texto y foto, existen heroes con una foto a pantalla completa, una tarjeta de texto sobre una foto, un collage, solo tipografía grande, un panorama amplio, una cuadrícula bento de bloques independientes, un hero asimétrico con una tarjeta superpuesta, un hero orgánico con formas suaves, una apertura estilo revista, una composición vertical, un hero en capas con fotos superpuestas y un hero gráfico sin foto. Los añades en Componenten; cada texto, botón e imagen se puede editar por separado.",
+    "pt": "Um hero é a secção de abertura de uma página. Além do hero normal com texto e foto, existem heroes com uma foto em ecrã inteiro, um cartão de texto sobre uma foto, uma colagem, apenas tipografia grande, um panorama largo, uma grelha bento de blocos separados, um hero assimétrico com um cartão sobreposto, um hero orgânico com formas suaves, uma abertura estilo revista, uma composição vertical, um hero em camadas com fotos sobrepostas e um hero gráfico sem foto. Adiciona-os em Componenten; cada texto, botão e imagem pode ser editado individualmente.",
+    "zh": "Hero是页面的开头部分。除了带有文字和照片的普通Hero外，还有全屏照片的Hero、照片上带文字卡片的Hero、拼贴式的Hero、仅大字体排版的Hero、宽幅全景的Hero、由独立方块组成的便当格（bento）布局Hero、带有重叠卡片的不对称Hero、形状柔和的有机风格Hero、杂志风格的开篇Hero、垂直构图的Hero、带有重叠照片的分层Hero，以及没有照片的图形化Hero。你可以在“Componenten”中添加它们；每段文字、每个按钮和每张图片都可以单独编辑。",
+    "ar": "الهيرو هو القسم الافتتاحي للصفحة. إلى جانب الهيرو العادي بنص وصورة، هناك أنواع أخرى مثل الهيرو بصورة بملء الشاشة، وبطاقة نصية فوق صورة، وتصميم كولاج، وطباعة كبيرة فقط، وبانوراما عريضة، وشبكة بينتو من الكتل المنفصلة، وهيرو غير متماثل ببطاقة متداخلة، وهيرو عضوي بأشكال ناعمة، وافتتاحية بأسلوب المجلات، وتكوين عمودي، وهيرو متعدد الطبقات بصور متداخلة، وهيرو رسومي بدون صورة. يمكنك إضافتها ضمن Componenten؛ ويمكن تعديل كل نص وزر وصورة بشكل منفصل.",
+    "it": "Un hero è la sezione di apertura di una pagina. Oltre al classico hero con testo e foto, esistono hero con una foto a schermo intero, una scheda di testo su una foto, un collage, solo grande tipografia, un ampio panorama, una griglia bento di blocchi distinti, un hero asimmetrico con una scheda sovrapposta, un hero organico dalle forme morbide, un'apertura in stile rivista, una composizione verticale, un hero a strati con foto sovrapposte e un hero grafico senza foto. Li aggiungi in Componenten; ogni testo, pulsante e immagine è modificabile singolarmente.",
+    "ru": "Hero — это вступительный блок страницы. Помимо обычного hero с текстом и фото, есть варианты с полноэкранным фото, текстовой карточкой на фото, коллажем, только крупной типографикой, широкой панорамой, bento-сеткой из отдельных блоков, асимметричным hero с перекрывающейся карточкой, органическим hero с мягкими формами, открытием в стиле журнала, вертикальной композицией, многослойным hero с перекрывающимися фото и графическим hero без фото. Вы добавляете их в Componenten; каждый текст, кнопку и изображение можно редактировать отдельно.",
+    "ja": "ヒーローとは、ページの冒頭部分のことです。テキストと写真を使った通常のヒーローのほか、全画面写真のヒーロー、写真の上にテキストカードを重ねたヒーロー、コラージュ、大きなタイポグラフィのみのヒーロー、幅広パノラマ、独立したブロックによるベントグリッド、カードが重なった非対称のヒーロー、柔らかな形の有機的なヒーロー、雑誌風の冒頭デザイン、縦型構成、写真が重なり合うレイヤー構造のヒーロー、写真を使わないグラフィック的なヒーローなどがあります。これらはComponentenから追加でき、テキスト・ボタン・画像はそれぞれ個別に編集できます。",
+    "hi": "हीरो किसी पृष्ठ का प्रारंभिक भाग होता है। टेक्स्ट और फोटो वाले सामान्य हीरो के अलावा, फुल-स्क्रीन फोटो वाले हीरो, फोटो पर टेक्स्ट कार्ड वाले हीरो, कोलाज, केवल बड़ी टाइपोग्राफी, चौड़ा पैनोरमा, अलग-अलग ब्लॉक्स का बेंटो ग्रिड, ओवरलैपिंग कार्ड वाला असममित हीरो, नरम आकृतियों वाला ऑर्गेनिक हीरो, पत्रिका-शैली की शुरुआत, वर्टिकल कंपोज़िशन, ओवरलैपिंग फोटो वाला लेयर्ड हीरो, और बिना फोटो वाला ग्राफिक हीरो भी उपलब्ध हैं। आप इन्हें Componenten में जोड़ सकते हैं; हर टेक्स्ट, बटन और इमेज को अलग-अलग एडिट किया जा सकता है।",
+    "tr": "Hero, bir sayfanın açılış bölümüdür. Metin ve fotoğraflı normal hero'nun yanı sıra; tam ekran fotoğraflı, fotoğraf üzerinde metin kartlı, kolajlı, sadece büyük tipografili, geniş panoramalı, ayrı alanlardan oluşan bento ızgaralı, üst üste binen kartlı asimetrik hero, yumuşak şekillerle organik hero, dergi tarzı açılış, dikey kompozisyon, üst üste binen fotoğraflarla katmanlı hero ve fotoğrafsız grafik hero da bulunur. Bunları Componenten bölümünden ekleyebilirsin; her metin parçası, her buton ve her görsel ayrı ayrı düzenlenebilir.",
+    "pl": "Hero to otwierający element strony. Oprócz zwykłego hero z tekstem i zdjęciem, dostępne są hero z pełnoekranowym zdjęciem, kartą tekstową na zdjęciu, kolażem, samą dużą typografią, szerokim panoramą, siatką bento złożoną z osobnych pól, asymetryczny hero z nakładającą się kartą, organiczny hero z miękkimi kształtami, otwarcie w stylu magazynu, układ pionowy, warstwowy hero z nakładającymi się zdjęciami oraz graficzny hero bez zdjęcia. Dodajesz je w sekcji Componenten; każdy tekst, każdy przycisk i każdy obraz można edytować osobno.",
+    "uk": "Hero — це відкриваючий блок сторінки. Окрім звичайного hero з текстом і фото, є hero з фото на весь екран, текстовою карткою на фото, колажем, лише великою типографікою, широкою панорамою, bento-сіткою з окремих блоків, асиметричний hero з карткою, що накладається, органічний hero з м'якими формами, журнальне відкриття, вертикальна композиція, багатошаровий hero з накладеними фото та графічний hero без фото. Додаєш їх у розділі Componenten; кожен текст, кожну кнопку та кожне зображення можна редагувати окремо.",
+    "id": "Hero adalah pembuka sebuah halaman. Selain hero biasa dengan teks dan foto, ada juga hero dengan foto layar penuh, kartu teks di atas foto, kolase, tipografi besar saja, panorama lebar, grid bento berisi blok-blok terpisah, hero asimetris dengan kartu yang tumpang tindih, hero organik dengan bentuk lembut, pembuka bergaya majalah, komposisi vertikal, hero berlapis dengan foto yang saling tumpang tindih, dan hero grafis tanpa foto. Kamu menambahkannya melalui Componenten; setiap teks, tombol, dan gambar dapat diedit secara terpisah."
+   }
+  },
+  "creatordrag": {
+   "q": {
+    "tr": "Creator'da bir rengi veya fotoğrafı nasıl arka plan yaparım?",
+    "pl": "Jak ustawić kolor lub zdjęcie jako tło w kreatorze?",
+    "uk": "Як встановити колір або фото як фон у конструкторі?",
+    "id": "Bagaimana cara menjadikan warna atau foto sebagai latar belakang di creator?",
+    "en": "How do I set a color or photo as background in the creator?",
+    "de": "Wie lege ich eine Farbe oder ein Foto als Hintergrund im Creator fest?",
+    "fr": "Comment définir une couleur ou une photo comme arrière-plan dans le créateur ?",
+    "es": "¿Cómo establezco un color o una foto como fondo en el creador?",
+    "pt": "Como defino uma cor ou foto como fundo no criador?",
+    "zh": "如何在创建器中将颜色或照片设置为背景？",
+    "ar": "كيف أقوم بتعيين لون أو صورة كخلفية في المنشئ؟",
+    "it": "Come imposto un colore o una foto come sfondo nel creator?",
+    "ru": "Как установить цвет или фото в качестве фона в конструкторе?",
+    "ja": "クリエイターで色や写真を背景に設定するにはどうすればよいですか？",
+    "hi": "मैं क्रिएटर में किसी रंग या फ़ोटो को पृष्ठभूमि के रूप में कैसे सेट करूँ?"
+   },
+   "a": {
+    "tr": "Bir rengin yanındaki yuvarlağı veya listenizden bir fotoğrafı önizlemeye sürükleyin. İki alan görünür: sayfanın arka planı ve içeriğin arka planı. Bir renk her ikisine de sürüklenebilir, bir fotoğraf ise yalnızca sayfanın arka planına sürüklenebilir. Creator'ın sağ üst köşesindeki soru işaretiyle her düğmenin ne yaptığını görebilirsiniz.",
+    "pl": "Przeciągnij kółko obok koloru lub zdjęcie z listy do podglądu. Pojawią się dwa obszary: tło strony i tło treści. Kolor można przeciągnąć do obu, zdjęcie tylko do tła strony. Za pomocą znaku zapytania w prawym górnym rogu kreatora możesz zobaczyć, co robi każdy przycisk.",
+    "uk": "Перетягніть кружечок біля кольору або фото зі свого списку до попереднього перегляду. З'являться дві області: фон сторінки та фон вмісту. Колір можна перетягнути в обидві, а фото — лише у фон сторінки. За допомогою знака питання у верхньому правому куті конструктора ви можете побачити, що робить кожна кнопка.",
+    "id": "Seret bulatan di samping warna, atau foto dari daftar Anda, ke pratinjau. Akan muncul dua area: latar belakang halaman dan latar belakang konten. Warna dapat diseret ke keduanya, sedangkan foto hanya dapat diseret ke latar belakang halaman. Dengan tanda tanya di pojok kanan atas creator, Anda dapat melihat fungsi setiap tombol.",
+    "en": "Drag the dot next to a color, or a photo from your list, onto the preview. Two areas will appear: the background of the page and the background of the content. A color can go to both, a photo only to the page background. Use the question mark in the top right of the creator to see what each button does.",
+    "de": "Ziehe den Punkt neben einer Farbe oder ein Foto aus deiner Liste in die Vorschau. Es erscheinen zwei Bereiche: der Hintergrund der Seite und der Hintergrund des Inhalts. Eine Farbe kann für beide verwendet werden, ein Foto nur für den Seitenhintergrund. Mit dem Fragezeichen oben rechts im Creator siehst du, was jede Schaltfläche bewirkt.",
+    "fr": "Faites glisser le point situé à côté d'une couleur, ou une photo de votre liste, vers l'aperçu. Deux zones apparaissent : l'arrière-plan de la page et l'arrière-plan du contenu. Une couleur peut aller aux deux, une photo uniquement à l'arrière-plan de la page. Utilisez le point d'interrogation en haut à droite du créateur pour voir ce que fait chaque bouton.",
+    "es": "Arrastra el punto junto a un color, o una foto de tu lista, hasta la vista previa. Aparecerán dos áreas: el fondo de la página y el fondo del contenido. Un color puede aplicarse a ambos, una foto solo al fondo de la página. Usa el signo de interrogación en la parte superior derecha del creador para ver qué hace cada botón.",
+    "pt": "Arraste o ponto ao lado de uma cor, ou uma foto da sua lista, para a pré-visualização. Aparecerão duas áreas: o fundo da página e o fundo do conteúdo. Uma cor pode ir para ambas, uma foto apenas para o fundo da página. Use o ponto de interrogação no canto superior direito do criador para ver o que cada botão faz.",
+    "zh": "将颜色旁边的小圆点或列表中的照片拖到预览区。将出现两个区域：页面背景和内容背景。颜色可以用于两者，而照片只能用于页面背景。使用创建器右上角的问号可以查看每个按钮的功能。",
+    "ar": "اسحب النقطة بجانب اللون، أو صورة من قائمتك، إلى المعاينة. ستظهر منطقتان: خلفية الصفحة وخلفية المحتوى. يمكن استخدام اللون في كلتيهما، بينما يمكن استخدام الصورة فقط لخلفية الصفحة. استخدم علامة الاستفهام أعلى يمين المنشئ لمعرفة وظيفة كل زر.",
+    "it": "Trascina il pallino accanto a un colore, oppure una foto dal tuo elenco, sull'anteprima. Appariranno due aree: lo sfondo della pagina e lo sfondo del contenuto. Un colore può essere applicato a entrambi, una foto solo allo sfondo della pagina. Usa il punto interrogativo in alto a destra nel creator per vedere cosa fa ciascun pulsante.",
+    "ru": "Перетащите кружок рядом с цветом или фото из вашего списка на предпросмотр. Появятся две области: фон страницы и фон содержимого. Цвет можно применить к обеим, а фото — только к фону страницы. Используйте знак вопроса в правом верхнем углу конструктора, чтобы увидеть, что делает каждая кнопка.",
+    "ja": "色の隣にある丸いマーク、またはリストの写真をプレビューにドラッグします。2つの領域が表示されます：ページの背景とコンテンツの背景です。色は両方に設定できますが、写真はページの背景にのみ設定できます。クリエイターの右上にある疑問符を使うと、各ボタンの機能を確認できます。",
+    "hi": "किसी रंग के बगल वाले बिंदु को, या अपनी सूची से किसी फ़ोटो को, पूर्वावलोकन पर खींचें। दो क्षेत्र दिखाई देंगे: पृष्ठ की पृष्ठभूमि और सामग्री की पृष्ठभूमि। एक रंग दोनों पर लागू हो सकता है, लेकिन फ़ोटो केवल पृष्ठ की पृष्ठभूमि पर। क्रिएटर के ऊपरी दाएं कोने में प्रश्न चिह्न का उपयोग करके देखें कि प्रत्येक बटन क्या करता है।"
+   }
+  },
+  "designerservice": {
+   "q": {
+    "tr": "Designer hizmeti nedir?",
+    "pl": "Czym jest usługa Designer?",
+    "uk": "Що таке сервіс Designer?",
+    "id": "Apa itu layanan Designer?",
+    "en": "What is the Designer service?",
+    "de": "Was ist der Designer-Service?",
+    "fr": "Qu'est-ce que le service Designer ?",
+    "es": "¿Qué es el servicio Designer?",
+    "pt": "O que é o serviço Designer?",
+    "zh": "什么是设计师服务？",
+    "ar": "ما هي خدمة المصمم؟",
+    "it": "Cos'è il servizio Designer?",
+    "ru": "Что такое сервис Designer?",
+    "ja": "デザイナーサービスとは何ですか？",
+    "hi": "डिज़ाइनर सेवा क्या है?"
+   },
+   "a": {
+    "tr": "Designer hizmeti, creator'ın designer'ını easy2edit sunucusunda çalıştırmanı sağlar. Yapay zeka anahtarı orada kalır; web sitenin yalnızca lisans anahtarıyla ve aylık bir sınırla isteği gönderir. Eklenti her zaman etkindir ve yalnızca süper yönetici+ içindir. Sunucuda, designer'a PDF'ler ve görsellerle yeni tasarımlar öğretirsin: yapay zeka taslak modeller oluşturur, sen bunları kontrol edip onaylarsın ve her değişiklik, geri alabileceğin yeni bir sürüm olur.",
+    "pl": "Usługa Designer pozwala uruchomić designera creatora na serwerze easy2edit. Klucz AI pozostaje tam; twoja strona wysyła jedynie żądanie, wraz z kluczem licencyjnym i limitem miesięcznym. Wtyczka jest zawsze włączona i przeznaczona wyłącznie dla superadmina+. Na serwerze uczysz designera nowych projektów za pomocą plików PDF i obrazów: AI tworzy modele koncepcyjne, ty je sprawdzasz i zatwierdzasz, a każda zmiana to nowa wersja, którą możesz przywrócić.",
+    "uk": "Сервіс Designer дозволяє запускати дизайнер creator'а на сервері easy2edit. Ключ ШІ залишається там; твій сайт лише надсилає запит, разом із ліцензійним ключем та місячним лімітом. Плагін завжди увімкнений і призначений лише для супер-адміна+. На сервері ти навчаєш дизайнера новим макетам за допомогою PDF-файлів та зображень: ШІ створює концептуальні моделі, ти їх перевіряєш і схвалюєш, а кожна зміна стає новою версією, яку можна відновити.",
+    "id": "Layanan Designer memungkinkan designer dari creator berjalan di server easy2edit. Kunci AI tetap di sana; situs webmu hanya mengirimkan permintaan, beserta kunci lisensinya dan batas bulanan. Plugin ini selalu aktif dan hanya untuk superadmin+. Di server, kamu mengajarkan desain baru kepada designer dengan PDF dan gambar: AI membuat model konsep, kamu memeriksa dan menyetujuinya, dan setiap perubahan menjadi versi baru yang dapat kamu kembalikan.",
+    "en": "The Designer service lets the creator's designer run on the easy2edit server. The AI key stays there; your website only sends the request, along with its license key and a monthly limit. The plugin is always on and is only for a super admin+. On the server, you teach the designer new designs with PDFs and images: the AI creates concept models, you check and approve them, and every change is a new version that you can revert to.",
+    "de": "Der Designer-Service lässt den Designer des Creators auf dem easy2edit-Server laufen. Der KI-Schlüssel bleibt dort; deine Website sendet nur die Anfrage, zusammen mit ihrem Lizenzschlüssel und einem monatlichen Limit. Das Plugin ist immer aktiv und nur für einen Super-Admin+ gedacht. Auf dem Server bringst du dem Designer neue Entwürfe mit PDFs und Bildern bei: Die KI erstellt Konzeptmodelle, du prüfst und genehmigst sie, und jede Änderung ist eine neue Version, zu der du zurückkehren kannst.",
+    "fr": "Le service Designer permet au designer du creator de fonctionner sur le serveur easy2edit. La clé IA reste là-bas ; votre site web envoie uniquement la demande, avec sa clé de licence et une limite mensuelle. Le plugin est toujours actif et réservé à un super admin+. Sur le serveur, vous apprenez de nouveaux designs au designer à l'aide de PDF et d'images : l'IA crée des modèles conceptuels, vous les vérifiez et les approuvez, et chaque modification devient une nouvelle version que vous pouvez restaurer.",
+    "es": "El servicio Designer permite que el designer del creator se ejecute en el servidor de easy2edit. La clave de IA permanece allí; tu sitio web solo envía la solicitud, junto con su clave de licencia y un límite mensual. El plugin siempre está activo y es solo para un superadministrador+. En el servidor, le enseñas al designer nuevos diseños con PDF e imágenes: la IA crea modelos conceptuales, tú los revisas y apruebas, y cada cambio es una nueva versión a la que puedes volver.",
+    "pt": "O serviço Designer permite que o designer do creator funcione no servidor da easy2edit. A chave de IA permanece lá; o seu site envia apenas o pedido, junto com a sua chave de licença e um limite mensal. O plugin está sempre ativo e é apenas para um superadministrador+. No servidor, você ensina ao designer novos designs com PDFs e imagens: a IA cria modelos conceituais, você os verifica e aprova, e cada alteração é uma nova versão à qual pode voltar.",
+    "zh": "设计师服务让创作者的设计师在 easy2edit 服务器上运行。AI 密钥保留在那里；您的网站只发送请求，并附带其许可证密钥和每月限制。该插件始终处于启用状态，仅供超级管理员+使用。在服务器上，您使用 PDF 和图像教设计师新的设计：AI 创建概念模型，您检查并批准它们，每次更改都是一个可以恢复的新版本。",
+    "ar": "تتيح خدمة المصمم تشغيل مصمم المُنشئ على خادم easy2edit. يبقى مفتاح الذكاء الاصطناعي هناك؛ يرسل موقعك الطلب فقط، مع مفتاح الترخيص الخاص به وحد شهري. المكوّن الإضافي مفعّل دائمًا ومخصص فقط للمسؤول الأعلى+. على الخادم، تعلّم المصمم تصاميم جديدة باستخدام ملفات PDF والصور: يقوم الذكاء الاصطناعي بإنشاء نماذج مفاهيمية، وأنت تتحقق منها وتوافق عليها، وكل تغيير هو إصدار جديد يمكنك الرجوع إليه.",
+    "it": "Il servizio Designer consente al designer del creator di funzionare sul server di easy2edit. La chiave AI rimane lì; il tuo sito web invia solo la richiesta, insieme alla sua chiave di licenza e a un limite mensile. Il plugin è sempre attivo ed è riservato solo a un super admin+. Sul server, insegni al designer nuovi design con PDF e immagini: l'AI crea modelli concettuali, tu li controlli e li approvi, e ogni modifica è una nuova versione a cui puoi tornare.",
+    "ru": "Сервис Designer позволяет дизайнеру creator работать на сервере easy2edit. Ключ ИИ остаётся там; ваш сайт отправляет только запрос вместе со своим лицензионным ключом и месячным лимитом. Плагин всегда включён и предназначен только для супер-администратора+. На сервере вы обучаете дизайнера новым проектам с помощью PDF-файлов и изображений: ИИ создаёт концептуальные модели, вы их проверяете и утверждаете, а каждое изменение становится новой версией, к которой можно вернуться.",
+    "ja": "デザイナーサービスは、creatorのデザイナーをeasy2editサーバー上で動作させます。AIキーはそこに留まり、あなたのウェブサイトはライセンスキーと月間制限とともにリクエストを送信するだけです。プラグインは常にオンになっており、スーパー管理者+専用です。サーバー上で、PDFや画像を使ってデザイナーに新しいデザインを学習させます：AIがコンセプトモデルを作成し、あなたがそれを確認して承認します。各変更は新しいバージョンとなり、元に戻すことができます。",
+    "hi": "डिज़ाइनर सेवा creator के डिज़ाइनर को easy2edit सर्वर पर चलाने देती है। AI कुंजी वहीं रहती है; आपकी वेबसाइट केवल अनुरोध भेजती है, साथ में उसकी लाइसेंस कुंजी और मासिक सीमा के साथ। प्लगइन हमेशा चालू रहता है और केवल सुपर एडमिन+ के लिए है। सर्वर पर, आप PDF और छवियों के साथ डिज़ाइनर को नए डिज़ाइन सिखाते हैं: AI कॉन्सेप्ट मॉडल बनाता है, आप उनकी जाँच और स्वीकृति देते हैं, और हर बदलाव एक नया संस्करण होता है जिसे आप वापस कर सकते हैं।"
+   }
   }
  }
 }

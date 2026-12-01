@@ -10144,5 +10144,7 @@
   "Het document is te groot (maximaal 40 MB).": "Документ завеликий (максимум 40 MB).",
   "Het bestand is te groot (maximaal 40 MB).": "Файл завеликий (максимум 40 МБ).",
   "Het bestand is leeg.": "Файл порожній.",
-  "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "Виберіть файл PDF. Зображення додаються безпосередньо."
+  "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "Виберіть файл PDF. Зображення додаються безпосередньо.",
+  "Zoekt in de naam, de sleutel, de beschrijving en de labels.": "Шукає в назві, ключі, описі та мітках.",
+  "Klik om alle gegevens van dit design te zien: lay-out, breedte, container, achtergronden, hero, navigatie, secties en wat ontbreekt.": "Натисніть, щоб побачити всі дані цього дизайну: макет, ширина, контейнер, фони, hero, навігація, розділи та те, чого бракує."
 }

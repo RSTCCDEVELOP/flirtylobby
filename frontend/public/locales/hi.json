@@ -10144,5 +10144,7 @@
   "Het document is te groot (maximaal 40 MB).": "दस्तावेज़ बहुत बड़ा है (अधिकतम 40 MB)।",
   "Het bestand is te groot (maximaal 40 MB).": "फ़ाइल बहुत बड़ी है (अधिकतम 40 MB).",
   "Het bestand is leeg.": "फ़ाइल खाली है।",
-  "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "एक PDF फ़ाइल चुनें। छवियाँ सीधे जोड़ें।"
+  "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "एक PDF फ़ाइल चुनें। छवियाँ सीधे जोड़ें।",
+  "Zoekt in de naam, de sleutel, de beschrijving en de labels.": "नाम, कुंजी, विवरण और लेबल में खोजता है।",
+  "Klik om alle gegevens van dit design te zien: lay-out, breedte, container, achtergronden, hero, navigatie, secties en wat ontbreekt.": "इस डिज़ाइन का सारा डेटा देखने के लिए क्लिक करें: लेआउट, चौड़ाई, कंटेनर, बैकग्राउंड, हीरो, नेविगेशन, सेक्शन और जो कुछ गायब है।"
 }

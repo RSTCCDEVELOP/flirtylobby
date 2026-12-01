@@ -10144,5 +10144,7 @@
   "Het document is te groot (maximaal 40 MB).": "ドキュメントが大きすぎます（最大40 MB）。",
   "Het bestand is te groot (maximaal 40 MB).": "ファイルが大きすぎます（最大40MB）。",
   "Het bestand is leeg.": "ファイルが空です。",
-  "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "PDFファイルを選択してください。画像は直接追加できます。"
+  "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "PDFファイルを選択してください。画像は直接追加できます。",
+  "Zoekt in de naam, de sleutel, de beschrijving en de labels.": "名前、キー、説明、ラベルを検索します。",
+  "Klik om alle gegevens van dit design te zien: lay-out, breedte, container, achtergronden, hero, navigatie, secties en wat ontbreekt.": "このデザインのすべての情報を表示するにはクリックしてください:レイアウト、幅、コンテナ、背景、ヒーロー、ナビゲーション、セクション、および不足しているもの。"
 }

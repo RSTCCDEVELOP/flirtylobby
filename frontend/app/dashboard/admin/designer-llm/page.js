@@ -26,7 +26,7 @@ function Model({ m }) {
   const width = m.max_width === 0 ? tx("Hele schermbreedte") : `${m.max_width || 1100} px`;
   return (
     <div className="card" style={{ padding: ".8rem 1rem", display: "grid", gap: ".4rem" }}>
-      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} style={{ all: "unset", cursor: "pointer", display: "flex", gap: ".6rem", alignItems: "baseline", flexWrap: "wrap" }}>
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} data-help={tx("Klik om alle gegevens van dit design te zien: lay-out, breedte, container, achtergronden, hero, navigatie, secties en wat ontbreekt.")} style={{ all: "unset", cursor: "pointer", display: "flex", gap: ".6rem", alignItems: "baseline", flexWrap: "wrap" }}>
         <strong>{m.name}</strong><span className="muted">{m.key}</span>
         <span className="badge">{tx(TYPE[m.layout_type] || m.layout_type)}{m.custom ? ` · ${m.custom}` : ""}</span><span className="badge">{width}</span>
         <span className={`badge ${m.ok ? "" : "danger"}`}>{m.ok ? tx("Te maken") : tx("Mist iets")}</span>
@@ -72,7 +72,7 @@ export default function DesignerLlmPage() {
         <p className="muted" style={{ margin: 0 }}>{tx("Alles wat de designer weet en kan, om terug te lezen. Alleen om te bekijken: de designs staan in de code.")} {data.counts.models} {tx("designs")}, {data.counts.buildable} {tx("te maken")}, {data.counts.components} {tx("componenten")}.</p></div></div>
       <div className="card" style={{ padding: "1rem", display: "grid", gap: ".8rem" }}>
         <Tabs value={tab} onChange={setTab} tabs={[["designs", "Designs"], ["options", "Opties"], ["components", "Componenten"], ["ask", "Vragen"], ["texts", "Teksten voor de LLM"], ["knowledge", "Kennis"]]} />
-        {(tab === "designs" || tab === "components") && <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Zoeken")} aria-label={tx("Zoeken")} style={{ maxWidth: 360 }} />}
+        {(tab === "designs" || tab === "components") && <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Zoeken")} aria-label={tx("Zoeken")} data-help={tx("Zoekt in de naam, de sleutel, de beschrijving en de labels.")} style={{ maxWidth: 360 }} />}
         {tab === "designs" && <div style={{ display: "grid", gap: ".5rem" }}>{models.map((m) => <Model key={m.key} m={m} />)}{!models.length && <p className="muted">{tx("Niets gevonden.")}</p>}</div>}
         {tab === "options" && <div>
           <Row k={tx("Soorten indeling")}><Chips items={o.layout_types} /></Row>
