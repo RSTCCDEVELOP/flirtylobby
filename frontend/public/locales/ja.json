@@ -10141,5 +10141,8 @@
   "Parameters van de master prompt": "マスタープロンプトのパラメータ",
   "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "マスタープロンプトが推奨する内容と、easy2edit における実際の内容（確認済みであり、推測ではない）。",
   "PDF, Word (.docx) of tekst · maximaal 40 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF、Word（.docx）、またはテキスト · 最大40 MB。ドキュメントはこのデザインに保存されるため、後から確認できます。",
-  "Het document is te groot (maximaal 40 MB).": "ドキュメントが大きすぎます（最大40 MB）。"
+  "Het document is te groot (maximaal 40 MB).": "ドキュメントが大きすぎます（最大40 MB）。",
+  "Het bestand is te groot (maximaal 40 MB).": "ファイルが大きすぎます（最大40MB）。",
+  "Het bestand is leeg.": "ファイルが空です。",
+  "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "PDFファイルを選択してください。画像は直接追加できます。"
 }

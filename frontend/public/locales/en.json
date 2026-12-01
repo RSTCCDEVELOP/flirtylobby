@@ -10141,5 +10141,8 @@
   "Parameters van de master prompt": "Parameters of the master prompt",
   "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "What the master prompt advises, and what it actually is in easy2edit (verified, not assumed).",
   "PDF, Word (.docx) of tekst · maximaal 40 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF, Word (.docx) or text · maximum 40 MB. The document is kept with this design so you can check it later.",
-  "Het document is te groot (maximaal 40 MB).": "The document is too big (maximum 40 MB)."
+  "Het document is te groot (maximaal 40 MB).": "The document is too big (maximum 40 MB).",
+  "Het bestand is te groot (maximaal 40 MB).": "The file is too large (maximum 40 MB).",
+  "Het bestand is leeg.": "The file is empty.",
+  "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "Choose a PDF file. Add images directly."
 }

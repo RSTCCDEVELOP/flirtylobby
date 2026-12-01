@@ -10141,5 +10141,8 @@
   "Parameters van de master prompt": "मास्टर प्रॉम्प्ट के पैरामीटर",
   "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "मास्टर प्रॉम्प्ट जो सुझाता है, और easy2edit में यह वास्तव में क्या है (सत्यापित, मान्यता प्राप्त नहीं)।",
   "PDF, Word (.docx) of tekst · maximaal 40 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF, Word (.docx) या टेक्स्ट · अधिकतम 40 MB। दस्तावेज़ इस डिज़ाइन के साथ रखा जाता है ताकि आप उसे बाद में जाँच सकें।",
-  "Het document is te groot (maximaal 40 MB).": "दस्तावेज़ बहुत बड़ा है (अधिकतम 40 MB)।"
+  "Het document is te groot (maximaal 40 MB).": "दस्तावेज़ बहुत बड़ा है (अधिकतम 40 MB)।",
+  "Het bestand is te groot (maximaal 40 MB).": "फ़ाइल बहुत बड़ी है (अधिकतम 40 MB).",
+  "Het bestand is leeg.": "फ़ाइल खाली है।",
+  "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "एक PDF फ़ाइल चुनें। छवियाँ सीधे जोड़ें।"
 }

@@ -10141,5 +10141,8 @@
   "Parameters van de master prompt": "主提示的参数",
   "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "主提示建议的内容，以及它在 easy2edit 中实际的样子（已核实，非假设）。",
   "PDF, Word (.docx) of tekst · maximaal 40 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF、Word（.docx）或文本 · 最大 40 MB。该文档会与此设计一起保存，以便你日后检查。",
-  "Het document is te groot (maximaal 40 MB).": "文档太大（最大 40 MB）。"
+  "Het document is te groot (maximaal 40 MB).": "文档太大（最大 40 MB）。",
+  "Het bestand is te groot (maximaal 40 MB).": "文件太大（最大 40 MB）。",
+  "Het bestand is leeg.": "文件为空。",
+  "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "请选择一个 PDF 文件。图片可直接添加。"
 }

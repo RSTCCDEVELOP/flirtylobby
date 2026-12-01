@@ -10141,5 +10141,8 @@
   "Parameters van de master prompt": "Ana prompt'un parametreleri",
   "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "Ana prompt'un önerdiği ve easy2edit'te gerçekte ne olduğu (kontrol edilmiş, varsayılmamış).",
   "PDF, Word (.docx) of tekst · maximaal 40 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF, Word (.docx) veya metin · en fazla 40 MB. Belge, sonradan kontrol edebilmeniz için bu tasarımla birlikte saklanır.",
-  "Het document is te groot (maximaal 40 MB).": "Belge çok büyük (en fazla 40 MB)."
+  "Het document is te groot (maximaal 40 MB).": "Belge çok büyük (en fazla 40 MB).",
+  "Het bestand is te groot (maximaal 40 MB).": "Dosya çok büyük (maksimum 40 MB).",
+  "Het bestand is leeg.": "Dosya boş.",
+  "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "Bir PDF dosyası seçin. Görselleri doğrudan ekleyebilirsiniz."
 }
