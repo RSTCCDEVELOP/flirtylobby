@@ -10131,5 +10131,15 @@
   "Verloop naar": "Градиент к",
   "Verticaal herhalen": "Повторить по вертикали",
   "Vullen (cover)": "Заполнение (обложка)",
-  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "Дизайнер как сервис сервера easy2edit. На сайте: соединение с сервером, использование за этот месяц и копия моделей. На сервере (суперадминистратор+): анализ PDF-файлов и изображений в черновые модели, которые вы проверяете и утверждаете, восстановление версий и установка лимитов для каждого сайта."
+  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "Дизайнер как сервис сервера easy2edit. На сайте: соединение с сервером, использование за этот месяц и копия моделей. На сервере (суперадминистратор+): анализ PDF-файлов и изображений в черновые модели, которые вы проверяете и утверждаете, восстановление версий и установка лимитов для каждого сайта.",
+  "Deels": "Частично",
+  "Hero en navigatie": "Hero и навигация",
+  "Hero-concepten": "Концепции Hero",
+  "Ja": "Да",
+  "Master prompt in het kort (in de prompt van de planner)": "Мастер-промпт кратко (в промпте планировщика)",
+  "Master prompt van de designer": "Мастер-промпт дизайнера",
+  "Navigatie-concepten": "Концепции навигации",
+  "Ontwerpstijlen": "Стили дизайна",
+  "Parameters van de master prompt": "Параметры мастер-промпта",
+  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "Что рекомендует мастер-промпт и каким оно на самом деле является в easy2edit (проверено, а не предположено)."
 }

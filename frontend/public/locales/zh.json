@@ -10131,5 +10131,15 @@
   "Verloop naar": "渐变至",
   "Verticaal herhalen": "垂直重复",
   "Vullen (cover)": "填充（覆盖）",
-  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "设计师作为easy2edit服务器的服务。在网站上：与服务器的连接、本月的使用情况以及模型的副本。在服务器上（超级管理员及以上）：将PDF和图片分析为草稿模型，由你检查并批准，恢复版本以及设置每个网站的限制。"
+  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "设计师作为easy2edit服务器的服务。在网站上：与服务器的连接、本月的使用情况以及模型的副本。在服务器上（超级管理员及以上）：将PDF和图片分析为草稿模型，由你检查并批准，恢复版本以及设置每个网站的限制。",
+  "Deels": "部分",
+  "Hero en navigatie": "英雄区和导航",
+  "Hero-concepten": "英雄区概念",
+  "Ja": "是",
+  "Master prompt in het kort (in de prompt van de planner)": "简要主提示（在规划器的提示中）",
+  "Master prompt van de designer": "设计师的主提示",
+  "Navigatie-concepten": "导航概念",
+  "Ontwerpstijlen": "设计风格",
+  "Parameters van de master prompt": "主提示的参数",
+  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "主提示建议的内容，以及它在 easy2edit 中实际的样子（已核实，非假设）。"
 }

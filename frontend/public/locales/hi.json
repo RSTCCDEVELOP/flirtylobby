@@ -10131,5 +10131,15 @@
   "Verloop naar": "ग्रेडिएंट से",
   "Verticaal herhalen": "लंबवत दोहराएं",
   "Vullen (cover)": "भरें (कवर)",
-  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "easy2edit सर्वर की एक सेवा के रूप में डिज़ाइनर। एक वेबसाइट पर: सर्वर से कनेक्शन, इस महीने का उपयोग और मॉडलों की प्रतिलिपि। सर्वर पर (सुपरएडमिन+): PDF और छवियों का विश्लेषण करवाकर ड्राफ्ट मॉडल बनाना, जिन्हें आप जांचते और स्वीकृत करते हैं, संस्करण पुनर्स्थापित करना और प्रति वेबसाइट सीमाएं निर्धारित करना।"
+  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "easy2edit सर्वर की एक सेवा के रूप में डिज़ाइनर। एक वेबसाइट पर: सर्वर से कनेक्शन, इस महीने का उपयोग और मॉडलों की प्रतिलिपि। सर्वर पर (सुपरएडमिन+): PDF और छवियों का विश्लेषण करवाकर ड्राफ्ट मॉडल बनाना, जिन्हें आप जांचते और स्वीकृत करते हैं, संस्करण पुनर्स्थापित करना और प्रति वेबसाइट सीमाएं निर्धारित करना।",
+  "Deels": "आंशिक रूप से",
+  "Hero en navigatie": "हीरो और नेविगेशन",
+  "Hero-concepten": "हीरो अवधारणाएं",
+  "Ja": "हाँ",
+  "Master prompt in het kort (in de prompt van de planner)": "संक्षेप में मास्टर प्रॉम्प्ट (प्लानर के प्रॉम्प्ट में)",
+  "Master prompt van de designer": "डिज़ाइनर का मास्टर प्रॉम्प्ट",
+  "Navigatie-concepten": "नेविगेशन अवधारणाएं",
+  "Ontwerpstijlen": "डिज़ाइन शैलियाँ",
+  "Parameters van de master prompt": "मास्टर प्रॉम्प्ट के पैरामीटर",
+  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "मास्टर प्रॉम्प्ट जो सुझाता है, और easy2edit में यह वास्तव में क्या है (सत्यापित, मान्यता प्राप्त नहीं)।"
 }

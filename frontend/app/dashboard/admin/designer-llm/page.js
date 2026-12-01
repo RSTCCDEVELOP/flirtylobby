@@ -39,6 +39,7 @@ function Model({ m }) {
         <Row k={tx("Container")}>{Object.keys(m.container || {}).length ? Object.entries(m.container).map(([k, v]) => `${k}: ${v}`).join(" · ") : "-"}</Row>
         <Row k={tx("Pagina-achtergrond")}>{m.surfaces}{m.page_background?.layout ? ` · ${tx("afbeeldingen")}: ${m.page_background.layout} (${m.page_background.places})` : ""}</Row>
         <Row k={tx("Header en menu")}>{Object.entries(m.theme || {}).map(([k, v]) => `${k}=${v}`).join(", ") || "-"}</Row>
+        <Row k={tx("Hero en navigatie")}>{m.hero_concept || "-"} · {m.navigation || "-"}{m.design_style ? ` · ${m.design_style}` : ""}</Row>
         <Row k={tx("Menu")}><Chips items={m.menu} /></Row>
         <Row k={tx("Labels")}><Chips items={m.tags} /></Row>
         {(m.pages || []).map((p) => <Row key={p.file} k={`${tx("Pagina")} ${p.file}`}><Chips items={p.sections} /></Row>)}
@@ -85,10 +86,21 @@ export default function DesignerLlmPage() {
           <h3 style={{ margin: "1rem 0 .3rem" }}>{tx("Instellingen van het thema (alleen lay-out)")}</h3>
           {o.theme.map((t) => <Row key={t.key} k={t.key}>{t.label} · {tx("standaard")}: {String(t.default)}{t.choices?.length ? <> · <Chips items={t.choices} /></> : null}</Row>)}
         </div>}
+        {tab === "options" && data.master && <div>
+          <h3 style={{ margin: "1rem 0 .3rem" }}>{tx("Parameters van de master prompt")}</h3>
+          <p className="muted">{tx("Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).")}</p>
+          {data.master.parameters.map((x) => <Row key={x.name} k={x.name}><span className={`badge ${x.status === "full" ? "" : "warn"}`}>{x.status === "full" ? tx("Ja") : tx("Deels")}</span> {x.values} → {x.maps_to}</Row>)}
+          <h3 style={{ margin: "1rem 0 .3rem" }}>{tx("Hero-concepten")}</h3>
+          {data.master.heroes.map((x) => <Row key={x.id} k={x.id}>{x.name} · <span className={`badge ${x.status === "full" ? "" : x.status === "gap" ? "bad" : "warn"}`}>{x.status === "full" ? tx("Ja") : x.status === "gap" ? tx("Ontbreekt") : tx("Deels")}</span> <Chips items={x.components} /></Row>)}
+          <h3 style={{ margin: "1rem 0 .3rem" }}>{tx("Navigatie-concepten")}</h3>
+          {data.master.navigation.map((x) => <Row key={x.id} k={x.id}>{x.name} · <span className={`badge ${x.status === "full" ? "" : x.status === "gap" ? "bad" : "warn"}`}>{x.status === "full" ? tx("Ja") : x.status === "gap" ? tx("Ontbreekt") : tx("Deels")}</span> {Object.entries(x.theme).map(([k, v]) => `${k}=${v}`).join(", ")}</Row>)}
+          <h3 style={{ margin: "1rem 0 .3rem" }}>{tx("Ontwerpstijlen")}</h3>
+          <Chips items={data.master.styles} />
+        </div>}
         {tab === "components" && <div>{comps.map((c) => <Row key={c.tag} k={c.tag}><strong>{c.name}</strong> <span className="muted">{c.category}</span>{c.in_design ? <span className="badge" style={{ marginLeft: ".4rem" }}>{tx("in een design")}</span> : null}<br /><span className="muted">{c.description}</span></Row>)}{!comps.length && <p className="muted">{tx("Niets gevonden.")}</p>}</div>}
         {tab === "ask" && <div>{Object.entries(data.ask).map(([k, v]) => <Row key={k} k={k}><Pre text={JSON.stringify(v, null, 2)} /></Row>)}</div>}
         {tab === "texts" && <div style={{ display: "grid", gap: ".8rem" }}>
-          {[["Het model (schema)", data.texts.schema], ["De bibliotheek (wat de designer ziet)", data.texts.library], ["Wat de designer weet van het systeem", data.texts.knowledge], ["Regel voor aangeleverd materiaal", data.texts.material_rule]].map(([t, v]) => <div key={t}><h3 style={{ margin: "0 0 .3rem" }}>{tx(t)}</h3><Pre text={v} /></div>)}
+          {[["Master prompt van de designer", data.texts.master_prompt], ["Master prompt in het kort (in de prompt van de planner)", data.texts.master_short], ["Het model (schema)", data.texts.schema], ["De bibliotheek (wat de designer ziet)", data.texts.library], ["Wat de designer weet van het systeem", data.texts.knowledge], ["Regel voor aangeleverd materiaal", data.texts.material_rule]].map(([t, v]) => <div key={t}><h3 style={{ margin: "0 0 .3rem" }}>{tx(t)}</h3><Pre text={v} /></div>)}
         </div>}
         {tab === "knowledge" && <div>{Object.entries(data.knowledge).map(([k, v]) => <Row key={k} k={k}><Chips items={Array.isArray(v) ? v : Object.keys(v || {})} /></Row>)}</div>}
       </div>

@@ -2119,6 +2119,7 @@ def _site_plan(pk, job, pages):
         kt0 = _dm0.knowledge_text()
         if kt0:
             prompt += "\n\n" + kt0
+    prompt += "\n\n" + _dm0.master_prompt_short()  # the master prompt of the designer: distinct designs, different heroes and navigation, four background levels
     up_imgs = upload_shots(b, 4)  # the designs (pictures or pages of a PDF) that the customer sent: the plan follows them
     if up_imgs:
         prompt += ("\n\nDESIGNS OF THE CUSTOMER: the first " + str(len(up_imgs)) + " attached pictures are the designs (mock-ups) that the customer sent. Build THIS design, not a standard one: take over the type of header (menu left, centred logo, side menu, a bar above it), "

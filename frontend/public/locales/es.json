@@ -10131,5 +10131,15 @@
   "Verloop naar": "Degradado a",
   "Verticaal herhalen": "Repetir verticalmente",
   "Vullen (cover)": "Rellenar (cover)",
-  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "El diseñador como servicio del servidor easy2edit. En un sitio web: la conexión con el servidor, el uso de este mes y la copia de los modelos. En el servidor (superadmin+): hacer analizar PDFs e imágenes en modelos conceptuales, que usted revisa y aprueba, restaurar versiones y establecer límites por sitio web."
+  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "El diseñador como servicio del servidor easy2edit. En un sitio web: la conexión con el servidor, el uso de este mes y la copia de los modelos. En el servidor (superadmin+): hacer analizar PDFs e imágenes en modelos conceptuales, que usted revisa y aprueba, restaurar versiones y establecer límites por sitio web.",
+  "Deels": "Parcialmente",
+  "Hero en navigatie": "Hero y navegación",
+  "Hero-concepten": "Conceptos de Hero",
+  "Ja": "Sí",
+  "Master prompt in het kort (in de prompt van de planner)": "Master prompt en resumen (en el prompt del planificador)",
+  "Master prompt van de designer": "Master prompt del diseñador",
+  "Navigatie-concepten": "Conceptos de navegación",
+  "Ontwerpstijlen": "Estilos de diseño",
+  "Parameters van de master prompt": "Parámetros del master prompt",
+  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "Lo que recomienda el master prompt y lo que realmente es en easy2edit (verificado, no asumido)."
 }

@@ -424,3 +424,21 @@ def test_importer_takes_one_page_photo_as_the_page_background(db):
     MediaItem.objects.create(key=rel, name="page-photo.jpg", kind="image", mime="image/jpeg", size=1, storage="local")
     bg = importer.photo_background(rel, 0.5)
     assert bg["type"] == "image" and bg["overlay"] == 0.5
+
+
+def test_master_prompt_parameters_are_checked_against_the_system_and_the_diversity_matrix_works():
+    from apps.core import designmodel as dm
+
+    assert "H15" in dm.master_prompt() and "Design diversity acceptance matrix" in dm.master_prompt() and "DESIGN DIRECTION" in dm.master_prompt_short()
+    status = {h["id"]: h["status"] for h in dm.hero_concepts_status()}
+    assert status["H01"] == "full" and status["H15"] == "gap" and len(status) == 15  # what easy2edit can really make
+    assert {p[0] for p in dm.GENERATION_PARAMETERS} >= {"layout_type", "hero_type", "navigation_type", "page_background_type", "container_background_type"}
+    assert dm.check({**dm.get("shop-classic"), "hero_concept": "H99"})["errors"].get("hero_concept") and dm.check({**dm.get("shop-classic"), "navigation_type": "nope"})["errors"].get("navigation_type")
+    same = [dm.get(k) for k in ("realestate-scandinavian", "realestate-luxury-editorial", "realestate-urban-modern")]
+    issues = dm.diversity_issues(same)
+    assert any("conventional split" in i for i in issues)  # the PDF sets are not diverse enough yet (a build prompt exists)
+    varied = [{**same[0], "hero_concept": "H01"}, {**same[1], "hero_concept": "H05", "theme": {**same[1]["theme"], "header_layout": "centered"}}, {**same[2], "hero_concept": "H04"}]
+    for v, secs in zip(varied, (["ui-hero-image", "ui-cards"], ["ui-hero-collage", "ui-cta", "ui-cards"], ["ui-hero-type", "ui-gallery"])):
+        v["pages"] = [{**v["pages"][0], "sections": [{"tag": t, "id": t} for t in secs]}]
+    assert dm.diversity_issues(varied) == []
+    assert dm.overview()["master"]["parameters"] and "master_prompt" in dm.overview()["texts"]

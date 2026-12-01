@@ -10131,5 +10131,15 @@
   "Verloop naar": "Geçiş",
   "Verticaal herhalen": "Dikey tekrarla",
   "Vullen (cover)": "Doldur (kapla)",
-  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "Designer, easy2edit sunucusunun bir hizmeti olarak. Bir web sitesinde: sunucuyla bağlantı, bu ayki kullanım ve modellerin kopyası. Sunucuda (superadmin+): PDF'lerin ve görsellerin taslak modellere analiz edilmesini sağlamak, bunları kontrol edip onaylamak, sürümleri geri yüklemek ve web sitesi başına limitler belirlemek."
+  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "Designer, easy2edit sunucusunun bir hizmeti olarak. Bir web sitesinde: sunucuyla bağlantı, bu ayki kullanım ve modellerin kopyası. Sunucuda (superadmin+): PDF'lerin ve görsellerin taslak modellere analiz edilmesini sağlamak, bunları kontrol edip onaylamak, sürümleri geri yüklemek ve web sitesi başına limitler belirlemek.",
+  "Deels": "Kısmen",
+  "Hero en navigatie": "Hero ve navigasyon",
+  "Hero-concepten": "Hero konseptleri",
+  "Ja": "Evet",
+  "Master prompt in het kort (in de prompt van de planner)": "Kısaca ana prompt (planlayıcının promptunda)",
+  "Master prompt van de designer": "Tasarımcının ana promptu",
+  "Navigatie-concepten": "Navigasyon konseptleri",
+  "Ontwerpstijlen": "Tasarım stilleri",
+  "Parameters van de master prompt": "Ana prompt'un parametreleri",
+  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "Ana prompt'un önerdiği ve easy2edit'te gerçekte ne olduğu (kontrol edilmiş, varsayılmamış)."
 }

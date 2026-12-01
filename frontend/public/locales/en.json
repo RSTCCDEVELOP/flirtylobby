@@ -10131,5 +10131,15 @@
   "Verloop naar": "Gradient to",
   "Verticaal herhalen": "Repeat vertically",
   "Vullen (cover)": "Fill (cover)",
-  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "The designer as a service of the easy2edit server. On a website: the connection to the server, this month's usage and the copy of the models. On the server (superadmin+): have PDFs and images analyzed into draft models, which you check and approve, restore versions and set limits per website."
+  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "The designer as a service of the easy2edit server. On a website: the connection to the server, this month's usage and the copy of the models. On the server (superadmin+): have PDFs and images analyzed into draft models, which you check and approve, restore versions and set limits per website.",
+  "Deels": "Partially",
+  "Hero en navigatie": "Hero and navigation",
+  "Hero-concepten": "Hero concepts",
+  "Ja": "Yes",
+  "Master prompt in het kort (in de prompt van de planner)": "Master prompt in brief (in the planner's prompt)",
+  "Master prompt van de designer": "Master prompt of the designer",
+  "Navigatie-concepten": "Navigation concepts",
+  "Ontwerpstijlen": "Design styles",
+  "Parameters van de master prompt": "Parameters of the master prompt",
+  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "What the master prompt advises, and what it actually is in easy2edit (verified, not assumed)."
 }

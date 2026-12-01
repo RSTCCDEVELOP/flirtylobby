@@ -10131,5 +10131,15 @@
   "Verloop naar": "グラデーション先",
   "Verticaal herhalen": "縦に繰り返す",
   "Vullen (cover)": "塗りつぶし（カバー）",
-  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "easy2editサーバーのサービスとしてのデザイナー。ウェブサイト上：サーバーとの接続、今月の使用状況、モデルのコピー。サーバー上（スーパー管理者以上）：PDFや画像を分析して概念モデルを作成し、それを確認・承認し、バージョンを復元し、ウェブサイトごとの制限を設定する。"
+  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "easy2editサーバーのサービスとしてのデザイナー。ウェブサイト上：サーバーとの接続、今月の使用状況、モデルのコピー。サーバー上（スーパー管理者以上）：PDFや画像を分析して概念モデルを作成し、それを確認・承認し、バージョンを復元し、ウェブサイトごとの制限を設定する。",
+  "Deels": "一部",
+  "Hero en navigatie": "ヒーローとナビゲーション",
+  "Hero-concepten": "ヒーローコンセプト",
+  "Ja": "はい",
+  "Master prompt in het kort (in de prompt van de planner)": "マスタープロンプトの要約（プランナーのプロンプト内）",
+  "Master prompt van de designer": "デザイナーのマスタープロンプト",
+  "Navigatie-concepten": "ナビゲーションコンセプト",
+  "Ontwerpstijlen": "デザインスタイル",
+  "Parameters van de master prompt": "マスタープロンプトのパラメータ",
+  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "マスタープロンプトが推奨する内容と、easy2edit における実際の内容（確認済みであり、推測ではない）。"
 }

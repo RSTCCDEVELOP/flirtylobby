@@ -10131,5 +10131,15 @@
   "Verloop naar": "Градієнт до",
   "Verticaal herhalen": "Повторити вертикально",
   "Vullen (cover)": "Заповнення (обкладинка)",
-  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "Дизайнер як сервіс сервера easy2edit. На сайті: з'єднання з сервером, використання цього місяця та копія моделей. На сервері (суперадмін+): аналіз PDF-файлів та зображень у чернові моделі, які ви перевіряєте та затверджуєте, відновлення версій та ліміти для кожного сайту."
+  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "Дизайнер як сервіс сервера easy2edit. На сайті: з'єднання з сервером, використання цього місяця та копія моделей. На сервері (суперадмін+): аналіз PDF-файлів та зображень у чернові моделі, які ви перевіряєте та затверджуєте, відновлення версій та ліміти для кожного сайту.",
+  "Deels": "Частково",
+  "Hero en navigatie": "Hero та навігація",
+  "Hero-concepten": "Концепції Hero",
+  "Ja": "Так",
+  "Master prompt in het kort (in de prompt van de planner)": "Майстер-промпт коротко (у промпті планувальника)",
+  "Master prompt van de designer": "Майстер-промпт дизайнера",
+  "Navigatie-concepten": "Концепції навігації",
+  "Ontwerpstijlen": "Стилі дизайну",
+  "Parameters van de master prompt": "Параметри мастер-промпту",
+  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "Що рекомендує мастер-промпт і яким воно насправді є в easy2edit (перевірено, а не припущено)."
 }

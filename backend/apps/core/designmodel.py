@@ -13,6 +13,7 @@ customer's input, and so that a design that was handed over (for example a PDF) 
    "layout_type": "full|boxed|custom"   A: full = 100% of the browser (max_width 0); B: boxed = a centred column of 1100 px with its OWN page background around it and its own container (container: radius, shadow,
                                          border_w, padding, margin, optional bg/border_c as #rrggbb); C: custom = another structure, named in "custom": sidebar, split, asymmetric, bento, floating, overlap, dashboard, columns
                                          (with its width 960, 1280 or 1440 in max_width). Always say the type, the width, the page background (surfaces) and the container separately.
+   "hero_concept": "H01".."H15"      the hero concept of the master prompt (see HERO_CONCEPTS); "navigation_type": one of NAV_CONCEPTS; "design_style": a style of DESIGN_STYLES or a combination (free text)
    "page_photo": {"overlay": 0.55}   the page background is ONE photograph behind the whole page (darkened by a layer), as a boxed design shows next to its column (use it with layout_type boxed)
    "max_width": 0|960|1100|1280|1440   the width of the content: 0 = page-wide (bands and pictures run edge to edge, as in most PDFs), a number = a centred column; a framed design (page background around it) has a column,
    "theme":  {<the real keys of the theme, for example "header_layout": "split", "header_style": "plain", "header_side": "left", "topbar": "show", "font_heading": "Fraunces", "radius": 14>},
@@ -66,6 +67,10 @@ def check(model, set_key=None):
         errors["max_width"] = "Use 0 (page-wide), 960, 1100, 1280 or 1440."
     if model.get("page_photo") is not None and not isinstance(model["page_photo"], dict):
         errors["page_photo"] = 'Use {"overlay": 0-0.9}.'
+    if model.get("hero_concept") is not None and model["hero_concept"] not in HERO_CONCEPTS:
+        errors["hero_concept"] = "Use one of: " + ", ".join(HERO_CONCEPTS)
+    if model.get("navigation_type") is not None and model["navigation_type"] not in NAV_CONCEPTS:
+        errors["navigation_type"] = "Use one of: " + ", ".join(NAV_CONCEPTS)
     if "layout_type" in model and model["layout_type"] not in LAYOUT_TYPES:
         errors["layout_type"] = "Use one of: " + ", ".join(LAYOUT_TYPES)
     if model.get("custom") is not None and model["custom"] not in CUSTOM_KINDS:
@@ -492,7 +497,7 @@ def overview():
         full = get(m["key"])
         res = check(full)
         models.append({**m, "layout_type": layout_type(full), "custom": full.get("custom") or "", "max_width": content_width(full), "container": container(full), "surfaces": surfaces(full),
-                       "page_background": page_background(full), "theme": layout_theme(full), "menu": [x.get("title") for x in full.get("menu") or [] if isinstance(x, dict)],
+                       "page_background": page_background(full), "hero_concept": hero_concept_of(full), "navigation": nav_concept_of(full), "design_style": full.get("design_style") or "", "theme": layout_theme(full), "menu": [x.get("title") for x in full.get("menu") or [] if isinstance(x, dict)],
                        "pages": [{"file": p.get("file"), "title": p.get("title"), "sections": [(x.get("tag") or x.get("sysobject") or "band " + str(x.get("cols") or "")) for x in p.get("sections") or [] if isinstance(x, dict)]} for p in full.get("pages") or []],
                        "ok": res["ok"], "needs": [f"{n['kind']}: {n['what']} ({n['where']})" for n in res["needs"]], "notes": res.get("notes") or [], "errors": res["errors"], "questions": ask_text(full)})
     comps = [{"tag": c["easy2edit_tag"], "name": str(c.get("name") or ""), "category": str(c.get("category") or c.get("group") or ""), "description": str(c.get("description") or "")[:200]}
@@ -506,5 +511,144 @@ def overview():
     except Exception:  # noqa: BLE001
         ask = {}
     return {"models": models, "components": [{**c, "in_design": c["tag"] in used} for c in comps], "options": options, "ask": ask, "knowledge": knowledge(),
-            "texts": {"schema": schema_text(), "library": layout_library_text(), "knowledge": knowledge_text(), "material_rule": materialread.MATERIAL_RULE},
+            "master": {"parameters": [{"name": n, "values": v, "maps_to": m, "status": st} for n, v, m, st in GENERATION_PARAMETERS], "heroes": hero_concepts_status(),
+                       "navigation": [{"id": k, "name": v[0], "theme": v[1], "status": v[2]} for k, v in NAV_CONCEPTS.items()], "styles": list(DESIGN_STYLES)},
+            "texts": {"master_prompt": master_prompt(), "master_short": master_prompt_short(), "schema": schema_text(), "library": layout_library_text(), "knowledge": knowledge_text(), "material_rule": materialread.MATERIAL_RULE},
             "counts": {"models": len(models), "components": len(comps), "buildable": sum(1 for m in models if m["ok"])}}
+
+
+
+# ── the MASTER PROMPT of the designer (design_models/master_prompt.md) and what it asks, checked against what easy2edit really has ──
+HERO_CONCEPTS = {  # id: (name, the hero components of the set that make it, how well easy2edit can make it)
+    "H01": ("Cinematic Hero", ("ui-hero-image", "ui-hero-image-center", "ui-hero-video", "ui-hero-slider"), "full"),
+    "H02": ("Asymmetrical Split", ("ui-split-diagonal", "ui-hero-split-reverse"), "partial"),
+    "H03": ("Bento Grid", ("ui-hero-promos", "ui-media-tiles"), "partial"),
+    "H04": ("Typography First", ("ui-hero-type", "ui-hero-bold"), "full"),
+    "H05": ("Editorial Collage", ("ui-hero-collage",), "full"),
+    "H06": ("Product First", ("ui-featured-products", "ui-product-cards", "ui-category-tiles"), "full"),
+    "H07": ("Organic Composition", ("ui-hero-arch",), "partial"),
+    "H08": ("Framed Editorial", ("ui-hero-card", "ui-hero-card-center", "ui-hero-wide"), "full"),
+    "H09": ("Interactive Hero", ("ui-search-bar", "ui-booking", "ui-filter-bar"), "full"),
+    "H10": ("Magazine Hero", ("ui-hero-chapter", "ui-hero-looks"), "partial"),
+    "H11": ("Vertical Composition", ("ui-hero-showcase",), "partial"),
+    "H12": ("Multi-Panel Storytelling", ("ui-hero-promos", "ui-hero-profiles", "ui-category-panels"), "partial"),
+    "H13": ("Minimal Statement", ("ui-hero-center", "ui-hero-type"), "full"),
+    "H14": ("Layered Immersive Hero", ("ui-hero-showcase",), "partial"),
+    "H15": ("Graphic Hero", (), "gap"),
+}
+CONVENTIONAL_SPLIT = ("ui-hero-split", "ui-hero-split-dark")  # a headline on the left and a rectangular picture on the right: at most one of three designs
+NAV_CONCEPTS = {  # id: (name, the theme values that make it, how well)
+    "horizontal": ("Traditional horizontal navigation", {"header_layout": "classic"}, "full"),
+    "centered-logo": ("Centered logo with navigation on both sides", {"header_layout": "centered"}, "full"),
+    "transparent": ("Transparent navigation over photography", {"header_style": "glass"}, "full"),
+    "floating": ("Floating navigation container", {"header_style": "shadow", "header_sticky": "yes"}, "partial"),
+    "two-level": ("Two-level navigation", {"topbar": "show"}, "partial"),
+    "sidebar": ("Vertical sidebar", {"header_side": "left"}, "full"),
+    "collapsible-sidebar": ("Collapsible sidebar", {"header_side": "left", "header_side_unit": "pct"}, "partial"),
+    "minimal": ("Minimal navigation with expandable menu", {"header_layout": "minimal"}, "full"),
+    "mega-menu": ("Category-based mega menu", {}, "gap"),
+    "utility": ("Utility navigation combined with primary navigation", {"topbar": "show", "topbar_tools": "yes"}, "full"),
+    "editorial": ("Editorial navigation", {"header_layout": "editorial"}, "full"),
+    "application": ("Application-style navigation", {"header_layout": "shop"}, "partial"),
+}
+DESIGN_STYLES = ("Scandinavian Minimalism", "Swiss Modernism", "Luxury Editorial", "Neo-Brutalism", "Japanese Minimalism", "Bauhaus", "Organic Design", "Glassmorphism", "Dark Cinematic", "Industrial", "Retro Modern",
+                 "Bold Graphic", "Magazine Editorial", "Mediterranean", "Corporate Executive", "Soft Pastel", "Art Deco", "Monochrome", "Contemporary Classic", "Playful and Colourful", "Futuristic", "App First",
+                 "Architectural Minimalism", "Artisan and Heritage")
+GENERATION_PARAMETERS = [  # the parameters that the master prompt advises, and what they are in easy2edit today (checked against the code, not assumed)
+    ("layout_type", "full | boxed | custom", "model.layout_type", "full"),
+    ("container_max_width", "0 | 960 | 1100 | 1280 | 1440", "model.max_width (theme content_w)", "full"),
+    ("design_style", "one of DESIGN_STYLES or a combination", "model.design_style (free text, a prompt and a tag; no theme setting)", "partial"),
+    ("hero_type", "H01 - H15", "model.hero_concept; made with the hero components of HERO_CONCEPTS (H15 has no component)", "partial"),
+    ("navigation_type", "one of NAV_CONCEPTS", "model.navigation_type; theme header_layout, header_style, header_side, topbar (a mega menu does not exist)", "partial"),
+    ("page_background_type", "color | gradient | image", "theme page_bg_* (Instellingen -> Global, tab Pagina)", "full"),
+    ("container_background_type", "color | gradient | image", "theme box_* (Instellingen -> Global, tab Container)", "full"),
+    ("creative_diversity", "low | medium | high", "brief.creative_diversity (the planner prompt and the diversity check); no field in the theme", "partial"),
+    ("section_composition", "free text (asymmetric, bento, ...)", "the order and kind of the sections in the model; no schema field", "partial"),
+    ("typography_style", "free text (expressive_serif ...)", "theme font_heading and font_body (60 fonts); a style name is not a setting", "partial"),
+    ("card_style", "free text (borderless ...)", "theme block_style (card, flat, outline, elevated); a card per component keeps its own style", "partial"),
+    ("image_composition", "free text (layered ...)", "the components (collage, tiles, gallery); focal point per image: build prompt 03", "partial"),
+    ("language", "en | nl | ...", "brief.lang and the languages of the site", "full"),
+]
+
+
+def master_prompt():
+    """The full Design LLM master prompt (design_models/master_prompt.md)."""
+    try:
+        return (LIB_DIR / "master_prompt.md").read_text(encoding="utf-8")
+    except OSError:
+        return ""
+
+
+def master_prompt_short():
+    """The master prompt in short, for a prompt of the planner (the full text is in Admin -> Designer LLM): the rules that keep the designs different and editable."""
+    heroes = "; ".join(f"{k} {v[0]}" for k, v in HERO_CONCEPTS.items())
+    return ("DESIGN DIRECTION (master prompt of the easy2edit design LLM): think like a creative director, not like a template generator; every design has its own identity and is built from independently editable components of easy2edit only "
+            "(never invent a component or a field; report a gap instead of silently dropping a feature). Three designs for one customer are fundamentally different: layout A full width (100%), B boxed 1100 px with a clearly visible, "
+            "separately editable page background around a container with its own background, C a creative custom layout (960, 1280 or 1440 px, a sidebar, asymmetric, magazine, bento, split-screen ...; not automatically a sidebar); "
+            "different hero concepts (at most ONE conventional split hero with the headline left and a rectangular picture right), different navigation (at least two structures), typography, section order and rhythm, card and button style, "
+            "footer; they must still differ in grayscale. HERO CONCEPTS: " + heroes + ". Do not repeat 'hero, benefits, three cards, about, testimonials, footer'; vary section height, alignment and column proportions; not every section is a card. "
+            "FOUR BACKGROUND LEVELS, each independently editable: page, container, section, component. Photography is separate from editable text (never text in a picture); give alt text and a focal point. Responsive at 1920, 1440, 1280, 768 and 390 px "
+            "without horizontal scrolling; WCAG 2.2 AA. Before delivering several designs compare them side by side and redesign the most repetitive one.")
+
+
+def hero_concept_of(model):
+    """The hero concept of a model: its own `hero_concept` (H01 - H15), else derived from the first section of the start page: an H-id, 'split' for a conventional split hero, or ''."""
+    hc = (model or {}).get("hero_concept")
+    if hc in HERO_CONCEPTS:
+        return hc
+    secs = home_sections(model) if model else []
+    tag = (secs[0].get("tag") if secs and isinstance(secs[0], dict) else "") or ""
+    if tag in CONVENTIONAL_SPLIT:
+        return "split"
+    for k, (_n, comps, _st) in HERO_CONCEPTS.items():
+        if tag in comps:
+            return k
+    return ""
+
+
+def nav_concept_of(model):
+    """The navigation concept of a model (its own `navigation_type`, else from the theme values): a key of NAV_CONCEPTS or ''."""
+    nt = (model or {}).get("navigation_type")
+    if nt in NAV_CONCEPTS:
+        return nt
+    th = (model or {}).get("theme") or {}
+    if th.get("header_side") in ("left", "right"):
+        return "sidebar"
+    for k, (_n, vals, st) in NAV_CONCEPTS.items():
+        if vals and st == "full" and all(th.get(a) == b for a, b in vals.items()):
+            return k
+    return "horizontal" if (th.get("header_layout") or "classic") == "classic" else ""
+
+
+def diversity_issues(models):
+    """The diversity acceptance matrix of the master prompt for a set of designs (two or three): [what is too much alike]. Only what can be read from the models: width and layout, hero concepts (at most one conventional split),
+    navigation (at least two structures when there are three), the order of the sections, the design style when it is given."""
+    ms = [m for m in models if m]
+    out = []
+    if len(ms) < 2:
+        return out
+    lt = [layout_type(m) for m in ms]
+    if len(set(lt)) < len(ms):
+        out.append("layout: the designs do not have three different layout configurations (full, boxed, custom)")
+    hero = [hero_concept_of(m) for m in ms]
+    if hero.count("split") > 1:
+        out.append(f"hero: {hero.count('split')} designs have a conventional split hero (at most one)")
+    named = [h for h in hero if h and h != "split"]
+    if len(named) != len(set(named)):
+        out.append("hero: two designs have the same hero concept")
+    nav = [nav_concept_of(m) for m in ms]
+    if len(ms) >= 3 and len({n for n in nav if n}) < 2:
+        out.append("navigation: at least two fundamentally different structures are needed")
+    sig = [tuple((s.get("tag") or s.get("sysobject") or s.get("layout") or "?") for s in home_sections(m) if isinstance(s, dict)) for m in ms]
+    if len(set(sig)) < len(ms):
+        out.append("sections: two designs have exactly the same order of sections")
+    styles = [str(m.get("design_style") or "").lower() for m in ms if m.get("design_style")]
+    if len(styles) != len(set(styles)):
+        out.append("design style: two designs have the same style")
+    return out
+
+
+def hero_concepts_status():
+    """For the screens and the report: [{id, name, components (that exist in the set), status}]."""
+    have = {c["easy2edit_tag"] for c in componentpacks.get(None)["components"]}
+    return [{"id": k, "name": v[0], "components": [c for c in v[1] if c in have], "status": v[2] if any(c in have for c in v[1]) or v[2] == "gap" else "gap"} for k, v in HERO_CONCEPTS.items()]

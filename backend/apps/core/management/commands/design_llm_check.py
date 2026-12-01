@@ -93,6 +93,13 @@ class Command(BaseCommand):
             bad += 0 if ok else 1
             rows.append({"key": m["key"], "type": dm.layout_type(full), "width": dm.content_width(full), "ok": ok, "needs": [f"{n['kind']}: {n['what']}" for n in res["needs"]], "errors": [f"{k}: {v}" for k, v in res["errors"].items()],
                          "problems": probs, "notes": notes, "objects": len(objs), "components": comps, "pages": len(plan["pages"]), "sections": res["sections"]})
+        sets = {}
+        for r in rows:  # the sets of three designs of one source (a full, a boxed and a custom design with the same start of the key): the diversity matrix of the master prompt
+            sets.setdefault(r["key"].split("-")[0], []).append(r)
+        diversity = {}
+        for k, grp in sets.items():
+            if len(grp) == 3 and {g["type"] for g in grp} == {"full", "boxed", "custom"}:
+                diversity[k] = dm.diversity_issues([dm.get(g["key"]) for g in grp])
         if not rows:
             raise CommandError("No design model found.")
         lines = ["# Design LLM check", "", f"{len(rows)} designs, {len(rows) - bad} can be made with the layout values right, {bad} need attention.", "",
@@ -103,6 +110,10 @@ class Command(BaseCommand):
             for kind, items in (("missing", r["needs"]), ("error", r["errors"]), ("layout", r["problems"]), ("note", r["notes"])):
                 for i in items:
                     lines.append(f"- {r['key']} ({kind}): {i}")
+        lines.append("")
+        lines.append("## Diversity of the sets of three (master prompt, section 19; a note, not a blocker)")
+        for k, issues in diversity.items():
+            lines.append(f"- {k}: " + ("; ".join(issues) if issues else "different enough"))
         text = "\n".join(lines)
         self.stdout.write(text)
         if o["report"]:

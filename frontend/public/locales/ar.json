@@ -10131,5 +10131,15 @@
   "Verloop naar": "تدرج إلى",
   "Verticaal herhalen": "تكرار عموديًا",
   "Vullen (cover)": "تعبئة (تغطية)",
-  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "المصمم كخدمة من خادم easy2edit. على الموقع: الاتصال بالخادم، استخدام هذا الشهر، ونسخة النماذج. على الخادم (مسؤول متميز+): تحليل ملفات PDF والصور إلى نماذج أولية، تقوم بفحصها والموافقة عليها، واستعادة الإصدارات، وتحديد الحدود لكل موقع."
+  "De designer als dienst van de easy2edit-server. Op een website: de verbinding met de server, het gebruik deze maand en de kopie van de modellen. Op de server (superadmin+): PDF's en afbeeldingen laten analyseren tot conceptmodellen, die je controleert en goedkeurt, de versies terugzetten en de limieten per website.": "المصمم كخدمة من خادم easy2edit. على الموقع: الاتصال بالخادم، استخدام هذا الشهر، ونسخة النماذج. على الخادم (مسؤول متميز+): تحليل ملفات PDF والصور إلى نماذج أولية، تقوم بفحصها والموافقة عليها، واستعادة الإصدارات، وتحديد الحدود لكل موقع.",
+  "Deels": "جزئياً",
+  "Hero en navigatie": "Hero والتنقل",
+  "Hero-concepten": "مفاهيم Hero",
+  "Ja": "نعم",
+  "Master prompt in het kort (in de prompt van de planner)": "الموجه الرئيسي باختصار (في موجه المخطط)",
+  "Master prompt van de designer": "الموجه الرئيسي للمصمم",
+  "Navigatie-concepten": "مفاهيم التنقل",
+  "Ontwerpstijlen": "أنماط التصميم",
+  "Parameters van de master prompt": "معلمات الـ master prompt",
+  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "ما يوصي به الـ master prompt، وما هو عليه فعليًا في easy2edit (تم التحقق منه، وليس افتراضًا)."
 }
