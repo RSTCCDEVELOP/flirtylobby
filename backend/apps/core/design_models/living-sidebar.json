@@ -110,5 +110,8 @@
     }
    ]
   }
- ]
+ ],
+ "surfaces": {
+  "page": "primary-tint"
+ }
 }

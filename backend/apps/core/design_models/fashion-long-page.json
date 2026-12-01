@@ -118,5 +118,8 @@
     }
    ]
   }
- ]
+ ],
+ "surfaces": {
+  "page": "neutral-tint"
+ }
 }

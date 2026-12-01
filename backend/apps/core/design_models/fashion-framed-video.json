@@ -3,7 +3,7 @@
  "version": 1,
  "key": "fashion-framed-video",
  "name": "Framed Video",
- "description": "A framed page on a dark background: video tiles with a player left and right, in the middle a slider, promises, a favourites carousel and the story.",
+ "description": "A framed page on a dark background: video tiles with a player left and right, in the middle a slider, promises, a favourites carousel and the story. The content is 100% of the middle column; the 4 pictures (2 left, 2 right) are the background of the page, not part of the content.",
  "tags": [
   "shop",
   "fashion",
@@ -69,48 +69,33 @@
    "description": "Contemporary fashion with a timeless character.",
    "sections": [
     {
-     "layout": "band",
-     "id": "frame",
-     "cols": "1-2-1",
-     "bg": "none",
-     "valign": "top",
-     "screen": true,
-     "cells": [
-      {
-       "tag": "ui-video-tiles",
-       "id": "links",
-       "goal": "Two tall video tiles with a play, pause and mute button and the duration"
-      },
-      {
-       "tag": "ui-hero-slider",
-       "id": "hero",
-       "goal": "Photo hero with slides, buttons, counter and arrows",
-       "also": [
-        {
-         "tag": "ui-usp-bar",
-         "id": "usp",
-         "goal": "Free shipping from a minimum amount | return period | sustainable choices | carefully selected"
-        },
-        {
-         "tag": "ui-carousel",
-         "id": "favorieten",
-         "goal": "'Our favourites' with a link, product tiles with name and price, arrows and dots"
-        },
-        {
-         "tag": "ui-hero-split-reverse",
-         "id": "verhaal",
-         "goal": "THE STORY / heading / text / button; photo of the team on the left, soft background with a large line heart"
-        }
-       ]
-      },
-      {
-       "tag": "ui-video-tiles",
-       "id": "rechts",
-       "goal": "Two tall video tiles with a play, pause and mute button and the duration"
-      }
-     ]
+     "tag": "ui-hero-slider",
+     "id": "hero",
+     "goal": "Photo hero with slides, buttons, counter and arrows"
+    },
+    {
+     "tag": "ui-usp-bar",
+     "id": "usp",
+     "goal": "Free shipping from a minimum amount | return period | sustainable choices | carefully selected"
+    },
+    {
+     "tag": "ui-carousel",
+     "id": "favorieten",
+     "goal": "'Our favourites' with a link, product tiles with name and price, arrows and dots"
+    },
+    {
+     "tag": "ui-hero-split-reverse",
+     "id": "verhaal",
+     "goal": "THE STORY / heading / text / button; photo of the team on the left, soft background with a large line heart"
     }
    ]
   }
- ]
+ ],
+ "surfaces": {
+  "page": "primary-dark"
+ },
+ "page_background": {
+  "layout": "sides",
+  "places": 4
+ }
 }

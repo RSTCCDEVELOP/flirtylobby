@@ -1199,6 +1199,38 @@ def apply_palette(job):
 SYSTEM_FONT = {"sans": "System", "serif": "Georgia", "round": "Trebuchet MS"}
 
 
+def _lum(hexc):
+    h = str(hexc or "#000000").lstrip("#")
+    h = "".join(ch * 2 for ch in h) if len(h) == 3 else h
+    try:
+        rgb = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    except ValueError:
+        return 0.0
+    rgb = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in rgb]
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
+
+
+def _page_surface(c, role, dark=False):
+    """The background colour of the PAGE (behind the content) from the colours of the site and the role of the design. It always differs from the content background (at least a visible step), unless the role is "same"."""
+    from . import themeimport as TI
+
+    mix = TI._mix
+    bg, prim = (c.get("dbg") or "#0f172a") if dark else (c.get("bg") or "#f8fafc"), c.get("primary") or "#2563eb"
+    if role == "same":
+        return bg
+    if role == "primary-dark":
+        page = mix(prim, "#000000", 0.78 if dark else 0.55)
+    elif role == "primary-tint":
+        page = mix(bg, prim, 0.22) if dark else mix(prim, "#ffffff", 0.8)
+    else:
+        page = mix(bg, "#ffffff", 0.07) if dark else mix(bg, c.get("text") or "#0f172a", 0.09)
+    for _ in range(4):  # a visible step between page and content (the content stays the lighter one in light mode, the page the darker one in dark mode)
+        if abs(_lum(page) - _lum(bg)) >= 0.05:
+            break
+        page = mix(page, "#ffffff" if dark else "#000000", 0.12)
+    return page
+
+
 def theme_values(b):
     """The settings of a theme from the choices in the step plan: colours (light and dark), font, corners and the starting mode."""
     from . import theme as T
@@ -1206,6 +1238,15 @@ def theme_values(b):
 
     c = {**{"primary": "#2563eb", "secondary": "#f59e0b", "bg": "#f8fafc", "card": "#ffffff", "text": "#0f172a", "dark": "#0f172a", "dbg": "#0f172a", "dcard": "#1e293b", "dtext": "#e2e8f0"}, **(b.get("colors") or {})}
     mix = TI._mix
+    from . import designmodel as _dmx
+
+    _dm = _dmx.get(b.get("design_model")) if b.get("design_model") else None
+    role = _dmx.surfaces(_dm)
+    own = b.get("colors") or {}
+    if "page" not in own:  # the background of the PAGE differs from the background of the CONTENT in every design (set by the design, a measured page colour of the customer wins)
+        c["page"] = _page_surface(c, role, dark=False)
+    if "dpage" not in own:
+        c["dpage"] = _page_surface(c, role, dark=True)
     r = int(b.get("radius") if b.get("radius") is not None else 14)
     v = {
         "primary": c["primary"], "secondary": c["secondary"],
@@ -1300,7 +1341,15 @@ GALLERY_CSS = """.e2e-gallery { display: flex; gap: 12px; overflow-x: auto; scro
 def layout_css(b):
     w = max_width_of(b)
     mw = f"{w}px" if w else "none"
-    return LAYOUT_CSS.replace("__MAXW__", mw) + f"body {{ background: var(--page, var(--bg)); }}  /* the page colour: the whole page, 100% wide */\nbody > main {{ max-width: {mw}; margin-left: auto; margin-right: auto; margin-bottom: 0; padding-bottom: 0; background: var(--bg); }}  /* the frontend: the column up to the maximum width, with its own colour: the elements, blocks and heroes stand in it. The header has the same width as the column (and the footer too), unless the customer asked for a wider header / footer (brief header_wide, footer_wide) */\n" + ("" if (b or {}).get("header_wide") else f"body > header {{ max-width: {mw}; margin-left: auto; margin-right: auto; box-sizing: border-box; }}\n") + ("" if (b or {}).get("footer_wide") else f"body > footer {{ max-width: {mw}; margin-left: auto; margin-right: auto; box-sizing: border-box; }}\n") + "body > footer { margin-top: 0; }\n" + f".container, .band .container {{ max-width: {mw}; margin: 0 auto; padding: 0 1.25rem; box-sizing: border-box; width: 100%; }}\n" + GALLERY_CSS
+    from . import designmodel as _dmz
+
+    _dmm = _dmz.get(b.get("design_model")) if b.get("design_model") else None
+    side_css = ""
+    if _dmz.page_background(_dmm).get("layout") == "sides":  # the pictures at the left and right are the PAGE background; the content stands in the middle (100% of that column)
+        side_css = (".pagebg-sides{position:fixed;inset:0;z-index:0;display:grid;grid-template-columns:1fr min(var(--content-w,1100px),60%) 1fr;grid-template-rows:1fr 1fr;gap:.8rem;padding:.8rem;pointer-events:none}"
+                    ".pagebg-sides>img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius,14px)}.pagebg-sides>img:nth-child(1){grid-column:1;grid-row:1}.pagebg-sides>img:nth-child(2){grid-column:1;grid-row:2}.pagebg-sides>img:nth-child(3){grid-column:3;grid-row:1}.pagebg-sides>img:nth-child(4){grid-column:3;grid-row:2}"
+                    "body>header,body>main,body>footer{position:relative;z-index:1}body>main{border-radius:var(--radius,14px)}@media (max-width:900px){.pagebg-sides{display:none}}\n")
+    return side_css + LAYOUT_CSS.replace("__MAXW__", mw) + f"body {{ background: var(--page, var(--bg)); }}  /* the page colour: the whole page, 100% wide */\nbody > main {{ max-width: {mw}; margin-left: auto; margin-right: auto; margin-bottom: 0; padding-bottom: 0; background: var(--bg); }}  /* the frontend: the column up to the maximum width, with its own colour: the elements, blocks and heroes stand in it. The header has the same width as the column (and the footer too), unless the customer asked for a wider header / footer (brief header_wide, footer_wide) */\n" + ("" if (b or {}).get("header_wide") else f"body > header {{ max-width: {mw}; margin-left: auto; margin-right: auto; box-sizing: border-box; }}\n") + ("" if (b or {}).get("footer_wide") else f"body > footer {{ max-width: {mw}; margin-left: auto; margin-right: auto; box-sizing: border-box; }}\n") + "body > footer { margin-top: 0; }\n" + f".container, .band .container {{ max-width: {mw}; margin: 0 auto; padding: 0 1.25rem; box-sizing: border-box; width: 100%; }}\n" + GALLERY_CSS
 
 
 def themed(files, b):
@@ -1347,6 +1396,8 @@ def _brief_text(b):
         f"Language of all texts: {str(b.get('lang') or 'Dutch')[:40]}",
         "Pages (file = menu label, in this order): " + "; ".join(f"{f} = {t}" for f, t in pages),
         *([ "ONE PAGER: the whole website is ONE page (index.html). Put everything (hero, about, services, reviews, contact ...) as sections of that page, each section with an id; the menu in the navbar consists of anchor links to those sections (href=\"#id\"), no other pages exist." ] if len(pages) == 1 else []),
+        "PAGE AND CONTENT COLOURS: the website has TWO background colours that always differ: the PAGE background (--page: the colour around and behind the content, here a "
+        + (__import__("apps.core.designmodel", fromlist=["x"]).surfaces(__import__("apps.core.designmodel", fromlist=["x"]).get(b.get("design_model"))) if b.get("design_model") else "neutral-tint") + " role) and the CONTENT background (--bg: the colour of the sections and cards that stand on it). Never make them the same.",
         "Style: " + ", ".join([*(b.get("style_tags") or []), *([b["style"]] if b.get("style") else [])] or ["modern, clean, lots of white space, friendly and professional"]),
     ]
     if b.get("unanswered"):
@@ -2190,6 +2241,17 @@ def _band_html(s, cells):
     return f'<section class="{cls}">\n<div class="container">\n<div class="{cols}">\n{body}\n</div>\n</div>\n</section>'
 
 
+def _side_slots(brief):
+    """The four picture places of a design whose pictures are in the PAGE background (two at the left, two at the right of the content), as photo slots of the design; '' for other designs."""
+    from . import designmodel as _dmz
+
+    dm = _dmz.get((brief or {}).get("design_model")) if (brief or {}).get("design_model") else None
+    if _dmz.page_background(dm).get("layout") != "sides":
+        return ""
+    alts = ("Lifestyle portrait for the page background, left top", "Lifestyle group photo for the page background, left bottom", "Lifestyle portrait for the page background, right top", "Lifestyle detail photo for the page background, right bottom")
+    return '<div class="pagebg-sides" aria-hidden="true">' + "".join(f'<img src="img/side-{n + 1}.jpg" alt="{a}">' for n, a in enumerate(alts)) + "</div>\n"
+
+
 def _page_html(brief, plan_page, header, sections, footer):
     name = str((brief or {}).get("name") or "")
     lang = {"dutch": "nl", "nederlands": "nl", "english": "en", "engels": "en", "german": "de", "duits": "de", "french": "fr", "frans": "fr", "spanish": "es", "spaans": "es"}.get(str((brief or {}).get("lang") or "").strip().lower(), "nl")
@@ -2199,7 +2261,7 @@ def _page_html(brief, plan_page, header, sections, footer):
     sections = [(s_id, wide(h)) for s_id, h in sections]
     body = "\n".join((f'<div id="{s_id}"' + (' class="sec-plain"' if _is_plain(h) else "") + f'>\n{h}\n</div>') if s_id else h for s_id, h in sections)
     return (f'<!doctype html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{title[:80]}</title>\n<meta name="description" content="{esc(plan_page["description"])}">\n<link rel="stylesheet" href="style.css">\n</head>\n'
-            f"<body>\n<header>\n{header}\n</header>\n<main>\n{body}\n</main>\n<footer>\n{footer}\n</footer>\n</body>\n</html>\n")
+            f"<body>\n{_side_slots(brief)}<header>\n{header}\n</header>\n<main>\n{body}\n</main>\n<footer>\n{footer}\n</footer>\n</body>\n</html>\n")
 
 
 # ── the check of a design: is every page easy2edit compatible (and well made)? Problems that can be mended are mended; the rest is reported ──
@@ -2761,11 +2823,11 @@ def _pick_entry(item):
 
 def photo_source(job):
     """Where the designer searches photos and videos for this design: "pexels" (free, the default) or "istock". Pexels needs its key (Admin -> API keys): without it iStock is used."""
-    want = (job.brief or {}).get("photo_source") or "pexels"
+    want = (job.brief or {}).get("photo_source") or "unsplash"  # Unsplash is the standard; iStock only when the customer chooses it or when no free source is linked
     keys = {"pexels": pexels_key, "unsplash": unsplash_key}
     if want in keys and keys[want]():
         return want
-    return next((k for k in ("pexels", "unsplash") if keys[k]()), "istock") if want != "istock" else "istock"
+    return next((k for k in ("unsplash", "pexels") if keys[k]()), "istock") if want != "istock" else "istock"
 
 
 def set_photo_source(job, source):
@@ -3127,9 +3189,17 @@ def clean_questions(raw):
     return out
 
 
+ISTOCK_NOTICE = "Let op: de foto's van iStock zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Liever gratis? Koppel Unsplash bij Admin → API keys: die foto's zijn gratis te gebruiken."
+
+
 def auto_photos(pk, job):
     """Before the design: the designer looks for fitting photos (and at most one calm video) on iStock, makes a selection and puts it in the list of the customer. The design then uses them. Never fails: no result = the design goes on without."""
     b = dict(job.brief or {})
+    if photo_source(job) == "istock":  # iStock is never the standard: say clearly that these photos are not free of rights
+        msgs0 = list(SiteDesignJob.objects.get(pk=pk).messages or [])
+        if not any(m_.get("istock_notice") for m_ in msgs0):
+            msgs0.append({"role": "ai", "istock_notice": True, "text": ISTOCK_NOTICE})
+            SiteDesignJob.objects.filter(pk=pk).update(messages=msgs0)
     try:
         _set(pk, progress=5, step="Passende foto's zoeken op iStock")
         out = _ask(SECTION_JSON, f"{_brief_text(b)}\n\nPlan the photos for this website: 6 to 8 searches for iStock, each with English search words that describe the photo concretely (subject, setting, mood; no brand names), the purpose (hero, team, office, service, customer, detail ...) and kind \"photo\" (at most ONE \"video\": a calm hero background). "

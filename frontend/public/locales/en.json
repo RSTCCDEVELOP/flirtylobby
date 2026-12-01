@@ -9999,5 +9999,15 @@
   "Kies de pagina('s) van het ontwerp": "Choose the page(s) of the design",
   "Kies de pagina's van het ontwerp": "Choose the pages of the design",
   "Schrijf een bericht, of voeg een afbeelding of PDF toe": "Write a message, or add an image or a PDF",
-  "Bestand of afbeelding toevoegen": "Add a file or image"
+  "Bestand of afbeelding toevoegen": "Add a file or image",
+  "Let op: iStock-foto's zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Kies liever Unsplash: die foto's zijn gratis te gebruiken.": "Note: iStock photos are not free of rights. You must buy them through iStock before you use them on your website. Prefer Unsplash: those photos are free to use.",
+  "Niet rechtenvrij: je moet de foto's kopen via iStock": "Not free of rights: you must buy the photos through iStock",
+  "Let op: de foto's van iStock zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Liever gratis? Koppel Unsplash bij Admin → API keys: die foto's zijn gratis te gebruiken.": "Note: the iStock photos are not free of rights. You must buy them through iStock before you use them on your website. Want them free? Link Unsplash at Admin → API keys: those photos are free to use.",
+  "Afgeronde hoeken van deze afbeelding": "Rounded corners of this picture",
+  "Afgeronde hoeken van vak": "Rounded corners of place",
+  "Ronding": "Rounding",
+  "Kies de hoek of hoeken die rond moeten zijn. De ronding geldt voor de gekozen hoeken van deze afbeelding.": "Choose the corner or corners that must be round. The rounding applies to the chosen corners of this picture.",
+  "Klik op een afbeelding in het voorbeeld om de hoeken af te ronden.": "Click a picture in the preview to round its corners.",
+  "Aan de zijkanten (links en rechts van de inhoud)": "At the sides (left and right of the content)",
+  "Zet de 4 vakken aan de zijkanten van de pagina: twee links en twee rechts. De inhoud van de pagina staat in het midden, voor de achtergrond.": "Put the 4 places at the sides of the page: two on the left and two on the right. The content of the page stands in the middle, in front of the background."
 }

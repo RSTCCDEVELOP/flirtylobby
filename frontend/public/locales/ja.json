@@ -9999,5 +9999,15 @@
   "Kies de pagina('s) van het ontwerp": "デザインのページを選択",
   "Kies de pagina's van het ontwerp": "デザインのページを選択",
   "Schrijf een bericht, of voeg een afbeelding of PDF toe": "メッセージを入力するか、画像またはPDFを追加してください",
-  "Bestand of afbeelding toevoegen": "ファイルまたは画像を追加"
+  "Bestand of afbeelding toevoegen": "ファイルまたは画像を追加",
+  "Let op: iStock-foto's zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Kies liever Unsplash: die foto's zijn gratis te gebruiken.": "注意：iStockの写真は権利フリーではありません。ウェブサイトで使う前にiStockで購入する必要があります。代わりにUnsplashを選んでください。無料で使えます。",
+  "Niet rechtenvrij: je moet de foto's kopen via iStock": "権利フリーではありません：iStockで写真を購入する必要があります",
+  "Let op: de foto's van iStock zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Liever gratis? Koppel Unsplash bij Admin → API keys: die foto's zijn gratis te gebruiken.": "注意：iStockの写真は権利フリーではありません。ウェブサイトで使う前にiStockで購入する必要があります。無料がよい場合は、Admin → API keys でUnsplashを連携してください。無料で使えます。",
+  "Afgeronde hoeken van deze afbeelding": "この画像の角丸",
+  "Afgeronde hoeken van vak": "マスの角丸",
+  "Ronding": "丸み",
+  "Kies de hoek of hoeken die rond moeten zijn. De ronding geldt voor de gekozen hoeken van deze afbeelding.": "丸くする角を選びます。丸みは、この画像の選んだ角に適用されます。",
+  "Klik op een afbeelding in het voorbeeld om de hoeken af te ronden.": "プレビューの画像をクリックして角を丸くします。",
+  "Aan de zijkanten (links en rechts van de inhoud)": "両サイド（コンテンツの左右）",
+  "Zet de 4 vakken aan de zijkanten van de pagina: twee links en twee rechts. De inhoud van de pagina staat in het midden, voor de achtergrond.": "4つのマスをページの両サイドに置きます：左に2つ、右に2つ。ページの内容は中央の背景の前に表示されます。"
 }

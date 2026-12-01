@@ -42,11 +42,11 @@ def test_design_two_can_be_made_with_the_new_components_and_icons_in_the_side_me
 
 def test_design_three_can_be_made_with_three_columns_and_stacked_parts():
     r = designmodel.check(load("shop-editorial"))
-    assert r["errors"] == {} and r["needs"] == [] and r["ok"] and r["sections"] == 6
+    assert r["errors"] == {} and r["needs"] == [] and r["ok"] and r["sections"] == 3  # hero, promises, carousel: the content is 100% wide, the side pictures are the page background
 
 
 def test_what_does_not_exist_is_reported():
-    m = load("shop-editorial")
+    m = load("living-framed")
     m["pages"][0]["sections"][0]["cols"] = "1-1-3"
     m["pages"][0]["sections"][0]["cells"][1]["also"].append({"tag": "ui-nonsense", "options": {"shape": "arch"}})
     m["menu"] = [{"title": "x", "icon": "rocket"}]
@@ -111,10 +111,9 @@ def test_the_plan_of_the_start_page_follows_the_chosen_model(monkeypatch):
     job = SiteDesignJob.objects.create(brief={"name": "X", "design_model": "shop-editorial", "chat": True})
     plan = sitecreator._site_plan(job.pk, job, [("index.html", "Home"), ("contact.html", "Contact")])
     home = plan["pages"][0]["sections"]
-    assert home[0]["layout"] == "band" and home[0]["cols"] == "1-2-1" and len(home[0]["cells"]) == 3
-    assert [a["tag"] for a in home[0]["cells"][1]["also"]] == ["ui-usp-bar", "ui-carousel"] and home[0]["cells"][0]["tag"] == "ui-media-tiles"
+    assert [h.get("tag") for h in home[:3]] == ["ui-hero-arch", "ui-usp-bar", "ui-carousel"]  # flat: the content is 100% wide
     other = sitecreator._site_plan(job.pk, SiteDesignJob.objects.get(pk=job.pk), [("index.html", "Home")])
-    assert other["pages"][0]["sections"][0]["layout"] == "band"
+    assert other["pages"][0]["sections"][0]["tag"] == "ui-hero-arch"
     job2 = SiteDesignJob.objects.create(brief={"name": "X", "design_model": "shop-classic", "chat": True})
     classic = sitecreator._site_plan(job2.pk, job2, [("index.html", "Home")])["pages"][0]["sections"]
     assert [s.get("tag") for s in classic[:2]] == ["ui-hero-slider", "ui-usp-bar"]
@@ -243,4 +242,80 @@ def test_the_fashion_layouts_and_hero_concepts_are_in_the_library_and_can_be_bui
     from apps.core import sitecreator
 
     assert sitecreator.theme_values({"design_model": "fashion-pills"})["topbar_tools"] == "yes"
-    assert {"dm_category_pills", "dm_video_tiles"} <= {i["id"] for i in designmodel.ask_intents(designmodel.get("fashion-framed-video"))} | {"dm_category_pills"}
+    assert designmodel.page_background(designmodel.get("fashion-framed-video"))["layout"] == "sides"
+
+
+def test_every_design_has_a_page_background_that_differs_from_the_content_background():
+    from apps.core import sitecreator
+
+    colors = {"primary": "#7a1e33", "secondary": "#e7cbcb", "bg": "#f5e7e7", "card": "#ffffff", "text": "#3a1520"}
+    for m in designmodel.library():
+        b = {"design_model": m["key"], "colors": colors}
+        v = sitecreator.theme_values(b)
+        assert abs(sitecreator._lum(v["light_page"]) - sitecreator._lum(v["light_bg"])) >= 0.04, m["key"]  # page and content differ in every design
+        assert abs(sitecreator._lum(v["dark_page"]) - sitecreator._lum(v["dark_bg"])) >= 0.04, m["key"]
+    framed = sitecreator.theme_values({"design_model": "shop-editorial", "colors": colors})
+    assert sitecreator._lum(framed["light_page"]) < 0.08 and sitecreator._lum(framed["light_bg"]) > 0.7  # a dark frame around a light content
+    own = sitecreator.theme_values({"design_model": "shop-editorial", "colors": {**colors, "page": "#123456"}})
+    assert own["light_page"] == "#123456"  # a page colour of the customer wins
+    assert designmodel.surfaces({"surfaces": {"page": "nonsense"}}) == "neutral-tint"
+    assert "page_background" in designmodel.check({"model": "easy2edit-design", "page_background": {"layout": "x"}, "pages": []})["errors"]
+
+
+def test_the_pictures_at_the_sides_are_the_page_background_and_the_content_is_100_percent():
+    from apps.core import sitecreator
+
+    for k in ("shop-editorial", "services-editorial", "fashion-framed-video"):
+        m = designmodel.get(k)
+        assert designmodel.page_background(m) == {"layout": "sides", "places": 4}
+        assert not any(s.get("layout") == "band" and s.get("cols") == "1-2-1" for s in designmodel.home_sections(m)), k  # no side columns in the content
+        assert designmodel.check(m)["ok"], k
+    b = {"design_model": "shop-editorial", "name": "X"}
+    slots = sitecreator._side_slots(b)
+    assert slots.count("<img") == 4 and "side-1.jpg" in slots and "pagebg-sides" in sitecreator.layout_css(b)
+    assert sitecreator._side_slots({"design_model": "shop-classic"}) == "" and "pagebg-sides" not in sitecreator.layout_css({"design_model": "shop-classic"})
+    assert "page background" in designmodel.layout_library_text()
+
+
+def test_a_page_background_of_four_places_can_be_at_the_sides(db):
+    from apps.pages import pagebg
+
+    assert pagebg.serialize({}) == {}
+    from apps.medialib.models import MediaItem
+
+    ids = [MediaItem.objects.create(key=f"t{i}.jpg", name=f"t{i}", kind="image").id for i in range(4)]
+    raw = {"items": [{"type": "image", "media": i} for i in ids], "cells": 4, "layout": "sides"}
+    out, err = pagebg.clean(raw)
+    assert not err and out["layout"] == "sides" and out["cells"] == 4
+    assert pagebg.serialize(out)["layout"] == "sides"
+    two, _e = pagebg.clean({"items": [{"type": "image", "media": ids[0]}, {"type": "image", "media": ids[1]}], "cells": 2, "layout": "sides"})
+    assert "layout" not in two  # only for 4 places
+
+
+def test_a_picture_of_the_page_background_has_its_own_rounded_corners(db):
+    from apps.medialib.models import MediaItem
+    from apps.pages import pagebg
+
+    ids = [MediaItem.objects.create(key=f"c{i}.jpg", name=f"c{i}", kind="image").id for i in range(2)]
+    out, err = pagebg.clean({"items": [{"type": "image", "media": ids[0], "r": {"tl": 40, "br": 999, "tr": "x", "bl": 0}}, {"type": "image", "media": ids[1]}], "cells": 2})
+    assert not err and out["items"][0]["r"] == {"tl": 40, "br": 120} and "r" not in out["items"][1]  # only the corners that are rounded, at most 120 px
+    ser = pagebg.serialize(out)
+    assert ser["items"][0]["r"] == {"tl": 40, "br": 120} and "r" not in ser["items"][1]
+
+
+def test_importer_takes_side_pictures_as_page_background(db):
+    """The 4 pictures of <div class="pagebg-sides"> become the page background (layout sides), not a section of the content."""
+    import sys
+
+    sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2] / "plugins" / "siteimport"))
+    from siteimport_lib import importer
+    from apps.medialib.models import MediaItem
+
+    html = '<body><div class="pagebg-sides">' + "".join(f'<img src="__MEDIA__/img/side-{n}.jpg">' for n in range(1, 5)) + "</div><main>x</main></body>"
+    out, rels = importer.take_sides(html)
+    assert "pagebg-sides" not in out and "<main>x</main>" in out and len(rels) == 4
+    assert importer.sides_background(rels) == {}  # not in the media library yet
+    for r in rels:
+        MediaItem.objects.create(key=r, name=r, kind="image", mime="image/jpeg", size=1, storage="local")
+    bg = importer.sides_background(rels)
+    assert bg["layout"] == "sides" and bg["cells"] == 4 and len(bg["items"]) == 4

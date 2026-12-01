@@ -90,7 +90,7 @@ def backgrounds(request):
     if modules.enabled("pages"):
         for p in Page.objects.exclude(background={}):
             if service.available(p) and (bg := _bg(p)) and p.path:
-                out[p.path] = {k: bg[k] for k in ("type", "url", "overlay", "items", "cells", "cols", "rows", "gap", "padding", "border_width", "border_color") if k in bg}
+                out[p.path] = {k: bg[k] for k in ("type", "url", "overlay", "items", "cells", "cols", "rows", "gap", "padding", "border_width", "border_color", "layout") if k in bg}
     return Response(out)
 
 

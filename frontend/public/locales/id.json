@@ -9999,5 +9999,15 @@
   "Kies de pagina('s) van het ontwerp": "Pilih halaman desain",
   "Kies de pagina's van het ontwerp": "Pilih halaman-halaman desain",
   "Schrijf een bericht, of voeg een afbeelding of PDF toe": "Tulis pesan, atau tambahkan gambar atau PDF",
-  "Bestand of afbeelding toevoegen": "Tambahkan file atau gambar"
+  "Bestand of afbeelding toevoegen": "Tambahkan file atau gambar",
+  "Let op: iStock-foto's zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Kies liever Unsplash: die foto's zijn gratis te gebruiken.": "Perhatian: foto iStock tidak bebas hak. Anda harus membelinya lewat iStock sebelum memakainya di situs Anda. Pilih Unsplash saja: foto itu gratis.",
+  "Niet rechtenvrij: je moet de foto's kopen via iStock": "Tidak bebas hak: Anda harus membeli fotonya lewat iStock",
+  "Let op: de foto's van iStock zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Liever gratis? Koppel Unsplash bij Admin → API keys: die foto's zijn gratis te gebruiken.": "Perhatian: foto iStock tidak bebas hak. Anda harus membelinya lewat iStock sebelum memakainya di situs Anda. Ingin gratis? Hubungkan Unsplash di Admin → API keys: foto itu gratis.",
+  "Afgeronde hoeken van deze afbeelding": "Sudut membulat gambar ini",
+  "Afgeronde hoeken van vak": "Sudut membulat kotak",
+  "Ronding": "Pembulatan",
+  "Kies de hoek of hoeken die rond moeten zijn. De ronding geldt voor de gekozen hoeken van deze afbeelding.": "Pilih sudut yang harus bulat. Pembulatan berlaku untuk sudut yang dipilih pada gambar ini.",
+  "Klik op een afbeelding in het voorbeeld om de hoeken af te ronden.": "Klik gambar di pratinjau untuk membulatkan sudutnya.",
+  "Aan de zijkanten (links en rechts van de inhoud)": "Di sisi (kiri dan kanan konten)",
+  "Zet de 4 vakken aan de zijkanten van de pagina: twee links en twee rechts. De inhoud van de pagina staat in het midden, voor de achtergrond.": "Letakkan 4 kotak di sisi halaman: dua di kiri dan dua di kanan. Konten halaman ada di tengah, di depan latar."
 }

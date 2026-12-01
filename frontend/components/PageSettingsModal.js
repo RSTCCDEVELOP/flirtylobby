@@ -30,13 +30,14 @@ const AUDIENCE = { all: "Iedereen", members: "Alleen ingelogde users", guests: "
 const BG_MAX = 8;  // up to 8 pictures or videos behind a page
 const bgOf = (b) => {  // what the page has -> the state of the editor: {items: [place: {type, media, url, name} | null], cells (0 = one background), overlay, the look}
   const items = Array.isArray(b?.items) && b.items.length ? b.items : (b?.type && b.media ? [{ type: b.type, media: b.media, url: b.url, name: b.name }] : []);
-  return { items: items.slice(0, BG_MAX).map((i) => i || null), cells: b?.cells || 0, overlay: b?.overlay ?? 0.35, gap: b?.gap || 0, padding: b?.padding || 0, border_width: b?.border_width || 0, border_color: b?.border_color || "#ffffff" };
+  return { items: items.slice(0, BG_MAX).map((i) => i || null), cells: b?.cells || 0, overlay: b?.overlay ?? 0.35, gap: b?.gap || 0, padding: b?.padding || 0, border_width: b?.border_width || 0, layout: b?.layout || "", border_color: b?.border_color || "#ffffff" };
 };
 const cellsFor = (n, want) => (BG_CELLS.find(([c]) => c === want && c >= n) || BG_CELLS.find(([c]) => c >= n) || BG_CELLS[3])[0];
 // The places of the background: a place that has no picture or video is null and stays empty.
 const trim = (a) => { const c = [...a]; while (c.length && !c[c.length - 1]) c.pop(); return c; };
 const used = (a) => a.filter(Boolean).length;
 const mk = (i) => ({ type: i.kind === "video" ? "video" : "image", media: i.id, url: i.url, name: i.name });
+const CORNER_NAMES = [["tl", "Linksboven"], ["tr", "Rechtsboven"], ["bl", "Linksonder"], ["br", "Rechtsonder"]];
 // put media in the first empty places; when they are full the grid grows to the next size (2, 4, 6, 8)
 function placeMany(bg, list) {
   const items = [...bg.items];
@@ -70,6 +71,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
   const [defaults, setDefaults] = useState({ page_header: "show", page_footer: "show" });
   const [mo, setMo] = useState({ devices: { desktop: page.devices?.desktop !== false, tablet: page.devices?.tablet !== false, mobile: page.devices?.mobile !== false }, cta: !!page.cta, label_link: !!page.label_link }); // the item in the header menu
   const [bg, setBg] = useState(bgOf(page.background));
+  const [selCell, setSelCell] = useState(-1);  // the picture of the background that is selected for its rounded corners
   const [nameLang, setNameLang] = useState(defaultLang || langs[0].code); // the language tab of the name
   const [seoLang, setSeoLang] = useState(defaultLang || langs[0].code);
   const [seo, setSeo] = useState({}); // lang -> fields
@@ -148,7 +150,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
   const spaceSaved = useRef({ header: page.setup?.header_space || 0, footer: page.setup?.footer_space || 0 });
   useEffect(() => { window.dispatchEvent(new CustomEvent("page-space", { detail: { header: setup.header_space || 0, footer: setup.footer_space || 0 } })); }, [setup.header_space, setup.footer_space]);
   useEffect(() => () => { if (!docked) window.dispatchEvent(new CustomEvent("page-space", { detail: spaceSaved.current })); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const bgKey = JSON.stringify([tb, bg.items.map((i) => (i ? [i.type, i.media] : null)), bg.cells, bg.overlay, bg.gap, bg.padding, bg.border_width, bg.border_color, setup.header_space, setup.footer_space]);  // (the space above the header and below the footer is saved by itself too)
+  const bgKey = JSON.stringify([tb, bg.items.map((i) => (i ? [i.type, i.media] : null)), bg.cells, bg.overlay, bg.gap, bg.padding, bg.border_width, bg.border_color, bg.layout, bg.items.map((i) => (i ? JSON.stringify(i.r || {}) : "")).join("|"), setup.header_space, setup.footer_space]);  // (the space above the header and below the footer is saved by itself too)
   useEffect(() => {
     if (!mounted.current) { mounted.current = true; return undefined; }
     if (!docked) return undefined;
@@ -165,7 +167,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
   }, [docked, busy, form, setup, mo, bg, seo, rows]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (docked && mounted.current) dirty.current = true; }, [form, setup, mo, seo, rows]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const bgBody = () => used(bg.items) ? { items: trim(bg.items).map((i) => (i ? { type: i.type, media: i.media } : null)), ...(bg.cells ? { cells: cellsFor(bg.items.length, bg.cells) } : {}), overlay: bg.overlay, gap: bg.gap || 0, padding: bg.padding || 0, border_width: bg.border_width || 0, ...(bg.border_width ? { border_color: bg.border_color } : {}) } : {};
+  const bgBody = () => used(bg.items) ? { items: trim(bg.items).map((i) => (i ? { type: i.type, media: i.media, ...(i.r && Object.keys(i.r).length ? { r: i.r } : {}) } : null)), ...(bg.cells ? { cells: cellsFor(bg.items.length, bg.cells) } : {}), overlay: bg.overlay, gap: bg.gap || 0, padding: bg.padding || 0, border_width: bg.border_width || 0, ...(bg.border_width ? { border_color: bg.border_color } : {}), ...(bg.layout === "sides" && bg.cells === 4 ? { layout: "sides" } : {}) } : {};
   async function save(e) {
     e?.preventDefault?.();
     setBusy(true); setError("");
@@ -442,7 +444,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
               <>
                 <p className="muted" style={{ margin: 0 }}>{tx("Een afbeelding of video uit de mediabibliotheek als achtergrond van deze pagina. Je kunt er tot 8 kiezen en over 2, 4, 6 of 8 vakken verdelen. Een vak dat over is blijft leeg. Je kunt een afbeelding ook uit het kiesvenster op een vak slepen.")}</p>
                 <div className="pgs-bgprev" data-help={tx("Zo ziet de achtergrond eruit, met de ruimte, de rand en de donkerte. Sleep een afbeelding of video uit het kiesvenster op een vak.")}>
-                  <BgGrid items={bg.items} cells={shown} look={look} preview editor onDropAt={dropAt} />
+                  <BgGrid items={bg.items} cells={shown} look={look} layout={bg.layout} preview editor onDropAt={dropAt} selected={selCell} onSelect={(i) => setSelCell(i === selCell ? -1 : i)} />
                   {n > 0 && <div className="page-bg-shade" style={{ opacity: bg.overlay }} />}
                 </div>
                 <Tabs className="tabs-one-row" value={bgTab} onChange={setBgTab} tabs={[["media", tx("Media")], ["layout", tx("Indeling")], ["space", tx("Tussenruimte")], ["border", tx("Rand")], ["shade", tx("Donkerte")]]} />
@@ -472,6 +474,18 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
                         );
                       })}
                     </div>
+                    {bg.items[selCell] ? (() => {
+                      const it = bg.items[selCell], r = it.r || {}, size = Math.max(0, ...Object.values(r), 0) || 24;
+                      const setR = (next) => setItems((a) => { a[selCell] = { ...a[selCell], r: Object.fromEntries(Object.entries(next).filter(([, v]) => v > 0)) }; return a; });
+                      return (
+                        <div className="pgs-corners" role="group" aria-label={tx("Afgeronde hoeken van deze afbeelding")}>
+                          <strong style={{ fontSize: ".9rem" }}>{tx("Afgeronde hoeken van vak")} {selCell + 1}</strong>
+                          <div className="pgs-cgrid">{CORNER_NAMES.map(([k, l]) => <button type="button" key={k} className={`btn${r[k] ? " on" : ""}`} aria-pressed={!!r[k]} onClick={() => setR({ ...r, [k]: r[k] ? 0 : size })}>{tx(l)}</button>)}</div>
+                          <label className="pgs-slide"><span className="pgs-slide-top"><span>{tx("Ronding")}</span><strong>{Math.max(0, ...Object.values(r), 0)} px</strong></span>
+                            <input type="range" min={0} max={80} step={2} value={Math.max(0, ...Object.values(r), 0)} onChange={(e) => { const v = Number(e.target.value); setR(Object.fromEntries(Object.keys(r).filter((k) => r[k]).map((k) => [k, v]))); }} /></label>
+                          <small className="muted">{tx("Kies de hoek of hoeken die rond moeten zijn. De ronding geldt voor de gekozen hoeken van deze afbeelding.")}</small>
+                        </div>); })() : <small className="muted">{tx("Klik op een afbeelding in het voorbeeld om de hoeken af te ronden.")}</small>}
+                    {shown === 4 && <label className="check sec-toggle" data-help={tx("Zet de 4 vakken aan de zijkanten van de pagina: twee links en twee rechts. De inhoud van de pagina staat in het midden, voor de achtergrond.")}><span className="switch"><input type="checkbox" checked={bg.layout === "sides"} onChange={(e) => setBg((x) => ({ ...x, layout: e.target.checked ? "sides" : "" }))} /><span /></span><span>{tx("Aan de zijkanten (links en rechts van de inhoud)")}</span></label>}
                     <div className="row" style={{ justifyContent: "flex-start", flexWrap: "wrap", alignItems: "center", gap: ".5rem" }}>
                       <button type="button" className="btn primary" disabled={n >= BG_MAX} onClick={() => setPicker("bg-add")} data-help={tx("Kies meerdere afbeeldingen of video's tegelijk en voeg ze met één klik toe, of sleep ze op een vak.")}><IconPlus /> {tx("Media toevoegen")}</button>
                       <small className="muted">{n} / {BG_MAX}</small>

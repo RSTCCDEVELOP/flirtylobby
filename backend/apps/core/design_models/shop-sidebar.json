@@ -92,5 +92,8 @@
     }
    ]
   }
- ]
+ ],
+ "surfaces": {
+  "page": "primary-tint"
+ }
 }

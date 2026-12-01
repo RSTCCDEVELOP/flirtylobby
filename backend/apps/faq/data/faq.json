@@ -5908,6 +5908,78 @@
     "uk": "Відкрийте Розсилка у своїй панелі (у розділі Мій обліковий запис). Увімкніть теми, які хочете отримувати, і натисніть Зберегти; спочатку ви отримаєте e-mail для підтвердження підписки, якщо вашу адресу ще не підтверджено. Якщо більше нічого не хочете отримувати, вимкніть усе або натисніть посилання для відписки внизу листа: зміна набуває чинності одразу. Ви також можете завантажити свої дані або попросити їх видалити.",
     "zh": "在您的仪表板中打开新闻通讯（位于我的账户下）。打开您想接收的主题并选择保存；除非您的电子邮件地址已确认，否则您会先收到一封确认订阅的电子邮件。如果您不想再接收任何内容，请关闭所有选项，或点击邮件底部的退订链接：立即生效。您还可以下载您的数据或请求删除。"
    }
+  },
+  "bgsides": {
+   "q": {
+    "tr": "Sayfanın solunda ve sağında görseller",
+    "pl": "Obrazy po lewej i prawej stronie strony",
+    "uk": "Зображення зліва і справа від сторінки",
+    "id": "Gambar di sisi kiri dan kanan halaman",
+    "en": "Images on the left and right of the page",
+    "de": "Bilder links und rechts der Seite",
+    "fr": "Images à gauche et à droite de la page",
+    "es": "Imágenes a la izquierda y a la derecha de la página",
+    "pt": "Imagens à esquerda e à direita da página",
+    "zh": "页面左右两侧的图片",
+    "ar": "صور على يسار ويمين الصفحة",
+    "it": "Immagini a sinistra e a destra della pagina",
+    "ru": "Изображения слева и справа от страницы",
+    "ja": "ページの左右の画像",
+    "hi": "पेज के बाएं और दाएं ओर की छवियां"
+   },
+   "a": {
+    "tr": "Sayfa ayarlarını açın, Arka Plan sekmesine gidin ve 4 kutu seçin. Ardından Yanlarda (içeriğin solunda ve sağında) seçeneğini etkinleştirin: iki görsel içeriğin soluna, iki görsel de sağına yerleşir ve içerik ortada kalır. Bunlar içeriğin değil, sayfa arka planının görselleridir. Dar bir ekranda bu görselleri göremezsiniz.",
+    "pl": "Otwórz ustawienia strony, zakładkę Tło, i wybierz 4 pola. Następnie włącz opcję Po bokach (po lewej i prawej stronie treści): dwa obrazy pojawią się po lewej, a dwa po prawej stronie treści, a sama treść znajdzie się pośrodku. Są to obrazy tła strony, a nie treści. Na wąskim ekranie nie będą widoczne.",
+    "uk": "Відкрийте налаштування сторінки, вкладку Фон, і виберіть 4 блоки. Потім увімкніть опцію По боках (зліва і справа від вмісту): два зображення з'являться зліва, а два — справа від вмісту, а сам вміст розташується посередині. Це зображення фону сторінки, а не вмісту. На вузькому екрані вони не відображатимуться.",
+    "id": "Buka pengaturan halaman, tab Latar Belakang, dan pilih 4 kotak. Kemudian aktifkan opsi Di Samping (kiri dan kanan konten): dua gambar akan muncul di sebelah kiri dan dua di sebelah kanan konten, sementara konten berada di tengah. Ini adalah gambar latar belakang halaman, bukan gambar konten. Pada layar sempit, gambar ini tidak akan terlihat.",
+    "en": "Open the page settings, go to the Background tab, and choose 4 boxes. Then turn on On the sides (left and right of the content): two images will appear on the left and two on the right of the content, with the content in the middle. These are images for the page background, not for the content itself. On a narrow screen, you won't see them.",
+    "de": "Öffne die Seiteneinstellungen, gehe zum Tab Hintergrund und wähle 4 Felder. Schalte dann An den Seiten (links und rechts vom Inhalt) ein: Es erscheinen zwei Bilder links und zwei rechts vom Inhalt, während der Inhalt in der Mitte steht. Dies sind Bilder für den Seitenhintergrund, nicht für den Inhalt selbst. Auf einem schmalen Bildschirm siehst du sie nicht.",
+    "fr": "Ouvrez les paramètres de la page, allez à l'onglet Arrière-plan, et choisissez 4 cases. Activez ensuite Sur les côtés (à gauche et à droite du contenu) : deux images apparaîtront à gauche et deux à droite du contenu, avec le contenu au milieu. Ce sont des images pour l'arrière-plan de la page, pas pour le contenu lui-même. Sur un écran étroit, vous ne les verrez pas.",
+    "es": "Abre los ajustes de la página, ve a la pestaña Fondo, y elige 4 casillas. Luego activa En los lados (izquierda y derecha del contenido): aparecerán dos imágenes a la izquierda y dos a la derecha del contenido, con el contenido en el medio. Son imágenes para el fondo de la página, no para el contenido en sí. En una pantalla estrecha, no las verás.",
+    "pt": "Abra as configurações da página, vá até a aba Fundo, e escolha 4 caixas. Em seguida, ative Nas laterais (esquerda e direita do conteúdo): duas imagens aparecerão à esquerda e duas à direita do conteúdo, com o conteúdo no meio. Essas são imagens para o fundo da página, não para o conteúdo em si. Em uma tela estreita, você não as verá.",
+    "zh": "打开页面设置,进入背景选项卡,选择4个方框。然后开启侧边(内容左右两侧):内容左侧会出现两张图片,右侧也会出现两张图片,内容则居中显示。这些是页面背景图片,而非内容图片。在窄屏幕上将看不到它们。",
+    "ar": "افتح إعدادات الصفحة، انتقل إلى علامة التبويب الخلفية، واختر 4 مربعات. ثم قم بتفعيل على الجانبين (يسار ويمين المحتوى): ستظهر صورتان على اليسار وصورتان على اليمين من المحتوى، مع وجود المحتوى في المنتصف. هذه صور لخلفية الصفحة، وليست للمحتوى نفسه. على شاشة ضيقة، لن تراها.",
+    "it": "Apri le impostazioni della pagina, vai alla scheda Sfondo e scegli 4 caselle. Quindi attiva Ai lati (sinistra e destra del contenuto): appariranno due immagini a sinistra e due a destra del contenuto, con il contenuto al centro. Queste sono immagini per lo sfondo della pagina, non per il contenuto stesso. Su uno schermo stretto, non le vedrai.",
+    "ru": "Откройте настройки страницы, перейдите на вкладку Фон и выберите 4 блока. Затем включите По бокам (слева и справа от содержимого): два изображения появятся слева и два справа от содержимого, а само содержимое будет в центре. Это изображения для фона страницы, а не для самого содержимого. На узком экране вы их не увидите.",
+    "ja": "ページ設定を開き、背景タブに移動して、4つのボックスを選択します。次に、側面に(コンテンツの左右)をオンにします:コンテンツの左側に2つ、右側に2つの画像が表示され、コンテンツは中央に配置されます。これらはページ背景用の画像であり、コンテンツ自体の画像ではありません。狭い画面では表示されません。",
+    "hi": "पेज सेटिंग्स खोलें, बैकग्राउंड टैब पर जाएं, और 4 बॉक्स चुनें। फिर साइड्स पर (कंटेंट के बाएं और दाएं) चालू करें: कंटेंट के बाईं ओर दो छवियां और दाईं ओर दो छवियां दिखाई देंगी, जबकि कंटेंट बीच में रहेगा। ये पेज बैकग्राउंड के लिए छवियां हैं, कंटेंट के लिए नहीं। संकीर्ण स्क्रीन पर आप इन्हें नहीं देख पाएंगे।"
+   }
+  },
+  "bgcorners": {
+   "q": {
+    "tr": "Arka plan görsellerinde yuvarlak köşeler",
+    "pl": "Zaokrąglone rogi obrazów tła",
+    "uk": "Закруглені кути фонових зображень",
+    "id": "Sudut membulat pada gambar latar belakang",
+    "en": "Rounded corners for background images",
+    "de": "Abgerundete Ecken bei Hintergrundbildern",
+    "fr": "Coins arrondis pour les images d'arrière-plan",
+    "es": "Esquinas redondeadas en imágenes de fondo",
+    "pt": "Cantos arredondados em imagens de fundo",
+    "zh": "背景图片的圆角",
+    "ar": "زوايا مستديرة لصور الخلفية",
+    "it": "Angoli arrotondati per le immagini di sfondo",
+    "ru": "Скругленные углы для фоновых изображений",
+    "ja": "背景画像の角丸",
+    "hi": "पृष्ठभूमि छवियों के लिए गोल कोने"
+   },
+   "a": {
+    "tr": "Sayfa ayarlarında, Arka Plan sekmesinde, önizlemede bir görsele tıklayın. Ardından yuvarlak olmasını istediğiniz köşeyi veya köşeleri seçin (sol üst, sağ üst, sol alt, sağ alt) ve Yuvarlaklık kaydırıcısıyla ne kadar yuvarlak olacağını ayarlayın. Her görselin kendi köşeleri vardır.",
+    "pl": "Kliknij w ustawieniach strony, w zakładce Tło, na obrazek w podglądzie. Następnie wybierz róg lub rogi, które mają być zaokrąglone (lewy górny, prawy górny, lewy dolny, prawy dolny) i za pomocą suwaka Zaokrąglenie ustaw stopień zaokrąglenia. Każdy obrazek ma swoje własne rogi.",
+    "uk": "Натисніть у налаштуваннях сторінки, на вкладці Фон, на зображення в попередньому перегляді. Потім виберіть кут або кути, які мають бути закругленими (верхній лівий, верхній правий, нижній лівий, нижній правий) і за допомогою повзунка Закруглення встановіть ступінь закруглення. Кожне зображення має власні кути.",
+    "id": "Klik pada gambar di pratinjau, pada pengaturan halaman, tab Latar Belakang. Kemudian pilih sudut atau sudut-sudut yang harus dibulatkan (kiri atas, kanan atas, kiri bawah, kanan bawah) dan gunakan penggeser Kebulatan untuk mengatur seberapa bulat. Setiap gambar memiliki sudutnya sendiri.",
+    "en": "Click on an image in the preview, in the page settings, tab Background. Then choose the corner or corners that should be rounded (top left, top right, bottom left, bottom right) and use the Roundness slider to set how rounded it should be. Each image has its own corners.",
+    "de": "Klicken Sie in den Seiteneinstellungen, Tab Hintergrund, in der Vorschau auf ein Bild. Wählen Sie dann die Ecke oder Ecken, die rund sein sollen (oben links, oben rechts, unten links, unten rechts), und stellen Sie mit dem Schieberegler Rundung ein, wie rund. Jedes Bild hat seine eigenen Ecken.",
+    "fr": "Cliquez dans les paramètres de page, onglet Arrière-plan, sur une image dans l'aperçu. Choisissez ensuite le ou les coins qui doivent être arrondis (haut gauche, haut droit, bas gauche, bas droit) et réglez avec le curseur Arrondi le degré d'arrondi. Chaque image a ses propres coins.",
+    "es": "Haga clic en la vista previa en una imagen, en los ajustes de página, pestaña Fondo. Luego elija la esquina o esquinas que deben ser redondeadas (arriba izquierda, arriba derecha, abajo izquierda, abajo derecha) y use el deslizador Redondeo para ajustar cuánto. Cada imagen tiene sus propias esquinas.",
+    "pt": "Clique na pré-visualização, nas configurações da página, aba Fundo, em uma imagem. Em seguida, escolha o canto ou cantos que devem ser arredondados (superior esquerdo, superior direito, inferior esquerdo, inferior direito) e use o controle deslizante Arredondamento para definir o quanto. Cada imagem tem seus próprios cantos.",
+    "zh": "在页面设置中，点击“背景”选项卡，在预览中点击一张图片。然后选择需要圆角的角（左上、右上、左下、右下），并使用“圆角度”滑块设置圆角程度。每张图片都有自己的角设置。",
+    "ar": "انقر في إعدادات الصفحة، في علامة التبويب الخلفية، على صورة في المعاينة. ثم اختر الزاوية أو الزوايا التي يجب أن تكون مستديرة (أعلى اليسار، أعلى اليمين، أسفل اليسار، أسفل اليمين) واستخدم شريط التمرير الاستدارة لتحديد درجة الاستدارة. لكل صورة زواياها الخاصة.",
+    "it": "Fai clic nelle impostazioni della pagina, scheda Sfondo, su un'immagine nell'anteprima. Scegli quindi l'angolo o gli angoli che devono essere arrotondati (in alto a sinistra, in alto a destra, in basso a sinistra, in basso a destra) e usa il cursore Arrotondamento per impostare quanto arrotondato. Ogni immagine ha i propri angoli.",
+    "ru": "Нажмите в настройках страницы, вкладка Фон, на изображение в предпросмотре. Затем выберите угол или углы, которые должны быть скруглены (слева сверху, справа сверху, слева снизу, справа снизу), и с помощью ползунка Скругление настройте степень скругления. У каждого изображения свои углы.",
+    "ja": "ページ設定の「背景」タブで、プレビュー内の画像をクリックします。次に、丸くしたい角（左上、右上、左下、右下）を選び、「角丸」スライダーでどのくらい丸くするかを設定します。画像ごとに角の設定は個別です。",
+    "hi": "पृष्ठ सेटिंग्स में, पृष्ठभूमि टैब में, पूर्वावलोकन में किसी छवि पर क्लिक करें। फिर वह कोना या कोने चुनें जिन्हें गोल करना है (ऊपर बाएं, ऊपर दाएं, नीचे बाएं, नीचे दाएं) और गोलाई स्लाइडर से सेट करें कि कितना गोल होना चाहिए। हर छवि के अपने कोने होते हैं।"
+   }
   }
  }
 }

@@ -152,5 +152,8 @@
     }
    ]
   }
- ]
+ ],
+ "surfaces": {
+  "page": "primary-dark"
+ }
 }

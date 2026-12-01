@@ -523,7 +523,7 @@ const freeTx = (src, k) => (src === "unsplash" ? tx(k).replace(/Pexels/g, "Unspl
 let FREE_ON = null;  // null = not asked yet, otherwise {pexels: bool, unsplash: bool}: which free sources are linked and switched on
 let FREE_P = null;
 const loadFree = () => FREE_P || (FREE_P = api("/sitecreator/photo-sources/").then((r) => { FREE_ON = { pexels: !!r?.pexels, unsplash: !!r?.unsplash }; try { window.dispatchEvent(new Event("siSource")); } catch {} return FREE_ON; }).catch(() => { FREE_P = null; return null; }));
-const freeList = () => ["pexels", "unsplash"].filter((k) => FREE_ON && FREE_ON[k]);
+const freeList = () => ["unsplash", "pexels"].filter((k) => FREE_ON && FREE_ON[k]);
 const sourceNow = () => {
   const on = freeList();
   if (!FREE_ON || !on.length) return "istock";  // as long as it is not known (or when no free source is active) iStock: Pexels is never assumed
@@ -623,6 +623,7 @@ function PhotoSlots({ job, onJob, onShow, onAsk }) {
   const clear = async (slot) => { setBusy(slot.file); try { onJob(await api(`/sitecreator/${job.id}/slot/`, { method: "DELETE", body: { file: slot.file } })); } catch (x) { setErr(errorText(x)); } finally { setBusy(""); } };
   return (
     <Fold listen="photos" shut={job.status === "running" || job.status === "stopping"} defaultOpen={open > 0} title={<><IconImage /> {tx("Foto's en video's")} <span className={open ? "badge" : "badge ok"}>{slots.length - open}/{slots.length}</span> <button type="button" className="btn sm" style={{ marginLeft: ".4rem" }} disabled={looking} onClick={(e) => { e.preventDefault(); e.stopPropagation(); look(); }} title={`${tx("Zoek passende foto's en video's op")} ${srcName}`}><IconSearch /> {looking ? tx("Bezig…") : tx("Zoeken")}</button></>}>
+      {source === "istock" && <div className="alert" role="note" style={{ margin: ".4rem 0" }}>{tx("Let op: iStock-foto's zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Kies liever Unsplash: die foto's zijn gratis te gebruiken.")}</div>}
       <p className="muted" style={{ margin: ".4rem 0", fontSize: ".85rem" }}>{source !== "istock" ? freeTx(source, "Zoek foto's en video's op Pexels: die zijn gratis te gebruiken. Een gekozen foto komt meteen in je ontwerp.") : tx("Zoek elke foto of video op iStock, download hem zelf (daar heb je een licentie voor nodig) en zet hem hier in de plek. Tot die tijd staat er een grijs vlak.")}</p>
       <AiCreditAlert text={err} />
       <form onSubmit={search} role="search" style={{ display: "flex", gap: ".35rem", flexWrap: "wrap", margin: ".2rem 0 .5rem" }}>
@@ -1164,7 +1165,7 @@ function QuestionForm({ questions: first, onSend, disabled, accent, jobId, onJob
     const what = String(given || (bizQ ? ans[bizQ.id] : "") || "").trim();
     if (what.length < 8) return false;
     await loadFree();  // which free sources are active: never offer one that is not linked
-    const now = sourceNow(), opts = [...freeList().map((k) => ({ value: k, label: srcLabel(k), hint: k === "unsplash" ? freeTx(k, "Foto van Pexels (gratis te gebruiken)") : tx("Gratis foto's en video's, direct te gebruiken") })), { value: "istock", label: "iStock", hint: tx("Betaald, je downloadt zelf met een licentie") }];
+    const now = sourceNow(), opts = [...freeList().map((k) => ({ value: k, label: srcLabel(k), hint: k === "unsplash" ? freeTx(k, "Foto van Pexels (gratis te gebruiken)") : tx("Gratis foto's en video's, direct te gebruiken") })), { value: "istock", label: "iStock", hint: tx("Niet rechtenvrij: je moet de foto's kopen via iStock") }];
     const where = await confirmDialog(tx("Zal ik alvast foto's en video's zoeken die bij je bedrijf passen? De AI bedenkt zoekwoorden en je ziet de resultaten bij de vraag over foto's en video's. Kies waar ik zoek."), { title: tx("Foto's alvast zoeken"), okLabel: tx("Ja, zoek maar"), choices: [...opts].sort((a, b) => (a.value === now ? -1 : b.value === now ? 1 : 0)) });
     if (where) { setSource(where); setGo((g) => ({ n: g.n + 1, name: nameQ ? String(ans[nameQ.id] || "") : "", what })); }
     return true;

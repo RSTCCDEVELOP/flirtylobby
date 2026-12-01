@@ -9999,5 +9999,15 @@
   "Kies de pagina('s) van het ontwerp": "Scegli la o le pagine del design",
   "Kies de pagina's van het ontwerp": "Scegli le pagine del design",
   "Schrijf een bericht, of voeg een afbeelding of PDF toe": "Scrivi un messaggio o aggiungi un'immagine o un PDF",
-  "Bestand of afbeelding toevoegen": "Aggiungi un file o un'immagine"
+  "Bestand of afbeelding toevoegen": "Aggiungi un file o un'immagine",
+  "Let op: iStock-foto's zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Kies liever Unsplash: die foto's zijn gratis te gebruiken.": "Attenzione: le foto di iStock non sono libere da diritti. Devi acquistarle su iStock prima di usarle sul tuo sito. Scegli piuttosto Unsplash: quelle foto sono gratuite.",
+  "Niet rechtenvrij: je moet de foto's kopen via iStock": "Non libere da diritti: devi acquistare le foto su iStock",
+  "Let op: de foto's van iStock zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Liever gratis? Koppel Unsplash bij Admin → API keys: die foto's zijn gratis te gebruiken.": "Attenzione: le foto di iStock non sono libere da diritti. Devi acquistarle su iStock prima di usarle sul tuo sito. Preferisci gratis? Collega Unsplash in Admin → API keys: quelle foto sono gratuite.",
+  "Afgeronde hoeken van deze afbeelding": "Angoli arrotondati di questa immagine",
+  "Afgeronde hoeken van vak": "Angoli arrotondati del riquadro",
+  "Ronding": "Arrotondamento",
+  "Kies de hoek of hoeken die rond moeten zijn. De ronding geldt voor de gekozen hoeken van deze afbeelding.": "Scegli l'angolo o gli angoli da arrotondare. L'arrotondamento vale per gli angoli scelti di questa immagine.",
+  "Klik op een afbeelding in het voorbeeld om de hoeken af te ronden.": "Fai clic su un'immagine nell'anteprima per arrotondarne gli angoli.",
+  "Aan de zijkanten (links en rechts van de inhoud)": "Ai lati (a sinistra e a destra del contenuto)",
+  "Zet de 4 vakken aan de zijkanten van de pagina: twee links en twee rechts. De inhoud van de pagina staat in het midden, voor de achtergrond.": "Metti i 4 riquadri ai lati della pagina: due a sinistra e due a destra. Il contenuto è al centro, davanti allo sfondo."
 }

@@ -179,3 +179,23 @@ def test_the_answer_about_the_page_sets_the_pages_of_the_design_and_goes_on(db, 
     b = SiteDesignJob.objects.get(pk=job.pk).brief
     assert b["page_confirmed"] and b["uploads"][0]["selected"] == [2, 3] and b["uploads"][0]["images"] == ["k2", "k3"]
     assert sitecreator._needs_design_page(b, SiteDesignJob.objects.get(pk=job.pk).messages) is None
+
+
+def test_unsplash_is_the_standard_photo_source_and_istock_gets_a_notice(db, monkeypatch):
+    from apps.core.models import SiteDesignJob
+
+    job = SiteDesignJob.objects.create(status="draft", brief={"name": "X"})
+    monkeypatch.setattr(sitecreator, "pexels_key", lambda: "p")
+    monkeypatch.setattr(sitecreator, "unsplash_key", lambda: "u")
+    assert sitecreator.photo_source(job) == "unsplash"  # not Pexels, not iStock
+    monkeypatch.setattr(sitecreator, "unsplash_key", lambda: "")
+    assert sitecreator.photo_source(job) == "pexels"
+    monkeypatch.setattr(sitecreator, "pexels_key", lambda: "")
+    assert sitecreator.photo_source(job) == "istock"  # only when no free source is linked
+    monkeypatch.setattr(sitecreator, "unsplash_key", lambda: "u")
+    assert sitecreator.photo_source(SiteDesignJob.objects.create(status="draft", brief={"photo_source": "istock"})) == "istock"  # or when the customer chooses it
+    monkeypatch.setattr(sitecreator, "unsplash_key", lambda: "")
+    monkeypatch.setattr(sitecreator, "_ask", lambda *a, **k: '{"searches": []}')
+    sitecreator.auto_photos(job.pk, job)
+    msgs = SiteDesignJob.objects.get(pk=job.pk).messages
+    assert any(m.get("istock_notice") and "niet rechtenvrij" in m["text"] for m in msgs)

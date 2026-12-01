@@ -9999,5 +9999,15 @@
   "Kies de pagina('s) van het ontwerp": "Tasarımın sayfasını/sayfalarını seçin",
   "Kies de pagina's van het ontwerp": "Tasarımın sayfalarını seçin",
   "Schrijf een bericht, of voeg een afbeelding of PDF toe": "Bir mesaj yazın ya da bir görsel veya PDF ekleyin",
-  "Bestand of afbeelding toevoegen": "Dosya veya görsel ekle"
+  "Bestand of afbeelding toevoegen": "Dosya veya görsel ekle",
+  "Let op: iStock-foto's zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Kies liever Unsplash: die foto's zijn gratis te gebruiken.": "Dikkat: iStock fotoğrafları telifsiz değildir. Web sitenizde kullanmadan önce iStock'tan satın almanız gerekir. Bunun yerine Unsplash'ı seçin: bu fotoğraflar ücretsizdir.",
+  "Niet rechtenvrij: je moet de foto's kopen via iStock": "Telifsiz değil: fotoğrafları iStock'tan satın almalısınız",
+  "Let op: de foto's van iStock zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Liever gratis? Koppel Unsplash bij Admin → API keys: die foto's zijn gratis te gebruiken.": "Dikkat: iStock fotoğrafları telifsiz değildir. Web sitenizde kullanmadan önce iStock'tan satın almanız gerekir. Ücretsiz mi istiyorsunuz? Admin → API keys bölümünde Unsplash'ı bağlayın: bu fotoğraflar ücretsizdir.",
+  "Afgeronde hoeken van deze afbeelding": "Bu görselin yuvarlatılmış köşeleri",
+  "Afgeronde hoeken van vak": "Alanın yuvarlatılmış köşeleri",
+  "Ronding": "Yuvarlama",
+  "Kies de hoek of hoeken die rond moeten zijn. De ronding geldt voor de gekozen hoeken van deze afbeelding.": "Yuvarlak olması gereken köşeyi veya köşeleri seçin. Yuvarlama, bu görselin seçilen köşelerine uygulanır.",
+  "Klik op een afbeelding in het voorbeeld om de hoeken af te ronden.": "Köşelerini yuvarlamak için önizlemedeki bir görsele tıklayın.",
+  "Aan de zijkanten (links en rechts van de inhoud)": "Kenarlarda (içeriğin solunda ve sağında)",
+  "Zet de 4 vakken aan de zijkanten van de pagina: twee links en twee rechts. De inhoud van de pagina staat in het midden, voor de achtergrond.": "4 alanı sayfanın kenarlarına yerleştirin: ikisi solda, ikisi sağda. Sayfanın içeriği ortada, arka planın önünde durur."
 }

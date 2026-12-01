@@ -17,6 +17,23 @@ CELLS = (2, 4, 6, 8)
 GRID = {2: (2, 1), 4: (2, 2), 6: (3, 2), 8: (4, 2)}  # columns, rows
 
 
+CORNERS = ("tl", "tr", "br", "bl")  # top left, top right, bottom right, bottom left
+
+
+def radius_of(raw):
+    """The rounded corners of ONE picture of the background: {tl, tr, br, bl} in pixels (0 to 120); only the corners that are rounded. {} = square."""
+    raw = raw if isinstance(raw, dict) else {}
+    out = {}
+    for k in CORNERS:
+        try:
+            v = int(min(max(float(raw.get(k) or 0), 0), 120))
+        except (TypeError, ValueError):
+            v = 0
+        if v:
+            out[k] = v
+    return out
+
+
 def style_of(raw):
     """The look of the background: {gap, padding, border_width (whole pixels in their range), border_color (#rrggbb)}; only what is set (0 and "no colour" are left out)."""
     import re
@@ -50,7 +67,7 @@ def items_of(b):
     """The places of a stored background: [{type, media} or None, ...] (an older background of one item gives one place), trailing empty places are cut off."""
     b = b if isinstance(b, dict) else {}
     raw = b.get("items") if isinstance(b.get("items"), list) and b["items"] else ([{"type": b.get("type"), "media": b.get("media")}] if b.get("type") in ("image", "video") else [])
-    out = [({"type": i.get("type"), "media": i.get("media")} if isinstance(i, dict) and i.get("type") in ("image", "video") and i.get("media") else None) for i in raw][:MAX_ITEMS]
+    out = [({"type": i.get("type"), "media": i.get("media"), **({"r": radius_of(i.get("r"))} if radius_of(i.get("r")) else {})} if isinstance(i, dict) and i.get("type") in ("image", "video") and i.get("media") else None) for i in raw][:MAX_ITEMS]
     while out and out[-1] is None:
         out.pop()
     return out
@@ -76,7 +93,7 @@ def clean(raw):
         item = MediaItem.objects.filter(pk=i.get("media")).first()
         if i.get("type") not in ("image", "video") or not item or item.kind != i["type"]:
             return None, "Kies een afbeelding of video uit de mediabibliotheek."
-        items.append({"type": item.kind, "media": item.id})
+        items.append({"type": item.kind, "media": item.id, **({"r": radius_of(i.get("r"))} if radius_of(i.get("r")) else {})})
     try:
         overlay = min(max(float(raw.get("overlay", 0.35)), 0), 0.9)
     except (TypeError, ValueError):
@@ -90,6 +107,8 @@ def clean(raw):
     if len(items) >= 2 or wants_grid:
         out["items"] = items
         out["cells"] = cells_for(len(items), raw.get("cells"))
+        if out["cells"] == 4 and raw.get("layout") == "sides":
+            out["layout"] = "sides"  # 4 places: two at the left and two at the right of the content, the middle stays free for the page
     return out, ""
 
 
@@ -104,7 +123,7 @@ def serialize(b):
     got = []
     for i in items_of(b):
         item = MediaItem.objects.filter(pk=i["media"]).first() if i else None
-        got.append({"type": item.kind, "media": item.id, "name": item.name, "url": default_storage.url(item.key)} if item and item.kind == i["type"] else None)
+        got.append({"type": item.kind, "media": item.id, "name": item.name, "url": default_storage.url(item.key), **({"r": i["r"]} if i.get("r") else {})} if item and item.kind == i["type"] else None)
     while got and got[-1] is None:
         got.pop()
     first = next((i for i in got if i), None)
@@ -115,4 +134,6 @@ def serialize(b):
         cells = cells_for(len(got), b.get("cells"))
         cols, rows = GRID[cells]
         out.update({"items": got, "cells": cells, "cols": cols, "rows": rows})
+        if cells == 4 and b.get("layout") == "sides":
+            out["layout"] = "sides"
     return out

@@ -109,5 +109,8 @@
     }
    ]
   }
- ]
+ ],
+ "surfaces": {
+  "page": "neutral-tint"
+ }
 }

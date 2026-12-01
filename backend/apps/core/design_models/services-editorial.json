@@ -3,7 +3,7 @@
  "version": 1,
  "key": "services-editorial",
  "name": "Editorial Services",
- "description": "Premium services firm with a top bar, a header with the logo in the middle and a button, photo tiles with labels on both sides around a light card with the heading, tinted practice cards and a closing band.",
+ "description": "Premium services firm with a top bar, a header with the logo in the middle and a button, pictures in the page background on both sides around a light card with the heading, tinted practice cards and a closing band. The content is 100% of the middle column; the 4 pictures (2 left, 2 right) are the background of the page, not part of the content.",
  "tags": [
   "services",
   "law",
@@ -63,36 +63,14 @@
    "description": "Practical legal advice with personal attention and a clear approach.",
    "sections": [
     {
-     "layout": "band",
-     "id": "frame",
-     "cols": "1-2-1",
-     "bg": "none",
-     "valign": "center",
-     "screen": true,
-     "cells": [
-      {
-       "tag": "ui-photo-tiles",
-       "id": "links",
-       "goal": "Two tall photos with labels '01 / Ons kantoor' and '03 / Onze mensen'"
-      },
-      {
-       "tag": "ui-hero-card-center",
-       "id": "hero",
-       "goal": "EEN HELDERE BLIK OP COMPLEXE ZAKEN / 'Recht door zee. Met oog voor u.' (second line italic) / gold underline / lead / buttons 'Plan een kennismaking' and 'Onze expertise'",
-       "also": [
-        {
-         "tag": "ui-practice-tint",
-         "id": "specialismen",
-         "goal": "ONZE SPECIALISMEN / 'Kennis die verder helpt.'; four tinted cards in two columns"
-        }
-       ]
-      },
-      {
-       "tag": "ui-photo-tiles",
-       "id": "rechts",
-       "goal": "Two tall photos with labels '02 / Advies' and '04 / Het team'"
-      }
-     ]
+     "tag": "ui-hero-card-center",
+     "id": "hero",
+     "goal": "EEN HELDERE BLIK OP COMPLEXE ZAKEN / 'Recht door zee. Met oog voor u.' (second line italic) / gold underline / lead / buttons 'Plan een kennismaking' and 'Onze expertise'"
+    },
+    {
+     "tag": "ui-practice-tint",
+     "id": "specialismen",
+     "goal": "ONZE SPECIALISMEN / 'Kennis die verder helpt.'; four tinted cards in two columns"
     },
     {
      "tag": "ui-cta",
@@ -101,5 +79,12 @@
     }
    ]
   }
- ]
+ ],
+ "surfaces": {
+  "page": "primary-dark"
+ },
+ "page_background": {
+  "layout": "sides",
+  "places": 4
+ }
 }

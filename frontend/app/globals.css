@@ -5664,3 +5664,15 @@ html[data-tbi5="phone"] .topbar-item.n5 .ti-phone { display: inline; }
 html[data-tbt="yes"] .topbar-tools { display: inline-flex; }
 .topbar-tools .topbar-cur { padding-left: .8rem; border-left: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
 .topbar-tools select, .topbar-tools .lang-switch select { background: transparent; color: inherit; border: 0; font: inherit; padding: 0; }
+
+/* a page background of 4 places "aan de zijkanten": two tiles at the left and two at the right, the middle (the width of the content) stays free */
+.page-bg-grid.sides { grid-template-rows: 1fr 1fr; }
+.page-bg-grid.sides > .bg-cell { border-radius: var(--radius, 14px); }
+@media (max-width: 900px) { .page-bg-grid.sides { grid-template-columns: 1fr 1fr !important; } .page-bg-grid.sides > .bg-cell:nth-child(n) { grid-column: auto !important; grid-row: auto !important; } }
+
+/* the rounded corners of a picture of the page background (per picture, per corner); the picture that is selected in the editor has a frame */
+.pgs-bgprev .bg-cell { cursor: pointer; } .pgs-bgprev .bg-cell.sel { outline: 3px solid var(--blue); outline-offset: -3px; }
+.pgs-corners { display: grid; gap: .6rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--blue) 5%, var(--card)); }
+.pgs-corners .pgs-cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; max-width: 18rem; }
+.pgs-corners .pgs-cgrid button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .45rem .5rem; font-size: .82rem; }
+.pgs-corners .pgs-cgrid button.on { background: var(--blue); color: #fff; border-color: var(--blue); }

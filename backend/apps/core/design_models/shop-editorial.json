@@ -3,7 +3,7 @@
  "version": 1,
  "key": "shop-editorial",
  "name": "Premium Editorial",
- "description": "Premium fashion shop with a top bar of promises, a centred logo, tall photo or video tiles left and right and in the middle a light card with an arched photo, promises and a favourites carousel.",
+ "description": "Premium fashion shop with a top bar of promises, a centred logo, tall pictures or videos in the PAGE background at the left and right of the content and in the middle a light card with an arched photo, promises and a favourites carousel. The content is 100% of the middle column; the 4 pictures (2 left, 2 right) are the background of the page, not part of the content.",
  "tags": [
   "shop",
   "fashion",
@@ -67,43 +67,28 @@
    "description": "Eigentijdse fashion met een verfijnde uitstraling, ontworpen voor elke dag.",
    "sections": [
     {
-     "layout": "band",
-     "id": "frame",
-     "cols": "1-2-1",
-     "bg": "none",
-     "valign": "center",
-     "screen": true,
-     "cells": [
-      {
-       "tag": "ui-media-tiles",
-       "id": "links",
-       "goal": "Two tall photo or video tiles with a play button, labels '01 / Collectie' and '03 / Ons verhaal' and a thin progress line"
-      },
-      {
-       "tag": "ui-hero-arch",
-       "id": "hero",
-       "goal": "Light card: NIEUWE COLLECTIE between two lines, 'Tijdloze stijl, moderne elegantie.', lead, 'Shop de collectie' and 'Bekijk lookbook', the model photo in an arch on the right",
-       "also": [
-        {
-         "tag": "ui-usp-bar",
-         "id": "usp",
-         "goal": "Gratis verzending in Nederland vanaf EUR 75 | 14 dagen bedenktijd | Duurzame en verantwoorde keuzes | Met zorg geselecteerd"
-        },
-        {
-         "tag": "ui-carousel",
-         "id": "favorieten",
-         "goal": "'Onze favorieten' with a link 'Bekijk alle favorieten'; product tiles with name, price and heart, arrows and dots"
-        }
-       ]
-      },
-      {
-       "tag": "ui-media-tiles",
-       "id": "rechts",
-       "goal": "Two tall photo or video tiles with a play button, labels '02 / Lookbook' and '04 / Styling & Details' and a thin progress line"
-      }
-     ]
+     "tag": "ui-hero-arch",
+     "id": "hero",
+     "goal": "Light card: NIEUWE COLLECTIE between two lines, 'Tijdloze stijl, moderne elegantie.', lead, 'Shop de collectie' and 'Bekijk lookbook', the model photo in an arch on the right"
+    },
+    {
+     "tag": "ui-usp-bar",
+     "id": "usp",
+     "goal": "Gratis verzending in Nederland vanaf EUR 75 | 14 dagen bedenktijd | Duurzame en verantwoorde keuzes | Met zorg geselecteerd"
+    },
+    {
+     "tag": "ui-carousel",
+     "id": "favorieten",
+     "goal": "'Onze favorieten' with a link 'Bekijk alle favorieten'; product tiles with name, price and heart, arrows and dots"
     }
    ]
   }
- ]
+ ],
+ "surfaces": {
+  "page": "primary-dark"
+ },
+ "page_background": {
+  "layout": "sides",
+  "places": 4
+ }
 }

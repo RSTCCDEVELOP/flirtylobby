@@ -9999,5 +9999,15 @@
   "Kies de pagina('s) van het ontwerp": "Wähle die Seite(n) des Designs",
   "Kies de pagina's van het ontwerp": "Wähle die Seiten des Designs",
   "Schrijf een bericht, of voeg een afbeelding of PDF toe": "Schreibe eine Nachricht oder füge ein Bild oder PDF hinzu",
-  "Bestand of afbeelding toevoegen": "Datei oder Bild hinzufügen"
+  "Bestand of afbeelding toevoegen": "Datei oder Bild hinzufügen",
+  "Let op: iStock-foto's zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Kies liever Unsplash: die foto's zijn gratis te gebruiken.": "Hinweis: iStock-Fotos sind nicht lizenzfrei. Du musst sie über iStock kaufen, bevor du sie auf deiner Website verwendest. Wähle lieber Unsplash: diese Fotos sind kostenlos nutzbar.",
+  "Niet rechtenvrij: je moet de foto's kopen via iStock": "Nicht lizenzfrei: Du musst die Fotos über iStock kaufen",
+  "Let op: de foto's van iStock zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Liever gratis? Koppel Unsplash bij Admin → API keys: die foto's zijn gratis te gebruiken.": "Hinweis: Die iStock-Fotos sind nicht lizenzfrei. Du musst sie über iStock kaufen, bevor du sie auf deiner Website verwendest. Lieber kostenlos? Verknüpfe Unsplash unter Admin → API keys: diese Fotos sind kostenlos nutzbar.",
+  "Afgeronde hoeken van deze afbeelding": "Abgerundete Ecken dieses Bildes",
+  "Afgeronde hoeken van vak": "Abgerundete Ecken von Feld",
+  "Ronding": "Rundung",
+  "Kies de hoek of hoeken die rond moeten zijn. De ronding geldt voor de gekozen hoeken van deze afbeelding.": "Wähle die Ecke oder Ecken, die rund sein sollen. Die Rundung gilt für die gewählten Ecken dieses Bildes.",
+  "Klik op een afbeelding in het voorbeeld om de hoeken af te ronden.": "Klicke in der Vorschau auf ein Bild, um die Ecken abzurunden.",
+  "Aan de zijkanten (links en rechts van de inhoud)": "An den Seiten (links und rechts vom Inhalt)",
+  "Zet de 4 vakken aan de zijkanten van de pagina: twee links en twee rechts. De inhoud van de pagina staat in het midden, voor de achtergrond.": "Setze die 4 Felder an die Seiten der Seite: zwei links und zwei rechts. Der Inhalt steht in der Mitte, vor dem Hintergrund."
 }

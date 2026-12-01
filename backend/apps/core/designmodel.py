@@ -55,6 +55,12 @@ def check(model, set_key=None):
     if not isinstance(model, dict) or model.get("model") != MODEL:
         return {"ok": False, "theme": {}, "errors": {"model": f'Not a design model (model must be "{MODEL}").'}, "needs": [], "sections": 0}
     tags = {c["easy2edit_tag"] for c in componentpacks.get(set_key or None)["components"]}
+    sf = (model.get("surfaces") or {}).get("page")
+    if sf is not None and sf not in SURFACE_ROLES:
+        errors["surfaces.page"] = "Unknown role: " + ", ".join(SURFACE_ROLES)
+    pb = model.get("page_background")
+    if pb is not None and (not isinstance(pb, dict) or pb.get("layout") not in PAGE_BG_LAYOUTS):
+        errors["page_background"] = "layout must be one of: " + ", ".join(PAGE_BG_LAYOUTS)
     for k in (model.get("theme") or {}):
         if k not in LAYOUT_THEME_KEYS:
             errors[f"theme.{k}"] = "A design model is layout only: colours, fonts and photos belong to the site."
@@ -173,6 +179,25 @@ LAYOUT_THEME_KEYS = ("header_layout", "header_style", "header_sticky", "header_w
                      "footer_layout", "footer_tone")  # a design model is LAYOUT only: colours, fonts and photos belong to the site, so they are never in a model
 
 
+SURFACE_ROLES = ("primary-dark", "primary-tint", "neutral-tint", "same")  # how the page background relates to the content background (never a colour: the colours come from the site)
+PAGE_BG_LAYOUTS = ("sides", "grid")
+
+
+def surfaces(model):
+    """The role of the page background in a design: the background of the PAGE and the background of the CONTENT always differ (primary-dark = a dark shade of the brand colour around a light content, primary-tint = a soft tint
+    of the brand colour, neutral-tint = a slightly darker neutral); 'same' only when a design says so."""
+    r = ((model or {}).get("surfaces") or {}).get("page")
+    return r if r in SURFACE_ROLES else "neutral-tint"
+
+
+def page_background(model):
+    """{"layout": "sides"|"grid", "places": 2|4|6|8} when the design has pictures or videos IN the page background (behind the content, left and right of it), else {}."""
+    pb = (model or {}).get("page_background")
+    if isinstance(pb, dict) and pb.get("layout") in PAGE_BG_LAYOUTS:
+        return {"layout": pb["layout"], "places": pb.get("places") if pb.get("places") in (2, 4, 6, 8) else 4}
+    return {}
+
+
 def layout_theme(model):
     """The theme values of a model that the creator may apply: layout keys only."""
     return {k: v for k, v in (model.get("theme") or {}).items() if k in LAYOUT_THEME_KEYS}
@@ -202,6 +227,7 @@ def layout_library_text(limit=60):
         full = get(m["key"])
         th = layout_theme(full)
         head = ", ".join(f"{k}={th[k]}" for k in ("header_layout", "header_side", "topbar", "topbar_items", "menu_numbers") if k in th)
+        head += f"; page background: {surfaces(full)}" + (f", pictures {page_background(full)['layout']} in the page background" if page_background(full) else "")
         lines.append(f"- {m['name']} ({', '.join(m['tags'])}): {m['description'][:140]} Header/menu: {head or 'standard'}. Start page: " + " -> ".join(one(s) for s in home_sections(full)))
     return "\n".join(lines)
 

@@ -9999,5 +9999,15 @@
   "Kies de pagina('s) van het ontwerp": "اختر صفحة (صفحات) التصميم",
   "Kies de pagina's van het ontwerp": "اختر صفحات التصميم",
   "Schrijf een bericht, of voeg een afbeelding of PDF toe": "اكتب رسالة أو أضف صورة أو ملف PDF",
-  "Bestand of afbeelding toevoegen": "إضافة ملف أو صورة"
+  "Bestand of afbeelding toevoegen": "إضافة ملف أو صورة",
+  "Let op: iStock-foto's zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Kies liever Unsplash: die foto's zijn gratis te gebruiken.": "تنبيه: صور iStock ليست خالية من الحقوق. يجب شراؤها عبر iStock قبل استخدامها في موقعك. الأفضل اختيار Unsplash: هذه الصور مجانية الاستخدام.",
+  "Niet rechtenvrij: je moet de foto's kopen via iStock": "غير خالية من الحقوق: يجب شراء الصور عبر iStock",
+  "Let op: de foto's van iStock zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Liever gratis? Koppel Unsplash bij Admin → API keys: die foto's zijn gratis te gebruiken.": "تنبيه: صور iStock ليست خالية من الحقوق. يجب شراؤها عبر iStock قبل استخدامها في موقعك. تفضّل المجاني؟ اربط Unsplash في Admin → API keys: هذه الصور مجانية الاستخدام.",
+  "Afgeronde hoeken van deze afbeelding": "الزوايا المستديرة لهذه الصورة",
+  "Afgeronde hoeken van vak": "الزوايا المستديرة للخانة",
+  "Ronding": "الاستدارة",
+  "Kies de hoek of hoeken die rond moeten zijn. De ronding geldt voor de gekozen hoeken van deze afbeelding.": "اختر الزاوية أو الزوايا التي يجب أن تكون مستديرة. تنطبق الاستدارة على الزوايا المختارة لهذه الصورة.",
+  "Klik op een afbeelding in het voorbeeld om de hoeken af te ronden.": "انقر على صورة في المعاينة لتدوير زواياها.",
+  "Aan de zijkanten (links en rechts van de inhoud)": "على الجانبين (يسار المحتوى ويمينه)",
+  "Zet de 4 vakken aan de zijkanten van de pagina: twee links en twee rechts. De inhoud van de pagina staat in het midden, voor de achtergrond.": "ضع الخانات الأربع على جانبي الصفحة: اثنتان على اليسار واثنتان على اليمين. يقف محتوى الصفحة في الوسط أمام الخلفية."
 }
