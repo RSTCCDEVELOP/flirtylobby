@@ -75,6 +75,7 @@ export default function GroupTiles({ id }) {
     items = [...own, ...fromPlugins];
   }
   if (admin && id === "a-site" && !items.some((n) => n.href === IMPORTED_HREF)) items = [{ href: IMPORTED_HREF, label: imported ? "Webdesign" : "Website ontwerpen", icon: <IconGrid />, big: "Ontwerpen of een andere site inlezen" }, ...items];  // always there: a click asks to install and switch it on when it is not
+  items = items.filter((n, i, all) => all.findIndex((m) => m.href === n.href) === i);  // one tile per address (a plugin that is in the menu list and also offers its own entry gave the same key twice)
   return (
     <>
       <EditableText id={`page.group.${id}.title`} as="h1" fallback={tx(group.title)} removable={false} />
