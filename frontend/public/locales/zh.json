@@ -5779,7 +5779,6 @@
   "Doelstellingen uit een document": "来自文档的目标",
   "Heb je de doelstellingen van de website in een PDF- of Word-document? Plaats het hier: easy2edit leest het en vult de instellingen van de stappen voor je in. Jij controleert ze daarna.": "你有 PDF 或 Word 文档形式的网站目标吗？放在这里：easy2edit 会读取它并为你填写各步骤的设置。之后由你检查。",
   "Sleep een PDF- of Word-document hierheen of klik om te kiezen": "将 PDF 或 Word 文档拖到此处，或点击选择",
-  "PDF, Word (.docx) of tekst · maximaal 10 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF、Word（.docx）或文本 · 最大 10 MB。该文档会与此设计一起保存，以便你日后检查。",
   "Kies een PDF-, Word- (.docx) of tekstbestand.": "请选择 PDF、Word（.docx）或文本文件。",
   "Dit document verwijderen? De instellingen die easy2edit eruit heeft gehaald blijven staan.": "删除此文档？easy2edit 从中提取的设置将保留。",
   "Document verwijderen": "删除文档",
@@ -6590,7 +6589,6 @@
   "Het bestand van deze backup bestaat niet meer.": "此备份的文件已不存在。",
   "Het controle-wachtwoord (dat van jezelf) klopt niet.": "验证密码（你自己的密码）不正确。",
   "Het document is leeg.": "文档为空。",
-  "Het document is te groot (maximaal 10 MB).": "文档太大（最大 10 MB）。",
   "Het themapakket van de template ontbreekt.": "模板缺少主题包。",
   "Het voorbeeld is te groot.": "示例太大。",
   "Het voorbeeld van iStock kon niet worden gehaald. Probeer het nog eens.": "无法获取来自 iStock 的示例。请重试。",
@@ -10141,5 +10139,7 @@
   "Navigatie-concepten": "导航概念",
   "Ontwerpstijlen": "设计风格",
   "Parameters van de master prompt": "主提示的参数",
-  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "主提示建议的内容，以及它在 easy2edit 中实际的样子（已核实，非假设）。"
+  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "主提示建议的内容，以及它在 easy2edit 中实际的样子（已核实，非假设）。",
+  "PDF, Word (.docx) of tekst · maximaal 40 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF、Word（.docx）或文本 · 最大 40 MB。该文档会与此设计一起保存，以便你日后检查。",
+  "Het document is te groot (maximaal 40 MB).": "文档太大（最大 40 MB）。"
 }

@@ -5739,7 +5739,6 @@
   "Doelstellingen uit een document": "Tujuan dari dokumen",
   "Heb je de doelstellingen van de website in een PDF- of Word-document? Plaats het hier: easy2edit leest het en vult de instellingen van de stappen voor je in. Jij controleert ze daarna.": "Punya tujuan website dalam dokumen PDF atau Word? Letakkan di sini: easy2edit membacanya dan mengisi pengaturan langkah-langkah untuk Anda. Anda memeriksanya setelah itu.",
   "Sleep een PDF- of Word-document hierheen of klik om te kiezen": "Seret dokumen PDF atau Word ke sini atau klik untuk memilih",
-  "PDF, Word (.docx) of tekst · maximaal 10 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF, Word (.docx) atau teks · maksimal 10 MB. Dokumen disimpan bersama desain ini, sehingga Anda dapat memeriksanya nanti.",
   "Kies een PDF-, Word- (.docx) of tekstbestand.": "Pilih file PDF, Word (.docx), atau teks.",
   "Dit document verwijderen? De instellingen die easy2edit eruit heeft gehaald blijven staan.": "Hapus dokumen ini? Pengaturan yang diambil easy2edit darinya tetap ada.",
   "Document verwijderen": "Hapus dokumen",
@@ -6590,7 +6589,6 @@
   "Het bestand van deze backup bestaat niet meer.": "File cadangan ini sudah tidak ada.",
   "Het controle-wachtwoord (dat van jezelf) klopt niet.": "Kata sandi kontrol (milik Anda sendiri) tidak cocok.",
   "Het document is leeg.": "Dokumen kosong.",
-  "Het document is te groot (maximaal 10 MB).": "Dokumen terlalu besar (maksimal 10 MB).",
   "Het themapakket van de template ontbreekt.": "Paket tema dari template hilang.",
   "Het voorbeeld is te groot.": "Contoh terlalu besar.",
   "Het voorbeeld van iStock kon niet worden gehaald. Probeer het nog eens.": "Contoh dari iStock tidak dapat diambil. Coba lagi.",
@@ -10141,5 +10139,7 @@
   "Navigatie-concepten": "Konsep navigasi",
   "Ontwerpstijlen": "Gaya desain",
   "Parameters van de master prompt": "Parameter dari master prompt",
-  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "Apa yang direkomendasikan oleh master prompt, dan apa yang sebenarnya ada di easy2edit (diverifikasi, bukan diasumsikan)."
+  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "Apa yang direkomendasikan oleh master prompt, dan apa yang sebenarnya ada di easy2edit (diverifikasi, bukan diasumsikan).",
+  "PDF, Word (.docx) of tekst · maximaal 40 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF, Word (.docx) atau teks · maksimal 40 MB. Dokumen disimpan bersama desain ini, sehingga Anda dapat memeriksanya nanti.",
+  "Het document is te groot (maximaal 40 MB).": "Dokumen terlalu besar (maksimal 40 MB)."
 }

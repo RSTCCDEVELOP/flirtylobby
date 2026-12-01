@@ -217,3 +217,9 @@ def test_upload_page_image_gives_full_size_data_url(db):
         except ValueError:
             pass
     default_storage.delete(key)
+
+
+def test_the_creator_takes_files_up_to_40_mb():
+    from apps.core import sitecreator
+
+    assert sitecreator.DOC_MAX == 40 * 2**20  # a PDF of designs of 12 MB is no problem

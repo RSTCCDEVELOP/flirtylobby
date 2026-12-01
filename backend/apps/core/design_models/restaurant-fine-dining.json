@@ -37,7 +37,7 @@
  },
  "theme": {
   "header_layout": "classic",
-  "header_style": "solid",
+  "header_style": "glass",
   "header_sticky": "yes",
   "header_width": "content",
   "menu_style": "text"
@@ -63,19 +63,19 @@
    "description": "Restaurant website, boxed 1100 px on a photographic page background: text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column; finder, three cards, a closing band and the footer.",
    "sections": [
     {
-     "tag": "ui-hero-split",
+     "tag": "ui-hero-image-center",
      "id": "hero",
-     "goal": "RESTAURANT / 'An evening to remember.' / 'Thoughtful flavours, seasonal ingredients and an intimate setting.' / button 'Request a table'; text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column"
-    },
-    {
-     "tag": "ui-booking",
-     "id": "finder",
-     "goal": "'Plan your visit' with the fields Location / Date / Guests / Time and the button 'Request a table'"
+     "goal": "RESTAURANT / 'An evening to remember.' / 'Thoughtful flavours, seasonal ingredients and an intimate setting.' / button 'Request a table'; a cinematic photograph over the full width of the column with the text in the middle on a dark layer"
     },
     {
      "tag": "ui-cards",
      "id": "cards",
      "goal": "'Explore our menu'; three repeatable cards with a photograph, title and an Explore link: Tasting menu, Seasonal dishes, Wine pairing"
+    },
+    {
+     "tag": "ui-booking",
+     "id": "finder",
+     "goal": "'Plan your visit' with the fields Location / Date / Guests / Time and the button 'Request a table'"
     },
     {
      "tag": "ui-cta",
@@ -89,5 +89,8 @@
     }
    ]
   }
- ]
+ ],
+ "hero_concept": "H01",
+ "navigation_type": "transparent",
+ "design_style": "Dark Cinematic"
 }

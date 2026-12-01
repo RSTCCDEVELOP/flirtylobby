@@ -36,7 +36,7 @@
   "overlay": 0.55
  },
  "theme": {
-  "header_layout": "classic",
+  "header_layout": "centered",
   "header_style": "solid",
   "header_sticky": "yes",
   "header_width": "content",
@@ -66,19 +66,19 @@
    "description": "Real Estate website, boxed 1100 px on a photographic page background: text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column; finder, three cards, a closing band and the footer.",
    "sections": [
     {
-     "tag": "ui-hero-split",
+     "tag": "ui-hero-card-center",
      "id": "hero",
-     "goal": "REAL ESTATE / 'Exceptional homes. Personal advice.' / 'Discover distinctive properties and a considered approach to buying and selling.' / button 'Request a valuation'; text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column"
-    },
-    {
-     "tag": "ui-search-bar",
-     "id": "finder",
-     "goal": "'Property finder' with the fields Location / Property type / Price range and the button 'Search properties'"
+     "goal": "REAL ESTATE / 'Exceptional homes. Personal advice.' / 'Discover distinctive properties and a considered approach to buying and selling.' / button 'Request a valuation'; a framed photograph in the middle with a light text card on it and generous whitespace; dark button"
     },
     {
      "tag": "ui-cards",
      "id": "cards",
      "goal": "'Explore our properties'; three repeatable cards with a photograph, title and an Explore link: Exclusive homes, Valuation, Personal guidance"
+    },
+    {
+     "tag": "ui-search-bar",
+     "id": "finder",
+     "goal": "'Property finder' with the fields Location / Property type / Price range and the button 'Search properties'"
     },
     {
      "tag": "ui-cta",
@@ -92,5 +92,8 @@
     }
    ]
   }
- ]
+ ],
+ "hero_concept": "H08",
+ "navigation_type": "centered-logo",
+ "design_style": "Luxury Editorial"
 }

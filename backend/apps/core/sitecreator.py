@@ -385,10 +385,10 @@ HERO_OPTIONS = {"auto": "Laat de ontwerper kiezen", "photo": "Grote foto over de
 # that fits the kind of website and the feeling of the style, with some chance, so the same request does not give the same design twice. hero = the components of the set that fit (the first ones are preferred).
 DIRECTIONS = {
     "photo": {"heroes": ["ui-hero-image", "ui-hero-image-center", "ui-hero-card", "ui-hero-slider"], "text": "PHOTO-LED: the opening is a big photo over the full width with the text on it (ui-hero-image or ui-hero-image-center; ui-hero-card for a calmer look; ui-hero-slider when there are 2 to 3 messages or campaigns to show one after the other, each slide with its own photo, heading and buttons). Use big photos further down too (split sections with large pictures, a media object), alternate full-width bands and tinted bands, and keep the text short and strong."},
-    "editorial": {"heroes": ["ui-hero-type", "ui-hero-card", "ui-hero-wide", "ui-hero-arch", "ui-hero-showcase"], "text": "EDITORIAL (newspaper or magazine): the opening is typographic (ui-hero-type) or a text card on a photo (ui-hero-card), a light card with the photo in an arch (ui-hero-arch) or a photo with tilted product cards over it (ui-hero-showcase). Work with a grid like a front page: bands with 2-1 and 3 columns, a big quote, headlines with eyebrows, few but large photos, lots of white space and strong typography."},
-    "visual": {"heroes": ["ui-hero-collage", "ui-hero-wide", "ui-hero-image"], "text": "IMAGE-RICH: the opening shows several pictures (ui-hero-collage) or one wide panorama (ui-hero-wide). Show the work in galleries or media objects, use pictures in the bands and let the pictures tell more than the text."},
+    "editorial": {"heroes": ["ui-hero-type", "ui-hero-card", "ui-hero-wide", "ui-hero-arch", "ui-hero-showcase", "ui-hero-magazine", "ui-hero-offset", "ui-hero-vertical"], "text": "EDITORIAL (newspaper or magazine): the opening is typographic (ui-hero-type) or a text card on a photo (ui-hero-card), a light card with the photo in an arch (ui-hero-arch) or a photo with tilted product cards over it (ui-hero-showcase). Work with a grid like a front page: bands with 2-1 and 3 columns, a big quote, headlines with eyebrows, few but large photos, lots of white space and strong typography."},
+    "visual": {"heroes": ["ui-hero-collage", "ui-hero-wide", "ui-hero-image", "ui-hero-bento", "ui-hero-layered", "ui-hero-organic"], "text": "IMAGE-RICH: the opening shows several pictures (ui-hero-collage) or one wide panorama (ui-hero-wide). Show the work in galleries or media objects, use pictures in the bands and let the pictures tell more than the text."},
     "classic": {"heroes": ["ui-hero-split", "ui-hero-split-reverse"], "text": "CLASSIC: the opening has text next to a picture (ui-hero-split, or ui-hero-split-reverse for a picture on the left). A calm, trustworthy page: full-width bands, services in cards, reviews, a clear call to action."},
-    "bold": {"heroes": ["ui-hero-dark", "ui-hero-image-center", "ui-hero-type"], "text": "BOLD: a dark, strong opening (ui-hero-dark, or ui-hero-image-center on a dark photo). Big headlines, high contrast, short sentences, dark bands in between, one clear accent colour."},
+    "bold": {"heroes": ["ui-hero-dark", "ui-hero-image-center", "ui-hero-type", "ui-hero-graphic"], "text": "BOLD: a dark, strong opening (ui-hero-dark, or ui-hero-image-center on a dark photo). Big headlines, high contrast, short sentences, dark bands in between, one clear accent colour."},
 }
 DIRECTION_BY_KIND = {"company": ["classic", "photo", "bold"], "shop": ["photo", "visual", "classic"], "community": ["photo", "bold", "visual"], "agenda": ["editorial", "photo", "classic"],
                      "blog": ["editorial", "photo", "visual"], "portfolio": ["visual", "editorial", "photo"], "club": ["photo", "bold", "visual"]}
@@ -886,7 +886,7 @@ def read_zip(job, upload, user):
 
 # ── documents with the goals of the website (pdf, word): Claude reads them and makes the settings of the step plan ──
 DOC_EXT = {"pdf", "docx", "txt", "md"}
-DOC_MAX = 10 * 2**20
+DOC_MAX = 40 * 2**20  # the largest file that the creator takes (a PDF of designs, a document): 40 MB
 DOC_TEXT = 40000  # characters that Claude reads
 DOC_SYSTEM = (
     "You read a document (a brief, a plan, a company profile, a list of objectives) about a website and make the settings for the website designer. "
@@ -952,7 +952,7 @@ def add_document(job, upload, user):
         raise ValueError("Er staan al 8 documenten bij dit ontwerp. Verwijder er eerst een.")
     data = upload.read(DOC_MAX + 1)
     if len(data) > DOC_MAX:
-        raise ValueError("Het document is te groot (maximaal 10 MB).")
+        raise ValueError("Het document is te groot (maximaal 40 MB).")
     if not data:
         raise ValueError("Het document is leeg.")
     name = os.path.basename(str(upload.name))[:120]
@@ -4056,7 +4056,7 @@ def add_upload(job, upload):
         raise ValueError(f"Er staan al {UPLOAD_MAX} bestanden bij dit bericht. Haal er eerst een weg.")
     data = upload.read(DOC_MAX + 1)
     if len(data) > DOC_MAX:
-        raise ValueError("Het bestand is te groot (maximaal 10 MB).")
+        raise ValueError("Het bestand is te groot (maximaal 40 MB).")
     if not data:
         raise ValueError("Het bestand is leeg.")
     try:

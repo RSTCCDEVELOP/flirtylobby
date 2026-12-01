@@ -60,14 +60,14 @@
    "description": "Restaurant website, 1440 px with a vertical sidebar: asymmetric: a large heading with the photograph on the right, accent button, next to the sidebar; finder, three cards, a closing band and the footer.",
    "sections": [
     {
-     "tag": "ui-hero-split",
+     "tag": "ui-hero-bento",
      "id": "hero",
-     "goal": "RESTAURANT / 'Good food. Good company.' / 'Shared plates, lively evenings and a place to meet in the city.' / button 'Request a table'; asymmetric: a large heading with the photograph on the right, accent button, next to the sidebar"
+     "goal": "RESTAURANT / 'Good food. Good company.' / 'Shared plates, lively evenings and a place to meet in the city.' / button 'Request a table'; a bento grid: a large text panel, two photographs and a promise panel"
     },
     {
-     "tag": "ui-booking",
-     "id": "finder",
-     "goal": "'Plan your visit' with the fields Location / Date / Guests / Time and the button 'Request a table'"
+     "tag": "ui-cta",
+     "id": "band",
+     "goal": "Band: 'Our locations' / 'Explore menus, opening hours and group dining.' / button 'Contact us'"
     },
     {
      "tag": "ui-cards",
@@ -75,9 +75,9 @@
      "goal": "'Explore our menu'; three repeatable cards with a photograph, title and an Explore link: Shared plates, Cocktails, Group dining"
     },
     {
-     "tag": "ui-cta",
-     "id": "band",
-     "goal": "Band: 'Our locations' / 'Explore menus, opening hours and group dining.' / button 'Contact us'"
+     "tag": "ui-booking",
+     "id": "finder",
+     "goal": "'Plan your visit' with the fields Location / Date / Guests / Time and the button 'Request a table'"
     },
     {
      "tag": "ui-footer",
@@ -86,5 +86,8 @@
     }
    ]
   }
- ]
+ ],
+ "hero_concept": "H03",
+ "navigation_type": "sidebar",
+ "design_style": "Bold Graphic"
 }

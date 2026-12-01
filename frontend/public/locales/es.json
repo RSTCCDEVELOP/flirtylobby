@@ -5779,7 +5779,6 @@
   "Doelstellingen uit een document": "Objetivos de un documento",
   "Heb je de doelstellingen van de website in een PDF- of Word-document? Plaats het hier: easy2edit leest het en vult de instellingen van de stappen voor je in. Jij controleert ze daarna.": "¿Tiene los objetivos del sitio web en un documento PDF o Word? Colóquelo aquí: easy2edit lo lee y rellena por usted los ajustes de los pasos. Después usted los revisa.",
   "Sleep een PDF- of Word-document hierheen of klik om te kiezen": "Arrastre aquí un documento PDF o Word, o haga clic para elegirlo",
-  "PDF, Word (.docx) of tekst · maximaal 10 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF, Word (.docx) o texto · máximo 10 MB. El documento se guarda con este diseño para que pueda revisarlo más adelante.",
   "Kies een PDF-, Word- (.docx) of tekstbestand.": "Elija un archivo PDF, Word (.docx) o de texto.",
   "Dit document verwijderen? De instellingen die easy2edit eruit heeft gehaald blijven staan.": "¿Eliminar este documento? Los ajustes que easy2edit extrajo de él se mantienen.",
   "Document verwijderen": "Eliminar documento",
@@ -6590,7 +6589,6 @@
   "Het bestand van deze backup bestaat niet meer.": "El archivo de esta copia de seguridad ya no existe.",
   "Het controle-wachtwoord (dat van jezelf) klopt niet.": "La contraseña de comprobación (la suya propia) no es correcta.",
   "Het document is leeg.": "El documento está vacío.",
-  "Het document is te groot (maximaal 10 MB).": "El documento es demasiado grande (máximo 10 MB).",
   "Het themapakket van de template ontbreekt.": "Falta el paquete de temas de la plantilla.",
   "Het voorbeeld is te groot.": "El ejemplo es demasiado grande.",
   "Het voorbeeld van iStock kon niet worden gehaald. Probeer het nog eens.": "No se pudo obtener el ejemplo de iStock. Inténtelo de nuevo.",
@@ -10141,5 +10139,7 @@
   "Navigatie-concepten": "Conceptos de navegación",
   "Ontwerpstijlen": "Estilos de diseño",
   "Parameters van de master prompt": "Parámetros del master prompt",
-  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "Lo que recomienda el master prompt y lo que realmente es en easy2edit (verificado, no asumido)."
+  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "Lo que recomienda el master prompt y lo que realmente es en easy2edit (verificado, no asumido).",
+  "PDF, Word (.docx) of tekst · maximaal 40 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF, Word (.docx) o texto · máximo 40 MB. El documento se guarda con este diseño para que pueda revisarlo más adelante.",
+  "Het document is te groot (maximaal 40 MB).": "El documento es demasiado grande (máximo 40 MB)."
 }

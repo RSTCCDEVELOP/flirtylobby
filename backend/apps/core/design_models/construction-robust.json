@@ -37,7 +37,7 @@
  },
  "theme": {
   "header_layout": "classic",
-  "header_style": "solid",
+  "header_style": "glass",
   "header_sticky": "yes",
   "header_width": "content",
   "menu_style": "text"
@@ -63,9 +63,9 @@
    "description": "Construction website, boxed 1100 px on a photographic page background: split hero on a cream container, photograph on the right; sits in the 1100 px column; value strip, services, projects, process and quote.",
    "sections": [
     {
-     "tag": "ui-hero-split",
+     "tag": "ui-hero-layered",
      "id": "hero",
-     "goal": "CONSTRUCTION / 'Strong foundations. Lasting results.' / 'Practical expertise and a personal approach to every build.' / button 'Request a quote'; split hero on a cream container, photograph on the right; sits in the 1100 px column"
+     "goal": "CONSTRUCTION / 'Strong foundations. Lasting results.' / 'Practical expertise and a personal approach to every build.' / button 'Request a quote'; layered photographs: a background photograph, a foreground photograph that falls over it and a small round one, with the text above"
     },
     {
      "tag": "ui-usp-bar",
@@ -99,5 +99,8 @@
     }
    ]
   }
- ]
+ ],
+ "hero_concept": "H14",
+ "navigation_type": "transparent",
+ "design_style": "Artisan and Heritage"
 }

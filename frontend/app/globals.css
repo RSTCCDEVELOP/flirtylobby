@@ -1754,6 +1754,7 @@ html[data-hstyle="solid"] .site-header { background: var(--card); --hblur: 0px; 
 html[data-hstyle="shadow"] .site-header { background: var(--card); --hblur: 0px; border-bottom: 0; box-shadow: var(--shadow); }
 html[data-hstyle="glass"] .site-header { background: color-mix(in srgb, var(--card) 70%, transparent); --hblur: 14px; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
 html[data-hstyle="plain"] .site-header { background: transparent; --hblur: 0px; border-bottom: 0; box-shadow: none; }
+html[data-hstyle="floating"] .site-header { background: var(--card); --hblur: 0px; border: 1px solid var(--line); border-radius: calc(var(--radius, 12px) + 8px); box-shadow: var(--shadow); width: min(calc(100% - 1.5rem), var(--content-w, 1100px)); margin: .6rem auto 0; }
 
 @media (min-width: 721px) {
   /* centered: the logo in the middle, the menu on the left and the icons (cart, bell, ...) on the right, all on ONE line; a menu that does not fit becomes the hamburger (SiteMenu) */

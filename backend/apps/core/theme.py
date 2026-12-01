@@ -162,6 +162,7 @@ HEADER_STYLES = [
     {"value": "shadow", "label": "Met schaduw", "css": ""},
     {"value": "glass", "label": "Glas (doorzichtig)", "css": ""},
     {"value": "plain", "label": "Zonder achtergrond", "css": ""},
+    {"value": "floating", "label": "Zwevend (afgerond, los van de rand)", "css": ""},
 ]
 MENU_STYLES = [
     {"value": "text", "label": "Tekst", "css": ""},

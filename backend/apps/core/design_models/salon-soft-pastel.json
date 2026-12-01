@@ -37,7 +37,7 @@
   "overlay": 0.55
  },
  "theme": {
-  "header_layout": "classic",
+  "header_layout": "minimal",
   "header_style": "solid",
   "header_sticky": "yes",
   "header_width": "content",
@@ -64,19 +64,19 @@
    "description": "Salon website, boxed 1100 px on a photographic page background: text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column; finder, three cards, a closing band and the footer.",
    "sections": [
     {
-     "tag": "ui-hero-split",
+     "tag": "ui-hero-organic",
      "id": "hero",
-     "goal": "SALON / 'Feel confident in your own glow.' / 'Hair, beauty and occasion styling designed around you.' / button 'Book a visit'; text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column"
-    },
-    {
-     "tag": "ui-booking",
-     "id": "finder",
-     "goal": "'Find your treatment' with the fields Service / Stylist / Preferred date and the button 'Request a visit'"
+     "goal": "SALON / 'Feel confident in your own glow.' / 'Hair, beauty and occasion styling designed around you.' / button 'Book a visit'; photographs in soft organic shapes on a tinted panel with warm text"
     },
     {
      "tag": "ui-cards",
      "id": "cards",
      "goal": "'Explore our services'; three repeatable cards with a photograph, title and an Explore link: Hair services, Beauty treatments, Bridal styling"
+    },
+    {
+     "tag": "ui-booking",
+     "id": "finder",
+     "goal": "'Find your treatment' with the fields Service / Stylist / Preferred date and the button 'Request a visit'"
     },
     {
      "tag": "ui-cta",
@@ -90,5 +90,8 @@
     }
    ]
   }
- ]
+ ],
+ "hero_concept": "H07",
+ "navigation_type": "minimal",
+ "design_style": "Soft Pastel"
 }

@@ -5739,7 +5739,6 @@
   "Doelstellingen uit een document": "Цілі з документа",
   "Heb je de doelstellingen van de website in een PDF- of Word-document? Plaats het hier: easy2edit leest het en vult de instellingen van de stappen voor je in. Jij controleert ze daarna.": "Маєте цілі вебсайту в документі PDF або Word? Додайте його сюди: easy2edit прочитає його та заповнить налаштування кроків за вас. Потім ви їх перевіряєте.",
   "Sleep een PDF- of Word-document hierheen of klik om te kiezen": "Перетягніть сюди документ PDF або Word чи клацніть, щоб вибрати",
-  "PDF, Word (.docx) of tekst · maximaal 10 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF, Word (.docx) або текст · максимум 10 MB. Документ зберігається разом із цим дизайном, щоб ви могли пізніше його перевірити.",
   "Kies een PDF-, Word- (.docx) of tekstbestand.": "Виберіть файл PDF, Word (.docx) або текстовий файл.",
   "Dit document verwijderen? De instellingen die easy2edit eruit heeft gehaald blijven staan.": "Видалити цей документ? Налаштування, які easy2edit з нього отримав, залишаються.",
   "Document verwijderen": "Видалити документ",
@@ -6590,7 +6589,6 @@
   "Het bestand van deze backup bestaat niet meer.": "Файлу цієї резервної копії більше не існує.",
   "Het controle-wachtwoord (dat van jezelf) klopt niet.": "Пароль для перевірки (ваш власний) неправильний.",
   "Het document is leeg.": "Документ порожній.",
-  "Het document is te groot (maximaal 10 MB).": "Документ завеликий (максимум 10 MB).",
   "Het themapakket van de template ontbreekt.": "Пакет тем шаблону відсутній.",
   "Het voorbeeld is te groot.": "Приклад завеликий.",
   "Het voorbeeld van iStock kon niet worden gehaald. Probeer het nog eens.": "Приклад з iStock не вдалося отримати. Спробуйте ще раз.",
@@ -10141,5 +10139,7 @@
   "Navigatie-concepten": "Концепції навігації",
   "Ontwerpstijlen": "Стилі дизайну",
   "Parameters van de master prompt": "Параметри мастер-промпту",
-  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "Що рекомендує мастер-промпт і яким воно насправді є в easy2edit (перевірено, а не припущено)."
+  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "Що рекомендує мастер-промпт і яким воно насправді є в easy2edit (перевірено, а не припущено).",
+  "PDF, Word (.docx) of tekst · maximaal 40 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF, Word (.docx) або текст · максимум 40 MB. Документ зберігається разом із цим дизайном, щоб ви могли пізніше його перевірити.",
+  "Het document is te groot (maximaal 40 MB).": "Документ завеликий (максимум 40 MB)."
 }

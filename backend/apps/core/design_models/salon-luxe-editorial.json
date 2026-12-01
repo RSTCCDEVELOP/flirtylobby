@@ -61,14 +61,14 @@
    "description": "Salon website, 1440 px with a vertical sidebar: asymmetric: a large heading with the photograph on the right, accent button, next to the sidebar; finder, three cards, a closing band and the footer.",
    "sections": [
     {
-     "tag": "ui-hero-split",
+     "tag": "ui-hero-vertical",
      "id": "hero",
-     "goal": "SALON / 'Beauty with a signature finish.' / 'Discover refined styling, bespoke treatments and a curated salon experience.' / button 'Book a visit'; asymmetric: a large heading with the photograph on the right, accent button, next to the sidebar"
+     "goal": "SALON / 'Beauty with a signature finish.' / 'Discover refined styling, bespoke treatments and a curated salon experience.' / button 'Book a visit'; a tall photograph, a vertical label and a stacked text column"
     },
     {
-     "tag": "ui-booking",
-     "id": "finder",
-     "goal": "'Find your treatment' with the fields Service / Stylist / Preferred date and the button 'Request a visit'"
+     "tag": "ui-cta",
+     "id": "band",
+     "goal": "Band: 'Meet the studio' / 'Meet the stylists and see the studio.' / button 'Contact us'"
     },
     {
      "tag": "ui-cards",
@@ -76,9 +76,9 @@
      "goal": "'Explore our services'; three repeatable cards with a photograph, title and an Explore link: Signature styling, Colour & highlights, Beauty packages"
     },
     {
-     "tag": "ui-cta",
-     "id": "band",
-     "goal": "Band: 'Meet the studio' / 'Meet the stylists and see the studio.' / button 'Contact us'"
+     "tag": "ui-booking",
+     "id": "finder",
+     "goal": "'Find your treatment' with the fields Service / Stylist / Preferred date and the button 'Request a visit'"
     },
     {
      "tag": "ui-footer",
@@ -87,5 +87,8 @@
     }
    ]
   }
- ]
+ ],
+ "hero_concept": "H11",
+ "navigation_type": "sidebar",
+ "design_style": "Luxury Editorial"
 }

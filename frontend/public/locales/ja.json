@@ -5739,7 +5739,6 @@
   "Doelstellingen uit een document": "ドキュメントからの目標",
   "Heb je de doelstellingen van de website in een PDF- of Word-document? Plaats het hier: easy2edit leest het en vult de instellingen van de stappen voor je in. Jij controleert ze daarna.": "ウェブサイトの目標がPDFまたはWordドキュメントにありますか？ここに置いてください。easy2editが読み取り、各ステップの設定を自動入力します。その後、内容を確認してください。",
   "Sleep een PDF- of Word-document hierheen of klik om te kiezen": "PDFまたはWordドキュメントをここにドラッグするか、クリックして選択",
-  "PDF, Word (.docx) of tekst · maximaal 10 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF、Word（.docx）、またはテキスト · 最大10 MB。ドキュメントはこのデザインに保存されるため、後から確認できます。",
   "Kies een PDF-, Word- (.docx) of tekstbestand.": "PDF、Word（.docx）、またはテキストファイルを選択してください。",
   "Dit document verwijderen? De instellingen die easy2edit eruit heeft gehaald blijven staan.": "このドキュメントを削除しますか？easy2editがそこから取得した設定は残ります。",
   "Document verwijderen": "ドキュメントを削除",
@@ -6590,7 +6589,6 @@
   "Het bestand van deze backup bestaat niet meer.": "このバックアップのファイルは既に存在しません。",
   "Het controle-wachtwoord (dat van jezelf) klopt niet.": "確認用パスワード（ご自身のもの）が正しくありません。",
   "Het document is leeg.": "ドキュメントが空です。",
-  "Het document is te groot (maximaal 10 MB).": "ドキュメントが大きすぎます（最大10 MB）。",
   "Het themapakket van de template ontbreekt.": "テンプレートのテーマパッケージがありません。",
   "Het voorbeeld is te groot.": "サンプルが大きすぎます。",
   "Het voorbeeld van iStock kon niet worden gehaald. Probeer het nog eens.": "iStockのサンプルを取得できませんでした。もう一度お試しください。",
@@ -10141,5 +10139,7 @@
   "Navigatie-concepten": "ナビゲーションコンセプト",
   "Ontwerpstijlen": "デザインスタイル",
   "Parameters van de master prompt": "マスタープロンプトのパラメータ",
-  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "マスタープロンプトが推奨する内容と、easy2edit における実際の内容（確認済みであり、推測ではない）。"
+  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "マスタープロンプトが推奨する内容と、easy2edit における実際の内容（確認済みであり、推測ではない）。",
+  "PDF, Word (.docx) of tekst · maximaal 40 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF、Word（.docx）、またはテキスト · 最大40 MB。ドキュメントはこのデザインに保存されるため、後から確認できます。",
+  "Het document is te groot (maximaal 40 MB).": "ドキュメントが大きすぎます（最大40 MB）。"
 }

@@ -61,14 +61,14 @@
    "description": "Dental website, 1440 px with a vertical sidebar: asymmetric: a large heading with the photograph on the right, accent button, next to the sidebar; finder, three cards, a closing band and the footer.",
    "sections": [
     {
-     "tag": "ui-hero-split",
+     "tag": "ui-hero-graphic",
      "id": "hero",
-     "goal": "DENTAL / 'A modern approach to dental care.' / 'Learn about treatment options, digital planning and your first appointment.' / button 'Request appointment'; asymmetric: a large heading with the photograph on the right, accent button, next to the sidebar"
+     "goal": "DENTAL / 'A modern approach to dental care.' / 'Learn about treatment options, digital planning and your first appointment.' / button 'Request appointment'; no photograph: large shapes and colour as the image with a very large headline"
     },
     {
-     "tag": "ui-booking",
-     "id": "finder",
-     "goal": "'Your first visit' with the fields New patient / Preferred location / Date and the button 'Request appointment'"
+     "tag": "ui-cta",
+     "id": "band",
+     "goal": "Band: 'Patient information' / 'Everything to know before your appointment.' / button 'Contact us'"
     },
     {
      "tag": "ui-cards",
@@ -76,9 +76,9 @@
      "goal": "'Explore our services'; three repeatable cards with a photograph, title and an Explore link: Digital scans, Treatment planning, Consultations"
     },
     {
-     "tag": "ui-cta",
-     "id": "band",
-     "goal": "Band: 'Patient information' / 'Everything to know before your appointment.' / button 'Contact us'"
+     "tag": "ui-booking",
+     "id": "finder",
+     "goal": "'Your first visit' with the fields New patient / Preferred location / Date and the button 'Request appointment'"
     },
     {
      "tag": "ui-footer",
@@ -87,5 +87,8 @@
     }
    ]
   }
- ]
+ ],
+ "hero_concept": "H15",
+ "navigation_type": "sidebar",
+ "design_style": "Futuristic"
 }

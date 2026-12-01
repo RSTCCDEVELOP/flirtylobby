@@ -82,7 +82,7 @@
    "description": "Timeless design, natural materials and a warm atmosphere for every interior.",
    "sections": [
     {
-     "tag": "ui-hero-image",
+     "tag": "ui-hero-vertical",
      "id": "hero",
      "goal": "Large photo hero: 'Trendy wonen, natuurlijk thuis.' / lead / olive button 'Shop de collectie' and outline button 'Laat je inspireren'"
     },

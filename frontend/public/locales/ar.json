@@ -5779,7 +5779,6 @@
   "Doelstellingen uit een document": "أهداف من مستند",
   "Heb je de doelstellingen van de website in een PDF- of Word-document? Plaats het hier: easy2edit leest het en vult de instellingen van de stappen voor je in. Jij controleert ze daarna.": "هل لديك أهداف الموقع في مستند PDF أو Word؟ ضعه هنا: يقرأه easy2edit ويملأ لك إعدادات الخطوات. وبعدها تراجعها أنت.",
   "Sleep een PDF- of Word-document hierheen of klik om te kiezen": "اسحب مستند PDF أو Word إلى هنا أو انقر للاختيار",
-  "PDF, Word (.docx) of tekst · maximaal 10 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF أو Word (.docx) أو نص · بحد أقصى 10 ميغابايت. يُحفظ المستند مع هذا التصميم لتتمكن من مراجعته لاحقًا.",
   "Kies een PDF-, Word- (.docx) of tekstbestand.": "اختر ملف PDF أو Word (.docx) أو نص.",
   "Dit document verwijderen? De instellingen die easy2edit eruit heeft gehaald blijven staan.": "هل تريد حذف هذا المستند؟ ستبقى الإعدادات التي استخرجها easy2edit منه.",
   "Document verwijderen": "حذف المستند",
@@ -6590,7 +6589,6 @@
   "Het bestand van deze backup bestaat niet meer.": "ملف هذه النسخة الاحتياطية لم يعد موجودًا.",
   "Het controle-wachtwoord (dat van jezelf) klopt niet.": "كلمة مرور التحقق (كلمة مرورك أنت) غير صحيحة.",
   "Het document is leeg.": "المستند فارغ.",
-  "Het document is te groot (maximaal 10 MB).": "المستند كبير جدًا (الحد الأقصى 10 ميغابايت).",
   "Het themapakket van de template ontbreekt.": "حزمة مظهر القالب مفقودة.",
   "Het voorbeeld is te groot.": "المثال كبير جدًا.",
   "Het voorbeeld van iStock kon niet worden gehaald. Probeer het nog eens.": "تعذّر جلب المثال من iStock. حاول مرة أخرى.",
@@ -10141,5 +10139,7 @@
   "Navigatie-concepten": "مفاهيم التنقل",
   "Ontwerpstijlen": "أنماط التصميم",
   "Parameters van de master prompt": "معلمات الـ master prompt",
-  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "ما يوصي به الـ master prompt، وما هو عليه فعليًا في easy2edit (تم التحقق منه، وليس افتراضًا)."
+  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "ما يوصي به الـ master prompt، وما هو عليه فعليًا في easy2edit (تم التحقق منه، وليس افتراضًا).",
+  "PDF, Word (.docx) of tekst · maximaal 40 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF أو Word (.docx) أو نص · بحد أقصى 10 ميغابايت. يُحفظ المستند مع هذا التصميم لتتمكن من مراجعته لاحقًا.",
+  "Het document is te groot (maximaal 40 MB).": "المستند كبير جدًا (الحد الأقصى 10 ميغابايت)."
 }

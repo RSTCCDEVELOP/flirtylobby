@@ -5739,7 +5739,6 @@
   "Doelstellingen uit een document": "Bir belgeden hedefler",
   "Heb je de doelstellingen van de website in een PDF- of Word-document? Plaats het hier: easy2edit leest het en vult de instellingen van de stappen voor je in. Jij controleert ze daarna.": "Web sitesinin hedeflerini bir PDF veya Word belgesinde mi tuttunuz? Buraya yerleştirin: easy2edit bunu okur ve adımların ayarlarını sizin için doldurur. Sonrasında siz kontrol edersiniz.",
   "Sleep een PDF- of Word-document hierheen of klik om te kiezen": "Bir PDF veya Word belgesini buraya sürükleyin ya da seçmek için tıklayın",
-  "PDF, Word (.docx) of tekst · maximaal 10 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF, Word (.docx) veya metin · en fazla 10 MB. Belge, sonradan kontrol edebilmeniz için bu tasarımla birlikte saklanır.",
   "Kies een PDF-, Word- (.docx) of tekstbestand.": "Bir PDF, Word (.docx) veya metin dosyası seçin.",
   "Dit document verwijderen? De instellingen die easy2edit eruit heeft gehaald blijven staan.": "Bu belge silinsin mi? easy2edit'in belgeden çıkardığı ayarlar kalır.",
   "Document verwijderen": "Belgeyi sil",
@@ -6590,7 +6589,6 @@
   "Het bestand van deze backup bestaat niet meer.": "Bu yedeğin dosyası artık mevcut değil.",
   "Het controle-wachtwoord (dat van jezelf) klopt niet.": "Kontrol parolası (kendi parolanız) doğru değil.",
   "Het document is leeg.": "Belge boş.",
-  "Het document is te groot (maximaal 10 MB).": "Belge çok büyük (en fazla 10 MB).",
   "Het themapakket van de template ontbreekt.": "Şablonun tema paketi eksik.",
   "Het voorbeeld is te groot.": "Örnek çok büyük.",
   "Het voorbeeld van iStock kon niet worden gehaald. Probeer het nog eens.": "iStock örneği alınamadı. Yeniden deneyin.",
@@ -10141,5 +10139,7 @@
   "Navigatie-concepten": "Navigasyon konseptleri",
   "Ontwerpstijlen": "Tasarım stilleri",
   "Parameters van de master prompt": "Ana prompt'un parametreleri",
-  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "Ana prompt'un önerdiği ve easy2edit'te gerçekte ne olduğu (kontrol edilmiş, varsayılmamış)."
+  "Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).": "Ana prompt'un önerdiği ve easy2edit'te gerçekte ne olduğu (kontrol edilmiş, varsayılmamış).",
+  "PDF, Word (.docx) of tekst · maximaal 40 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.": "PDF, Word (.docx) veya metin · en fazla 40 MB. Belge, sonradan kontrol edebilmeniz için bu tasarımla birlikte saklanır.",
+  "Het document is te groot (maximaal 40 MB).": "Belge çok büyük (en fazla 40 MB)."
 }

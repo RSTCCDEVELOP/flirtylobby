@@ -521,32 +521,32 @@ def overview():
 # ── the MASTER PROMPT of the designer (design_models/master_prompt.md) and what it asks, checked against what easy2edit really has ──
 HERO_CONCEPTS = {  # id: (name, the hero components of the set that make it, how well easy2edit can make it)
     "H01": ("Cinematic Hero", ("ui-hero-image", "ui-hero-image-center", "ui-hero-video", "ui-hero-slider"), "full"),
-    "H02": ("Asymmetrical Split", ("ui-split-diagonal", "ui-hero-split-reverse"), "partial"),
-    "H03": ("Bento Grid", ("ui-hero-promos", "ui-media-tiles"), "partial"),
+    "H02": ("Asymmetrical Split", ("ui-hero-offset", "ui-split-diagonal", "ui-hero-split-reverse"), "full"),
+    "H03": ("Bento Grid", ("ui-hero-bento", "ui-hero-promos", "ui-media-tiles"), "full"),
     "H04": ("Typography First", ("ui-hero-type", "ui-hero-bold"), "full"),
     "H05": ("Editorial Collage", ("ui-hero-collage",), "full"),
     "H06": ("Product First", ("ui-featured-products", "ui-product-cards", "ui-category-tiles"), "full"),
-    "H07": ("Organic Composition", ("ui-hero-arch",), "partial"),
+    "H07": ("Organic Composition", ("ui-hero-organic", "ui-hero-arch"), "full"),
     "H08": ("Framed Editorial", ("ui-hero-card", "ui-hero-card-center", "ui-hero-wide"), "full"),
     "H09": ("Interactive Hero", ("ui-search-bar", "ui-booking", "ui-filter-bar"), "full"),
-    "H10": ("Magazine Hero", ("ui-hero-chapter", "ui-hero-looks"), "partial"),
-    "H11": ("Vertical Composition", ("ui-hero-showcase",), "partial"),
-    "H12": ("Multi-Panel Storytelling", ("ui-hero-promos", "ui-hero-profiles", "ui-category-panels"), "partial"),
+    "H10": ("Magazine Hero", ("ui-hero-magazine", "ui-hero-chapter", "ui-hero-looks"), "full"),
+    "H11": ("Vertical Composition", ("ui-hero-vertical", "ui-hero-showcase"), "full"),
+    "H12": ("Multi-Panel Storytelling", ("ui-hero-promos", "ui-hero-profiles", "ui-category-panels"), "full"),
     "H13": ("Minimal Statement", ("ui-hero-center", "ui-hero-type"), "full"),
-    "H14": ("Layered Immersive Hero", ("ui-hero-showcase",), "partial"),
-    "H15": ("Graphic Hero", (), "gap"),
+    "H14": ("Layered Immersive Hero", ("ui-hero-layered", "ui-hero-showcase"), "full"),
+    "H15": ("Graphic Hero", ("ui-hero-graphic",), "full"),
 }
 CONVENTIONAL_SPLIT = ("ui-hero-split", "ui-hero-split-dark")  # a headline on the left and a rectangular picture on the right: at most one of three designs
 NAV_CONCEPTS = {  # id: (name, the theme values that make it, how well)
     "horizontal": ("Traditional horizontal navigation", {"header_layout": "classic"}, "full"),
     "centered-logo": ("Centered logo with navigation on both sides", {"header_layout": "centered"}, "full"),
     "transparent": ("Transparent navigation over photography", {"header_style": "glass"}, "full"),
-    "floating": ("Floating navigation container", {"header_style": "shadow", "header_sticky": "yes"}, "partial"),
+    "floating": ("Floating navigation container", {"header_style": "floating"}, "full"),
     "two-level": ("Two-level navigation", {"topbar": "show"}, "partial"),
     "sidebar": ("Vertical sidebar", {"header_side": "left"}, "full"),
     "collapsible-sidebar": ("Collapsible sidebar", {"header_side": "left", "header_side_unit": "pct"}, "partial"),
     "minimal": ("Minimal navigation with expandable menu", {"header_layout": "minimal"}, "full"),
-    "mega-menu": ("Category-based mega menu", {}, "gap"),
+    "mega-menu": ("Category-based mega menu", {}, "full"),  # a setting of a menu item: Admin -> Pagina's -> Menu, submenu "mega" (a panel with columns)
     "utility": ("Utility navigation combined with primary navigation", {"topbar": "show", "topbar_tools": "yes"}, "full"),
     "editorial": ("Editorial navigation", {"header_layout": "editorial"}, "full"),
     "application": ("Application-style navigation", {"header_layout": "shop"}, "partial"),
@@ -558,8 +558,8 @@ GENERATION_PARAMETERS = [  # the parameters that the master prompt advises, and 
     ("layout_type", "full | boxed | custom", "model.layout_type", "full"),
     ("container_max_width", "0 | 960 | 1100 | 1280 | 1440", "model.max_width (theme content_w)", "full"),
     ("design_style", "one of DESIGN_STYLES or a combination", "model.design_style (free text, a prompt and a tag; no theme setting)", "partial"),
-    ("hero_type", "H01 - H15", "model.hero_concept; made with the hero components of HERO_CONCEPTS (H15 has no component)", "partial"),
-    ("navigation_type", "one of NAV_CONCEPTS", "model.navigation_type; theme header_layout, header_style, header_side, topbar (a mega menu does not exist)", "partial"),
+    ("hero_type", "H01 - H15", "model.hero_concept; made with the hero components of HERO_CONCEPTS (all 15 have a component)", "partial"),
+    ("navigation_type", "one of NAV_CONCEPTS", "model.navigation_type; theme header_layout, header_style, header_side, topbar (a mega menu is a setting of a menu item)", "partial"),
     ("page_background_type", "color | gradient | image", "theme page_bg_* (Instellingen -> Global, tab Pagina)", "full"),
     ("container_background_type", "color | gradient | image", "theme box_* (Instellingen -> Global, tab Container)", "full"),
     ("creative_diversity", "low | medium | high", "brief.creative_diversity (the planner prompt and the diversity check); no field in the theme", "partial"),
@@ -614,9 +614,10 @@ def nav_concept_of(model):
     th = (model or {}).get("theme") or {}
     if th.get("header_side") in ("left", "right"):
         return "sidebar"
-    for k, (_n, vals, st) in NAV_CONCEPTS.items():
-        if vals and st == "full" and all(th.get(a) == b for a, b in vals.items()):
-            return k
+    for want in ("full", "partial"):
+        for k, (_n, vals, st) in NAV_CONCEPTS.items():
+            if vals and st == want and all(th.get(a) == b for a, b in vals.items()):
+                return k
     return "horizontal" if (th.get("header_layout") or "classic") == "classic" else ""
 
 

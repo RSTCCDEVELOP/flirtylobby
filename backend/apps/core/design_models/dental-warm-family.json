@@ -37,7 +37,7 @@
   "overlay": 0.55
  },
  "theme": {
-  "header_layout": "classic",
+  "header_layout": "editorial",
   "header_style": "solid",
   "header_sticky": "yes",
   "header_width": "content",
@@ -64,19 +64,19 @@
    "description": "Dental website, boxed 1100 px on a photographic page background: text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column; finder, three cards, a closing band and the footer.",
    "sections": [
     {
-     "tag": "ui-hero-split",
+     "tag": "ui-hero-card",
      "id": "hero",
-     "goal": "DENTAL / 'Gentle care for every generation.' / 'A welcoming practice for children, adults and older patients.' / button 'Request appointment'; text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column"
-    },
-    {
-     "tag": "ui-booking",
-     "id": "finder",
-     "goal": "'Your first visit' with the fields New patient / Preferred location / Date and the button 'Request appointment'"
+     "goal": "DENTAL / 'Gentle care for every generation.' / 'A welcoming practice for children, adults and older patients.' / button 'Request appointment'; a photograph with a flat text card on it, like a magazine cover; calm and warm"
     },
     {
      "tag": "ui-cards",
      "id": "cards",
      "goal": "'Explore our services'; three repeatable cards with a photograph, title and an Explore link: Family dentistry, Preventive care, Patient information"
+    },
+    {
+     "tag": "ui-booking",
+     "id": "finder",
+     "goal": "'Your first visit' with the fields New patient / Preferred location / Date and the button 'Request appointment'"
     },
     {
      "tag": "ui-cta",
@@ -90,5 +90,8 @@
     }
    ]
   }
- ]
+ ],
+ "hero_concept": "H08",
+ "navigation_type": "editorial",
+ "design_style": "Contemporary Classic"
 }

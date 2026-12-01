@@ -60,9 +60,9 @@
    "description": "Construction website, 1440 px with a vertical sidebar: asymmetric hero next to a persistent dark sidebar, staggered portfolio and a contact panel; value strip, services, projects, process and quote.",
    "sections": [
     {
-     "tag": "ui-hero-split",
+     "tag": "ui-hero-magazine",
      "id": "hero",
-     "goal": "CONSTRUCTION / 'Thoughtfully built.' / 'Architecture, craftsmanship and construction in balance.' / button 'Start a conversation'; asymmetric hero next to a persistent dark sidebar, staggered portfolio and a contact panel"
+     "goal": "CONSTRUCTION / 'Thoughtfully built.' / 'Architecture, craftsmanship and construction in balance.' / button 'Start a conversation'; a magazine opening: a lead story with a large photograph, two side stories and a strip of headlines"
     },
     {
      "tag": "ui-usp-bar",
@@ -96,5 +96,8 @@
     }
    ]
   }
- ]
+ ],
+ "hero_concept": "H10",
+ "navigation_type": "sidebar",
+ "design_style": "Magazine Editorial"
 }

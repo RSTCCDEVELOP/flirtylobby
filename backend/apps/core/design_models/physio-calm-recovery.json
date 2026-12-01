@@ -37,7 +37,7 @@
   "overlay": 0.55
  },
  "theme": {
-  "header_layout": "classic",
+  "header_layout": "centered",
   "header_style": "solid",
   "header_sticky": "yes",
   "header_width": "content",
@@ -64,19 +64,19 @@
    "description": "Physiotherapy website, boxed 1100 px on a photographic page background: text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column; finder, three cards, a closing band and the footer.",
    "sections": [
     {
-     "tag": "ui-hero-split",
+     "tag": "ui-hero-collage",
      "id": "hero",
-     "goal": "PHYSIOTHERAPY / 'Find your way back to movement.' / 'Personalised support for everyday movement, at your pace.' / button 'Request appointment'; text on a light card on the left, photograph on the right, dark button; sits in the 1100 px column"
-    },
-    {
-     "tag": "ui-booking",
-     "id": "finder",
-     "goal": "'Your first visit' with the fields Treatment / Preferred location / Date and the button 'Request appointment'"
+     "goal": "PHYSIOTHERAPY / 'Find your way back to movement.' / 'Personalised support for everyday movement, at your pace.' / button 'Request appointment'; text next to a collage of overlapping photographs"
     },
     {
      "tag": "ui-cards",
      "id": "cards",
      "goal": "'Explore our treatments'; three repeatable cards with a photograph, title and an Explore link: Everyday movement, Mobility & flexibility, Rehabilitation"
+    },
+    {
+     "tag": "ui-booking",
+     "id": "finder",
+     "goal": "'Your first visit' with the fields Treatment / Preferred location / Date and the button 'Request appointment'"
     },
     {
      "tag": "ui-cta",
@@ -90,5 +90,8 @@
     }
    ]
   }
- ]
+ ],
+ "hero_concept": "H05",
+ "navigation_type": "centered-logo",
+ "design_style": "Organic Design"
 }

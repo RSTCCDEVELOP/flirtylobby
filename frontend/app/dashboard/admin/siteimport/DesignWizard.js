@@ -223,7 +223,7 @@ export default function Wizard({ job, onJob, onGenerate, onReload, onApply, onIm
               <p className="dw-hint">{tx("Heb je de doelstellingen van de website in een PDF- of Word-document? Plaats het hier: easy2edit leest het en vult de instellingen van de stappen voor je in. Jij controleert ze daarna.")}</p>
               <div className="dw-drop" role="button" tabIndex={0} onClick={() => docRef.current.click()} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && docRef.current.click()} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); addDocs(e.dataTransfer.files); }}>
                 <IconPaperclip /> <b>{tx("Sleep een PDF- of Word-document hierheen of klik om te kiezen")}</b>
-                <small style={{ display: "block", marginTop: ".3rem" }}>{tx("PDF, Word (.docx) of tekst · maximaal 10 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.")}</small>
+                <small style={{ display: "block", marginTop: ".3rem" }}>{tx("PDF, Word (.docx) of tekst · maximaal 40 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.")}</small>
                 <input ref={docRef} type="file" accept=".pdf,.docx,.txt,.md,application/pdf" multiple hidden onChange={(e) => { addDocs(e.target.files); e.target.value = ""; }} />
               </div>
               {up?.what === "doc" && <UploadBar pct={up.pct} label={tx("Document uploaden…")} />}

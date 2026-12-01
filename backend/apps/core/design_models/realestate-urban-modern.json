@@ -63,14 +63,14 @@
    "description": "Real Estate website, 1440 px with a vertical sidebar: asymmetric: a large heading with the photograph on the right, accent button, next to the sidebar; finder, three cards, a closing band and the footer.",
    "sections": [
     {
-     "tag": "ui-hero-split",
+     "tag": "ui-hero-offset",
      "id": "hero",
-     "goal": "REAL ESTATE / 'Find your place in the city.' / 'Explore neighbourhoods, compare homes and make your next move.' / button 'Request a valuation'; asymmetric: a large heading with the photograph on the right, accent button, next to the sidebar"
+     "goal": "REAL ESTATE / 'Find your place in the city.' / 'Explore neighbourhoods, compare homes and make your next move.' / button 'Request a valuation'; a wide photograph with an offset text card that overlaps it, unequal columns"
     },
     {
-     "tag": "ui-search-bar",
-     "id": "finder",
-     "goal": "'Property finder' with the fields Location / Property type / Price range and the button 'Search properties'"
+     "tag": "ui-cta",
+     "id": "band",
+     "goal": "Band: 'Buying & selling' / 'Explore listings and request a valuation.' / button 'Contact us'"
     },
     {
      "tag": "ui-cards",
@@ -78,9 +78,9 @@
      "goal": "'Explore our properties'; three repeatable cards with a photograph, title and an Explore link: City apartments, Family homes, New developments"
     },
     {
-     "tag": "ui-cta",
-     "id": "band",
-     "goal": "Band: 'Buying & selling' / 'Explore listings and request a valuation.' / button 'Contact us'"
+     "tag": "ui-search-bar",
+     "id": "finder",
+     "goal": "'Property finder' with the fields Location / Property type / Price range and the button 'Search properties'"
     },
     {
      "tag": "ui-footer",
@@ -89,5 +89,8 @@
     }
    ]
   }
- ]
+ ],
+ "hero_concept": "H02",
+ "navigation_type": "sidebar",
+ "design_style": "Architectural Minimalism"
 }
