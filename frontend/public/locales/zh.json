@@ -9930,5 +9930,10 @@
   "Mee met de header": "随页眉移动",
   "Positie van de topbalk": "顶栏位置",
   "Tegen de bovenkant geplakt (standaard)": "紧贴顶部(默认)",
-  "Topbalk: positie": "顶栏:位置"
+  "Topbalk: positie": "顶栏:位置",
+  "Een lijn boven en/of onder de topbalk. Dikte 0 = geen lijn.": "顶栏上方和/或下方的一条线。粗细为 0 = 无线条。",
+  "Kleur van de lijnen": "线条颜色",
+  "Topbalk: kleur van de lijnen (leeg = tekstkleur, doorzichtig)": "顶栏：线条颜色（留空 = 文字颜色，透明）",
+  "Topbalk: lijn boven (dikte)": "顶栏：上方线条（粗细）",
+  "Topbalk: lijn onder (dikte)": "顶栏：下方线条（粗细）"
 }

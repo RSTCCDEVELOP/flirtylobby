@@ -9930,5 +9930,10 @@
   "Mee met de header": "Razem z nagłówkiem",
   "Positie van de topbalk": "Pozycja paska górnego",
   "Tegen de bovenkant geplakt (standaard)": "Przyklejony do góry (domyślnie)",
-  "Topbalk: positie": "Pasek górny: pozycja"
+  "Topbalk: positie": "Pasek górny: pozycja",
+  "Een lijn boven en/of onder de topbalk. Dikte 0 = geen lijn.": "Linia nad i/lub pod górnym paskiem. Grubość 0 = brak linii.",
+  "Kleur van de lijnen": "Kolor linii",
+  "Topbalk: kleur van de lijnen (leeg = tekstkleur, doorzichtig)": "Górny pasek: kolor linii (puste = kolor tekstu, przezroczysty)",
+  "Topbalk: lijn boven (dikte)": "Górny pasek: linia u góry (grubość)",
+  "Topbalk: lijn onder (dikte)": "Górny pasek: linia na dole (grubość)"
 }

@@ -9930,5 +9930,10 @@
   "Mee met de header": "Разом із шапкою",
   "Positie van de topbalk": "Позиція верхньої панелі",
   "Tegen de bovenkant geplakt (standaard)": "Прикріплена до верху (за замовчуванням)",
-  "Topbalk: positie": "Верхня панель: позиція"
+  "Topbalk: positie": "Верхня панель: позиція",
+  "Een lijn boven en/of onder de topbalk. Dikte 0 = geen lijn.": "Лінія над і/або під верхньою панеллю. Товщина 0 = без лінії.",
+  "Kleur van de lijnen": "Колір ліній",
+  "Topbalk: kleur van de lijnen (leeg = tekstkleur, doorzichtig)": "Верхня панель: колір ліній (порожньо = колір тексту, прозорий)",
+  "Topbalk: lijn boven (dikte)": "Верхня панель: лінія зверху (товщина)",
+  "Topbalk: lijn onder (dikte)": "Верхня панель: лінія знизу (товщина)"
 }

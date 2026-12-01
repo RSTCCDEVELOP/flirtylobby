@@ -9930,5 +9930,10 @@
   "Mee met de header": "Двигается вместе с шапкой",
   "Positie van de topbalk": "Положение верхней панели",
   "Tegen de bovenkant geplakt (standaard)": "Прикреплена к верхнему краю (по умолчанию)",
-  "Topbalk: positie": "Верхняя панель: положение"
+  "Topbalk: positie": "Верхняя панель: положение",
+  "Een lijn boven en/of onder de topbalk. Dikte 0 = geen lijn.": "Линия над и/или под верхней панелью. Толщина 0 = без линии.",
+  "Kleur van de lijnen": "Цвет линий",
+  "Topbalk: kleur van de lijnen (leeg = tekstkleur, doorzichtig)": "Верхняя панель: цвет линий (пусто = цвет текста, прозрачный)",
+  "Topbalk: lijn boven (dikte)": "Верхняя панель: линия сверху (толщина)",
+  "Topbalk: lijn onder (dikte)": "Верхняя панель: линия снизу (толщина)"
 }
