@@ -23,7 +23,7 @@ customer's input, and so that a design that was handed over (for example a PDF) 
   RULE: the header (ui-navbar) and the footer (ui-footer) are added by the system, ONCE each, on every page: ONE header at the top, ONE footer at the bottom. Never put "ui-navbar" or "ui-footer" in
   the sections of a page (that gives a second footer); say how they look with the theme (header_*, footer_*) and the menu.
 
-  RULE: the main content block is ONE colour: every band has "bg": "none" (the default). A tinted band ("bg": "soft") only when the customer asks for coloured bands; the colour comes from the components.
+  RULE: the main content block is ONE colour by default: a free design has bands with "bg": "none". A tinted band ("bg": "soft") only where the design that is described SHOWS one (for example a tinted finder panel) or the customer asks for it; the colour otherwise comes from the components.
 
   SECTION = {"tag": "ui-...", "id": "x", "goal": "what it says", "title": "", "eyebrow": "", "intro": "", "options": {...}}      one component of the component set
           | {"sysobject": "slug", "id": "x", "options": {...}}                                                                a live part (shop, media, widget)
@@ -118,8 +118,6 @@ def check(model, set_key=None):
                 m = s["missing"]
                 needs.append(_need("component", here, str(m.get("naam") or m.get("voorgesteld_type") or "?"), str(m.get("doel") or "")))
             elif s.get("layout") == "band":
-                if s.get("bg") == "soft":
-                    notes.append(f"{here}: a tinted band: the content is ONE colour by default, use it only when the customer asks for coloured bands")
                 if depth >= 1:
                     needs.append(_need("columns", here, "a band inside a column", "a column of a band holds ONE component; several parts stacked in one column (a card with a hero, a bar and a carousel) need a container component"))
                 if s.get("cols") not in COLS:

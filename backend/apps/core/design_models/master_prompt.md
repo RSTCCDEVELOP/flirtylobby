@@ -63,7 +63,8 @@ Each concept must be recognizable as a completely different design, even when di
 - Individual sections may contain centered content containers.
 - Use creative full-width compositions, not necessarily a traditional banner.
 - Support independent section backgrounds.
-- DEFAULT CONTENT COLOUR: the main body content block is ONE single background colour (level 2, the content colour) for all sections: no alternating or tinted stripes between sections. Colour comes from the components (cards, a call to action, a hero, the footer) and from the page background around the content. Different section colours only when the customer asks for them.
+- DEFAULT CONTENT COLOUR: the main body content block is ONE single background colour (level 2, the content colour) for all sections: no alternating or tinted stripes between sections. Colour comes from the components (cards, a call to action, a hero, the footer) and from the page background around the content. Different section colours only when the customer asks for them, or when the design that is being followed (pictures, PDF, model) shows them: then copy those bands exactly.
+- FOLLOW A GIVEN DESIGN EXACTLY: sections, order, headings, field labels, link texts and colours of the design. Add nothing it does not show (no extra slider or photo strip, no extra band, no star ratings, badges or flags on cards) and leave nothing out.
 
 ### Design B – Boxed Layout
 

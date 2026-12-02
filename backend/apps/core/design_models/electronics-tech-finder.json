@@ -65,19 +65,28 @@
    "description": "Electronics shop, full width: the product finder is the opening (category, budget, use case), a row of popular products and a comparison strip.",
    "sections": [
     {
-     "tag": "ui-search-bar",
+     "layout": "band",
      "id": "finder",
-     "goal": "SMARTER SHOPPING / 'Find your perfect tech.' / 'Choose a category, budget and intended use to discover relevant devices.' / fields Category | Budget | Use case and the button 'Find products'"
+     "bg": "soft",
+     "cols": "1",
+     "cells": [
+      {
+       "tag": "ui-search-bar",
+       "id": "finder",
+       "goal": "Tinted full-width band (light blue) with the label SMARTER SHOPPING, the heading 'Find your perfect tech.', the text 'Choose a category, budget and intended use to discover relevant devices.', three fields WITH VISIBLE LABELS above them (Category: All electronics | Budget: Any price | Use case: Work & everyday), the button 'Find products' and under it 'Compare specifications before you decide.' (no extra link pills)"
+      }
+     ]
     },
     {
      "tag": "ui-product-cards",
      "id": "cards",
-     "goal": "'Popular right now'; repeatable cards with a photograph, title and an Explore link: Studio Wireless, Everyday Laptop, Mobile Essentials, Gaming Desktop Kit"
+     "goal": "Four cards with a square product photograph, the name, the price and the link 'View details': Studio Wireless €149, Everyday Laptop €799, Mobile Essentials €429, Gaming Desktop Kit €119. No star ratings, no badges, no flags",
+     "title": "Popular right now"
     },
     {
      "tag": "ui-cta",
      "id": "compare",
-     "goal": "Compare with confidence: buying guides, product comparison, delivery and returns"
+     "goal": "Dark navy strip: heading 'Compare with confidence', one line 'Buying guides • Product comparison • Delivery & returns • Contact'. One strip only (no second band)"
     }
    ]
   }
