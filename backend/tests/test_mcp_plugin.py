@@ -110,6 +110,7 @@ def test_expiry_ip_limit_scope_and_fail_brake(mcp, admin):
     assert rpc(s, "ping").status_code == 401
     c = make(admin, allowed_ips=["10.9.9.9"])
     assert rpc(c["secret"], "ping").status_code == 403
+    assert rpc(make(admin, allowed_ips=["localhost"])["secret"], "ping").status_code == 200  # a name on the list is looked up
     d = make(admin)
     from django.db import connection
 
@@ -127,7 +128,8 @@ def test_resolve_gives_addresses_and_only_real_ip_addresses_are_saved(mcp, admin
     assert "203.0.113.5" in r["ips"] and r["failed"] == []
     assert admin.post(RUN + "admin/resolve", {"hosts": []}, format="json").json()["ips"]  # empty: the own address
     assert admin.post(RUN + "admin/resolve", {"hosts": ["nietbestaand.invalid"]}, format="json").json()["failed"] == ["nietbestaand.invalid"]
-    assert admin.post(RUN + "admin/clients", {"name": "x", "allowed_ips": ["mcp.studio2.nl"]}, format="json").status_code == 400
+    assert admin.post(RUN + "admin/clients", {"name": "x", "allowed_ips": ["not a host!"]}, format="json").status_code == 400
+    assert make(admin, allowed_ips=["MCP.Studio2.nl"])["allowed_ips"] == ["mcp.studio2.nl"]
     assert make(admin, allowed_ips=["203.0.113.5"])["allowed_ips"] == ["203.0.113.5"]
 
 

@@ -84,6 +84,7 @@ def test_the_service_needs_a_known_approved_licensed_site(svc, monkeypatch):
     nolic = make_site(licence="none", iid="c" * 32)
     assert ask(nolic).status_code == 402  # no licence
     assert ask(nolic, role="superadmin+").json()["text"] == "A PLAN"  # a superadmin+ of the website always may connect
+    assert ask(nolic, role="superadmin").json()["text"] == "A PLAN"  # so may a superadmin
     ok = make_site(iid="d" * 32)
     r = ask(ok)
     assert r.status_code == 200 and r.json()["text"] == "A PLAN" and r.json()["calls"] == 1
@@ -101,10 +102,11 @@ def test_a_site_has_a_limit_per_month_and_can_be_switched_off(svc, plus, monkeyp
     assert ask(key).status_code == 200 and ask(key).status_code == 200
     assert ask(key).status_code == 429  # the limit of this month
     assert ask(key, role="superadmin+").status_code == 200  # a superadmin+ is not stopped by the limit
+    assert ask(key, role="superadmin").status_code == 200  # nor a superadmin
     plus.patch(RUN + "admin/sites/" + "e" * 32, {"monthly_limit": 50, "blocked": True}, format="json")
     assert ask(key).status_code == 403  # switched off for this site
     sites = plus.get(RUN + "admin/sites").json()["sites"]
-    assert sites[0]["calls"] == 3 and sites[0]["blocked"] is True
+    assert sites[0]["calls"] == 4 and sites[0]["blocked"] is True
 
 
 def test_the_ai_key_never_leaves_the_server_and_the_admin_is_superplus_only(svc, transactional_db):
