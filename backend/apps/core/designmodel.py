@@ -20,6 +20,9 @@ customer's input, and so that a design that was handed over (for example a PDF) 
    "menu":   [{"title": "Home", "icon": "home", "children": [{"title": "...", "icon": ""}]}]       the menu; an icon shows in the side menu (home, hanger, layers, grid, book, heart, user, search, bag, star, tag, gift, info, mail, calendar, leaf)
    "pages":  [{"file": "index.html", "title": "...", "description": "...", "sections": [ SECTION, ... ]}]}
 
+  RULE: the header (ui-navbar) and the footer (ui-footer) are added by the system, ONCE each, on every page: ONE header at the top, ONE footer at the bottom. Never put "ui-navbar" or "ui-footer" in
+  the sections of a page (that gives a second footer); say how they look with the theme (header_*, footer_*) and the menu.
+
   SECTION = {"tag": "ui-...", "id": "x", "goal": "what it says", "title": "", "eyebrow": "", "intro": "", "options": {...}}      one component of the component set
           | {"sysobject": "slug", "id": "x", "options": {...}}                                                                a live part (shop, media, widget)
           | {"layout": "band", "id": "x", "cols": "1|2|3|4|2-1|1-2|3-1|1-3|1-2-1", "bg": "none|soft", "valign": "top|center", "screen": false, "cells": [{"tag"|"sysobject": ..., "also": [more components in the same column, at most 3]}, ...]}
@@ -35,6 +38,7 @@ MODEL = "easy2edit-design"
 VERSION = 1
 COLS = ("1", "2", "3", "4", "2-1", "1-2", "3-1", "1-3", "1-2-1")  # the column ratios that a band of the creator knows
 MENU_ICONS = ("home", "hanger", "layers", "grid", "book", "heart", "user", "search", "bag", "star", "tag", "gift", "info", "mail", "calendar", "leaf")  # the icons of a menu item (frontend/components/MenuIcons.js)
+CHROME_TAGS = ("ui-navbar", "ui-footer")  # the header and the footer: made once by the system for every page, never a section of a page
 SUPPORTED_OPTIONS = {"layout", "style", "size", "ratio", "hover", "button", "show_sizes", "show_heart", "show_flag", "show_price", "show_summary", "show_stock", "filter_panel", "only", "autoplay"}  # settings of the shop object
 
 
@@ -116,6 +120,8 @@ def check(model, set_key=None):
                     needs.append(_need("columns", here, "a band inside a column", "a column of a band holds ONE component; several parts stacked in one column (a card with a hero, a bar and a carousel) need a container component"))
                 if s.get("cols") not in COLS:
                     needs.append(_need("columns", here, f"column ratio {s.get('cols')!r}", "a band knows: " + ", ".join(COLS)))
+            elif s.get("tag") in CHROME_TAGS:
+                errors[here] = f'{s["tag"]} is not a section: the system adds ONE header and ONE footer to every page (a second footer would show twice). Describe them with the theme (header_*, footer_*) and the menu.'
             elif s.get("tag"):
                 if s["tag"] not in tags:
                     needs.append(_need("component", here, s["tag"], str(s.get("goal") or "")))
@@ -135,6 +141,8 @@ def to_plan(model):
     for page in model.get("pages") or []:
         secs = []
         for s in page.get("sections") or []:
+            if isinstance(s, dict) and s.get("tag") in CHROME_TAGS:  # one header and one footer, made by the system: never a section
+                continue
             secs.append({k: v for k, v in s.items() if k != "options"} if isinstance(s, dict) else s)
         out.append({"file": page.get("file") or "index.html", "title": str(page.get("title") or "")[:60], "description": str(page.get("description") or "")[:155], "sections": secs})
     return {"pages": out, "brand": str((model.get("brief") or {}).get("business") or model.get("name") or "")[:40]}
@@ -354,7 +362,7 @@ def layout_library_text(limit=60):
 def home_sections(model):
     """The sections of the first page of the model, as plan sections (bands with their cells and `also`)."""
     pages = model.get("pages") or []
-    return list(pages[0].get("sections") or []) if pages else []
+    return [s for s in (pages[0].get("sections") or []) if not (isinstance(s, dict) and s.get("tag") in CHROME_TAGS)] if pages else []
 
 
 # ── what the layout designer KNOWS: every component, plugin, module and widget of easy2edit (also those that are not on or not installed), the layout settings and the design library ──

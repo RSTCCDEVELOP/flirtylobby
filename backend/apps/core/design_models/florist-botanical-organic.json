@@ -75,11 +75,6 @@
      "tag": "ui-promo-card",
      "id": "repeat",
      "goal": "'Flowers, on repeat.' a fresh arrangement at a rhythm that suits you; button 'Explore subscriptions'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, visit the studio, delivery information, contact"
     }
    ]
   }

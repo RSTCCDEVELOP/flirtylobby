@@ -102,11 +102,6 @@
      "tag": "ui-hero-split-reverse",
      "id": "verhaal",
      "goal": "THE STORY / heading / text / button; photo of the team on the left, soft background with a large line heart"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Footer: brand, columns Customer service and About, social icons, payment and delivery promises, legal links"
     }
    ]
   }

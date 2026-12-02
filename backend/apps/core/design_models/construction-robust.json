@@ -91,11 +91,6 @@
      "tag": "ui-cta",
      "id": "quote",
      "goal": "Band: 'From concept to completion' / button 'Request a quote'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, services, projects, contact, privacy and social links"
     }
    ]
   }

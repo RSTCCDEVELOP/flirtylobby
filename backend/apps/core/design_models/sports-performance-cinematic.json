@@ -77,11 +77,6 @@
      "tag": "ui-cta",
      "id": "notes",
      "goal": "Strip: 'Get training notes'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, links, contact and privacy"
     }
    ]
   }

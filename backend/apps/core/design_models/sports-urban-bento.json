@@ -73,11 +73,6 @@
      "tag": "ui-cta",
      "id": "store",
      "goal": "IN STORE. Try your next pair and get practical advice; button 'Find a shop'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, customer care, delivery and returns"
     }
    ]
   }

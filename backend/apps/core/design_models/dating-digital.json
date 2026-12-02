@@ -76,11 +76,6 @@
      "tag": "ui-cta",
      "id": "events",
      "goal": "Dark band: 'Liever eerst offline kennismaken?' / 'Ontdek bijeenkomsten voor ondernemende singles.' / button 'Bekijk events'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "One simple line: brand, links Privacy, Veilig daten, Contact, Voorwaarden"
     }
    ]
   }

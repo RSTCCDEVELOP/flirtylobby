@@ -457,3 +457,16 @@ def test_the_nine_newer_industry_pdfs_give_three_different_designs_each():
         assert dm.content_width(by["custom"]) in (960, 1280, 1440) and by["custom"].get("custom"), ind
         assert all(dm.check(m)["ok"] for m in mods) and dm.diversity_issues(mods) == [], ind
     assert dm.content_width(dm.get("florist-chic-typography")) == 960 and dm.content_width(dm.get("sports-urban-bento")) == 1280  # the creative PDFs have their own widths
+
+
+def test_one_header_and_one_footer_never_a_section():
+    """The system adds ONE header and ONE footer to every page: a model with a ui-footer or ui-navbar section is wrong, and the plan never holds one."""
+    from apps.core import designmodel as dm
+
+    base = {"model": dm.MODEL, "version": 1, "name": "x", "pages": [{"file": "index.html", "title": "Home", "sections": [{"tag": "ui-hero", "id": "a"}, {"tag": "ui-footer", "id": "footer"}]}]}
+    res = dm.check(base)
+    assert any("ONE footer" in v for v in res["errors"].values()) and not res["ok"]
+    assert [s["tag"] for s in dm.to_plan(base)["pages"][0]["sections"]] == ["ui-hero"]
+    assert [s["tag"] for s in dm.home_sections(base)] == ["ui-hero"]
+    for m in dm.all_models():  # the whole library is clean
+        assert not any(s.get("tag") in dm.CHROME_TAGS for p in m.get("pages") or [] for s in p.get("sections") or [] if isinstance(s, dict)), m["key"]

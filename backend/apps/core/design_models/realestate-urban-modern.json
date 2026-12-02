@@ -81,11 +81,6 @@
      "tag": "ui-search-bar",
      "id": "finder",
      "goal": "'Property finder' with the fields Location / Property type / Price range and the button 'Search properties'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, links, contact and privacy"
     }
    ]
   }

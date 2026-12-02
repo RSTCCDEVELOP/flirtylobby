@@ -79,11 +79,6 @@
      "tag": "ui-booking",
      "id": "finder",
      "goal": "'Find your treatment' with the fields Service / Stylist / Preferred date and the button 'Request a visit'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, links, contact and privacy"
     }
    ]
   }

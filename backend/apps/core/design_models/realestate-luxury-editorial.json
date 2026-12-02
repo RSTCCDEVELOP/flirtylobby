@@ -84,11 +84,6 @@
      "tag": "ui-cta",
      "id": "band",
      "goal": "Band: 'Buying & selling' / 'Explore listings and request a valuation.' / button 'Contact us'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, links, contact and privacy"
     }
    ]
   }

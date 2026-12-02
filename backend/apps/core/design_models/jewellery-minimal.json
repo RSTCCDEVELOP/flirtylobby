@@ -78,11 +78,6 @@
      "tag": "ui-split",
      "id": "craft",
      "goal": "Crafted with care: text with a photograph and the buttons 'Meet the atelier' and an appointment request"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, links, contact and privacy"
     }
    ]
   }

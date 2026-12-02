@@ -66,11 +66,6 @@
      "tag": "ui-cards",
      "id": "profielen",
      "goal": "EEN NIEUWE CONNECTIE / 'Meer dan een eerste indruk.'; three cards with a photo, a title and a line: two member profiles (name, age, profession) and 'Ontmoet elkaar / Kleinschalige ontmoetingen'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "One simple line: brand, links Privacy, Veilig daten, Contact, Voorwaarden"
     }
    ]
   }

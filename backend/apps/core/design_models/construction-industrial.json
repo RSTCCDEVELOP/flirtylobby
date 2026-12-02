@@ -82,11 +82,6 @@
      "tag": "ui-cta",
      "id": "quote",
      "goal": "Band: 'From concept to completion' / button 'Discuss your project'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, services, projects, contact, privacy and social links"
     }
    ]
   }

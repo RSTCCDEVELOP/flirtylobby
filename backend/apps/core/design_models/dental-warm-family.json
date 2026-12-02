@@ -82,11 +82,6 @@
      "tag": "ui-cta",
      "id": "band",
      "goal": "Band: 'Patient information' / 'Everything to know before your appointment.' / button 'Contact us'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, links, contact and privacy"
     }
    ]
   }

@@ -79,11 +79,6 @@
      "tag": "ui-split",
      "id": "story",
      "goal": "Made by hand.: the florists behind every bunch, with two photographs and the link 'Meet our florists'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Compact burgundy utility footer: Delivery & collection, Gift messages, Contact the studio"
     }
    ]
   }

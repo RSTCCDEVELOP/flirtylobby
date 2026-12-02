@@ -81,11 +81,6 @@
      "tag": "ui-split",
      "id": "partner",
      "goal": "A partner for your business: text with a photograph and the button 'Meet our team'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, links, contact and privacy"
     }
    ]
   }

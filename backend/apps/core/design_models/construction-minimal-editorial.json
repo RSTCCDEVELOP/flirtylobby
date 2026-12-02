@@ -88,11 +88,6 @@
      "tag": "ui-contact",
      "id": "quote",
      "goal": "Quote: contact form with name, email, project type and message"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, services, projects, contact, privacy and social links"
     }
    ]
   }

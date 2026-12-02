@@ -78,11 +78,6 @@
      "tag": "ui-cta",
      "id": "compare",
      "goal": "Compare with confidence: buying guides, product comparison, delivery and returns"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, shop, support, about, privacy"
     }
    ]
   }

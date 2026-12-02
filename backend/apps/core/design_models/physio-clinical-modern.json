@@ -79,11 +79,6 @@
      "tag": "ui-booking",
      "id": "finder",
      "goal": "'Your first visit' with the fields Treatment / Preferred location / Date and the button 'Request appointment'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, links, contact and privacy"
     }
    ]
   }

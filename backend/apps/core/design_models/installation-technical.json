@@ -83,11 +83,6 @@
      "tag": "ui-cta",
      "id": "enquiry",
      "goal": "Enquiry band with a button"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, links, contact and privacy"
     }
    ]
   }

@@ -79,11 +79,6 @@
      "tag": "ui-cta",
      "id": "guide",
      "goal": "02 / BUY BETTER: 'A clear guide to your next device.' button 'Read buying guide'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Contact, delivery, brand"
     }
    ]
   }

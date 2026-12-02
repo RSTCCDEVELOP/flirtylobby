@@ -71,11 +71,6 @@
      "tag": "ui-split",
      "id": "occasion",
      "goal": "02 / Bespoke flowers: 'For your occasion', text at the left, a photograph at the right, link 'Arrange a consultation'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Studio, delivery, flower care, contact"
     }
    ]
   }

@@ -79,11 +79,6 @@
      "tag": "ui-cta",
      "id": "shop",
      "goal": "Compact green shop strip: Visit our shop / Gear advice / Returns and 'Join field notes'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, links, contact and privacy"
     }
    ]
   }

@@ -78,11 +78,6 @@
      "tag": "ui-booking",
      "id": "finder",
      "goal": "'Plan your visit' with the fields Location / Date / Guests / Time and the button 'Request a table'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, links, contact and privacy"
     }
    ]
   }

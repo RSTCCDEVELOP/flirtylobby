@@ -81,11 +81,6 @@
      "tag": "ui-cta",
      "id": "band",
      "goal": "Band: 'Our locations' / 'Explore menus, opening hours and group dining.' / button 'Contact us'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, links, contact and privacy"
     }
    ]
   }

@@ -68,11 +68,6 @@
      "tag": "ui-split",
      "id": "listening",
      "goal": "A listening ear. A steady hand.: text with a photograph and the button 'Speak with us'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, links, contact and privacy"
     }
    ]
   }

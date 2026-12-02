@@ -73,11 +73,6 @@
      "tag": "ui-cta",
      "id": "band",
      "goal": "Band: 'Your care journey' / 'From first assessment to return to activity.' / button 'Contact us'"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Brand, links, contact and privacy"
     }
    ]
   }

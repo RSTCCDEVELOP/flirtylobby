@@ -59,6 +59,7 @@ Each concept must be recognizable as a completely different design, even when di
 - Website width: 100%.
 - Use the full available browser viewport.
 - Allow full-width header, hero, sections and footer.
+- ONE header and ONE footer: the header (ui-navbar) and the footer (ui-footer) are added once by the system to every page. Never list them as a section of a page (that shows a second footer); describe them with the theme (header_*, footer_*) and the menu.
 - Individual sections may contain centered content containers.
 - Use creative full-width compositions, not necessarily a traditional banner.
 - Support independent section backgrounds.

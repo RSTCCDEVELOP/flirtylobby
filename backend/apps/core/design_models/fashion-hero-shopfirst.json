@@ -106,11 +106,6 @@
        "goal": "Product cards with a label, a heart, colour dots, size buttons and a round cart button"
       }
      ]
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "Footer: brand, columns Customer service and About, social icons, payment and delivery promises, legal links"
     }
    ]
   }

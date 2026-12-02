@@ -84,11 +84,6 @@
      "tag": "ui-cards",
      "id": "ontmoeten",
      "goal": "ONTMOETEN IN HET ECHT / 'Van gesprek naar verbinding.'; three photo tiles with a caption: Samen aan tafel, Een ontspannen eerste date, Tijd voor een goed gesprek"
-    },
-    {
-     "tag": "ui-footer",
-     "id": "footer",
-     "goal": "One simple line: brand, links Privacy, Veilig daten, Contact, Voorwaarden"
     }
    ]
   }
