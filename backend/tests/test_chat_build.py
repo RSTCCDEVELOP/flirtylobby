@@ -308,7 +308,7 @@ def test_bands_with_columns_are_built_listed_and_a_column_can_be_changed(django_
     import re
 
     u = django_user_model.objects.create_user("band@example.com", "band@example.com", "x")
-    job = sitecreator.SiteDesignJob.objects.create(user=u, status="running", name="B", brief={"name": "B", "pages": "Home", "lang": "Dutch"})
+    job = sitecreator.SiteDesignJob.objects.create(user=u, status="running", name="B", brief={"name": "B", "pages": "Home", "lang": "Dutch", "colour_bands": True})  # a tinted band only when the customer asks for coloured bands
 
     def fake(system, prompt, max_tokens=24000, pk=None, images=None):
         if system == sitecreator.SECTION_JSON:
