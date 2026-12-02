@@ -219,7 +219,7 @@ def _check_img(run, v, pad, comp):
         run.srcs.setdefault(key, []).append(pad)
 
 
-def _check_props(run, comp, slots, props, pad, tag):
+def _check_props(run, comp, slots, props, pad, tag, in_item=False):
     if not isinstance(props, dict):
         run.add("fout", "PROP_TYPE", pad, "De props zijn geen object.", tag)
         return
@@ -237,7 +237,8 @@ def _check_props(run, comp, slots, props, pad, tag):
             if not isinstance(v, str):
                 run.add("fout", "PROP_TYPE", p, f"'{s.name}' moet een tekst zijn.", tag)
             elif not v.strip():
-                run.add("fout", "PROP_VERPLICHT", p, f"'{s.name}' is leeg.", tag)
+                # a card of a list (a product card without a description line) may have an empty text: that is a warning, it must not block "Alles aanmaken"
+                run.add("waarschuwing" if in_item else "fout", "PROP_VERPLICHT", p, f"'{s.name}' is leeg.", tag)
             elif len(v) > pf.MAX_TEXT:
                 run.add("fout", "PROP_LENGTE", p, f"'{s.name}' is langer dan {pf.MAX_TEXT} tekens.", tag)
             else:
@@ -269,7 +270,7 @@ def _check_props(run, comp, slots, props, pad, tag):
                 if len(v) > pf.MAX_ITEMS:
                     run.add("fout", "PROP_LENGTE", p, f"'{s.name}' heeft meer dan {pf.MAX_ITEMS} items.", tag)
                 for n, it in enumerate(v[:pf.MAX_ITEMS]):
-                    _check_props(run, comp, s.item[n % len(s.item)], it, f"{p}/{n}", tag)
+                    _check_props(run, comp, s.item[n % len(s.item)], it, f"{p}/{n}", tag, in_item=True)
 
 
 def _node(run, node, pad, depth, parent):
