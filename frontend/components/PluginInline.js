@@ -135,7 +135,7 @@ export default function PluginInline({ name, file = "", title, route = null, bar
           set: async (k, v) => { try { localStorage.setItem(storeKey(k), JSON.stringify(v)); window.dispatchEvent(new Event("plugin-store")); } catch {} return true; },
           remove: async (k) => { try { localStorage.removeItem(storeKey(k)); window.dispatchEvent(new Event("plugin-store")); } catch {} return true; },
         },
-        pickMedia: () => wait(askHost({ type: "media" })),
+        pickMedia: (opts = {}) => wait(askHost({ type: "media", multiple: !!opts.multiple, max: Math.max(1, Math.min(Number(opts.max) || 8, 30)) })),  // one item {id, url}; with { multiple: true, max } several: [{id, url}] (the chooser in multi-select mode)
         editHtml: (h, opts = {}) => wait(askHost({ type: "html", html: String(h || ""), title: opts.title })),
         aiCredit: () => wait(api("/ai/me/").then((i) => (i?.proposal ? askHost({ type: "aicredit", info: i }) : false)).catch(() => false)),
         consent: async () => { try { const c = JSON.parse(localStorage.getItem("cookie-consent") || "null"); return c && c.choices ? { choices: c.choices } : null; } catch { return null; } },
@@ -213,7 +213,7 @@ export default function PluginInline({ name, file = "", title, route = null, bar
       {state.status === "loading" && <p className="muted" role="status" aria-label={title || name}>{tx("Laden…")}</p>}
       {state.status === "error" && <div className="alert" role="alert">{state.error}</div>}
       {ask?.type === "aicredit" && <AiCreditPopup info={ask.info} onClose={() => answer(ask.id, false)} beforePay={async () => { answer(ask.id, true); }} />}
-      {ask?.type === "media" && <MediaPicker onClose={() => answer(ask.id, null)} onPick={(item) => answer(ask.id, { id: item.id, url: item.url })} />}
+      {ask?.type === "media" && <MediaPicker onClose={() => answer(ask.id, null)} onPick={(item) => answer(ask.id, { id: item.id, url: item.url })} multiple={!!ask.multiple} max={ask.max || 8} onPickMany={(items) => answer(ask.id, items.map((item) => ({ id: item.id, url: item.url, kind: item.kind })))} />}
       {ask?.type === "html" && <RichEditor title={ask.title || tx("Tekst bewerken")} initialHtml={ask.html} onSave={async (html) => answer(ask.id, html)} onPlain={async (t) => answer(ask.id, `<p>${t.replace(/</g, "&lt;")}</p>`)} onClose={() => answer(ask.id, null)} />}
     </>
   );

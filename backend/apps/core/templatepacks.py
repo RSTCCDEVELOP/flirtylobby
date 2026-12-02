@@ -244,7 +244,7 @@ def apply(key, user, mode="copy", scope="pages"):
 
 
 # ── a template from the current design: the settings of the system and the pages, without the data of users ──
-NOT_IN_TEMPLATE = ("mcp", "newsletter", "designer-service")  # plugins that are never part of a template: they hold the access to this one website (connections and keys) or data of people (the subscribers and their proof of consent). A backup does include them.
+NOT_IN_TEMPLATE = ("mcp", "newsletter", "designer-service", "social-media")  # plugins that are never part of a template: they hold the access to this one website (connections and keys) or data of people (the subscribers and their proof of consent). A backup does include them.
 
 
 def strip_private_plugins(bundle):
