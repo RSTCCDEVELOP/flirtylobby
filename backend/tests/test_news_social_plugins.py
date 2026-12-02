@@ -34,7 +34,7 @@ def both(transactional_db, settings, tmp_path, media):
         p.enabled = True
         p.save()
         rows[name] = p
-    installer.save_config(rows["social-media"], {"api_key": "key123", "workspace_id": "ws1"})
+    installer.save_config(rows["social-media"], {"provider": "Publer", "api_key": "key123", "workspace_id": "ws1"})
     for name in ("nieuws", "social-media"):
         assert runtime.load(rows[name]) is None, name
     runtime.ensure_loaded(force=True)
@@ -256,3 +256,105 @@ def test_a_presentation_selects_by_tag_sorts_and_limits(both, admin):
     allp = APIClient().get(NEWS + "posts?design=all").json()
     assert [x["title"] for x in allp["items"]] == ["C", "B", "A"] and allp["design"]["search"] is True and allp["paged"] is True  # newest first, with a search field
     assert APIClient().get(NEWS + "posts?design=bestaatniet").json()["design"]["slug"] == ""  # an unknown presentation: the default form
+
+
+def use_service(name, **extra):
+    from apps.plugins import installer
+    from apps.plugins.models import Plugin
+
+    row = Plugin.objects.get(name="social-media")
+    installer.save_config(row, {"provider": name, "api_key": "k", **extra})
+
+
+class FakePostiz:
+    def __init__(self):
+        self.calls = []
+
+    def __call__(self, method, path, body=None, files=None, timeout=60):
+        self.calls.append((method, path, body, bool(files)))
+        if path == "/integrations":
+            return [{"id": "i1", "identifier": "instagram", "name": "shop_nl", "picture": "", "disabled": False}, {"id": "i2", "identifier": "linkedin-page", "name": "Shop BV", "disabled": False},
+                    {"id": "i3", "identifier": "x", "name": "shop", "disabled": False}, {"id": "i4", "identifier": "discord", "name": "chat", "disabled": False}, {"id": "i5", "identifier": "facebook", "name": "off", "disabled": True},
+                    {"id": "i6", "identifier": "youtube", "name": "tube", "disabled": False}]
+        if path == "/upload":
+            return {"id": "up1", "path": "https://cdn.example/p.png"}
+        if path == "/posts":
+            return [{"postId": "pz1", "integration": "i1"}]
+        raise AssertionError(path)
+
+
+class FakeAyr:
+    def __init__(self):
+        self.calls = []
+
+    def __call__(self, method, path, body=None, files=None, timeout=60):
+        self.calls.append((method, path, body, bool(files)))
+        if path == "/user":
+            return {"title": "Shop", "displayNames": [{"platform": "instagram", "displayName": "shop_nl", "userImage": ""}, {"platform": "twitter", "username": "shop"}, {"platform": "gmb", "displayName": "Winkel"}]}
+        if path == "/media/upload":
+            return {"id": "m", "url": "https://images.ayrshare.com/x.png"}
+        if path == "/post":
+            return {"status": "success", "id": f"ay{len(self.calls)}", "postIds": []}
+        raise AssertionError(path)
+
+
+def test_postiz_lists_channels_and_posts_with_the_settings_of_each_network(both, admin):
+    from apps.plugins import runtime
+
+    use_service("Postiz")
+    fake = FakePostiz()
+    runtime.provider("social").http = fake
+    assert admin.get(SOC + "admin/overview").json()["service"] == "postiz"
+    assert admin.get(SOC + "admin/overview").json()["configured"] is True  # Postiz needs no workspace
+    assert admin.post(SOC + "admin/test").json()["workspaces"][0]["name"] == "Postiz"
+    assert admin.post(SOC + "admin/accounts/sync").json()["count"] == 4  # discord is no network of this plugin and one channel is switched off at Postiz
+    accs = admin.get(SOC + "admin/accounts").json()["items"]
+    assert sorted(a["provider"] for a in accs) == ["instagram", "linkedin", "twitter", "youtube"]  # linkedin-page and x are normalised
+    ids = [a["id"] for a in accs if a["provider"] in ("instagram", "twitter")]
+    pic = a_picture()
+    p = admin.post(SOC + "admin/posts", {"text": "Hallo", "media": [{"id": pic.id}], "targets": ids}, format="json").json()
+    r = admin.post(SOC + f"admin/posts/{p['id']}/send", {"mode": "now"}, format="json")
+    assert r.status_code == 200, r.content
+    assert r.json()["status"] == "published" and r.json()["results"]["error"] == ""  # answered at once
+    sent = [c for c in fake.calls if c[1] == "/posts"][0][2]
+    assert sent["type"] == "now" and {x["settings"]["__type"] for x in sent["posts"]} == {"instagram", "x"}
+    assert [x for x in sent["posts"] if x["settings"]["__type"] == "x"][0]["settings"]["who_can_reply_post"] == "everyone"
+    assert sent["posts"][0]["value"][0]["image"][0] == {"id": "up1", "path": "https://cdn.example/p.png"}
+    assert admin.post(SOC + f"admin/posts/{p['id']}/send", {"mode": "now"}, format="json").status_code == 409
+    yt = [a["id"] for a in accs if a["provider"] == "youtube"]
+    q = admin.post(SOC + "admin/posts", {"text": "Film", "media": [{"id": pic.id}], "targets": yt}, format="json").json()
+    r2 = admin.post(SOC + f"admin/posts/{q['id']}/send", {"mode": "now"}, format="json")
+    assert r2.status_code == 502 and "Publer" in r2.json()["detail"]  # YouTube needs settings that this plugin does not give Postiz
+
+
+def test_ayrshare_groups_the_networks_by_text_and_sends_public_media_urls(both, admin):
+    from apps.plugins import runtime
+
+    use_service("Ayrshare")
+    fake = FakeAyr()
+    runtime.provider("social").http = fake
+    assert admin.post(SOC + "admin/test").json()["workspaces"][0]["name"] == "Shop"
+    assert admin.post(SOC + "admin/accounts/sync").json()["count"] == 3
+    accs = admin.get(SOC + "admin/accounts").json()["items"]
+    assert sorted(a["provider"] for a in accs) == ["google", "instagram", "twitter"]
+    pic = a_picture()
+    when = (__import__("django.utils.timezone", fromlist=["now"]).now() + timedelta(days=2)).isoformat()
+    p = admin.post(SOC + "admin/posts", {"text": "Algemeen", "texts": {"twitter": "Kort"}, "media": [{"id": pic.id}], "targets": [a["id"] for a in accs], "scheduled_at": when}, format="json").json()
+    r = admin.post(SOC + f"admin/posts/{p['id']}/send", {"mode": "schedule"}, format="json")
+    assert r.status_code == 200, r.content
+    assert r.json()["status"] == "scheduled"
+    posts = [c[2] for c in fake.calls if c[1] == "/post"]
+    assert len(posts) == 2  # two texts = two calls
+    by = {x["post"]: x for x in posts}
+    assert by["Kort"]["platforms"] == ["twitter"] and sorted(by["Algemeen"]["platforms"]) == ["gmb", "instagram"]
+    assert by["Algemeen"]["mediaUrls"] == ["https://images.ayrshare.com/x.png"] and by["Algemeen"]["scheduleDate"].endswith("Z")
+
+
+def test_the_service_is_chosen_in_the_settings_and_errors_are_readable(both, admin):
+    from apps.plugins import runtime
+
+    use_service("Postiz", base_url="javascript:alert(1)")
+    r = admin.post(SOC + "admin/test")
+    assert r.status_code == 502 and "https://" in r.json()["detail"]
+    use_service("Nonsense")
+    assert admin.get(SOC + "admin/overview").json()["service"] == "publer"  # an unknown choice = Publer
