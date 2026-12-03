@@ -60,8 +60,9 @@ const emptySeo = { title: "", description: "", og_media: null, og_image: null, n
 // Pop-up with the basics of one page: name, audience, SEO per language and a background (picture or video) from the media library.
 export default function PageSettingsModal({ ai, page, languages, defaultLang, onClose, onSaved, canSeo, docked = false, lead = null }) {  // docked: in the panel of the editor, not a window; lead: the layout settings of the page (first tab "Indeling")
   const langs = languages.length ? languages : [{ code: "nl", native_name: "Nederlands" }];
+  const [dTab, setDTab] = useState("setup");  // the tabs inside Design: Opzet (theme and space) and Contentblok
   const [tab, setTab] = useState(() => { const t = typeof window !== "undefined" && window.__pbPageTab; if (t) window.__pbPageTab = ""; return t || (lead ? "layout" : "general"); });  // (the Page pulldown can open a tab: Top block)
-  useEffect(() => { const on = (e) => { setTab(e.detail); window.__pbPageTab = ""; }; window.addEventListener("pb-page-tab", on); return () => window.removeEventListener("pb-page-tab", on); }, []);
+  useEffect(() => { const on = (e) => { setTab(e.detail === "setup" ? "design" : e.detail); window.__pbPageTab = ""; }; window.addEventListener("pb-page-tab", on); return () => window.removeEventListener("pb-page-tab", on); }, []);
   const [imp, setImp] = useState(null); // did this page come from Website ontwerpen? (then it has a tab Import)
   useEffect(() => { api(`/siteimport/page/${page.key}/`).then((i) => setImp(i?.imported ? i : null)).catch(() => {}); }, [page.key]);
   const [form, setForm] = useState({ slugs: { ...(page.slugs || {}) }, title: { ...page.title }, audience: page.audience, new_tab: !!page.new_tab, url: page.url || "" });
@@ -196,7 +197,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
     } catch (err) { setError(errorText(err)); setBusy(false); }
   }
 
-  const tabs = [...(lead ? [["layout", "Indeling", <IconSliders key="l" />]] : []), ["general", "Algemeen", <IconSliders key="g" />], ...(imp ? [["import", "Import", <IconSliders key="i" />]] : []), ...(page.has_slugs ? [["slugs", "Adres", <IconSearch key="a" />]] : []), ["menu", "Menu", <IconSliders key="m" />], ["footer", "Footer", <IconSliders key="f" />], ...(canSetup ? [["setup", "Pagina-opzet", <IconSliders key="o" />], ["design", "Design", <IconImage key="d" />], ...(tab === "topblock" ? [["topblock", "Top block", <IconSliders key="tb" />]] : [])] : []), ...(page.kind !== "system" ? [["security", "Beveiliging", <IconUser key="u" />]] : []), ["rights", "Rechten", <IconUser key="r" />], ["seo", "SEO", <IconSearch key="s" />], ["background", "Achtergrond", <IconImage key="b" />], ...(page.kind === "content" ? [["layout", "Opmaak", <IconSliders key="l" />]] : [])];
+  const tabs = [...(lead ? [["layout", "Indeling", <IconSliders key="l" />]] : []), ["general", "Algemeen", <IconSliders key="g" />], ...(imp ? [["import", "Import", <IconSliders key="i" />]] : []), ...(page.has_slugs ? [["slugs", "Adres", <IconSearch key="a" />]] : []), ["menu", "Menu", <IconSliders key="m" />], ["footer", "Footer", <IconSliders key="f" />], ...(canSetup ? [["design", "Design", <IconImage key="d" />], ...(tab === "topblock" ? [["topblock", "Top block", <IconSliders key="tb" />]] : [])] : []), ...(page.kind !== "system" ? [["security", "Beveiliging", <IconUser key="u" />]] : []), ["rights", "Rechten", <IconUser key="r" />], ["seo", "SEO", <IconSearch key="s" />], ["background", "Achtergrond", <IconImage key="b" />], ...(page.kind === "content" ? [["layout", "Opmaak", <IconSliders key="l" />]] : [])];
   return (
     <div className={docked ? "pgs-dockwrap" : "overlay"} onClick={docked ? undefined : onClose}>
       <form className={docked ? "pgs form docked" : "card modal pgs form"} onClick={(e) => e.stopPropagation()} onSubmit={save}>
@@ -252,7 +253,8 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
             </>
           )}
 
-          {tab === "setup" && canSetup && (
+          {tab === "design" && canSetup && <Tabs className="tabs-one-row" value={dTab} onChange={setDTab} tabs={[["setup", "Opzet"], ["content", "Contentblok"]]} />}
+          {tab === "design" && dTab === "setup" && canSetup && (
             <>
               <p className="muted" style={{ margin: 0 }}>{tx("De opzet van alleen deze pagina: een eigen thema en de ruimte boven de header en onder de footer. De header en de footer volgen het thema van deze pagina. Zonder eigen thema volgt de pagina het thema van de website.")}</p>
               <div className="pgs-card" style={{ display: "flex", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
@@ -274,7 +276,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
               <small className="muted">{tx("Het thema van de pagina bepaalt de kleuren, lettertypen en vormen, ook van de header en de footer.")}</small>
             </>
           )}
-          {tab === "design" && canSetup && (() => {
+          {tab === "design" && dTab === "content" && canSetup && (() => {
             const c = setup.content || {};
             const setC = (patch) => setSetup((x) => ({ ...x, content: { width: "header", ...(x.content || {}), ...patch } }));
             const slide = (key, label, max, step, unit, hint) => (
