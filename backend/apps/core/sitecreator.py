@@ -365,7 +365,8 @@ def catalog():
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 COLOR_KEYS = ("primary", "secondary", "bg", "card", "text", "dark", "dbg", "dcard", "dtext", "page", "dpage")  # page/dpage: the background behind the site (bg/dbg: the frontend: heroes, blocks and content)  # dbg/dcard/dtext: the colours of the dark mode
 MODES = ("light", "dark", "both")
-FONTS = {"sans": 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', "serif": 'Georgia, "Times New Roman", serif', "round": '"Trebuchet MS", "Segoe UI", system-ui, sans-serif'}
+FONTS = {"sans": 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', "serif": 'Georgia, "Times New Roman", serif', "round": '"Trebuchet MS", "Segoe UI", system-ui, sans-serif',
+         "serif-sans": 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'}  # serif-sans: serif headings (often italic accents) with sans-serif body text, as in fashion and editorial designs (the value is the body font)
 STYLE_TAGS = {"modern", "warm", "zakelijk", "speels", "minimalistisch", "luxe", "natuurlijk", "technisch", "creatief", "klassiek"}
 KINDS = {"company", "shop", "community", "agenda", "blog", "portfolio", "club"}
 INSTALL_QID = "installation"
@@ -899,7 +900,7 @@ DOC_SYSTEM = (
     '"extra": audience, offer, tone and key messages for the designer as running text (at most 900 characters, in the language of the document), '
     '"style_tags": [at most 4 of the style words], "style": short free description of the look or "", "theme": key of the theme that fits best or "", '
     '"colors": {"primary": "#rrggbb", "secondary": "#rrggbb"} ONLY when the document names brand colours, else {}, "color_mode": "light" | "dark" | "both" or "" when not mentioned, '
-    '"font": "sans" | "serif" | "round" or "", "modules": [keys of the modules that the goals really need, from the modules list]}. '
+    '"font": "sans" | "serif" | "round" | "serif-sans" or "", "modules": [keys of the modules that the goals really need, from the modules list]}. '
     "Use only what the document says or clearly implies; leave a field empty when the document does not tell. Never invent facts."
 )
 
@@ -1206,7 +1207,8 @@ def apply_palette(job):
 
 
 # ── a theme with the own style of the design (when no theme of the system was chosen): the name of the theme is the name of the website ──
-SYSTEM_FONT = {"sans": "System", "serif": "Georgia", "round": "Trebuchet MS"}
+SYSTEM_FONT = {"sans": "System", "serif": "Georgia", "round": "Trebuchet MS", "serif-sans": "System"}
+HEADING_FONT = {"serif-sans": "Georgia"}  # a font pair: the heading font differs from the body font
 
 
 def _lum(hexc):
@@ -1262,7 +1264,7 @@ def theme_values(b):
         "primary": c["primary"], "secondary": c["secondary"],
         "light_page": c.get("page") or c["bg"], "light_bg": c["bg"], "light_card": c["card"], "light_hover": mix(c["bg"], c["card"], 0.5), "light_line": mix(c["text"], c["bg"], 0.86), "light_text": c["text"], "light_muted": mix(c["text"], c["bg"], 0.42),
         "dark_page": c.get("dpage") or c["dbg"], "dark_bg": c["dbg"], "dark_card": c["dcard"], "dark_hover": mix(c["dbg"], c["dcard"], 0.5), "dark_line": mix(c["dbg"], c["dtext"], 0.15), "dark_text": c["dtext"], "dark_muted": mix(c["dtext"], c["dbg"], 0.36),
-        "font_body": SYSTEM_FONT.get(b.get("font") or "sans", "System"), "font_heading": SYSTEM_FONT.get(b.get("font") or "sans", "System"),
+        "font_body": SYSTEM_FONT.get(b.get("font") or "sans", "System"), "font_heading": HEADING_FONT.get(b.get("font") or "sans") or SYSTEM_FONT.get(b.get("font") or "sans", "System"),
         "radius": r, "btn_radius": max(0, r - 4), "popup_radius": r,
         "default_mode": {"light": "light", "dark": "dark", "both": "system"}.get(b.get("color_mode") or "light", "light"),
         "content_w": max_width_of(b) or 1600,  # the width of the content of the pages of the website (0 = the whole screen: the widest the theme allows)
@@ -1347,7 +1349,8 @@ def max_width_of(b):
     from . import designmodel as _dmw
 
     mw = _dmw.content_width(_dmw.get((b or {}).get("design_model"))) if (b or {}).get("design_model") else None
-    if mw is not None and "max_width" not in ((b or {}).get("locked") or []):
+    own = bool((b or {}).get("uploads") or (b or {}).get("design_shots")) and (b or {}).get("max_width") is not None  # the customer sent his own design: the width of his brief wins over the model
+    if mw is not None and "max_width" not in ((b or {}).get("locked") or []) and not own:
         return mw
     try:
         w = int((b or {}).get("max_width", 1100))
@@ -1363,9 +1366,13 @@ GALLERY_CSS = """.e2e-gallery { display: flex; gap: 12px; overflow-x: auto; scro
 """
 
 
+CONTENT_CAP = 1440  # the text column of a page-wide design (the bands and photos stay 100% wide)
+
+
 def layout_css(b):
     w = max_width_of(b)
     mw = f"{w}px" if w else "none"
+    inner = f"{w}px" if w else f"{CONTENT_CAP}px"
     from . import designmodel as _dmz
 
     _dmm = _dmz.get(b.get("design_model")) if b.get("design_model") else None
@@ -1387,7 +1394,7 @@ def layout_css(b):
     pp = next((x for x in b.get("photos") or [] if str(x.get("id")) == str(b.get("page_photo") or "x") and x.get("file")), None)
     if pp:  # a photo is the background of the page (behind the content): it covers the page and stays when scrolling
         photo_css = f"body {{ background: var(--page, var(--bg)) url(img/{pp['file']}) center / cover fixed no-repeat; }}  /* a photo as the page background */\n"
-    return side_css + LAYOUT_CSS.replace("__MAXW__", mw) + f"body {{ background: var(--page, var(--bg)); }}  /* the page colour: the whole page, 100% wide */\nbody > main {{ max-width: {mw}; margin-left: auto; margin-right: auto; margin-bottom: 0; padding-bottom: 0; background: var(--bg); }}  /* the frontend: the column up to the maximum width, with its own colour: the elements, blocks and heroes stand in it. The header has the same width as the column (and the footer too), unless the customer asked for a wider header / footer (brief header_wide, footer_wide) */\n" + ("" if (b or {}).get("header_wide") else f"body > header {{ max-width: {mw}; margin-left: auto; margin-right: auto; box-sizing: border-box; }}\n") + ("" if (b or {}).get("footer_wide") else f"body > footer {{ max-width: {mw}; margin-left: auto; margin-right: auto; box-sizing: border-box; }}\n") + "body > footer { margin-top: 0; }\n" + f".container, .band .container {{ max-width: {mw}; margin: 0 auto; padding: 0 1.25rem; box-sizing: border-box; width: 100%; }}\n" + GALLERY_CSS + box_css + photo_css
+    return side_css + LAYOUT_CSS.replace("__MAXW__", mw) + f"body {{ background: var(--page, var(--bg)); }}  /* the page colour: the whole page, 100% wide */\nbody > main {{ max-width: {mw}; margin-left: auto; margin-right: auto; margin-bottom: 0; padding-bottom: 0; background: var(--bg); }}  /* the frontend: the column up to the maximum width, with its own colour: the elements, blocks and heroes stand in it. The header has the same width as the column (and the footer too), unless the customer asked for a wider header / footer (brief header_wide, footer_wide) */\n" + ("" if (b or {}).get("header_wide") else f"body > header {{ max-width: {mw}; margin-left: auto; margin-right: auto; box-sizing: border-box; }}\n") + ("" if (b or {}).get("footer_wide") else f"body > footer {{ max-width: {mw}; margin-left: auto; margin-right: auto; box-sizing: border-box; }}\n") + "body > footer { margin-top: 0; }\n" + f".container, .band .container {{ max-width: {inner}; margin: 0 auto; padding: 0 1.25rem; box-sizing: border-box; width: 100%; }}\n" + f"html {{ --e2e-container: {inner}; }}  /* ONE content width (on html, not a second :root block: the theme block is the only :root): the containers of the components (header, footer, heroes) line up with the sections; a page-wide design keeps its bands full width, the text column at most {CONTENT_CAP}px */\n" + GALLERY_CSS + box_css + photo_css
 
 
 def themed(files, b):
@@ -2132,6 +2139,10 @@ def _site_plan(pk, job, pages):
         kt0 = _dm0.knowledge_text()
         if kt0:
             prompt += "\n\n" + kt0
+    model_heads = [x for x in _dm0.home_sections(_dm0.get(b.get("design_model")) or {}) if isinstance(x, dict) and x.get("title") and x.get("id")] if b.get("design_model") else []
+    if model_heads:  # the headings of a design model are English role names: the designer writes them in the language of the website
+        prompt += ("\n\nHEADINGS OF THE DESIGN: add a top level field \"headings\": {\"<id>\": \"the heading in the language of the website, max 40 characters, fitting this business\"} for these sections of the start page: "
+                   + "; ".join(f"{x['id']} (role: {x['title']})" for x in model_heads) + ".")
     prompt += "\n\n" + _dm0.master_prompt_short()  # the master prompt of the designer: distinct designs, different heroes and navigation, four background levels
     if up_imgs:
         prompt += ("\n\nDESIGNS OF THE CUSTOMER: the first " + str(len(up_imgs)) + " attached pictures are the designs (mock-ups) that the customer sent. Build THIS design, not a standard one: take over the type of header (menu left, centred logo, side menu, a bar above it), "
@@ -2166,7 +2177,8 @@ def _site_plan(pk, job, pages):
 
     model = _dm.get(b.get("design_model")) if b.get("design_model") else None
     if model and pages and not b.get("design_model_auto") and not (up_imgs and (byfile.get(pages[0][0]) or {}).get("sections")):  # a design model: the start page is built from ITS sections (the other pages keep the plan of the designer); the designs of the customer win
-        byfile[pages[0][0]] = {**(byfile.get(pages[0][0]) or {}), "file": pages[0][0], "sections": [example_words(x) for x in _dm.home_sections(model)]}
+        heads = plan.get("headings") if isinstance(plan.get("headings"), dict) else {}
+        byfile[pages[0][0]] = {**(byfile.get(pages[0][0]) or {}), "file": pages[0][0], "sections": [model_heading(example_words(x), heads, b) for x in _dm.home_sections(model)]}
     out_pages = []
     clean_id = lambda x: re.sub(r"[^a-z0-9_-]", "", str(x or "").lower())[:40]  # noqa: E731
     for i, (f, title) in enumerate(pages):
@@ -2308,6 +2320,15 @@ def auto_objects(b):
 
 
 EXAMPLE_NOTE = " (words in quotes are EXAMPLES from the training design of the layout: write your own texts for THIS business, never copy them)"
+
+
+def model_heading(s, heads, b):
+    """The heading of a section of a design model in the language of the website: the one that the designer wrote; the English role name only for an English website, else no heading."""
+    if not isinstance(s, dict) or not s.get("title"):
+        return s
+    t = re.sub(r"[<>]", "", str((heads or {}).get(s.get("id")) or "")).strip()[:60]
+    english = str((b or {}).get("lang") or "").strip().lower() in ("english", "engels", "en")
+    return {**s, "title": t or (s["title"] if english else "")}
 
 
 def example_words(s):
@@ -2558,6 +2579,9 @@ def mend_page(html):
     return this_year(one_section_heading(one_h1(unique_ids(html))))
 
 
+NAV_CTA_RE = re.compile(r'<a\b[^>]*class="[^"]*\be2e-nav__cta\b[^"]*"[^>]*>.*?</a>', re.S)
+
+
 def repair_design(files, b):
     """Mends what can be mended (a repeated id, a repeated picture, a second h1, a doubled section heading, an old year) and returns (files, the problems that are left)."""
     fixed = fix_photo_names({n: (mend_page(h) if n.endswith(".html") else h) for n, h in files.items()}, b)
@@ -2588,7 +2612,13 @@ def _generate_sections(pk, job):
     files = themed({"style.css": "/* extra rules for rare helper classes (the theme is written by the system) */\n"}, b)
     tpl = lambda tag: _template(b, tag)  # noqa: E731
     step("Menu maken")
-    header = _piece_any(pk, b, sysm, f"Component: ui-navbar.\nBrand: {plan['brand']}\nMenu links (label -> file): {nav}\nA button on the right: a short call to action to the contact page (leave it out when the brief says NO CALL TO ACTION). No login, sign-up or account links, unless the FUNCTIONS in the brief include them.\n\n{text}\n\nTemplate:\n{tpl('ui-navbar')}", "ui-navbar", title=plan["brand"])
+    shop = b.get("kind") == "shop" and len(plan["pages"]) > 1
+    nav_head = "; ".join(f"{t} -> {f}" for f, t in pages[1:]) if shop else nav  # a shop: the logo is the way home (no Home in the menu)
+    cta = ("NO button on the right: the header of a shop shows search, account and cart (the system adds them); never a contact button." if shop
+           else "A button on the right: a short call to action to the contact page (leave it out when the brief says NO CALL TO ACTION).")
+    header = _piece_any(pk, b, sysm, f"Component: ui-navbar.\nBrand: {plan['brand']}\nMenu links (label -> file): {nav_head}\n{cta} No login, sign-up or account links, unless the FUNCTIONS in the brief include them.\n\n{text}\n\nTemplate:\n{tpl('ui-navbar')}", "ui-navbar", title=plan["brand"])
+    if shop:
+        header = NAV_CTA_RE.sub("", header)  # (a button that came anyway)
     step("Voettekst maken")
     footer = _piece_any(pk, b, sysm, f"Component: ui-footer.\nBrand: {plan['brand']}\nLinks (label -> file): {nav}; also 'Privacy' -> /privacy and 'Cookies' -> /cookies.\n\n{text}\n\nTemplate:\n{tpl('ui-footer')}", "ui-footer", title=plan["brand"])
     header, footer = strip_unchosen_links(header, b.get("extras")), strip_unchosen_links(footer, b.get("extras"))  # no login, sign-up or downloads links when the customer did not choose such functions
@@ -3140,7 +3170,7 @@ def search_terms(name, what, kind="photo"):
         return []
     try:
         out = ai.claude("You choose search phrases for the stock photo site iStock. Reply with ONLY a JSON object.",
-                        f"Company: {name or '-'}\nWhat it does and for whom: {what or '-'}\n\nGive 4 to 6 search phrases in English (2 to 4 words each) for {'calm, short background videos' if kind == 'video' else 'photos'} that fit the website of this company: concrete subjects and settings, no brand names, no people's names. "
+                        f"Company: {name or '-'}\nWhat it does and for whom: {what or '-'}\n\nGive 4 to 6 search phrases in English (2 to 4 words each) for {'calm, short background videos' if kind == 'video' else 'photos'} that fit the website of this company: concrete subjects and settings, no brand names, no people's names. " + PHOTO_RULE + " "
                         'Answer: {"terms": ["phrase 1", "phrase 2"]}', max_tokens=300, timeout=40)
         m = re.search(r"\{.*\}", out or "", re.S)
         terms = (json.loads(m.group(0)) if m else {}).get("terms") or []
@@ -3325,7 +3355,7 @@ Be friendly, short and concrete (2-4 sentences), in the language of the customer
 QUESTIONS: when the request is short or vague (for example only "make a website for an accountancy firm"), do NOT ask one question at a time and do not start designing: ask a QUESTIONNAIRE in the same answer: 6 to 9 questions that fit this kind of business, each with ready-made answer options that the customer can click (and a sensible default). ALWAYS start with these two questions, in this order: 1. the name of the company or organisation (id "name", type "text"), 2. the address (url) of the current website, if there is one (id "url", type "text", the customer may leave it empty; when given, use it as a source for the offer, texts and tone). Then think of what a good designer needs to know, for example: what exactly does the business offer and for whom (text), the feeling of the style (options), light, dark or both (light/dark mode), which other languages the website needs (multi choice of common languages, default none), the maximum width of the content (ask this BEFORE the page layout; give it the id "width", choice: narrow 960, standard 1100, wide 1280, extra wide 1440, whole screen; default 1100), which page layout (give this question the id "layout" and type "multi": the system shows it as a carousel of pictures, so the options may be short; it offers:  full width, text next to image, wide with narrow side column, three columns, four blocks, varied rhythm with tinted bands, full-screen opening; default varied rhythm), which pages (give this question the id "pages" and type "multi": fitting pages with a sensible default selection; the system adds the option "One pager (alles op één pagina)" at the front, which excludes the others), which extra functions fit this kind of business (multi choice: FAQ, agenda/appointments, webshop, community, documents/downloads, newsletter, contact form ...), the colours (give this question the id "colors" and type "choice"; the system shows the colour themes of the system as a carousel and sends the chosen theme with its hex colours: use exactly those colours; your options may be just "my own: tell me" and a few palette names), whether there is a logo (give this question the id "logo": the system shows a drop zone where the customer drops his logo, which is then in the project; he can also type the brand name), photos and videos (give this question the id "media" and type "text": the system shows an iStock search where the customer finds and chooses photos and videos; the chosen ones are put in his list and come back in his answer as "iStock <number>"; when he chose some or says yes, set istock_search true in the brief; when he chose none, you may still look for fitting ones yourself unless he says not to; the customer downloads them himself with an iStock licence; below the search the system also shows a drop zone for his own photos and videos, which are put in the project and mentioned in his answer),  the main goal of the website (call to action: appointment, quote, call, buy ...), and contact details to show (text). Use "type": "choice" (one answer), "multi" (several answers) or "text" (free text).
 EVERY QUESTION IS ASKED ONCE: the part ALREADY ASKED (when there is one) lists the questions that were asked and what the customer answered; never ask any of them again, not in other words, not as a check. A skipped question is decided by you. When the customer has already given a lot of detail, ask only what is missing (at most 3 questions) or go on. When you know enough, or the customer answered the questionnaire or says to decide yourself, set "ready" to true: the website is then designed at once and shown on the right. Everything that was not answered you decide yourself and say what you chose; the customer can change it afterwards in the chat.
 Photos: the website uses photos that the customer downloads from iStock (istockphoto.com) himself; you only say what is needed, never claim to supply photos.
-Answer with ONLY a JSON object: {"reply": "your message to the customer", "ready": true|false, "questions": [{"id": "short_id", "q": "the question", "type": "choice|multi|text", "options": ["option 1", "option 2"], "default": "option or [options] or empty"}] (only when you ask questions; otherwise []), "brief": {"name": "name of the website", "kind": "company|shop|community|agenda|blog|portfolio|club", "lang": "language of the texts, e.g. Dutch", "pages": "Home, Over ons, Diensten, Contact (comma separated, 3-8 pages, the first is the start page; when the customer chose a one pager: only \"Home\")", "style": "one sentence about the look and feel", "extra": "everything else the customer told you that matters for texts and content (offer, audience, tone, address, opening hours ...)", "colors": {"primary": "#rrggbb main colour", "secondary": "#rrggbb second colour", "bg": "#rrggbb page background", "card": "#rrggbb cards", "text": "#rrggbb text"} (choose colours that fit the business and the feeling of the style; use the colours the customer names; with good contrast), "font": "sans|serif|round", "radius": 0-24 (corners in px), "max_width": 960|1100|1280|1440|0 (maximum width of the content in px, 0 = whole screen), "layouts": ["full|split|wide_narrow|three|four|rhythm|screen" (the page layouts the customer chose; [] when nothing was chosen)], "color_mode": "light|dark|both", "langs": ["language codes of the OTHER languages, e.g. en, de; [] for none"], "lang_switch": true|false, "istock_search": true|false (true when the customer allows you to look for photos and videos on iStock), "modules_off": []}}
+Answer with ONLY a JSON object: {"reply": "your message to the customer", "ready": true|false, "questions": [{"id": "short_id", "q": "the question", "type": "choice|multi|text", "options": ["option 1", "option 2"], "default": "option or [options] or empty"}] (only when you ask questions; otherwise []), "brief": {"name": "name of the website", "kind": "company|shop|community|agenda|blog|portfolio|club", "lang": "language of the texts, e.g. Dutch", "pages": "Home, Over ons, Diensten, Contact (comma separated, 3-8 pages, the first is the start page; when the customer chose a one pager: only \"Home\")", "style": "one sentence about the look and feel", "extra": "everything else the customer told you that matters for texts and content (offer, audience, tone, address, opening hours ...)", "colors": {"primary": "#rrggbb main colour", "secondary": "#rrggbb second colour", "bg": "#rrggbb page background", "card": "#rrggbb cards", "text": "#rrggbb text"} (choose colours that fit the business and the feeling of the style; use the colours the customer names; with good contrast), "font": "sans|serif|round|serif-sans" (serif-sans = serif headings with sans-serif text: choose it when the design has elegant serif or italic headings and plain text), "radius": 0-24 (corners in px), "max_width": 960|1100|1280|1440|0 (maximum width of the content in px, 0 = whole screen), "layouts": ["full|split|wide_narrow|three|four|rhythm|screen" (the page layouts the customer chose; [] when nothing was chosen)], "color_mode": "light|dark|both", "langs": ["language codes of the OTHER languages, e.g. en, de; [] for none"], "lang_switch": true|false, "istock_search": true|false (true when the customer allows you to look for photos and videos on iStock), "modules_off": []}}
 The "brief" is only needed when "ready" is true."""
 
 
@@ -3348,6 +3378,10 @@ def clean_questions(raw):
 ISTOCK_NOTICE = "Let op: de foto's van iStock zijn niet rechtenvrij. Je moet ze kopen via iStock voordat je ze op je website gebruikt. Liever gratis? Koppel Unsplash bij Admin → API keys: die foto's zijn gratis te gebruiken."
 
 
+PHOTO_RULE = ("WHAT THE PHOTOS SHOW: what the customer sells, as his customers use it. For clothing, fashion and jewellery: models WEARING the items (a woman in an outfit against a plain or coloured wall, a group of friends in the collection, a close-up of a piece on a person), "
+              "never stacks or shelves of products, never designers, tailors or sewing machines at work, never shops, shelves or products of another kind (socks, sneakers, tools).")
+
+
 def auto_photos(pk, job):
     """Before the design: the designer looks for fitting photos (and at most one calm video) on iStock, makes a selection and puts it in the list of the customer. The design then uses them. Never fails: no result = the design goes on without."""
     b = dict(job.brief or {})
@@ -3358,8 +3392,10 @@ def auto_photos(pk, job):
             SiteDesignJob.objects.filter(pk=pk).update(messages=msgs0)
     try:
         _set(pk, progress=5, step="Passende foto's zoeken op iStock")
+        designs = upload_shots(b, 3)  # the designs of the customer: the photos must look like the ones in them
         out = _ask(SECTION_JSON, f"{_brief_text(b)}\n\nPlan the photos for this website: 6 to 8 searches for iStock, each with English search words that describe the photo concretely (subject, setting, mood; no brand names), the purpose (hero, team, office, service, customer, detail ...) and kind \"photo\" (at most ONE \"video\": a calm hero background). "
-                   'Answer: {"searches": [{"query": "english words", "purpose": "hero", "kind": "photo"}]}', max_tokens=2000, pk=pk)
+                   + PHOTO_RULE + (" The attached pictures are the designs of the customer: search for photos like the ones IN them (the same kind of people, poses, clothing, setting, light and colours), one search per photo place of the design." if designs else "")
+                   + ' Answer: {"searches": [{"query": "english words", "purpose": "hero", "kind": "photo"}]}', max_tokens=2000, pk=pk, images=designs or None)
         m = re.search(r"\{.*\}", out or "", re.S)
         searches = [s for s in ((json.loads(m.group(0)) if m else {}).get("searches") or []) if isinstance(s, dict) and str(s.get("query") or "").strip()][:8]
     except Stopped:
@@ -4238,18 +4274,41 @@ def uploads_public(b):
     return [{"id": u.get("id"), "name": u.get("name"), "pages": u.get("pages"), "images": len(u.get("images") or []), **({"thumbs": u.get("page_thumbs") or [], "page_thumbs": u.get("page_thumbs") or [], "selected": u.get("selected") or [1]} if u.get("page_keys") else {})} for u in (b or {}).get("uploads") or []]
 
 
+DESIGN_SHOTS_MAX = 6
+
+
+def keep_design_shots(pk, b, shots):
+    """Pictures that the customer attaches in the chat BEFORE there is a design are his designs (mock-ups): they are kept (b["design_shots"], keys in the storage),
+    so that the planner of the pages sees them too, like the pictures of an uploaded PDF. Later pictures are screenshots of the design itself and are not kept."""
+    import base64
+
+    keys = list(b.get("design_shots") or [])
+    for mt, b64 in shots or []:
+        if len(keys) >= DESIGN_SHOTS_MAX:
+            break
+        try:
+            raw = base64.b64decode(b64)
+        except ValueError:
+            continue
+        ext = {"image/png": "png", "image/webp": "webp"}.get(mt, "jpg")
+        keys.append(default_storage.save(areas.site_path("designs", f"{pk}/chat-{uuid.uuid4().hex[:8]}.{ext}"), ContentFile(raw)))
+    b["design_shots"] = keys
+    return b
+
+
 def upload_shots(b, limit=6):
-    """The pictures that were taken out of the PDF files, as [(media_type, base64)] for the designer to look at."""
+    """The designs of the customer as [(media_type, base64)] for the designer to look at: the pictures taken out of his PDF files, then the pictures he attached in the chat before the design was made."""
     import base64
 
     out = []
-    for u in (b or {}).get("uploads") or []:
-        for k in u.get("images") or []:
+    sources = [u.get("images") or [] for u in (b or {}).get("uploads") or []] + [(b or {}).get("design_shots") or []]
+    for keys in sources:
+        for k in keys:
             if len(out) >= limit:
                 return out
             try:
                 with default_storage.open(k, "rb") as f:
-                    out.append(("image/jpeg", base64.b64encode(f.read()).decode()))
+                    out.append(({"png": "image/png", "webp": "image/webp"}.get(str(k).rsplit(".", 1)[-1].lower(), "image/jpeg"), base64.b64encode(f.read()).decode()))
             except Exception:  # noqa: BLE001
                 continue
     return out
@@ -4285,6 +4344,8 @@ def chat(job, text, shots=None, ui_lang=""):
     shots = clean_shots(shots)
     if shots:
         b = _colors_from_material(b, _shots_palette(shots), {})  # the colours of the pictures that the customer sent are the colours of the design (when he has none of his own)
+        if not has:  # before there is a design the pictures are his designs: they are kept for the planner of the pages
+            b = keep_design_shots(job.pk, b, shots)
     msgs = list(job.messages or []) + [{"role": "user", "text": text, **({"img": _thumbs(shots)} if shots else {})}]
     pg = _needs_design_page(b, job.messages)
     if pg:  # the first question is only which page of the PDF is the design (no AI call yet)
@@ -4303,7 +4364,7 @@ def chat(job, text, shots=None, ui_lang=""):
     SiteDesignJob.objects.filter(pk=job.pk).update(brief=b, status="running", progress=5, step="Aan het denken" if not has else "De aanpassing doorvoeren", error="", messages=msgs, updated_at=timezone.now())
     ai_shots = list(shots)
     if not (job.messages or []):  # the first message: the designer also sees the pictures that are in the PDF files of the customer (later the brief carries what matters)
-        ai_shots = (ai_shots + upload_shots(b, 8 - len(ai_shots)))[:8] if len(ai_shots) < 8 else ai_shots
+        ai_shots = (ai_shots + upload_shots({**b, "design_shots": []}, 8 - len(ai_shots)))[:8] if len(ai_shots) < 8 else ai_shots  # (the chat pictures of now are in it already)
     _spawn(_chat, job.pk, text, has, ai_shots)
 
 
@@ -4807,7 +4868,7 @@ def _revise_sections(pk, job, instruction, page, shots):
     plan_prompt = (f"{focus}{look}Here are the pages of the website as a list of parts (index. component - first heading):\n{outline}\n\nThe user asks: {instruction}\n\n"
                    "Decide what has to change and answer with ONE JSON object: "
                    '{"reply": "one or two friendly sentences for the user about what you will do", "changes": [{"op": "edit", "file": "index.html", "index": 2, "goal": "what the part must become"}, {"op": "add", "file": "index.html", "after": 1, "tag": "ui-cta", "goal": "what the new part says"}, {"op": "delete", "file": "index.html", "index": 3}, {"op": "menu", "goal": "..."}, {"op": "footer", "goal": "..."}, '
-                   '{"op": "theme", "colors": {"primary": "#rrggbb", "secondary": "#rrggbb", "bg": "#rrggbb", "card": "#rrggbb", "text": "#rrggbb"}, "font": "sans|serif|round", "radius": 14, "header_wide": true|false (true only when the user asks for a header that is wider than the content), "footer_wide": true|false (the same for the footer: true only when the user asks for a footer over the whole screen), "max_width": 960|1100|1280|1440|0}]}\n'
+                   '{"op": "theme", "colors": {"primary": "#rrggbb", "secondary": "#rrggbb", "bg": "#rrggbb", "card": "#rrggbb", "text": "#rrggbb"}, "font": "sans|serif|round|serif-sans" (serif-sans = serif headings with sans-serif text: choose it when the design has elegant serif or italic headings and plain text), "radius": 14, "header_wide": true|false (true only when the user asks for a header that is wider than the content), "footer_wide": true|false (the same for the footer: true only when the user asks for a footer over the whole screen), "max_width": 960|1100|1280|1440|0}]}\n'
                    + (f"SYSTEM OBJECTS (live parts of easy2edit): {{\"op\": \"add\", \"file\": \"index.html\", \"after\": 1, \"sysobject\": \"slug\", \"title\": \"heading above it (optional)\"}} places one, and {{\"op\": \"edit\", \"file\": \"index.html\", \"index\": 4, \"sysobject\": \"slug\"}} replaces a part by one.\n{obj_list}\n"
                       "An image slider, carousel, slideshow, coverflow, photo gallery or a row of pictures that the user asks for is ALWAYS one of these media objects (never ui-gallery): choose the style that fits what he says. Use only the slugs above.\n" if obj_list else "")
                    + "Rules: change as little as possible, at most 14 changes; a change of colours, font or corners is ONE theme change (no part is redone for it); a change of the menu or footer is one menu/footer change (it goes to every page). Use only tags of the component set for add.")

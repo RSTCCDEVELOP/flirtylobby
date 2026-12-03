@@ -508,7 +508,7 @@ def page_setup(request, key):
     active = theme.merged(SiteSettings.load().theme if modules.enabled("theme") else {})
     chosen = themepacks.manifest_of(setup.get("theme") or "") if setup.get("theme") else None
     values = theme.merged(chosen["values"]) if chosen else active
-    out = {"topblock": (p.topblock if p and (p.topblock or {}).get("on") else {}), "header": (setup.get("header") or values.get("page_header") or "show") != "hide", "footer": (setup.get("footer") or values.get("page_footer") or "show") != "hide", "theme": None, "css": "", "fonts_url": "", "header_space": int(setup.get("header_space") or 0), "footer_space": int(setup.get("footer_space") or 0)}  # (the space above the header and below the footer, pixels)
+    out = {"topblock": (p.topblock if p and (p.topblock or {}).get("on") else {}), "header": (setup.get("header") or values.get("page_header") or "show") != "hide", "footer": (setup.get("footer") or values.get("page_footer") or "show") != "hide", "theme": None, "css": "", "fonts_url": "", "header_space": int(setup.get("header_space") or 0), "footer_space": int(setup.get("footer_space") or 0), "content": setup.get("content") or {}}  # (the content block: tab Design; the space above the header and below the footer, pixels)
     if chosen and modules.enabled("theme"):
         payload = _theme_payload(values)
         css = payload["css"].replace('html:root,html:root[data-theme="light"]', ".page-scope").replace('html:root[data-theme="dark"]', 'html[data-theme="dark"] .page-scope').replace("html:root", ".page-scope")

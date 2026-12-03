@@ -578,6 +578,17 @@ Validate every set of three designs using the following criteria:
 
 All mandatory criteria must pass before final delivery.
 
+## 19b. Lessons from reviews (creator output compared with the customer's design)
+
+- The customer's own design (a mock-up attached in the chat or in a PDF) wins over every design model: header, top bar with tools, the kind of hero (a full photo or a text panel next to the photo), the order of the sections, the words and the style of the photos. A named model is then only a recommended structure.
+- A shop shows its products with the products object of the webshop (photo, price, colours, sizes, wishlist), never with static product cards without photos.
+- A shop header has no contact button and no Home link: the logo is the way home; search, account and cart sit at the right.
+- Fashion, clothing and jewellery photos show models wearing the items; never stacks or shelves of products, designers at work or products of another kind.
+- One h1 per page; a later hero or story section has an h2. A copyright line has the current year.
+- The header, the footer and the sections share one content width.
+- Headings are in the language of the website; words in quotes in a model are examples, never copied.
+- Elegant serif or italic headings with plain text are a font pair (serif-sans), not one serif font for everything.
+
 ## 20. Final instruction
 
 Prioritize creativity over repetition.

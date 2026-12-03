@@ -249,6 +249,13 @@ export default function PageBlocks({ pageKey, title = "" }) {
   useEffect(() => { const ready = holdLoader(); api(`/pages/layout/${encodeURIComponent(pageKey)}/`).then(setLayout).catch(() => setLayout({ rows: [] })).finally(() => setTimeout(ready, 0)); return ready; }, [pageKey]); // the loader over the page waits for the design of the page
   useEffect(() => { const f = () => api(`/pages/layout/${encodeURIComponent(pageKey)}/`).then(setLayout).catch(() => {}); window.addEventListener("pb-layout-reload", f); return () => window.removeEventListener("pb-layout-reload", f); }, [pageKey]); // the AI of the editor changed the layout
   const pageWide = layout?.page_width === "full";
+  const colWidth = !pageWide && Number(layout?.col_width) >= 600 ? Math.min(1800, Number(layout.col_width)) : 0;  // the width of the column of this page (slider), 0 = the content width of the website
+  useEffect(() => { // the column width of this page: the blocks of the page follow it at once while the slider moves
+    const par = root.current?.parentElement;
+    if (!par) return undefined;
+    if (colWidth) par.style.setProperty("--content-w", `${colWidth}px`); else par.style.removeProperty("--content-w");
+    return () => par.style.removeProperty("--content-w");
+  }, [colWidth]);
   const pageSize = ["5", "10", "25", "100"].includes(String(layout?.page_size)) ? String(layout.page_size) : "all";
   const listView = layout?.list?.view === "rows" ? "rows" : "grid", listCenter = !!layout?.list?.center;
   useEffect(() => { // how the lists of the page (games, products, plans ...) are shown: the page and the plugin frames read it from these attributes
@@ -805,7 +812,10 @@ export default function PageBlocks({ pageKey, title = "" }) {
           {pgTab === "layout" && <>
           <section className="pb-pgsec"><h4>{tx("Ruimte en breedte")}</h4><div className="pb-listopts"><span className="muted">{tx("Ruimte (padding)")}:</span><select value={layout.pad || "md"} aria-label={tx("Ruimte (padding)")} onChange={(e) => change((x) => { if (e.target.value === "md") delete x.pad; else x.pad = e.target.value; return x; })}>{PAD_OPTS.map(([k, l]) => <option key={k} value={k}>{tx(l)}</option>)}</select>
 <span className="muted">{tx("Items per pagina")}:</span><select value={pageSize} aria-label={tx("Items per pagina")} onChange={(e) => change((x) => { if (e.target.value === "all") delete x.page_size; else x.page_size = e.target.value; return x; })}>{["5", "10", "25", "100", "all"].map((v) => <option key={v} value={v}>{v === "all" ? tx("Alles") : v}</option>)}</select>
-<span className="muted">{tx("Breedte van de pagina")}:</span><span className="pb-seg">{[["column", "In de kolom"], ["full", "Paginabreed"]].map(([k, l]) => <button type="button" key={k} className={(pageWide ? "full" : "column") === k ? "on" : ""} onClick={() => change((x) => { if (k === "full") x.page_width = "full"; else delete x.page_width; return x; })}>{tx(l)}</button>)}</span></div></section>
+<span className="muted">{tx("Breedte van de pagina")}:</span><span className="pb-seg">{[["column", "In de kolom"], ["full", "Paginabreed"]].map(([k, l]) => <button type="button" key={k} className={(pageWide ? "full" : "column") === k ? "on" : ""} onClick={() => change((x) => { if (k === "full") { x.page_width = "full"; delete x.col_width; } else delete x.page_width; return x; })}>{tx(l)}</button>)}</span>
+{!pageWide && (() => { const siteW = parseInt(typeof window !== "undefined" ? getComputedStyle(document.documentElement).getPropertyValue("--content-w") : "", 10) || 1100; const w = colWidth || siteW; return <>
+<span className="muted">{tx("Breedte van de kolom")}:</span><span style={{ display: "flex", alignItems: "center", gap: ".5rem" }}><input type="range" min={600} max={1800} step={10} value={w} aria-label={tx("Breedte van de kolom")} style={{ flex: 1, minWidth: 0 }} onChange={(e) => { const v = Number(e.target.value); change((x) => { x.col_width = v; return x; }); }} /><strong style={{ whiteSpace: "nowrap", fontSize: ".8rem" }}>{w} px</strong>{colWidth ? <button type="button" className="btn" style={{ padding: ".2rem .5rem", fontSize: ".75rem" }} title={tx("Terug naar de breedte van de website")} onClick={() => change((x) => { delete x.col_width; return x; })}>{tx("Standaard")}</button> : null}</span></>; })()}
+</div></section>
           <section className="pb-pgsec"><h4>{tx("Header en footer")}</h4>
             <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={!layout.header_off} onChange={(e) => change((x) => { if (e.target.checked) delete x.header_off; else x.header_off = true; return x; })} /><span /></span><span>{tx("Header tonen")} <small className="muted">{tx("Het menu bovenaan de pagina.")}</small></span></label>
             <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={!layout.footer_off} onChange={(e) => change((x) => { if (e.target.checked) delete x.footer_off; else x.footer_off = true; return x; })} /><span /></span><span>{tx("Footer tonen")} <small className="muted">{tx("De voet onderaan de pagina.")}</small></span></label>

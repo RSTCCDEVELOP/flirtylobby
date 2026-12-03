@@ -13,6 +13,7 @@ import { tx } from "../lib/t";
 import MenuEditorPopup from "./MenuEditorPopup";
 import NewPagePopup from "./NewPagePopup";
 import PageSettingsPanel from "./PageSettingsPanel";
+import PageThemePanel from "./PageThemePanel";
 import SiteBoxSettings from "./SiteBoxSettings";
 import SiteFxSettings from "./SiteFxSettings";
 import { useSession } from "./Session";
@@ -33,6 +34,8 @@ const ICON = {
   header: I(<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18" /></>),
   footer: I(<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 15h18" /></>),
   topbar: I(<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 7.5h18" /><path d="M6 5.8h3M15 5.8h3" /></>),
+  palette: I(<><path d="M12 3a9 9 0 100 18c1.2 0 2-.8 2-1.8 0-.6-.3-1-.6-1.4-.3-.4-.4-.8-.4-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 004-4c0-4.4-4-7.7-9-7.7z" /><circle cx="7.5" cy="11" r="1" /><circle cx="10" cy="7" r="1" /><circle cx="14.5" cy="7" r="1" /></>),
+  topblock: I(<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 8h18M3 12h18" /><path d="M6 10h3M15 10h3" /></>),
   panel: I(<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" /></>),
 };
 
@@ -86,8 +89,9 @@ export default function EditorShell({ open, setOpen, view, setView, title, savin
     ro?.observe(hdr); window.addEventListener("resize", measure); window.addEventListener("scroll", measure, { passive: true });
     return () => { clearTimeout(t1); clearTimeout(t2); ro?.disconnect(); window.removeEventListener("resize", measure); window.removeEventListener("scroll", measure); root.removeAttribute("data-hide-header"); root.style.removeProperty("--hdr-live"); };
   }, [headerHidden]);
+  useEffect(() => { const on = () => { setView("theme"); setOpen(true); }; window.addEventListener("pb-open-theme", on); return () => window.removeEventListener("pb-open-theme", on); }, [setView, setOpen]);  // (Pagina-opzet: "Thema wijzigen")
   if (typeof document === "undefined") return null;
-  const views = [["elements", "Elementen", ICON.plus], ["structure", "Structuur", ICON.layers], ["page", "Pagina", ICON.sliders], ["settings", "Instellingen", ICON.gear]];
+  const views = [["elements", "Elementen", ICON.plus], ["structure", "Structuur", ICON.layers], ["page", "Pagina", ICON.sliders], ["theme", "Thema", ICON.palette], ["settings", "Instellingen", ICON.gear]];
   const pick = (k) => { if (open && view === k) setOpen(false); else { setView(k); setOpen(true); } };
   return createPortal(
     <>
@@ -117,6 +121,7 @@ export default function EditorShell({ open, setOpen, view, setView, title, savin
                   <button type="button" role="menuitem" data-hk="pg-templates" onClick={() => { setPgMenu(false); window.dispatchEvent(new Event("pb-page-templates")); }}>{ICON.templates}<span>{tx("Page templates")}</span></button>
                   <button type="button" role="menuitem" data-hk="pg-header" onClick={() => { setPgMenu(false); openSettings("header"); }}>{ICON.header}<span>{tx("Header bewerken")}</span></button>
                   <button type="button" role="menuitem" data-hk="pg-footer" onClick={() => { setPgMenu(false); openSettings("footer"); }}>{ICON.footer}<span>{tx("Footer bewerken")}</span></button>
+                  <button type="button" role="menuitem" data-hk="pg-topblock" onClick={() => { setPgMenu(false); window.__pbPageTab = "topblock"; setView("page"); setOpen(true); setTimeout(() => window.dispatchEvent(new CustomEvent("pb-page-tab", { detail: "topblock" })), 80); }}>{ICON.topblock}<span>{tx("Top block")}</span></button>
                   <button type="button" role="menuitem" data-hk="pg-topbar" onClick={() => { setPgMenu(false); openSettings("topbar"); }}>{ICON.topbar}<span>{tx("Topbalk")}</span></button>
                 </div>
               </>}
@@ -154,6 +159,7 @@ export default function EditorShell({ open, setOpen, view, setView, title, savin
             <div className="pb-sb-pane" hidden={view !== "elements"}>{elements}</div>
             <div className="pb-sb-pane" hidden={view !== "structure"}>{structure}</div>
             <div className="pb-sb-pane" hidden={view !== "page"}><PageSettingsPanel lead={<div ref={setPageTarget} className="pb-sb-page" />} /></div>
+            <div className="pb-sb-pane" hidden={view !== "theme"}>{view === "theme" && <PageThemePanel />}</div>
             <div className="pb-sb-pane" hidden={view !== "settings"}>
               {part === "global" && <SiteBoxSettings />}
               {part === "global" && <SiteFxSettings />}

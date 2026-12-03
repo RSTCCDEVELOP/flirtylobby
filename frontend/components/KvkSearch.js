@@ -108,7 +108,7 @@ export default function KvkSearch({ onFill, canEdit, asButton = false, initial =
     </form>
   );
   const popup = (results !== null || (asButton && open)) && (
-    <div className="overlay" onClick={close} style={asButton ? { zIndex: 70 } : undefined}>
+    <div className="overlay" onClick={close} style={asButton ? { zIndex: 3100 } : undefined}>
       <div className="card modal picker" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 760 }}>
         <h2 style={{ display: "flex", alignItems: "center", gap: ".5rem" }}><IconSearch />{pick ? tx("Gegevens van de KVK") : asButton ? tx("Zoeken in het Handelsregister (KVK)") : tx("Kies een bedrijf")}</h2>
         {asButton && !pick && (linked ? form : linked === false && <div className="alert">{tx("De KVK-koppeling staat uit. Zet hem aan bij Admin → API keys (KVK Handelsregister) om bedrijven te zoeken.")}</div>)}
@@ -190,11 +190,11 @@ export default function KvkSearch({ onFill, canEdit, asButton = false, initial =
       </div>
     </div>
   );
-  if (asButton) return (  /* a plain button (the screen around it has the styles already); the popup goes on top of the page */
+  if (asButton) return (  /* a plain button (the screen around it has the styles already); the popup goes on top of the page AND of the wizard (.overlay is z-index 3000) */
     <>
       <button type="button" className="e2e-btn e2e-btn--outline" data-kvk-button style={{ whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: ".4rem" }} title={tx("Zoek het bedrijf in het Handelsregister van de KVK en vul de gegevens in (alleen voor superadmins)")}
         onClick={() => { setQ((x) => x || String(initial || "").slice(0, 80)); setErr(""); setOpen(true); }}><IconSearch width={14} height={14} /> {tx("Zoeken in KVK")}</button>
-      {popup && typeof document !== "undefined" && createPortal(<KitScope tag="ui-card"><div style={{ position: "relative", zIndex: 70 }}>{popup}</div></KitScope>, document.body)}
+      {popup && typeof document !== "undefined" && createPortal(<KitScope tag="ui-card"><div style={{ position: "relative", zIndex: 3100 }}>{popup}</div></KitScope>, document.body)}
     </>
   );
   return (

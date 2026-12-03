@@ -240,6 +240,15 @@ def grouped(code):
     return f"{c[:3]}-{c[3:]}" if c.isdigit() and len(c) == 6 else c
 
 
+CODE_IN_TEXT = re.compile(r"(?i)\bcode\b[^\d]{0,80}?(?<![\d-])(\d{6}|\d{3}-\d{3})(?![\d-])")
+
+
+def find_code(body):
+    """A verification code in a message that did not pass code=: "... je code ...: 123456" -> "123456". Every mail with a code shows it as 000-000 in its box."""
+    m = CODE_IN_TEXT.search(body or "")
+    return m.group(1) if m else None
+
+
 def to_html(subject, body, base_url=None, api_base=None, s=None, code=None, inline=None):
     """The HTML of a message. code: a verification code, shown big in its own box. inline: a list that gets (cid, bytes, mime) for images sent inside the message."""
     s = s or get()
@@ -267,9 +276,12 @@ def to_html(subject, body, base_url=None, api_base=None, s=None, code=None, inli
         if style == "band":
             return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0"><tr><td bgcolor="{acc}" align="center" style="background:{acc};border-radius:{rad}px;'
                     f'padding:18px;font-family:{mono};font-size:34px;font-weight:700;letter-spacing:12px;color:#ffffff;text-align:center">{c}</td></tr></table>')
-        return (f'<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:22px auto"><tr><td bgcolor="{_tint(acc)}" align="center" '
-                f'style="background:{_tint(acc)};border:1px solid {acc}33;border-radius:{rad}px;padding:16px 34px;font-family:{mono};'
-                f'font-size:34px;font-weight:700;letter-spacing:8px;color:{acc};text-align:center">{c}</td></tr></table>')
+        return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0"><tr><td bgcolor="{_tint(acc)}" align="center" '
+                f'style="background:{_tint(acc)};border-radius:{rad}px;padding:22px 16px;text-align:center">'
+                f'<table role="presentation" align="center" cellpadding="0" cellspacing="0"><tr><td bgcolor="#ffffff" align="center" '
+                f'style="background:#ffffff;border:2px solid {acc};border-radius:{min(rad, 12)}px;padding:14px 30px;font-family:{mono};'
+                f'font-size:36px;line-height:1.1;font-weight:700;letter-spacing:6px;color:{acc};text-align:center;white-space:nowrap">{c}</td></tr></table>'
+                f'</td></tr></table>')
     for para in re.split(r"\n{2,}", (body or "").strip()):
         if not para.strip():
             continue
@@ -337,6 +349,7 @@ def to_html(subject, body, base_url=None, api_base=None, s=None, code=None, inli
 def build_full(subject, body, base_url=None, api_base=None, s=None, code=None):
     """(text, html_or_None, inline_images) for an outgoing message, following the settings."""
     s = s or get()
+    code = code or find_code(body)  # a code mail that forgot code=: still the code box
     shown = body.replace(str(code), grouped(code)) if code and str(code) in (body or "") else body  # (the text version shows the code in groups too; the HTML one gets its own box)
     text = shown if not s["footer"] else f"{shown}\n\n--\n{s['footer']}"
     inline = []

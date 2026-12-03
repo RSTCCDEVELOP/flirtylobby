@@ -98,7 +98,7 @@ export function Field({ f, value, onChange }) {
 
 // Tekststijlen: one block per level (Kop 1 to Kop 4 and Alinea) with all its settings together. The fields come as ts_<level>_<setting>; the label is "<level>: <setting>" (already in the chosen language).
 const TS_ORDER = ["size", "lh", "weight", "track", "color", "font"];
-function TextStyles({ g, values, change }) {
+export function TextStyles({ g, values, change }) {
   const levels = [];
   g.fields.forEach((f) => {
     const m = /^ts_([a-z0-9]+)_([a-z]+)$/.exec(f.key);

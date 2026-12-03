@@ -38,8 +38,8 @@ export const THEME_DARK = { dbg: "dark_bg", dcard: "dark_card", dtext: "dark_tex
 export const DEFAULT_DARK = { dbg: "#0f172a", dcard: "#1e293b", dtext: "#e2e8f0" };
 export const MODES = [["light", "Licht", "Alleen de lichte weergave."], ["dark", "Donker", "Alleen de donkere weergave."], ["both", "Licht en donker", "Beide, met de lichtdonker-schakelaar van het systeem."]];
 export const DEFAULT_COLORS = { primary: "#2563eb", secondary: "#f59e0b", bg: "#f8fafc", card: "#ffffff", text: "#0f172a", dark: "#0f172a" };
-export const FONTS = { sans: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', serif: 'Georgia, "Times New Roman", serif', round: '"Trebuchet MS", "Segoe UI", system-ui, sans-serif' };
-export const FONT_NAMES = [["sans", "Modern (sans-serif)"], ["serif", "Klassiek (serif)"], ["round", "Vriendelijk (afgerond)"]];
+export const FONTS = { sans: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', serif: 'Georgia, "Times New Roman", serif', round: '"Trebuchet MS", "Segoe UI", system-ui, sans-serif', "serif-sans": 'Georgia, "Times New Roman", serif' };  // serif-sans: serif headings with sans-serif text (the tile shows the heading font)
+export const FONT_NAMES = [["sans", "Modern (sans-serif)"], ["serif", "Klassiek (serif)"], ["round", "Vriendelijk (afgerond)"], ["serif-sans", "Elegant (serif koppen, strakke tekst)"]];
 export const STYLE_TAGS = [["modern", "Modern"], ["warm", "Warm"], ["zakelijk", "Zakelijk"], ["speels", "Speels"], ["minimalistisch", "Minimalistisch"], ["luxe", "Luxe"], ["natuurlijk", "Natuurlijk"], ["technisch", "Technisch"], ["creatief", "Creatief"], ["klassiek", "Klassiek"]];
 export const PAGE_SUGGEST = {
   company: ["Home", "Over ons", "Diensten", "FAQ", "Contact"], shop: ["Home", "Producten", "Over ons", "FAQ", "Contact"], community: ["Home", "Hoe het werkt", "Veiligheid", "FAQ", "Contact"],
@@ -92,6 +92,15 @@ const CHEV = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none"
 function objectPreview(slug, photos, none) {
   const name = esc(objectName(slug)), id = `mo${++objSeq}`;
   const tag = `<div style="font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin:.5rem 0 0">Systeemobject: ${name} (voorbeeld)</div>`;
+  if (/^plugin-webshop-produ/.test(slug)) {  // the products of the webshop: four tiles as the module shows them (photo, heart, name, price, colours), with the photos of the design
+    const pics = (photos || []).filter((x) => x && x.url && !/\.(mp4|webm)$/i.test(x.url || "")).map((x) => mediaUrl(x.url)).slice(-4);
+    const items = [["Co-ord set", "79,95"], ["Basic T-shirt", "39,95"], ["Lounge set", "74,95"], ["Gestreepte top", "49,95"]];
+    const heart = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.6C1.5 7.4 3.8 4 7.3 4c2 0 3.6 1.1 4.7 2.8C13.1 5.1 14.7 4 16.7 4c3.5 0 5.8 3.4 4.6 6.9-1.8 5-9.3 9.6-9.3 9.6z"/></svg>';
+    const css = `.${id}-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}.${id}-t{display:grid;gap:.45rem}.${id}-m{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:var(--radius,10px);background:var(--line,#e2e8f0)}.${id}-m img{width:100%;height:100%;object-fit:cover;display:block}`
+      + `.${id}-h{position:absolute;top:.6rem;right:.6rem;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9);color:#111}.${id}-r{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.${id}-d{display:flex;gap:.3rem}.${id}-d i{width:12px;height:12px;border-radius:50%;border:1px solid #0002}`;
+    const tiles = items.map(([n, p], k) => `<div class="${id}-t"><div class="${id}-m">${pics[k] ? `<img loading="lazy" decoding="async" src="${esc(pics[k])}" alt="">` : (none ? `<img src="${esc(none)}" alt="">` : "")}<span class="${id}-h">${heart}</span></div><div class="${id}-r"><div><b>${n}</b><div>€ ${p}</div></div><div class="${id}-d"><i style="background:var(--primary,#933131)"></i><i style="background:#d9c7bd"></i>${k % 2 ? '<i style="background:#3b3b3b"></i>' : ""}</div></div></div>`).join("");
+    return `<div data-sysobject-preview="${esc(slug)}"><style>${css}</style><div class="${id}-g">${tiles}</div>${tag}</div>`;
+  }
   if (!/^media-/.test(slug)) {
     return `<div data-sysobject-preview="${esc(slug)}" style="border:1px dashed var(--line,#cbd5e1);border-radius:var(--radius,10px);padding:1.6rem 1rem;text-align:center"><b>${name}</b><div style="opacity:.65;font-size:.85rem;margin-top:.25rem">Dit onderdeel van easy2edit komt hier, met de echte inhoud.</div></div>`;
   }

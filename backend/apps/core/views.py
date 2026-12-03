@@ -2085,6 +2085,16 @@ def theme_pack(request, key):
     return Response({"packs": themepacks.listing()})
 
 
+@api_view(["GET"])
+@permission_classes(PACKS)
+def theme_pack_values(request, key):
+    """All the settings of one theme (merged with the defaults) and the schema: the Thema menu of the page editor edits the theme of a page with them."""
+    man = themepacks.manifest_of(key)
+    if not man:
+        return _bad("Dit themapakket bestaat niet.", status.HTTP_404_NOT_FOUND)
+    return Response({**_theme_payload(theme.merged(man["values"]), with_schema=True), "key": key, "name": man["name"], "builtin": key in themepacks.BUILTIN_KEYS()})
+
+
 def _pack_call(fn, *a):
     try:
         fn(*a)

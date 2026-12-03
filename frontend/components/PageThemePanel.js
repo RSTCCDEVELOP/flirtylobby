@@ -1,0 +1,140 @@
+// Copyright & Ownership Notice
+// easy2Edit is the exclusive legal property of RST Coaching & Consultancy B.V. (RSTCC),
+// owned by Ronald Stolk. All rights reserved. Any unauthorized use, copying, modification,
+// reproduction, distribution, or commercial exploitation of Easy2Edit, including its source code,
+// is strictly prohibited without prior written permission from Ronald Stolk or RSTCC.
+// website https://rstcc.net
+
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { api, errorText } from "../lib/api";
+import { lvl } from "../lib/perms";
+import { tx } from "../lib/t";
+import Collapsible from "./Collapsible";
+import { IconPalette } from "./Icons";
+import Loading from "./Loading";
+import PageThemePicker, { ThemeSwatch } from "./PageThemePicker";
+import { useSession } from "./Session";
+import Tabs from "./Tabs";
+import { Field, TextStyles } from "./ThemeLook";
+
+// The tabs of the Thema menu: the groups of the theme, ordered the way a designer works (colours, text, shapes, layout, extras). Interface behaviour is not in a theme.
+const TABS = [
+  ["colors", "Kleuren", ["brand", "light", "dark", "mode"]],
+  ["text", "Tekst", ["typography", "textstyles"]],
+  ["shape", "Vorm", ["layout", "page_box"]],
+  ["layout", "Indeling", ["page_layout"]],
+  ["extra", "Extra", ["logo", "loader", "popups", "chat_look", "mouse_fx"]],
+];
+// the long group Pagina-indeling in parts, by the start of the key
+const PARTS = [["header", "Header en menu", /^(header|menu)_/], ["topbar", "Topbalk", /^topbar_/], ["footer", "Footer", /^footer_/], ["side", "Zijbalk", /^side_/], ["other", "Pagina en blokken", /./]];
+
+// The css of a theme limited to this page (like the server does for a page with its own theme): on .page-scope instead of :root.
+const scoped = (css) => String(css || "").replace(/html:root,html:root\[data-theme="light"\]/g, ".page-scope").replace(/html:root\[data-theme="dark"\]/g, 'html[data-theme="dark"] .page-scope').replace(/html:root/g, ".page-scope");
+function showLive({ css, fonts_url }) {  // the page shows the theme at once, before the page is loaded again
+  let st = document.getElementById("pb-page-theme-live");
+  if (!st) { st = document.createElement("style"); st.id = "pb-page-theme-live"; document.head.appendChild(st); }
+  st.textContent = scoped(css);
+  document.querySelector(".site")?.classList.add("page-scope");
+  if (fonts_url && !document.querySelector(`link[href="${fonts_url}"]`)) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = fonts_url; document.head.appendChild(l); }
+}
+
+// The Thema menu of the page editor: the theme of THIS page, chosen in a popup, and every setting of it in tabs. The first change makes an own theme (a copy of the chosen one,
+// or of the theme of the website), kept with the website (its folder in /site and Admin → Thema → Thema's) and set as the theme of this page.
+export default function PageThemePanel() {
+  const { user, editing } = useSession();
+  const path = usePathname() || "/";
+  const [page, setPage] = useState(null);
+  const [d, setD] = useState(null);  // {key, name, builtin, values, schema}
+  const [tab, setTab] = useState("colors");
+  const [msg, setMsg] = useState("");
+  const [state, setState] = useState("");  // "", "saving", "saved"
+  const own = useRef(null);  // the promise of the own theme while it is made
+  const timer = useRef(null);
+  const pending = useRef({});
+  const allowed = editing && user && lvl(user, "pages") >= 2 && lvl(user, "theme") >= 1;
+
+  useEffect(() => {
+    if (!allowed) return;
+    const clean = path.length > 1 ? path.replace(/\/$/, "") : path;
+    api("/pages/").then(({ pages }) => { const p = pages.find((x) => x.path === clean); if (p) setPage(p); else setMsg(tx("Deze pagina staat niet in Admin → Pagina's, dus ze kan geen eigen thema hebben.")); }).catch((e) => setMsg(errorText(e)));
+  }, [allowed, path]);
+  const themeKey = page?.setup?.theme || "";
+  const load = (key) => (key ? api(`/theme/packs/${encodeURIComponent(key)}/values/`) : api("/theme/").then((t) => ({ ...t, key: "", name: tx("Zoals de website"), builtin: true })));
+  useEffect(() => { if (page) load(themeKey).then(setD).catch((e) => setMsg(errorText(e))); }, [page?.id, themeKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  async function setPageTheme(key) {  // the theme of this page (also tells the Page panel, so it does not save an old one)
+    const setup = { ...(page.setup || {}), theme: key };
+    const r = await api(`/pages/${page.id}/`, { method: "PATCH", body: { setup } });
+    setPage((p) => ({ ...p, ...(r && r.id ? r : {}), setup: r?.setup || setup }));
+    window.dispatchEvent(new CustomEvent("page-theme-set", { detail: key }));
+  }
+  async function ownTheme() {  // the key of an own theme of this page, made at the first change
+    if (d.key && !d.builtin) return d.key;
+    if (!own.current) {
+      own.current = (async () => {
+        const title = typeof page.title === "object" && page.title ? Object.values(page.title).find(Boolean) : page.title;
+        const name = `${title || page.key} (${tx("eigen thema")})`.slice(0, 60);
+        const r = await api("/theme/packs/create/", { method: "POST", body: d.key ? { name, copy_of: d.key } : { name, from_current: true } });
+        await setPageTheme(r.key);
+        setD((x) => ({ ...x, key: r.key, name, builtin: false }));
+        return r.key;
+      })().finally(() => { setTimeout(() => { own.current = null; }, 0); });
+    }
+    return own.current;
+  }
+  function change(key, v) {
+    const values = { ...d.values, [key]: v };
+    setD((x) => ({ ...x, values }));
+    pending.current[key] = v;
+    clearTimeout(timer.current);
+    setState("saving");
+    timer.current = setTimeout(async () => {
+      const send = pending.current; pending.current = {};
+      try {
+        api("/theme/preview/", { method: "POST", body: { values } }).then(showLive).catch(() => {});
+        const k = await ownTheme();
+        await api(`/theme/packs/${encodeURIComponent(k)}/`, { method: "PATCH", body: { values: send } });
+        setState("saved"); setMsg("");
+      } catch (e) { setState(""); setMsg(errorText(e)); }
+    }, 350);
+  }
+  async function choose(key) {
+    setMsg("");
+    try { await setPageTheme(key); const nd = await load(key); setD(nd); if (key) showLive(nd); else { document.getElementById("pb-page-theme-live")?.remove(); document.querySelector(".site")?.classList.remove("page-scope"); } }
+    catch (e) { setMsg(errorText(e)); }
+  }
+
+  if (!allowed) return <p className="muted pb-sb-hint">{tx("Je hebt geen rechten om het thema van deze pagina te wijzigen.")}</p>;
+  if (msg && !page) return <p className="muted pb-sb-hint">{msg}</p>;
+  if (!page || !d) return <p className="muted pb-sb-hint"><Loading /></p>;
+  const groups = Object.fromEntries((d.schema || []).map((g) => [g.key, g]));
+  const fields = (list) => <div className="theme-grid">{list.map((f) => <Field key={f.key} f={f} value={d.values[f.key]} onChange={(v) => change(f.key, v)} />)}</div>;
+  const group = (g) => g && (g.key === "textstyles" ? <TextStyles g={g} values={d.values} change={change} /> : fields(g.fields));
+  const cur = TABS.find((t) => t[0] === tab) || TABS[0];
+  return (
+    <div className="pb-theme" style={{ display: "grid", gap: ".9rem" }}>
+      <section className="pgs-card" style={{ display: "grid", gap: ".6rem" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
+          <IconPalette />
+          <strong style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{d.name}</strong>
+          <span className="badge">{!d.key ? tx("Website") : d.builtin ? tx("Standaard thema") : tx("Eigen thema")}</span>
+        </div>
+        <PageThemePicker value={themeKey} onChange={choose} compact />
+        <small className="muted">{!d.key || d.builtin ? tx("Pas hieronder iets aan: er wordt dan een eigen thema voor deze pagina gemaakt en bij de website bewaard. Het standaard thema blijft zoals het is.") : tx("Dit eigen thema is van deze pagina; wijzigingen worden meteen bewaard en getoond.")}</small>
+        {state && <small className="muted" aria-live="polite">{state === "saving" ? tx("Opslaan…") : tx("Opgeslagen")}</small>}
+        {msg && <div className="alert">{msg}</div>}
+      </section>
+      <Tabs className="tabs-one-row" value={tab} onChange={setTab} tabs={TABS.map(([k, l]) => [k, tx(l)])} />
+      {cur[0] === "layout" && groups.page_layout ? PARTS.map(([k, l, re], i) => {
+        const taken = PARTS.slice(0, i).map((p) => p[2]);
+        const list = groups.page_layout.fields.filter((f) => re.test(f.key) && !taken.some((t) => t.test(f.key)));
+        return list.length ? <Collapsible key={k} id={`pbt-${k}`} title={tx(l)} className="theme-group">{fields(list)}</Collapsible> : null;
+      }) : cur[2].filter((k) => groups[k]).map((k, i) => (
+        <Collapsible key={k} id={`pbt-${k}`} title={groups[k].label} className="theme-group" defaultOpen={i === 0}>{group(groups[k])}</Collapsible>
+      ))}
+    </div>
+  );
+}

@@ -301,6 +301,7 @@ urlpatterns = [
     path("theme/import/<uuid:pk>/refine/", views.theme_import_refine),
     path("theme/packs/<slug:key>/", views.theme_pack),
     path("theme/packs/<slug:key>/assets/", views.theme_pack_assets),
+    path("theme/packs/<slug:key>/values/", views.theme_pack_values),
     path("theme/packs/<slug:key>/slot/<str:slot>/", views.theme_pack_slot),
     path("theme/packs/<slug:key>/home/", views.theme_pack_home_add),
     path("theme/packs/<slug:key>/home/<int:index>/", views.theme_pack_home_del),

@@ -95,8 +95,8 @@ def send(email, ip="", show_code=False):
     if reseller or owner:
         try:  # in this phase the e-mail must always go out (also in the sandbox): a code that never arrives stops the onboarding
             sending.send_email(e, "Je code om je als reseller aan te melden bij easy2edit",
-                               f"Hallo {person['name'] or e},\n\nJe code om je installatie aan te melden als {'beheerder van deze easy2edit server' if owner else f'reseller van easy2edit ({reseller.name})'}: {code}\n\n"
-                               f"De code is {LIFETIME // 60} minuten geldig. Heb je dit niet aangevraagd, dan kun je deze e-mail negeren.", force_real=True)
+                               f"Hallo {person['name'] or e},\n\nJe code om je installatie aan te melden als {'beheerder van deze easy2edit server' if owner else f'reseller van easy2edit ({reseller.name})'}:\n\n{code}\n\n"
+                               f"De code is {LIFETIME // 60} minuten geldig. Heb je dit niet aangevraagd, dan kun je deze e-mail negeren.", force_real=True, code=code)
         except Exception as ex:  # noqa: BLE001 - not linked, not reachable ...: said on the screen, not pretended
             cache.delete(f"rsignup:ch:{challenge}")
             raise ValueError(f"De e-mail met de code kon niet worden verstuurd: {str(ex)[:150] or 'de e-mail is niet ingesteld op de easy2edit server'}.") from ex

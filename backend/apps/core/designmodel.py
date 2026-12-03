@@ -600,7 +600,11 @@ def master_prompt_short():
             "different hero concepts (at most ONE conventional split hero with the headline left and a rectangular picture right), different navigation (at least two structures), typography, section order and rhythm, card and button style, "
             "footer; they must still differ in grayscale. HERO CONCEPTS: " + heroes + ". Do not repeat 'hero, benefits, three cards, about, testimonials, footer'; vary section height, alignment and column proportions; not every section is a card. "
             "FOUR BACKGROUND LEVELS, each independently editable: page, container, section, component. Photography is separate from editable text (never text in a picture); give alt text and a focal point. Responsive at 1920, 1440, 1280, 768 and 390 px "
-            "without horizontal scrolling; WCAG 2.2 AA. Before delivering several designs compare them side by side and redesign the most repetitive one.")
+            "without horizontal scrolling; WCAG 2.2 AA. Before delivering several designs compare them side by side and redesign the most repetitive one. "
+            "LESSONS FROM REVIEWS: a design (mock-up) of the customer wins over every model: its header, top bar, hero type, section order, words and photo style; "
+            "a shop shows its products with the products object of the webshop, never static cards without photos; a shop header has no contact button and no Home link (the logo is home); "
+            "fashion photos show models wearing the items, never stacks of products or designers at work; one h1 per page; the header, footer and sections share ONE content width; "
+            "headings are in the language of the website; serif or italic display headings with plain sans-serif text are a font pair (serif-sans).")
 
 
 def hero_concept_of(model):

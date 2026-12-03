@@ -24,6 +24,9 @@ import KitScope from "../lib/ui-kit/KitScope";
 import { RichText } from "./SmallEditor";
 import AddressFinder from "./AddressFinder";
 import KvkSearch from "./KvkSearch";
+
+// the search panel of a step (easy2edit and KVK): one tinted block over the whole width, like the address finder
+const FIND_BOX = { gridColumn: "1 / -1", display: "grid", gap: ".7rem", padding: ".85rem 1rem", borderRadius: "var(--e2e-radius, 10px)", border: "1px solid color-mix(in srgb, var(--e2e-primary, var(--blue)) 22%, transparent)", background: "color-mix(in srgb, var(--e2e-primary, var(--blue)) 6%, transparent)" };
 import CodeInput from "./CodeInput";
 import { setBlock, useSandboxFirst } from "../lib/firstRun";
 import Loading from "./Loading";
@@ -372,6 +375,13 @@ export default function SetupWizard() {
     setErrs((x) => ({ ...x, company_name: "", street: "", house_number: "", postal_code: "", city: "", country: "" }));
     if (v(f.postal_code) && v(f.house_number)) lookupAddress({ postal_code: v(f.postal_code).replace(/\s/g, ""), house_number: v(f.house_number) });
   };
+  const kvkRow = kvkOk && (  // the KVK button with what it does, in the tinted search panel of the step
+    <div style={{ display: "flex", alignItems: "center", gap: ".75rem", flexWrap: "wrap" }}>
+      <KvkSearch canEdit asButton noPersons initial={form.company_name} onFill={fillFromKvk} />
+      <span className="e2e-hint" style={{ flex: "1 1 16rem", margin: 0 }}>{tx("Zoek het bedrijf in het Handelsregister van de KVK: naam en adres worden ingevuld (alleen voor superadmins).")}</span>
+    </div>
+  );
+
   const lookupAddress = async (r) => {  // the chosen address: does a company of the easy2edit server have it already? Then the contact person can be chosen from the linked names
     if (!["linked", "server"].includes(d?.license_server?.mode)) return;
     setOwner({ source: "entity", checked: "", status: "", challenge: "", hint: "", code: "", busy: false, error: "" });
@@ -519,23 +529,26 @@ export default function SetupWizard() {
               {step === "site" && <>
                 {field("site_name", tx("Naam van de website"))}
                 {field("frontend_url", tx("Hoofd-URL"), { placeholder: "www.voorbeeld.nl", inputMode: "url", title: tx("Het hoofdadres van de website, zonder pad of slash erachter. Dit staat ook op het licentiescherm.") })}
-                <div className="e2e-field">
+                <div className="e2e-field" style={{ gridColumn: "1 / -1" }}>
                   <label className="e2e-label" htmlFor="sw-company_name"><span>{tx("Bedrijfsnaam")} <span style={{ color: "var(--e2e-danger)" }} aria-hidden="true">*</span></span></label>
-                  <div style={{ display: "flex", gap: ".5rem", alignItems: "stretch" }}>
-                    <input id="sw-company_name" className={`e2e-input${errs.company_name ? " e2e-input--error" : ""}`} style={{ flex: 1, minWidth: 0 }} value={form.company_name || ""} onChange={set("company_name")} autoComplete="organization" aria-invalid={errs.company_name ? "true" : undefined} aria-required="true" />
-                    {kvkOk && <KvkSearch canEdit asButton noPersons initial={form.company_name} onFill={fillFromKvk} />}
-                  </div>
+                  <input id="sw-company_name" className={`e2e-input${errs.company_name ? " e2e-input--error" : ""}`} value={form.company_name || ""} onChange={set("company_name")} autoComplete="organization" aria-invalid={errs.company_name ? "true" : undefined} aria-required="true" />
                   {errs.company_name && <span className="e2e-error">{errs.company_name}</span>}
                 </div>
-                {d?.license_server?.mode === "linked" ? (
-                  <div className="e2e-field">
-                    <label className="e2e-label" htmlFor="sw-company_find"><span>{tx("Bestaand bedrijf zoeken bij easy2edit")}</span></label>
-                    <div style={{ display: "flex", gap: ".5rem", alignItems: "stretch" }}>
-                      <input id="sw-company_find" type="search" className="e2e-input" style={{ flex: 1, minWidth: 0 }} value={finder.q} placeholder={tx("Naam, adres, postcode of e-mailadres")} onChange={(e) => setFinder((f) => ({ ...f, q: e.target.value }))} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); searchCompanies(); } }} autoComplete="off" />
-                      <button type="button" className="btn" disabled={finder.busy || finder.q.trim().length < 3} onClick={searchCompanies}>{finder.busy && !finder.entity ? tx("Bezig…") : tx("Zoeken")}</button>
-                    </div>
+                {(d?.license_server?.mode === "linked" || kvkOk) && (
+                  <div style={FIND_BOX}>
+                    <strong style={{ fontSize: ".9rem" }}>{tx("Bedrijf opzoeken")}</strong>
+                    {d?.license_server?.mode === "linked" && (
+                      <div className="e2e-field">
+                        <label className="e2e-label" htmlFor="sw-company_find"><span>{tx("Bestaand bedrijf zoeken bij easy2edit")}</span></label>
+                        <div style={{ display: "flex", gap: ".5rem", alignItems: "stretch" }}>
+                          <input id="sw-company_find" type="search" className="e2e-input" style={{ flex: 1, minWidth: 0 }} value={finder.q} placeholder={tx("Naam, adres, postcode of e-mailadres")} onChange={(e) => setFinder((f) => ({ ...f, q: e.target.value }))} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); searchCompanies(); } }} autoComplete="off" />
+                          <button type="button" className="btn" disabled={finder.busy || finder.q.trim().length < 3} onClick={searchCompanies}>{finder.busy && !finder.entity ? tx("Bezig…") : tx("Zoeken")}</button>
+                        </div>
+                      </div>
+                    )}
+                    {kvkRow}
                   </div>
-                ) : <span />}
+                )}
                 {foundBlock}
               </>}
               {step === "address" && <>
@@ -547,7 +560,7 @@ export default function SetupWizard() {
                   <span className="e2e-hint">{tx("De bedrijfsnaam verander je bij Website.")}</span>
                 </div>
                 <AddressFinder span="auto" onQuery={(q) => { const m = String(q).match(/(\d{4})\s?([A-Za-z]{2})(?:\s+(\d{1,5}\s?[A-Za-z]?))?/); if (m) lookupAddress({ postal_code: m[1] + m[2].toUpperCase(), house_number: (m[3] || "").replace(/\s/g, "") }); }} onPick={(r) => { setForm((f) => ({ ...f, street: r.street || f.street, house_number: r.house_number || "", postal_code: r.postal_code || f.postal_code, city: r.city || f.city, country: r.country || f.country })); setErrs((x) => ({ ...x, street: "", house_number: "", postal_code: "", city: "", country: "" })); lookupAddress(r); }} />
-                {kvkOk && <div className="e2e-field" style={{ gridColumn: "1 / -1", flexDirection: "row", display: "flex", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}><KvkSearch canEdit asButton noPersons initial={form.company_name} onFill={fillFromKvk} /><span className="e2e-hint">{tx("Zoek het bedrijf in het Handelsregister van de KVK: naam en adres worden ingevuld (alleen voor superadmins).")}</span></div>}
+                {kvkOk && <div style={FIND_BOX}>{kvkRow}</div>}
                 {foundBlock}
                 {field("street", tx("Straat"), { autoComplete: "address-line1", span: "1 / -1" })}
                 {field("house_number", tx("Huisnummer"), { maxLength: 12 })}

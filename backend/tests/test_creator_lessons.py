@@ -114,3 +114,35 @@ def test_quoted_words_of_a_model_are_examples():
     assert sitecreator.EXAMPLE_NOTE in out["cells"][0]["goal"] and sitecreator.EXAMPLE_NOTE in out["cells"][0]["also"][0]["goal"] and out["goal"] == "x"
     assert sitecreator.example_words({"tag": "ui-usp-bar", "goal": "Three promises"})["goal"] == "Three promises"
     assert len(sitecreator.example_words({"tag": "x", "goal": "'abc' " + "y" * 400})["goal"]) <= 300
+
+
+def test_pictures_of_the_chat_are_kept_as_designs_and_read_back(tmp_path, settings):
+    import base64
+
+    settings.MEDIA_ROOT = str(tmp_path)
+    png = base64.b64encode(b"\x89PNG fake").decode()
+    b = sitecreator.keep_design_shots(1, {}, [("image/png", png)] * (sitecreator.DESIGN_SHOTS_MAX + 2))
+    assert len(b["design_shots"]) == sitecreator.DESIGN_SHOTS_MAX and b["design_shots"][0].endswith(".png")
+    shots = sitecreator.upload_shots(b, 3)
+    assert len(shots) == 3 and shots[0] == ("image/png", png)
+
+
+def test_a_model_heading_is_in_the_language_of_the_site():
+    s = {"id": "fav", "title": "Favourites"}
+    assert sitecreator.model_heading(s, {"fav": "Onze favorieten"}, {"lang": "Nederlands"})["title"] == "Onze favorieten"
+    assert sitecreator.model_heading(s, {}, {"lang": "Nederlands"})["title"] == ""
+    assert sitecreator.model_heading(s, {}, {"lang": "English"})["title"] == "Favourites"
+
+
+def test_one_content_width_for_header_footer_and_sections_and_the_customer_width_wins():
+    css = sitecreator.layout_css({"max_width": 0})
+    assert f"--e2e-container: {sitecreator.CONTENT_CAP}px" in css
+    assert sitecreator.max_width_of({"design_model": "shop-split", "max_width": 1280, "design_shots": ["x.png"]}) == 1280
+    assert sitecreator.max_width_of({"design_model": "shop-split", "max_width": 1280}) == 0
+
+
+def test_the_elegant_font_pair_and_no_cta_button_in_a_shop_nav():
+    v = sitecreator.theme_values({"font": "serif-sans"})
+    assert v.get("font_heading") and "Georgia" in str(v["font_heading"])
+    html = '<nav><a href="/">Home</a><a class="e2e-btn e2e-nav__cta" href="/shop">Shop nu</a></nav>'
+    assert sitecreator.NAV_CTA_RE.sub("", html) == '<nav><a href="/">Home</a></nav>'

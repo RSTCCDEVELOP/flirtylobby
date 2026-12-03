@@ -5688,3 +5688,15 @@ html[data-box="boxed"] body { width: 100%; max-width: var(--content-w, 1100px); 
 html[data-box="boxed"][data-boxfx="1"] body { background-image: var(--box-layers); background-size: var(--box-size, cover); background-position: var(--box-pos, center); background-repeat: var(--box-repeat, no-repeat); }
 html[data-box="boxed"] .site-header, html[data-box="boxed"] .site-footer { max-width: 100%; }
 @media (max-width: 1100px) { html[data-box="boxed"] body { margin-left: 0; margin-right: 0; border-radius: 0; } }
+
+/* The content block of a page (Page -> Design): one background behind all the blocks, as wide as the header (follows Header: width), the content column or the whole page */
+.page-content-block { box-sizing: border-box; width: 100%; margin: 1rem auto; padding: var(--pcb-pad, 0px) 0; border-radius: var(--pcb-radius, 0px); background-size: cover; background-position: center; background-repeat: no-repeat; overflow: hidden; }
+.page-content-block[data-cw="column"], html:not([data-hwidth="full"]) .page-content-block[data-cw="header"] { max-width: var(--content-w, 1100px); width: calc(100% - 1.5rem); }
+.page-content-block[data-cw="full"] { border-radius: 0; margin: 0; }
+.page-content-block > :first-child { margin-top: 0; }
+
+/* The one-row tabs in the narrow panel of the page editor fit the panel: every tab shrinks a little (smaller text and space) instead of running off to the right */
+.pb-sidebar .pb-sb-body { container-type: inline-size; }
+.pb-sidebar .tabs-pro.tabs-one-row { overflow-x: visible; gap: 2px; }
+.pb-sidebar .tabs-pro.tabs-one-row .tab-pro { flex: 1 1 auto; min-width: 0; padding: .5rem .35rem; font-size: clamp(.66rem, 2.5cqi, .8rem); text-align: center; justify-content: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pb-sidebar .tabs-pro.tabs-one-row .tab-pro > span:not(.tab-ico):not(.tab-badge) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

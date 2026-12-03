@@ -7,12 +7,13 @@
 
 import FloatingUser from "./FloatingUser";
 import SiteFooter from "./SiteFooter";
+import PageContentBlock from "./PageContentBlock";
 import PageSpace from "./PageSpace";
 import SiteHeader from "./SiteHeader";
 import TopBlock from "./TopBlock";
 import Topbar from "./Topbar";
 
-// The frame of a public page: header, the page and footer, as the setup of the page says (header or footer off, its own theme limited to this page, space above the header and below the footer).
+// The frame of a public page: header, the page and footer, as the setup of the page says (header or footer off, its own theme limited to this page, space above the header and below the footer, the content block behind all the blocks: tab Design).
 export default function PageShell({ setup, children }) {
   return (
     <div className={`site${setup?.theme ? " page-scope" : ""}`}>
@@ -22,7 +23,7 @@ export default function PageShell({ setup, children }) {
       <PageSpace which="header" initial={setup?.header_space} />
       {setup?.header !== false ? <SiteHeader noTopbar /> : <FloatingUser />}
       <TopBlock data={setup?.topblock} />
-      {children}
+      <PageContentBlock initial={setup?.content}>{children}</PageContentBlock>
       {setup?.footer !== false && <SiteFooter />}
       <PageSpace which="footer" initial={setup?.footer_space} />
     </div>

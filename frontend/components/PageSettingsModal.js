@@ -60,15 +60,14 @@ const emptySeo = { title: "", description: "", og_media: null, og_image: null, n
 // Pop-up with the basics of one page: name, audience, SEO per language and a background (picture or video) from the media library.
 export default function PageSettingsModal({ ai, page, languages, defaultLang, onClose, onSaved, canSeo, docked = false, lead = null }) {  // docked: in the panel of the editor, not a window; lead: the layout settings of the page (first tab "Indeling")
   const langs = languages.length ? languages : [{ code: "nl", native_name: "Nederlands" }];
-  const [tab, setTab] = useState(lead ? "layout" : "general");
+  const [tab, setTab] = useState(() => { const t = typeof window !== "undefined" && window.__pbPageTab; if (t) window.__pbPageTab = ""; return t || (lead ? "layout" : "general"); });  // (the Page pulldown can open a tab: Top block)
+  useEffect(() => { const on = (e) => { setTab(e.detail); window.__pbPageTab = ""; }; window.addEventListener("pb-page-tab", on); return () => window.removeEventListener("pb-page-tab", on); }, []);
   const [imp, setImp] = useState(null); // did this page come from Website ontwerpen? (then it has a tab Import)
   useEffect(() => { api(`/siteimport/page/${page.key}/`).then((i) => setImp(i?.imported ? i : null)).catch(() => {}); }, [page.key]);
   const [form, setForm] = useState({ slugs: { ...(page.slugs || {}) }, title: { ...page.title }, audience: page.audience, new_tab: !!page.new_tab, url: page.url || "" });
-  const [setup, setSetup] = useState({ theme: page.setup?.theme || "", header: page.setup?.header || "", footer: page.setup?.footer || "", header_space: page.setup?.header_space || 0, footer_space: page.setup?.footer_space || 0 }); // this page only: its own theme, header and footer
+  const [setup, setSetup] = useState({ theme: page.setup?.theme || "", header: page.setup?.header || "", footer: page.setup?.footer || "", header_space: page.setup?.header_space || 0, footer_space: page.setup?.footer_space || 0, content: page.setup?.content || {} }); // this page only: its own theme (also for its header and footer), the space around them and the content block (tab Design)
   const [tb, setTb] = useState({ on: !!page.topblock?.on, items: page.topblock?.items || [], align: page.topblock?.align || "between", size: page.topblock?.size || "normal", divider: page.topblock?.divider !== false, bg: page.topblock?.bg || "", fg: page.topblock?.fg || "" });  // the top block of the page
   const [tbLang, setTbLang] = useState(defaultLang || langs[0].code);
-  const [themes, setThemes] = useState([]);
-  const [defaults, setDefaults] = useState({ page_header: "show", page_footer: "show" });
   const [mo, setMo] = useState({ devices: { desktop: page.devices?.desktop !== false, tablet: page.devices?.tablet !== false, mobile: page.devices?.mobile !== false }, cta: !!page.cta, label_link: !!page.label_link }); // the item in the header menu
   const [bg, setBg] = useState(bgOf(page.background));
   const [selCell, setSelCell] = useState(-1);  // the picture of the background that is selected for its rounded corners
@@ -85,11 +84,6 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
   const [busy, setBusy] = useState(false);
   const hasPath = page.path?.startsWith("/");
   const canSetup = (page.kind === "content" || page.kind === "system") && page.scope !== "private";
-  useEffect(() => {
-    if (!canSetup) return;
-    api("/theme/packs/").then((d) => setThemes((d.packs || []).filter((x) => x.builtin || x.enabled).map((x) => ({ key: x.key, name: x.name })))).catch(() => {});
-    api("/theme/").then((d) => setDefaults({ page_header: d.values?.page_header || "show", page_footer: d.values?.page_footer || "show" })).catch(() => {});
-  }, [canSetup]);
   const [trProg, setTrProg] = useState(null); // {done, total} while Claude translates the name
   const [allProg, setAllProg] = useState(null); // {done, total} while Claude makes every text and the SEO of this page in every language
   async function translateEverything() {
@@ -146,7 +140,12 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
   const dirty = useRef(false);
   const mounted = useRef(false);
   // live: the sliders of the space above the header and below the footer show their result on the page at once (the page listens to "page-space"); closing without saving puts the saved values back
-  useEffect(() => { window.dispatchEvent(new CustomEvent("page-topblock", { detail: tb })); }, [tb]);
+  const tbLive = { ...tb, on: (tb.items || []).some((it) => Object.values(it.text || {}).some((t) => String(t || "").trim())) };  // the top block shows as soon as it has a text (no switch)
+  useEffect(() => { window.dispatchEvent(new CustomEvent("page-topblock", { detail: tbLive })); }, [tb]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const on = (e) => setSetup((x) => ({ ...x, theme: e.detail || "" })); window.addEventListener("page-theme-set", on); return () => window.removeEventListener("page-theme-set", on); }, []);  // the Thema menu chose a theme for this page
+  const contentSaved = useRef(page.setup?.content || {});
+  useEffect(() => { window.dispatchEvent(new CustomEvent("page-content", { detail: setup.content || {} })); }, [JSON.stringify(setup.content || {})]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => { if (!docked) window.dispatchEvent(new CustomEvent("page-content", { detail: contentSaved.current })); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const spaceSaved = useRef({ header: page.setup?.header_space || 0, footer: page.setup?.footer_space || 0 });
   useEffect(() => { window.dispatchEvent(new CustomEvent("page-space", { detail: { header: setup.header_space || 0, footer: setup.footer_space || 0 } })); }, [setup.header_space, setup.footer_space]);
   useEffect(() => () => { if (!docked) window.dispatchEvent(new CustomEvent("page-space", { detail: spaceSaved.current })); }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -173,13 +172,14 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
     setBusy(true); setError("");
     try {
       const body = { title: form.title, background: bgBody() };
-      if (canSetup) { body.setup = setup; body.topblock = tb; }
+      if (canSetup) { body.setup = setup; body.topblock = tbLive; }
       if (page.kind !== "system") { body.audience = form.audience; body.new_tab = form.new_tab; }
       if (canRights) body.rights = rows;
       body.devices = mo.devices; body.cta = mo.cta; if (page.kind === "menu") body.label_link = mo.label_link;
       if (page.kind === "link") body.url = form.url;
       if (page.has_slugs) body.slugs = Object.fromEntries(langs.map((l) => [l.code, form.slugs?.[l.code] || ""])); // only the languages that are on are shown; the others get an address by themselves
       await api(`/pages/${page.id}/`, { method: "PATCH", body });
+      contentSaved.current = setup.content || {};
       spaceSaved.current = { header: setup.header_space || 0, footer: setup.footer_space || 0 };
       if (canSeo && hasPath && !seoNote) {
         const start = JSON.parse(seoStart);
@@ -196,7 +196,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
     } catch (err) { setError(errorText(err)); setBusy(false); }
   }
 
-  const tabs = [...(lead ? [["layout", "Indeling", <IconSliders key="l" />]] : []), ["general", "Algemeen", <IconSliders key="g" />], ...(imp ? [["import", "Import", <IconSliders key="i" />]] : []), ...(page.has_slugs ? [["slugs", "Adres", <IconSearch key="a" />]] : []), ["menu", "Menu", <IconSliders key="m" />], ["footer", "Footer", <IconSliders key="f" />], ...(canSetup ? [["setup", "Pagina-opzet", <IconSliders key="o" />], ["topblock", "Top block", <IconSliders key="tb" />]] : []), ...(page.kind !== "system" ? [["security", "Beveiliging", <IconUser key="u" />]] : []), ["rights", "Rechten", <IconUser key="r" />], ["seo", "SEO", <IconSearch key="s" />], ["background", "Achtergrond", <IconImage key="b" />], ...(page.kind === "content" ? [["layout", "Opmaak", <IconSliders key="l" />]] : [])];
+  const tabs = [...(lead ? [["layout", "Indeling", <IconSliders key="l" />]] : []), ["general", "Algemeen", <IconSliders key="g" />], ...(imp ? [["import", "Import", <IconSliders key="i" />]] : []), ...(page.has_slugs ? [["slugs", "Adres", <IconSearch key="a" />]] : []), ["menu", "Menu", <IconSliders key="m" />], ["footer", "Footer", <IconSliders key="f" />], ...(canSetup ? [["setup", "Pagina-opzet", <IconSliders key="o" />], ["design", "Design", <IconImage key="d" />], ...(tab === "topblock" ? [["topblock", "Top block", <IconSliders key="tb" />]] : [])] : []), ...(page.kind !== "system" ? [["security", "Beveiliging", <IconUser key="u" />]] : []), ["rights", "Rechten", <IconUser key="r" />], ["seo", "SEO", <IconSearch key="s" />], ["background", "Achtergrond", <IconImage key="b" />], ...(page.kind === "content" ? [["layout", "Opmaak", <IconSliders key="l" />]] : [])];
   return (
     <div className={docked ? "pgs-dockwrap" : "overlay"} onClick={docked ? undefined : onClose}>
       <form className={docked ? "pgs form docked" : "card modal pgs form"} onClick={(e) => e.stopPropagation()} onSubmit={save}>
@@ -254,24 +254,10 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
 
           {tab === "setup" && canSetup && (
             <>
-              <p className="muted" style={{ margin: 0 }}>{tx("De opzet van alleen deze pagina: een eigen thema en de header en footer aan of uit. Wat je leeg laat volgt het thema van de website; die standaard stel je in bij Thema → Layout.")}</p>
-              <label>{tx("Thema van deze pagina")}
-                <select value={setup.theme} onChange={(e) => setSetup({ ...setup, theme: e.target.value })}>
-                  <option value="">{tx("Zoals de website")}</option>
-                  {themes.map((t) => <option key={t.key} value={t.key}>{t.name}</option>)}
-                </select>
-              </label>
-              <div className="theme-grid">
-                <label>{tx("Header")}
-                  <select value={setup.header} onChange={(e) => setSetup({ ...setup, header: e.target.value })}>
-                    <option value="">{tx("Standaard van het thema")} ({defaults.page_header === "hide" ? tx("verborgen") : tx("getoond")})</option><option value="show">{tx("Tonen")}</option><option value="hide">{tx("Verbergen")}</option>
-                  </select>
-                </label>
-                <label>{tx("Footer")}
-                  <select value={setup.footer} onChange={(e) => setSetup({ ...setup, footer: e.target.value })}>
-                    <option value="">{tx("Standaard van het thema")} ({defaults.page_footer === "hide" ? tx("verborgen") : tx("getoond")})</option><option value="show">{tx("Tonen")}</option><option value="hide">{tx("Verbergen")}</option>
-                  </select>
-                </label>
+              <p className="muted" style={{ margin: 0 }}>{tx("De opzet van alleen deze pagina: een eigen thema en de ruimte boven de header en onder de footer. De header en de footer volgen het thema van deze pagina. Zonder eigen thema volgt de pagina het thema van de website.")}</p>
+              <div className="pgs-card" style={{ display: "flex", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
+                <span style={{ flex: "1 1 12rem" }}>{tx("Thema van deze pagina")}: <strong>{setup.theme ? setup.theme : tx("Zoals de website")}</strong></span>
+                <button type="button" className="btn primary" onClick={() => window.dispatchEvent(new Event("pb-open-theme"))}>{tx("Thema wijzigen")}</button>
               </div>
               <section className="pgs-card">
                 <label className="pgs-slide">
@@ -285,17 +271,59 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
                   <small className="muted">{tx("De ruimte onder de footer, aan de onderkant van de pagina.")}</small>
                 </label>
               </section>
-              <small className="muted">{tx("Het thema van de pagina bepaalt de kleuren, lettertypen en vormen. De indeling van de header en de footer volgt het thema van de website.")}</small>
+              <small className="muted">{tx("Het thema van de pagina bepaalt de kleuren, lettertypen en vormen, ook van de header en de footer.")}</small>
             </>
           )}
+          {tab === "design" && canSetup && (() => {
+            const c = setup.content || {};
+            const setC = (patch) => setSetup((x) => ({ ...x, content: { width: "header", ...(x.content || {}), ...patch } }));
+            const slide = (key, label, max, step, unit, hint) => (
+              <label className="pgs-slide">
+                <span className="pgs-slide-top"><span>{label}</span><strong>{unit === "%" ? Math.round((c[key] || 0) * 100) : c[key] || 0} {unit}</strong></span>
+                <input type="range" min={0} max={max} step={step} value={c[key] || 0} onChange={(e) => setC({ [key]: Number(e.target.value) })} />
+                {hint && <small className="muted">{hint}</small>}
+              </label>
+            );
+            return (
+              <>
+                <p className="muted" style={{ margin: 0 }}>{tx("Het contentblok is één achtergrond achter alle blokken van deze pagina: een kleur, een afbeelding of allebei. Kies hoe breed het is; zonder kleur en afbeelding is er geen contentblok.")}</p>
+                <section className="pgs-card">
+                  <strong>{tx("Contentblok")}</strong>
+                  <label>{tx("Breedte")}
+                    <select value={c.width || "header"} onChange={(e) => setC({ width: e.target.value })}>
+                      <option value="header">{tx("Zoals de header")}</option>
+                      <option value="column">{tx("Breedte van de inhoud")}</option>
+                      <option value="full">{tx("Volle breedte van de pagina")}</option>
+                    </select>
+                  </label>
+                  <label style={{ display: "flex", alignItems: "center", gap: ".6rem" }}>{tx("Achtergrondkleur")}<ColorInput value={c.bg || ""} tokens allowNone onValue={(x) => setC({ bg: x || "" })} style={{ width: 44, height: 34 }} /></label>
+                </section>
+                <section className="pgs-card">
+                  <strong>{tx("Achtergrondafbeelding")}</strong>
+                  {c.image ? (
+                    <div style={{ display: "grid", gap: ".5rem" }}>
+                      <div style={{ height: 120, borderRadius: 10, backgroundImage: `url("${c.image}")`, backgroundSize: "cover", backgroundPosition: "center", backgroundColor: c.bg || "transparent", border: "1px solid var(--line)" }} />
+                      <div className="row" style={{ justifyContent: "flex-start", gap: ".5rem" }}>
+                        <button type="button" className="btn" onClick={() => setPicker("content")}>{tx("Vervangen")}</button>
+                        <button type="button" className="btn" onClick={() => setC({ image: "", media: 0, shade: 0 })}><IconX width={14} height={14} /> {tx("Verwijderen")}</button>
+                      </div>
+                    </div>
+                  ) : <button type="button" className="btn" style={{ justifySelf: "start" }} onClick={() => setPicker("content")}><IconPlus width={14} height={14} /> {tx("Afbeelding kiezen")}</button>}
+                  {c.image && slide("shade", tx("Donkerte over de afbeelding"), 0.9, 0.05, "%", tx("Maakt de afbeelding donkerder, zodat de tekst erop goed leesbaar blijft."))}
+                </section>
+                <section className="pgs-card">
+                  {slide("padding", tx("Binnenruimte"), 160, 4, "px", tx("De ruimte boven en onder de blokken, binnen het contentblok."))}
+                  {slide("radius", tx("Ronde hoeken"), 60, 2, "px")}
+                </section>
+              </>
+            );
+          })()}
 
 
           {tab === "topblock" && canSetup && (() => {
             const setItem = (i, patch) => setTb({ ...tb, items: tb.items.map((x, n) => (n === i ? { ...x, ...patch } : x)) });
             return (
               <>
-                <p className="muted" style={{ margin: 0 }}>{tx("Een blok bovenaan de pagina, onder de header, met maximaal vier korte teksten en een icoon, bijvoorbeeld \"Gratis verzending in Nederland vanaf €75\".")}</p>
-                <label className="hed-sw" style={{ display: "flex", gap: ".6rem", alignItems: "center" }}><span className="switch"><input type="checkbox" checked={tb.on} onChange={(e) => setTb({ ...tb, on: e.target.checked })} /><span /></span><b>{tx("Top block tonen")}</b></label>
                 <div className="pgs-card"><TopBlock data={{ ...tb, on: true }} key={JSON.stringify(tb)} /></div>
                 <Tabs className="tabs-one-row" value={tbLang} onChange={setTbLang} tabs={langs.map((l) => [l.code, l.native_name || l.code])} />
                 <section className="pgs-card">
@@ -563,6 +591,9 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
           ) : picker === "bg-replace" ? (
             <MediaPicker kind="all" dock title={tx("Kies een andere afbeelding of video")} onClose={() => setPicker(null)}
               onPick={(i) => { setBg((x) => { const items = [...x.items]; while (items.length <= repl) items.push(null); items[repl] = mk(i); return { ...x, items: trim(items) }; }); setPicker(null); }} />
+          ) : picker === "content" ? (
+            <MediaPicker kind="image" title={tx("Kies de achtergrondafbeelding van het contentblok")} onClose={() => setPicker(null)}
+              onPick={(i) => { setSetup((x) => ({ ...x, content: { width: "header", ...(x.content || {}), image: i.url, media: i.id } })); setPicker(null); }} />
           ) : (
             <MediaPicker kind="image" onClose={() => setPicker(null)} onPick={(i) => { setCur({ og_media: i.id, og_image: i.url }); setPicker(null); }} />
           )}
