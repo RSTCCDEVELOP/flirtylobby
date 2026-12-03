@@ -5713,9 +5713,16 @@ html[data-box="boxed"] .site-header, html[data-box="boxed"] .site-footer { max-w
 .pb-theme .theme-field { display: grid; gap: .3rem; font-size: .8rem; overflow-wrap: anywhere; }
 .pb-theme .color-row { display: flex; gap: .4rem; align-items: center; min-width: 0; }
 .pb-theme .color-row > input:not([type="range"]) { flex: 0 1 5.5rem; width: 5.5rem !important; min-width: 0; }
+.pb-theme .theme-field[class] { justify-content: stretch; justify-items: stretch; align-items: stretch; text-align: left; width: 100%; }  /* the whole width of the panel, from left to right (not pushed to the right like the wide admin form) */
+.pb-theme .theme-field > span:first-child { text-align: left; }
+.pb-theme .theme-field select, .pb-theme .theme-field .color-row, .pb-theme .theme-grid > * { width: 100%; max-width: none; justify-self: stretch; }
+.pb-theme .theme-field .color-row > input:not([type="range"]):not([type="number"]) { flex: 1 1 auto; width: auto !important; }  /* the hex code takes the rest of the line */
+.pb-theme .theme-grid { justify-items: stretch; }
+.pb-theme label, .pb-theme .theme-group { text-align: left; }
 .pb-theme .color-row > input[type="range"] { flex: 1 1 auto; min-width: 0; }
 .pb-theme select, .pb-theme input[type="text"], .pb-theme input:not([type]) { max-width: 100%; }
 .pb-theme .pgs-card .badge { flex: 0 0 auto; white-space: nowrap; }
 .pb-theme .pgs-card small { overflow-wrap: anywhere; }
 .pb-theme .ts-level-grid { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
 .pb-theme .ts-level { padding: .7rem .7rem .8rem; }
+.pb-theme .theme-field.sec-toggle { display: flex; flex-direction: row; align-items: flex-start; gap: .6rem; padding: .7rem .75rem !important; }  /* a switch stays left of its text */
