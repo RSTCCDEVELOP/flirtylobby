@@ -142,6 +142,7 @@ export function PageMock({ type, logo, v = {}, scroll = false, words = false, he
     );
   }
   if (type === "foot") { // the footer in the picture: a small header and a strip of content, then the footer itself (it takes the room of the page)
+    if (head) return <div className="lay-page site footonly" {...attrs}><div className="lay-foot"><span className="lay-fbrand"><i /><b /></span><span className="lay-flinks"><b /><b /><b /></span><span className="lay-fsocial"><b /><b /><b /></span><span className="lay-fmeta"><b /><b /><b /></span><span className="lay-fbar"><b /><b /></span></div></div>;  // only the footer
     return (
       <div className="lay-page site footdemo" {...attrs}>
         <div className="lay-strip"><b /><b /></div>

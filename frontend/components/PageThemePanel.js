@@ -39,9 +39,10 @@ const PARTS = [["header", "Header en menu", /^(header|menu)_/], ["topbar", "Topb
 const SITE_MOCK = ["header_layout", "header_style", "header_sticky", "menu_style", "menu_case", "block_style", "page_header", "page_footer"];
 const FOOT_MOCK = ["footer_layout", "footer_tone", "footer_brand", "footer_social", "footer_meta", "footer_size"];
 const HEAD_ONLY = ["header_layout", "header_style", "menu_style", "menu_case"];  // these pictures show only the header bar
+const BAR_ONLY = [...HEAD_ONLY, ...FOOT_MOCK];  // header and footer pictures: only the header bar or only the footer
 const mockOf = (key) => (SITE_MOCK.includes(key) ? "site" : FOOT_MOCK.includes(key) ? "foot" : "");
 function Mock({ f, values, value }) {
-  return <span className={`lay-frame opt${HEAD_ONLY.includes(f.key) ? " headframe" : ""}`} aria-hidden="true"><PageMock type={mockOf(f.key)} head={HEAD_ONLY.includes(f.key)} words={HEAD_ONLY.includes(f.key)} scroll={f.key === "header_sticky"} v={{ ...values, [f.key]: value }} /></span>;
+  return <span className={`lay-frame opt${HEAD_ONLY.includes(f.key) ? " headframe" : FOOT_MOCK.includes(f.key) ? " footframe" : ""}`} aria-hidden="true"><PageMock type={mockOf(f.key)} head={BAR_ONLY.includes(f.key)} words={HEAD_ONLY.includes(f.key)} scroll={f.key === "header_sticky"} v={{ ...values, [f.key]: value }} /></span>;
 }
 function PictureChoice({ f, values, onChange }) {  // the current choice as a picture; "Kiezen" opens all the options as pictures (there is no room for them in the panel)
   const [open, setOpen] = useState(false);
