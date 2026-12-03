@@ -190,12 +190,12 @@ export default function KvkSearch({ onFill, canEdit, asButton = false, initial =
       </div>
     </div>
   );
-  if (asButton) return (
-    <KitScope tag="ui-card">
-      <button type="button" className="e2e-btn e2e-btn--outline" style={{ whiteSpace: "nowrap" }} title={tx("Zoek het bedrijf in het Handelsregister van de KVK en vul de gegevens in (alleen voor superadmins)")}
-        onClick={() => { setQ((x) => x || String(initial || "").slice(0, 80)); setErr(""); setOpen(true); }}><IconSearch width={14} height={14} /> {tx("KVK")}</button>
-      {popup && createPortal(<KitScope tag="ui-card"><div style={{ position: "relative", zIndex: 70 }}>{popup}</div></KitScope>, document.body)}  {/* on top of the wizard: a popup inside a popup that moves (animation) would be caught in it */}
-    </KitScope>
+  if (asButton) return (  /* a plain button (the screen around it has the styles already); the popup goes on top of the page */
+    <>
+      <button type="button" className="e2e-btn e2e-btn--outline" data-kvk-button style={{ whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: ".4rem" }} title={tx("Zoek het bedrijf in het Handelsregister van de KVK en vul de gegevens in (alleen voor superadmins)")}
+        onClick={() => { setQ((x) => x || String(initial || "").slice(0, 80)); setErr(""); setOpen(true); }}><IconSearch width={14} height={14} /> {tx("Zoeken in KVK")}</button>
+      {popup && typeof document !== "undefined" && createPortal(<KitScope tag="ui-card"><div style={{ position: "relative", zIndex: 70 }}>{popup}</div></KitScope>, document.body)}
+    </>
   );
   return (
     <KitScope tag="ui-card">

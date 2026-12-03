@@ -10153,5 +10153,7 @@
   "Of sleep bestanden hierheen": "Ou arraste ficheiros para aqui",
   "Zoek het bedrijf in het Handelsregister van de KVK en vul de gegevens in (alleen voor superadmins)": "Procurar a empresa no registo comercial neerlandês (KVK) e preencher os dados (apenas superadmins)",
   "KVK": "KVK",
-  "De KVK-koppeling staat uit. Zet hem aan bij Admin → API keys (KVK Handelsregister) om bedrijven te zoeken.": "A ligação KVK está desligada. Ligue-a em Admin → Chaves API (registo comercial KVK) para procurar empresas."
+  "De KVK-koppeling staat uit. Zet hem aan bij Admin → API keys (KVK Handelsregister) om bedrijven te zoeken.": "A ligação KVK está desligada. Ligue-a em Admin → Chaves API (registo comercial KVK) para procurar empresas.",
+  "Zoeken in KVK": "Pesquisar no KVK",
+  "Zoek het bedrijf in het Handelsregister van de KVK: naam en adres worden ingevuld (alleen voor superadmins).": "Procure a empresa no registo comercial KVK: o nome e a morada são preenchidos (apenas superadmins)."
 }

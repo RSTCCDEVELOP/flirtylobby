@@ -10153,5 +10153,7 @@
   "Of sleep bestanden hierheen": "Or drag files here",
   "Zoek het bedrijf in het Handelsregister van de KVK en vul de gegevens in (alleen voor superadmins)": "Find the company in the Dutch Chamber of Commerce (KVK) register and fill in its details (superadmins only)",
   "KVK": "KVK",
-  "De KVK-koppeling staat uit. Zet hem aan bij Admin → API keys (KVK Handelsregister) om bedrijven te zoeken.": "The KVK link is off. Switch it on at Admin → API keys (KVK Trade Register) to search for companies."
+  "De KVK-koppeling staat uit. Zet hem aan bij Admin → API keys (KVK Handelsregister) om bedrijven te zoeken.": "The KVK link is off. Switch it on at Admin → API keys (KVK Trade Register) to search for companies.",
+  "Zoeken in KVK": "Search KVK",
+  "Zoek het bedrijf in het Handelsregister van de KVK: naam en adres worden ingevuld (alleen voor superadmins).": "Find the company in the KVK trade register: the name and address are filled in (superadmins only)."
 }
