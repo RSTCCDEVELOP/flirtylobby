@@ -16,7 +16,7 @@ FORMAT = "easy2edit-page-template"
 
 
 CONTENT_WIDTHS = ("header", "column", "full")
-COLOR_RE = re.compile(r"#[0-9a-fA-F]{3,8}|var\(--[a-z0-9-]{1,40}\)|rgba?\([0-9., %]{5,40}\)|transparent")
+COLOR_RE = re.compile(r"#[0-9a-fA-F]{3,8}|var\(--[a-z0-9-]{1,40}\)|rgba?\([0-9., %]{5,40}\)|transparent|primary|secondary|card|page|text|muted|ok|danger|white|black")  # (a theme colour by its name, as the colour field of the editor keeps it)
 URL_RE = re.compile(r"(/|https?://)[^\s\"'()<>\\]{1,500}")
 
 

@@ -46,3 +46,8 @@ def test_the_thema_menu_reads_all_settings_of_a_theme():
     r = c.get(f"/api/theme/packs/{key}/values/")
     assert r.status_code == 200 and r.data["key"] == key and r.data["builtin"] and "primary" in r.data["values"] and r.data["schema"] and r.data["css"]
     assert c.get("/api/theme/packs/does-not-exist/values/").status_code == 404
+
+
+def test_a_theme_colour_by_its_name_is_a_good_background():
+    assert pagetemplates.clean_content({"bg": "ok"}) == {"width": "header", "bg": "ok"}
+    assert pagetemplates.clean_content({"bg": "okay"}) == {}

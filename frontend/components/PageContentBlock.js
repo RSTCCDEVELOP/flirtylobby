@@ -8,6 +8,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { tokenVar } from "./ColorInput";
 
 const safeUrl = (u) => (/^(\/|https?:\/\/)[^\s"'()<>\\]{1,500}$/.test(String(u || "")) ? u : "");
 
@@ -22,13 +23,14 @@ export default function PageContentBlock({ initial, children }) {
     return () => window.removeEventListener("page-content", on);
   }, []);
   const img = safeUrl(c.image);
-  const on = !!(c.bg || img);
+  const bg = tokenVar(c.bg) || c.bg || "";  // a theme colour is kept by its name (primary, ok ...): it follows the theme
+  const on = !!(bg || img);
   if (!on) return <div style={{ display: "contents" }}>{children}</div>;
   const shade = Math.max(0, Math.min(0.9, Number(c.shade) || 0));
   const layers = [shade && img ? `linear-gradient(rgba(0,0,0,${shade}),rgba(0,0,0,${shade}))` : "", img ? `url("${img}")` : ""].filter(Boolean).join(",");
   return (
     <div className="page-content-block" data-cw={c.width || "header"} data-easy2edit-tag="ui-content-block"
-      style={{ backgroundColor: c.bg || undefined, backgroundImage: layers || undefined, "--pcb-pad": `${Number(c.padding) || 0}px`, "--pcb-radius": `${Number(c.radius) || 0}px` }}>
+      style={{ backgroundColor: bg || undefined, backgroundImage: layers || undefined, "--pcb-pad": `${Number(c.padding) || 0}px`, "--pcb-radius": `${Number(c.radius) || 0}px` }}>
       {children}
     </div>
   );
