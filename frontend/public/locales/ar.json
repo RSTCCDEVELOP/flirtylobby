@@ -10150,5 +10150,8 @@
   "Sleep hier afbeeldingen of PDF-bestanden neer": "أفلت الصور أو ملفات PDF هنا",
   "Sleep hier afbeeldingen of PDF-bestanden neer, of klik om ze te kiezen": "أفلت الصور أو ملفات PDF هنا، أو انقر لاختيارها",
   "Loslaten om toe te voegen": "أفلت للإضافة",
-  "Of sleep bestanden hierheen": "أو اسحب الملفات إلى هنا"
+  "Of sleep bestanden hierheen": "أو اسحب الملفات إلى هنا",
+  "Zoek het bedrijf in het Handelsregister van de KVK en vul de gegevens in (alleen voor superadmins)": "ابحث عن الشركة في السجل التجاري الهولندي (KVK) واملأ بياناتها (للمشرفين الأعلى فقط)",
+  "KVK": "KVK",
+  "De KVK-koppeling staat uit. Zet hem aan bij Admin → API keys (KVK Handelsregister) om bedrijven te zoeken.": "ربط KVK متوقف. فعّله من Admin ← مفاتيح API (السجل التجاري KVK) للبحث عن الشركات."
 }

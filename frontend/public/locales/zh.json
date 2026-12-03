@@ -10150,5 +10150,8 @@
   "Sleep hier afbeeldingen of PDF-bestanden neer": "将图片或 PDF 文件拖放到此处",
   "Sleep hier afbeeldingen of PDF-bestanden neer, of klik om ze te kiezen": "将图片或 PDF 文件拖放到此处，或点击选择",
   "Loslaten om toe te voegen": "松开以添加",
-  "Of sleep bestanden hierheen": "或将文件拖到此处"
+  "Of sleep bestanden hierheen": "或将文件拖到此处",
+  "Zoek het bedrijf in het Handelsregister van de KVK en vul de gegevens in (alleen voor superadmins)": "在荷兰商业登记处（KVK）查找公司并填写信息（仅限超级管理员）",
+  "KVK": "KVK",
+  "De KVK-koppeling staat uit. Zet hem aan bij Admin → API keys (KVK Handelsregister) om bedrijven te zoeken.": "KVK 连接已关闭。请在 Admin → API 密钥（KVK 商业登记）中开启以搜索公司。"
 }

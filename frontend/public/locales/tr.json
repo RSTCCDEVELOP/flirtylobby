@@ -10150,5 +10150,8 @@
   "Sleep hier afbeeldingen of PDF-bestanden neer": "Görselleri veya PDF dosyalarını buraya bırakın",
   "Sleep hier afbeeldingen of PDF-bestanden neer, of klik om ze te kiezen": "Görselleri veya PDF dosyalarını buraya bırakın ya da seçmek için tıklayın",
   "Loslaten om toe te voegen": "Eklemek için bırakın",
-  "Of sleep bestanden hierheen": "Ya da dosyaları buraya sürükleyin"
+  "Of sleep bestanden hierheen": "Ya da dosyaları buraya sürükleyin",
+  "Zoek het bedrijf in het Handelsregister van de KVK en vul de gegevens in (alleen voor superadmins)": "Şirketi Hollanda Ticaret Sicili'nde (KVK) bulun ve bilgilerini doldurun (yalnızca süper yöneticiler)",
+  "KVK": "KVK",
+  "De KVK-koppeling staat uit. Zet hem aan bij Admin → API keys (KVK Handelsregister) om bedrijven te zoeken.": "KVK bağlantısı kapalı. Şirket aramak için Admin → API anahtarları (KVK Ticaret Sicili) bölümünden açın."
 }

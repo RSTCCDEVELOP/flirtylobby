@@ -10150,5 +10150,8 @@
   "Sleep hier afbeeldingen of PDF-bestanden neer": "Letakkan gambar atau file PDF di sini",
   "Sleep hier afbeeldingen of PDF-bestanden neer, of klik om ze te kiezen": "Letakkan gambar atau file PDF di sini, atau klik untuk memilihnya",
   "Loslaten om toe te voegen": "Lepaskan untuk menambahkan",
-  "Of sleep bestanden hierheen": "Atau seret file ke sini"
+  "Of sleep bestanden hierheen": "Atau seret file ke sini",
+  "Zoek het bedrijf in het Handelsregister van de KVK en vul de gegevens in (alleen voor superadmins)": "Cari perusahaan di daftar perdagangan Belanda (KVK) dan isi datanya (hanya superadmin)",
+  "KVK": "KVK",
+  "De KVK-koppeling staat uit. Zet hem aan bij Admin → API keys (KVK Handelsregister) om bedrijven te zoeken.": "Tautan KVK nonaktif. Aktifkan di Admin → Kunci API (daftar perdagangan KVK) untuk mencari perusahaan."
 }

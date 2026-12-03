@@ -10150,5 +10150,8 @@
   "Sleep hier afbeeldingen of PDF-bestanden neer": "画像またはPDFファイルをここにドロップ",
   "Sleep hier afbeeldingen of PDF-bestanden neer, of klik om ze te kiezen": "画像またはPDFファイルをここにドロップするか、クリックして選択",
   "Loslaten om toe te voegen": "離して追加",
-  "Of sleep bestanden hierheen": "またはファイルをここにドラッグ"
+  "Of sleep bestanden hierheen": "またはファイルをここにドラッグ",
+  "Zoek het bedrijf in het Handelsregister van de KVK en vul de gegevens in (alleen voor superadmins)": "オランダ商業登記簿（KVK）で会社を検索して情報を入力（スーパー管理者のみ）",
+  "KVK": "KVK",
+  "De KVK-koppeling staat uit. Zet hem aan bij Admin → API keys (KVK Handelsregister) om bedrijven te zoeken.": "KVK連携がオフです。会社を検索するには Admin → APIキー（KVK商業登記）でオンにしてください。"
 }

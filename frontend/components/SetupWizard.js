@@ -23,6 +23,7 @@ import { money } from "../lib/format";
 import KitScope from "../lib/ui-kit/KitScope";
 import { RichText } from "./SmallEditor";
 import AddressFinder from "./AddressFinder";
+import KvkSearch from "./KvkSearch";
 import CodeInput from "./CodeInput";
 import { setBlock, useSandboxFirst } from "../lib/firstRun";
 import Loading from "./Loading";
@@ -363,6 +364,14 @@ export default function SetupWizard() {
     try { const r = await api("/system/setup/owner/search/", { method: "POST", body: { q } }); setFinder((f) => ({ ...f, busy: false, results: r.results || [] })); }
     catch (e) { setFinder((f) => ({ ...f, busy: false, results: [], error: errorText(e) })); }
   };
+  const kvkOk = !!(user?.is_staff || user?.is_superadmin_plus);  // the KVK button: only for a superadmin and a superadmin+
+  const fillFromKvk = (f) => {  // a company chosen in the KVK popup: the name and the address (the KVK wins), phone, e-mail and website only where nothing is filled in yet
+    const v = (x) => String(x || "").trim();
+    setForm((o) => ({ ...o, company_name: v(f.company_name) || o.company_name, street: v(f.street) || o.street, house_number: v(f.house_number) || o.house_number, postal_code: v(f.postal_code) || o.postal_code,
+      city: v(f.city) || o.city, country: v(f.country) || o.country || "Nederland", phone: o.phone || v(f.phone), contact_email: o.contact_email || v(f.email), frontend_url: o.frontend_url || v(f.website).replace(/^https?:\/\//i, "").replace(/\/+$/, "") }));
+    setErrs((x) => ({ ...x, company_name: "", street: "", house_number: "", postal_code: "", city: "", country: "" }));
+    if (v(f.postal_code) && v(f.house_number)) lookupAddress({ postal_code: v(f.postal_code).replace(/\s/g, ""), house_number: v(f.house_number) });
+  };
   const lookupAddress = async (r) => {  // the chosen address: does a company of the easy2edit server have it already? Then the contact person can be chosen from the linked names
     if (!["linked", "server"].includes(d?.license_server?.mode)) return;
     setOwner({ source: "entity", checked: "", status: "", challenge: "", hint: "", code: "", busy: false, error: "" });
@@ -512,7 +521,10 @@ export default function SetupWizard() {
                 {field("frontend_url", tx("Hoofd-URL"), { placeholder: "www.voorbeeld.nl", inputMode: "url", title: tx("Het hoofdadres van de website, zonder pad of slash erachter. Dit staat ook op het licentiescherm.") })}
                 <div className="e2e-field">
                   <label className="e2e-label" htmlFor="sw-company_name"><span>{tx("Bedrijfsnaam")} <span style={{ color: "var(--e2e-danger)" }} aria-hidden="true">*</span></span></label>
-                  <input id="sw-company_name" className={`e2e-input${errs.company_name ? " e2e-input--error" : ""}`} value={form.company_name || ""} onChange={set("company_name")} autoComplete="organization" aria-invalid={errs.company_name ? "true" : undefined} aria-required="true" />
+                  <div style={{ display: "flex", gap: ".5rem", alignItems: "stretch" }}>
+                    <input id="sw-company_name" className={`e2e-input${errs.company_name ? " e2e-input--error" : ""}`} style={{ flex: 1, minWidth: 0 }} value={form.company_name || ""} onChange={set("company_name")} autoComplete="organization" aria-invalid={errs.company_name ? "true" : undefined} aria-required="true" />
+                    {kvkOk && <KvkSearch canEdit asButton noPersons initial={form.company_name} onFill={fillFromKvk} />}
+                  </div>
                   {errs.company_name && <span className="e2e-error">{errs.company_name}</span>}
                 </div>
                 {d?.license_server?.mode === "linked" ? (
@@ -529,7 +541,10 @@ export default function SetupWizard() {
               {step === "address" && <>
                 <div className="e2e-field">
                   <label className="e2e-label" htmlFor="sw-company_name_ro"><span>{tx("Bedrijfsnaam")}</span></label>
-                  <input id="sw-company_name_ro" className="e2e-input" value={form.company_name || ""} readOnly aria-readonly="true" tabIndex={-1} style={{ opacity: .8, cursor: "default", background: "color-mix(in srgb, var(--e2e-primary, var(--blue)) 5%, var(--e2e-bg, #fff))" }} />
+                  <div style={{ display: "flex", gap: ".5rem", alignItems: "stretch" }}>
+                    <input id="sw-company_name_ro" className="e2e-input" value={form.company_name || ""} readOnly aria-readonly="true" tabIndex={-1} style={{ flex: 1, minWidth: 0, opacity: .8, cursor: "default", background: "color-mix(in srgb, var(--e2e-primary, var(--blue)) 5%, var(--e2e-bg, #fff))" }} />
+                    {kvkOk && <KvkSearch canEdit asButton noPersons initial={form.company_name} onFill={fillFromKvk} />}
+                  </div>
                   <span className="e2e-hint">{tx("De bedrijfsnaam verander je bij Website.")}</span>
                 </div>
                 <AddressFinder span="auto" onQuery={(q) => { const m = String(q).match(/(\d{4})\s?([A-Za-z]{2})(?:\s+(\d{1,5}\s?[A-Za-z]?))?/); if (m) lookupAddress({ postal_code: m[1] + m[2].toUpperCase(), house_number: (m[3] || "").replace(/\s/g, "") }); }} onPick={(r) => { setForm((f) => ({ ...f, street: r.street || f.street, house_number: r.house_number || "", postal_code: r.postal_code || f.postal_code, city: r.city || f.city, country: r.country || f.country })); setErrs((x) => ({ ...x, street: "", house_number: "", postal_code: "", city: "", country: "" })); lookupAddress(r); }} />

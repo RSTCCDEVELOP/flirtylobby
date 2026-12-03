@@ -10150,5 +10150,8 @@
   "Sleep hier afbeeldingen of PDF-bestanden neer": "इमेज या PDF फ़ाइलें यहाँ छोड़ें",
   "Sleep hier afbeeldingen of PDF-bestanden neer, of klik om ze te kiezen": "इमेज या PDF फ़ाइलें यहाँ छोड़ें, या चुनने के लिए क्लिक करें",
   "Loslaten om toe te voegen": "जोड़ने के लिए छोड़ें",
-  "Of sleep bestanden hierheen": "या फ़ाइलें यहाँ खींचें"
+  "Of sleep bestanden hierheen": "या फ़ाइलें यहाँ खींचें",
+  "Zoek het bedrijf in het Handelsregister van de KVK en vul de gegevens in (alleen voor superadmins)": "नीदरलैंड के व्यापार रजिस्टर (KVK) में कंपनी खोजें और विवरण भरें (केवल सुपरएडमिन)",
+  "KVK": "KVK",
+  "De KVK-koppeling staat uit. Zet hem aan bij Admin → API keys (KVK Handelsregister) om bedrijven te zoeken.": "KVK लिंक बंद है। कंपनियाँ खोजने के लिए इसे Admin → API keys (KVK व्यापार रजिस्टर) में चालू करें।"
 }

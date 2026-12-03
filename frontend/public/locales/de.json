@@ -10150,5 +10150,8 @@
   "Sleep hier afbeeldingen of PDF-bestanden neer": "Bilder oder PDF-Dateien hier ablegen",
   "Sleep hier afbeeldingen of PDF-bestanden neer, of klik om ze te kiezen": "Bilder oder PDF-Dateien hier ablegen oder klicken, um sie auszuwählen",
   "Loslaten om toe te voegen": "Loslassen zum Hinzufügen",
-  "Of sleep bestanden hierheen": "Oder Dateien hierher ziehen"
+  "Of sleep bestanden hierheen": "Oder Dateien hierher ziehen",
+  "Zoek het bedrijf in het Handelsregister van de KVK en vul de gegevens in (alleen voor superadmins)": "Das Unternehmen im niederländischen Handelsregister (KVK) suchen und die Daten ausfüllen (nur für Superadmins)",
+  "KVK": "KVK",
+  "De KVK-koppeling staat uit. Zet hem aan bij Admin → API keys (KVK Handelsregister) om bedrijven te zoeken.": "Die KVK-Verbindung ist aus. Schalten Sie sie unter Admin → API-Schlüssel (KVK Handelsregister) ein, um Unternehmen zu suchen."
 }

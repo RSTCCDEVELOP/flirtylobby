@@ -10150,5 +10150,8 @@
   "Sleep hier afbeeldingen of PDF-bestanden neer": "Drop images or PDF files here",
   "Sleep hier afbeeldingen of PDF-bestanden neer, of klik om ze te kiezen": "Drop images or PDF files here, or click to choose them",
   "Loslaten om toe te voegen": "Release to add",
-  "Of sleep bestanden hierheen": "Or drag files here"
+  "Of sleep bestanden hierheen": "Or drag files here",
+  "Zoek het bedrijf in het Handelsregister van de KVK en vul de gegevens in (alleen voor superadmins)": "Find the company in the Dutch Chamber of Commerce (KVK) register and fill in its details (superadmins only)",
+  "KVK": "KVK",
+  "De KVK-koppeling staat uit. Zet hem aan bij Admin → API keys (KVK Handelsregister) om bedrijven te zoeken.": "The KVK link is off. Switch it on at Admin → API keys (KVK Trade Register) to search for companies."
 }

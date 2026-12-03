@@ -10150,5 +10150,8 @@
   "Sleep hier afbeeldingen of PDF-bestanden neer": "Перетащите сюда изображения или PDF-файлы",
   "Sleep hier afbeeldingen of PDF-bestanden neer, of klik om ze te kiezen": "Перетащите сюда изображения или PDF-файлы или нажмите, чтобы выбрать их",
   "Loslaten om toe te voegen": "Отпустите, чтобы добавить",
-  "Of sleep bestanden hierheen": "Или перетащите файлы сюда"
+  "Of sleep bestanden hierheen": "Или перетащите файлы сюда",
+  "Zoek het bedrijf in het Handelsregister van de KVK en vul de gegevens in (alleen voor superadmins)": "Найти компанию в торговом реестре Нидерландов (KVK) и заполнить данные (только для суперадминов)",
+  "KVK": "KVK",
+  "De KVK-koppeling staat uit. Zet hem aan bij Admin → API keys (KVK Handelsregister) om bedrijven te zoeken.": "Подключение KVK выключено. Включите его в Admin → API-ключи (торговый реестр KVK), чтобы искать компании."
 }

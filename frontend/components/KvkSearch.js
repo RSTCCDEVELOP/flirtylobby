@@ -8,6 +8,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
 import { IconBriefcase, IconCheck, IconGlobe, IconInfo, IconMail, IconRefresh, IconSearch, IconUsers } from "./Icons";
@@ -20,18 +21,20 @@ const KIND = { bedrijf: "Bedrijf", organisatie: "Organisatie", vereniging: "Vere
 
 // The KVK Handelsregister in the entity screen. It only shows when the KVK link (Admin > API keys) is on and this person may use it: search on name, KVK number or postcode with house number,
 // look at the data, and fill the whole screen with one click. When the KVK names contact persons they can be made users and linked at once (done when the entity is saved).
-export default function KvkSearch({ onFill, canEdit }) {
+// asButton: only a "KVK" button; the search field is in the popup (the licence wizard). initial: the text that the search field starts with. noPersons: no tab to make users of the contact persons.
+export default function KvkSearch({ onFill, canEdit, asButton = false, initial = "", noPersons = false }) {
   const [linked, setLinked] = useState(null);
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState(false);
-  const [results, setResults] = useState(null); // null = popup closed
+  const [results, setResults] = useState(null); // null = popup closed (as a button: no results yet)
+  const [open, setOpen] = useState(false); // as a button: the popup is open
   const [err, setErr] = useState("");
   const [ptab, setPtab] = useState("general");
   const [online, setOnline] = useState({ busy: false, res: null, err: "", site: "" }); // the Online tab: the update button searches the internet
   const [pick, setPick] = useState(null); // { row, fields, kind, persons: [{first_name, last_name, role, email, phone, on}] }
 
   useEffect(() => { api("/entities/kvk/status/").then((r) => setLinked(!!r.linked)).catch(() => setLinked(false)); }, []);
-  if (!canEdit || !linked) return null;
+  if (!canEdit || (!linked && !asButton)) return null;  // (the button always shows: without the link its popup says where to switch it on)
 
   async function search(e) {
     e?.preventDefault();
@@ -53,7 +56,7 @@ export default function KvkSearch({ onFill, canEdit }) {
       if (row.web?.vat_no) fields.vat_no = row.web.vat_no;
       setPtab("general");
       setOnline({ busy: false, res: null, err: "", site: row.web?.website || "" });
-      setPick({ row, fields, kind: d.kind || "", persons: (d.persons || []).map((p) => ({ ...p, email: "", phone: "", on: true })) });
+      setPick({ row, fields, kind: d.kind || "", persons: (d.persons || []).map((p) => ({ ...p, email: "", phone: "", on: !noPersons })) });
     } catch (x) { setErr(errorText(x)); }
     setBusy(false);
   }
@@ -61,7 +64,7 @@ export default function KvkSearch({ onFill, canEdit }) {
     const chosen = pick.persons.filter((p) => p.on);
     if (chosen.some((p) => !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(p.email))) { setErr(tx("Vul bij elke contactpersoon die je aanmaakt een geldig e-mailadres in, of zet hem uit.")); return; }
     onFill(pick.fields, pick.kind, chosen.map(({ on: _o, role: _r, ...p }) => p), pick.row.content);
-    setPick(null); setResults(null); setErr("");
+    setPick(null); setResults(null); setErr(""); setOpen(false);
   }
   const setPerson = (i, patch) => setPick((p) => ({ ...p, persons: p.persons.map((x, j) => (j === i ? { ...x, ...patch } : x)) }));
   // the update button: look for the website of the company (the given one, the one OpenStreetMap has, or a likely one that names this company) and read it; what is found is added to the data
@@ -89,33 +92,29 @@ export default function KvkSearch({ onFill, canEdit }) {
   const filled = (k) => (sections?.[k] || []).filter((r) => r[1] !== undefined && r[1] !== "" && r[1] !== null);
   const ptabs = pick ? [["general", tx("Algemeen"), <IconBriefcase key="g" />], ...(filled("contact").length ? [["contact", tx("Contact en adres"), <IconMail key="c" />]] : []),
     ["registration", tx("Registratie"), <IconInfo key="r" />], ["online", tx("Online"), <IconGlobe key="o" />],
-    ...(pick.persons.length ? [["persons", `${tx("Contactpersonen")} (${pick.persons.length})`, <IconUsers key="p" />]] : [])] : [];
+    ...(pick.persons.length && !noPersons ? [["persons", `${tx("Contactpersonen")} (${pick.persons.length})`, <IconUsers key="p" />]] : [])] : [];
   const KV = ({ rows }) => rows.length ? (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(14rem, 1fr))", gap: ".7rem 1.2rem", padding: ".8rem 1rem", borderRadius: 10, background: "color-mix(in srgb, var(--blue, #2f7de1) 5%, var(--card, #fff))", border: "1px solid var(--line, rgba(0,0,0,.1))" }}>
       {rows.map(([k, v]) => <div key={k} style={{ minWidth: 0 }}><small className="muted" style={{ display: "block" }}>{k}</small><span style={{ overflowWrap: "anywhere" }}>{v}</span></div>)}
     </div>
   ) : <p className="muted" style={{ margin: 0 }}>{tx("De KVK heeft hier geen gegevens over.")}</p>;
 
-  const close = () => { setResults(null); setPick(null); setErr(""); };
-  return (
-    <KitScope tag="ui-card">
-      <section style={BOX} data-help={tx("Zoek een Nederlands bedrijf in het Handelsregister van de KVK en vul alle gegevens in één keer in. Zoeken kost niets; de gegevens ophalen als je een bedrijf kiest kost de KVK een paar cent.")}>
-        <h4 style={{ margin: 0, fontSize: ".95rem", display: "flex", alignItems: "center", gap: ".45rem" }}><IconSearch />{tx("Zoeken in het Handelsregister (KVK)")}</h4>
-        <form onSubmit={search} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: ".6rem", alignItems: "end" }}>
-          <div className="e2e-field"><label className="e2e-label" htmlFor="kvk-q"><span>{tx("Zoeken op naam, KVK-nummer, postcode met huisnummer, website of e-mailadres")}</span></label>
-            <input id="kvk-q" className="e2e-input" value={q} maxLength={80} onChange={(e) => setQ(e.target.value)} placeholder={tx("bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl")} /></div>
-          <button className="e2e-btn e2e-btn--primary" disabled={busy}>{busy && !pick ? tx("Zoeken…") : tx("Zoeken")}</button>
-        </form>
-        <small className="muted">{tx("Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet.")}</small>
-        {err && results === null && <div className="alert">{err}</div>}
-      </section>
-      {results !== null && (
-        <div className="overlay" onClick={close}>
-          <div className="card modal picker" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 760 }}>
-            <h2 style={{ display: "flex", alignItems: "center", gap: ".5rem" }}><IconSearch />{pick ? tx("Gegevens van de KVK") : tx("Kies een bedrijf")}</h2>
-            {err && <div className="alert">{err}</div>}
-            {!pick && (results.length ? (
-              <>
+  const close = () => { setResults(null); setPick(null); setErr(""); setOpen(false); };
+  const form = (
+    <form onSubmit={search} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: ".6rem", alignItems: "end" }}>
+      <div className="e2e-field"><label className="e2e-label" htmlFor="kvk-q"><span>{tx("Zoeken op naam, KVK-nummer, postcode met huisnummer, website of e-mailadres")}</span></label>
+        <input id="kvk-q" className="e2e-input" value={q} maxLength={80} autoFocus={asButton} onChange={(e) => setQ(e.target.value)} placeholder={tx("bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl")} /></div>
+      <button className="e2e-btn e2e-btn--primary" disabled={busy}>{busy && !pick ? tx("Zoeken…") : tx("Zoeken")}</button>
+    </form>
+  );
+  const popup = (results !== null || (asButton && open)) && (
+    <div className="overlay" onClick={close} style={asButton ? { zIndex: 70 } : undefined}>
+      <div className="card modal picker" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 760 }}>
+        <h2 style={{ display: "flex", alignItems: "center", gap: ".5rem" }}><IconSearch />{pick ? tx("Gegevens van de KVK") : asButton ? tx("Zoeken in het Handelsregister (KVK)") : tx("Kies een bedrijf")}</h2>
+        {asButton && !pick && (linked ? form : linked === false && <div className="alert">{tx("De KVK-koppeling staat uit. Zet hem aan bij Admin → API keys (KVK Handelsregister) om bedrijven te zoeken.")}</div>)}
+        {err && <div className="alert">{err}</div>}
+        {!pick && results !== null && (results.length ? (
+          <>
                 <p className="muted" style={{ margin: 0 }}>{results.length} {tx("resultaten voor")} <strong>{q}</strong>. {tx("Kies het bedrijf dat je bedoelt.")}</p>
                 <div style={{ display: "grid", gap: ".45rem", maxHeight: "55vh", overflow: "auto" }}>
                   {results.map((r) => (
@@ -126,8 +125,8 @@ export default function KvkSearch({ onFill, canEdit }) {
                   ))}
                 </div>
               </>
-            ) : <p className="muted" style={{ margin: 0 }}>{tx("Niets gevonden. Probeer een deel van de naam, of een KVK-nummer.")}</p>)}
-            {pick && (
+        ) : <p className="muted" style={{ margin: 0 }}>{tx("Niets gevonden. Probeer een deel van de naam, of een KVK-nummer.")}</p>)}
+        {pick && (
               <div style={{ display: "grid", gap: ".9rem" }}>
                 <Tabs value={ptabs.some((t) => t[0] === ptab) ? ptab : "general"} onChange={setPtab} tabs={ptabs} />
                 {ptab === "general" && <KV rows={filled("general")} />}
@@ -188,9 +187,25 @@ export default function KvkSearch({ onFill, canEdit }) {
               <button type="button" className="e2e-btn" onClick={close}>{tx("Annuleren")}</button>
               {pick && <button type="button" className="e2e-btn e2e-btn--primary" onClick={fill}><IconCheck width={14} height={14} /> {tx("Alles invullen")}</button>}
             </div>
-          </div>
-        </div>
-      )}
+      </div>
+    </div>
+  );
+  if (asButton) return (
+    <KitScope tag="ui-card">
+      <button type="button" className="e2e-btn e2e-btn--outline" style={{ whiteSpace: "nowrap" }} title={tx("Zoek het bedrijf in het Handelsregister van de KVK en vul de gegevens in (alleen voor superadmins)")}
+        onClick={() => { setQ((x) => x || String(initial || "").slice(0, 80)); setErr(""); setOpen(true); }}><IconSearch width={14} height={14} /> {tx("KVK")}</button>
+      {popup && createPortal(<KitScope tag="ui-card"><div style={{ position: "relative", zIndex: 70 }}>{popup}</div></KitScope>, document.body)}  {/* on top of the wizard: a popup inside a popup that moves (animation) would be caught in it */}
+    </KitScope>
+  );
+  return (
+    <KitScope tag="ui-card">
+      <section style={BOX} data-help={tx("Zoek een Nederlands bedrijf in het Handelsregister van de KVK en vul alle gegevens in één keer in. Zoeken kost niets; de gegevens ophalen als je een bedrijf kiest kost de KVK een paar cent.")}>
+        <h4 style={{ margin: 0, fontSize: ".95rem", display: "flex", alignItems: "center", gap: ".45rem" }}><IconSearch />{tx("Zoeken in het Handelsregister (KVK)")}</h4>
+        {form}
+        <small className="muted">{tx("Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet.")}</small>
+        {err && results === null && <div className="alert">{err}</div>}
+      </section>
+      {popup}
     </KitScope>
   );
 }
