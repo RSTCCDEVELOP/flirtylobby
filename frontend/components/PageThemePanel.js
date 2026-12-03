@@ -19,6 +19,8 @@ import PageThemePicker, { ThemeSwatch } from "./PageThemePicker";
 import { useSession } from "./Session";
 import Tabs from "./Tabs";
 import { Field, TextStyles } from "./ThemeLook";
+import { PageMock } from "./ThemeLayout";
+import { createPortal } from "react-dom";
 
 // The tabs of the Thema menu: the groups of the theme, ordered the way a designer works (colours, text, shapes, layout, extras). Interface behaviour is not in a theme.
 const TABS = [
@@ -30,6 +32,41 @@ const TABS = [
 ];
 // the long group Pagina-indeling in parts, by the start of the key
 const PARTS = [["header", "Header en menu", /^(header|menu)_/], ["topbar", "Topbalk", /^topbar_/], ["footer", "Footer", /^footer_/], ["side", "Zijbalk", /^side_/], ["other", "Pagina en blokken", /./]];
+
+// The choices that the admin shows as small page pictures (Thema -> Layout): here a picture of the current choice, and a popup with every option as a picture
+const SITE_MOCK = ["header_layout", "header_style", "header_sticky", "menu_style", "menu_case", "block_style", "page_header", "page_footer"];
+const FOOT_MOCK = ["footer_layout", "footer_tone", "footer_brand", "footer_social", "footer_meta", "footer_size"];
+const mockOf = (key) => (SITE_MOCK.includes(key) ? "site" : FOOT_MOCK.includes(key) ? "foot" : "");
+function Mock({ f, values, value }) {
+  return <span className="lay-frame opt" aria-hidden="true"><PageMock type={mockOf(f.key)} words={f.key === "menu_style" || f.key === "menu_case"} scroll={f.key === "header_sticky"} v={{ ...values, [f.key]: value }} /></span>;
+}
+function PictureChoice({ f, values, onChange }) {  // the current choice as a picture; "Kiezen" opens all the options as pictures (there is no room for them in the panel)
+  const [open, setOpen] = useState(false);
+  const cur = (f.choices || []).find((c) => c.value === values[f.key]) || (f.choices || [])[0];
+  return (
+    <div className="theme-field pbt-pick">
+      <span>{tx(f.label)}</span>
+      <button type="button" className="preset opt active pbt-cur" onClick={() => setOpen(true)} title={tx("Kies een andere indeling")}>
+        <Mock f={f} values={values} value={cur?.value} />
+        <span style={{ display: "flex", alignItems: "center", gap: ".5rem", width: "100%" }}><strong style={{ flex: 1, fontSize: ".8rem", textAlign: "left" }}>{tx(cur?.label || "")}</strong><span className="btn" style={{ padding: ".2rem .6rem", fontSize: ".75rem" }}>{tx("Kiezen")}</span></span>
+      </button>
+      {open && typeof document !== "undefined" && createPortal(
+        <div className="overlay" onClick={() => setOpen(false)}>
+          <div className="card modal picker" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 980, width: "min(980px, 100%)", display: "grid", gap: ".8rem" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}><h2 style={{ margin: 0, flex: 1 }}>{tx(f.label)}</h2><button type="button" className="btn" onClick={() => setOpen(false)} aria-label={tx("Sluiten")}>×</button></div>
+            <div className="preset-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", maxHeight: "65vh", overflow: "auto", padding: 2 }}>
+              {(f.choices || []).map((c) => (
+                <button key={c.value} type="button" className={`preset opt ${values[f.key] === c.value ? "active" : ""}`} onClick={() => { onChange(c.value); setOpen(false); }}>
+                  <Mock f={f} values={values} value={c.value} />
+                  <strong style={{ fontSize: ".85rem" }}>{tx(c.label)}</strong>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>, document.body)}
+    </div>
+  );
+}
 
 // The css of a theme limited to this page (like the server does for a page with its own theme): on .page-scope instead of :root.
 const scoped = (css) => String(css || "").replace(/html:root,html:root\[data-theme="light"\]/g, ".page-scope").replace(/html:root\[data-theme="dark"\]/g, 'html[data-theme="dark"] .page-scope').replace(/html:root/g, ".page-scope");
@@ -111,7 +148,8 @@ export default function PageThemePanel() {
   if (msg && !page) return <p className="muted pb-sb-hint">{msg}</p>;
   if (!page || !d) return <p className="muted pb-sb-hint"><Loading /></p>;
   const groups = Object.fromEntries((d.schema || []).map((g) => [g.key, g]));
-  const fields = (list) => <div className="theme-grid">{list.map((f) => <Field key={f.key} f={f} value={d.values[f.key]} onChange={(v) => change(f.key, v)} />)}</div>;
+  const fields = (list) => <div className="theme-grid">{list.map((f) => (mockOf(f.key) && f.choices?.length ? <PictureChoice key={f.key} f={f} values={d.values} onChange={(v) => change(f.key, v)} />
+    : <Field key={f.key} f={f} value={d.values[f.key]} onChange={(v) => change(f.key, v)} />))}</div>;
   const group = (g) => g && (g.key === "textstyles" ? <TextStyles g={g} values={d.values} change={change} /> : fields(g.fields));
   const cur = TABS.find((t) => t[0] === tab) || TABS[0];
   return (

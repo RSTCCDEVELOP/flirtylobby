@@ -5726,3 +5726,5 @@ html[data-box="boxed"] .site-header, html[data-box="boxed"] .site-footer { max-w
 .pb-theme .ts-level-grid { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
 .pb-theme .ts-level { padding: .7rem .7rem .8rem; }
 .pb-theme .theme-field.sec-toggle { display: flex; flex-direction: row; align-items: flex-start; gap: .6rem; padding: .7rem .75rem !important; }  /* a switch stays left of its text */
+.pb-theme .pbt-cur { display: grid; gap: .45rem; padding: .5rem; width: 100%; text-align: left; }  /* a choice of the theme as a picture, like Thema -> Layout in the admin */
+.pb-theme .pbt-cur .lay-frame { border-width: 4px; border-radius: 12px; }
