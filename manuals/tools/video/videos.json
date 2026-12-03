@@ -317,6 +317,146 @@
   ]
  },
  {
+  "id": "page-theme-design",
+  "chapter": 3,
+  "title": {
+   "en": "The theme and design of a page",
+   "nl": "Het thema en de vormgeving van een pagina"
+  },
+  "steps": [
+   {
+    "path": "/?edit=1",
+    "say": {
+     "en": "In the page editor, Theme in the top bar opens the theme of this page. Colours, text, shape, layout and extra each have their own tab.",
+     "nl": "In de pagina-editor opent Thema in de bovenbalk het thema van deze pagina. Kleuren, tekst, vorm, indeling en extra hebben elk een eigen tabblad."
+    },
+    "actions": [
+     {
+      "at": 2,
+      "clickText": {
+       "en": [
+        "Theme",
+        "Thema"
+       ],
+       "nl": [
+        "Thema",
+        "Theme"
+       ]
+      }
+     },
+     {
+      "at": 6,
+      "clickText": {
+       "en": [
+        "Layout",
+        "Indeling"
+       ],
+       "nl": [
+        "Indeling",
+        "Layout"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "path": "/?edit=1",
+    "say": {
+     "en": "Header, menu and footer choices are shown as pictures. The first change makes an own copy of the theme for this page, so the standard theme stays as it is.",
+     "nl": "Keuzes voor header, menu en footer zie je als afbeeldingen. De eerste wijziging maakt een eigen kopie van het thema voor deze pagina, zodat het standaard thema blijft zoals het is."
+    },
+    "actions": [
+     {
+      "at": 1,
+      "clickText": {
+       "en": [
+        "Theme",
+        "Thema"
+       ],
+       "nl": [
+        "Thema",
+        "Theme"
+       ]
+      }
+     },
+     {
+      "at": 3,
+      "clickText": {
+       "en": [
+        "Layout",
+        "Indeling"
+       ],
+       "nl": [
+        "Indeling",
+        "Layout"
+       ]
+      }
+     },
+     {
+      "at": 5,
+      "eval": "(()=>{if([...document.querySelectorAll(\".pbt-cur\")].some(x=>x.offsetParent!==null))return;const e=[...document.querySelectorAll(\"button,summary,[role=button]\")].find(x=>x.offsetParent!==null&&/^(header and menu|header en menu)/i.test((x.textContent||\"\").trim()));e&&e.click()})()"
+     },
+     {
+      "at": 8,
+      "click": ".pbt-cur"
+     }
+    ]
+   },
+   {
+    "path": "/?edit=1",
+    "say": {
+     "en": "Under Page, the tab Design holds the set-up of the page and the content block: one panel behind all blocks, with its own width, colour and picture.",
+     "nl": "Onder Pagina vind je het tabblad Design met de opzet van de pagina en het contentblok: één paneel achter alle blokken, met een eigen breedte, kleur en afbeelding."
+    },
+    "actions": [
+     {
+      "at": 1,
+      "clickText": {
+       "en": [
+        "Page",
+        "Pagina"
+       ],
+       "nl": [
+        "Pagina",
+        "Page"
+       ]
+      }
+     },
+     {
+      "at": 3,
+      "clickText": {
+       "en": [
+        "Page settings",
+        "Pagina-instellingen"
+       ],
+       "nl": [
+        "Pagina-instellingen",
+        "Page settings"
+       ]
+      }
+     },
+     {
+      "at": 5,
+      "clickText": "Design"
+     },
+     {
+      "at": 7,
+      "clickText": {
+       "en": [
+        "Content block",
+        "Contentblok"
+       ],
+       "nl": [
+        "Contentblok",
+        "Content block"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "theme-media-languages",
   "chapter": 5,
   "title": {

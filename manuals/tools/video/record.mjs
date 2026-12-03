@@ -49,6 +49,7 @@ async function act(a) {
   const pick = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v[lang] || v.en : v);
   if (a.wait) return sleep(a.wait);
   if (a.scroll) return ev(`window.scrollBy({top:${a.scroll},behavior:"smooth"})`);
+  if (a.eval) return ev(a.eval);  // a small script in the page (for example: open a group only when it is closed)
   let pos = null;
   if (a.clickText) { for (const t of [].concat(pick(a.clickText))) { pos = await ev(find(t, a.sel)); if (pos) break; } }
   else if (a.click) pos = await ev(findSel(a.click));

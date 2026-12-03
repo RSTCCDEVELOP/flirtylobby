@@ -433,6 +433,57 @@
   ]
  },
  {
+  "id": "editor-theme",
+  "file": "editor-theme",
+  "path": "/?edit=1",
+  "chapter": 3,
+  "caption": "The Theme menu of the page editor: the theme of this page in tabs, with header, menu and footer choices as pictures.",
+  "steps": [
+   {
+    "wait": 2000
+   },
+   {
+    "clickText": [
+     "Theme",
+     "Thema"
+    ],
+    "wait": 1800
+   }
+  ]
+ },
+ {
+  "id": "editor-design",
+  "file": "editor-design",
+  "path": "/?edit=1",
+  "chapter": 3,
+  "caption": "Page > Design: the set-up of the page and the content block behind all blocks.",
+  "steps": [
+   {
+    "wait": 2000
+   },
+   {
+    "clickText": [
+     "Page",
+     "Pagina"
+    ],
+    "wait": 1000
+   },
+   {
+    "clickText": [
+     "Page settings",
+     "Pagina-instellingen"
+    ],
+    "wait": 2000
+   },
+   {
+    "clickText": [
+     "Design"
+    ],
+    "wait": 1500
+   }
+  ]
+ },
+ {
   "id": "components",
   "file": "components",
   "path": "/dashboard/admin/components",

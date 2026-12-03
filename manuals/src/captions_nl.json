@@ -43,5 +43,7 @@
  "trees-gifts": "Bomen en giften: je eigen maandelijkse bijdrage, één boom per N bij elke functie van easy2edit, een maximum per maand en de knop om nu bomen te geven.",
  "ecologi": "Super admin > easy2edit: de bomen die zijn geplant, de bijdragen per bron, de kosten en de geschiedenis.",
  "sites-trees": "Bomen planten: alle websites, per bedrijf en per website, met totalen.",
- "energy-advice": "De energiepagina met adviezen in twee kolommen, een schakelaar per advies en het energielabel van de website."
+ "energy-advice": "De energiepagina met adviezen in twee kolommen, een schakelaar per advies en het energielabel van de website.",
+ "editor-theme": "Het Thema-menu van de pagina-editor: het thema van deze pagina in tabbladen, met keuzes voor header, menu en footer als afbeeldingen.",
+ "editor-design": "Pagina > Design: de opzet van de pagina en het contentblok achter alle blokken."
 }
