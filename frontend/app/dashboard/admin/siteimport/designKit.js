@@ -138,7 +138,7 @@ function objectPreview(slug, photos, none) {
 }
 
 // The page as one html text for the preview: the stylesheet, the svg pictures and the uploaded photos are put into it (the frame has no access to the other files).
-export function previewHtml(files, name, photos = [], theme = "", placeholders = false, kit = null) {
+export function previewHtml(files, name, photos = [], theme = "", placeholders = false, kit = null, vars = null) {
   objSeq = 0; // the same design gives the same html every time (the ids of the mock-ups restart): otherwise the preview frame reloads on every render and flickers
   let h = files[name] || "";
   if (theme) h = /<html\b[^>]*data-theme=/i.test(h) ? h.replace(/(<html\b[^>]*data-theme=)["'][^"']*["']/i, `$1"${theme}"`) : h.replace(/<html\b/i, `<html data-theme="${theme}"`); // the design in its light or its dark mode
@@ -156,6 +156,7 @@ export function previewHtml(files, name, photos = [], theme = "", placeholders =
   h = h.replace(/(src=["'])([^"']+\.(?:svg|jpe?g|png|webp|gif|mp4|webm))(["'])/gi, (m, a, p, b) => (at(p) ? a + at(p) + b : m));
   h = h.replace(/url\((["']?)([^)"']+\.(?:svg|jpe?g|png|webp|gif))\1\)/gi, (m, q, p) => (at(p) ? `url(${q}${at(p)}${q})` : m));
   h = h.replace(/<div\b[^>]*data-sysobject=["']([^"']+)["'][^>]*>\s*<\/div>/gi, (m, slug) => objectPreview(slug, photos, none));  // a system object is shown as itself (a slider, a list ...), not as an empty place
+  if (vars) h = h.replace(/\{\{\s*(organisatie\.[a-z_]+)\s*\}\}/g, (m, k) => (vars[k] ? esc(vars[k]) : m));  // the variables of the organisation (the footer: © year {{organisatie.naam}}) show as on the live site
   return h;
 }
 

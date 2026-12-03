@@ -32,7 +32,7 @@ def test_a_document_that_is_not_a_model_is_refused():
 
 def test_design_one_can_be_made_with_what_easy2edit_has():
     r = designmodel.check(load("shop-classic"))
-    assert r["errors"] == {} and r["needs"] == [] and r["ok"] and r["sections"] == 6
+    assert r["errors"] == {} and r["needs"] == [] and r["ok"] and r["sections"] == 4  # hero, promises, the live products of the webshop, the story
 
 
 def test_design_two_can_be_made_with_the_new_components_and_icons_in_the_side_menu():

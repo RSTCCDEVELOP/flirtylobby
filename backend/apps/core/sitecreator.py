@@ -1281,6 +1281,9 @@ def theme_values(b):
             v.update({f"box_{k}": c[k] for k in ("radius", "shadow", "border_w", "border_c", "bg") if k in c} | ({"box_pad": c["padding"]} if "padding" in c else {}) | ({"box_margin": c["margin"]} if "margin" in c else {}))
         else:
             v["layout_box"] = "full"
+    if isinstance(b.get("layout_theme"), dict) and b["layout_theme"]:  # the header, top bar and footer that the customer's own design shows win over the model
+        extra2, _e2 = T.validate({k: x for k, x in b["layout_theme"].items() if k in designmodel.LAYOUT_THEME_KEYS})
+        v.update({k: x for k, x in extra2.items() if not (k == "header_width" and b.get("header_wide"))})
     clean, _errors = T.validate(TI._complete(v))
     return clean
 
@@ -1697,7 +1700,10 @@ SECTION_SYSTEM = """You write ONE part of a website for easy2edit: the html of O
 - NEVER write css, a <style> or <script>, never style="" colours/sizes, never classes of your own: the theme and the component set draw everything. Buttons: e2e-btn, e2e-btn e2e-btn--outline.
 - Links between pages are relative file names (about.html); for places on the same page "#id". For the system use: /producten, /winkelwagen, /faq, /registreren, /login, /dashboard, /privacy, /cookies.
 - ONE PHOTO, ONE PLACE: never use a photo that is listed under PICTURES ALREADY USED, and never the same photo twice; choose another photo of the list that fits the place.
-- Pictures: <img src="img/<descriptive-english-words>.jpg" alt="<what it shows, in English, 4-10 words>"> where the template has a picture slot (the user adds the real photos later; never external urls, never data: urls)."""
+- Pictures: <img src="img/<descriptive-english-words>.jpg" alt="<what it shows, in English, 4-10 words>"> where the template has a picture slot (the user adds the real photos later; never external urls, never data: urls).
+- A copyright line has the current year: © @YEAR@ {{organisatie.naam}}. ONE h1 per page: only the opening of the start page; a later hero or split section has an h2.
+- NEVER invent markup that the template does not have (colour dots, size buttons, a heart): when the goal asks for something the component can not show, leave it out; the live parts of the system (products, wishlist) show it themselves.
+- Pictures show what the business sells, as the customer will use them: for clothing, fashion and jewellery people WEARING the items (models in an outfit, close-ups of the item on a person), never loose products of another kind (socks, sneakers, tools)."""
 SECTION_JSON = """You plan the pages of a website made ONLY of ready-made components of easy2edit. Answer with ONE JSON object, nothing else."""
 
 
@@ -1760,7 +1766,9 @@ Answer with ONLY one JSON object: the props of the component, in exactly the sha
 - A list (cards, steps, questions ...): items of the same shape as in the example; the number of items as asked (1 to 12), short.
 - Links: a relative file name (about.html), an #anchor of this page, or /registreren /login /dashboard /privacy /cookies /producten /winkelwagen /faq. A link never goes nowhere.
 - Pictures: {"src": "img/<descriptive-english-words>.jpg", "alt": "<what it shows, in English, 4-10 words>"}, a photo of the list that is not used yet; never external urls, never data: urls.
-- ONE PHOTO, ONE PLACE: never use a photo twice."""
+- ONE PHOTO, ONE PLACE: never use a photo twice.
+- A copyright line has the CURRENT YEAR (given below): © <year> {{organisatie.naam}}. ONE h1 per page: only the opening of the start page; a later hero or split section has an h2.
+- Pictures show what the business sells, as the customer will use them: for clothing, fashion and jewellery people WEARING the items (models in an outfit, close-ups of the item on a person), never loose products of another kind (socks, sneakers, tools)."""
 
 
 def creator_retries():
@@ -1798,7 +1806,7 @@ def _piece_props(pk, brief, tag, context, current_html=None):
             current = None
     shape = json.dumps(current or pf.sample_props(comp), ensure_ascii=False)
     schema = json.dumps(pf.schema_json(comp), ensure_ascii=False)
-    base = (f"{context}\n\nComponent: {tag} - {comp.get('description') or ''}\nProps schema (name, type; a list has items): {schema}\n"
+    base = (f"{context}\n\nCURRENT YEAR: {timezone.now().year}\nComponent: {tag} - {comp.get('description') or ''}\nProps schema (name, type; a list has items): {schema}\n"
             f"{'CURRENT props (change only what is asked; keep the rest exactly)' if current else 'EXAMPLE props (this is the shape of your answer; replace the texts)'}:\n{shape}\n\nAnswer with the JSON of the props.")
     known = {"organisatie.naam", "organisatie.email", "organisatie.telefoon", "organisatie.adres", "organisatie.website", "organisatie.plaats", "organisatie.postcode", "organisatie.land", "organisatie.kvk", "organisatie.btw",
              "organisatie.omschrijving", "organisatie.juridische_naam", "organisatie.soort", "organisatie.rechtsvorm", "organisatie.handelsnamen", "organisatie.rsin", "organisatie.oprichtingsdatum",
@@ -1842,7 +1850,7 @@ def _section_system(brief):
     from . import componentpacks
 
     comp = componentpacks.rules_text((brief or {}).get("component_set") or None)
-    return SECTION_SYSTEM + "\n\n" + comp
+    return SECTION_SYSTEM.replace("@YEAR@", str(timezone.now().year)) + "\n\n" + comp
 
 
 MAX_REFS = 5
@@ -2097,6 +2105,7 @@ def _site_plan(pk, job, pages):
               + (f"SYSTEM OBJECTS (live parts of easy2edit that work by themselves; a section is {{\"sysobject\": \"slug\", \"id\": \"x\", \"title\": \"heading above it\"}}):\n{obj_list}\n"
                  "USE THEM: photos together (a gallery, slider, carousel, a row or collage of pictures) are ALWAYS a media object, never a ui-gallery or a row of images: choose the style that fits the content (carousel, slideshow, coverflow, mosaic, wall, filmstrip, album ...) and use a different style where there are several. "
                  "WIDGETS (slugs widget-...): small live parts such as an opening-hours block, a countdown, a clock, a marquee, a pricing table, steps, a timeline, a testimonials slider, a stats counter, a route card or a before/after picture. Use one or two where they really serve THIS website (opening hours or a route card for a shop or restaurant, a countdown for an event or a launch, a stats counter or a timeline for a company that wants to show growth, testimonials for a service); never as filler and never more than three. A widget that is not installed yet is installed by the system when you use it. "
+                 "PRODUCTS: in a shop, a row of products (favourites, bestsellers, new in) is ALWAYS the products object of the webshop (plugin-webshop-products or plugin-webshop-producten-nieuw-binnen) when it is in the list, with a title above it; never ui-product-cards or ui-featured-products (static cards without photos). "
                  "Events or an agenda, a product overview, documents or a showcase are the object of that module when it is in the list. Use at least one fitting system object on a page when the list has one that fits; never invent a slug, use only the slugs above. " if obj_list else "")
               + 'Answer: {"pages": [{"file": "index.html", "title": "page title (max 60 chars)", "description": "meta description (max 155 chars)", "sections": [{"tag": "ui-...", "id": "x", "menu": "", "goal": "what this section says, in one sentence"}]}], "brand": "short brand name for the menu"}\n'
               f"The FIRST section of the start page is the opening: one of these heroes, chosen for this website: {', '.join(heroes)}. Do not use ui-hero-split unless it is in that list. "
@@ -2113,7 +2122,8 @@ def _site_plan(pk, job, pages):
             _w = _dm0.content_width(_dm0.get(picked)) if "max_width" not in (b.get("locked") or []) else None
             b = {**b, "design_model": picked, "design_model_auto": True, **({"max_width": _w} if _w is not None else {})}
             SiteDesignJob.objects.filter(pk=pk).update(brief={**(SiteDesignJob.objects.get(pk=pk).brief or {}), "design_model": picked, "design_model_auto": True, **({"max_width": _w} if _w is not None else {})})
-    if b.get("design_model_auto") and _dm0.get(b.get("design_model")):
+    up_imgs = upload_shots(b, 4)  # the designs (pictures or pages of a PDF) that the customer sent: the plan follows them
+    if (b.get("design_model_auto") or up_imgs) and _dm0.get(b.get("design_model")):  # (with designs of the customer the named model is only a recommendation: HIS design wins)
         prompt += "\n\nRECOMMENDED STRUCTURE of the start page (a design that fits this kind of website; follow its rhythm, adapt the content, you may change sections): " + " -> ".join(
             (x.get("tag") or x.get("sysobject") or "band[" + " | ".join(c.get("tag") or "?" for c in x.get("cells") or []) + "]") for x in _dm0.home_sections(_dm0.get(b["design_model"])))
     if _dm0.library():
@@ -2123,12 +2133,14 @@ def _site_plan(pk, job, pages):
         if kt0:
             prompt += "\n\n" + kt0
     prompt += "\n\n" + _dm0.master_prompt_short()  # the master prompt of the designer: distinct designs, different heroes and navigation, four background levels
-    up_imgs = upload_shots(b, 4)  # the designs (pictures or pages of a PDF) that the customer sent: the plan follows them
     if up_imgs:
         prompt += ("\n\nDESIGNS OF THE CUSTOMER: the first " + str(len(up_imgs)) + " attached pictures are the designs (mock-ups) that the customer sent. Build THIS design, not a standard one: take over the type of header (menu left, centred logo, side menu, a bar above it), "
                    "the kind of opening (one photo, a slider with slides, tilted cards over the photo, a card with an arched photo), the strip with promises, the product rows with colours, sizes and hearts, the photo tiles at the sides, the story section, the footer, and the ORDER of the sections. "
                    "When the pictures show several alternative designs, follow the one that the brief names (\"style\"); without a name the first one. Choose the components of the catalogue that come closest (for example ui-hero-slider, ui-usp-bar, ui-hero-showcase, ui-hero-arch, ui-split-diagonal, ui-media-tiles, ui-product-cards, ui-carousel, a band with cols \"1-2-1\") "
-                   "and use the real colours and words of the design. Add to the answer a top level field \"look\": two or three sentences (English) that describe the design that you follow.")
+                   "and use the real colours and WORDS of the design: the headings, buttons and promises that the pictures show (never texts of the recommended structure or the layout library). "
+                   "PHOTOS of the design: say in every goal what the photo shows in the design (for example a woman wearing a knit top in front of a red wooden wall), so that fitting photos are found. "
+                   "Add to the answer a top level field \"look\": two or three sentences (English) that describe the design that you follow, and a top level field \"layout\" with the header of the design in theme settings (only the keys that the design shows): "
+                   + layout_hint() + ".")
     only_refs = refs_images(b)
     ref_imgs = up_imgs + only_refs  # (the designs first, then the websites that the customer likes)
     if only_refs:
@@ -2138,6 +2150,11 @@ def _site_plan(pk, job, pages):
         out = _ask(SECTION_JSON, prompt, max_tokens=6000, pk=pk, images=ref_imgs or None)
         m = re.search(r"\{.*\}", out, re.S)
         plan = json.loads(m.group(0)) if m else {}
+        if up_imgs and isinstance(plan, dict) and isinstance(plan.get("layout"), dict):  # the header, top bar and footer as the customer's design shows them: they win over the named model
+            lt = design_layout(plan["layout"])
+            if lt:
+                b = {**b, "layout_theme": lt}
+                SiteDesignJob.objects.filter(pk=pk).update(brief={**(SiteDesignJob.objects.get(pk=pk).brief or {}), "layout_theme": lt})
         if ref_imgs and isinstance(plan, dict) and str(plan.get("look") or "").strip():  # the look of the reference websites is kept as text: every later piece gets it (the pictures are only sent once)
             SiteDesignJob.objects.filter(pk=pk).update(brief={**(SiteDesignJob.objects.get(pk=pk).brief or {}), "refs_look": str(plan["look"]).strip()[:600]})
     except Stopped:
@@ -2148,7 +2165,7 @@ def _site_plan(pk, job, pages):
     from . import designmodel as _dm
 
     model = _dm.get(b.get("design_model")) if b.get("design_model") else None
-    if model and pages and not b.get("design_model_auto"):  # a design model: the start page is built from ITS sections (the other pages keep the plan of the designer)
+    if model and pages and not b.get("design_model_auto") and not (up_imgs and (byfile.get(pages[0][0]) or {}).get("sections")):  # a design model: the start page is built from ITS sections (the other pages keep the plan of the designer); the designs of the customer win
         byfile[pages[0][0]] = {**(byfile.get(pages[0][0]) or {}), "file": pages[0][0], "sections": _dm.home_sections(model)}
     out_pages = []
     clean_id = lambda x: re.sub(r"[^a-z0-9_-]", "", str(x or "").lower())[:40]  # noqa: E731
@@ -2200,10 +2217,63 @@ def _site_plan(pk, job, pages):
                 i += "-2"
             seen.add(i)
             x["id"] = i
+    shop_products(out_pages, known)  # product rows: the live products of the webshop (easy2edit module), not static cards
     _ensure_chosen(out_pages, b, tags, {o["slug"] for o in catalog()["objects"]} if b.get("objects") else set())
     _dedupe_objects(out_pages, b)
     _install_planned_widgets(out_pages)
     return {"brand": str(plan.get("brand") or (b.get("name") or "Website"))[:40], "pages": out_pages}
+
+
+PRODUCT_TAGS = {"ui-product-cards", "ui-featured-products"}  # static product cards of the component set: in a site with the webshop they are the live products object
+SHOP_OBJECTS = ("plugin-webshop-products", "plugin-webshop-producten-nieuw-binnen")
+
+
+def shop_products(out_pages, known):
+    """Every row of products becomes the live products overview of the webshop (photos, prices, colours, sizes and the wishlist come from the module) when the webshop is there.
+    A band whose column holds the product cards becomes ONE section with the object; the heading of the band (or of its heading column) goes above it."""
+    obj = next((o for o in SHOP_OBJECTS if o in known), "")
+    if not obj:
+        return 0
+    n = 0
+    for pg in out_pages:
+        for k, x in enumerate(pg["sections"]):
+            if x.get("tag") in PRODUCT_TAGS:
+                pg["sections"][k] = {**x, "tag": None, "sysobject": obj}
+                n += 1
+            elif x.get("layout") == "band" and any(c.get("tag") in PRODUCT_TAGS for c in x.get("cells") or []):
+                head = next((c for c in x["cells"] if c.get("tag") == "ui-section-heading"), None)
+                title = _heading_of(x) or ({"title": _goal_title(head.get("goal"))} if head and _goal_title(head.get("goal")) else {})
+                pg["sections"][k] = {"tag": None, "sysobject": obj, "id": x.get("id") or "producten", "goal": x.get("goal") or "Products of the shop", "menu": x.get("menu") or "", **({**{"eyebrow": "", "intro": ""}, **title} if title else {})}
+                n += 1
+    return n
+
+
+def _goal_title(goal):
+    """A heading quoted in a goal ('ONZE FAVORIETEN / 'Populaire items' / ...'): the first quoted text, else ''."""
+    m = re.search(r"['\u2018\u201c\"]([^'\u2019\u201d\"]{3,60})['\u2019\u201d\"]", str(goal or ""))
+    return m.group(1).strip() if m else ""
+
+
+def layout_hint():
+    """The header settings that a design can show, with the values that the theme knows (made from the theme, never written by hand)."""
+    from . import theme as T
+
+    vals = lambda lst: "|".join(f'"{x["value"]}"' for x in lst)  # noqa: E731
+    return ('{"topbar": ' + vals(T.SHOWHIDE) + ' (a thin bar above the header with promises), "topbar_items": "3"|"5", "topbar_icon_1".."topbar_icon_5": ' + vals(T.TOPBAR_ICONS)
+            + ', "topbar_tools": ' + vals(T.YESNO) + ' (language and currency chooser at the right of the bar), "topbar_align": ' + vals(T.TOPBAR_ALIGNS) + ', "header_layout": ' + vals(T.HEADER_LAYOUTS)
+            + ', "header_style": ' + vals(T.HEADER_STYLES) + ', "header_sticky": ' + vals(T.YESNO) + ', "menu_style": ' + vals(T.MENU_STYLES) + ', "footer_layout": ' + vals(T.FOOTER_LAYOUTS) + ', "footer_tone": ' + vals(T.FOOTER_TONES) + "}")
+
+
+def design_layout(raw):
+    """The header settings that the designer read from the customer's design, checked by the theme: only layout keys (never colours or fonts). {} when nothing is usable."""
+    from . import designmodel as _dml
+    from . import theme as T
+
+    want = {k: str(v) for k, v in (raw or {}).items() if k in _dml.LAYOUT_THEME_KEYS and isinstance(v, (str, int))}
+    if not want:
+        return {}
+    clean, _err = T.validate(want)
+    return {k: v for k, v in clean.items() if k in want}
 
 
 AUTO_WIDGET_SKIP = {"widget-popup", "widget-floating-button", "widget-discount-code"}  # a popup, a floating button and a discount code are not sections of a page: only when the customer chose them
@@ -2443,9 +2513,39 @@ def check_design(files, b):
     return out
 
 
+H1_RE = re.compile(r"<h1(\b[^>]*)>(.*?)</h1>", re.I | re.S)
+SECHEAD_RE = re.compile(r'(<div data-easy2edit-tag="ui-section-heading">\s*(?:<div class="e2e-stack"[^>]*>)?\s*<header class="e2e-sechead[^"]*">.*?</header>)\s*<header class="e2e-sechead[^"]*">.*?</header>', re.S)
+YEAR_RE = re.compile(r"(©|&copy;)\s*(?:19|20)\d\d\b")
+
+
+def one_h1(html):
+    """ONE h1 per page (search engines and screen readers): the first h1 stays, every later h1 (a split hero used as a story section ...) becomes an h2."""
+    seen = [0]
+
+    def sub(m):
+        seen[0] += 1
+        return m.group(0) if seen[0] == 1 else f"<h2{m.group(1)}>{m.group(2)}</h2>"
+
+    return H1_RE.sub(sub, html or "")
+
+
+def one_section_heading(html):
+    """The section heading component shows ONE heading: its template has two examples (centred and left), a second one repeats the heading or turns a button into a heading."""
+    return SECHEAD_RE.sub(r"\1", html or "")
+
+
+def this_year(html):
+    """A copyright line shows the current year (never a year of the training material)."""
+    return YEAR_RE.sub(lambda m: f"{m.group(1)} {timezone.now().year}", html or "")
+
+
+def mend_page(html):
+    return this_year(one_section_heading(one_h1(unique_ids(html))))
+
+
 def repair_design(files, b):
-    """Mends what can be mended (a repeated id, a repeated picture) and returns (files, the problems that are left)."""
-    fixed = fix_photo_names({n: (unique_ids(h) if n.endswith(".html") else h) for n, h in files.items()}, b)
+    """Mends what can be mended (a repeated id, a repeated picture, a second h1, a doubled section heading, an old year) and returns (files, the problems that are left)."""
+    fixed = fix_photo_names({n: (mend_page(h) if n.endswith(".html") else h) for n, h in files.items()}, b)
     fixed, _n = different_pictures(fixed, b)
     return fixed, check_design(fixed, b)
 
