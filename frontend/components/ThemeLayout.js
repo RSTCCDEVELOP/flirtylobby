@@ -114,12 +114,13 @@ function MenuPanel({ v = {}, canEdit }) {
   );
 }
 
-export function PageMock({ type, logo, v = {}, scroll = false, words = false }) { // scroll: the page is shown scrolled down (does the header stay at the top?)
+export function PageMock({ type, logo, v = {}, scroll = false, words = false, head = false }) { // scroll: the page is shown scrolled down (does the header stay at the top?)
   const Logo = () => (logo ? /* eslint-disable-next-line @next/next/no-img-element */ <img loading="lazy" decoding="async" src={logo} alt="" className="lay-logo-img" /> : <i className="lay-logo" />);
   const attrs = { "data-mhl": v.header_layout || "classic", "data-mhs": v.header_style || "solid", "data-mmenu": v.menu_style || "text", "data-mcase": v.menu_case || "normal", "data-mfl": v.footer_layout || "brand", "data-mft": v.footer_tone || "card", "data-mfbrand": v.footer_brand || "logo", "data-mfsocial": v.footer_social || "show", "data-mfmeta": v.footer_meta || "show", "data-mfsize": v.footer_size || "normal", "data-mblocks": v.block_style || "card" };
   if (type === "site") {
     const noHead = v.page_header === "hide", noFoot = v.page_footer === "hide";
     const top = <div className="lay-top"><Logo /><span className={`lay-menu${words ? " words" : ""}`}>{words ? ["Home", "Over ons", "Contact"].map((w, i) => <b key={w} className={i === 0 ? "on" : ""}>{w}</b>) : <><b /><b /><b /></>}</span><span className="lay-burger"><b /><b /><b /></span><span className="lay-actions"><i /><i /></span></div>;
+    if (head) return <div className="lay-page site headonly" {...attrs}>{top}</div>;  // only the header bar (header layout, header look, menu)
     if (scroll) { // "Header blijft bovenaan staan": scrolled down, with or without the header at the top
       const stays = (v.header_sticky || "yes") !== "no";
       return (

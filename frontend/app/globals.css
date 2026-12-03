@@ -5728,3 +5728,10 @@ html[data-box="boxed"] .site-header, html[data-box="boxed"] .site-footer { max-w
 .pb-theme .theme-field.sec-toggle { display: flex; flex-direction: row; align-items: flex-start; gap: .6rem; padding: .7rem .75rem !important; }  /* a switch stays left of its text */
 .pb-theme .pbt-cur { display: grid; gap: .45rem; padding: .5rem; width: 100%; text-align: left; }  /* a choice of the theme as a picture, like Thema -> Layout in the admin */
 .pb-theme .pbt-cur .lay-frame { border-width: 4px; border-radius: 12px; }
+
+/* header pictures: only the header bar, larger; Klassiek = menu and buttons right, Shop = menu in the centre */
+.lay-frame.opt.headframe { aspect-ratio: 4 / 1; }
+.lay-page.headonly { min-height: 0; justify-content: center; align-items: stretch; padding: 0 6px; background: var(--bg); }
+.lay-page.headonly .lay-top { zoom: 1.6; border-radius: 4px; }
+.lay-page[data-mhl="classic"] .lay-menu { margin-left: auto; } .lay-page[data-mhl="classic"] .lay-actions { margin-left: 6px; }
+.lay-page[data-mhl="shop"] .lay-top { display: grid; grid-template-columns: 1fr auto 1fr; } .lay-page[data-mhl="shop"] .lay-menu { justify-self: center; } .lay-page[data-mhl="shop"] .lay-actions { justify-self: end; margin-left: 0; }
