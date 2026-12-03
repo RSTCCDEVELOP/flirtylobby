@@ -1,0 +1,109 @@
+{
+ "model": "easy2edit-design",
+ "version": 1,
+ "key": "shop-split",
+ "name": "Split Shop",
+ "description": "Fashion shop with a top bar of promises and a language and currency chooser, the logo left with the menu and icons, a slider with a tinted text panel next to the photo (arrows, counter and dots), a promise bar, the live favourites of the webshop and the brand story as a card.",
+ "tags": [
+  "shop",
+  "fashion",
+  "horizontal-menu",
+  "slider"
+ ],
+ "match": [
+  "split shop",
+  "split slider",
+  "tekstvlak naast de foto"
+ ],
+ "brief": {
+  "business": "Fashion or lifestyle shop",
+  "audience": "women who buy fashion online",
+  "tone": "warm, feminine, premium",
+  "languages": [
+   "nl"
+  ]
+ },
+ "max_width": 0,
+ "hero_concept": "H02",
+ "navigation_type": "utility",
+ "theme": {
+  "topbar": "show",
+  "topbar_items": "3",
+  "topbar_icon_1": "truck",
+  "topbar_icon_2": "calendar",
+  "topbar_icon_3": "leaf",
+  "topbar_tools": "yes",
+  "topbar_pos": "top",
+  "topbar_align": "between",
+  "header_layout": "shop",
+  "header_style": "solid",
+  "header_sticky": "yes",
+  "menu_style": "text",
+  "footer_layout": "columns",
+  "footer_tone": "dark"
+ },
+ "menu": [
+  {
+   "title": "Nieuw",
+   "icon": "hanger"
+  },
+  {
+   "title": "Collectie",
+   "icon": "layers"
+  },
+  {
+   "title": "Shop",
+   "children": [
+    {
+     "title": "Kleding"
+    },
+    {
+     "title": "Accessoires"
+    }
+   ]
+  },
+  {
+   "title": "Lookbook",
+   "icon": "book"
+  },
+  {
+   "title": "Over ons",
+   "icon": "heart"
+  }
+ ],
+ "pages": [
+  {
+   "file": "index.html",
+   "title": "Home",
+   "description": "Contemporary fashion with a timeless character, for every day.",
+   "sections": [
+    {
+     "tag": "ui-hero-slider-split",
+     "id": "hero",
+     "goal": "Three to four slides: a tinted text panel at the left (eyebrow with a line, a two-line heading whose second line is the italic accent, one lead line, a pill button with an arrow and an outline pill button), a photo of a model wearing the collection at the right"
+    },
+    {
+     "tag": "ui-usp-bar",
+     "id": "usp",
+     "goal": "Four short values with a line icon: unique collections, quality, sustainable, selected with love"
+    },
+    {
+     "sysobject": "plugin-webshop-products",
+     "id": "favorieten",
+     "title": "Favourites",
+     "eyebrow": "",
+     "intro": "",
+     "goal": "The favourites of the webshop: photo of a model wearing the item, name, price, colours and the heart (the module shows them)"
+    },
+    {
+     "tag": "ui-story-card",
+     "id": "verhaal",
+     "goal": "The story of the brand as a card: a group photo of models at the left, eyebrow, heading with an italic accent, two sentences and a pill button with an arrow; a large outline heart"
+    }
+   ]
+  }
+ ],
+ "surfaces": {
+  "page": "neutral-tint"
+ }
+}

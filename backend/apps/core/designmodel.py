@@ -378,6 +378,8 @@ COMPONENT_ASK = {  # what a design needs from the customer to work well, per com
     "ui-check-bar": "Which 3 to 5 short core values must the strip show (for example personal attention, clear communication)?",
     "ui-feature-bar": "Which 3 to 4 benefits with a second line must the bar show (for example 'free delivery' / 'from 499')?",
     "ui-hero-slider": "How many slides (messages or campaigns) must the opening have, and what is each one about?",
+    "ui-hero-slider-split": "How many slides must the opening have (2 to 4), what is each one about, and do you have a photo of a model or the product for each slide?",
+    "ui-story-card": "What is the story of your brand in two or three sentences, and do you have a group or team photo for the card?",
     "ui-media-tiles": "Do you have photos or videos for the tall tiles at the sides (about 4)? What must they show?",
     "ui-photo-tiles": "Do you have photos for the tall tiles at the sides (about 4)? What must they show (office, team, work ...)?",
     "ui-process-strip": "What are the 3 to 4 steps of your way of working, in one word each?",
@@ -531,7 +533,7 @@ def overview():
 # ── the MASTER PROMPT of the designer (design_models/master_prompt.md) and what it asks, checked against what easy2edit really has ──
 HERO_CONCEPTS = {  # id: (name, the hero components of the set that make it, how well easy2edit can make it)
     "H01": ("Cinematic Hero", ("ui-hero-image", "ui-hero-image-center", "ui-hero-video", "ui-hero-slider"), "full"),
-    "H02": ("Asymmetrical Split", ("ui-hero-offset", "ui-split-diagonal", "ui-hero-split-reverse"), "full"),
+    "H02": ("Asymmetrical Split", ("ui-hero-offset", "ui-split-diagonal", "ui-hero-split-reverse", "ui-hero-slider-split"), "full"),
     "H03": ("Bento Grid", ("ui-hero-bento", "ui-hero-promos", "ui-media-tiles"), "full"),
     "H04": ("Typography First", ("ui-hero-type", "ui-hero-bold"), "full"),
     "H05": ("Editorial Collage", ("ui-hero-collage",), "full"),

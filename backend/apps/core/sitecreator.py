@@ -58,7 +58,7 @@ FILES
 
 STRUCTURE OF EVERY PAGE
 - <body> = one <header> (brand, <nav> with 3-6 links, optional button), one <main>, one <footer> (short text, links). Header and footer are identical on every page. ONE header and ONE footer only: never a second footer (or navbar) as a section inside <main>.
-- SHOP FRONT: a web shop or a page that sells starts with the opening (a hero; ui-hero-slider for several messages), directly followed by ui-usp-bar (3 to 5 short promises with an icon: shipping, return period, quality, care), then the products (ui-product-cards or the shop object). A fashion shop uses the editorial look of the shop object with size buttons and a heart (wishlist) on every tile (options "Maten op de tegel" and "Hartje").
+- SHOP FRONT: a web shop or a page that sells starts with the opening (a hero; ui-hero-slider for several messages on a full photo, ui-hero-slider-split for slides with the text on a tinted panel next to the photo, with arrows and a counter), directly followed by ui-usp-bar (3 to 5 short promises with an icon: shipping, return period, quality, care), then the products (the products object of the webshop when it is there; ui-product-cards only without a webshop). The story of the brand can be ONE contained card with a photo (ui-story-card). A fashion shop uses the editorial look of the shop object with size buttons and a heart (wishlist) on every tile (options "Maten op de tegel" and "Hartje").
 - PREMIUM FASHION LOOK: for a fashion or lifestyle brand use ui-media-tiles (tall photo or video tiles with a play button) in the side columns of a band with cols "1-2-1" and, in the wide middle column, a ui-hero-arch with more components under it ("also": a ui-usp-bar, a product carousel); ui-split-diagonal for the story section with a diagonal edge. Side menu items get an icon (home, hanger, layers, grid, book, heart ...).
 - FOOTER JOINS THE PAGE: the <footer> sits directly against the last section of <main>: no margin, padding or gap between them, and <main> has no margin or padding at the bottom (the last section brings its own padding). The system forces this; never add space below the last section or above the footer.
 - <main> consists ONLY of full-width <section> elements with an id. The band background goes on the <section> (edge to edge); inside ONE centred <div class="container"> (max-width 1100px, margin 0 auto, padding 0 1.25rem). Never put a card around a whole section. Section padding 4rem 0 (hero 6rem 0). ONE COLOUR FOR THE CONTENT: by default the whole main content block (<main>, the content colour = var(--bg)) is ONE single background colour: every section lies on that same colour, with no alternating light/tinted/dark stripes and no tinted bands. Colour comes from the components themselves (cards, a call-to-action block, a hero, the footer) and from the page background around the content. Coloured section bands only when the customer asks for them (brief colour_bands) or when the design that is followed shows them (then copy them exactly). With a given design: build EXACTLY its sections, in its order, with its words; add nothing it does not show (no extra slider, bands, ratings, badges) and leave nothing out.
@@ -384,10 +384,10 @@ HERO_OPTIONS = {"auto": "Laat de ontwerper kiezen", "photo": "Grote foto over de
 # The design directions: a direction decides how the opening (hero) and the rhythm of the pages look, so websites are not all the same. The customer chooses one (question "herostyle") or the system picks one
 # that fits the kind of website and the feeling of the style, with some chance, so the same request does not give the same design twice. hero = the components of the set that fit (the first ones are preferred).
 DIRECTIONS = {
-    "photo": {"heroes": ["ui-hero-image", "ui-hero-image-center", "ui-hero-card", "ui-hero-slider"], "text": "PHOTO-LED: the opening is a big photo over the full width with the text on it (ui-hero-image or ui-hero-image-center; ui-hero-card for a calmer look; ui-hero-slider when there are 2 to 3 messages or campaigns to show one after the other, each slide with its own photo, heading and buttons). Use big photos further down too (split sections with large pictures, a media object), alternate full-width bands and tinted bands, and keep the text short and strong."},
+    "photo": {"heroes": ["ui-hero-image", "ui-hero-image-center", "ui-hero-card", "ui-hero-slider", "ui-hero-slider-split"], "text": "PHOTO-LED: the opening is a big photo over the full width with the text on it (ui-hero-image or ui-hero-image-center; ui-hero-card for a calmer look; ui-hero-slider when there are 2 to 3 messages or campaigns to show one after the other, each slide with its own photo, heading and buttons; ui-hero-slider-split for such slides with the text on a soft tinted panel next to the photo). Use big photos further down too (split sections with large pictures, a media object), alternate full-width bands and tinted bands, and keep the text short and strong."},
     "editorial": {"heroes": ["ui-hero-type", "ui-hero-card", "ui-hero-wide", "ui-hero-arch", "ui-hero-showcase", "ui-hero-magazine", "ui-hero-offset", "ui-hero-vertical"], "text": "EDITORIAL (newspaper or magazine): the opening is typographic (ui-hero-type) or a text card on a photo (ui-hero-card), a light card with the photo in an arch (ui-hero-arch) or a photo with tilted product cards over it (ui-hero-showcase). Work with a grid like a front page: bands with 2-1 and 3 columns, a big quote, headlines with eyebrows, few but large photos, lots of white space and strong typography."},
     "visual": {"heroes": ["ui-hero-collage", "ui-hero-wide", "ui-hero-image", "ui-hero-bento", "ui-hero-layered", "ui-hero-organic"], "text": "IMAGE-RICH: the opening shows several pictures (ui-hero-collage) or one wide panorama (ui-hero-wide). Show the work in galleries or media objects, use pictures in the bands and let the pictures tell more than the text."},
-    "classic": {"heroes": ["ui-hero-split", "ui-hero-split-reverse"], "text": "CLASSIC: the opening has text next to a picture (ui-hero-split, or ui-hero-split-reverse for a picture on the left). A calm, trustworthy page: full-width bands, services in cards, reviews, a clear call to action."},
+    "classic": {"heroes": ["ui-hero-split", "ui-hero-split-reverse", "ui-hero-slider-split"], "text": "CLASSIC: the opening has text next to a picture (ui-hero-split, or ui-hero-split-reverse for a picture on the left). A calm, trustworthy page: full-width bands, services in cards, reviews, a clear call to action."},
     "bold": {"heroes": ["ui-hero-dark", "ui-hero-image-center", "ui-hero-type", "ui-hero-graphic"], "text": "BOLD: a dark, strong opening (ui-hero-dark, or ui-hero-image-center on a dark photo). Big headlines, high contrast, short sentences, dark bands in between, one clear accent colour."},
 }
 DIRECTION_BY_KIND = {"company": ["classic", "photo", "bold"], "shop": ["photo", "visual", "classic"], "community": ["photo", "bold", "visual"], "agenda": ["editorial", "photo", "classic"],
@@ -2136,7 +2136,7 @@ def _site_plan(pk, job, pages):
     if up_imgs:
         prompt += ("\n\nDESIGNS OF THE CUSTOMER: the first " + str(len(up_imgs)) + " attached pictures are the designs (mock-ups) that the customer sent. Build THIS design, not a standard one: take over the type of header (menu left, centred logo, side menu, a bar above it), "
                    "the kind of opening (one photo, a slider with slides, tilted cards over the photo, a card with an arched photo), the strip with promises, the product rows with colours, sizes and hearts, the photo tiles at the sides, the story section, the footer, and the ORDER of the sections. "
-                   "When the pictures show several alternative designs, follow the one that the brief names (\"style\"); without a name the first one. Choose the components of the catalogue that come closest (for example ui-hero-slider, ui-usp-bar, ui-hero-showcase, ui-hero-arch, ui-split-diagonal, ui-media-tiles, ui-product-cards, ui-carousel, a band with cols \"1-2-1\") "
+                   "When the pictures show several alternative designs, follow the one that the brief names (\"style\"); without a name the first one. Choose the components of the catalogue that come closest (for example ui-hero-slider, ui-hero-slider-split (text panel next to the photo, with arrows), ui-usp-bar, ui-story-card (the story as a card with a photo), ui-hero-showcase, ui-hero-arch, ui-split-diagonal, ui-media-tiles, ui-product-cards, ui-carousel, a band with cols \"1-2-1\") "
                    "and use the real colours and WORDS of the design: the headings, buttons and promises that the pictures show (never texts of the recommended structure or the layout library). "
                    "PHOTOS of the design: say in every goal what the photo shows in the design (for example a woman wearing a knit top in front of a red wooden wall), so that fitting photos are found. "
                    "Add to the answer a top level field \"look\": two or three sentences (English) that describe the design that you follow, and a top level field \"layout\" with the header of the design in theme settings (only the keys that the design shows): "
@@ -2166,7 +2166,7 @@ def _site_plan(pk, job, pages):
 
     model = _dm.get(b.get("design_model")) if b.get("design_model") else None
     if model and pages and not b.get("design_model_auto") and not (up_imgs and (byfile.get(pages[0][0]) or {}).get("sections")):  # a design model: the start page is built from ITS sections (the other pages keep the plan of the designer); the designs of the customer win
-        byfile[pages[0][0]] = {**(byfile.get(pages[0][0]) or {}), "file": pages[0][0], "sections": _dm.home_sections(model)}
+        byfile[pages[0][0]] = {**(byfile.get(pages[0][0]) or {}), "file": pages[0][0], "sections": [example_words(x) for x in _dm.home_sections(model)]}
     out_pages = []
     clean_id = lambda x: re.sub(r"[^a-z0-9_-]", "", str(x or "").lower())[:40]  # noqa: E731
     for i, (f, title) in enumerate(pages):
@@ -2304,6 +2304,21 @@ def auto_objects(b):
             plug = slug_.split("-")[1] if slug_.count("-") >= 2 else ""
             if plug and any(k == plug or k.startswith(plug) or plug.startswith(k) for k in active) and not AUTO_OBJECT_SKIP.search(slug_):
                 out.append(o)
+    return out
+
+
+EXAMPLE_NOTE = " (words in quotes are EXAMPLES from the training design of the layout: write your own texts for THIS business, never copy them)"
+
+
+def example_words(s):
+    """A section of a design model: a goal that quotes words (from the design the model was trained on) says that they are examples. A model is layout only: the texts belong to the site."""
+    if not isinstance(s, dict):
+        return s
+    out = dict(s)
+    if re.search(r"'[^']{3,}'", str(out.get("goal") or "")) and EXAMPLE_NOTE not in out["goal"]:
+        out["goal"] = str(out["goal"])[:300 - len(EXAMPLE_NOTE)] + EXAMPLE_NOTE
+    if out.get("cells"):
+        out["cells"] = [{**example_words(c), "also": [example_words(a) for a in (c.get("also") or [])]} for c in out["cells"] if isinstance(c, dict)]
     return out
 
 

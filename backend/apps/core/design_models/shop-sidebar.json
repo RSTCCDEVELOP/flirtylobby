@@ -75,23 +75,23 @@
  "pages": [
   {
    "file": "index.html",
-   "title": "Fashion Studio",
-   "description": "Eigentijdse fashion met een verfijnde uitstraling, ontworpen voor elke dag.",
+   "title": "Home",
+   "description": "Contemporary fashion with a refined character, for every day.",
    "sections": [
     {
      "tag": "ui-hero-showcase",
      "id": "hero",
-     "goal": "Pink text panel with a diagonal edge: NIEUWE COLLECTIE, 'Tijdloze stijl, moderne elegantie.', lead, 'Shop de collectie' and 'Bekijk lookbook'; photo with the script text 'Nieuwe stijlen Nu online' and three tilted product cards (Satijnen Blouse, Gebreide Trui, Midi Jurk) with price and heart"
+     "goal": "Tinted text panel with a diagonal edge: eyebrow about the new collection, a short two-line heading with an accent word, one lead line, a primary and an outline button; a photo with a short script text and three slightly tilted product cards (name, price, heart)"
     },
     {
      "tag": "ui-usp-bar",
      "id": "usp",
-     "goal": "Gratis verzending in Nederland vanaf EUR 75 | 14 dagen bedenktijd | Duurzame en verantwoorde keuzes | Met zorg geselecteerd"
+     "goal": "Three to four short promises: shipping, return period, sustainability, care"
     },
     {
      "tag": "ui-split-diagonal",
      "id": "verhaal",
-     "goal": "HET VERHAAL / 'Ons verhaal' / text / button 'Ontdek ons verhaal'; photo with a diagonal edge on the left, pink background with the big monogram of the brand"
+     "goal": "The story of the brand: eyebrow, heading (h2), two or three sentences, an outline button to the about page; a photo with a diagonal edge on the left, a tinted background with the monogram of the brand"
     }
    ]
   }

@@ -25,7 +25,12 @@
  },
  "max_width": 1100,
  "layout_type": "boxed",
- "container": {"radius": 16, "shadow": "soft", "padding": 0, "margin": 24},
+ "container": {
+  "radius": 16,
+  "shadow": "soft",
+  "padding": 0,
+  "margin": 24
+ },
  "theme": {
   "topbar": "show",
   "topbar_icon_1": "check",
@@ -66,23 +71,23 @@
  "pages": [
   {
    "file": "index.html",
-   "title": "Fashion Studio",
-   "description": "Eigentijdse fashion met een verfijnde uitstraling, ontworpen voor elke dag.",
+   "title": "Home",
+   "description": "Contemporary fashion with a refined character, for every day.",
    "sections": [
     {
      "tag": "ui-hero-arch",
      "id": "hero",
-     "goal": "Light card: NIEUWE COLLECTIE between two lines, 'Tijdloze stijl, moderne elegantie.', lead, 'Shop de collectie' and 'Bekijk lookbook', the model photo in an arch on the right"
+     "goal": "Light card: an eyebrow between two lines, a short two-line heading with an accent word, one lead line, a primary and an outline button; the model photo in an arch on the right"
     },
     {
      "tag": "ui-usp-bar",
      "id": "usp",
-     "goal": "Gratis verzending in Nederland vanaf EUR 75 | 14 dagen bedenktijd | Duurzame en verantwoorde keuzes | Met zorg geselecteerd"
+     "goal": "Three to four short promises: shipping, return period, sustainability, care"
     },
     {
      "tag": "ui-carousel",
      "id": "favorieten",
-     "goal": "'Onze favorieten' with a link 'Bekijk alle favorieten'; product tiles with name, price and heart, arrows and dots"
+     "goal": "Favourites: a heading with a link to all favourites, product tiles with photo, name, price and heart, arrows and dots"
     }
    ]
   }

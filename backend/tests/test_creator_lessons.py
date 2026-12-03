@@ -71,3 +71,46 @@ def test_the_prompts_ask_for_the_current_year_and_photos_of_people_wearing_fashi
     sysm = sitecreator._section_system({})
     assert str(timezone.now().year) in sysm and "@YEAR@" not in sysm and "WEARING" in sysm and "NEVER invent markup" in sysm
     assert "WEARING" in sitecreator.PROPS_SYSTEM
+
+
+def test_the_sets_have_the_split_slider_the_story_card_and_readable_accents():
+    import zipfile
+
+    from apps.core import componentpacks, pageformat as pf, pagevalidate as pv
+
+    from pathlib import Path
+
+    lib = Path(componentpacks.__file__).resolve().parents[3] / "resource" / "components"
+    zips = sorted(lib.glob("easy2edit-ui-*.zip"))
+    assert len(zips) == 5
+    for z in zips:
+        zf = zipfile.ZipFile(z)
+        tags = {c["easy2edit_tag"] for c in json.loads(zf.read("components.json"))["components"]}
+        css, js = zf.read("components.css").decode(), zf.read("components.js").decode()
+        assert {"ui-hero-slider-split", "ui-story-card"} <= tags, z.name
+        assert ".e2e-hero--image h1 span,.e2e-hero--card h1 span{color:#fff" in css and ".e2e-footer .e2e-nav__brand b{opacity" in css and "data-e2e-prev" in js, z.name
+    _pack, comps = pv.registry(None)
+    for tag, pic in (("ui-hero-slider-split", 3), ("ui-story-card", 1)):
+        html = pf.render(comps[tag], pf.sample_props(comps[tag]))
+        assert html.count('role="img"') == pic and "<span>" in html
+    assert "data-e2e-next" in pf.render(comps["ui-hero-slider-split"], pf.sample_props(comps["ui-hero-slider-split"]))
+
+
+def test_the_split_shop_model_and_the_models_are_layout_only():
+    from apps.core import designmodel
+
+    r = designmodel.check(designmodel.get("shop-split"))
+    assert r["ok"] and r["sections"] == 4 and designmodel.match({"style": "Follows Split Shop: text panel"}) == "shop-split"
+    v = sitecreator.theme_values({"design_model": "shop-split"})
+    assert v["topbar"] == "show" and v["topbar_tools"] == "yes" and v["header_layout"] == "shop"
+    for key in ("shop-classic", "shop-sidebar", "shop-editorial", "shop-split"):
+        assert "Tijdloze" not in json.dumps(designmodel.get(key), ensure_ascii=False), key
+    assert "ui-hero-slider-split" in designmodel.HERO_CONCEPTS["H02"][1] and "ui-story-card" in designmodel.COMPONENT_ASK
+
+
+def test_quoted_words_of_a_model_are_examples():
+    s = {"layout": "band", "goal": "x", "cells": [{"tag": "ui-section-heading", "goal": "ONZE FAVORIETEN / 'Populaire items'", "also": [{"tag": "ui-cta", "goal": "button 'Bekijk'"}]}]}
+    out = sitecreator.example_words(s)
+    assert sitecreator.EXAMPLE_NOTE in out["cells"][0]["goal"] and sitecreator.EXAMPLE_NOTE in out["cells"][0]["also"][0]["goal"] and out["goal"] == "x"
+    assert sitecreator.example_words({"tag": "ui-usp-bar", "goal": "Three promises"})["goal"] == "Three promises"
+    assert len(sitecreator.example_words({"tag": "x", "goal": "'abc' " + "y" * 400})["goal"]) <= 300
