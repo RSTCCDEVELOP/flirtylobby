@@ -10185,5 +10185,11 @@
   "Pas hieronder iets aan: er wordt dan een eigen thema voor deze pagina gemaakt en bij de website bewaard. Het standaard thema blijft zoals het is.": "Измените что-нибудь ниже: тогда для этой страницы будет создана собственная тема и сохранена на сайте. Стандартная тема останется как есть.",
   "Terug naar de breedte van de website": "Вернуться к ширине сайта",
   "Thema wijzigen": "Изменить тему",
-  "eigen thema": "собственная тема"
+  "eigen thema": "собственная тема",
+  "Een kleur van het thema of een eigen kleur.": "Цвет темы или собственный цвет.",
+  "Achtergrond leegmaken": "Очистить фон",
+  "Standaard achtergrond terugzetten": "Вернуть стандартный фон",
+  "Kleur verwijderen": "Удалить цвет",
+  "Achtergrond verwijderen": "Удалить фон",
+  "Haalt de kleur en de afbeelding van het contentblok weg; de pagina is dan weer zonder contentblok.": "Удаляет цвет и изображение блока контента; страница снова без блока контента."
 }

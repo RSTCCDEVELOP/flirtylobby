@@ -5700,3 +5700,8 @@ html[data-box="boxed"] .site-header, html[data-box="boxed"] .site-footer { max-w
 .pb-sidebar .tabs-pro.tabs-one-row { overflow-x: visible; gap: 2px; }
 .pb-sidebar .tabs-pro.tabs-one-row .tab-pro { flex: 1 1 auto; min-width: 0; padding: .5rem .35rem; font-size: clamp(.66rem, 2.5cqi, .8rem); text-align: center; justify-content: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pb-sidebar .tabs-pro.tabs-one-row .tab-pro > span:not(.tab-ico):not(.tab-badge) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* A block whose background was deleted (Achtergrond -> Delete / Achtergrond leegmaken): no picture, no gradient of the hero, no colour; the text follows the page */
+.pb-rowwrap.nobg, .pb-rowwrap.hero.nobg { background: none !important; box-shadow: none !important; }
+.pb-rowwrap.hero.nobg { color: var(--text); }
+.pb-rowwrap.hero.nobg::before, .pb-rowwrap.hero.nobg::after { display: none !important; }

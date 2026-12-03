@@ -10185,5 +10185,11 @@
   "Pas hieronder iets aan: er wordt dan een eigen thema voor deze pagina gemaakt en bij de website bewaard. Het standaard thema blijft zoals het is.": "नीचे कुछ बदलें: तब इस पेज के लिए अपनी थीम बनती है और वेबसाइट के साथ सहेजी जाती है। मानक थीम जैसी है वैसी रहती है।",
   "Terug naar de breedte van de website": "वेबसाइट की चौड़ाई पर वापस",
   "Thema wijzigen": "थीम बदलें",
-  "eigen thema": "अपनी थीम"
+  "eigen thema": "अपनी थीम",
+  "Een kleur van het thema of een eigen kleur.": "थीम का रंग या आपका अपना रंग।",
+  "Achtergrond leegmaken": "पृष्ठभूमि खाली करें",
+  "Standaard achtergrond terugzetten": "मानक पृष्ठभूमि वापस लाएँ",
+  "Kleur verwijderen": "रंग हटाएँ",
+  "Achtergrond verwijderen": "पृष्ठभूमि हटाएँ",
+  "Haalt de kleur en de afbeelding van het contentblok weg; de pagina is dan weer zonder contentblok.": "सामग्री ब्लॉक का रंग और छवि हटाता है; पेज फिर से बिना सामग्री ब्लॉक के हो जाता है।"
 }

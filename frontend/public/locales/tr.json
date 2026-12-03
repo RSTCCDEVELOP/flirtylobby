@@ -10185,5 +10185,11 @@
   "Pas hieronder iets aan: er wordt dan een eigen thema voor deze pagina gemaakt en bij de website bewaard. Het standaard thema blijft zoals het is.": "Aşağıda bir şeyi değiştirin: bu sayfa için kendi tema oluşturulur ve web sitesinde saklanır. Standart tema olduğu gibi kalır.",
   "Terug naar de breedte van de website": "Web sitesinin genişliğine dön",
   "Thema wijzigen": "Temayı değiştir",
-  "eigen thema": "kendi tema"
+  "eigen thema": "kendi tema",
+  "Een kleur van het thema of een eigen kleur.": "Bir tema rengi veya kendi renginiz.",
+  "Achtergrond leegmaken": "Arka planı temizle",
+  "Standaard achtergrond terugzetten": "Standart arka planı geri yükle",
+  "Kleur verwijderen": "Rengi kaldır",
+  "Achtergrond verwijderen": "Arka planı kaldır",
+  "Haalt de kleur en de afbeelding van het contentblok weg; de pagina is dan weer zonder contentblok.": "İçerik bloğunun rengini ve görselini kaldırır; sayfa yeniden içerik bloğu olmadan kalır."
 }

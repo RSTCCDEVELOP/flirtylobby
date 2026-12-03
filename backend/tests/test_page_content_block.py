@@ -51,3 +51,10 @@ def test_the_thema_menu_reads_all_settings_of_a_theme():
 def test_a_theme_colour_by_its_name_is_a_good_background():
     assert pagetemplates.clean_content({"bg": "ok"}) == {"width": "header", "bg": "ok"}
     assert pagetemplates.clean_content({"bg": "okay"}) == {}
+
+
+def test_a_block_whose_background_was_deleted_keeps_no_background():
+    from apps.pages import layout
+
+    assert layout._row_extra({"bg_off": True})["bg_off"] is True
+    assert "bg_off" not in layout._row_extra({"bg_off": False})

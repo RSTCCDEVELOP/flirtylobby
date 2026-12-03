@@ -466,6 +466,8 @@ def _row_extra(r):
         out["balign"] = r["balign"]  # where the block stands on the page when it is narrower than the page (centre is the default)
     if r.get("glow") is False:
         out["glow"] = False  # a hero without the glow under it (and without the round shapes)
+    if r.get("bg_off"):
+        out["bg_off"] = True  # the background was deleted: no picture, no gradient of the hero and no colour
     if r.get("sq_mobile"):
         out["sq_mobile"] = True  # no rounded corners on a phone (the corners are square there)
     if r.get("v") in ("top", "center", "bottom"):

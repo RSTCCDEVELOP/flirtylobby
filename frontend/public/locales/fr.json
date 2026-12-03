@@ -10185,5 +10185,11 @@
   "Pas hieronder iets aan: er wordt dan een eigen thema voor deze pagina gemaakt en bij de website bewaard. Het standaard thema blijft zoals het is.": "Modifiez quelque chose ci-dessous : un thème personnel est alors créé pour cette page et conservé avec le site. Le thème standard reste inchangé.",
   "Terug naar de breedte van de website": "Revenir à la largeur du site",
   "Thema wijzigen": "Changer de thème",
-  "eigen thema": "thème personnel"
+  "eigen thema": "thème personnel",
+  "Een kleur van het thema of een eigen kleur.": "Une couleur du thème ou votre propre couleur.",
+  "Achtergrond leegmaken": "Vider le fond",
+  "Standaard achtergrond terugzetten": "Rétablir le fond standard",
+  "Kleur verwijderen": "Supprimer la couleur",
+  "Achtergrond verwijderen": "Supprimer le fond",
+  "Haalt de kleur en de afbeelding van het contentblok weg; de pagina is dan weer zonder contentblok.": "Supprime la couleur et l'image du bloc de contenu ; la page n'a alors plus de bloc de contenu."
 }

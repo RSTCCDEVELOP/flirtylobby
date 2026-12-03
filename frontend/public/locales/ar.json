@@ -10185,5 +10185,11 @@
   "Pas hieronder iets aan: er wordt dan een eigen thema voor deze pagina gemaakt en bij de website bewaard. Het standaard thema blijft zoals het is.": "غيّر شيئًا أدناه: عندها تُنشأ سمة خاصة لهذه الصفحة وتُحفظ مع الموقع. تبقى السمة القياسية كما هي.",
   "Terug naar de breedte van de website": "العودة إلى عرض الموقع",
   "Thema wijzigen": "تغيير السمة",
-  "eigen thema": "سمة خاصة"
+  "eigen thema": "سمة خاصة",
+  "Een kleur van het thema of een eigen kleur.": "لون من السمة أو لون خاص بك.",
+  "Achtergrond leegmaken": "إفراغ الخلفية",
+  "Standaard achtergrond terugzetten": "استعادة الخلفية القياسية",
+  "Kleur verwijderen": "إزالة اللون",
+  "Achtergrond verwijderen": "إزالة الخلفية",
+  "Haalt de kleur en de afbeelding van het contentblok weg; de pagina is dan weer zonder contentblok.": "يزيل لون كتلة المحتوى وصورتها؛ تصبح الصفحة مرة أخرى بدون كتلة محتوى."
 }

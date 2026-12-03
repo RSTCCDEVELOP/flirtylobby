@@ -10185,5 +10185,11 @@
   "Pas hieronder iets aan: er wordt dan een eigen thema voor deze pagina gemaakt en bij de website bewaard. Het standaard thema blijft zoals het is.": "在下方修改任意内容：将为此页面创建自有主题并保存在网站中。标准主题保持不变。",
   "Terug naar de breedte van de website": "恢复为网站的宽度",
   "Thema wijzigen": "更改主题",
-  "eigen thema": "自有主题"
+  "eigen thema": "自有主题",
+  "Een kleur van het thema of een eigen kleur.": "主题颜色或自定义颜色。",
+  "Achtergrond leegmaken": "清空背景",
+  "Standaard achtergrond terugzetten": "恢复标准背景",
+  "Kleur verwijderen": "移除颜色",
+  "Achtergrond verwijderen": "移除背景",
+  "Haalt de kleur en de afbeelding van het contentblok weg; de pagina is dan weer zonder contentblok.": "移除内容块的颜色和图片；页面将重新没有内容块。"
 }

@@ -10185,5 +10185,11 @@
   "Pas hieronder iets aan: er wordt dan een eigen thema voor deze pagina gemaakt en bij de website bewaard. Het standaard thema blijft zoals het is.": "Change something below: an own theme is then made for this page and kept with the website. The standard theme stays as it is.",
   "Terug naar de breedte van de website": "Back to the width of the website",
   "Thema wijzigen": "Change theme",
-  "eigen thema": "own theme"
+  "eigen thema": "own theme",
+  "Een kleur van het thema of een eigen kleur.": "A theme colour or your own colour.",
+  "Achtergrond leegmaken": "Clear background",
+  "Standaard achtergrond terugzetten": "Restore standard background",
+  "Kleur verwijderen": "Remove colour",
+  "Achtergrond verwijderen": "Remove background",
+  "Haalt de kleur en de afbeelding van het contentblok weg; de pagina is dan weer zonder contentblok.": "Removes the colour and the image of the content block; the page is then without a content block again."
 }

@@ -10185,5 +10185,11 @@
   "Pas hieronder iets aan: er wordt dan een eigen thema voor deze pagina gemaakt en bij de website bewaard. Het standaard thema blijft zoals het is.": "下で何かを変更すると、このページ用の独自テーマが作成され、ウェブサイトに保存されます。標準テーマはそのままです。",
   "Terug naar de breedte van de website": "ウェブサイトの幅に戻す",
   "Thema wijzigen": "テーマを変更",
-  "eigen thema": "独自テーマ"
+  "eigen thema": "独自テーマ",
+  "Een kleur van het thema of een eigen kleur.": "テーマの色または独自の色。",
+  "Achtergrond leegmaken": "背景を空にする",
+  "Standaard achtergrond terugzetten": "標準の背景に戻す",
+  "Kleur verwijderen": "色を削除",
+  "Achtergrond verwijderen": "背景を削除",
+  "Haalt de kleur en de afbeelding van het contentblok weg; de pagina is dan weer zonder contentblok.": "コンテンツブロックの色と画像を削除します。ページはコンテンツブロックなしに戻ります。"
 }

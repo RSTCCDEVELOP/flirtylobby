@@ -10185,5 +10185,11 @@
   "Pas hieronder iets aan: er wordt dan een eigen thema voor deze pagina gemaakt en bij de website bewaard. Het standaard thema blijft zoals het is.": "Ubah sesuatu di bawah: tema sendiri lalu dibuat untuk halaman ini dan disimpan bersama situs web. Tema standar tetap seperti semula.",
   "Terug naar de breedte van de website": "Kembali ke lebar situs web",
   "Thema wijzigen": "Ubah tema",
-  "eigen thema": "tema sendiri"
+  "eigen thema": "tema sendiri",
+  "Een kleur van het thema of een eigen kleur.": "Warna tema atau warna sendiri.",
+  "Achtergrond leegmaken": "Kosongkan latar",
+  "Standaard achtergrond terugzetten": "Pulihkan latar standar",
+  "Kleur verwijderen": "Hapus warna",
+  "Achtergrond verwijderen": "Hapus latar",
+  "Haalt de kleur en de afbeelding van het contentblok weg; de pagina is dan weer zonder contentblok.": "Menghapus warna dan gambar blok konten; halaman kembali tanpa blok konten."
 }

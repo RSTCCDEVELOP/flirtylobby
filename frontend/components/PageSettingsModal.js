@@ -296,7 +296,11 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
                       <option value="full">{tx("Volle breedte van de pagina")}</option>
                     </select>
                   </label>
-                  <label style={{ display: "flex", alignItems: "center", gap: ".6rem" }}>{tx("Achtergrondkleur")}<ColorInput value={c.bg || ""} tokens allowNone onValue={(x) => setC({ bg: x || "" })} style={{ width: 44, height: 34 }} /></label>
+                  <div style={{ display: "flex", alignItems: "center", gap: ".6rem" }}>
+                    <span>{tx("Achtergrondkleur")}</span>
+                    <ColorInput value={c.bg || ""} tokens allowNone onValue={(x) => setC({ bg: x || "" })} style={{ width: 44, height: 34 }} />
+                    {c.bg && <button type="button" className="btn" style={{ padding: ".25rem .55rem" }} title={tx("Kleur verwijderen")} aria-label={tx("Kleur verwijderen")} onClick={() => setC({ bg: "" })}><IconX width={14} height={14} /></button>}
+                  </div>
                 </section>
                 <section className="pgs-card">
                   <strong>{tx("Achtergrondafbeelding")}</strong>
@@ -315,6 +319,8 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
                   {slide("padding", tx("Binnenruimte"), 160, 4, "px", tx("De ruimte boven en onder de blokken, binnen het contentblok."))}
                   {slide("radius", tx("Ronde hoeken"), 60, 2, "px")}
                 </section>
+                {(c.bg || c.image) && <button type="button" className="btn danger" style={{ justifySelf: "start" }} onClick={() => setSetup((x) => ({ ...x, content: {} }))}><IconX width={14} height={14} /> {tx("Achtergrond verwijderen")}</button>}
+                {(c.bg || c.image) && <small className="muted">{tx("Haalt de kleur en de afbeelding van het contentblok weg; de pagina is dan weer zonder contentblok.")}</small>}
               </>
             );
           })()}
