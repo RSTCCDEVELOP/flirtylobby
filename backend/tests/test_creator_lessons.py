@@ -146,3 +146,28 @@ def test_the_elegant_font_pair_and_no_cta_button_in_a_shop_nav():
     assert v.get("font_heading") and "Georgia" in str(v["font_heading"])
     html = '<nav><a href="/">Home</a><a class="e2e-btn e2e-nav__cta" href="/shop">Shop nu</a></nav>'
     assert sitecreator.NAV_CTA_RE.sub("", html) == '<nav><a href="/">Home</a></nav>'
+
+
+def test_the_designer_reads_a_content_block_and_a_column_width_from_the_design(monkeypatch):
+    answer = {"pages": [{"file": "index.html", "sections": [{"tag": "ui-usp-bar", "id": "usp", "goal": "Gratis verzending"}]}],
+              "content_block": {"width": "header", "bg": "muted", "radius": 24, "padding": 40, "image": "javascript:x"}, "column_width": 1240}
+    seen = {}
+    monkeypatch.setattr(sitecreator, "_ask", lambda s, p, **k: seen.update(p=p) or json.dumps(answer))
+    monkeypatch.setattr(sitecreator, "upload_shots", lambda b, limit=6: [("image/jpeg", "AAAA")])
+    job = SiteDesignJob.objects.create(brief={"name": "X", "kind": "shop", "chat": True})
+    sitecreator._site_plan(job.pk, job, [("index.html", "Home")])
+    assert "CONTENT BLOCK" in seen["p"] and "column_width" in seen["p"] and "TOP BLOCK" in seen["p"]
+    b = SiteDesignJob.objects.get(pk=job.pk).brief
+    assert b["content_block"] == {"width": "header", "bg": "muted", "padding": 40, "radius": 24} and b["col_width"] == 1240
+    css = sitecreator.layout_css(b)
+    assert "Contentblok" in css and "border-radius: 24px" in css and "max-width: 1240px" in css
+    assert sitecreator.content_block_of({"bg": "red;x"}) == {} and sitecreator.col_width_of(9000) == 1800
+
+
+def test_the_master_prompts_know_the_editor_tools():
+    from pathlib import Path
+
+    from apps.core import designmodel
+
+    assert "EDITOR TOOLS" in designmodel.master_prompt_short()
+    assert "## 19c. The page editor tools" in (Path(designmodel.__file__).parent / "design_models" / "master_prompt.md").read_text()

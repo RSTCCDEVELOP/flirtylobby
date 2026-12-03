@@ -1350,6 +1350,8 @@ def max_width_of(b):
 
     mw = _dmw.content_width(_dmw.get((b or {}).get("design_model"))) if (b or {}).get("design_model") else None
     own = bool((b or {}).get("uploads") or (b or {}).get("design_shots")) and (b or {}).get("max_width") is not None  # the customer sent his own design: the width of his brief wins over the model
+    if col_width_of((b or {}).get("col_width")) and "max_width" not in ((b or {}).get("locked") or []):
+        return col_width_of(b["col_width"])  # the column width that the designer measured in the customer's design (like the slider of the page editor)
     if mw is not None and "max_width" not in ((b or {}).get("locked") or []) and not own:
         return mw
     try:
@@ -1367,6 +1369,39 @@ GALLERY_CSS = """.e2e-gallery { display: flex; gap: 12px; overflow-x: auto; scro
 
 
 CONTENT_CAP = 1440  # the text column of a page-wide design (the bands and photos stay 100% wide)
+COL_MIN, COL_MAX = 600, 1800  # the column width that a design of the customer may set (like the slider Breedte van de kolom of the page editor)
+CB_COLORS = {"primary": "var(--primary)", "secondary": "var(--secondary)", "card": "var(--card)", "page": "var(--page, var(--bg))", "text": "var(--text)",
+             "muted": "color-mix(in srgb, var(--text) 6%, var(--surface, var(--bg)))", "white": "#ffffff", "black": "#000000"}  # a theme colour by its name, as the page editor keeps it
+
+
+def content_block_of(raw):
+    """The content block that the designer read from the customer's design (Pagina -> Design -> Contentblok in the editor): one panel behind all the sections of the page,
+    as wide as the header, the content column or the whole page, with a colour, round corners and inner space. Checked like the editor does; {} = none."""
+    from apps.pages import pagetemplates as _pt
+
+    c = _pt.clean_content({k: v for k, v in (raw or {}).items() if k in ("width", "bg", "padding", "radius")}) if isinstance(raw, dict) else {}
+    return c if c.get("bg") else {}
+
+
+def col_width_of(v):
+    """The width of the content column that the designer measured in the design, 600-1800 px; 0 = not given."""
+    try:
+        w = int(float(v or 0))
+    except (TypeError, ValueError):
+        return 0
+    return min(max(w, COL_MIN), COL_MAX) if w else 0
+
+
+def content_block_css(b, inner):
+    """The css of the content block of the design: the column of the page (body > main) becomes one panel behind all the sections."""
+    c = (b or {}).get("content_block") or {}
+    if not c.get("bg"):
+        return ""
+    bg = CB_COLORS.get(c["bg"], c["bg"])
+    full = c.get("width") == "full"
+    return (f"body > main {{ max-width: {'none' if full else inner}; width: {'100%' if full else 'calc(100% - 1.5rem)'}; margin: {'0' if full else '1rem'} auto; background: {bg}; --e2e-bg: {bg}; "
+            f"border-radius: {0 if full else int(c.get('radius') or 0)}px; padding-top: {int(c.get('padding') or 0)}px; padding-bottom: {int(c.get('padding') or 0)}px; overflow: hidden; box-sizing: border-box; }}"
+            "  /* the content block of the design: one panel behind all the sections (Pagina -> Design -> Contentblok in the editor) */\n")
 
 
 def layout_css(b):
@@ -1394,7 +1429,7 @@ def layout_css(b):
     pp = next((x for x in b.get("photos") or [] if str(x.get("id")) == str(b.get("page_photo") or "x") and x.get("file")), None)
     if pp:  # a photo is the background of the page (behind the content): it covers the page and stays when scrolling
         photo_css = f"body {{ background: var(--page, var(--bg)) url(img/{pp['file']}) center / cover fixed no-repeat; }}  /* a photo as the page background */\n"
-    return side_css + LAYOUT_CSS.replace("__MAXW__", mw) + f"body {{ background: var(--page, var(--bg)); }}  /* the page colour: the whole page, 100% wide */\nbody > main {{ max-width: {mw}; margin-left: auto; margin-right: auto; margin-bottom: 0; padding-bottom: 0; background: var(--bg); }}  /* the frontend: the column up to the maximum width, with its own colour: the elements, blocks and heroes stand in it. The header has the same width as the column (and the footer too), unless the customer asked for a wider header / footer (brief header_wide, footer_wide) */\n" + ("" if (b or {}).get("header_wide") else f"body > header {{ max-width: {mw}; margin-left: auto; margin-right: auto; box-sizing: border-box; }}\n") + ("" if (b or {}).get("footer_wide") else f"body > footer {{ max-width: {mw}; margin-left: auto; margin-right: auto; box-sizing: border-box; }}\n") + "body > footer { margin-top: 0; }\n" + f".container, .band .container {{ max-width: {inner}; margin: 0 auto; padding: 0 1.25rem; box-sizing: border-box; width: 100%; }}\n" + f"html {{ --e2e-container: {inner}; }}  /* ONE content width (on html, not a second :root block: the theme block is the only :root): the containers of the components (header, footer, heroes) line up with the sections; a page-wide design keeps its bands full width, the text column at most {CONTENT_CAP}px */\n" + GALLERY_CSS + box_css + photo_css
+    return side_css + LAYOUT_CSS.replace("__MAXW__", mw) + f"body {{ background: var(--page, var(--bg)); }}  /* the page colour: the whole page, 100% wide */\nbody > main {{ max-width: {mw}; margin-left: auto; margin-right: auto; margin-bottom: 0; padding-bottom: 0; background: var(--bg); }}  /* the frontend: the column up to the maximum width, with its own colour: the elements, blocks and heroes stand in it. The header has the same width as the column (and the footer too), unless the customer asked for a wider header / footer (brief header_wide, footer_wide) */\n" + ("" if (b or {}).get("header_wide") else f"body > header {{ max-width: {mw}; margin-left: auto; margin-right: auto; box-sizing: border-box; }}\n") + ("" if (b or {}).get("footer_wide") else f"body > footer {{ max-width: {mw}; margin-left: auto; margin-right: auto; box-sizing: border-box; }}\n") + "body > footer { margin-top: 0; }\n" + f".container, .band .container {{ max-width: {inner}; margin: 0 auto; padding: 0 1.25rem; box-sizing: border-box; width: 100%; }}\n" + f"html {{ --e2e-container: {inner}; }}  /* ONE content width (on html, not a second :root block: the theme block is the only :root): the containers of the components (header, footer, heroes) line up with the sections; a page-wide design keeps its bands full width, the text column at most {CONTENT_CAP}px */\n" + GALLERY_CSS + box_css + photo_css + content_block_css(b, inner)
 
 
 def themed(files, b):
@@ -2151,7 +2186,7 @@ def _site_plan(pk, job, pages):
                    "and use the real colours and WORDS of the design: the headings, buttons and promises that the pictures show (never texts of the recommended structure or the layout library). "
                    "PHOTOS of the design: say in every goal what the photo shows in the design (for example a woman wearing a knit top in front of a red wooden wall), so that fitting photos are found. "
                    "Add to the answer a top level field \"look\": two or three sentences (English) that describe the design that you follow, and a top level field \"layout\" with the header of the design in theme settings (only the keys that the design shows): "
-                   + layout_hint() + ".")
+                   + layout_hint() + ". " + DESIGN_READ_RULES)
     only_refs = refs_images(b)
     ref_imgs = up_imgs + only_refs  # (the designs first, then the websites that the customer likes)
     if only_refs:
@@ -2166,6 +2201,11 @@ def _site_plan(pk, job, pages):
             if lt:
                 b = {**b, "layout_theme": lt}
                 SiteDesignJob.objects.filter(pk=pk).update(brief={**(SiteDesignJob.objects.get(pk=pk).brief or {}), "layout_theme": lt})
+        if up_imgs and isinstance(plan, dict):  # the content block and the column width of the customer's design (the page editor has them as well)
+            got = {k: v for k, v in (("content_block", content_block_of(plan.get("content_block"))), ("col_width", col_width_of(plan.get("column_width")))) if v}
+            if got:
+                b = {**b, **got}
+                SiteDesignJob.objects.filter(pk=pk).update(brief={**(SiteDesignJob.objects.get(pk=pk).brief or {}), **got})
         if ref_imgs and isinstance(plan, dict) and str(plan.get("look") or "").strip():  # the look of the reference websites is kept as text: every later piece gets it (the pictures are only sent once)
             SiteDesignJob.objects.filter(pk=pk).update(brief={**(SiteDesignJob.objects.get(pk=pk).brief or {}), "refs_look": str(plan["look"]).strip()[:600]})
     except Stopped:
@@ -2274,6 +2314,19 @@ def layout_hint():
     return ('{"topbar": ' + vals(T.SHOWHIDE) + ' (a thin bar above the header with promises), "topbar_items": "3"|"5", "topbar_icon_1".."topbar_icon_5": ' + vals(T.TOPBAR_ICONS)
             + ', "topbar_tools": ' + vals(T.YESNO) + ' (language and currency chooser at the right of the bar), "topbar_align": ' + vals(T.TOPBAR_ALIGNS) + ', "header_layout": ' + vals(T.HEADER_LAYOUTS)
             + ', "header_style": ' + vals(T.HEADER_STYLES) + ', "header_sticky": ' + vals(T.YESNO) + ', "menu_style": ' + vals(T.MENU_STYLES) + ', "footer_layout": ' + vals(T.FOOTER_LAYOUTS) + ', "footer_tone": ' + vals(T.FOOTER_TONES) + "}")
+
+
+DESIGN_READ_RULES = (
+    "READ THE PAGE AS THE PAGE EDITOR OF EASY2EDIT BUILDS IT (so the user can change it later with the same tools): "
+    "CONTENT BLOCK: when the design shows ONE panel behind ALL the sections of the page (a coloured or tinted area with the content on it, often narrower than the page and with round corners, the page colour around it), "
+    "add a top level field \"content_block\": {\"width\": \"header\" (as wide as the header) | \"column\" (the content column) | \"full\" (the whole page), \"bg\": a theme colour name (card, page, muted, primary, secondary, white, black) or the hex colour of the panel, "
+    "\"radius\": round corners in px (0-60), \"padding\": the space above and below the sections inside the panel in px (0-160)}; no such panel: leave the field out. "
+    "COLUMN WIDTH: when the design clearly shows how wide the content column is, add a top level field \"column_width\": the width in px (600-1800) as the design shows it at a screen of 1440 px. "
+    "TOP BLOCK: a strip of two to four short promises with small icons DIRECTLY UNDER the header (free shipping, 14 days to return, carefully selected) is the first section of the page: ui-usp-bar with those words and icons; "
+    "a strip ABOVE the header is the top bar of the layout (topbar settings), never a section. "
+    "BACKGROUNDS OF SECTIONS: a section that has no background of its own in the design stays without one (band \"bg\": \"none\"); only a section that is visibly coloured or tinted in the design gets a tinted band. "
+    "THEME: the colours, fonts and shapes of the design are the theme of the website, and the header and the footer follow that theme; never give the header or the footer other colours than the design shows."
+)
 
 
 def design_layout(raw):
@@ -4868,7 +4921,7 @@ def _revise_sections(pk, job, instruction, page, shots):
     plan_prompt = (f"{focus}{look}Here are the pages of the website as a list of parts (index. component - first heading):\n{outline}\n\nThe user asks: {instruction}\n\n"
                    "Decide what has to change and answer with ONE JSON object: "
                    '{"reply": "one or two friendly sentences for the user about what you will do", "changes": [{"op": "edit", "file": "index.html", "index": 2, "goal": "what the part must become"}, {"op": "add", "file": "index.html", "after": 1, "tag": "ui-cta", "goal": "what the new part says"}, {"op": "delete", "file": "index.html", "index": 3}, {"op": "menu", "goal": "..."}, {"op": "footer", "goal": "..."}, '
-                   '{"op": "theme", "colors": {"primary": "#rrggbb", "secondary": "#rrggbb", "bg": "#rrggbb", "card": "#rrggbb", "text": "#rrggbb"}, "font": "sans|serif|round|serif-sans" (serif-sans = serif headings with sans-serif text: choose it when the design has elegant serif or italic headings and plain text), "radius": 14, "header_wide": true|false (true only when the user asks for a header that is wider than the content), "footer_wide": true|false (the same for the footer: true only when the user asks for a footer over the whole screen), "max_width": 960|1100|1280|1440|0}]}\n'
+                   '{"op": "theme", "colors": {"primary": "#rrggbb", "secondary": "#rrggbb", "bg": "#rrggbb", "card": "#rrggbb", "text": "#rrggbb"}, "font": "sans|serif|round|serif-sans" (serif-sans = serif headings with sans-serif text: choose it when the design has elegant serif or italic headings and plain text), "radius": 14, "content_block": {"width": "header|column|full", "bg": "card|page|muted|primary|secondary|white|black or #rrggbb", "radius": 0-60, "padding": 0-160} (ONE panel behind all the sections of the page; {} removes it; only when the user asks for a panel, a background behind the content or for removing it), "column_width": 600-1800 (the width of the content column in px, only when the user asks for a wider or narrower page), "header_wide": true|false (true only when the user asks for a header that is wider than the content), "footer_wide": true|false (the same for the footer: true only when the user asks for a footer over the whole screen), "max_width": 960|1100|1280|1440|0}]}\n'
                    + (f"SYSTEM OBJECTS (live parts of easy2edit): {{\"op\": \"add\", \"file\": \"index.html\", \"after\": 1, \"sysobject\": \"slug\", \"title\": \"heading above it (optional)\"}} places one, and {{\"op\": \"edit\", \"file\": \"index.html\", \"index\": 4, \"sysobject\": \"slug\"}} replaces a part by one.\n{obj_list}\n"
                       "An image slider, carousel, slideshow, coverflow, photo gallery or a row of pictures that the user asks for is ALWAYS one of these media objects (never ui-gallery): choose the style that fits what he says. Use only the slugs above.\n" if obj_list else "")
                    + "Rules: change as little as possible, at most 14 changes; a change of colours, font or corners is ONE theme change (no part is redone for it); a change of the menu or footer is one menu/footer change (it goes to every page). Use only tags of the component set for add.")
@@ -4892,6 +4945,11 @@ def _revise_sections(pk, job, instruction, page, shots):
             patch = {k: c.get(k) for k in ("colors", "font", "radius", "header_wide", "footer_wide", "max_width") if c.get(k) not in (None, "", {})}
             if patch:
                 b = clean_brief(patch, b)
+            if isinstance(c.get("content_block"), dict):  # the panel behind all the sections ({} = away), like Pagina -> Design -> Contentblok in the editor
+                b = {**b, "content_block": content_block_of(c["content_block"])}
+            if c.get("column_width") not in (None, ""):
+                b = {**b, "col_width": col_width_of(c.get("column_width"))}
+            if patch or isinstance(c.get("content_block"), dict) or c.get("column_width") not in (None, ""):
                 files = themed(files, b)
         elif op in ("menu", "footer"):
             part, tagname = ("header", "ui-navbar") if op == "menu" else ("footer", "ui-footer")

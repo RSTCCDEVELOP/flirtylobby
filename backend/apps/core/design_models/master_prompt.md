@@ -589,6 +589,16 @@ All mandatory criteria must pass before final delivery.
 - Headings are in the language of the website; words in quotes in a model are examples, never copied.
 - Elegant serif or italic headings with plain text are a font pair (serif-sans), not one serif font for everything.
 
+## 19c. The page editor tools (read a design, PDF or picture as the editor builds a page)
+
+The designer reads every design of the customer as the page editor of easy2edit builds a page, so the user can change the result later with the same tools:
+
+- **Content block** (Page → Design → Content block): ONE panel behind all the sections of a page, with a colour (a theme colour by name: card, page, muted, primary, secondary, white, black, or an own hex colour), a width (as wide as the header, the content column or the whole page), round corners and inner space. A design with the content on one tinted panel and the page colour around it has a content block; the plan gives it as `content_block`.
+- **Column width** (Page → Layout → In the column, slider 600–1800 px): the width of the content column as the design shows it at 1440 px; the plan gives it as `column_width`.
+- **Top block** (Page pulldown → Top block): two to four short promises with small icons directly under the header; built as the first section (ui-usp-bar). A strip above the header is the top bar of the layout, never a section.
+- **Block backgrounds** (block → Background): a background colour (theme colour or own colour), a picture or video with a shade, or no background at all. A section without a background in the design stays without one; only a visibly coloured or tinted section gets a tinted band.
+- **Page theme** (Theme menu): the colours, fonts and shapes are the theme; the header and the footer follow it. An own theme is a copy that is kept with the website.
+
 ## 20. Final instruction
 
 Prioritize creativity over repetition.

@@ -604,7 +604,10 @@ def master_prompt_short():
             "LESSONS FROM REVIEWS: a design (mock-up) of the customer wins over every model: its header, top bar, hero type, section order, words and photo style; "
             "a shop shows its products with the products object of the webshop, never static cards without photos; a shop header has no contact button and no Home link (the logo is home); "
             "fashion photos show models wearing the items, never stacks of products or designers at work; one h1 per page; the header, footer and sections share ONE content width; "
-            "headings are in the language of the website; serif or italic display headings with plain sans-serif text are a font pair (serif-sans).")
+            "headings are in the language of the website; serif or italic display headings with plain sans-serif text are a font pair (serif-sans). "
+            "EDITOR TOOLS: read a design as the page editor builds it: one panel behind all the sections is the content block (width as the header, the column or the page; a theme colour or own colour; round corners; inner space); "
+            "the width of the content column is measured (600-1800 px); promises with icons directly under the header are the top block (first section, ui-usp-bar); a strip above the header is the top bar; "
+            "a section without a background in the design stays without one; the header and the footer follow the theme.")
 
 
 def hero_concept_of(model):
