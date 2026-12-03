@@ -21,6 +21,8 @@ import Tabs from "./Tabs";
 import { Field, TextStyles } from "./ThemeLook";
 import { PageMock } from "./ThemeLayout";
 import { createPortal } from "react-dom";
+import ColorInput from "./ColorInput";
+import MediaPicker from "./MediaPicker";
 
 // The tabs of the Thema menu: the groups of the theme, ordered the way a designer works (colours, text, shapes, layout, extras). Interface behaviour is not in a theme.
 const TABS = [
@@ -88,6 +90,8 @@ export default function PageThemePanel() {
   const [tab, setTab] = useState("colors");
   const [msg, setMsg] = useState("");
   const [state, setState] = useState("");  // "", "saving", "saved"
+  const [mediaFor, setMediaFor] = useState("");  // the media field whose picture is being chosen
+  const [mediaUrls, setMediaUrls] = useState({});  // field key -> url of the picture chosen here (for the small preview)
   const own = useRef(null);  // the promise of the own theme while it is made
   const timer = useRef(null);
   const pending = useRef({});
@@ -148,8 +152,24 @@ export default function PageThemePanel() {
   if (msg && !page) return <p className="muted pb-sb-hint">{msg}</p>;
   if (!page || !d) return <p className="muted pb-sb-hint"><Loading /></p>;
   const groups = Object.fromEntries((d.schema || []).map((g) => [g.key, g]));
-  const fields = (list) => <div className="theme-grid">{list.map((f) => (mockOf(f.key) && f.choices?.length ? <PictureChoice key={f.key} f={f} values={d.values} onChange={(v) => change(f.key, v)} />
-    : <Field key={f.key} f={f} value={d.values[f.key]} onChange={(v) => change(f.key, v)} />))}</div>;
+  // one control per field type; a key that is in a group twice (site_header_h) is shown once
+  const one = (f) => {
+    const v = d.values[f.key];
+    if (f.type === "colorref") return (
+      <label key={f.key} className="theme-field"><span title={f.label}>{f.label}</span>
+        <ColorInput value={v || ""} tokens allowNone onValue={(c) => change(f.key, c || "")} /></label>);
+    if (f.type === "media") return (
+      <div key={f.key} className="theme-field"><span title={f.label}>{f.label}</span>
+        <span style={{ display: "flex", gap: ".4rem", alignItems: "center", flexWrap: "wrap" }}>
+          {v && mediaUrls[f.key] ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={mediaUrls[f.key]} alt="" style={{ height: 40, borderRadius: 8, border: "1px solid var(--line)" }} /> : null}
+          <button type="button" className="btn sm" onClick={() => setMediaFor(f.key)}>{v ? tx("Vervangen") : tx("Afbeelding kiezen")}</button>
+          {v ? <button type="button" className="btn sm" onClick={() => change(f.key, 0)}>{tx("Verwijderen")}</button> : null}
+        </span></div>);
+    if (mockOf(f.key) && f.choices?.length) return <PictureChoice key={f.key} f={f} values={d.values} onChange={(x) => change(f.key, x)} />;
+    if (f.type === "choice" && !f.choices?.length) return null;
+    return <Field key={f.key} f={f} value={v} onChange={(x) => change(f.key, x)} />;
+  };
+  const fields = (list) => { const seen = new Set(); return <div className="theme-grid">{list.filter((f) => !seen.has(f.key) && seen.add(f.key)).map(one)}</div>; };
   const group = (g) => g && (g.key === "textstyles" ? <TextStyles g={g} values={d.values} change={change} /> : fields(g.fields));
   const cur = TABS.find((t) => t[0] === tab) || TABS[0];
   return (
@@ -173,6 +193,8 @@ export default function PageThemePanel() {
       }) : cur[2].filter((k) => groups[k]).map((k, i) => (
         <Collapsible key={k} id={`pbt-${k}`} title={groups[k].label} className="theme-group" defaultOpen={i === 0}>{group(groups[k])}</Collapsible>
       ))}
+      {mediaFor && <MediaPicker kind="image" dock title={tx("Kies een afbeelding")} onClose={() => setMediaFor("")}
+        onPick={(item) => { const k = mediaFor; setMediaFor(""); if (!item) return; setMediaUrls((u) => ({ ...u, [k]: item.url })); change(k, item.id); }} />}
     </div>
   );
 }
