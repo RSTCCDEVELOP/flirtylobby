@@ -10146,5 +10146,9 @@
   "Het bestand is leeg.": "ファイルが空です。",
   "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "PDFファイルを選択してください。画像は直接追加できます。",
   "Zoekt in de naam, de sleutel, de beschrijving en de labels.": "名前、キー、説明、ラベルを検索します。",
-  "Klik om alle gegevens van dit design te zien: lay-out, breedte, container, achtergronden, hero, navigatie, secties en wat ontbreekt.": "このデザインのすべての情報を表示するにはクリックしてください:レイアウト、幅、コンテナ、背景、ヒーロー、ナビゲーション、セクション、および不足しているもの。"
+  "Klik om alle gegevens van dit design te zien: lay-out, breedte, container, achtergronden, hero, navigatie, secties en wat ontbreekt.": "このデザインのすべての情報を表示するにはクリックしてください:レイアウト、幅、コンテナ、背景、ヒーロー、ナビゲーション、セクション、および不足しているもの。",
+  "Sleep hier afbeeldingen of PDF-bestanden neer": "画像またはPDFファイルをここにドロップ",
+  "Sleep hier afbeeldingen of PDF-bestanden neer, of klik om ze te kiezen": "画像またはPDFファイルをここにドロップするか、クリックして選択",
+  "Loslaten om toe te voegen": "離して追加",
+  "Of sleep bestanden hierheen": "またはファイルをここにドラッグ"
 }

@@ -10146,5 +10146,9 @@
   "Het bestand is leeg.": "El archivo está vacío.",
   "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "Elige un archivo PDF. Añade las imágenes directamente.",
   "Zoekt in de naam, de sleutel, de beschrijving en de labels.": "Busca en el nombre, la clave, la descripción y las etiquetas.",
-  "Klik om alle gegevens van dit design te zien: lay-out, breedte, container, achtergronden, hero, navigatie, secties en wat ontbreekt.": "Haz clic para ver todos los datos de este diseño: diseño, ancho, contenedor, fondos, hero, navegación, secciones y lo que falta."
+  "Klik om alle gegevens van dit design te zien: lay-out, breedte, container, achtergronden, hero, navigatie, secties en wat ontbreekt.": "Haz clic para ver todos los datos de este diseño: diseño, ancho, contenedor, fondos, hero, navegación, secciones y lo que falta.",
+  "Sleep hier afbeeldingen of PDF-bestanden neer": "Suelta aquí imágenes o archivos PDF",
+  "Sleep hier afbeeldingen of PDF-bestanden neer, of klik om ze te kiezen": "Suelta aquí imágenes o archivos PDF, o haz clic para elegirlos",
+  "Loslaten om toe te voegen": "Suelta para añadir",
+  "Of sleep bestanden hierheen": "O arrastra archivos aquí"
 }

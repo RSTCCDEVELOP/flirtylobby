@@ -10146,5 +10146,9 @@
   "Het bestand is leeg.": "Файл пуст.",
   "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "Выберите файл PDF. Изображения добавляются напрямую.",
   "Zoekt in de naam, de sleutel, de beschrijving en de labels.": "Ищет по имени, ключу, описанию и меткам.",
-  "Klik om alle gegevens van dit design te zien: lay-out, breedte, container, achtergronden, hero, navigatie, secties en wat ontbreekt.": "Нажмите, чтобы увидеть все данные этого дизайна: макет, ширина, контейнер, фоны, hero, навигация, разделы и то, чего не хватает."
+  "Klik om alle gegevens van dit design te zien: lay-out, breedte, container, achtergronden, hero, navigatie, secties en wat ontbreekt.": "Нажмите, чтобы увидеть все данные этого дизайна: макет, ширина, контейнер, фоны, hero, навигация, разделы и то, чего не хватает.",
+  "Sleep hier afbeeldingen of PDF-bestanden neer": "Перетащите сюда изображения или PDF-файлы",
+  "Sleep hier afbeeldingen of PDF-bestanden neer, of klik om ze te kiezen": "Перетащите сюда изображения или PDF-файлы или нажмите, чтобы выбрать их",
+  "Loslaten om toe te voegen": "Отпустите, чтобы добавить",
+  "Of sleep bestanden hierheen": "Или перетащите файлы сюда"
 }

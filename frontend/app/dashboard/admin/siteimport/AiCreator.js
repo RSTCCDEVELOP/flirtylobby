@@ -1486,6 +1486,7 @@ export function AiCreatorPopup({ jobId, onClose, onImport, onApply }) {
   const upIn = useRef(null);
   const [prevLoads, setPrevLoads] = useState(0);   // counts the loads of the preview frame (the widgets on top of it look again)
   const [plus, setPlus] = useState(false);          // the menu of the +: pictures or PDF, or system parts
+  const [dropOn, setDropOn] = useState(false);      // a file is dragged over the drop zone next to the + of the chat
   const [parts, setParts] = useState(false);        // the picker of components, system objects and widgets
   const [partCat, setPartCat] = useState(null);     // the catalogue it picks from
   useEffect(() => { if (!partCat && ((job?.brief?.components || []).length || (job?.brief?.objects || []).length || (job?.brief?.plugins_use || []).length)) api("/sitecreator/catalog/").then(setPartCat).catch(() => {}); }, [job?.brief?.components, job?.brief?.objects]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -1854,6 +1855,14 @@ export function AiCreatorPopup({ jobId, onClose, onImport, onApply }) {
                     </>
                   )}
                 </span>
+                {(() => { const off = running || sending || upBusy; return (  /* drop zone next to the +: drop pictures or PDF files here, a click opens the file chooser */
+                  <div role="button" tabIndex={off ? -1 : 0} aria-disabled={off} data-easy2edit-tag="ui-dropzone" aria-label={tx("Sleep hier afbeeldingen of PDF-bestanden neer")} title={tx("Sleep hier afbeeldingen of PDF-bestanden neer, of klik om ze te kiezen")}
+                    onClick={() => { if (!off) upIn.current?.click(); }} onKeyDown={(e) => { if (!off && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); upIn.current?.click(); } }}
+                    onDragOver={(e) => { if (!off && [...(e.dataTransfer?.types || [])].includes("Files")) { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; setDropOn(true); } }} onDragLeave={() => setDropOn(false)}
+                    onDrop={(e) => { e.preventDefault(); setDropOn(false); if (!off) pickFiles(e.dataTransfer.files); }}
+                    style={{ flex: 1, minWidth: 0, alignSelf: "stretch", display: "flex", alignItems: "center", justifyContent: "center", gap: ".4rem", padding: ".3rem .6rem", borderRadius: 10, border: `2px dashed ${dropOn ? "var(--blue)" : "var(--line)"}`, background: dropOn ? "color-mix(in srgb, var(--blue) 12%, var(--card))" : "color-mix(in srgb, var(--blue) 4%, var(--card))", color: dropOn ? "var(--blue)" : "var(--muted, #64748b)", fontSize: ".8rem", textAlign: "center", cursor: off ? "default" : "pointer", opacity: off ? .5 : 1, transition: "background .15s, border-color .15s" }}>
+                    <IconImage /><span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{dropOn ? tx("Loslaten om toe te voegen") : tx("Of sleep bestanden hierheen")}</span>
+                  </div>); })()}
                 <button className="btn primary" disabled={running || sending || (!text.trim() && !attached)} aria-label={tx("Aanpassen")} title={!text.trim() && !attached ? tx("Schrijf een bericht, of voeg een afbeelding of PDF toe") : tx("Aanpassen")}><IconSend /></button>
                 </div>
               </form>

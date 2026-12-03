@@ -10146,5 +10146,9 @@
   "Het bestand is leeg.": "फ़ाइल खाली है।",
   "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "एक PDF फ़ाइल चुनें। छवियाँ सीधे जोड़ें।",
   "Zoekt in de naam, de sleutel, de beschrijving en de labels.": "नाम, कुंजी, विवरण और लेबल में खोजता है।",
-  "Klik om alle gegevens van dit design te zien: lay-out, breedte, container, achtergronden, hero, navigatie, secties en wat ontbreekt.": "इस डिज़ाइन का सारा डेटा देखने के लिए क्लिक करें: लेआउट, चौड़ाई, कंटेनर, बैकग्राउंड, हीरो, नेविगेशन, सेक्शन और जो कुछ गायब है।"
+  "Klik om alle gegevens van dit design te zien: lay-out, breedte, container, achtergronden, hero, navigatie, secties en wat ontbreekt.": "इस डिज़ाइन का सारा डेटा देखने के लिए क्लिक करें: लेआउट, चौड़ाई, कंटेनर, बैकग्राउंड, हीरो, नेविगेशन, सेक्शन और जो कुछ गायब है।",
+  "Sleep hier afbeeldingen of PDF-bestanden neer": "इमेज या PDF फ़ाइलें यहाँ छोड़ें",
+  "Sleep hier afbeeldingen of PDF-bestanden neer, of klik om ze te kiezen": "इमेज या PDF फ़ाइलें यहाँ छोड़ें, या चुनने के लिए क्लिक करें",
+  "Loslaten om toe te voegen": "जोड़ने के लिए छोड़ें",
+  "Of sleep bestanden hierheen": "या फ़ाइलें यहाँ खींचें"
 }

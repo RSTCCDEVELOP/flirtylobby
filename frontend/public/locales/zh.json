@@ -10146,5 +10146,9 @@
   "Het bestand is leeg.": "文件为空。",
   "Kies een PDF-bestand. Afbeeldingen voeg je rechtstreeks toe.": "请选择一个 PDF 文件。图片可直接添加。",
   "Zoekt in de naam, de sleutel, de beschrijving en de labels.": "搜索名称、键、描述和标签。",
-  "Klik om alle gegevens van dit design te zien: lay-out, breedte, container, achtergronden, hero, navigatie, secties en wat ontbreekt.": "点击查看此设计的所有详情:布局、宽度、容器、背景、主图(hero)、导航、各部分以及缺失的内容。"
+  "Klik om alle gegevens van dit design te zien: lay-out, breedte, container, achtergronden, hero, navigatie, secties en wat ontbreekt.": "点击查看此设计的所有详情:布局、宽度、容器、背景、主图(hero)、导航、各部分以及缺失的内容。",
+  "Sleep hier afbeeldingen of PDF-bestanden neer": "将图片或 PDF 文件拖放到此处",
+  "Sleep hier afbeeldingen of PDF-bestanden neer, of klik om ze te kiezen": "将图片或 PDF 文件拖放到此处，或点击选择",
+  "Loslaten om toe te voegen": "松开以添加",
+  "Of sleep bestanden hierheen": "或将文件拖到此处"
 }
