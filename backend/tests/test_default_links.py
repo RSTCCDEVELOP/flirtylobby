@@ -227,3 +227,54 @@ def test_verify_with_an_account_on_the_master_server(client, monkeypatch):
     assert client.post("/api/easy2edit/verify/code/", json.dumps({"challenge": ch, "code": "000000"}), content_type=JSON, **H).status_code == 400
     assert client.post("/api/easy2edit/verify/code/", json.dumps({"challenge": ch, "code": "123456"}), content_type=JSON, **H).json()["ok"] is True
     assert client.post("/api/easy2edit/verify/code/", json.dumps({"challenge": ch, "code": "123456"}), content_type=JSON, **H).status_code == 400  # a challenge is used once
+
+
+@pytest.mark.django_db
+def test_saving_a_link_for_every_installation_writes_the_list(monkeypatch):
+    """KVK was marked "in every installation" but the list (default_links.json) was not written again, so new installations never made it. Saving such a link writes the list now."""
+    from rest_framework.test import APIClient
+
+    from apps.accounts.models import User
+    from apps.core import modules
+
+    monkeypatch.setattr(modules, "enabled", lambda *_a, **_k: True)
+    sp = User.objects.create(username="sp", email="sp@x.nl", is_staff=True, is_superadmin_plus=True)
+    o = make("kvk", "kvk", flag=False)
+    c = APIClient()
+    c.force_authenticate(sp)
+    r = c.patch(f"/api/admin/integrations/{o.pk}/", {"in_installation": True, "always_on": True}, format="json")
+    assert r.status_code == 200, r.content
+    rows = json.loads(default_links.PATH.read_text())["links"]
+    assert [x["slug"] for x in rows] == ["kvk"] and rows[0]["always_on"] is True
+    r = c.patch(f"/api/admin/integrations/{o.pk}/", {"in_installation": False, "always_on": False}, format="json")
+    assert r.status_code == 200, r.content
+    assert json.loads(default_links.PATH.read_text())["links"] == []  # taken off: no longer in the list
+
+
+@pytest.mark.django_db
+def test_the_kvk_lookup_fetches_its_key_when_it_is_missing(monkeypatch):
+    """The website was approved after its start: the KVK lookup in the wizard asks the easy2edit server for the key at once (not only at the next start)."""
+    from django.core.cache import cache
+    from rest_framework.test import APIClient
+
+    from apps.accounts.models import User
+    from apps.integrations import kvk
+
+    cache.delete("kvk:fetch-key")
+    o = make("kvk", "kvk", key="", flag=True)
+    calls = []
+
+    def fake_apply(**_k):
+        calls.append(1)
+        o.config = {"api_key": "FROMSERVER"}
+        o.save()
+        return []
+
+    monkeypatch.setattr(default_links, "apply", fake_apply)  # (kvk.ready() imports it from the module)
+    monkeypatch.setattr(kvk, "search", lambda q: [{"name": q}])
+    admin = User.objects.create(username="ad", email="ad@x.nl", is_staff=True)
+    c = APIClient()
+    c.force_authenticate(admin)
+    r = c.post("/api/system/setup/kvk/search/", {"q": "Acme"}, format="json")
+    assert calls == [1]
+    assert r.status_code == 200 and r.json()["linked"] is True, r.content

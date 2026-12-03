@@ -653,7 +653,7 @@ def system_setup_kvk(request, step):
         return Response({"detail": "Je hebt hier geen rechten voor."}, status=403)
     if step not in ("search", "profile"):
         return Response({"detail": "Onbekende stap."}, status=404)
-    if not kvk.settings():
+    if not kvk.ready():
         return Response({"linked": False, "results": []} if step == "search" else {"detail": "De koppeling met de KVK is niet ingesteld."}, status=200 if step == "search" else 400)
     key = f"kvk:rate:{request.user.pk}"
     n = (cache.get(key) or 0) + 1

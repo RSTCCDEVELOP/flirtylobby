@@ -150,7 +150,7 @@ def entity_kvk(request, step):
     from apps.integrations import kvk
 
     if step == "status":
-        return Response({"linked": bool(kvk.settings())})
+        return Response({"linked": bool(kvk.ready())})
     if step == "web" and request.method == "POST":  # read a website: what it says about the company (no KVK link needed)
         from django.utils import timezone
 
@@ -193,7 +193,7 @@ def entity_kvk(request, step):
         return Response(r)
     if request.method != "POST" or step not in ("search", "profile"):
         return Response({"detail": "Onbekende stap."}, status=status.HTTP_404_NOT_FOUND)
-    if not kvk.settings():
+    if not kvk.ready():
         return Response({"linked": False, "results": []} if step == "search" else {"detail": "De koppeling met de KVK is niet ingesteld."}, status=200 if step == "search" else 400)
     key = f"kvk:rate:{request.user.pk}"
     n = (cache.get(key) or 0) + 1

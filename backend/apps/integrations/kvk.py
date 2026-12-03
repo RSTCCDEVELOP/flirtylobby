@@ -10,6 +10,7 @@ The link is made in Admin -> API keys (provider "kvk": key + environment). Searc
 so a profile is only fetched when somebody has chosen a company. The key never leaves this server.
 `search(q)` -> [{kvk, naam, straat, postcode, plaats, type}], `profile(kvk)` -> {fields: licence/entity field names}. Both raise ValueError with a readable message."""
 import json
+import logging
 import re
 import urllib.error
 import urllib.parse
@@ -17,6 +18,7 @@ import urllib.request
 
 TIMEOUT = 10
 BASES = {"production": "https://api.kvk.nl/api", "test": "https://api.kvk.nl/test/api"}
+logger = logging.getLogger(__name__)
 TEST_KEY = "l7xx1f2691f2520d487b902f4e0b57a0b197"  # the public key of the KVK test environment (made-up companies); see developers.kvk.nl
 POSTCODE_RE = re.compile(r"^\s*(\d{4})\s*([A-Za-z]{2})\s*$")
 
@@ -34,6 +36,25 @@ def settings():
     if env == "test" and not key:
         key = TEST_KEY
     return {"api_key": key, "omgeving": env} if key else None
+
+
+def ready():
+    """settings(), and when the key is still missing: ask the easy2edit server for it first (at most once a minute). The KVK link goes with every installation (it is made at the
+    start, before anybody logs in), but its key only comes once the website is approved; this way the lookup in the wizard works at once, not only after the next start."""
+    cfg = settings()
+    if cfg:
+        return cfg
+    from django.core.cache import cache
+
+    if cache.add("kvk:fetch-key", 1, 60):
+        try:
+            from . import default_links
+
+            default_links.apply()
+        except Exception:  # noqa: BLE001 - the lookup then simply says that the link is not set
+            logger.warning("KVK: the key could not be fetched from the easy2edit server", exc_info=True)
+        cfg = settings()
+    return cfg
 
 
 def _get(path, params, cfg=None):

@@ -78,6 +78,33 @@ class IntegrationViewSet(viewsets.ModelViewSet):
         qs = Integration.objects.all()
         return qs if self.request.user.is_staff else qs.filter(superadmin_only=False)
 
+    @staticmethod
+    def _capture_links(*objs):
+        """A link "in every installation" was made, changed or removed: write the list of those links (default_links.json, part of the code) again, so that it goes with the next push
+        and every installation makes the link at its start (entrypoint.sh: default_links apply), before anybody logs in."""
+        if not any(o is not None and (o.in_installation or o.always_on) for o in objs):
+            return
+        from . import default_links
+
+        try:
+            default_links.capture()
+        except OSError:  # (an installation whose code folder cannot be written)
+            logger.warning("default_links.json could not be written")
+
+    def perform_create(self, serializer):
+        super().perform_create(serializer)
+        self._capture_links(serializer.instance)
+
+    def perform_update(self, serializer):
+        before = Integration.objects.filter(pk=serializer.instance.pk).first()
+        super().perform_update(serializer)
+        self._capture_links(before, serializer.instance)
+
+    def perform_destroy(self, instance):
+        was = Integration(in_installation=instance.in_installation, always_on=instance.always_on)
+        super().perform_destroy(instance)
+        self._capture_links(was)
+
     def destroy(self, request, *args, **kwargs):
         obj = self.get_object()
         if obj.enabled:
