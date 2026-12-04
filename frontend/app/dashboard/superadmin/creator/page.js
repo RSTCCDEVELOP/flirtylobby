@@ -12,7 +12,8 @@ import KvkSearch from "../../../../components/KvkSearch";
 import PhoneInput from "../../../../components/PhoneInput";
 import Tabs from "../../../../components/Tabs";
 import { IconBriefcase, IconUser, IconEdit, IconGrid, IconLink, IconPlus, IconUpload, IconImage, IconRefresh, IconSearch, IconTrash, IconHistory, PresetIcon } from "../../../../components/Icons";
-import { api, apiBase, apiUpload, downloadFile, getToken, mediaUrl, errorText } from "../../../../lib/api";
+import DesignThumb from "../../../../components/DesignThumb";
+import { api, apiBase, apiUpload, downloadFile, mediaUrl, errorText } from "../../../../lib/api";
 import { confirmDialog } from "../../../../lib/dialog";
 import { getLanguage, tx } from "../../../../lib/t";
 import InfoTip from "../../../../components/InfoTip";
@@ -734,26 +735,3 @@ function DesignStep({ conf, d, err, onChange, rateDefault = "" }) {
 }
 
 // the small picture of a design file: a picture itself, or the first page of a PDF (drawn by the server); "PDF" when there is no picture
-function DesignThumb({ x }) {
-  const isImg = String(x.type).startsWith("image/");
-  const [src, setSrc] = useState(isImg && x.url ? x.url : "");
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    if (src || x.thumb === false) return undefined;
-    let url = "", gone = false;
-    const token = getToken();
-    fetch(`${apiBase()}/api/easy2edit/creator/design/${x.id}/thumb/`, { headers: token ? { Authorization: `Token ${token}` } : {} })
-      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
-      .then((b) => { if (gone) return; url = URL.createObjectURL(b); setSrc(url); })
-      .catch(() => { if (!gone) setFailed(true); });
-    return () => { gone = true; if (url) URL.revokeObjectURL(url); };
-  }, [x.id]); // eslint-disable-line react-hooks/exhaustive-deps
-  const isPdf = String(x.type).includes("pdf");
-  if (src && !failed) return (
-    <span style={{ position: "relative", width: "100%", height: "100%", display: "block" }}>
-      <img src={src} alt="" onError={() => setFailed(true)} style={{ width: "100%", height: "100%", objectFit: isPdf ? "contain" : "cover", objectPosition: "top", background: "#fff" }} />
-      {isPdf && <span className="e2e-badge" style={{ position: "absolute", right: 6, bottom: 6, background: "var(--blue)", color: "#fff", borderColor: "var(--blue)", fontSize: ".7rem" }}>PDF</span>}
-    </span>
-  );
-  return <strong>{isPdf ? "PDF" : <IconImage width={28} height={28} />}</strong>;
-}
