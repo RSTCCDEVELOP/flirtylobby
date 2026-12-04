@@ -10342,5 +10342,7 @@
   "{0} is nu de standaard reseller.": "{0} 现在是默认经销商。",
   "De standaard reseller wordt altijd genomen als er geen reseller gekozen is.": "未选择经销商时，始终使用默认经销商。",
   "Een reseller die niet actief is kan niet de standaard zijn.": "未启用的经销商不能设为默认。",
-  "Nieuwe implementatie": "新实施"
+  "Nieuwe implementatie": "新实施",
+  "Op de easy2edit-site zelf (met dezelfde rechten)": "在 easy2edit 网站本身（相同权限）",
+  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin：Admin 角色以及在客户网站中的全部超级管理员权限。"
 }

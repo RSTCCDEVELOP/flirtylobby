@@ -10342,5 +10342,7 @@
   "{0} is nu de standaard reseller.": "{0} тепер стандартний реселер.",
   "De standaard reseller wordt altijd genomen als er geen reseller gekozen is.": "Якщо реселера не вибрано, завжди використовується стандартний реселер.",
   "Een reseller die niet actief is kan niet de standaard zijn.": "Неактивний реселер не може бути стандартним.",
-  "Nieuwe implementatie": "Нове впровадження"
+  "Nieuwe implementatie": "Нове впровадження",
+  "Op de easy2edit-site zelf (met dezelfde rechten)": "На самому сайті easy2edit (з тими самими правами)",
+  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin: роль Admin і всі права суперадміна на сайті клієнта."
 }

@@ -10342,5 +10342,7 @@
   "{0} is nu de standaard reseller.": "{0} هو الآن الموزع الافتراضي.",
   "De standaard reseller wordt altijd genomen als er geen reseller gekozen is.": "يُستخدم الموزع الافتراضي دائمًا عندما لا يتم اختيار موزع.",
   "Een reseller die niet actief is kan niet de standaard zijn.": "لا يمكن أن يكون الموزع غير النشط هو الافتراضي.",
-  "Nieuwe implementatie": "تنفيذ جديد"
+  "Nieuwe implementatie": "تنفيذ جديد",
+  "Op de easy2edit-site zelf (met dezelfde rechten)": "على موقع easy2edit نفسه (بالصلاحيات نفسها)",
+  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin: دور Admin وجميع صلاحيات المسؤول الأعلى في موقع العميل."
 }

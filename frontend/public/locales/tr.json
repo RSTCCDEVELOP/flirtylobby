@@ -10342,5 +10342,7 @@
   "{0} is nu de standaard reseller.": "{0} artık varsayılan bayi.",
   "De standaard reseller wordt altijd genomen als er geen reseller gekozen is.": "Bayi seçilmediğinde her zaman varsayılan bayi kullanılır.",
   "Een reseller die niet actief is kan niet de standaard zijn.": "Etkin olmayan bir bayi varsayılan olamaz.",
-  "Nieuwe implementatie": "Yeni uygulama"
+  "Nieuwe implementatie": "Yeni uygulama",
+  "Op de easy2edit-site zelf (met dezelfde rechten)": "easy2edit sitesinin kendisinde (aynı yetkilerle)",
+  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin: Admin rolü ve müşterinin web sitesinde bir süper yöneticinin tüm yetkileri."
 }

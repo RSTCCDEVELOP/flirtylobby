@@ -109,14 +109,14 @@ def test_accounts_for_website_and_apply(plus):
     resellers.apply_accounts(data)  # this website makes the user (on the server itself it was made at once: the login may log in on the easy2edit site)
     u = get_user_model().objects.get(username="piet@studiotest.nl")
     assert u.check_password("Wachtwoord-123") and u.function == "Reseller" and u.roles.filter(slug="admin").exists()
-    data["accounts"][0]["access"] = "superadmin"  # the rights change: a superadmin has no Admin role but is staff
+    data["accounts"][0]["access"] = "superadmin"  # the rights change: a superadmin is staff and keeps the Admin role
     resellers.apply_accounts(data)
     u.refresh_from_db()
-    assert u.is_staff and not u.roles.filter(slug="admin").exists() and not u.is_superadmin_plus
+    assert u.is_staff and u.roles.filter(slug="admin").exists() and not u.is_superadmin_plus
     data["accounts"][0]["access"] = "superplus"  # superadmin+: a superadmin who also has the easy2edit modules
     resellers.apply_accounts(data)
     u.refresh_from_db()
-    assert u.is_staff and u.is_superadmin_plus
+    assert u.is_staff and u.is_superadmin_plus and u.roles.filter(slug="admin").exists()
     data["accounts"][0]["access"] = "user"
     resellers.apply_accounts(data)
     u.refresh_from_db()
@@ -161,7 +161,10 @@ def test_login_details_otp_sites_and_host(plus):
     assert not get_user_model().objects.filter(username="a@studiotest.nl").exists()  # not allowed on this site: gone here
     plus.patch(f"/api/system/resellers/{rid}/logins/{r['id']}/", {"host": True}, format="json")
     h = get_user_model().objects.get(username="a@studiotest.nl")
-    assert not h.is_staff and not h.roles.exists()  # on the easy2edit site itself: no extra rights
+    assert not h.is_staff and h.roles.filter(slug="admin").exists()  # on the easy2edit site itself: the rights of the login (admin)
+    plus.patch(f"/api/system/resellers/{rid}/logins/{r['id']}/", {"access": "superadmin"}, format="json")
+    h.refresh_from_db()
+    assert h.is_staff and h.roles.filter(slug="admin").exists()  # superadmin: admin and superadmin
 
 
 @pytest.mark.django_db

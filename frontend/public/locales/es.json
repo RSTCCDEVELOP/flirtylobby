@@ -10342,5 +10342,7 @@
   "{0} is nu de standaard reseller.": "{0} es ahora el revendedor predeterminado.",
   "De standaard reseller wordt altijd genomen als er geen reseller gekozen is.": "El revendedor predeterminado se usa siempre que no se elige ningún revendedor.",
   "Een reseller die niet actief is kan niet de standaard zijn.": "Un revendedor inactivo no puede ser el predeterminado.",
-  "Nieuwe implementatie": "Nueva implementación"
+  "Nieuwe implementatie": "Nueva implementación",
+  "Op de easy2edit-site zelf (met dezelfde rechten)": "En el propio sitio de easy2edit (con los mismos permisos)",
+  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin: el rol Admin y todos los permisos de un superadmin en el sitio web del cliente."
 }

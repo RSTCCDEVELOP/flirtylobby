@@ -591,14 +591,14 @@ def apply_accounts(data):
         otp = a.get("otp") if a.get("otp") in ("email", "sms") and (a.get("otp") == "email" or u.mobile) else ""
         u.otp_active, u.twofa_method = bool(otp), otp  # the code check at every login (needs the two-step verification of the website to be on)
         access = a.get("access") if a.get("access") in ACCESS else "admin"
-        u.is_staff = access in ("superadmin", "superplus")  # superadmin: the rights of a superadmin; admin: the Admin role; user: a normal user without extra rights
+        u.is_staff = access in ("superadmin", "superplus")  # superadmin(+): the rights of a superadmin AND the Admin role; admin: the Admin role; user: a normal user without extra rights
         if hasattr(u, "is_superadmin_plus"):
             u.is_superadmin_plus = access == "superplus"  # superadmin+: also the easy2edit modules ("Alleen superadmin+")
         if str(a.get("password_hash") or "").startswith(("pbkdf2_", "argon2", "bcrypt", "scrypt")):
             u.password = a["password_hash"]
         u.save()
         if role:
-            if access == "admin":
+            if access in ("admin", "superadmin", "superplus"):  # a superadmin is an admin too
                 u.roles.add(role)
             else:
                 u.roles.remove(role)
@@ -616,13 +616,13 @@ def apply_accounts(data):
 
 
 def sync_host():
-    """The easy2edit site itself (this installation, when it is the server): the logins that may log in here are made as users without extra rights, with the code check. Never raises."""
+    """The easy2edit site itself (this installation, when it is the server): the logins that may log in here are made as users with the rights of the login (user, admin, superadmin, superadmin+), with the code check. Never raises."""
     from . import sitemanager
 
     try:
         if not sitemanager.server_enabled():
             return
-        accounts = [account_of(x, "user") for x in ResellerLogin.objects.filter(active=True, host=True, reseller__active=True)]
+        accounts = [account_of(x) for x in ResellerLogin.objects.filter(active=True, host=True, reseller__active=True)]
         apply_accounts({"accounts": accounts, "reseller": None})
     except Exception:  # noqa: BLE001
         pass
