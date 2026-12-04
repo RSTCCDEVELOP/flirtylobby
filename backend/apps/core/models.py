@@ -580,3 +580,27 @@ class SiteUsage(models.Model):
     class Meta:
         unique_together = [("site", "day", "kind")]
         ordering = ["-day"]
+
+
+class InstallOrder(models.Model):
+    """An order of the easy2edit creator (on the easy2edit server, Super admin -> easy2edit creator): a new easy2edit website, made like the onboarding but without paying.
+    It gives an installation code (000-000) that, together with the licence key, sets up the website: the onboarding of the new installation takes over everything of the order
+    (name, address, contact, installation, hosting, period) and needs no payment. The customer (company), the person and the link with the reseller are made when the order is made."""
+
+    STATUS = [("open", "Open"), ("used", "Gebruikt"), ("cancelled", "Ingetrokken")]
+    code = models.CharField(max_length=7, unique=True)  # 000-000
+    licence = models.CharField(max_length=19, unique=True)  # XXXX-XXXX-XXXX-XXXX: becomes the licence number of the new website
+    status = models.CharField(max_length=10, choices=STATUS, default="open")
+    data = models.JSONField(default=dict, blank=True)  # the basic data (site_name, company_name, frontend_url, address, contact) and the choices (preset, hosting, renew_months, license_until)
+    reseller = models.ForeignKey(Reseller, null=True, blank=True, on_delete=models.SET_NULL, related_name="install_orders")
+    entity = models.ForeignKey("core.Entity", null=True, blank=True, on_delete=models.SET_NULL, related_name="install_orders")  # the customer (company) on this server
+    person = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="install_orders")  # the contact person (a user on this server)
+    site = models.ForeignKey(EasySite, null=True, blank=True, on_delete=models.SET_NULL, related_name="install_orders")  # the website that used the code
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField(null=True, blank=True)
+    used_at = models.DateTimeField(null=True, blank=True)
+    mailed_to = models.CharField(max_length=160, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]

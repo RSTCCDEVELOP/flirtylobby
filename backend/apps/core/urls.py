@@ -8,7 +8,7 @@
 from django.urls import path
 
 from . import invoice_views, component_views, backup_views, terms_views, dashboard, marketing, resource_views, sales, views, template_views
-from . import adminsetup_views, entity_views, manual, note_views, sitemanager_views, speedtest, tag_views
+from . import adminsetup_views, creator_views, entity_views, manual, note_views, sitemanager_views, speedtest, tag_views
 
 urlpatterns = [
     path("admin-setup/", adminsetup_views.admin_setup),
@@ -130,6 +130,10 @@ urlpatterns = [
     path("system/first-run/send/", views.first_run_send),
     path("system/first-run/verify/", views.first_run_verify),
     path("easy2edit/default-links/", sitemanager_views.default_links),
+    path("easy2edit/creator/", creator_views.creator_index),
+    path("easy2edit/creator/redeem/", creator_views.creator_redeem),
+    path("easy2edit/creator/<int:pk>/", creator_views.creator_order),
+    path("system/setup/order/", creator_views.setup_order),
     path("easy2edit/pricing/", sitemanager_views.pricing_list),
     path("easy2edit/usage/", sitemanager_views.usage_report),
     path("easy2edit/source/", sitemanager_views.source_list),

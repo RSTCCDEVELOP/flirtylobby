@@ -1,0 +1,118 @@
+# Copyright & Ownership Notice
+# easy2Edit is the exclusive legal property of RST Coaching & Consultancy B.V. (RSTCC),
+# owned by Ronald Stolk. All rights reserved. Any unauthorized use, copying, modification,
+# reproduction, distribution, or commercial exploitation of Easy2Edit, including its source code,
+# is strictly prohibited without prior written permission from Ronald Stolk or RSTCC.
+# website https://rstcc.net
+
+
+"""The easy2edit creator: an order without paying gives an installation code (000-000) and a licence key; the new installation uses them in its onboarding."""
+import pytest
+from django.contrib.auth import get_user_model
+from rest_framework.test import APIClient
+
+from apps.core import creator, license_price, presets, sitemanager
+from apps.core.models import EasySite, Entity, InstallOrder, Reseller, ResellerLogin
+
+User = get_user_model()
+
+
+@pytest.fixture
+def server(monkeypatch, db):
+    monkeypatch.setattr(sitemanager, "server_enabled", lambda: True)
+    monkeypatch.setattr(license_price, "hosting_options", lambda: [{"key": "shared", "label": "Gedeeld", "price": "5.00"}])
+    from django.core.cache import cache
+
+    cache.clear()
+
+
+def form(**kw):
+    return {"site_name": "Bakkerij Jansen", "company_name": "Bakkerij Jansen BV", "frontend_url": "bakkerijjansen.nl", "street": "Dorpsstraat", "house_number": "1",
+            "postal_code": "1234 AB", "city": "Utrecht", "country": "Nederland", "contact_first_name": "Piet", "contact_last_name": "Jansen", "contact_email": "piet@bakkerijjansen.nl",
+            "mobile": "+31612345678", "kvk": "12345678", "preset": presets.PRESETS[0]["key"], "hosting": "shared", "renew_months": 12, **kw}
+
+
+def client(u):
+    c = APIClient()
+    c.force_authenticate(u)
+    return c
+
+
+def test_a_superadmin_plus_makes_an_order_and_chooses_the_reseller(server):
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    r = Reseller.objects.create(name="Studio2")
+    res = client(plus).post("/api/easy2edit/creator/", form(reseller_id=r.pk), format="json")
+    assert res.status_code == 201, res.content
+    o = InstallOrder.objects.get()
+    assert len(o.code) == 7 and o.code[3] == "-" and o.code.replace("-", "").isdigit() and len(o.licence) == 19
+    assert o.reseller == r and o.entity.name == "Bakkerij Jansen BV" and o.entity.registration_no == "12345678" and "bakkerijjansen.nl" in o.entity.domains
+    assert o.person.email == "piet@bakkerijjansen.nl" and not o.person.has_usable_password() and o.person in o.entity.users.all()
+    assert res.json()["order"]["code"] == o.code
+
+
+def test_a_reseller_gets_his_own_reseller_whatever_he_sends(server):
+    mine, other = Reseller.objects.create(name="Mijn"), Reseller.objects.create(name="Ander")
+    ResellerLogin.objects.create(reseller=mine, email="rs@x.nl", active=True)
+    u = User.objects.create(username="rs", email="rs@x.nl")
+    res = client(u).post("/api/easy2edit/creator/", form(reseller_id=other.pk), format="json")
+    assert res.status_code == 201, res.content
+    assert InstallOrder.objects.get().reseller == mine
+    assert client(u).get("/api/easy2edit/creator/").json()["may_choose_reseller"] is False
+
+
+def test_somebody_else_may_not(server):
+    u = User.objects.create(username="x", email="x@x.nl")
+    assert client(u).post("/api/easy2edit/creator/", form(), format="json").status_code == 403
+
+
+def test_missing_fields_are_refused(server):
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    res = client(plus).post("/api/easy2edit/creator/", form(company_name="", preset="nope"), format="json")
+    assert res.status_code == 400 and {"company_name", "preset"} <= set(res.json()["errors"])
+    assert not InstallOrder.objects.exists()
+
+
+def test_the_new_installation_uses_the_code(server):
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    r = Reseller.objects.create(name="Studio2", website="https://studio2.nl")
+    client(plus).post("/api/easy2edit/creator/", form(reseller_id=r.pk), format="json")
+    o = InstallOrder.objects.get()
+    site, key = EasySite.objects.create(instance_id="abc", status="pending"), "SITEKEY"
+    site.token_hash = sitemanager._hash(key)
+    site.save()
+    anon = APIClient()
+    assert anon.post("/api/easy2edit/creator/redeem/", {"licence": o.licence, "code": "999-999"}, format="json").status_code == 404
+    res = anon.post("/api/easy2edit/creator/redeem/", {"licence": o.licence.lower().replace("-", ""), "code": o.code.replace("-", "")}, format="json", HTTP_X_EASY2EDIT_KEY=key)
+    assert res.status_code == 200, res.content
+    body = res.json()
+    assert body["licence"] == o.licence and body["data"]["company_name"] == "Bakkerij Jansen BV" and body["reseller"]["name"] == "Studio2" and body["linked"]
+    site.refresh_from_db()
+    o.refresh_from_db()
+    assert site.status == "active" and site.reseller == r and o.status == "used" and o.site == site
+    assert anon.post("/api/easy2edit/creator/redeem/", {"licence": o.licence, "code": o.code}, format="json", HTTP_X_EASY2EDIT_KEY=key).status_code == 200  # the same website may ask again
+    assert anon.post("/api/easy2edit/creator/redeem/", {"licence": o.licence, "code": o.code}, format="json").status_code == 409  # another one may not
+
+
+def test_the_onboarding_takes_over_the_order_and_needs_no_payment(server, monkeypatch):
+    from apps.core import setup_pay
+    from apps.core.views import _reserved_number
+
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    client(plus).post("/api/easy2edit/creator/", form(), format="json")
+    o = InstallOrder.objects.get()
+    admin = User.objects.create(username="adm", email="adm@x.nl")
+    monkeypatch.setattr("apps.accounts.access.can_admin", lambda u: True)
+    res = client(admin).post("/api/system/setup/order/", {"licence": o.licence, "code": o.code}, format="json")
+    assert res.status_code == 200, res.content
+    assert res.json()["fields"]["site_name"] == "Bakkerij Jansen" and res.json()["preset"] == presets.PRESETS[0]["key"]
+    assert setup_pay.ok(admin) and _reserved_number() == o.licence
+
+
+def test_a_cancelled_order_is_refused(server):
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    c = client(plus)
+    c.post("/api/easy2edit/creator/", form(), format="json")
+    o = InstallOrder.objects.get()
+    assert c.delete(f"/api/easy2edit/creator/{o.pk}/").json()["status"] == "cancelled"
+    with pytest.raises(creator.CreatorError):
+        creator.redeem(o.licence, o.code)

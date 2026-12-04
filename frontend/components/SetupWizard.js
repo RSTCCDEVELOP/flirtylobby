@@ -83,6 +83,7 @@ export default function SetupWizard() {
   const withDraft = (base) => { const dr = loadDraft(uid); return dr ? { ...base, ...dr.fields } : base; };  // what was typed before and not saved comes back
   const [d, setD] = useState(null);
   const [form, setForm] = useState({});
+  const [ord, setOrd] = useState({ licence: "", code: "", busy: false, msg: null, used: null });  // "I have an installation code": an order of the easy2edit creator (no payment)
   const [step, setStep] = useState("site");
   const [error, setError] = useState("");
   const [errs, setErrs] = useState({});
@@ -375,6 +376,30 @@ export default function SetupWizard() {
     setErrs((x) => ({ ...x, company_name: "", street: "", house_number: "", postal_code: "", city: "", country: "" }));
     if (v(f.postal_code) && v(f.house_number)) lookupAddress({ postal_code: v(f.postal_code).replace(/\s/g, ""), house_number: v(f.house_number) });
   };
+  const useOrder = async () => {  // the licence key and the installation code of the easy2edit creator: everything of the order is filled in, and no payment is needed
+    setOrd((o) => ({ ...o, busy: true, msg: null }));
+    try {
+      const r = await api("/system/setup/order/", { method: "POST", body: { licence: ord.licence, code: ord.code } });
+      const fresh = await api("/system/setup/").catch(() => null);
+      if (fresh) setD(fresh);
+      const filled = Object.fromEntries(Object.entries(r.fields || {}).filter(([, v]) => String(v || "").trim()));
+      setForm((f) => ({ ...f, ...filled, frontend_url: bareUrl(filled.frontend_url || f.frontend_url), hosting: r.hosting || f.hosting, renew_months: r.renew_months || f.renew_months, license_until: r.license_until || f.license_until, preset: r.preset || f.preset, pay_ok: "1" }));
+      setErrs({});
+      setOrd((o) => ({ ...o, busy: false, used: r, msg: { ok: true, text: tx("De gegevens van de order zijn ingevuld. Je hoeft niet te betalen; de licentie krijgt sleutel {0}.", r.licence) } }));
+    } catch (e) { setOrd((o) => ({ ...o, busy: false, msg: { ok: false, text: errorText(e) } })); }
+  };
+  const orderBox = d?.needs_license && !upd && (
+    <div style={{ ...FIND_BOX, gridColumn: "1 / -1" }}>
+      <strong style={{ fontSize: ".9rem" }}>{tx("Ik heb een installatiecode")}</strong>
+      <small className="muted">{tx("Heb je van je reseller of van easy2edit een licentiesleutel en een installatiecode gekregen? Vul ze hier in: je gegevens, de installatie en de hosting worden ingevuld en je hoeft niet te betalen.")}</small>
+      <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap", alignItems: "stretch" }}>
+        <input className="e2e-input" style={{ flex: "2 1 220px", minWidth: 0, fontFamily: "ui-monospace, monospace" }} placeholder="XXXX-XXXX-XXXX-XXXX" aria-label={tx("Licentiesleutel")} value={ord.licence} onChange={(e) => setOrd((o) => ({ ...o, licence: e.target.value.toUpperCase() }))} autoComplete="off" />
+        <input className="e2e-input" style={{ flex: "1 1 110px", minWidth: 0, fontFamily: "ui-monospace, monospace" }} placeholder="000-000" aria-label={tx("Installatiecode")} inputMode="numeric" value={ord.code} onChange={(e) => { const dg = e.target.value.replace(/\D/g, "").slice(0, 6); setOrd((o) => ({ ...o, code: dg.length > 3 ? `${dg.slice(0, 3)}-${dg.slice(3)}` : dg })); }} autoComplete="off" />
+        <button type="button" className="btn" disabled={ord.busy || ord.licence.replace(/[^A-Z0-9]/g, "").length !== 16 || ord.code.length !== 7} onClick={useOrder}>{ord.busy ? tx("Bezig…") : tx("Gebruiken")}</button>
+      </div>
+      {ord.msg && <div className={ord.msg.ok ? "alert ok" : "alert"} style={{ margin: 0 }}>{ord.msg.text}</div>}
+    </div>
+  );
   const kvkRow = kvkOk && (  // the KVK button with what it does, in the tinted search panel of the step
     <div style={{ display: "flex", alignItems: "center", gap: ".75rem", flexWrap: "wrap" }}>
       <KvkSearch canEdit asButton noPersons initial={form.company_name} onFill={fillFromKvk} />
@@ -527,6 +552,7 @@ export default function SetupWizard() {
             {error && <div className="e2e-alert" role="alert" data-easy2edit-tag="ui-alerts"><span className="e2e-alert__icon">!</span><div>{error}</div></div>}
             <form className="e2e-grid" style={{ "--e2e-min": "min(100%, 340px)" }} onSubmit={(e) => { e.preventDefault(); if (stepIdx < steps.length - 1) next(); else save(); }}>
               {step === "site" && <>
+                {orderBox}
                 {field("site_name", tx("Naam van de website"))}
                 {field("frontend_url", tx("Hoofd-URL"), { placeholder: "www.voorbeeld.nl", inputMode: "url", title: tx("Het hoofdadres van de website, zonder pad of slash erachter. Dit staat ook op het licentiescherm.") })}
                 <div className="e2e-field" style={{ gridColumn: "1 / -1" }}>

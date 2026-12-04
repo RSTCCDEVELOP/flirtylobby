@@ -1,0 +1,298 @@
+# Copyright & Ownership Notice
+# easy2Edit is the exclusive legal property of RST Coaching & Consultancy B.V. (RSTCC),
+# owned by Ronald Stolk. All rights reserved. Any unauthorized use, copying, modification,
+# reproduction, distribution, or commercial exploitation of Easy2Edit, including its source code,
+# is strictly prohibited without prior written permission from Ronald Stolk or RSTCC.
+# website https://rstcc.net
+
+
+"""The easy2edit creator (on the easy2edit server, Super admin -> easy2edit creator): a new easy2edit website, made with the steps of the onboarding (website, address, contact,
+installation, hosting and period) but without paying. Finishing makes an order (InstallOrder) with an installation code (000-000) and a licence key, the customer (a company,
+Entity), the contact person (a user) and the link with the reseller. A superadmin+ chooses the reseller; anyone else gets his own reseller (his reseller login), else the
+standard reseller.
+The new installation fills in the licence key and the code in the first step of its onboarding (`redeem`): it gets everything of the order, needs no payment, its licence gets that
+key, and this server approves the website and links it to the reseller and the customer."""
+import hmac
+import re
+import secrets
+from datetime import date, timedelta
+
+from django.core.cache import cache
+from django.db import transaction
+from django.utils import timezone
+
+from .models import Entity, EasySite, InstallOrder, Reseller
+
+DAYS_VALID = 90  # an order that is not used within this time is no longer accepted
+ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # (as the licence numbers: no 0/O/1/I)
+FIELDS = ("site_name", "company_name", "frontend_url", "street", "house_number", "postal_code", "city", "country", "contact_first_name", "contact_last_name", "contact_email", "mobile", "phone")
+REQUIRED = ("site_name", "company_name", "frontend_url", "street", "house_number", "postal_code", "city", "country", "contact_first_name", "contact_last_name", "contact_email", "mobile")
+EXTRA = ("kvk", "vat_id")  # of the company (not required)
+
+
+class CreatorError(ValueError):
+    pass
+
+
+# ── who may ─────────────────────────────────────────────────────────────────
+def reseller_of(user):
+    """The reseller of the person who is logged in on this server (through his reseller login), or None."""
+    from .models import ResellerLogin
+
+    email = str(getattr(user, "email", "") or "").strip()
+    x = ResellerLogin.objects.filter(email__iexact=email, active=True, reseller__active=True).select_related("reseller").first() if email else None
+    return x.reseller if x else None
+
+
+def may_use(user):
+    """A superadmin (or superadmin+), or a reseller who is logged in on this server."""
+    return bool(getattr(user, "is_authenticated", False) and (getattr(user, "is_staff", False) or reseller_of(user)))
+
+
+def may_choose_reseller(user):
+    return bool(getattr(user, "is_superadmin_plus", False))
+
+
+def fixed_reseller(user):
+    """The reseller of an order of someone who may not choose: his own, else the standard reseller."""
+    from . import resellers
+
+    return reseller_of(user) or resellers.default_reseller()
+
+
+# ── codes ───────────────────────────────────────────────────────────────────
+def norm_code(v):
+    d = re.sub(r"\D", "", str(v or ""))
+    return f"{d[:3]}-{d[3:]}" if len(d) == 6 else ""
+
+
+def norm_licence(v):
+    s = re.sub(r"[^A-Z0-9]", "", str(v or "").upper())
+    return "-".join(s[i:i + 4] for i in range(0, 16, 4)) if len(s) == 16 else ""
+
+
+def _new_code():
+    for _ in range(50):
+        c = f"{secrets.randbelow(1000):03d}-{secrets.randbelow(1000):03d}"
+        if c != "000-000" and not InstallOrder.objects.filter(code=c).exists():
+            return c
+    raise CreatorError("Er kon geen vrije installatiecode worden gemaakt. Probeer het opnieuw.")
+
+
+def _new_licence():
+    for _ in range(50):
+        n = "-".join("".join(secrets.choice(ALPHABET) for _ in range(4)) for _ in range(4))
+        if not InstallOrder.objects.filter(licence=n).exists():
+            return n
+    raise CreatorError("Er kon geen licentiesleutel worden gemaakt. Probeer het opnieuw.")
+
+
+# ── the choices ─────────────────────────────────────────────────────────────
+def options(user):
+    """What the creator offers: the standard installations, the hosting, the periods, the resellers (only for a superadmin+) and the reseller that is fixed for the others."""
+    from . import license_price, presets, resellers
+
+    out = {"presets": [{"key": p["key"], "name": p["name"], "desc": p.get("desc", ""), "icon": p.get("icon", "")} for p in presets.PRESETS],
+           "hosting": [{"key": o["key"], "label": o["label"], "desc": o.get("desc", ""), "price": o.get("price")} for o in license_price.hosting_options()],
+           "periods": [1, 3, 12], "may_choose_reseller": may_choose_reseller(user), "days_valid": DAYS_VALID}
+    if may_choose_reseller(user):
+        dflt = resellers.default_reseller()
+        out["resellers"] = [{"id": r.pk, "name": r.name} for r in Reseller.objects.filter(active=True).order_by("name")]
+        out["reseller_default"] = dflt.pk if dflt else None
+    else:
+        r = fixed_reseller(user)
+        out["reseller"] = {"id": r.pk, "name": r.name} if r else None
+    return out
+
+
+def clean(raw, user):
+    """The order as it is filled in -> (data, reseller, errors)."""
+    from . import license_price, presets, system
+
+    raw = raw if isinstance(raw, dict) else {}
+    base, errors = system.clean({k: raw.get(k) for k in FIELDS if k in raw})
+    data = {k: base.get(k, "") for k in FIELDS}
+    for k in REQUIRED:
+        if not str(data.get(k) or "").strip():
+            errors[k] = "Dit veld is verplicht."
+    for k in EXTRA:
+        data[k] = re.sub(r"\s+", " ", str(raw.get(k) or "")).strip()[:40]
+    preset = str(raw.get("preset") or "")
+    if preset not in presets.BY_KEY:
+        errors["preset"] = "Kies een standaard installatie."
+    hosting = str(raw.get("hosting") or "")
+    if hosting not in {o["key"] for o in license_price.hosting_options()}:
+        errors["hosting"] = "Kies een hosting uit de lijst."
+    try:
+        months = int(raw.get("renew_months") or 12)
+    except (TypeError, ValueError):
+        months = 0
+    if months not in (1, 3, 12):
+        errors["renew_months"] = "Kies per maand, per kwartaal of per jaar."
+    until = str(raw.get("license_until") or "")
+    try:
+        u = date.fromisoformat(until) if until else date.today() + timedelta(days=365)
+        if u <= date.today():
+            errors["license_until"] = "Kies een einddatum in de toekomst."
+        until = u.isoformat()
+    except ValueError:
+        errors["license_until"] = "Geef een geldige datum."
+    data.update({"preset": preset, "hosting": hosting, "renew_months": months, "license_until": until, "note": str(raw.get("note") or "").strip()[:500]})
+    reseller = None
+    if may_choose_reseller(user):
+        rid = raw.get("reseller_id")
+        if rid not in (None, ""):
+            reseller = Reseller.objects.filter(pk=rid, active=True).first()
+            if not reseller:
+                errors["reseller_id"] = "Kies een reseller uit de lijst."
+        else:
+            reseller = fixed_reseller(user)
+    else:
+        reseller = fixed_reseller(user)  # (what the browser sends is ignored)
+    return data, reseller, errors
+
+
+# ── making the order ────────────────────────────────────────────────────────
+def _host(url):
+    return re.sub(r"^https?://", "", str(url or ""), flags=re.I).split("/")[0].lower()
+
+
+def _customer(d):
+    """The company on this server: the one with the same KVK number or name, completed where it is empty; else a new one."""
+    e = (Entity.objects.filter(is_own=False, registration_no=d["kvk"]).first() if d["kvk"] else None) or Entity.objects.filter(is_own=False, name__iexact=d["company_name"]).first()
+    vals = {"name": d["company_name"][:120], "email": d["contact_email"][:160], "phone": (d.get("phone") or d.get("mobile") or "")[:40], "website": d["frontend_url"][:200],
+            "street": d["street"][:120], "house_number": d["house_number"][:20], "postal_code": d["postal_code"][:20], "city": d["city"][:80], "country": d["country"][:80],
+            "registration_no": d["kvk"][:40], "vat_no": d["vat_id"][:40]}
+    if e is None:
+        e = Entity.objects.create(kind="bedrijf", **vals)
+    else:
+        for k, v in vals.items():
+            if v and not getattr(e, k):
+                setattr(e, k, v)
+        e.save()
+    host = _host(d["frontend_url"])
+    if host and host not in (e.domains or []):
+        e.domains = [*(e.domains or []), host]
+        e.save(update_fields=["domains"])
+    return e
+
+
+def _person(d, entity):
+    """The contact person as a user on this server (found by e-mail; a new one has no password yet: he sets it with 'forgot password')."""
+    from django.contrib.auth import get_user_model
+
+    User = get_user_model()
+    email = d["contact_email"].lower()
+    u = User.objects.filter(email__iexact=email).first()
+    if u is None:
+        base = re.sub(r"[^a-z0-9._-]", "", email.split("@")[0]) or "klant"
+        name, n = base[:140], 1
+        while User.objects.filter(username=name).exists():
+            n += 1
+            name = f"{base[:130]}{n}"
+        u = User(username=name, email=email, first_name=d["contact_first_name"][:150], last_name=d["contact_last_name"][:150], mobile=(d.get("mobile") or "")[:20], phone=(d.get("phone") or "")[:20])
+        u.set_unusable_password()
+        u.save()
+    entity.users.add(u)
+    return u
+
+
+def create(raw, user):
+    """Make the order (with the customer, the person and the reseller). -> the order. Raises CreatorError with .errors."""
+    data, reseller, errors = clean(raw, user)
+    if errors:
+        e = CreatorError(" ".join(dict.fromkeys(errors.values())))
+        e.errors = errors
+        raise e
+    with transaction.atomic():
+        entity = _customer(data)
+        person = _person(data, entity)
+        order = InstallOrder.objects.create(code=_new_code(), licence=_new_licence(), data=data, reseller=reseller, entity=entity, person=person, created_by=user,
+                                            expires_at=timezone.now() + timedelta(days=DAYS_VALID))
+    return order
+
+
+def brief(o):
+    d = o.data or {}
+    state = "expired" if o.status == "open" and o.expires_at and o.expires_at < timezone.now() else o.status
+    return {"id": o.pk, "code": o.code, "licence": o.licence, "status": state, "site_name": d.get("site_name", ""), "company_name": d.get("company_name", ""), "frontend_url": d.get("frontend_url", ""),
+            "contact": f'{d.get("contact_first_name", "")} {d.get("contact_last_name", "")}'.strip(), "contact_email": d.get("contact_email", ""), "preset": d.get("preset", ""), "hosting": d.get("hosting", ""),
+            "renew_months": d.get("renew_months"), "license_until": d.get("license_until", ""), "reseller": o.reseller.name if o.reseller else "", "entity_id": o.entity_id, "person_id": o.person_id,
+            "site": {"id": o.site.pk, "name": o.site.name, "url": o.site.url} if o.site else None, "created_at": o.created_at.isoformat(timespec="minutes"),
+            "expires_at": o.expires_at.date().isoformat() if o.expires_at else "", "used_at": o.used_at.isoformat(timespec="minutes") if o.used_at else "", "mailed_to": o.mailed_to}
+
+
+def orders_for(user):
+    qs = InstallOrder.objects.select_related("reseller", "site").all()
+    if not getattr(user, "is_superadmin_plus", False):  # a superadmin or a reseller sees the orders of his own reseller (and those he made himself)
+        r = fixed_reseller(user)
+        qs = qs.filter(reseller=r) | qs.filter(created_by=user) if r else qs.filter(created_by=user)
+    return list(qs.order_by("-created_at")[:200])
+
+
+def mail(order, to=None):
+    """Send the licence key and the installation code to the customer (the code in the 000-000 box of the e-mail layout)."""
+    from apps.communication import sending
+
+    to = str(to or (order.data or {}).get("contact_email") or "").strip()
+    if "@" not in to:
+        raise CreatorError("Geef een geldig e-mailadres.")
+    d = order.data or {}
+    body = (f"Beste {d.get('contact_first_name') or ''},\n\n"
+            f"Je nieuwe easy2edit-website {d.get('site_name') or ''} staat klaar om te installeren.\n\n"
+            f"Licentiesleutel: {order.licence}\n\n"
+            f"Vul bij de eerste stap van de installatie de licentiesleutel en deze installatiecode in:\n\n{order.code}\n\n"
+            f"Daarna staan je gegevens, de installatie en de hosting al klaar en hoef je niet te betalen. De code is geldig tot {order.expires_at.date().strftime('%d-%m-%Y') if order.expires_at else ''}.\n")
+    sending.send_email(to, "Je installatiecode voor easy2edit", body, code=order.code, force_real=True)
+    order.mailed_to = to[:160]
+    order.save(update_fields=["mailed_to"])
+    return to
+
+
+# ── the new installation uses the code ──────────────────────────────────────
+def redeem(licence, code, site_key="", ip=""):
+    """The new installation fills in the licence key and the code. -> what it needs to fill in its onboarding. Raises CreatorError (.status: 404, 410, 409, 429).
+    The website (when it is known here by its key) is approved and linked to the reseller; the order is then used. The same website may ask again (a second try)."""
+    from . import sitemanager
+
+    k = f"creator:redeem:{ip or '-'}"
+    n = (cache.get(k) or 0) + 1
+    cache.set(k, n, 3600)
+    if n > 20:
+        raise _err("Te veel pogingen. Probeer het over een uur opnieuw.", 429)
+    lic, c = norm_licence(licence), norm_code(code)
+    o = InstallOrder.objects.select_related("reseller").filter(code=c).first() if c and lic else None
+    if not o or not hmac.compare_digest(o.licence, lic):
+        raise _err("De licentiesleutel of de installatiecode klopt niet.", 404)
+    if o.status == "cancelled":
+        raise _err("Deze installatiecode is ingetrokken.", 410)
+    site = sitemanager.site_for_key(site_key) if site_key else None
+    if o.status == "used" and not (site and o.site_id == site.pk):
+        raise _err("Deze installatiecode is al gebruikt.", 409)
+    if o.status == "open" and o.expires_at and o.expires_at < timezone.now():
+        raise _err("Deze installatiecode is verlopen. Vraag een nieuwe aan.", 410)
+    with transaction.atomic():
+        if site:
+            d = o.data or {}
+            site.reseller = o.reseller or site.reseller
+            if site.status == "pending":
+                site.status = "active"  # the order is the approval
+            if not site.name_locked and d.get("site_name"):
+                site.name = d["site_name"][:150]
+            site.save()
+            o.site = site
+        if o.status == "open":
+            o.status, o.used_at = "used", timezone.now()
+        o.save()
+    r = o.reseller
+    from . import resellers
+
+    rb = resellers.brief(r, full=False) if r else None
+    return {"licence": o.licence, "code": o.code, "data": o.data or {}, "linked": bool(site),
+            "reseller": {"name": r.name, "email": str(((rb or {}).get("sales") or {}).get("email") or r.email or ""), "url": r.website} if r else None}
+
+
+def _err(msg, status):
+    e = CreatorError(msg)
+    e.status = status
+    return e

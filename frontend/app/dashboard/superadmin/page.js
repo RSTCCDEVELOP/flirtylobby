@@ -12,7 +12,7 @@ import { tx } from "../../../lib/t";
 import Link from "next/link";
 import { alertDialog } from "../../../lib/dialog";
 import { useEcologiOn } from "../../../lib/ecologi";
-import { IconTree, IconBolt, IconGlobe, IconGlobe2, IconGrid, IconReceipt, IconRefresh, IconRocket, IconSliders } from "../../../components/Icons";
+import { IconTree, IconBolt, IconGlobe, IconGlobe2, IconGrid, IconReceipt, IconRefresh, IconRocket, IconSliders, IconKey } from "../../../components/Icons";
 import PlusLock from "../../../components/PlusLock";
 import SuperTile from "../../../components/SuperTile";
 import { useAuth } from "../../../components/AuthContext";
@@ -50,6 +50,7 @@ export default function SuperAdminHome() {
           <SuperTile href="/dashboard/superadmin/energy" icon={IconGlobe2} label={tx("Energie")} title={tx("Totaalbeeld van alle websites")} text={tx("Paginagewicht, verzoeken en uitstoot, verzameld via de API")} />
           <SuperTile href="/dashboard/superadmin/energy-instellingen" icon={IconSliders} label={tx("Green metingen")} title={tx("Instellingen voor energie en uitstoot")} text={tx("Rekenmodel, te meten pagina's, bewaartijd en API")} />
           {ecoOn && <SuperTile href="/dashboard/superadmin/ecologi" icon={IconTree} label={tx("easy2edit")} title={tx("Bomen planten")} text={tx("Plant bomen met easy2edit en bekijk de gevolgen")} />}
+          <SuperTile href="/dashboard/superadmin/creator" icon={IconKey} label={tx("easy2edit creator")} title={tx("Nieuwe website zonder betaling")} text={tx("Order met installatiecode en licentiesleutel, klant en reseller")} />
           <SuperTile href="/dashboard/superadmin/wizard" icon={IconRocket} label={tx("Installatie")} title={tx("Wizard: installatie en licentie")} text={tx("Naam, vragen, modules, plugins en prijs")} />
           <SuperTile href="/dashboard/superadmin/prijzen" icon={IconReceipt} label={tx("Prijzen")} title={tx("Prijslijst bewerken")} text={tx("Per maand, kwartaal en jaar, ex btw")} lock onClick={deny} />
           <SuperTile href="/dashboard/superadmin/sites" icon={IconGlobe} label={tx("Site manager")} title={tx("Alle easy2edit-websites")} text={tx("Adressen, IP-adressen en inlogs van beheerders")} lock onClick={deny} />

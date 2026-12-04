@@ -936,7 +936,9 @@ def _reserved_number():
 
     from django.core.cache import cache
 
-    n = cache.get(RESERVED_KEY)
+    from .creator_views import order_of_site
+
+    n = order_of_site().get("licence") or cache.get(RESERVED_KEY)  # set up with an order of the easy2edit creator: its licence key
     if not n:
         alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # no 0/O/1/I: easy to read out
         n = "-".join("".join(secrets.choice(alphabet) for _ in range(4)) for _ in range(4))

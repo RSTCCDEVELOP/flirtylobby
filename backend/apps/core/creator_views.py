@@ -1,0 +1,161 @@
+# Copyright & Ownership Notice
+# easy2Edit is the exclusive legal property of RST Coaching & Consultancy B.V. (RSTCC),
+# owned by Ronald Stolk. All rights reserved. Any unauthorized use, copying, modification,
+# reproduction, distribution, or commercial exploitation of Easy2Edit, including its source code,
+# is strictly prohibited without prior written permission from Ronald Stolk or RSTCC.
+# website https://rstcc.net
+
+
+"""The easy2edit creator: the screens on the easy2edit server (options, orders, make, mail, cancel), the call of a new installation that uses its code (redeem), and that same step on
+the new installation itself (setup_order: it asks the easy2edit server and fills in its onboarding)."""
+import json
+import logging
+import urllib.error
+import urllib.request
+
+from django.http import Http404
+from rest_framework.decorators import api_view, authentication_classes, permission_classes
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.response import Response
+
+from . import creator, sitemanager
+
+logger = logging.getLogger(__name__)
+ORDER_KEY = "install_order"  # in SystemSettings.data of the new installation: the order it was set up with (licence, code, reseller): no payment is needed then
+
+
+def _guard(request):
+    if not sitemanager.server_enabled():
+        raise Http404
+    if not creator.may_use(request.user):
+        return Response({"detail": "Je hebt hier geen rechten voor."}, status=403)
+    return None
+
+
+@api_view(["GET", "POST"])
+@permission_classes([IsAuthenticated])
+def creator_index(request):
+    """GET: the choices and the orders. POST: make an order ({..., send_mail, mail_to}) -> the order (with the code and the licence key)."""
+    refusal = _guard(request)
+    if refusal:
+        return refusal
+    if request.method == "GET":
+        return Response({**creator.options(request.user), "orders": [creator.brief(o) for o in creator.orders_for(request.user)]})
+    try:
+        order = creator.create(request.data, request.user)
+    except creator.CreatorError as e:
+        return Response({"detail": str(e), "errors": getattr(e, "errors", {})}, status=400)
+    mailed, mail_error = "", ""
+    if request.data.get("send_mail") in (True, "true", "1", "yes"):
+        try:
+            mailed = creator.mail(order, request.data.get("mail_to"))
+        except Exception as e:  # noqa: BLE001 - the order is made; only the e-mail failed
+            mail_error = str(e)[:300] or "De e-mail kon niet worden verstuurd."
+    return Response({"order": creator.brief(order), "mailed": mailed, "mail_error": mail_error}, status=201)
+
+
+@api_view(["POST", "DELETE"])
+@permission_classes([IsAuthenticated])
+def creator_order(request, pk):
+    """POST {mail_to}: send the code (again). DELETE: cancel an open order."""
+    refusal = _guard(request)
+    if refusal:
+        return refusal
+    order = next((o for o in creator.orders_for(request.user) if o.pk == pk), None)
+    if not order:
+        return Response({"detail": "Deze order bestaat niet."}, status=404)
+    if request.method == "DELETE":
+        if order.status != "open":
+            return Response({"detail": "Alleen een open order kan worden ingetrokken."}, status=400)
+        order.status = "cancelled"
+        order.save(update_fields=["status"])
+        return Response(creator.brief(order))
+    try:
+        sent = creator.mail(order, request.data.get("mail_to"))
+    except creator.CreatorError as e:
+        return Response({"detail": str(e)}, status=400)
+    except Exception as e:  # noqa: BLE001
+        return Response({"detail": str(e)[:300] or "De e-mail kon niet worden verstuurd."}, status=502)
+    return Response({**creator.brief(order), "mailed": sent})
+
+
+@api_view(["POST"])
+@authentication_classes([])
+@permission_classes([AllowAny])
+def creator_redeem(request):
+    """A new installation uses its licence key and installation code ({licence, code}; its key in X-Easy2edit-Key when it is known here)."""
+    if not sitemanager.server_enabled():
+        raise Http404
+    ip = (request.META.get("HTTP_X_FORWARDED_FOR") or request.META.get("REMOTE_ADDR") or "").split(",")[0].strip()
+    try:
+        return Response(creator.redeem(request.data.get("licence"), request.data.get("code"), request.META.get("HTTP_X_EASY2EDIT_KEY", ""), ip))
+    except creator.CreatorError as e:
+        return Response({"detail": str(e)}, status=getattr(e, "status", 400))
+
+
+# ── on the new installation ─────────────────────────────────────────────────
+def order_of_site():
+    from .models import SystemSettings
+
+    return dict((SystemSettings.objects.filter(pk=1).values_list("data", flat=True).first() or {}).get(ORDER_KEY) or {})
+
+
+def _ask_server(licence, code):
+    from . import global_settings
+
+    api = (global_settings.get().get("api_url") or "").rstrip("/")
+    if not api:
+        raise creator.CreatorError("Er is geen easy2edit-server ingesteld.")
+    req = urllib.request.Request(f"{api}/api/easy2edit/creator/redeem/", data=json.dumps({"licence": licence, "code": code}).encode(), method="POST",
+                                 headers={"Content-Type": "application/json", "User-Agent": "easy2edit-site", "X-Easy2edit-Key": sitemanager._state().get("token") or ""})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return json.loads(r.read(500_000).decode("utf-8", "ignore") or "{}")
+    except urllib.error.HTTPError as e:
+        try:
+            msg = json.loads(e.read().decode("utf-8", "ignore") or "{}").get("detail")
+        except Exception:  # noqa: BLE001
+            msg = ""
+        raise creator.CreatorError(msg or f"De easy2edit-server antwoordde met HTTP {e.code}.")
+    except (urllib.error.URLError, TimeoutError, ValueError) as e:
+        raise creator.CreatorError(f"Geen verbinding met de easy2edit-server: {e}")
+
+
+@api_view(["GET", "POST"])
+@permission_classes([IsAuthenticated])
+def setup_order(request):
+    """The first step of the onboarding: 'I have an installation code'. POST {licence, code}: asks the easy2edit server and keeps the order here (no payment is needed, the licence
+    gets that key, the reseller is set) -> the fields for the form. GET: the order this installation was set up with ({} when none)."""
+    from django.core.cache import cache
+
+    from apps.accounts.access import can_admin
+
+    from .models import License, SystemSettings
+    from .views import RESERVED_KEY, _license_exists
+
+    if not can_admin(request.user):
+        return Response({"detail": "Je hebt hier geen rechten voor."}, status=403)
+    if request.method == "GET":
+        o = order_of_site()
+        return Response({"order": {k: o.get(k) for k in ("licence", "code", "reseller", "data")} if o else None})
+    if _license_exists():
+        return Response({"detail": "Deze website heeft al een licentie."}, status=400)
+    licence, code = creator.norm_licence(request.data.get("licence")), creator.norm_code(request.data.get("code"))
+    if not licence or not code:
+        return Response({"detail": "Vul de licentiesleutel (XXXX-XXXX-XXXX-XXXX) en de installatiecode (000-000) in."}, status=400)
+    try:
+        res = creator.redeem(licence, code, sitemanager._state().get("token") or "") if sitemanager.server_enabled() else _ask_server(licence, code)
+    except creator.CreatorError as e:
+        return Response({"detail": str(e)}, status=400)
+    row, _ = SystemSettings.objects.get_or_create(pk=1)
+    row.data = {**(row.data or {}), ORDER_KEY: {"licence": res["licence"], "code": res["code"], "reseller": res.get("reseller"), "data": res.get("data") or {}}}
+    row.save()
+    cache.set(RESERVED_KEY, res["licence"], 90 * 24 * 3600)  # the licence that is made at the end of the onboarding gets this number
+    rs = res.get("reseller") or {}
+    if rs:
+        lic, _ = License.objects.get_or_create(pk=1)
+        lic.reseller_name, lic.reseller_email, lic.reseller_url = str(rs.get("name") or "")[:120], str(rs.get("email") or "")[:254], str(rs.get("url") or "")[:300]
+        lic.save(update_fields=["reseller_name", "reseller_email", "reseller_url"])
+    d = res.get("data") or {}
+    return Response({"licence": res["licence"], "fields": {k: d.get(k, "") for k in creator.FIELDS}, "preset": d.get("preset", ""), "hosting": d.get("hosting", ""),
+                     "renew_months": d.get("renew_months") or 12, "license_until": d.get("license_until", ""), "reseller": rs or None})

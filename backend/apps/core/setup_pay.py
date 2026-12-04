@@ -32,6 +32,10 @@ def ok(user):
 
     if setup_consent.passes(user):
         return True
+    from .creator_views import order_of_site
+
+    if order_of_site().get("licence"):  # set up with an order of the easy2edit creator: no payment
+        return True
     return bool(cache.get(_key(user)))
 
 
