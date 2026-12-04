@@ -10454,5 +10454,6 @@
   "Bedrijven gecontroleerd: {0} aangemaakt, {1} bijgewerkt, {2} in orde.": "Компанії перевірено: створено {0}, оновлено {1}, у порядку {2}.",
   "Open het bedrijf van deze reseller": "Відкрити компанію цього реселера",
   "Geen bedrijf": "Немає компанії",
-  "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "Цього реселера ще немає в розділі «Компанії». Натисніть «Перевірити компанії»."
+  "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "Цього реселера ще немає в розділі «Компанії». Натисніть «Перевірити компанії».",
+  "Vul een geldig webadres in, bijvoorbeeld www.voorbeeld.nl.": "Введіть правильну вебадресу, наприклад www.example.com."
 }

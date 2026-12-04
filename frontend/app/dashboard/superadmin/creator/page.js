@@ -533,10 +533,19 @@ function DesignStep({ conf, d, err, onChange, rateDefault = "" }) {
   };
   const remove = (i) => onChange({ ...d, files: (d.files || []).filter((_, n) => n !== i) });
   const [siteOver, setSiteOver] = useState(false);
+  const [siteNew, setSiteNew] = useState("");  // the website being typed: only added (and counted) once something is filled in
+  const [siteErr, setSiteErr] = useState("");
+  const siteInput = useRef(null);
   // the hourly rate of the reseller (remembered from the last order) is filled in when custom made is chosen and no rate is given yet
   useEffect(() => { if (d.mode === "custom" && (d.rate === undefined || d.rate === null || d.rate === "") && rateDefault) onChange({ ...d, rate: String(rateDefault).replace(".", ",") }); }, [d.mode, rateDefault]); // eslint-disable-line react-hooks/exhaustive-deps
   const num = (v) => Number(String(v ?? "").replace(",", "."));
   const total = num(d.hours) > 0 && num(d.rate) >= 0 && String(d.rate ?? "") !== "" ? num(d.hours) * num(d.rate) : null;
+  const siteList = d.sites || [];
+  const addTyped = () => {  // the typed website: only a real address is added, an empty field never
+    const found = urlsIn(siteNew);
+    if (!found.length) { setSiteErr(tx("Vul een geldig webadres in, bijvoorbeeld www.voorbeeld.nl.")); return; }
+    addSites(found); setSiteNew(""); setSiteErr("");
+  };
   const addSites = (list) => {
     const have = (d.sites || []).filter((x) => String(x).trim());
     const norm = (u) => u.replace(/^https?:\/\//i, "").replace(/\/$/, "").toLowerCase();
@@ -625,27 +634,35 @@ function DesignStep({ conf, d, err, onChange, rateDefault = "" }) {
           <label>{tx("Wensen voor het ontwerp")}<textarea rows={3} value={d.text || ""} onChange={(e) => put("text")(e.target.value)} /></label>
           <div style={{ display: "grid", gap: ".7rem" }}>
             <div style={{ display: "flex", gap: ".8rem 1.2rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
-              <strong>{tx("Websites die de klant mooi vindt")}<InfoTip text="Voorbeelden van websites die de klant mooi vindt, als inspiratie voor het ontwerp. Maximaal 5." /> <span className="muted" style={{ fontWeight: 400 }}>({(d.sites || []).length}/{SITES_MAX})</span></strong>
-              <button type="button" className="btn" disabled={(d.sites || []).length >= SITES_MAX} onClick={() => put("sites")([...(d.sites || []), ""])}><IconPlus width={14} height={14} /> {tx("Website toevoegen")}</button>
+              <strong>{tx("Websites die de klant mooi vindt")}<InfoTip text="Voorbeelden van websites die de klant mooi vindt, als inspiratie voor het ontwerp. Maximaal 5." /> <span className="muted" style={{ fontWeight: 400 }}>({siteList.length}/{SITES_MAX})</span></strong>
             </div>
-            {(d.sites || []).length < SITES_MAX && (
-              <div role="button" tabIndex={0} onClick={() => put("sites")([...(d.sites || []), ""])} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); put("sites")([...(d.sites || []), ""]); } }}
+            {siteList.length < SITES_MAX && (
+              <div style={{ display: "flex", gap: ".5rem", alignItems: "center" }}>
+                <input ref={siteInput} type="url" inputMode="url" placeholder="www.voorbeeld.nl" value={siteNew} style={{ flex: 1, minWidth: 0 }} aria-label={tx("Website toevoegen")}
+                  onChange={(e) => { setSiteNew(e.target.value); setSiteErr(""); }} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addTyped(); } }} />
+                <button type="button" className="btn" disabled={!siteNew.trim()} onClick={addTyped}><IconPlus width={14} height={14} /> {tx("Website toevoegen")}</button>
+              </div>
+            )}
+            {siteErr && <small className="alert" style={{ margin: 0 }}>{siteErr}</small>}
+            {siteList.length < SITES_MAX && (
+              <div role="button" tabIndex={0} onClick={() => siteInput.current?.focus()} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); siteInput.current?.focus(); } }}
                 onDragOver={(e) => { e.preventDefault(); setSiteOver(true); }} onDragLeave={() => setSiteOver(false)}
                 onDrop={(e) => { e.preventDefault(); setSiteOver(false); addSites(urlsIn(e.dataTransfer.getData("text/uri-list") || e.dataTransfer.getData("text/plain"))); }}
                 style={{ display: "grid", placeItems: "center", gap: ".3rem", padding: "1.1rem 1rem", textAlign: "center", borderRadius: 12, cursor: "pointer",
                   border: `2px dashed ${siteOver ? "var(--blue)" : "color-mix(in srgb, var(--blue) 35%, transparent)"}`, background: siteOver ? "color-mix(in srgb, var(--blue) 12%, var(--card))" : "var(--card, #fff)", color: "var(--blue)", transition: "background .15s, border-color .15s" }}>
                 <IconLink width={24} height={24} />
                 <strong>{tx("Sleep een link hierheen, plak met Ctrl+V of klik om te typen")}</strong>
-                <small className="muted">{(d.sites || []).length}/{SITES_MAX}</small>
+                <small className="muted">{siteList.length}/{SITES_MAX}</small>
               </div>
             )}
-            {!!(d.sites || []).length && (
+            {!!siteList.length && (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: ".7rem 1rem" }}>
-                {(d.sites || []).map((u, i) => (
+                {siteList.map((u, i) => (
                   <div key={i} style={{ display: "flex", gap: ".4rem", alignItems: "center" }}>
                     <span className="muted" style={{ width: "1.2rem", textAlign: "right" }}>{i + 1}.</span>
-                    <input type="url" inputMode="url" placeholder="www.voorbeeld.nl" value={u} style={{ flex: 1, minWidth: 0 }} onChange={(e) => put("sites")((d.sites || []).map((x, n) => (n === i ? e.target.value : x)))} />
-                    <button type="button" className="btn sm danger" title={tx("Verwijderen")} aria-label={tx("Verwijderen")} onClick={() => put("sites")((d.sites || []).filter((_, n) => n !== i))}><IconTrash width={14} height={14} /></button>
+                    <input type="url" inputMode="url" placeholder="www.voorbeeld.nl" value={u} style={{ flex: 1, minWidth: 0 }} onChange={(e) => put("sites")(siteList.map((x, n) => (n === i ? e.target.value : x)))}
+                      onBlur={() => { if (!String(u).trim()) put("sites")(siteList.filter((_, n) => n !== i)); }} />
+                    <button type="button" className="btn sm danger" title={tx("Verwijderen")} aria-label={tx("Verwijderen")} onClick={() => put("sites")(siteList.filter((_, n) => n !== i))}><IconTrash width={14} height={14} /></button>
                   </div>
                 ))}
               </div>

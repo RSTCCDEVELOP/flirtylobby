@@ -10454,5 +10454,6 @@
   "Bedrijven gecontroleerd: {0} aangemaakt, {1} bijgewerkt, {2} in orde.": "Aziende controllate: {0} create, {1} aggiornate, {2} in ordine.",
   "Open het bedrijf van deze reseller": "Apri l’azienda di questo rivenditore",
   "Geen bedrijf": "Nessuna azienda",
-  "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "Questo rivenditore non è ancora tra le Aziende. Fai clic su 'Controlla aziende'."
+  "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "Questo rivenditore non è ancora tra le Aziende. Fai clic su 'Controlla aziende'.",
+  "Vul een geldig webadres in, bijvoorbeeld www.voorbeeld.nl.": "Inserisci un indirizzo web valido, per esempio www.esempio.it."
 }

@@ -10488,5 +10488,6 @@
   "Bedrijven gecontroleerd: {0} aangemaakt, {1} bijgewerkt, {2} in orde.": "Companies checked: {0} created, {1} updated, {2} in order.",
   "Open het bedrijf van deze reseller": "Open the company of this reseller",
   "Geen bedrijf": "No company",
-  "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "This reseller is not under Companies yet. Click 'Check companies'."
+  "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "This reseller is not under Companies yet. Click 'Check companies'.",
+  "Vul een geldig webadres in, bijvoorbeeld www.voorbeeld.nl.": "Enter a valid web address, for example www.example.com."
 }

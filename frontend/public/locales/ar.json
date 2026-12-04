@@ -10454,5 +10454,6 @@
   "Bedrijven gecontroleerd: {0} aangemaakt, {1} bijgewerkt, {2} in orde.": "تم فحص الشركات: {0} أُنشئت، {1} حُدّثت، {2} سليمة.",
   "Open het bedrijf van deze reseller": "افتح شركة هذا الموزّع",
   "Geen bedrijf": "لا توجد شركة",
-  "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "هذا الموزّع غير موجود بعد في الشركات. انقر على 'فحص الشركات'."
+  "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "هذا الموزّع غير موجود بعد في الشركات. انقر على 'فحص الشركات'.",
+  "Vul een geldig webadres in, bijvoorbeeld www.voorbeeld.nl.": "أدخل عنوان ويب صالحًا، مثل www.example.com."
 }
