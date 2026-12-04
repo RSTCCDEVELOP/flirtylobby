@@ -198,9 +198,9 @@ export default function KvkSearch({ onFill, canEdit, asButton = false, initial =
       </div>
     </div>
   );
-  if (asButton) return (  /* a plain button (the screen around it has the styles already); the popup goes on top of the page AND of the wizard (.overlay is z-index 3000) */
+  if (asButton) return (  /* a plain button in the style of the theme (btn primary: its colour and rounded corners, like the other buttons of the screen); the popup goes on top of the page AND of the wizard (.overlay is z-index 3000) */
     <>
-      <button type="button" className="e2e-btn e2e-btn--primary" data-kvk-button style={{ whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: ".4rem", background: "var(--blue)", borderColor: "var(--blue)", color: "#fff" }} title={tx("Zoek het bedrijf in het Handelsregister van de KVK en vul de gegevens in (alleen voor superadmins)")}
+      <button type="button" className="btn primary" data-kvk-button style={{ whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: ".4rem" }} title={tx("Zoek het bedrijf in het Handelsregister van de KVK en vul de gegevens in (alleen voor superadmins)")}
         onClick={() => { setQ((x) => x || String(initial || "").slice(0, 80)); setErr(""); setOpen(true); }}><IconSearch width={14} height={14} /> {tx("Zoeken in KVK")}</button>
       {popup && typeof document !== "undefined" && createPortal(<KitScope tag="ui-card"><div style={{ position: "relative", zIndex: 3100 }}>{popup}</div></KitScope>, document.body)}
     </>

@@ -16,17 +16,19 @@ from .creator import design_label
 from .setup_pdf import _logo
 
 T = {
-    "nl": {"title": "Installatie-order", "sub": "Je nieuwe easy2edit-website staat klaar om te installeren", "date": "Datum", "licence": "Licentiesleutel", "code": "Installatiecode", "valid": "Geldig tot",
+    "nl": {"q_title": "Offerte", "q_sub": "Een voorstel voor je nieuwe easy2edit-website. Geef akkoord op je dashboard; daarna krijg je de installatiecode en de licentiesleutel.",
+           "q_keep": "Bekijk, wijzig of accepteer deze offerte op je dashboard bij 'Mijn easy2edit-order'.", "title": "Installatie-order", "sub": "Je nieuwe easy2edit-website staat klaar om te installeren", "date": "Datum", "licence": "Licentiesleutel", "code": "Installatiecode", "valid": "Geldig tot",
            "how": "Zo installeer je de website", "s1": "Open de installatie van je nieuwe easy2edit-website.", "s2": "Kies bij de eerste stap 'Ik heb een installatiecode'.",
            "s3": "Vul de licentiesleutel en de installatiecode hierboven in en kies Gebruiken.", "s4": "Je gegevens, de standaard installatie en de hosting staan dan klaar. Je hoeft niet te betalen.",
            "data": "Gegevens", "site": "Website", "url": "Adres", "company": "Bedrijf", "kvk": "KVK-nummer", "address": "Adres bedrijf", "contact": "Contactpersoon", "email": "E-mail", "mobile": "Mobiel",
-           "preset": "Standaard installatie", "hosting": "Hosting", "term": "Betalen", "until": "Licentie geldig tot", "reseller": "Reseller", "design": "Design", "d_custom": "Op maat gemaakt, {0} uur", "d_template": "Template: {0}", "d_proposal": "Voorstel design ({0} bestanden)", "d_later": "Nog geen keuze (later)", "month": "Per maand", "quarter": "Per kwartaal", "year": "Per jaar",
+           "preset": "Standaard installatie", "hosting": "Hosting", "term": "Betalen", "until": "Licentie geldig tot", "reseller": "Reseller", "design": "Design", "d_custom": "Op maat gemaakt, {0} uur", "d_rate": " x € {0} = € {1} (ex btw)", "d_template": "Template: {0}", "d_proposal": "Voorstel design ({0} bestanden)", "d_later": "Nog geen keuze (later)", "month": "Per maand", "quarter": "Per kwartaal", "year": "Per jaar",
            "keep": "Bewaar dit document goed: met de licentiesleutel en de installatiecode kan de website worden geïnstalleerd.", "page": "Pagina"},
-    "en": {"title": "Installation order", "sub": "Your new easy2edit website is ready to be installed", "date": "Date", "licence": "Licence key", "code": "Installation code", "valid": "Valid until",
+    "en": {"q_title": "Quote", "q_sub": "A proposal for your new easy2edit website. Approve it on your dashboard; you then get the installation code and the licence key.",
+           "q_keep": "View, change or accept this quote on your dashboard under 'My easy2edit order'.", "title": "Installation order", "sub": "Your new easy2edit website is ready to be installed", "date": "Date", "licence": "Licence key", "code": "Installation code", "valid": "Valid until",
            "how": "How to install the website", "s1": "Open the installation of your new easy2edit website.", "s2": "In the first step choose 'I have an installation code'.",
            "s3": "Fill in the licence key and the installation code above and choose Use.", "s4": "Your details, the default installation and the hosting are then ready. You do not have to pay.",
            "data": "Details", "site": "Website", "url": "Address", "company": "Company", "kvk": "Chamber of Commerce no.", "address": "Company address", "contact": "Contact person", "email": "E-mail", "mobile": "Mobile",
-           "preset": "Default installation", "hosting": "Hosting", "term": "Payment", "until": "Licence valid until", "reseller": "Reseller", "design": "Design", "d_custom": "Custom made, {0} hours", "d_template": "Template: {0}", "d_proposal": "Design proposal ({0} files)", "d_later": "No choice yet (later)", "month": "Monthly", "quarter": "Quarterly", "year": "Yearly",
+           "preset": "Default installation", "hosting": "Hosting", "term": "Payment", "until": "Licence valid until", "reseller": "Reseller", "design": "Design", "d_custom": "Custom made, {0} hours", "d_rate": " x € {0} = € {1} (excl. VAT)", "d_template": "Template: {0}", "d_proposal": "Design proposal ({0} files)", "d_later": "No choice yet (later)", "month": "Monthly", "quarter": "Quarterly", "year": "Yearly",
            "keep": "Keep this document safe: with the licence key and the installation code the website can be installed.", "page": "Page"},
 }
 
@@ -39,7 +41,9 @@ def build(data, code, licence, expires="", lang="nl", names=None):
     from reportlab.lib.units import mm
     from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-    t = T.get(lang) or T["en"]
+    t = dict(T.get(lang) or T["en"])
+    if not code:  # a quote: no code and no key yet
+        t.update({"title": t["q_title"], "sub": t["q_sub"], "keep": t["q_keep"]})
     names = names or {}
     esc = lambda v: str(v or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")  # noqa: E731
 
@@ -70,14 +74,15 @@ def build(data, code, licence, expires="", lang="nl", names=None):
         b.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor(LIGHT)), ("BOX", (0, 0), (-1, -1), 0.8, colors.HexColor(ORANGE)), ("TOPPADDING", (0, 0), (-1, 0), 8),
                                ("BOTTOMPADDING", (0, 0), (-1, 0), 0), ("TOPPADDING", (0, 1), (-1, 1), 2), ("BOTTOMPADDING", (0, 1), (-1, 1), 10), ("ROUNDEDCORNERS", [6, 6, 6, 6])]))
         return b
-    story.append(Table([[box(t["licence"], licence, 15), box(t["code"], code, 24)]], colWidths=[87 * mm, 83 * mm], style=[("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (0, 0), 4 * mm), ("VALIGN", (0, 0), (-1, -1), "TOP")]))
-    if expires:
-        story += [Spacer(1, 2 * mm), Paragraph(f"<para align='center'><font color='{GREY}'>{t['valid']}: <b>{nl_date(expires)}</b></font></para>", small)]
-    story += [Paragraph(t["how"], h2)]
-    steps = Table([[Paragraph(f"<font color='white'><b>{i}</b></font>", body), Paragraph(esc(t[f"s{i}"]), body)] for i in range(1, 5)], colWidths=[8 * mm, 162 * mm])
-    steps.setStyle(TableStyle([("BACKGROUND", (0, 0), (0, -1), colors.HexColor(ORANGE)), ("ALIGN", (0, 0), (0, -1), "CENTER"), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                               ("LINEBELOW", (0, 0), (-1, -1), 2, colors.white), ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3), ("LEFTPADDING", (1, 0), (1, -1), 8)]))
-    story.append(steps)
+    if code:
+        story.append(Table([[box(t["licence"], licence, 15), box(t["code"], code, 24)]], colWidths=[87 * mm, 83 * mm], style=[("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (0, 0), 4 * mm), ("VALIGN", (0, 0), (-1, -1), "TOP")]))
+        if expires:
+            story += [Spacer(1, 2 * mm), Paragraph(f"<para align='center'><font color='{GREY}'>{t['valid']}: <b>{nl_date(expires)}</b></font></para>", small)]
+        story += [Paragraph(t["how"], h2)]
+        steps = Table([[Paragraph(f"<font color='white'><b>{i}</b></font>", body), Paragraph(esc(t[f"s{i}"]), body)] for i in range(1, 5)], colWidths=[8 * mm, 162 * mm])
+        steps.setStyle(TableStyle([("BACKGROUND", (0, 0), (0, -1), colors.HexColor(ORANGE)), ("ALIGN", (0, 0), (0, -1), "CENTER"), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                                   ("LINEBELOW", (0, 0), (-1, -1), 2, colors.white), ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3), ("LEFTPADDING", (1, 0), (1, -1), 8)]))
+        story.append(steps)
 
     def kv(rows):
         tbl = Table([[Paragraph(f"<font color='{GREY}'>{esc(k)}</font>", body), Paragraph(f"<b>{esc(v)}</b>", body)] for k, v in rows if str(v or "").strip()], colWidths=[48 * mm, 122 * mm])

@@ -19,8 +19,8 @@ import InfoTip from "../../../../components/InfoTip";
 import { orderPdfName } from "../../../../lib/orderpdf";
 
 const EMPTY = { site_name: "", company_name: "", frontend_url: "", kvk: "", vat_id: "", street: "", house_number: "", postal_code: "", city: "", country: "Nederland",
-  contact_first_name: "", contact_last_name: "", contact_email: "", mobile: "", phone: "", preset: "", hosting: "", renew_months: 12, license_until: "", reseller_id: "", note: "", send_mail: true,
-  design: { mode: "later", hours: "", template: "", files: [], sites: [], text: "" } };
+  contact_first_name: "", contact_last_name: "", contact_email: "", mobile: "", phone: "", preset: "", hosting: "", renew_months: 12, license_until: "", reseller_id: "", note: "", send_mail: true, kind: "order",
+  design: { mode: "later", hours: "", rate: "", template: "", files: [], sites: [], text: "" } };
 const STEPS = [
   ["site", "Website", ["site_name", "company_name", "frontend_url"]],
   ["address", "Adres", ["street", "house_number", "postal_code", "city", "country"]],
@@ -31,12 +31,13 @@ const STEPS = [
   ["reseller", "Reseller", []],
   ["overview", "Overzicht", []],
 ];
-const STATUS = { open: "Open", used: "Gebruikt", cancelled: "Ingetrokken", expired: "Verlopen" };
+const STATUS = { quote: "Offerte", open: "Open", used: "Gebruikt", cancelled: "Ingetrokken", expired: "Verlopen" };
 const OPEN = (o) => o.status === "open" || o.status === "expired";
+const QUOTE = (o) => o.status === "quote";
 const nlDate = (v) => (v ? String(v).slice(0, 10).split("-").reverse().join("-") : "");
 
 // One order in the lists: code and key, the actions (PDF, mail, new code, cancel, remove) and the status updates of the implementation (seen by the customer on his dashboard).
-function OrderCard({ o, act, busy }) {
+function OrderCard({ o, act, busy, onEdit }) {
   const [open, setOpen] = useState(false);
   const [up, setUp] = useState({ stage: o.stage, text: "", notify: true });
   const stageLabel = (k) => tx(o.stages?.find((x) => x.key === k)?.label || k);
@@ -49,7 +50,7 @@ function OrderCard({ o, act, busy }) {
           <small className="muted">{tx("Design")}: {designText(o.design, { templates: [{ key: o.design?.template, name: o.design?.template_name }] })}
             {(o.design?.files || []).map((x) => <button key={x.id} type="button" className="link" style={{ marginLeft: ".5rem", background: "none", border: 0, padding: 0, color: "var(--blue)", cursor: "pointer", font: "inherit" }} onClick={() => downloadFile(`/easy2edit/creator/design/${x.id}/`, x.name).catch(() => {})}>{x.name}</button>)}
             {(o.design?.sites || []).map((u) => <a key={u} href={u} target="_blank" rel="noopener noreferrer" style={{ marginLeft: ".5rem" }}>{u.replace(/^https?:\/\//, "")}</a>)}</small>
-          <small style={{ fontFamily: "ui-monospace, monospace", whiteSpace: "nowrap" }}>{tx("Code")} {o.code} · {tx("Licentie")} {o.licence}{OPEN(o) && o.expires_at ? ` · ${tx("Geldig tot")} ${nlDate(o.expires_at)}` : ""}</small>
+          {QUOTE(o) ? <small className="muted">{tx("Offerte: nog geen code en sleutel. De klant geeft akkoord op zijn dashboard.")}</small> : <small style={{ fontFamily: "ui-monospace, monospace", whiteSpace: "nowrap" }}>{tx("Code")} {o.code} · {tx("Licentie")} {o.licence}{OPEN(o) && o.expires_at ? ` · ${tx("Geldig tot")} ${nlDate(o.expires_at)}` : ""}</small>}
         </div>
         <span className="row" style={{ gap: ".35rem", flexWrap: "nowrap" }}>
           <span className="badge">{stageLabel(o.stage)}</span>
@@ -58,6 +59,9 @@ function OrderCard({ o, act, busy }) {
       </div>
       <div className="row" style={{ gap: ".35rem", justifyContent: "flex-start" }}>
         <button type="button" className="btn sm" onClick={() => act(o, "pdf")}>{tx("PDF")}</button>
+        {QUOTE(o) && <button type="button" className="btn sm" disabled={busy} onClick={onEdit}>{tx("Aanpassen")}</button>}
+        {QUOTE(o) && <button type="button" className="btn sm" disabled={busy} onClick={() => act(o, "mail")}>{tx("Offerte mailen")}</button>}
+        {QUOTE(o) && <button type="button" className="btn sm primary" disabled={busy} onClick={() => act(o, "accept")}>{tx("Omzetten naar order")}</button>}
         {OPEN(o) && <button type="button" className="btn sm" disabled={busy} onClick={() => act(o, "mail")}>{tx("Opnieuw mailen")}</button>}
         {OPEN(o) && <button type="button" className="btn sm" disabled={busy} onClick={() => act(o, "renew")}>{tx("Code en sleutel vernieuwen en mailen")}</button>}
         <button type="button" className={`btn sm${open ? " primary" : ""}`} onClick={() => setOpen(!open)}>{tx("Status")}{o.updates?.length ? ` (${o.updates.length})` : ""}</button>
@@ -90,16 +94,25 @@ const oneYear = () => { const d = new Date(); d.setFullYear(d.getFullYear() + 1)
 
 // The easy2edit creator: a new easy2edit website with the steps of the onboarding, without paying. It makes an order with an installation code (000-000) and a licence key,
 // the customer (company), the contact person and the link with the reseller. The new installation fills in the key and the code in the first step of its onboarding.
-export default function Creator() {
+// quoteId: the wizard of a quote (offerte) for its customer (on his dashboard) or for the creator who changes it: no tabs, no reseller to choose,
+// and at the end "Opslaan" and "Akkoord geven" instead of "Order maken". onAccepted(answer) / onClose(): what happens after.
+export default function Creator({ quoteId = null, onAccepted = null, onClose = null }) {
+  const customer = !!quoteId;
+  const steps = customer ? STEPS.filter(([k]) => k !== "reseller") : STEPS;
   const [conf, setConf] = useState(null);
   const [tab, setTab] = useState("new");
+  const [editQuote, setEditQuote] = useState(null);  // the creator changes a quote (the wizard of the quote)
   const [step, setStep] = useState(0);
   const [f, setF] = useState({ ...EMPTY, license_until: oneYear() });
   const [errs, setErrs] = useState({});
   const [msg, setMsg] = useState(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(null);
-  const load = () => api("/easy2edit/creator/").then((c) => { setConf(c); setF((x) => ({ ...x, preset: x.preset || c.presets?.[0]?.key || "", hosting: x.hosting || c.hosting?.[0]?.key || "", reseller_id: x.reseller_id || c.reseller_default || "" })); }).catch((e) => setMsg({ ok: false, text: errorText(e) }));
+  const load = () => (customer ? api(`/easy2edit/creator/quote/${quoteId}/`).then((c) => {
+    setConf(c);
+    const q = c.quote?.data || {};
+    setF({ ...EMPTY, ...q, kind: "quote", send_mail: false, design: { ...EMPTY.design, files: [], sites: [], ...(q.design || {}) } });
+  }) : api("/easy2edit/creator/").then((c) => { setConf(c); setF((x) => ({ ...x, preset: x.preset || c.presets?.[0]?.key || "", hosting: x.hosting || c.hosting?.[0]?.key || "", reseller_id: x.reseller_id || c.reseller_default || "" })); })).catch((e) => setMsg({ ok: false, text: errorText(e) }));
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const set = (k) => (e) => { const v = e?.target ? (e.target.type === "checkbox" ? e.target.checked : e.target.value) : e; setF((x) => ({ ...x, [k]: v })); setErrs((x) => ({ ...x, [k]: "" })); };
   const field = (k, label, props = {}) => (
@@ -128,7 +141,7 @@ export default function Creator() {
       else { setF((o) => ({ ...o, ...add })); setErrs((x) => ({ ...x, ...Object.fromEntries(Object.keys(add).map((k) => [k, ""])) })); setWeb({ busy: false, msg: { ok: true, text: tx("Gegevens gevonden op {0} en ingevuld.", r.website) } }); }
     } catch (x) { setWeb({ busy: false, msg: { ok: false, text: errorText(x) } }); }
   }
-  const missing = (i) => STEPS[i][2].filter((k) => !String(f[k] || "").trim());
+  const missing = (i) => steps[i][2].filter((k) => !String(f[k] || "").trim());
   // Next in the Website step: is there already an easy2edit at this address? Then its data come through the API: the installation, the hosting and the period (and empty basic fields).
   const [found, setFound] = useState(null);
   async function lookupSite(force = false) {
@@ -166,15 +179,15 @@ export default function Creator() {
   }
   const [rq, setRq] = useState("");  // the search in the step Reseller
   const [reserved, setReserved] = useState(null);  // the code and key this order gets (shown in the overview)
-  useEffect(() => { if (STEPS[step][0] === "overview" && tab === "new") api("/easy2edit/creator/reserve/", { method: "POST" }).then(setReserved).catch(() => setReserved(null)); }, [step, tab]);
-  const previewPdf = async () => { setMsg(null); try { await downloadPost("/easy2edit/creator/pdf/", { ...f, lang: getLanguage() }, orderPdfName(reserved?.code, f.company_name, f.frontend_url)); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } };
+  useEffect(() => { if (steps[step][0] === "overview" && tab === "new" && !customer && f.kind !== "quote") api("/easy2edit/creator/reserve/", { method: "POST" }).then(setReserved).catch(() => setReserved(null)); }, [step, tab, f.kind]); // eslint-disable-line react-hooks/exhaustive-deps
+  const previewPdf = async () => { setMsg(null); try { await downloadPost("/easy2edit/creator/pdf/", { ...f, lang: getLanguage() }, orderPdfName(f.kind === "quote" ? "" : reserved?.code, f.company_name, f.frontend_url)); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } };
   const next = async () => {
     const m = missing(step); if (m.length) { setErrs(Object.fromEntries(m.map((k) => [k, "Dit veld is verplicht."]))); return; }
-    if (STEPS[step][0] === "design") { const e = designError(f.design); if (e) { setErrs((x) => ({ ...x, design: e })); return; } }
-    if (STEPS[step][0] === "site") { setBusy(true); await lookupSite(); setBusy(false); }
-    setStep((s) => Math.min(s + 1, STEPS.length - 1));
+    if (steps[step][0] === "design") { const e = designError(f.design); if (e) { setErrs((x) => ({ ...x, design: e })); return; } }
+    if (steps[step][0] === "site" && !customer) { setBusy(true); await lookupSite(); setBusy(false); }
+    setStep((s) => Math.min(s + 1, steps.length - 1));
   };
-  const foundBox = found?.r && found.url === String(f.frontend_url || "").trim() && (["site", "preset", "hosting"].includes(STEPS[step][0])) && (
+  const foundBox = found?.r && found.url === String(f.frontend_url || "").trim() && (["site", "preset", "hosting"].includes(steps[step][0])) && (
     <div className="alert ok" style={{ marginBottom: ".8rem" }}>
       {tx("Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.", found.r.site.url || found.url, found.r.site.name || "-", found.r.site.build || "-")}
       {!found.r.fill?.preset && !found.r.fill?.hosting && <> {tx("De website gaf zijn installatie en hosting niet door: kies ze zelf.")}</>}
@@ -190,9 +203,26 @@ export default function Creator() {
     } catch (e) {
       const er = e?.data?.errors || {};
       setErrs(er); setMsg({ ok: false, text: errorText(e) });
-      const first = STEPS.findIndex(([, , keys]) => keys.some((k) => er[k]));
+      const first = steps.findIndex(([, , keys]) => keys.some((k) => er[k]));
       if (first >= 0) setStep(first);
     } finally { setBusy(false); }
+  };
+  const quoteErr = (e) => {
+    const er = e?.data?.errors || {};
+    setErrs(er); setMsg({ ok: false, text: errorText(e) });
+    const first = steps.findIndex(([, , keys]) => keys.some((k) => er[k]));
+    if (first >= 0) setStep(first);
+  };
+  const saveQuote = async () => {
+    setBusy(true); setMsg(null);
+    try { await api(`/easy2edit/creator/quote/${quoteId}/`, { method: "PUT", body: f }); setMsg({ ok: true, text: tx("De wijzigingen zijn opgeslagen.") }); }
+    catch (e) { quoteErr(e); } finally { setBusy(false); }
+  };
+  const acceptQuote = async () => {
+    if (!(await confirmDialog(tx("Akkoord geven op deze offerte? Je krijgt daarna de installatiecode en de licentiesleutel per e-mail."), { okLabel: tx("Akkoord geven") }))) return;
+    setBusy(true); setMsg(null);
+    try { const r = await api(`/easy2edit/creator/quote/${quoteId}/`, { method: "POST", body: { action: "accept", data: f } }); onAccepted?.(r); }
+    catch (e) { quoteErr(e); } finally { setBusy(false); }
   };
   const again = () => { setDone(null); setStep(0); setF({ ...EMPTY, design: { ...EMPTY.design, files: [], sites: [] }, license_until: oneYear(), preset: conf?.presets?.[0]?.key || "", hosting: conf?.hosting?.[0]?.key || "", reseller_id: conf?.reseller_default || "" }); setErrs({}); setMsg(null); };
   const copy = (t) => navigator.clipboard?.writeText(t);
@@ -201,6 +231,7 @@ export default function Creator() {
     setMsg(null);
     if (how === "pdf") { try { await downloadFile(`/easy2edit/creator/${o.id}/pdf/?lang=${getLanguage()}`, orderPdfName(o.code, o.company_name, o.frontend_url)); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } return true; }
     if (how === "renew" && !(await confirmDialog(tx("Een nieuwe installatiecode en licentiesleutel maken voor {0}? De oude werken dan niet meer. De nieuwe worden gemaild naar {1}.", o.site_name, o.contact_email), { okLabel: tx("Vernieuwen en mailen") }))) return false;
+    if (how === "accept" && !(await confirmDialog(tx("De offerte van {0} omzetten naar een order? Er wordt een installatiecode en een licentiesleutel gemaakt en gemaild naar {1}.", o.site_name, o.contact_email), { okLabel: tx("Omzetten naar order") }))) return false;
     if (how === "cancel" && !(await confirmDialog(tx("De order van {0} intrekken? De code werkt dan niet meer.", o.site_name), { okLabel: tx("Intrekken"), danger: true }))) return false;
     let people = null;
     if (how === "remove") {
@@ -216,7 +247,7 @@ export default function Creator() {
       } else {
         const body = how === "update" ? { action: "update", ...extra } : { action: how, mail_to: o.contact_email };
         const r = await api(`/easy2edit/creator/${o.id}/`, { method: "POST", body });
-        setMsg({ ok: true, text: how === "update" ? tx("De status is bijgewerkt.") : how === "cancel" ? tx("De order is ingetrokken.") : how === "renew" ? tx("Nieuwe code {0} gemaild naar {1}.", r.code, r.mailed) : tx("De code is gemaild naar {0}.", r.mailed) });
+        setMsg({ ok: true, text: how === "accept" ? tx("De offerte is omgezet naar een order: code {0} is gemaild naar {1}.", r.code, r.mailed) : how === "mail" && o.status === "quote" ? tx("De offerte is gemaild naar {0}.", r.mailed) : how === "update" ? tx("De status is bijgewerkt.") : how === "cancel" ? tx("De order is ingetrokken.") : how === "renew" ? tx("Nieuwe code {0} gemaild naar {1}.", r.code, r.mailed) : tx("De code is gemaild naar {0}.", r.mailed) });
       }
       load();
       return true;
@@ -227,17 +258,33 @@ export default function Creator() {
   const hostName = (k) => conf.hosting.find((h) => h.key === k)?.label || k;
   const resellerName = conf.may_choose_reseller ? (conf.resellers || []).find((r) => String(r.id) === String(f.reseller_id))?.name : conf.reseller?.name;
   const period = (m) => (Number(m) === 1 ? tx("Per maand") : Number(m) === 3 ? tx("Per kwartaal") : tx("Per jaar"));
+  if (editQuote) return (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      <div className="row" style={{ justifyContent: "space-between", alignItems: "center" }}>
+        <h1 style={{ margin: 0 }}>{tx("Offerte aanpassen")}</h1>
+        <button type="button" className="btn" onClick={() => { setEditQuote(null); load(); }}>{tx("Terug naar de offertes")}</button>
+      </div>
+      <Creator quoteId={editQuote} onAccepted={(r) => { setEditQuote(null); setTab("open"); load(); setMsg({ ok: true, text: r.mailed ? tx("De offerte is akkoord gegeven: code {0} is gemaild naar {1}.", r.order.code, r.mailed) : tx("De offerte is akkoord gegeven: code {0}.", r.order.code) }); }} />
+    </div>
+  );
   return (
     <div style={{ display: "grid", gap: "1rem" }}>
-      <div>
+      {!customer && <div>
         <h1 style={{ marginBottom: ".2rem" }}>{tx("easy2edit creator")} <InfoTip text="Maak een nieuwe easy2edit-website zoals bij de onboarding, maar zonder betaling. Je krijgt een installatiecode (000-000) en een licentiesleutel: daarmee installeert de klant de website. De klant, de gebruiker en de koppeling met de reseller worden meteen gemaakt." /></h1>
-      </div>
-      <Tabs className="tabs-one-row" value={tab} onChange={setTab} tabs={[["new", tx("Nieuwe order")], ["open", `${tx("Openstaand")} (${conf.orders.filter(OPEN).length})`], ["orders", `${tx("Orders")} (${conf.orders.length})`]]} />
+      </div>}
+      {!customer && <Tabs className="tabs-one-row" value={tab} onChange={setTab} tabs={[["new", tx("Nieuwe order")], ["quotes", `${tx("Offertes")} (${conf.orders.filter(QUOTE).length})`], ["open", `${tx("Openstaand")} (${conf.orders.filter(OPEN).length})`], ["orders", `${tx("Orders")} (${conf.orders.filter((o) => !QUOTE(o)).length})`]]} />}
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
 
       {tab === "new" && done && (
         <section className="card" style={{ display: "grid", gap: "1rem", justifyItems: "start" }}>
-          <h2 style={{ margin: 0 }}>{tx("De order is gemaakt")}</h2>
+          <h2 style={{ margin: 0 }}>{done.order.kind === "quote" ? tx("De offerte is gemaakt") : tx("De order is gemaakt")}</h2>
+          {done.order.kind === "quote" ? (
+            <div className="pgs-card" style={{ display: "grid", gap: ".5rem", padding: "1.2rem 1.4rem", width: "100%", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
+              <strong>{done.order.site_name} · {done.order.company_name}</strong>
+              <small className="muted">{tx("De klant ziet de offerte op zijn dashboard en kan hem daar aanpassen of akkoord geven. Na het akkoord krijgt hij de installatiecode en de licentiesleutel.")}</small>
+              {done.mailed && <small>{tx("Gemaild naar {0}.", done.mailed)}</small>}
+            </div>
+          ) : (
           <div className="pgs-card" style={{ display: "grid", gap: ".8rem", padding: "1.2rem 1.4rem", width: "100%", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
             <div><small className="muted">{tx("Installatiecode")}</small>
               <div style={{ display: "flex", alignItems: "center", gap: ".8rem" }}><strong style={{ fontFamily: "ui-monospace, monospace", fontSize: "2.2rem", letterSpacing: ".12em", whiteSpace: "nowrap" }}>{done.order.code}</strong><button type="button" className="btn sm" onClick={() => copy(done.order.code)}>{tx("Kopiëren")}</button></div></div>
@@ -246,25 +293,26 @@ export default function Creator() {
             <small className="muted">{tx("Geldig tot {0}. De klant vult de licentiesleutel en de installatiecode in bij de eerste stap van de installatie.", done.order.expires_at)}</small>
             {done.mailed && <small>{tx("Gemaild naar {0}.", done.mailed)}</small>}
           </div>
-          <div className="row" style={{ gap: ".5rem" }}><button type="button" className="btn" onClick={() => orderAct(done.order, "pdf")}>{tx("PDF om te printen")}</button><button type="button" className="btn primary" onClick={again}>{tx("Nog een order maken")}</button><button type="button" className="btn" onClick={() => { setTab("orders"); }}>{tx("Naar de orders")}</button></div>
+          )}
+          <div className="row" style={{ gap: ".5rem" }}><button type="button" className="btn" onClick={() => orderAct(done.order, "pdf")}>{tx("PDF om te printen")}</button><button type="button" className="btn primary" onClick={again}>{tx("Nog een order maken")}</button><button type="button" className="btn" onClick={() => { setTab(done.order.kind === "quote" ? "quotes" : "orders"); }}>{done.order.kind === "quote" ? tx("Naar de offertes") : tx("Naar de orders")}</button></div>
         </section>
       )}
 
       {tab === "new" && !done && (
         <section className="card" style={{ display: "grid", gap: "1rem" }}>
-          <ol className="wz-steps">{STEPS.map(([k, l], i) => <li key={k} className={step === i ? "on" : step > i ? "done" : ""}><button type="button" disabled={i > step} onClick={() => setStep(i)}><span className="wz-n">{step > i ? "✓" : i + 1}</span><span>{tx(l)}</span></button></li>)}</ol>
-          {STEPS[step][0] === "site" && <>
-            <div className="pgs-card" style={{ display: "flex", alignItems: "center", gap: ".8rem", flexWrap: "wrap" }}>
+          <ol className="wz-steps">{steps.map(([k, l], i) => <li key={k} className={step === i ? "on" : step > i ? "done" : ""}><button type="button" disabled={i > step} onClick={() => setStep(i)}><span className="wz-n">{step > i ? "✓" : i + 1}</span><span>{tx(l)}</span></button></li>)}</ol>
+          {steps[step][0] === "site" && <>
+            {!customer && <div className="pgs-card" style={{ display: "flex", alignItems: "center", gap: ".8rem", flexWrap: "wrap" }}>
               <KvkSearch canEdit asButton noPersons initial={f.company_name} onFill={fillFromKvk} />
               <small className="muted" style={{ flex: "1 1 240px" }}>{tx("Zoek het bedrijf in het Handelsregister (KVK): de naam, het KVK-nummer en het adres worden ingevuld.")}</small>
-            </div>
+            </div>}
             <div className="form-grid">
               {field("site_name", "Naam van de website")}
               {field("company_name", "Bedrijfsnaam")}
               <label className={errs.frontend_url ? "invalid" : ""}>{tx("Adres van de website")}
                 <span style={{ display: "flex", gap: ".5rem" }}>
                   <input value={f.frontend_url || ""} onChange={set("frontend_url")} placeholder="www.voorbeeld.nl" style={{ flex: 1, minWidth: 0 }} />
-                  <button type="button" className="btn primary" disabled={read.busy} onClick={readSite} title={tx("Lees de website en vul de naam en de gegevens in; bij een easy2edit-website via de API")} style={{ display: "inline-flex", alignItems: "center", gap: ".35rem" }}><IconSearch width={14} height={14} /> {read.busy ? tx("Lezen…") : tx("Lezen")}</button>
+                  {!customer && <button type="button" className="btn primary" disabled={read.busy} onClick={readSite} title={tx("Lees de website en vul de naam en de gegevens in; bij een easy2edit-website via de API")} style={{ display: "inline-flex", alignItems: "center", gap: ".35rem" }}><IconSearch width={14} height={14} /> {read.busy ? tx("Lezen…") : tx("Lezen")}</button>}
                 </span>
                 {errs.frontend_url && <small className="err">{tx(errs.frontend_url)}</small>}
                 {read.msg && <small className={read.msg.ok ? "" : "err"} style={read.msg.ok ? { color: "var(--ok, #1a7f37)" } : undefined}>{read.msg.text}</small>}
@@ -273,12 +321,12 @@ export default function Creator() {
               {field("vat_id", "Btw-nummer")}
             </div>
           </>}
-          {STEPS[step][0] === "address" && <div className="form-grid">{field("street", "Straat")}{field("house_number", "Huisnummer")}{field("postal_code", "Postcode")}{field("city", "Plaats")}{field("country", "Land")}</div>}
-          {STEPS[step][0] === "contact" && <>
-            <div style={{ display: "flex", alignItems: "center", gap: ".7rem", flexWrap: "wrap", marginBottom: ".8rem" }}>
+          {steps[step][0] === "address" && <div className="form-grid">{field("street", "Straat")}{field("house_number", "Huisnummer")}{field("postal_code", "Postcode")}{field("city", "Plaats")}{field("country", "Land")}</div>}
+          {steps[step][0] === "contact" && <>
+            {!customer && <div style={{ display: "flex", alignItems: "center", gap: ".7rem", flexWrap: "wrap", marginBottom: ".8rem" }}>
               <button type="button" className="btn primary" disabled={web.busy} onClick={searchWeb} style={{ display: "inline-flex", alignItems: "center", gap: ".4rem" }}><IconSearch width={14} height={14} /> {web.busy ? tx("Zoeken…") : tx("Zoek gegevens op internet")}</button>
               <small className="muted">{tx("Zoekt de website van het bedrijf en vult het e-mailadres en de telefoonnummers in als die gevonden worden.")}</small>
-            </div>
+            </div>}
             {web.msg && <div className={`alert${web.msg.ok ? " ok" : ""}`} style={{ marginBottom: ".8rem" }}>{web.msg.text}</div>}
             <div className="form-grid">
               {field("contact_first_name", "Voornaam")}{field("contact_last_name", "Achternaam")}{field("contact_email", "E-mailadres", { type: "email" })}
@@ -286,8 +334,8 @@ export default function Creator() {
               <label>{tx("Telefoonnummer")}<PhoneInput country={f.country} value={f.phone || ""} onChange={set("phone")} /></label>
             </div>
           </>}
-          {STEPS[step][0] === "preset" && foundBox}
-          {STEPS[step][0] === "preset" && (
+          {steps[step][0] === "preset" && foundBox}
+          {steps[step][0] === "preset" && (
             <div className="preset-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))" }}>
               {conf.presets.map((p) => (
                 <button type="button" key={p.key} className={`preset opt${f.preset === p.key ? " active" : ""}`} onClick={() => set("preset")(p.key)} style={{ display: "grid", gap: ".4rem", textAlign: "left", padding: ".9rem" }}>
@@ -297,8 +345,8 @@ export default function Creator() {
               ))}
             </div>
           )}
-          {STEPS[step][0] === "design" && <DesignStep conf={conf} d={f.design} err={errs.design} onChange={(d) => { setF((x) => ({ ...x, design: d })); setErrs((x) => ({ ...x, design: "" })); }} />}
-          {STEPS[step][0] === "hosting" && <>{foundBox}
+          {steps[step][0] === "design" && <DesignStep conf={conf} rateDefault={(conf.may_choose_reseller ? (conf.resellers || []).find((r) => String(r.id) === String(f.reseller_id || conf.reseller_default || "")) : conf.reseller)?.hourly_rate || ""} d={f.design} err={errs.design} onChange={(d) => { setF((x) => ({ ...x, design: d })); setErrs((x) => ({ ...x, design: "" })); }} />}
+          {steps[step][0] === "hosting" && <>{foundBox}
             <div className="preset-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))" }}>
               {conf.hosting.map((h) => (
                 <button type="button" key={h.key} className={`preset opt${f.hosting === h.key ? " active" : ""}`} onClick={() => set("hosting")(h.key)} style={{ display: "grid", gap: ".3rem", textAlign: "left", padding: ".9rem" }}>
@@ -311,7 +359,7 @@ export default function Creator() {
               <label className={errs.license_until ? "invalid" : ""}>{tx("Licentie geldig tot")}<input type="date" value={f.license_until} onChange={set("license_until")} />{errs.license_until && <small className="err">{tx(errs.license_until)}</small>}</label>
             </div>
           </>}
-          {STEPS[step][0] === "reseller" && (conf.may_choose_reseller ? (
+          {steps[step][0] === "reseller" && (conf.may_choose_reseller ? (
             <div style={{ display: "grid", gap: "1.1rem", paddingTop: ".4rem" }}>
               <div style={{ display: "flex", gap: ".8rem 1.2rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
                 <strong style={{ flex: "0 1 auto" }}>{tx("Reseller van deze website")}<InfoTip text="Kies wie deze website verkoopt. Kies je niets, dan wordt de standaard reseller genomen." /></strong>
@@ -336,14 +384,29 @@ export default function Creator() {
               {conf.reseller ? <div style={{ maxWidth: 340 }}><ResellerTile r={conf.reseller} on fixed /></div> : <p className="muted">{tx("Deze website komt bij de standaard reseller.")}</p>}
             </div>
           ))}
-          {STEPS[step][0] === "overview" && (
+          {steps[step][0] === "overview" && (
             <div style={{ display: "grid", gap: ".8rem" }}>
+              {!customer && (
+                <label className="check sec-toggle" style={{ alignItems: "center", padding: ".8rem 1rem", borderRadius: 12, background: "color-mix(in srgb, var(--blue) 6%, var(--card))" }}>
+                  <span className="switch"><input type="checkbox" checked={f.kind === "quote"} onChange={(e) => setF((x) => ({ ...x, kind: e.target.checked ? "quote" : "order" }))} /><span /></span>
+                  <span style={{ display: "grid", gap: ".15rem" }}><strong>{f.kind === "quote" ? tx("Offerte") : tx("Order")}<InfoTip text="Zet aan voor een offerte: er wordt nog geen installatiecode en licentiesleutel gemaakt. De klant ziet de offerte op zijn dashboard en kan hem daar aanpassen of akkoord geven; na het akkoord wordt het een order met een code en een sleutel." /></strong>
+                    <small className="muted">{f.kind === "quote" ? tx("Nog geen code en sleutel: de klant geeft akkoord op zijn dashboard.") : tx("Met installatiecode en licentiesleutel.")}</small></span>
+                </label>
+              )}
+              {f.kind === "quote" || customer ? (
+                <div className="pgs-card" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".8rem 2rem", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
+                  <div><small className="muted">{tx("Soort")}</small><div style={{ fontSize: "1.4rem", fontWeight: 700 }}>{tx("Offerte")}</div></div>
+                  <small className="muted" style={{ flex: "1 1 240px" }}>{customer ? tx("Pas de offerte aan waar nodig en geef akkoord. Daarna krijg je de installatiecode en de licentiesleutel per e-mail.") : tx("Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft.")}</small>
+                  <button type="button" className="btn" onClick={customer ? () => downloadFile(`/easy2edit/creator/${quoteId}/pdf/?lang=${getLanguage()}`, orderPdfName("", f.company_name, f.frontend_url)).catch((e) => setMsg({ ok: false, text: errorText(e) })) : previewPdf}>{tx("PDF om te printen")}</button>
+                </div>
+              ) : (
               <div className="pgs-card" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".8rem 2rem", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
-                <div><small className="muted">{tx("Licentiesleutel")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.25rem", fontWeight: 700, letterSpacing: ".06em", whiteSpace: "nowrap" }}>{reserved?.licence || "…"}</div></div>
-                <div><small className="muted">{tx("Installatiecode")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.6rem", fontWeight: 700, letterSpacing: ".12em", whiteSpace: "nowrap" }}>{reserved?.code || "…"}</div></div>
-                <small className="muted" style={{ flex: "1 1 200px" }}>{reserved ? tx("Deze code en sleutel krijgt de order als je hem maakt. Geldig tot {0}.", nlDate(reserved.expires_at)) : ""}</small>
-                <button type="button" className="btn" disabled={!reserved} onClick={previewPdf}>{tx("PDF om te printen")}</button>
-              </div>
+                  <div><small className="muted">{tx("Licentiesleutel")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.25rem", fontWeight: 700, letterSpacing: ".06em", whiteSpace: "nowrap" }}>{reserved?.licence || "…"}</div></div>
+                  <div><small className="muted">{tx("Installatiecode")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.6rem", fontWeight: 700, letterSpacing: ".12em", whiteSpace: "nowrap" }}>{reserved?.code || "…"}</div></div>
+                  <small className="muted" style={{ flex: "1 1 200px" }}>{reserved ? tx("Deze code en sleutel krijgt de order als je hem maakt. Geldig tot {0}.", nlDate(reserved.expires_at)) : ""}</small>
+                  <button type="button" className="btn" disabled={!reserved} onClick={previewPdf}>{tx("PDF om te printen")}</button>
+                </div>
+              )}
               <div className="pgs-card" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: ".6rem 1.2rem" }}>
                 {[["Website", `${f.site_name} · ${f.frontend_url}`], ["Bedrijf", `${f.company_name}${f.kvk ? ` · KVK ${f.kvk}` : ""}`], ["Adres", `${f.street} ${f.house_number}, ${f.postal_code} ${f.city}, ${f.country}`],
                   ["Contactpersoon", `${f.contact_first_name} ${f.contact_last_name} · ${f.contact_email}`], ["Standaard installatie", presetName(f.preset)], ["Design", designText(f.design, conf)], ["Hosting", hostName(f.hosting)],
@@ -351,29 +414,39 @@ export default function Creator() {
                   <div key={l}><small className="muted">{tx(l)}</small><div>{v}</div></div>
                 ))}
               </div>
-              <label>{tx("Notitie (intern)")}<textarea rows={2} value={f.note} onChange={set("note")} /></label>
-              <label className="check sec-toggle" style={{ alignItems: "flex-start" }}>
-                <span className="switch"><input type="checkbox" checked={!!f.send_mail} onChange={set("send_mail")} /><span /></span>
-                <span style={{ display: "grid", gap: ".2rem" }}><strong>{tx("De code mailen naar de klant")}</strong><small className="muted">{tx("De licentiesleutel en de installatiecode gaan naar {0}.", f.contact_email || "…")}</small></span>
-              </label>
+              {!customer && <>
+                <label>{tx("Notitie (intern)")}<textarea rows={2} value={f.note} onChange={set("note")} /></label>
+                <label className="check sec-toggle" style={{ alignItems: "flex-start" }}>
+                  <span className="switch"><input type="checkbox" checked={!!f.send_mail} onChange={set("send_mail")} /><span /></span>
+                  {f.kind === "quote"
+                    ? <span style={{ display: "grid", gap: ".2rem" }}><strong>{tx("De offerte mailen naar de klant")}</strong><small className="muted">{tx("{0} krijgt een e-mail en ziet de offerte op zijn dashboard.", f.contact_email || "…")}</small></span>
+                    : <span style={{ display: "grid", gap: ".2rem" }}><strong>{tx("De code mailen naar de klant")}</strong><small className="muted">{tx("De licentiesleutel en de installatiecode gaan naar {0}.", f.contact_email || "…")}</small></span>}
+                </label>
+              </>}
               <small className="muted">{tx("Er wordt niets betaald: de klant hoeft bij de installatie niet te betalen. De code is {0} dagen geldig.", conf.days_valid)}</small>
             </div>
           )}
           <div className="row" style={{ gap: ".5rem" }}>
             {step > 0 && <button type="button" className="btn" onClick={() => setStep(step - 1)}>{tx("Terug")}</button>}
-            {step < STEPS.length - 1 ? <button type="button" className="btn primary" disabled={busy} onClick={next}>{busy && STEPS[step][0] === "site" ? tx("Zoeken…") : tx("Volgende")}</button>
-              : <button type="button" className="btn primary" disabled={busy} onClick={make}>{busy ? tx("Bezig…") : tx("Order maken")}</button>}
+            {step < steps.length - 1 ? <button type="button" className="btn primary" disabled={busy} onClick={next}>{busy && steps[step][0] === "site" ? tx("Zoeken…") : tx("Volgende")}</button>
+              : customer ? <>
+                <button type="button" className="btn" disabled={busy} onClick={saveQuote}>{tx("Wijzigingen opslaan")}</button>
+                <button type="button" className="btn primary" disabled={busy} onClick={acceptQuote}>{busy ? tx("Bezig…") : tx("Akkoord geven")}</button>
+              </> : <button type="button" className="btn primary" disabled={busy} onClick={make}>{busy ? tx("Bezig…") : f.kind === "quote" ? tx("Offerte maken") : tx("Order maken")}</button>}
           </div>
         </section>
       )}
 
-      {(tab === "open" || tab === "orders") && (
+      {(tab === "open" || tab === "orders" || tab === "quotes") && (() => {
+        const list = tab === "quotes" ? conf.orders.filter(QUOTE) : tab === "open" ? conf.orders.filter(OPEN) : conf.orders.filter((o) => !QUOTE(o));
+        return (
         <section className="card" style={{ display: "grid", gap: ".6rem" }}>
           {tab === "open" && <p className="muted" style={{ margin: 0 }}>{tx("Orders waarvan de code nog niet is gebruikt. Mail de code opnieuw, maak een nieuwe code en sleutel, of verwijder de order.")}</p>}
-          {!(tab === "open" ? conf.orders.filter(OPEN) : conf.orders).length && <p className="muted">{tab === "open" ? tx("Geen openstaande orders.") : tx("Nog geen orders.")}</p>}
-          {(tab === "open" ? conf.orders.filter(OPEN) : conf.orders).map((o) => <OrderCard key={`${o.id}-${o.code}-${o.updates?.length || 0}`} o={o} act={orderAct} busy={acting} />)}
+          {!list.length && <p className="muted">{tab === "quotes" ? tx("Geen offertes.") : tab === "open" ? tx("Geen openstaande orders.") : tx("Nog geen orders.")}</p>}
+          {list.map((o) => <OrderCard key={`${o.id}-${o.code}-${o.updates?.length || 0}`} o={o} act={orderAct} busy={acting} onEdit={() => setEditQuote(o.id)} />)}
         </section>
-      )}
+        );
+      })()}
     </div>
   );
 }
@@ -425,12 +498,16 @@ function designError(d) {
 
 function designText(d, conf) {
   if (!d || d.mode === "later") return tx("Nog geen keuze (later)");
-  if (d.mode === "custom") return tx("Op maat gemaakt, {0} uur", String(d.hours || 0).replace(".", ","));
+  if (d.mode === "custom") {
+    const h = Number(String(d.hours || 0).replace(",", ".")), r = String(d.rate ?? "") === "" ? null : Number(String(d.rate).replace(",", "."));
+    const base = tx("Op maat gemaakt, {0} uur", String(h).replace(".", ","));
+    return r === null || Number.isNaN(r) ? base : `${base} × € ${r.toFixed(2).replace(".", ",")} = € ${(h * r).toFixed(2).replace(".", ",")} ${tx("(ex btw)")}`;
+  }
   if (d.mode === "template") return `${tx("Template")}: ${(conf.templates || []).find((t) => t.key === d.template)?.name || d.template}`;
   return tx("Voorstel design ({0} bestanden)", (d.files || []).length);
 }
 
-function DesignStep({ conf, d, err, onChange }) {
+function DesignStep({ conf, d, err, onChange, rateDefault = "" }) {
   const [busy, setBusy] = useState(false);
   const [upErr, setUpErr] = useState("");
   const [tq, setTq] = useState("");
@@ -461,6 +538,10 @@ function DesignStep({ conf, d, err, onChange }) {
   };
   const remove = (i) => onChange({ ...d, files: (d.files || []).filter((_, n) => n !== i) });
   const [siteOver, setSiteOver] = useState(false);
+  // the hourly rate of the reseller (remembered from the last order) is filled in when custom made is chosen and no rate is given yet
+  useEffect(() => { if (d.mode === "custom" && (d.rate === undefined || d.rate === null || d.rate === "") && rateDefault) onChange({ ...d, rate: String(rateDefault).replace(".", ",") }); }, [d.mode, rateDefault]); // eslint-disable-line react-hooks/exhaustive-deps
+  const num = (v) => Number(String(v ?? "").replace(",", "."));
+  const total = num(d.hours) > 0 && num(d.rate) >= 0 && String(d.rate ?? "") !== "" ? num(d.hours) * num(d.rate) : null;
   const addSites = (list) => {
     const have = (d.sites || []).filter((x) => String(x).trim());
     const norm = (u) => u.replace(/^https?:\/\//i, "").replace(/\/$/, "").toLowerCase();
@@ -541,10 +622,12 @@ function DesignStep({ conf, d, err, onChange }) {
 
       {d.mode === "custom" && (
         <div className="pgs-card" style={{ display: "grid", gap: "1.3rem", padding: "1.2rem", background: "color-mix(in srgb, var(--blue) 5%, var(--card))" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(140px, 180px) minmax(0, 1fr)", gap: "1rem 1.4rem", alignItems: "start" }}>
-            <label className={err && !(Number(String(d.hours || "").replace(",", ".")) > 0) ? "invalid" : ""}>{tx("Aantal uren")}<input type="number" min="0.5" step="0.5" inputMode="decimal" value={d.hours} onChange={(e) => put("hours")(e.target.value)} /></label>
-            <label>{tx("Wensen voor het ontwerp")}<textarea rows={3} value={d.text || ""} onChange={(e) => put("text")(e.target.value)} /></label>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "1rem 1.4rem", alignItems: "end" }}>
+            <label className={err && !(num(d.hours) > 0) ? "invalid" : ""}>{tx("Aantal uren")}<input type="number" min="0.5" step="0.5" inputMode="decimal" value={d.hours} onChange={(e) => put("hours")(e.target.value)} /></label>
+            <label><span>{tx("Uurtarief (€, ex btw)")}<InfoTip text="Het uurtarief wordt per reseller onthouden: bij de volgende order staat het al ingevuld." /></span><input inputMode="decimal" placeholder="0,00" value={d.rate ?? ""} onChange={(e) => put("rate")(e.target.value.replace(/[^\d,.]/g, ""))} /></label>
+            <label>{tx("Totaal (ex btw)")}<input readOnly tabIndex={-1} value={total === null ? "–" : `€ ${total.toFixed(2).replace(".", ",")}`} style={{ fontWeight: 700, background: "color-mix(in srgb, var(--blue) 6%, var(--card, #fff))" }} /></label>
           </div>
+          <label>{tx("Wensen voor het ontwerp")}<textarea rows={3} value={d.text || ""} onChange={(e) => put("text")(e.target.value)} /></label>
           <div style={{ display: "grid", gap: ".7rem" }}>
             <div style={{ display: "flex", gap: ".8rem 1.2rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
               <strong>{tx("Websites die de klant mooi vindt")}<InfoTip text="Voorbeelden van websites die de klant mooi vindt, als inspiratie voor het ontwerp. Maximaal 5." /> <span className="muted" style={{ fontWeight: 400 }}>({(d.sites || []).length}/{SITES_MAX})</span></strong>

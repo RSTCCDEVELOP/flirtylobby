@@ -13,16 +13,37 @@ import { api, downloadFile, errorText } from "../../../lib/api";
 import { getLanguage, tx } from "../../../lib/t";
 import InfoTip from "../../../components/InfoTip";
 import { orderPdfName } from "../../../lib/orderpdf";
+import { confirmDialog } from "../../../lib/dialog";
+import Creator from "../superadmin/creator/page";
 
 const nlDate = (v) => (v ? String(v).slice(0, 10).split("-").reverse().join("-") : "");
-const STATUS = { open: "Klaar om te installeren", used: "Geïnstalleerd", expired: "Code verlopen" };
+const STATUS = { quote: "Offerte", open: "Klaar om te installeren", used: "Geïnstalleerd", expired: "Code verlopen" };
 
 // The customer of the easy2edit creator: the status of his order and of the implementation of his website, the updates, the code and the key, and the PDF.
 export default function MyOrder() {
   const [orders, setOrders] = useState(null);
   const [msg, setMsg] = useState("");
-  useEffect(() => { api("/easy2edit/creator/mine/").then((r) => setOrders(r?.orders || [])).catch((e) => { setOrders([]); setMsg(errorText(e)); }); }, []);
+  const [ok, setOk] = useState("");
+  const [edit, setEdit] = useState(null);  // the quote that is open in the wizard
+  const [busy, setBusy] = useState(false);
+  const load = () => api("/easy2edit/creator/mine/").then((r) => setOrders(r?.orders || [])).catch((e) => { setOrders([]); setMsg(errorText(e)); });
+  useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const accepted = (r) => { setEdit(null); setOk(r.mailed ? tx("Bedankt voor je akkoord. De installatiecode en de licentiesleutel zijn gemaild naar {0}.", r.mailed) : tx("Bedankt voor je akkoord. Je installatiecode is {0}.", r.order.code)); load(); };
+  const accept = async (o) => {
+    if (!(await confirmDialog(tx("Akkoord geven op deze offerte? Je krijgt daarna de installatiecode en de licentiesleutel per e-mail."), { okLabel: tx("Akkoord geven") }))) return;
+    setBusy(true); setMsg("");
+    try { accepted(await api(`/easy2edit/creator/quote/${o.id}/`, { method: "POST", body: { action: "accept" } })); } catch (e) { setMsg(errorText(e)); } finally { setBusy(false); }
+  };
   if (!orders) return <Busy page />;
+  if (edit) return (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
+        <h1 style={{ margin: 0 }}>{tx("Offerte bekijken en aanpassen")}</h1>
+        <button type="button" className="btn" onClick={() => { setEdit(null); load(); }}>{tx("Terug")}</button>
+      </div>
+      <Creator quoteId={edit} onAccepted={accepted} />
+    </div>
+  );
   const pdf = (o) => downloadFile(`/easy2edit/creator/${o.id}/pdf/?lang=${getLanguage()}`, orderPdfName(o.code, o.company_name, o.frontend_url)).catch((e) => setMsg(errorText(e)));
   return (
     <div style={{ display: "grid", gap: "1rem" }}>
@@ -30,10 +51,28 @@ export default function MyOrder() {
         <h1 style={{ marginBottom: ".2rem" }}>{tx("Mijn easy2edit-order")} <InfoTip text="Volg hier de bestelling en de implementatie van je easy2edit-website." /></h1>
       </div>
       {msg && <div className="alert">{msg}</div>}
+      {ok && <div className="alert ok">{ok}</div>}
       {!orders.length && <div className="card"><p className="muted" style={{ margin: 0 }}>{tx("Je hebt geen lopende order.")}</p></div>}
       {orders.map((o) => {
         const st = o.stages || [];
         const at = Math.max(0, st.findIndex((x) => x.key === o.stage));
+        if (o.kind === "quote") return (
+          <section key={o.id} className="card" style={{ display: "grid", gap: "1rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap", alignItems: "center" }}>
+              <div><h2 style={{ margin: 0 }}>{o.site_name}</h2><small className="muted">{o.company_name} · {o.frontend_url}</small></div>
+              <span className="badge">{tx("Offerte")}</span>
+            </div>
+            <div className="pgs-card" style={{ display: "grid", gap: ".4rem", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
+              <strong>{tx("Er staat een offerte voor je klaar")}</strong>
+              <small className="muted">{tx("Bekijk de offerte en pas hem aan waar nodig: de gegevens, de installatie, het design en de hosting. Geef daarna akkoord; je krijgt dan de installatiecode en de licentiesleutel per e-mail.")}</small>
+            </div>
+            <div className="row" style={{ justifyContent: "flex-start", gap: ".5rem" }}>
+              <button type="button" className="btn" onClick={() => setEdit(o.id)}>{tx("Bekijken en aanpassen")}</button>
+              <button type="button" className="btn" onClick={() => pdf(o)}>{tx("PDF om te printen")}</button>
+              <button type="button" className="btn primary" disabled={busy} onClick={() => accept(o)}>{busy ? tx("Bezig…") : tx("Akkoord geven")}</button>
+            </div>
+          </section>
+        );
         return (
           <section key={o.id} className="card" style={{ display: "grid", gap: "1rem" }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap", alignItems: "center" }}>

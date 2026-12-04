@@ -50,7 +50,7 @@ def creator_index(request):
     mailed, mail_error = "", ""
     if request.data.get("send_mail") in (True, "true", "1", "yes"):
         try:
-            mailed = creator.mail(order, request.data.get("mail_to"))
+            mailed = creator.mail_quote(order, request.data.get("mail_to")) if order.status == "quote" else creator.mail(order, request.data.get("mail_to"))
         except Exception as e:  # noqa: BLE001 - the order is made; only the e-mail failed
             mail_error = str(e)[:300] or "De e-mail kon niet worden verstuurd."
     return Response({"order": creator.brief(order), "mailed": mailed, "mail_error": mail_error}, status=201)
@@ -60,10 +60,11 @@ def creator_index(request):
 @permission_classes([IsAuthenticated])
 @parser_classes([MultiPartParser])
 def creator_design_upload(request):
-    """A design proposal (picture or PDF) for the order that is being made: POST file -> {id, name, size, type}."""
-    refusal = _guard(request)
-    if refusal:
-        return refusal
+    """A design proposal (picture or PDF) for the order that is being made, or for a quote that its customer changes: POST file -> {id, name, size, type}."""
+    if not sitemanager.server_enabled():
+        raise Http404
+    if not (creator.may_use(request.user) or creator.has_quote(request.user)):
+        return Response({"detail": "Je hebt hier geen rechten voor."}, status=403)
     upload = request.FILES.get("file")
     if not upload:
         return Response({"detail": "Kies een bestand."}, status=400)
@@ -76,10 +77,9 @@ def creator_design_upload(request):
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
 def creator_design_file(request, fid):
-    """A design proposal to look at: for whoever uploaded it or may see the order that has it."""
-    refusal = _guard(request)
-    if refusal:
-        return refusal
+    """A design proposal to look at: for whoever uploaded it, may see the order that has it, or is its customer."""
+    if not sitemanager.server_enabled():
+        raise Http404
     found = creator.design_file(fid, request.user)
     if not found:
         return Response({"detail": "Niet gevonden."}, status=404)
@@ -87,6 +87,37 @@ def creator_design_file(request, fid):
     resp = FileResponse(open(path, "rb"), content_type=ctype)
     resp["Content-Disposition"] = f'inline; filename="{name.replace(chr(34), "")}"'
     return resp
+
+
+@api_view(["GET", "PUT", "POST"])
+@permission_classes([IsAuthenticated])
+def creator_quote(request, pk):
+    """A quote (offerte), for its customer (on his dashboard) or for the creator. GET: the choices and the data (the wizard). PUT: change it.
+    POST {action: accept}: approve it -> an order with an installation code and a licence key, mailed to the customer."""
+    if not sitemanager.server_enabled():
+        raise Http404
+    order = creator.quote_for(pk, request.user)
+    if not order:
+        return Response({"detail": "Deze offerte bestaat niet (meer)."}, status=404)
+    if request.method == "GET":
+        return Response(creator.quote_options(order))
+    try:
+        if request.method == "PUT":
+            creator.update_quote(order, request.data, request.user)
+            return Response(creator.quote_options(order))
+        if str(request.data.get("action") or "") != "accept":
+            return Response({"detail": "Onbekende actie."}, status=400)
+        if request.data.get("data"):
+            creator.update_quote(order, request.data.get("data"), request.user)
+        creator.accept(order, request.user)
+    except creator.CreatorError as e:
+        return Response({"detail": str(e), "errors": getattr(e, "errors", {})}, status=400)
+    mailed, mail_error = "", ""
+    try:
+        mailed = creator.mail(order)
+    except Exception as e:  # noqa: BLE001 - the order is made; only the e-mail failed
+        mail_error = str(e)[:300] or "De e-mail kon niet worden verstuurd."
+    return Response({"order": creator.brief(order), "mailed": mailed, "mail_error": mail_error})
 
 
 @api_view(["GET"])
@@ -125,6 +156,9 @@ def creator_preview_pdf(request):
     if refusal:
         return refusal
     data, reseller, _errors = creator.clean(request.data, request.user)
+    if str(request.data.get("kind") or "") == "quote":  # a quote: no code and no key
+        pdf = creator_pdf.build({**data, "note": ""}, "", "", "", str(request.data.get("lang") or "nl")[:2], creator.names_for(data, reseller))
+        return _pdf_response(pdf, "", data)
     res = creator.reserve(request.user)
     pdf = creator_pdf.build({**data, "note": ""}, res["code"], res["licence"], res["expires_at"], str(request.data.get("lang") or "nl")[:2], creator.names_for(data, reseller))
     return _pdf_response(pdf, res["code"], data)
@@ -176,6 +210,10 @@ def creator_order(request, pk):
             order.status = "cancelled"
             order.save(update_fields=["status"])
             return Response(creator.brief(order))
+        if action == "accept":  # the creator turns the quote into an order (as if the customer approved it), and mails the code
+            creator.accept(order, request.user)
+        elif order.status == "quote" and action == "mail":
+            return Response({**creator.brief(order), "mailed": creator.mail_quote(order, request.data.get("mail_to"))})
         if action == "update":
             creator.add_update(order, request.user, str(request.data.get("stage") or ""), request.data.get("text"), request.data.get("notify") in (True, "true", "1", "yes"))
             return Response(creator.brief(order))

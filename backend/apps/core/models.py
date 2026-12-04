@@ -118,6 +118,7 @@ class Reseller(models.Model):
     logo = models.CharField(max_length=500, blank=True)  # the logo (an address in the media library of this server), shown on the public Resellers page
     contacts = models.JSONField(default=list, blank=True)  # contact persons (a list; more than one of each kind): [{id, role: sales|financial|support|other, name, function, email, phone, mobile, same_address, address}]
     rst_share = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)  # percent of the software price RST gets for the use of easy2edit (empty = the default of the price list)
+    hourly_rate = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)  # the hourly rate (euro, ex VAT) of a design made to measure: remembered by the creator, filled in next time
     notes = models.TextField(blank=True)  # internal, never public
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -589,9 +590,10 @@ class InstallOrder(models.Model):
     It gives an installation code (000-000) that, together with the licence key, sets up the website: the onboarding of the new installation takes over everything of the order
     (name, address, contact, installation, hosting, period) and needs no payment. The customer (company), the person and the link with the reseller are made when the order is made."""
 
-    STATUS = [("open", "Open"), ("used", "Gebruikt"), ("cancelled", "Ingetrokken")]
-    code = models.CharField(max_length=7, unique=True)  # 000-000
-    licence = models.CharField(max_length=19, unique=True)  # XXXX-XXXX-XXXX-XXXX: becomes the licence number of the new website
+    STATUS = [("quote", "Offerte"), ("open", "Open"), ("used", "Gebruikt"), ("cancelled", "Ingetrokken")]
+    # a quote (offerte) has no code and no key yet: the customer changes it or approves it on his dashboard; approved, it becomes an open order with a code and a key
+    code = models.CharField(max_length=7, unique=True, null=True, blank=True)  # 000-000
+    licence = models.CharField(max_length=19, unique=True, null=True, blank=True)  # XXXX-XXXX-XXXX-XXXX: becomes the licence number of the new website
     status = models.CharField(max_length=10, choices=STATUS, default="open")
     data = models.JSONField(default=dict, blank=True)  # the basic data (site_name, company_name, frontend_url, address, contact) and the choices (preset, hosting, renew_months, license_until)
     reseller = models.ForeignKey(Reseller, null=True, blank=True, on_delete=models.SET_NULL, related_name="install_orders")

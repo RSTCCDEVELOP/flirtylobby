@@ -59,11 +59,16 @@ def may_choose_reseller(user):
     return bool(getattr(user, "is_superadmin_plus", False))
 
 
+def _rate(v):
+    """An hourly rate as text with two decimals, or "" when there is none."""
+    return f"{float(v):.2f}" if v not in (None, "") else ""
+
+
 def tile(r):
     """A reseller as a tile in the step Reseller: name, logo, place and website."""
     from . import resellers
 
-    return {"id": r.pk, "name": r.name, "logo": resellers.logo_url(r.logo), "city": (r.address or {}).get("city", ""), "website": r.website}
+    return {"id": r.pk, "name": r.name, "logo": resellers.logo_url(r.logo), "city": (r.address or {}).get("city", ""), "website": r.website, "hourly_rate": _rate(r.hourly_rate)}
 
 
 def fixed_reseller(user):
@@ -138,7 +143,12 @@ def design_file(fid, user):
     if not path:
         return None
     mine = cache.get(f"creator-design:{fid}") == user.pk
-    order = next((o for o in orders_for(user) if any(x.get("id") == fid for x in ((o.data or {}).get("design") or {}).get("files") or [])), None)
+    has = lambda o: any(x.get("id") == fid for x in ((o.data or {}).get("design") or {}).get("files") or [])  # noqa: E731
+    order = next((o for o in orders_for(user) if has(o)), None) if may_use(user) else None
+    if not order:
+        from django.db.models import Q
+
+        order = next((o for o in InstallOrder.objects.filter(Q(person=user) | Q(entity__users=user)).distinct() if has(o)), None)
     if not (mine or order):
         return None
     name = next((x.get("name") for x in (((order.data or {}).get("design") or {}).get("files") or []) if x.get("id") == fid), None) if order else None
@@ -192,6 +202,14 @@ def _clean_design(raw, errors):
         if not 0 < hours <= 1000:
             errors["design"] = "Geef het aantal uren voor het ontwerp op maat."
         out["hours"] = hours
+        rate = str(d.get("rate") if d.get("rate") is not None else "").strip().replace("€", "").replace(" ", "").replace(",", ".")
+        try:
+            rate = round(float(rate), 2) if rate else None
+        except ValueError:
+            rate = -1
+        if rate is not None and not 0 <= rate <= 10000:
+            errors["design"] = "Geef een geldig uurtarief (in euro, ex btw)."
+        out["rate"] = rate if rate is not None and rate >= 0 else None
         out["sites"] = _design_sites(d, errors)
         out["files"] = _design_files(d)
     elif mode == "template":
@@ -214,7 +232,12 @@ def design_label(design, t=None):
     d = design or {}
     m = d.get("mode") or "later"
     if m == "custom":
-        return t["d_custom"].format(f"{float(d.get('hours') or 0):g}")
+        hours = float(d.get("hours") or 0)
+        text = t["d_custom"].format(f"{hours:g}")
+        if d.get("rate") not in (None, ""):
+            rate = float(d["rate"])
+            text += t.get("d_rate", " x € {0} = € {1} (ex btw)").format(f"{rate:.2f}".replace(".", ","), f"{hours * rate:.2f}".replace(".", ","))
+        return text
     if m == "template":
         return t["d_template"].format(d.get("template_name") or d.get("template") or "")
     if m == "proposal":
@@ -399,8 +422,14 @@ def _person(d, entity):
 
 
 def create(raw, user):
-    """Make the order (with the customer, the person and the reseller). -> the order. Raises CreatorError with .errors."""
+    """Make the order (with the customer, the person and the reseller). -> the order. Raises CreatorError with .errors.
+    kind "quote": an offerte, without a code and a key; the customer changes it or approves it on his dashboard (accept)."""
     data, reseller, errors = clean(raw, user)
+    quote = str((raw or {}).get("kind") or "") == "quote"
+    rate = (data.get("design") or {}).get("rate") if not errors else None
+    if reseller and rate is not None and (data.get("design") or {}).get("mode") == "custom":  # remembered per reseller: filled in next time
+        reseller.hourly_rate = rate
+        reseller.save(update_fields=["hourly_rate"])
     if errors:
         e = CreatorError(" ".join(dict.fromkeys(errors.values())))
         e.errors = errors
@@ -408,10 +437,100 @@ def create(raw, user):
     with transaction.atomic():
         entity = _customer(data)
         person = _person(data, entity)
+        if quote:
+            return InstallOrder.objects.create(code=None, licence=None, status="quote", data={**data, "stage": "offerte", "updates": []},
+                                               reseller=reseller, entity=entity, person=person, created_by=user, expires_at=None)
         res = take_reserved(user)
         order = InstallOrder.objects.create(code=res["code"] if res else _new_code(), licence=res["licence"] if res else _new_licence(), data={**data, "stage": "besteld", "updates": []},
                                             reseller=reseller, entity=entity, person=person, created_by=user, expires_at=timezone.now() + timedelta(days=DAYS_VALID))
     return order
+
+
+# ── a quote (offerte): the customer changes it or approves it ───────────────
+def customer_of(order, user):
+    """True when the user is the customer of this order (the contact person or a user of the company)."""
+    return bool(user and user.is_authenticated and (order.person_id == user.pk or (order.entity_id and order.entity.users.filter(pk=user.pk).exists())))
+
+
+def has_quote(user):
+    """True when the user is the customer of an open quote (he may then upload design files for it)."""
+    from django.db.models import Q
+
+    return bool(user and user.is_authenticated and InstallOrder.objects.filter(Q(person=user) | Q(entity__users=user), status="quote").exists())
+
+
+def quote_for(pk, user):
+    """The quote with this id, for its customer or for whoever manages it in the creator; else None."""
+    o = InstallOrder.objects.select_related("reseller", "entity").filter(pk=pk, status="quote").first()
+    if not o:
+        return None
+    if customer_of(o, user) or (may_use(user) and any(x.pk == o.pk for x in orders_for(user))):
+        return o
+    return None
+
+
+def quote_options(order):
+    """What the wizard of the customer needs: the choices (no reseller to choose: the quote keeps its reseller) and the data of the quote."""
+    from . import license_price, presets
+
+    return {"presets": [{"key": p["key"], "name": p["name"], "desc": p.get("desc", ""), "icon": p.get("icon", "")} for p in presets.PRESETS],
+            "hosting": [{"key": o["key"], "label": o["label"], "desc": o.get("desc", ""), "price": o.get("price")} for o in license_price.hosting_options()],
+            "periods": [1, 3, 12], "may_choose_reseller": False, "reseller": tile(order.reseller) if order.reseller else None, "days_valid": DAYS_VALID,
+            "templates": _template_tiles(), "design_max_files": DESIGN_FILES, "design_max_sites": DESIGN_SITES, "orders": [],
+            "quote": {**brief(order), "data": {k: v for k, v in (order.data or {}).items() if k not in ("updates", "stage")}}}
+
+
+def update_quote(order, raw, user):
+    """The customer (or the creator) changes the quote. The reseller stays; the note of the creator stays. Raises CreatorError with .errors."""
+    if order.status != "quote":
+        raise CreatorError("Deze offerte is al akkoord gegeven.")
+    data, _reseller, errors = clean(raw, user)
+    if errors:
+        e = CreatorError(" ".join(dict.fromkeys(errors.values())))
+        e.errors = errors
+        raise e
+    old = order.data or {}
+    order.data = {**data, "note": old.get("note", "") if not may_use(user) else data.get("note", ""), "stage": old.get("stage", "offerte"), "updates": old.get("updates") or []}
+    order.save(update_fields=["data"])
+    return order
+
+
+def accept(order, user):
+    """The customer approves the quote: it becomes an open order with an installation code and a licence key (mailed to the customer)."""
+    if order.status != "quote":
+        raise CreatorError("Deze offerte is al akkoord gegeven.")
+    order.code, order.licence, order.status = _new_code(), _new_licence(), "open"
+    order.expires_at = timezone.now() + timedelta(days=DAYS_VALID)
+    d = dict(order.data or {})
+    by = (f"{getattr(user, 'first_name', '')} {getattr(user, 'last_name', '')}".strip() or getattr(user, "username", "")) if user else ""
+    d["updates"] = [*(d.get("updates") or []), {"at": timezone.now().isoformat(timespec="minutes"), "by": by[:80], "stage": "besteld", "text": "De offerte is akkoord gegeven."}][-100:]
+    d["stage"] = "besteld"
+    d["accepted_at"] = timezone.now().isoformat(timespec="minutes")
+    order.data = d
+    order.save(update_fields=["code", "licence", "status", "expires_at", "data"])
+    return order
+
+
+def mail_quote(order, to=None):
+    """Tell the customer that a quote is ready: he looks at it, changes it or approves it on his dashboard."""
+    from apps.communication import sending
+
+    from . import system
+
+    to = str(to or (order.data or {}).get("contact_email") or "").strip()
+    if "@" not in to:
+        raise CreatorError("Geef een geldig e-mailadres.")
+    d = order.data or {}
+    site = system.origin(system.get()["frontend_url"]).rstrip("/")
+    body = (f"Beste {d.get('contact_first_name') or ''},\n\n"
+            f"Er staat een offerte klaar voor je nieuwe easy2edit-website {d.get('site_name') or ''}.\n\n"
+            + (f"Bekijk de offerte op {site}/dashboard/mijn-order: log in met dit e-mailadres (heb je nog geen wachtwoord? Kies dan 'Wachtwoord vergeten'). "
+               f"Je kunt de offerte daar aanpassen of akkoord geven. Na je akkoord krijg je de installatiecode en de licentiesleutel.\n" if site else
+               "Log in op je dashboard om de offerte te bekijken, aan te passen of akkoord te geven.\n"))
+    sending.send_email(to, "Je offerte voor easy2edit", body, force_real=True)
+    order.mailed_to = to[:160]
+    order.save(update_fields=["mailed_to"])
+    return to
 
 
 # ── the code and key shown in the overview before the order is made ─────────
@@ -437,7 +556,7 @@ def take_reserved(user):
 
 
 # ── the implementation: stage and status updates ───────────────────────────
-STAGES = (("besteld", "Besteld"), ("in_behandeling", "In behandeling"), ("installatie", "Installatie"), ("inrichting", "Inrichting"), ("opgeleverd", "Opgeleverd"))
+STAGES = (("offerte", "Offerte"), ("besteld", "Besteld"), ("in_behandeling", "In behandeling"), ("installatie", "Installatie"), ("inrichting", "Inrichting"), ("opgeleverd", "Opgeleverd"))
 STAGE_KEYS = [k for k, _ in STAGES]
 
 
@@ -477,6 +596,8 @@ def renew(order):
     """A new installation code and licence key (the old ones stop working) and a new period of validity."""
     if order.status == "used":
         raise CreatorError("Deze order is al gebruikt: de code kan niet meer worden vernieuwd.")
+    if order.status == "quote":
+        raise CreatorError("Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.")
     order.code, order.licence, order.status = _new_code(), _new_licence(), "open"
     order.expires_at = timezone.now() + timedelta(days=DAYS_VALID)
     order.save(update_fields=["code", "licence", "status", "expires_at"])
@@ -539,7 +660,7 @@ def mine(user):
     out = []
     for o in qs:
         b = brief(o)
-        out.append({k: b[k] for k in ("id", "code", "licence", "status", "site_name", "company_name", "frontend_url", "preset", "hosting", "renew_months", "license_until", "site", "created_at", "expires_at", "used_at", "stage", "updates", "stages", "reseller")})
+        out.append({k: b[k] for k in ("id", "kind", "design", "code", "licence", "status", "site_name", "company_name", "frontend_url", "preset", "hosting", "renew_months", "license_until", "site", "created_at", "expires_at", "used_at", "stage", "updates", "stages", "reseller")})
     return out
 
 
@@ -558,12 +679,12 @@ def pdf_name(code, data=None):
 def brief(o):
     d = o.data or {}
     state = "expired" if o.status == "open" and o.expires_at and o.expires_at < timezone.now() else o.status
-    return {"id": o.pk, "code": o.code, "licence": o.licence, "status": state, "site_name": d.get("site_name", ""), "company_name": d.get("company_name", ""), "frontend_url": d.get("frontend_url", ""),
+    return {"id": o.pk, "code": o.code or "", "licence": o.licence or "", "kind": "quote" if o.status == "quote" else "order", "status": state, "site_name": d.get("site_name", ""), "company_name": d.get("company_name", ""), "frontend_url": d.get("frontend_url", ""),
             "contact": f'{d.get("contact_first_name", "")} {d.get("contact_last_name", "")}'.strip(), "contact_email": d.get("contact_email", ""), "preset": d.get("preset", ""), "hosting": d.get("hosting", ""),
             "renew_months": d.get("renew_months"), "license_until": d.get("license_until", ""), "reseller": o.reseller.name if o.reseller else "", "entity_id": o.entity_id, "person_id": o.person_id,
             "site": {"id": o.site.pk, "name": o.site.name, "url": o.site.url} if o.site else None, "created_at": o.created_at.isoformat(timespec="minutes"),
             "expires_at": o.expires_at.date().isoformat() if o.expires_at else "", "used_at": o.used_at.isoformat(timespec="minutes") if o.used_at else "", "mailed_to": o.mailed_to,
-            "stage": stage_of(o), "updates": list(reversed(d.get("updates") or [])), "stages": [{"key": k, "label": v} for k, v in STAGES], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}}
+            "stage": stage_of(o), "updates": list(reversed(d.get("updates") or [])), "stages": [{"key": k, "label": v} for k, v in STAGES if k != "offerte" or o.status == "quote" or d.get("accepted_at")], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}}
 
 
 def orders_for(user):

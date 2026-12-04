@@ -245,7 +245,7 @@ def test_the_design_choice_custom_template_proposal_or_later(server, monkeypatch
     assert "design" in c.post("/api/easy2edit/creator/", form(design={"mode": "custom"}), format="json").json()["errors"]
     assert "design" in c.post("/api/easy2edit/creator/", form(design={"mode": "template", "template": "nope"}), format="json").json()["errors"]
     assert c.post("/api/easy2edit/creator/", form(design={"mode": "custom", "hours": "12,5"}), format="json").status_code == 201
-    assert InstallOrder.objects.get().data["design"] == {"mode": "custom", "hours": 12.5, "sites": [], "files": [], "text": ""}
+    assert InstallOrder.objects.get().data["design"] == {"mode": "custom", "hours": 12.5, "rate": None, "sites": [], "files": [], "text": ""}
     InstallOrder.objects.all().delete()
     assert "design" in c.post("/api/easy2edit/creator/", form(design={"mode": "custom", "hours": 4, "sites": ["geen website"]}), format="json").json()["errors"]
     assert "design" in c.post("/api/easy2edit/creator/", form(design={"mode": "custom", "hours": 4, "sites": [f"site{n}.nl" for n in range(6)]}), format="json").json()["errors"]
@@ -267,6 +267,53 @@ def test_the_design_choice_custom_template_proposal_or_later(server, monkeypatch
     assert [x["id"] for x in o.data["design"]["files"]] == [fid]
     assert c.get(f"/api/easy2edit/creator/design/{fid}/").status_code == 200
     other = User.objects.create(username="o", email="o@x.nl")
-    assert client(other).get(f"/api/easy2edit/creator/design/{fid}/").status_code == 403
+    assert client(other).get(f"/api/easy2edit/creator/design/{fid}/").status_code == 404
     creator.remove(o)
     assert not list((tmp_path / "private" / "creator_designs").glob(f"{fid}.*"))
+
+
+def test_a_quote_has_no_code_and_its_customer_changes_and_approves_it(server, monkeypatch):
+    from apps.core import creator_pdf
+
+    sent = []
+    monkeypatch.setattr(creator, "mail", lambda o, to=None: sent.append(("order", o.code)) or "piet@bakkerijjansen.nl")
+    monkeypatch.setattr(creator, "mail_quote", lambda o, to=None: sent.append(("quote", o.pk)) or "piet@bakkerijjansen.nl")
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    res = client(plus).post("/api/easy2edit/creator/", form(kind="quote", send_mail=True), format="json")
+    assert res.status_code == 201, res.content
+    o = InstallOrder.objects.get()
+    assert o.status == "quote" and o.code is None and o.licence is None and res.json()["order"]["kind"] == "quote"
+    assert sent == [("quote", o.pk)]
+    assert creator_pdf.build(o.data, "", "", "", "nl", creator.names_for(o.data, o.reseller))[:4] == b"%PDF"
+    # the customer sees it on his dashboard, changes it and approves it
+    piet = o.person
+    c = client(piet)
+    mine = c.get("/api/easy2edit/creator/mine/").json()["orders"]
+    assert mine[0]["kind"] == "quote" and mine[0]["code"] == ""
+    q = c.get(f"/api/easy2edit/creator/quote/{o.pk}/").json()
+    assert q["quote"]["data"]["site_name"] == "Bakkerij Jansen" and q["may_choose_reseller"] is False
+    assert c.put(f"/api/easy2edit/creator/quote/{o.pk}/", {**q["quote"]["data"], "site_name": "Bakkerij Jansen & Zn"}, format="json").status_code == 200
+    o.refresh_from_db()
+    assert o.data["site_name"] == "Bakkerij Jansen & Zn" and o.status == "quote"
+    stranger = User.objects.create(username="s", email="s@x.nl")
+    assert client(stranger).get(f"/api/easy2edit/creator/quote/{o.pk}/").status_code == 404
+    acc = c.post(f"/api/easy2edit/creator/quote/{o.pk}/", {"action": "accept"}, format="json")
+    assert acc.status_code == 200, acc.content
+    o.refresh_from_db()
+    assert o.status == "open" and o.code and o.licence and o.expires_at and o.data["stage"] == "besteld"
+    assert sent[-1] == ("order", o.code)
+    assert c.post(f"/api/easy2edit/creator/quote/{o.pk}/", {"action": "accept"}, format="json").status_code == 404  # no longer a quote
+
+
+def test_the_hourly_rate_is_remembered_per_reseller(server):
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    r = Reseller.objects.create(name="Studio2")
+    c = client(plus)
+    assert "design" in c.post("/api/easy2edit/creator/", form(reseller_id=r.pk, design={"mode": "custom", "hours": 10, "rate": "abc"}), format="json").json()["errors"]
+    assert c.post("/api/easy2edit/creator/", form(reseller_id=r.pk, design={"mode": "custom", "hours": 10, "rate": "85,50"}), format="json").status_code == 201
+    r.refresh_from_db()
+    assert float(r.hourly_rate) == 85.5
+    o = InstallOrder.objects.get()
+    assert o.data["design"]["rate"] == 85.5 and "855,00" in creator.design_label(o.data["design"])
+    tiles = c.get("/api/easy2edit/creator/").json()["resellers"]
+    assert next(t for t in tiles if t["id"] == r.pk)["hourly_rate"] == "85.50"

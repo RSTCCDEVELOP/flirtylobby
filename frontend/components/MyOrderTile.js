@@ -27,10 +27,10 @@ export default function MyOrderTile() {
       <span className="dot-ico"><IconRocket width={20} height={20} /></span>
       <span style={{ display: "grid", gap: ".25rem", flex: 1, minWidth: 0 }}>
         <strong>{tx("Mijn easy2edit-order")}{orders.length > 1 ? ` (${orders.length})` : ""}</strong>
-        <small className="muted">{o.site_name || o.frontend_url} · {tx("Fase")}: {label}{o.updates?.[0]?.text ? ` · ${o.updates[0].text.slice(0, 80)}` : ""}</small>
+        <small className="muted">{o.site_name || o.frontend_url} · {o.kind === "quote" ? tx("Er staat een offerte klaar: bekijk hem en geef akkoord") : <>{tx("Fase")}: {label}</>}{o.updates?.[0]?.text ? ` · ${o.updates[0].text.slice(0, 80)}` : ""}</small>
         <span className="dot-bar" aria-hidden="true"><i style={{ width: `${((at + 1) / Math.max(1, st.length)) * 100}%` }} /></span>
       </span>
-      <span className="btn sm primary">{tx("Bekijken")}</span>
+      <span className="btn sm primary">{o.kind === "quote" ? tx("Offerte bekijken") : tx("Bekijken")}</span>
     </Link>
   );
 }
