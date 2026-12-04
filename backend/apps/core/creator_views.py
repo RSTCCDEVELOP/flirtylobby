@@ -330,6 +330,12 @@ def creator_order(request, pk):
             creator.add_update(order, request.user, str(request.data.get("stage") or ""), request.data.get("text"), request.data.get("notify") in (True, "true", "1", "yes"),
                                files=request.data.get("files") if isinstance(request.data.get("files"), list) else None, topic=str(request.data.get("topic") or ""), finished=bool(request.data.get("finished")))
             return Response(creator.brief(order))
+        if action == "invoice":  # the invoice to the customer (a file uploaded for the messages); ticks the task off
+            creator.send_invoice(order, request.user, request.data.get("files") if isinstance(request.data.get("files"), list) else [], request.data.get("text"))
+            return Response(creator.brief(order))
+        if action == "complete":  # the project is finished: it goes to the list of finished orders
+            creator.complete(order, request.user)
+            return Response(creator.brief(order))
         if action == "task":  # a standard task of a stage ticked off (or on again)
             creator.set_task(order, str(request.data.get("stage") or ""), str(request.data.get("key") or ""),
                              done=bool(request.data["done"]) if "done" in request.data else None, ask=bool(request.data["ask"]) if "ask" in request.data else None)

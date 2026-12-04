@@ -550,4 +550,33 @@ def test_the_team_sees_the_orders_it_still_works_on(server):
     assert "work" not in client(o.person).get("/api/easy2edit/creator/mine/").json()  # the customer has his own tile
     o.data = {**o.data, "stage": "opgeleverd"}
     o.save()
+    w = client(plus).get("/api/easy2edit/creator/mine/").json()["work"][0]
+    assert w["to_finish"] and w["invoice_open"]  # delivered, but not finished and not invoiced: still work
+    assert client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "complete"}, format="json").json()["completed_at"]
+    assert client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "complete"}, format="json").status_code == 400
+    w = client(plus).get("/api/easy2edit/creator/mine/").json()["work"][0]
+    assert w["completed"] and w["invoice_open"] and not w["to_finish"]  # finished, the invoice is still to be sent
+    o.refresh_from_db()
+    o.data = {**o.data, "tasks": {"opgeleverd": ["factuur"]}}
+    o.save()
     assert client(plus).get("/api/easy2edit/creator/mine/").json()["work"] == []
+
+
+def test_the_invoice_goes_to_the_customer(server, monkeypatch, tmp_path, settings):
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    from apps.communication import sending
+
+    settings.SITE_DIR = tmp_path
+    mails = []
+    monkeypatch.setattr(sending, "send_email", lambda to, subject, body, **kw: mails.append((to, subject, body)))
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    r = Reseller.objects.create(name="Studio2", email="info@studio2.nl")
+    assert client(plus).post("/api/easy2edit/creator/", form(reseller_id=r.pk, send_mail=False), format="json").status_code == 201
+    o = InstallOrder.objects.get()
+    assert client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "invoice", "files": []}, format="json").status_code == 400
+    f = client(plus).post(f"/api/easy2edit/creator/{o.pk}/talk/files/", {"file": SimpleUploadedFile("factuur.pdf", b"%PDF-1.4 x", content_type="application/pdf")}, format="multipart").json()
+    res = client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "invoice", "files": [f]}, format="json")
+    assert res.status_code == 200 and res.json()["invoice_sent"]
+    o.refresh_from_db()
+    assert o.data["updates"][-1]["stage"] == "opgeleverd" and o.data["updates"][-1]["files"][0]["name"] == "factuur.pdf" and mails[-1][0] == "piet@bakkerijjansen.nl"

@@ -39,7 +39,9 @@ function Work({ work }) {
           <Link key={w.id} href={`/dashboard/superadmin/creator?open=${w.id}`} style={{ display: "flex", alignItems: "center", gap: ".7rem", padding: ".45rem .6rem", borderRadius: 10, background: "var(--card)", border: "1px solid var(--line)", color: "inherit", textDecoration: "none" }}>
             <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}><strong>{w.site_name || w.frontend_url}</strong> <small className="muted">{w.frontend_url}</small></span>
             {w.waiting && <span className="badge" style={{ background: "color-mix(in srgb, var(--blue) 18%, var(--card))" }}>{tx("Nieuw bericht")}</span>}
-            <span className="badge">{w.kind === "quote" ? tx("Offerte") : `${w.stage_n}/${w.stages} ${tx(w.stage_label)}`}</span>
+            {w.invoice_open && <span className="badge">{tx("Factuur nog niet verstuurd")}</span>}
+            {w.to_finish && <span className="badge">{tx("Klaar om af te ronden")}</span>}
+            <span className="badge">{w.kind === "quote" ? tx("Offerte") : w.completed ? tx("Project afgerond") : `${w.stage_n}/${w.stages} ${tx(w.stage_label)}`}</span>
           </Link>
         ))}
       </div>

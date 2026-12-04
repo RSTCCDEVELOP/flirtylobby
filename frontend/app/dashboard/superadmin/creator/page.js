@@ -280,6 +280,8 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
       </div>
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
       <OrderView key={view.id} o={view} staff busy={acting}
+        onInvoice={async ({ files, text }) => { try { await api(`/easy2edit/creator/${view.id}/`, { method: "POST", body: { action: "invoice", files, text } }); await openOrder(view.id); setMsg({ ok: true, text: tx("De factuur is verstuurd naar {0}.", view.contact_email) }); return true; } catch (e) { setMsg({ ok: false, text: errorText(e) }); return false; } }}
+        onComplete={async () => { try { await api(`/easy2edit/creator/${view.id}/`, { method: "POST", body: { action: "complete" } }); await openOrder(view.id); setMsg({ ok: true, text: tx("Het project is afgerond.") }); return true; } catch (e) { setMsg({ ok: false, text: errorText(e) }); return false; } }}
         onTask={async (stage, key, change) => { try { await api(`/easy2edit/creator/${view.id}/`, { method: "POST", body: { action: "task", stage, key, ...change } }); await openOrder(view.id); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } }}
         onPoll={() => { const id = view.id; api(`/easy2edit/creator/${id}/?lang=${getLanguage()}`).then((r) => setView((v) => (v && v.id === id ? r : v))).catch(() => {}); }}
         onUpdate={async (up) => { const done = await orderAct(view, "update", up); if (done) await openOrder(view.id); return done; }}
@@ -305,7 +307,7 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
       {!customer && <div>
         <h1 style={{ marginBottom: ".2rem" }}>{tx("easy2edit creator")} <InfoTip text="Maak een nieuwe easy2edit-website zoals bij de onboarding, maar zonder betaling. Je krijgt een installatiecode (000-000) en een licentiesleutel: daarmee installeert de klant de website. De klant, de gebruiker en de koppeling met de reseller worden meteen gemaakt." /></h1>
       </div>}
-      {!customer && <Tabs className="tabs-one-row" value={tab} onChange={setTab} tabs={[["new", tx("Nieuwe order")], ["quotes", `${tx("Offertes")} (${conf.orders.filter(QUOTE).length})`], ["open", `${tx("Openstaand")} (${conf.orders.filter(OPEN).length})`], ["orders", `${tx("Orders")} (${conf.orders.filter((o) => !QUOTE(o)).length})`]]} />}
+      {!customer && <Tabs className="tabs-one-row" value={tab} onChange={setTab} tabs={[["new", tx("Nieuwe order")], ["quotes", `${tx("Offertes")} (${conf.orders.filter(QUOTE).length})`], ["open", `${tx("Openstaand")} (${conf.orders.filter(OPEN).length})`], ["orders", `${tx("Orders")} (${conf.orders.filter((o) => !QUOTE(o) && !o.completed_at).length})`], ["done", `${tx("Afgeronde projecten")} (${conf.orders.filter((o) => o.completed_at).length})`]]} />}
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
 
       {tab === "new" && done && (
@@ -487,12 +489,12 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
         </section>
       )}
 
-      {(tab === "open" || tab === "orders" || tab === "quotes") && (() => {
-        const list = tab === "quotes" ? conf.orders.filter(QUOTE) : tab === "open" ? conf.orders.filter(OPEN) : conf.orders.filter((o) => !QUOTE(o));
+      {(tab === "open" || tab === "orders" || tab === "quotes" || tab === "done") && (() => {
+        const list = tab === "quotes" ? conf.orders.filter(QUOTE) : tab === "open" ? conf.orders.filter(OPEN) : tab === "done" ? conf.orders.filter((o) => o.completed_at) : conf.orders.filter((o) => !QUOTE(o) && !o.completed_at);
         return (
         <section className="card" style={{ display: "grid", gap: ".6rem" }}>
           {tab === "open" && <p className="muted" style={{ margin: 0 }}>{tx("Orders waarvan de code nog niet is gebruikt. Mail de code opnieuw, maak een nieuwe code en sleutel, of verwijder de order.")}</p>}
-          {!list.length && <p className="muted">{tab === "quotes" ? tx("Geen offertes.") : tab === "open" ? tx("Geen openstaande orders.") : tx("Nog geen orders.")}</p>}
+          {!list.length && <p className="muted">{tab === "quotes" ? tx("Geen offertes.") : tab === "open" ? tx("Geen openstaande orders.") : tab === "done" ? tx("Nog geen afgeronde projecten.") : tx("Nog geen orders.")}</p>}
           {list.map((o) => <OrderCard key={`${o.id}-${o.code}-${o.updates?.length || 0}`} o={o} act={orderAct} busy={acting} onEdit={() => setEditQuote(o.id)} onOpen={() => openOrder(o.id)} />)}
         </section>
         );

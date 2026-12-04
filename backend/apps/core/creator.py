@@ -843,7 +843,7 @@ STAGE_TASKS = {
     "opgeleverd": [
         {"key": "uitleg", "label": "Uitleg gegeven", "question": "Wil je een korte uitleg over het beheren van je website? Laat weten welk moment je uitkomt."},
         {"key": "akkoord", "label": "Akkoord op de oplevering", "question": "Is de website naar wens? Dan ronden we de oplevering af."},
-        {"key": "factuur", "label": "Factuur verstuurd", "question": ""},
+        {"key": "factuur", "label": "Factuur verstuurd", "question": "", "action": "invoice"},  # ticking it off sends the invoice to the customer
     ],
 }
 
@@ -887,6 +887,39 @@ def answer_task(order, user, stage, key, text=""):
     ans.setdefault(stage, {})[key] = {"ok": True, "at": timezone.now().isoformat(timespec="minutes")}
     d["task_answers"] = ans
     _keys(d, "tasks", stage, key, True)
+    order.data = d
+    order.save(update_fields=["data"])
+    return order
+
+
+def invoice_sent(order):
+    return "factuur" in (((order.data or {}).get("tasks") or {}).get("opgeleverd") or [])
+
+
+def send_invoice(order, user, files, text=""):
+    """The team sends the invoice (a PDF or picture uploaded for the messages) to the customer: a message in the stage Opgeleverd, mailed, and the task is ticked off."""
+    if not _msg_files(order, files):
+        raise CreatorError("Voeg de factuur toe (een PDF).")
+    add_update(order, user, "", str(text or "").strip() or "Hierbij de factuur van je nieuwe easy2edit-website.", notify=True, files=files, topic="opgeleverd")
+    order.refresh_from_db()
+    return set_task(order, "opgeleverd", "factuur", done=True)
+
+
+def complete(order, user):
+    """The project is finished (after the stage Opgeleverd): it goes to the list of finished orders; the customer gets a message (and an e-mail)."""
+    if stage_of(order) != "opgeleverd":
+        raise CreatorError("Zet de order eerst in de fase Opgeleverd.")
+    if (order.data or {}).get("completed_at"):
+        raise CreatorError("Dit project is al afgerond.")
+    add_update(order, user, "", "Het project is afgerond. Bedankt voor de samenwerking!", topic="opgeleverd")
+    order.refresh_from_db()
+    try:
+        mail_update(order, order.data["updates"][-1]["id"])  # the customer hears it too; a failing e-mail does not stop the finishing
+    except Exception:  # noqa: BLE001
+        pass
+    order.refresh_from_db()
+    d = dict(order.data or {})
+    d["completed_at"] = timezone.now().isoformat(timespec="minutes")
     order.data = d
     order.save(update_fields=["data"])
     return order
@@ -1095,7 +1128,7 @@ def mine(user, lang="nl"):
     out = []
     for o in qs:
         b = {**brief(o), **labels_for(o)}
-        out.append({"how": how_lines(o.data or {}, names_for(o.data or {}, o.reseller), lang if lang in HOW else "en"), **{k: b[k] for k in ("id", "kind", "design", "code", "licence", "status", "site_name", "company_name", "frontend_url", "preset", "hosting", "preset_label", "hosting_label", "contact", "contact_email", "tasks", "task_ask", "task_answers", "stage_tasks", "renew_months", "license_until", "site", "created_at", "expires_at", "used_at", "stage", "updates", "stages", "reseller")}})
+        out.append({"how": how_lines(o.data or {}, names_for(o.data or {}, o.reseller), lang if lang in HOW else "en"), **{k: b[k] for k in ("id", "kind", "design", "code", "licence", "status", "site_name", "company_name", "frontend_url", "preset", "hosting", "preset_label", "hosting_label", "contact", "contact_email", "tasks", "task_ask", "task_answers", "stage_tasks", "completed_at", "invoice_sent", "renew_months", "license_until", "site", "created_at", "expires_at", "used_at", "stage", "updates", "stages", "reseller")}})
     return out
 
 
@@ -1119,7 +1152,7 @@ def brief(o):
             "renew_months": d.get("renew_months"), "license_until": d.get("license_until", ""), "reseller": o.reseller.name if o.reseller else "", "entity_id": o.entity_id, "person_id": o.person_id,
             "site": {"id": o.site.pk, "name": o.site.name, "url": o.site.url} if o.site else None, "created_at": o.created_at.isoformat(timespec="minutes"),
             "expires_at": o.expires_at.date().isoformat() if o.expires_at else "", "used_at": o.used_at.isoformat(timespec="minutes") if o.used_at else "", "mailed_to": o.mailed_to,
-            "stage": stage_of(o), "updates": list(reversed([{**u, "id": u.get("id") or f"i{n}", "from": u.get("from") or ("customer" if u.get("text") == "De offerte is akkoord gegeven." else "team")} for n, u in enumerate(d.get("updates") or [])])), "stages": [{"key": k, "label": v} for k, v in STAGES if k != "offerte" or o.status == "quote" or d.get("accepted_at")], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}, "tasks": d.get("tasks") or {}, "task_ask": d.get("task_ask") or {}, "task_answers": d.get("task_answers") or {}, "stage_tasks": STAGE_TASKS}
+            "stage": stage_of(o), "updates": list(reversed([{**u, "id": u.get("id") or f"i{n}", "from": u.get("from") or ("customer" if u.get("text") == "De offerte is akkoord gegeven." else "team")} for n, u in enumerate(d.get("updates") or [])])), "stages": [{"key": k, "label": v} for k, v in STAGES if k != "offerte" or o.status == "quote" or d.get("accepted_at")], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}, "tasks": d.get("tasks") or {}, "task_ask": d.get("task_ask") or {}, "task_answers": d.get("task_answers") or {}, "stage_tasks": STAGE_TASKS, "completed_at": d.get("completed_at", ""), "invoice_sent": invoice_sent(o)}
 
 
 def orders_for(user):
@@ -1135,13 +1168,14 @@ def work_for(user):
     out = []
     for o in orders_for(user):
         st = stage_of(o)
-        if o.status == "cancelled" or st == "opgeleverd":
+        done, paid = bool((o.data or {}).get("completed_at")), invoice_sent(o)
+        if o.status == "cancelled" or (done and paid):  # finished and invoiced: no work left
             continue
         ups = (o.data or {}).get("updates") or []
         last = ups[-1] if ups else {}
         out.append({"id": o.pk, "kind": "quote" if o.status == "quote" else "order", "site_name": (o.data or {}).get("site_name", ""), "frontend_url": (o.data or {}).get("frontend_url", ""),
                     "stage": st, "stage_label": dict(STAGES).get(st, st), "stage_n": STAGE_KEYS.index(st) + 1, "stages": len(STAGE_KEYS),
-                    "last_at": last.get("at") or o.created_at.isoformat(timespec="minutes"), "waiting": last.get("from") == "customer"})
+                    "last_at": last.get("at") or o.created_at.isoformat(timespec="minutes"), "waiting": last.get("from") == "customer", "to_finish": st == "opgeleverd" and not done, "invoice_open": st == "opgeleverd" and not paid, "completed": done})
     return sorted(out, key=lambda x: x["last_at"], reverse=True)
 
 

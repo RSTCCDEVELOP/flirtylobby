@@ -81,7 +81,8 @@ function OrderFacts({ o }) {
   );
 }
 
-export default function OrderView({ o, staff = false, busy = false, onUpdate, onMessage, onMailUpdate, onPoll, onTask, onAnswer, actions = null }) {
+export default function OrderView({ o, staff = false, busy = false, onUpdate, onMessage, onMailUpdate, onPoll, onTask, onAnswer, onInvoice, onComplete, actions = null }) {
+  const [invoicing, setInvoicing] = useState(false);  // the pop-up that sends the invoice
   // While the order is open: every 30 seconds look for new messages in the background (only when this tab of the browser is visible).
   const poll = useRef(onPoll);
   poll.current = onPoll;
@@ -111,7 +112,11 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
     <section className="card" style={{ display: "grid", gap: "1rem" }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap", alignItems: "center" }}>
         <div><h2 style={{ margin: 0 }}>{o.site_name}</h2><small className="muted">{[o.company_name, o.frontend_url].filter(Boolean).join(" · ")}</small></div>
-        <span className={`badge${o.status === "used" ? " ok" : ""}`}>{tx(STATUS[o.status] || o.status)}</span>
+        <span style={{ display: "flex", gap: ".4rem", flexWrap: "wrap" }}>
+          {o.completed_at && <span className="badge ok">{tx("Project afgerond")} · {nlDate(o.completed_at)}</span>}
+          {o.stage === "opgeleverd" && !o.invoice_sent && <span className="badge">{tx("Factuur nog niet verstuurd")}</span>}
+          <span className={`badge${o.status === "used" ? " ok" : ""}`}>{tx(STATUS[o.status] || o.status)}</span>
+        </span>
       </div>
       <Tabs tabs={[["info", "Info"], ["updates", "Updates", null, ups.length || null]]} value={tab} onChange={setTab} />
       {tab === "info" && <>
@@ -140,10 +145,12 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
           return <li key={x.key} className={x.key === topic ? "on" : i < at ? "done" : ""}><button type="button" title={tx("De berichten van deze fase")} onClick={() => setTopic(x.key)}>
             <span className="wz-n">{i < at && x.key !== topic ? "✓" : i + 1}</span><span>{tx(x.label)}{n ? ` (${n})` : ""}</span></button></li>;
         })}</ol>
-        <StageTasks o={o} staff={staff} topic={topic} busy={busy} onTask={onTask} onAnswer={onAnswer} />
+        <LiveSite o={o} topic={topic} />
+        <StageTasks o={o} staff={staff} topic={topic} busy={busy} onTask={onTask} onAnswer={onAnswer} onInvoice={onInvoice ? () => setInvoicing(true) : null} />
         <Chat o={o} staff={staff} topic={topic} busy={busy} onMailUpdate={onMailUpdate} />
         {(staff ? onUpdate : onMessage) && <Composer o={o} staff={staff} busy={busy} topic={topic} onUpdate={onUpdate} onMessage={onMessage} onMoved={setTopic} />}
-        {staff && onUpdate && <FinishStage o={o} topic={topic} busy={busy} onUpdate={onUpdate} onMoved={setTopic} />}
+        {staff && onUpdate && <FinishStage o={o} topic={topic} busy={busy} onUpdate={onUpdate} onMoved={setTopic} onComplete={onComplete} onInvoice={onInvoice ? () => setInvoicing(true) : null} />}
+        {invoicing && <InvoiceDialog o={o} busy={busy} onSend={onInvoice} onClose={() => setInvoicing(false)} />}
       </>}
     </section>
   );
@@ -151,7 +158,7 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
 
 // The standard tasks of a stage as blocks. The team ticks them off with a click, and switches "Klant vult in" on for a task the customer must fill in:
 // the customer then sees its question and answers it in the block (it is ticked off and sent to the reseller as a message). Otherwise the customer only looks.
-function StageTasks({ o, staff, topic, busy, onTask, onAnswer }) {
+function StageTasks({ o, staff, topic, busy, onTask, onAnswer, onInvoice }) {
   const list = (o.stage_tasks || {})[topic] || [];
   if (!list.length) return null;
   const done = (o.tasks || {})[topic] || [];
@@ -162,48 +169,100 @@ function StageTasks({ o, staff, topic, busy, onTask, onAnswer }) {
     <div style={{ display: "grid", gap: ".5rem" }}>
       <strong style={{ fontSize: ".95rem" }}>{tx("Taken in deze fase")} <small className="muted" style={{ fontWeight: 500 }}>{ready}/{list.length}</small></strong>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))", gap: ".6rem" }}>
-        {list.map((t) => <TaskTile key={t.key} t={t} topic={topic} staff={staff} busy={busy} on={done.includes(t.key)} asked={ask.includes(t.key)} answer={answers[t.key]} onTask={onTask} onAnswer={onAnswer} />)}
+        {list.map((t) => <TaskTile key={t.key} t={t} topic={topic} staff={staff} busy={busy} on={done.includes(t.key)} asked={ask.includes(t.key)} answer={answers[t.key]} onTask={onTask} onAnswer={onAnswer} onInvoice={onInvoice ? () => onInvoice() : null} />)}
       </div>
     </div>
   );
 }
 
-function TaskTile({ t, topic, staff, busy, on, asked, answer, onTask, onAnswer }) {
-  const mayApprove = !staff && asked && !on && onAnswer;
+function TaskTile({ t, topic, staff, busy, on, asked, answer, onTask, onAnswer, onInvoice }) {
+  const mayApprove = !staff && asked && !on && !!onAnswer;  // the customer: a click on the block (or its circle) approves it
+  const invoice = staff && t.action === "invoice" && !on && !!onInvoice;  // ticking off "Factuur verstuurd": first send the invoice
+  const click = busy ? null : staff && onTask ? () => (invoice ? onInvoice() : onTask(topic, t.key, { done: !on })) : mayApprove ? () => onAnswer(topic, t.key) : null;
   return (
-    <div style={{ display: "grid", gap: ".5rem", alignContent: "start", padding: ".7rem .8rem", borderRadius: 12,
-      border: `1px solid ${on ? "color-mix(in srgb, #22c55e 45%, var(--line))" : asked ? "color-mix(in srgb, var(--blue) 45%, var(--line))" : "var(--line)"}`,
-      background: on ? "color-mix(in srgb, #22c55e 12%, var(--card))" : "color-mix(in srgb, var(--blue) 5%, var(--card))" }}>
-      <button type="button" disabled={!staff || !onTask || busy} onClick={() => onTask(topic, t.key, { done: !on })} title={staff ? (on ? tx("Weer open zetten") : tx("Afvinken")) : undefined}
-        style={{ display: "flex", alignItems: "center", gap: ".55rem", background: "none", border: 0, padding: 0, font: "inherit", color: "var(--text)", textAlign: "left", cursor: staff ? "pointer" : "default" }}>
+    <div role={click ? "button" : undefined} tabIndex={click ? 0 : undefined} onClick={click || undefined} onKeyDown={click ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); click(); } } : undefined}
+      title={click ? (staff ? (on ? tx("Weer open zetten") : invoice ? tx("Factuur versturen") : tx("Afvinken")) : tx("Akkoord geven")) : undefined}
+      style={{ display: "grid", gap: ".5rem", alignContent: "start", padding: ".7rem .8rem", borderRadius: 12, cursor: click ? "pointer" : "default",
+        border: `1px solid ${on ? "color-mix(in srgb, #22c55e 45%, var(--line))" : asked ? "color-mix(in srgb, var(--blue) 45%, var(--line))" : "var(--line)"}`,
+        background: on ? "color-mix(in srgb, #22c55e 12%, var(--card))" : "color-mix(in srgb, var(--blue) 5%, var(--card))" }}>
+      <span style={{ display: "flex", alignItems: "center", gap: ".55rem" }}>
         <span style={{ flex: "none", width: 22, height: 22, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center",
-          border: `2px solid ${on ? "#16a34a" : "var(--line)"}`, background: on ? "#16a34a" : "var(--card)", color: "#fff" }}>{on && <IconCheck width={14} height={14} />}</span>
+          border: `2px solid ${on ? "#16a34a" : mayApprove ? "var(--blue)" : "var(--line)"}`, background: on ? "#16a34a" : "var(--card)", color: "#fff" }}>{on && <IconCheck width={14} height={14} />}</span>
         <span style={{ fontWeight: 600, textDecoration: on ? "line-through" : "none", opacity: on ? 0.75 : 1 }}>{tx(t.label)}</span>
-      </button>
+      </span>
       {staff && t.question && (
-        <label className="check" style={{ display: "inline-flex", alignItems: "center", gap: ".45rem", margin: 0, fontWeight: 500, fontSize: ".85rem" }}>
+        <label className="check" onClick={(e) => e.stopPropagation()} style={{ display: "inline-flex", alignItems: "center", gap: ".45rem", margin: 0, fontWeight: 500, fontSize: ".85rem", justifySelf: "start" }}>
           <span className="switch"><input type="checkbox" checked={asked} disabled={busy} onChange={(e) => onTask?.(topic, t.key, { ask: e.target.checked })} /><span /></span>
           <span>{tx("Klant vult in")}</span>
         </label>
       )}
       {staff && asked && !on && <small className="muted">{tx("Wacht op het akkoord van de klant")}</small>}
+      {invoice && <small className="muted">{tx("Nog niet verstuurd: klik om de factuur te versturen")}</small>}
       {mayApprove && <>
         <small>{tx(t.question)}</small>
-        <button type="button" className="btn primary" disabled={busy} onClick={() => onAnswer(topic, t.key)} style={{ justifySelf: "start", padding: ".3rem .7rem", fontSize: ".85rem" }}>
-          <IconCheck width={13} height={13} /> {tx("Akkoord geven")}</button>
-        <small className="muted">{tx("Opmerkingen of vragen? Schrijf ze in de chat hieronder.")}</small>
+        <small className="muted">{tx("Klik op het blok om akkoord te geven. Opmerkingen of vragen? Schrijf ze in de chat hieronder.")}</small>
       </>}
       {(answer?.ok || answer?.text) && <small className="muted">{tx("Akkoord van de klant")}{answer.at ? ` · ${nlDate(answer.at)}` : ""}</small>}
     </div>
   );
 }
 
+// The invoice to the customer: a PDF (dropped or chosen) with a short message; it is a message in the stage Opgeleverd and is mailed. "Nog niet" leaves the task open.
+function InvoiceDialog({ o, busy, onSend, onClose }) {
+  const [files, setFiles] = useState([]);
+  const [text, setText] = useState(tx("Hierbij de factuur van je nieuwe easy2edit-website."));
+  const [up, setUp] = useState(null);
+  const [err, setErr] = useState("");
+  const [over, setOver] = useState(false);
+  const pick = useRef(null);
+  const add = async (list) => {
+    setErr("");
+    for (const file of Array.from(list || []).slice(0, 5)) {
+      setUp({ name: file.name, pct: 0 });
+      try { const form = new FormData(); form.append("file", file); const r = await apiUpload(`/easy2edit/creator/${o.id}/talk/files/`, form, (pct) => setUp({ name: file.name, pct })); setFiles((x) => [...x, r]); }
+      catch (e) { setErr(errorText(e)); }
+    }
+    setUp(null);
+  };
+  if (typeof document === "undefined") return null;
+  return createPortal(
+    <div className="overlay" onClick={onClose} style={{ zIndex: 3000 }}>
+      <div className="card modal" role="dialog" aria-label={tx("Factuur versturen")} onClick={(e) => e.stopPropagation()} style={{ width: "min(560px, 94vw)", display: "grid", gap: ".8rem" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: ".6rem" }}>
+          <strong style={{ flex: 1 }}>{tx("Factuur naar de klant versturen?")}</strong>
+          <button type="button" className="icon-btn" onClick={onClose} aria-label={tx("Sluiten")}><IconX /></button>
+        </div>
+        <input ref={pick} type="file" multiple accept="application/pdf,image/jpeg,image/png" hidden onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
+        <button type="button" onClick={() => pick.current?.click()} disabled={!!up}
+          onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
+          style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: ".6rem", padding: "1rem", borderRadius: 12, cursor: "pointer", font: "inherit", color: "var(--text)",
+            border: `2px dashed ${over ? "var(--blue)" : "var(--line)"}`, background: over ? "color-mix(in srgb, var(--blue) 12%, var(--card))" : "var(--card)" }}>
+          <IconPaperclip width={18} height={18} /><span><strong>{tx("Sleep de factuur hierheen")}</strong> <span className="muted">{tx("of klik om te kiezen")}</span></span>
+        </button>
+        {(!!files.length || up) && <div style={{ display: "flex", gap: ".4rem", flexWrap: "wrap" }}>
+          {files.map((f) => <span key={f.id} className="badge" style={{ display: "inline-flex", alignItems: "center", gap: ".3rem" }}>{f.name}
+            <button type="button" aria-label={tx("Verwijderen")} onClick={() => setFiles((x) => x.filter((y) => y.id !== f.id))} style={{ background: "none", border: 0, padding: 0, cursor: "pointer", color: "inherit", display: "inline-flex" }}><IconX width={12} height={12} /></button></span>)}
+          {up && <span className="badge">{up.name} · {up.pct}%</span>}
+        </div>}
+        <label>{tx("Bericht bij de factuur")}<textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} /></label>
+        {err && <small className="err">{err}</small>}
+        <div style={{ display: "flex", justifyContent: "flex-end", gap: ".5rem", flexWrap: "wrap" }}>
+          <button type="button" className="btn" onClick={onClose}>{tx("Nog niet")}</button>
+          <button type="button" className="btn primary" disabled={busy || !!up || !files.length} onClick={async () => { if (await onSend({ files, text })) onClose(); }}><IconSend width={15} height={15} /> {tx("Versturen naar de klant")}</button>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
 // Finish the stage that is open: the order goes to the next stage, with a message to the customer (and an e-mail).
-function FinishStage({ o, topic, busy, onUpdate, onMoved }) {
+function FinishStage({ o, topic, busy, onUpdate, onMoved, onComplete, onInvoice }) {
   const st = o.stages || [];
   const at = st.findIndex((x) => x.key === o.stage);
   const next = st[at + 1];
-  if (topic !== o.stage || !next) return null;
+  if (topic !== o.stage) return null;
+  if (!next) return <CompleteProject o={o} busy={busy} onComplete={onComplete} onInvoice={onInvoice} />;
   const list = (o.stage_tasks || {})[o.stage] || [];
   const open = list.filter((t) => !((o.tasks || {})[o.stage] || []).includes(t.key));
   const finish = async () => {
@@ -215,6 +274,40 @@ function FinishStage({ o, topic, busy, onUpdate, onMoved }) {
     <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: ".8rem", flexWrap: "wrap" }}>
       {!!open.length && <small className="muted">{tx("{0} taken nog open", open.length)}</small>}
       <button type="button" className="btn primary" disabled={busy} onClick={finish}><IconCheck width={15} height={15} /> {tx("Stap afronden: naar {0}", tx(next.label))}</button>
+    </div>
+  );
+}
+
+// From the stage Installatie on: the live website, to look at it, log in and work on it; remarks about it go in the chat below.
+function LiveSite({ o, topic }) {
+  const st = (o.stages || []).map((x) => x.key);
+  const raw = String(o.frontend_url || "").trim();
+  if (!raw || st.indexOf(topic) < st.indexOf("installatie") || st.indexOf("installatie") < 0) return null;
+  const url = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  return (
+    <div className="pgs-card" style={{ display: "flex", alignItems: "center", gap: ".6rem 1rem", flexWrap: "wrap", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
+      <span style={{ flex: "1 1 220px", minWidth: 0 }}>
+        <strong>{tx("De live website")}</strong> <small className="muted" style={{ overflowWrap: "anywhere" }}>{url.replace(/^https?:\/\//i, "")}</small>
+        <br /><small className="muted">{tx("Bekijk de website en werk er verder aan. Opmerkingen? Schrijf ze in de chat hieronder.")}</small>
+      </span>
+      <a className="btn primary" href={url} target="_blank" rel="noopener noreferrer">{tx("Website openen")}</a>
+      <a className="btn" href={`${url.replace(/\/+$/, "")}/login`} target="_blank" rel="noopener noreferrer">{tx("Inloggen om te bewerken")}</a>
+    </div>
+  );
+}
+
+// The last stage (Opgeleverd): finish the project, so it goes to the list of finished orders. The invoice that is not sent yet stays visible.
+function CompleteProject({ o, busy, onComplete, onInvoice }) {
+  if (!onComplete) return null;
+  const finish = async () => {
+    const warn = o.invoice_sent ? "" : tx("De factuur is nog niet verstuurd; dat blijft zichtbaar tot hij is verstuurd.") + " ";
+    if (await confirmDialog(warn + tx("Het project afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over."), { okLabel: tx("Project afronden") })) await onComplete();
+  };
+  return (
+    <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: ".8rem", flexWrap: "wrap" }}>
+      {!o.invoice_sent && onInvoice && <button type="button" className="btn" disabled={busy} onClick={onInvoice}><IconSend width={15} height={15} /> {tx("Factuur versturen")}</button>}
+      {o.completed_at ? <span className="badge ok">{tx("Project afgerond")} · {nlDate(o.completed_at)}</span>
+        : <button type="button" className="btn primary" disabled={busy} onClick={finish}><IconCheck width={15} height={15} /> {tx("Project afronden")}</button>}
     </div>
   );
 }
