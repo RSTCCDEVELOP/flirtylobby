@@ -147,8 +147,8 @@ export default function SystemPage() {
             <label>{tx("Contact e-mail")} *<input type="email" value={form.contact_email} onChange={set("contact_email")} /></label>
             <label>{tx("Support e-mail")}<input type="email" value={form.support_email} onChange={set("support_email")} /></label>
             <label>{tx("Beheer e-mail (meldingen van het systeem)")}<input type="email" value={form.admin_email} onChange={set("admin_email")} /></label>
-            <label>{tx("Telefoon")}<PhoneInput value={form.phone || ""} onChange={(v) => setForm((f) => ({ ...f, phone: v }))} /></label>
-            <label>{tx("Mobiel nummer")} *<PhoneInput value={form.mobile || ""} onChange={(v) => setForm((f) => ({ ...f, mobile: v }))} /></label>
+            <label>{tx("Telefoon")}<PhoneInput country={form.country} value={form.phone || ""} onChange={(v) => setForm((f) => ({ ...f, phone: v }))} /></label>
+            <label>{tx("Mobiel nummer")} *<PhoneInput country={form.country} value={form.mobile || ""} onChange={(v) => setForm((f) => ({ ...f, mobile: v }))} /></label>
             <div className="addr-grid" style={{ gridColumn: "1 / -1" }}>
               <label className="a-street">{tx("Straat")}<input value={form.street || ""} onChange={set("street")} autoComplete="address-line1" /></label>
               <label className="a-nr">{tx("Huisnummer")}<input value={form.house_number || ""} onChange={set("house_number")} maxLength={12} /></label>

@@ -23,3 +23,19 @@ export const dialOf = (iso) => (DIAL.find((d) => d[0] === iso) || DIAL[0])[1];
 export const regionName = (iso, lang) => { try { return new Intl.DisplayNames([lang || "en"], { type: "region" }).of(iso) || iso; } catch { return iso; } };
 // the flag of a country: the two letters as regional indicator symbols
 export const flag = (iso) => String.fromCodePoint(...[...iso].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
+
+// the country of an address field -> its two letters for the phone code ("Nederland", "Netherlands", "Deutschland", "NL", "Holland" ...); "" when unknown or without a phone code
+const COUNTRY_LANGS = ["nl", "en", "de", "fr", "es", "it", "pt", "pl", "tr", "ru", "uk", "ar", "hi", "id", "ja", "zh"];
+const ALIAS = { holland: "NL", "the netherlands": "NL", "nederland (nl)": "NL", uk: "GB", "great britain": "GB", england: "GB", "groot-brittannië": "GB", engeland: "GB", usa: "US", "verenigde staten van amerika": "US", amerika: "US", america: "US", belgië: "BE", belgie: "BE", duitsland: "DE" };
+let byName = null;
+export function countryIso(country) {
+  const s = String(country || "").trim().toLowerCase().normalize("NFC");
+  if (!s) return "";
+  if (/^[a-z]{2}$/.test(s)) { const c = s.toUpperCase(); return DIAL.some((d) => d[0] === c) ? c : ""; }
+  if (ALIAS[s]) return ALIAS[s];
+  if (!byName) {
+    byName = {};
+    DIAL.forEach(([c]) => COUNTRY_LANGS.forEach((l) => { const n = regionName(c, l); if (n && n !== c) byName[n.toLowerCase().normalize("NFC")] = c; }));
+  }
+  return byName[s] || "";
+}

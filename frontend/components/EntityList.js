@@ -204,7 +204,7 @@ export function EntityForm({ init, kinds, variables, canEdit, onClose, onSaved }
   const field = (k, label, extra = {}) => (
     <div className="e2e-field" style={extra.wide ? { gridColumn: "1 / -1" } : undefined}>
       <label className="e2e-label" htmlFor={`el-${k}`}><span>{tx(label)}{extra.required && <span style={{ color: "var(--e2e-danger)" }}> *</span>}</span></label>
-      {k === "phone" ? <PhoneInput id={`el-${k}`} value={f[k] || ""} onChange={(v) => set(k, v)} />
+      {k === "phone" ? <PhoneInput id={`el-${k}`} country={f.country} value={f[k] || ""} onChange={(v) => set(k, v)} />
         : <input id={`el-${k}`} type={extra.type || "text"} className={`e2e-input${errs[k] ? " e2e-input--error" : ""}`} value={f[k] || ""} maxLength={extra.max || 160} disabled={!canEdit} onChange={(e) => set(k, e.target.value)} placeholder={extra.placeholder || ""} />}
       {errs[k] && <span className="e2e-error">{errs[k]}</span>}
     </div>
@@ -276,7 +276,7 @@ export function EntityForm({ init, kinds, variables, canEdit, onClose, onSaved }
                   const inp = (k, label, span, max = 120) => (
                     <div className="e2e-field" style={{ gridColumn: `span ${span}` }}>
                       <label className="e2e-label" htmlFor={`el-loc${i}-${k}`}><span>{tx(label)}</span></label>
-                      {k === "phone" ? <PhoneInput id={`el-loc${i}-${k}`} value={l[k] || ""} onChange={(v) => setLoc(k, v)} />
+                      {k === "phone" ? <PhoneInput id={`el-loc${i}-${k}`} country={l.country || f.country} value={l[k] || ""} onChange={(v) => setLoc(k, v)} />
                         : <input id={`el-loc${i}-${k}`} className="e2e-input" value={l[k] || ""} maxLength={max} disabled={!canEdit} onChange={(e) => setLoc(k, e.target.value)} />}
                     </div>
                   );

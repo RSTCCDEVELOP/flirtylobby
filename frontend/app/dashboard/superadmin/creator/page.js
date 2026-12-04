@@ -281,8 +281,8 @@ export default function Creator() {
             {web.msg && <div className={`alert${web.msg.ok ? " ok" : ""}`} style={{ marginBottom: ".8rem" }}>{web.msg.text}</div>}
             <div className="form-grid">
               {field("contact_first_name", "Voornaam")}{field("contact_last_name", "Achternaam")}{field("contact_email", "E-mailadres", { type: "email" })}
-              <label className={errs.mobile ? "invalid" : ""}>{tx("Mobiel nummer")}<PhoneInput value={f.mobile || ""} onChange={set("mobile")} />{errs.mobile && <small className="err">{tx(errs.mobile)}</small>}</label>
-              <label>{tx("Telefoonnummer")}<PhoneInput value={f.phone || ""} onChange={set("phone")} /></label>
+              <label className={errs.mobile ? "invalid" : ""}>{tx("Mobiel nummer")}<PhoneInput country={f.country} value={f.mobile || ""} onChange={set("mobile")} />{errs.mobile && <small className="err">{tx(errs.mobile)}</small>}</label>
+              <label>{tx("Telefoonnummer")}<PhoneInput country={f.country} value={f.phone || ""} onChange={set("phone")} /></label>
             </div>
           </>}
           {STEPS[step][0] === "preset" && foundBox}

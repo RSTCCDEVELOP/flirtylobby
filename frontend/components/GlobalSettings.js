@@ -38,7 +38,7 @@ const rsField = (k, label, form, setForm, wide) => (
   <div key={k} className="e2e-field" style={wide ? { gridColumn: "1 / -1" } : undefined}>
     <label className="e2e-label" htmlFor={`gs-${k}`}>{tx(label)}</label>
     {k === "reseller_phone" || k === "reseller_mobile"
-      ? <PhoneInput id={`gs-${k}`} value={form[k] || ""} onChange={(v) => setForm((f) => ({ ...f, [k]: v }))} />
+      ? <PhoneInput id={`gs-${k}`} country={form.reseller_country} value={form[k] || ""} onChange={(v) => setForm((f) => ({ ...f, [k]: v }))} />
       : <input id={`gs-${k}`} className="e2e-input" type={k === "reseller_email" ? "email" : "text"} spellCheck={false} value={form[k] || ""} onChange={(e) => setForm((f) => ({ ...f, [k]: e.target.value }))} />}
   </div>
 );

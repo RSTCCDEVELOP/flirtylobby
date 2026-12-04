@@ -97,8 +97,8 @@ export default function Wizard() {
             <label>{tx("Plaats")}<input value={cu.city} onChange={setC("city")} autoComplete="address-level2" /></label>
             <label>{tx("Land")}<input value={cu.country} onChange={setC("country")} autoComplete="country-name" /></label>
             <label>{tx("E-mailadres")}<input type="email" value={cu.email} onChange={setC("email")} maxLength={200} autoComplete="email" /></label>
-            <label>{tx("Telefoonnummer")}<PhoneInput value={cu.phone || ""} onChange={(v) => setCu((x) => ({ ...x, phone: v }))} /></label>
-            <label>{tx("Mobiel")}<PhoneInput value={cu.mobile || ""} onChange={(v) => setCu((x) => ({ ...x, mobile: v }))} /></label>
+            <label>{tx("Telefoonnummer")}<PhoneInput country={cu.country} value={cu.phone || ""} onChange={(v) => setCu((x) => ({ ...x, phone: v }))} /></label>
+            <label>{tx("Mobiel")}<PhoneInput country={cu.country} value={cu.mobile || ""} onChange={(v) => setCu((x) => ({ ...x, mobile: v }))} /></label>
           </div>
           ) : (
           <div className="pe-cols">
@@ -110,8 +110,8 @@ export default function Wizard() {
             <label>{tx("Plaats")}<input value={rs.city} onChange={setR("city")} autoComplete="address-level2" /></label>
             <label>{tx("Land")}<input value={rs.country} onChange={setR("country")} autoComplete="country-name" /></label>
             <label>{tx("E-mailadres")}<input type="email" value={rs.email} onChange={setR("email")} maxLength={200} autoComplete="email" /></label>
-            <label>{tx("Telefoonnummer")}<PhoneInput value={rs.phone || ""} onChange={(v) => setRs((x) => ({ ...x, phone: v }))} /></label>
-            <label>{tx("Mobiel")}<PhoneInput value={rs.mobile || ""} onChange={(v) => setRs((x) => ({ ...x, mobile: v }))} /></label>
+            <label>{tx("Telefoonnummer")}<PhoneInput country={rs.country} value={rs.phone || ""} onChange={(v) => setRs((x) => ({ ...x, phone: v }))} /></label>
+            <label>{tx("Mobiel")}<PhoneInput country={rs.country} value={rs.mobile || ""} onChange={(v) => setRs((x) => ({ ...x, mobile: v }))} /></label>
                       <label>{tx("Website")}<input value={rs.website} onChange={setR("website")} placeholder="https://" /></label>
           </div>
           )}

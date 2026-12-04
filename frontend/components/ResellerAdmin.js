@@ -323,7 +323,7 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
                     <div className="e2e-grid" style={{ "--e2e-min": "230px" }}>
                       {inp("website", "Website", { placeholder: "https://www.voorbeeld.nl" })}
                   <div className="e2e-field"><label className="e2e-label" htmlFor="rs-email"><span>{tx("E-mail")}</span></label><input id="rs-email" type="email" className={`e2e-input${errs.email ? " e2e-input--error" : ""}`} value={r.email || ""} onChange={(e) => set("email", e.target.value)} />{errs.email && <span className="e2e-error">{tx(errs.email)}</span>}</div>
-                  <div className="e2e-field"><label className="e2e-label" htmlFor="rs-phone"><span>{tx("Telefoon")}</span></label><PhoneInput id="rs-phone" value={r.phone || ""} onChange={(v) => set("phone", v)} />{errs.phone && <span className="e2e-error">{tx(errs.phone)}</span>}</div>
+                  <div className="e2e-field"><label className="e2e-label" htmlFor="rs-phone"><span>{tx("Telefoon")}</span></label><PhoneInput id="rs-phone" country={r.address?.country} value={r.phone || ""} onChange={(v) => set("phone", v)} />{errs.phone && <span className="e2e-error">{tx(errs.phone)}</span>}</div>
                     </div>
                   </Section>
                 </div>
@@ -390,8 +390,8 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
                         {lines("Achternaam *", <><input className={`e2e-input${errs[`contact_name_${n}`] && !p.last_name ? " e2e-input--error" : ""}`} value={p.last_name || ""} maxLength={60} onChange={(e) => person(n, "last_name", e.target.value)} />{errs[`contact_name_${n}`] && <span className="e2e-error">{tx(errs[`contact_name_${n}`])}</span>}</>, `p${n}-ln`)}
                         {lines("Functie", <input className="e2e-input" value={p.function || ""} onChange={(e) => person(n, "function", e.target.value)} />, `p${n}-f`)}
                         {lines("E-mail", <><input type="email" className={`e2e-input${errs[`contact_${n}`] ? " e2e-input--error" : ""}`} value={p.email || ""} onChange={(e) => person(n, "email", e.target.value)} />{errs[`contact_${n}`] && <span className="e2e-error">{tx(errs[`contact_${n}`])}</span>}</>, `p${n}-e`)}
-                        {lines("Telefoon", <PhoneInput value={p.phone || ""} onChange={(v) => person(n, "phone", v)} />, `p${n}-p`)}
-                        {lines("Mobiel", <><PhoneInput value={p.mobile || ""} onChange={(v) => person(n, "mobile", v)} />{errs[`contact_phone_${n}`] && <span className="e2e-error">{tx(errs[`contact_phone_${n}`])}</span>}</>, `p${n}-m`)}
+                        {lines("Telefoon", <PhoneInput country={(p.same_address !== false ? r.address?.country : p.address?.country) || r.address?.country} value={p.phone || ""} onChange={(v) => person(n, "phone", v)} />, `p${n}-p`)}
+                        {lines("Mobiel", <><PhoneInput country={(p.same_address !== false ? r.address?.country : p.address?.country) || r.address?.country} value={p.mobile || ""} onChange={(v) => person(n, "mobile", v)} />{errs[`contact_phone_${n}`] && <span className="e2e-error">{tx(errs[`contact_phone_${n}`])}</span>}</>, `p${n}-m`)}
                       </div>
                       <div className="e2e-field" style={{ flex: "0 0 auto", maxWidth: 360 }}><label className="e2e-label"><span>{tx("Foto")}</span></label>
                         <ImageDrop round size={110} value={p.photo || ""} onChange={(v) => person(n, "photo", v)} take={takePic} findLabel="Zoek foto op internet"

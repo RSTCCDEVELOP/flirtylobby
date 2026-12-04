@@ -10,12 +10,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tx, getLanguage } from "../lib/t";
-import { DIAL, LANG_COUNTRY, dialOf, flag, parsePhone, regionName } from "../lib/phoneCodes";
+import { DIAL, LANG_COUNTRY, countryIso, dialOf, flag, parsePhone, regionName } from "../lib/phoneCodes";
 import KitScope from "../lib/ui-kit/KitScope";
 
-// A phone number with a country code: pick the country (flag, name and code; the country of the chosen language is selected at first) and type the number. The value is "+31 612345678".
+// A phone number with a country code (prop country: it follows the country of the address): pick the country (flag, name and code; the country of the chosen language is selected at first) and type the number. The value is "+31 612345678".
 // Components of the set: e2e-input (ui-form-fields) and the popup list of the theme.
-export default function PhoneInput({ id, value, onChange, invalid, required, ...rest }) {
+export default function PhoneInput({ id, value, onChange, invalid, required, country = "", ...rest }) {
   const lang = getLanguage();
   const parsed = parsePhone(value);
   const [iso, setIso] = useState(parsed.iso || LANG_COUNTRY[lang] || "NL");
@@ -48,6 +48,17 @@ export default function PhoneInput({ id, value, onChange, invalid, required, ...
     document.addEventListener("mousedown", away); document.addEventListener("keydown", esc, true);
     return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", esc, true); };
   }, [open]);
+  // country: the country of the address on the same form (a name in any language or two letters). When it changes, the code follows at once (+31 for Nederland),
+  // also for a number that is already typed in.
+  const land = countryIso(country);
+  const first = useRef(true);
+  useEffect(() => {
+    const was = first.current; first.current = false;
+    if (!land) return;
+    if (was && parsed.iso) return;  // a saved number keeps its own code when the form opens
+    setIso(land);
+    if (parsed.national && dialOf(cur) !== dialOf(land)) emit(land, parsed.national);
+  }, [land]); // eslint-disable-line react-hooks/exhaustive-deps
   const pick = (c) => { setIso(c); setOpen(false); emit(c, parsed.national); };
   return (
     <KitScope tag="ui-form-fields">

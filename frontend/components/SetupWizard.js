@@ -280,7 +280,7 @@ export default function SetupWizard() {
   const phoneField = (k, label, req) => (
     <div key={k} className="e2e-field">
       <label className="e2e-label" htmlFor={`sw-${k}`}><span>{label}{req && <> <span style={{ color: "var(--e2e-danger)" }} aria-hidden="true">*</span></>}</span></label>
-      <PhoneInput id={`sw-${k}`} value={form[k] || ""} onChange={(v) => { setForm((f) => ({ ...f, [k]: v })); setErrs((x) => ({ ...x, [k]: "" })); }} invalid={!!errs[k]} required={req} />
+      <PhoneInput id={`sw-${k}`} country={form.country} value={form[k] || ""} onChange={(v) => { setForm((f) => ({ ...f, [k]: v })); setErrs((x) => ({ ...x, [k]: "" })); }} invalid={!!errs[k]} required={req} />
       {errs[k] && <span className="e2e-error">{errs[k]}</span>}
     </div>
   );
