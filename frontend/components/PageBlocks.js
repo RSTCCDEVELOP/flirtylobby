@@ -141,15 +141,16 @@ export default function PageBlocks({ pageKey, title = "" }) {
   const setBtn = (iid, btn) => change((l) => { l.rows.forEach((r) => r.cells.forEach((c) => c.items.forEach((x) => { if (x.id === iid) x.btn = btn; }))); return l; });
   const [insAt, setInsAt] = useState(); // where the menu "new block" is open between two blocks
   const [padLock, setPadLock] = useState({}); // texts whose four paddings are changed together (the default while all four are equal)
-  const padLocked = (it) => padLock[it.id] ?? (() => { const v = padOf(it.style?.pad); return v.t === v.r && v.r === v.b && v.b === v.l; })();
-  const setPad = (it, k, n) => setItem(it.id, { pad: padLocked(it) ? { t: n, r: n, b: n, l: n } : { ...padOf(it.style?.pad), [k]: n } });
+  const itPad = (it) => (it.type === "object" ? { t: 0, r: 0, b: 0, l: 0, ...(it.style?.pad || {}) } : padOf(it.style?.pad));  // a system object has no space inside it by default
+  const padLocked = (it) => padLock[it.id] ?? (() => { const v = itPad(it); return v.t === v.r && v.r === v.b && v.b === v.l; })();
+  const setPad = (it, k, n) => setItem(it.id, { pad: padLocked(it) ? { t: n, r: n, b: n, l: n } : { ...itPad(it), [k]: n } });
   const padControls = (it) => (
     <div className="pb-padbox">
               <div className="pb-stylerow"><span>{tx("Ruimte binnen (padding)")}</span>
                 <button type="button" className={`btn sm pb-padlock${padLocked(it) ? " on" : ""}`} aria-pressed={padLocked(it)} title={padLocked(it) ? tx("Vergrendeld: alle vier de kanten samen") : tx("Ontgrendeld: elke kant apart")} onClick={() => setPadLock((s) => ({ ...s, [it.id]: !padLocked(it) }))}>{padLocked(it) ? <IconLock /> : <IconUnlock />}<span>{padLocked(it) ? tx("Alle kanten samen") : tx("Elke kant apart")}</span></button></div>
               {[["t", "Boven"], ["r", "Rechts"], ["b", "Onder"], ["l", "Links"]].map(([k, l]) => (
                 <div className="pb-stylerow" key={k}><span>{tx(l)}</span>
-                  <input type="range" min={0} max={100} step={2} value={padOf(it.style?.pad)[k]} aria-label={tx(l)} onChange={(e) => setPad(it, k, Number(e.target.value))} style={{ width: 160 }} /><small className="muted">{padOf(it.style?.pad)[k]} px</small></div>
+                  <input type="range" min={0} max={100} step={2} value={itPad(it)[k]} aria-label={tx(l)} onChange={(e) => setPad(it, k, Number(e.target.value))} style={{ width: 160 }} /><small className="muted">{itPad(it)[k]} px</small></div>
               ))}
             </div>
   );
@@ -230,7 +231,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
     if (it.type === "button") { setBarOpen({}); setItemOpen({}); showSettings(); setTimeout(() => setBtnEdit(it.id), 60); return; }
     if (it.type === "widget") { if (it.widget === "code") { setWidgetEdit(it.id); return; } setBarOpen({}); setItemOpen({}); showSettings(); setTimeout(() => setWidgetEdit(it.id), 60); return; }
     if (it.type === "object" && objects.find((x) => x.slug === it.ref)?.kind === "widget") { setBarOpen({}); setItemOpen({ [it.id]: true }); showSettings(); return; }  // a widget of the library: its options in the panel
-    if (!["text", "heading", "spacer", "line", "image"].includes(it.type)) return;
+    if (!["text", "heading", "spacer", "line", "image", "object"].includes(it.type)) return;  // a system object: width, space and alignment in the panel
     setBarOpen({}); setItemOpen({ [it.id]: true }); showSettings();
   };
   const selectRow = (r, e) => {
@@ -581,11 +582,11 @@ export default function PageBlocks({ pageKey, title = "" }) {
       : it.type === "spacer" ? <div className="pb-spacer" style={{ height: it.style?.hu === "pct" ? `${it.style?.h ?? 10}vh` : (it.style?.h ?? 40) }} aria-hidden="true">{editing && <small className="muted">{it.style?.h ?? (it.style?.hu === "pct" ? 10 : 40)} {it.style?.hu === "pct" ? "%" : "px"}</small>}</div>
       : it.type === "line" ? <div className="pb-line" style={{ padding: padCss(it.style?.pad), justifyContent: { left: "flex-start", center: "center", right: "flex-end" }[ha] || "flex-start" }}><hr style={{ width: `${it.style?.lw ?? 100}%`, borderTopWidth: it.style?.th ?? 1, ...(it.style?.color ? { borderColor: colorOf(it.style.color) } : {}) }} /></div>
       : it.type === "image" ? <div className={`pb-imgstyle${it.style?.w ? " has-w" : ""}`} style={{ ...(it.style?.align ? { justifyContent: { left: "flex-start", center: "center", right: "flex-end" }[it.style.align] } : {}), "--ii-w": it.style?.w || "auto", "--ii-o": (it.style?.opacity ?? 100) / 100, "--ii-r": it.style?.radius !== undefined ? `${it.style.radius}px` : "inherit" }}><EditableImage id={key} removable={false} video className="pb-img" fallback={it.ref === "home.hero" ? <Logo /> : <div className="pb-ph pb-ph-img" role="img" aria-label={tx("Afbeelding")}><svg viewBox="0 0 64 48" width="64" height="48" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="4" width="56" height="40" rx="5" /><circle cx="21" cy="18" r="5" /><path d="M4 36l15-13 11 10 9-8 21 17" /></svg>{editing && <span>{tx("Klik om een afbeelding te kiezen")}</span>}</div>} /></div>
-      : <SysObjectBySlug slug={it.ref} layout={it.layout} />;
+      : it.style?.pad ? <div className="pb-objpad" style={{ padding: padCss(it.style.pad) }}><SysObjectBySlug slug={it.ref} layout={it.layout} /></div> : <SysObjectBySlug slug={it.ref} layout={it.layout} />;
     const gapStyle = { ...(it.style?.mt ? { marginTop: `${it.style.mt}rem` } : {}), ...(it.style?.mb !== undefined && it.type !== "heading" ? { marginBottom: `${it.style.mb}rem` } : {}) }; // exact space above and below (an imported design)
     const tight = it.style?.mb !== undefined ? " pb-tight" : "";
     const selected = !!(itemOpen[it.id] || btnEdit === it.id || widgetEdit === it.id);  // the part whose settings are open in the panel: its outline, bar and buttons stay visible
-    const sized = (it.type === "text" || it.type === "heading" || (it.type === "widget" && it.widget !== "code")) && it.style?.w ? " sized" : "";  // a size in % or px (the Position tab)
+    const sized = (it.type === "text" || it.type === "heading" || it.type === "object" || (it.type === "widget" && it.widget !== "code")) && it.style?.w ? " sized" : "";  // a size in % or px (the Position tab)
     const imgItem = it.type === "image" && !it.style?.align ? " img-item" : "";  // a picture without its own alignment: the block is as big as the picture (also the outline and the buttons)
     const wFont = it.type === "widget" && it.style?.font ? " w-font" : "", wSize = it.type === "widget" && it.style?.size ? " w-size" : "";  // a ready-made part (a quote ...): its own font and size, else the theme
     const wColor = it.type === "widget" && it.style?.color ? " w-color" : "";
@@ -612,7 +613,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
       move(from, c.id, next === from ? null : next || null);
     };
     return (
-      <div data-iid={it.id} onClick={(e) => selectItem(it, c, e)} className={`pb-item edit${it.type === "object" ? " obj" : ""}${it.type === "button" ? " btnitem" : ""}${shown}${dragOn === it.id ? " dragging" : ""}${imgItem}${sized}${wFont}${wSize}${wColor}${wItalic}${selected ? " selected" : ""}`} key={it.id} style={{ textAlign: it.style?.talign || ha, ...posStyle, ...imgVars }}
+      <div data-iid={it.id} onClick={(e) => selectItem(it, c, e)} className={`pb-item edit${it.type === "object" ? " obj" : ""}${it.type === "button" ? " btnitem" : ""}${shown}${dragOn === it.id ? " dragging" : ""}${imgItem}${sized}${wFont}${wSize}${wColor}${wItalic}${selected ? " selected" : ""}`} key={it.id} style={{ textAlign: it.style?.talign || ha, ...(it.type === "object" ? gapStyle : {}), ...posStyle, ...imgVars }}
         onDragOver={hover} onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOver((o) => (o?.id === it.id ? null : o)); }} onDrop={drop}>
         {shell && <button type="button" className="pb-pencil" title={tx("Bewerken in het paneel")} aria-label={tx("Bewerken in het paneel")} onClick={(e) => { e.stopPropagation(); selectItem(it, c, { target: document.body }); }}>✎</button>}
         {shell && <button type="button" className="pb-pencil del" title={tx("Verwijderen")} aria-label={tx("Verwijderen")} onClick={(e) => { e.stopPropagation(); delItem(it.id); }}>×</button>}
@@ -640,6 +641,31 @@ export default function PageBlocks({ pageKey, title = "" }) {
           <button type="button" className="btn sm danger pb-x pb-trash" title={tx("Dit onderdeel van de pagina verwijderen")} aria-label={tx("Dit onderdeel van de pagina verwijderen")} onClick={() => delItem(it.id)}><IconTrash width={22} height={22} /></button>
         </div>
         {it.type === "object" && itemOpen[it.id] && objects.find((x) => x.slug === it.ref)?.kind === "widget" && sbHost(<WidgetOptions slug={it.ref} />)}
+        {it.type === "object" && itemOpen[it.id] && objects.find((x) => x.slug === it.ref)?.kind !== "widget" && sbHost(
+          <div className="pb-stylebox" onMouseDown={(e) => e.stopPropagation()} data-easy2edit-tag="ui-object-settings">
+            <strong>{label}</strong>
+            <Tabs tabs={[["look", "Opmaak"], ["size", "Breedte"], ["space", "Ruimte"], ["align", "Uitlijnen"]]} value={itemTab[it.id] || "look"} onChange={(k) => setItemTab((s) => ({ ...s, [it.id]: k }))} />
+            {(itemTab[it.id] || "look") === "look" && (
+              <div className="pb-cols">
+                <div className="pb-stylerow"><span>{tx("Opmaak")}</span>
+                  <span className="pb-seg">{["1", "2", "3", "4"].map((n) => <button key={n} type="button" className={(it.layout || "1") === n ? "on" : ""} aria-pressed={(it.layout || "1") === n} onClick={() => setObjLayout(it.id, n)}>{[tx("Standaard"), tx("Kaart"), tx("Banner"), tx("Compact")][Number(n) - 1]}</button>)}</span></div>
+              </div>
+            )}
+            {itemTab[it.id] === "size" && <PositionTab withSize withAlign={false} value={it.style} onChange={(p) => setItem(it.id, p)} />}
+            {itemTab[it.id] === "space" && (
+              <div className="pb-cols">
+                {padControls(it)}
+                {[["mt", "Ruimte erboven"], ["mb", "Ruimte eronder"]].map(([k, l]) => (
+                  <div className="pb-stylerow" key={k}><span>{tx(l)}</span>
+                    <input type="range" min={0} max={6} step={0.25} value={it.style?.[k] ?? 0} onChange={(e) => setItem(it.id, { [k]: Number(e.target.value) })} style={{ width: 160 }} aria-label={tx(l)} /><small className="muted">{it.style?.[k] ?? 0} rem</small></div>
+                ))}
+              </div>
+            )}
+            {itemTab[it.id] === "align" && <PositionTab value={it.style} onChange={(p) => setItem(it.id, p)} />}
+            <div className="pb-stylerow">
+              <button type="button" className="btn sm" disabled={!it.style} onClick={() => change((l) => { l.rows.forEach((r) => r.cells.forEach((c) => c.items.forEach((x) => { if (x.id === it.id) delete x.style; }))); return l; })}>{tx("Terug naar standaard")}</button></div>
+          </div>
+        )}
         {it.type === "image" && itemOpen[it.id] && sbHost(
           <div className="pb-stylebox" onMouseDown={(e) => e.stopPropagation()}>
             {shell && <MediaThumb id={key} onPick={() => setImgPick(key)} />}

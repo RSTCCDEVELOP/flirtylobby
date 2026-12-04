@@ -41,7 +41,7 @@ function Seg({ rows, value, onChange, label, icons = false }) {
   );
 }
 
-export default function PositionTab({ value, onChange, withSize = false }) {
+export default function PositionTab({ value, onChange, withSize = false, withAlign = true }) {
   const v = value || {};
   const w = String(v.w || "");
   const mode = !w ? "auto" : w.endsWith("px") ? "px" : "%";  // Auto | % (always a slider, 10 to 100) | px (a number)
@@ -61,9 +61,11 @@ export default function PositionTab({ value, onChange, withSize = false }) {
           {mode === "px" && <input type="number" min={20} max={4000} value={n || ""} aria-label={tx("Breedte")} onChange={(e) => e.target.value !== "" && onChange({ w: `${Math.min(4000, Math.max(20, Number(e.target.value) || 20))}px` })} style={{ width: "6rem" }} />}
         </div>
       )}
+      {withAlign && <>
       <Seg rows={H} value={v.align} onChange={(k) => onChange({ align: k })} label="Horizontaal" />
       <Seg rows={V} value={v.valign} onChange={(k) => onChange({ valign: k })} label="Verticaal" />
       <small className="muted">{tx("Waar dit onderdeel staat in zijn kolom. Omhoog en omlaag werkt als de kolom hoger is dan het onderdeel.")}</small>
+      </>}
     </div>
   );
 }
