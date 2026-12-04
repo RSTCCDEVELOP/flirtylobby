@@ -684,6 +684,11 @@ export default function PageBlocks({ pageKey, title = "" }) {
       <div data-iid={it.id} onClick={(e) => selectItem(it, c, e)} className={`pb-item edit${it.type === "object" ? " obj" : ""}${it.type === "button" ? " btnitem" : ""}${shown}${dragOn === it.id ? " dragging" : ""}${imgItem}${sized}${wFont}${wSize}${wColor}${wItalic}${selected ? " selected" : ""}`} key={it.id} style={{ textAlign: it.style?.talign || ha, ...(it.type === "object" || it.type === "grid" ? gapStyle : {}), ...posStyle, ...imgVars }}
         onDragOver={hover} onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOver((o) => (o?.id === it.id ? null : o)); }} onDrop={drop}>
         {shell && <button type="button" className="pb-pencil" title={tx("Bewerken in het paneel")} aria-label={tx("Bewerken in het paneel")} onClick={(e) => { e.stopPropagation(); selectItem(it, c, { target: document.body }); }}>✎</button>}
+        {shell && <span className="pb-pencil hand" role="button" tabIndex={-1} draggable title={tx("Sleep om te verplaatsen")} aria-label={tx("Sleep om te verplaatsen")} onClick={(e) => e.stopPropagation()}
+          onDragStart={(e) => { e.stopPropagation(); drag.current = it.id; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", it.id); const box = e.currentTarget.closest(".pb-item"); if (box) e.dataTransfer.setDragImage(box, 16, 16); setTimeout(() => { setDragOn(it.id); setDragging(true); }, 0); }}
+          onDragEnd={() => { drag.current = null; setOver(null); setDragOn(null); setDragging(false); }}>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 00-4 0v5M14 10V4a2 2 0 00-4 0v6M10 10.5V6a2 2 0 00-4 0v8" /><path d="M18 8a2 2 0 014 0v6a8 8 0 01-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 012.8-2.8L7 15" /></svg>
+        </span>}
         {shell && <button type="button" className="pb-pencil del" title={tx("Verwijderen")} aria-label={tx("Verwijderen")} onClick={(e) => { e.stopPropagation(); delItem(it.id); }}>×</button>}
         <div className="pb-itembar">
           <span className="pb-itemleft">

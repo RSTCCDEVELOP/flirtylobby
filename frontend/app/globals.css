@@ -5808,3 +5808,7 @@ html[data-box="boxed"] .site-header, html[data-box="boxed"] .site-footer { max-w
 .pb-wprev { display: flex !important; align-items: center; width: 64px; height: 22px; padding: 0 3px; border-radius: 4px; border: 1px dashed color-mix(in srgb, var(--muted) 55%, transparent); box-sizing: border-box; }
 .pb-wprev i { display: block; height: 12px; border-radius: 3px; background: color-mix(in srgb, var(--muted) 55%, transparent); }
 .pb-coltile.on .pb-wprev i { background: var(--blue); }
+/* the hand next to the pencil: drag the part to another place (every part) */
+html[data-pbbar="1"] .pb-item.edit > .pb-pencil.hand { right: 56px; background: #475569; color: #fff; cursor: grab; }
+html[data-pbbar="1"] .pb-item.edit > .pb-pencil.hand:active { cursor: grabbing; }
+html[data-pbbar="1"] .pb-item.edit.obj[data-box] > .pb-pencil.hand { right: auto; left: calc(var(--bx-l) + var(--bx-w) - 82px); }
