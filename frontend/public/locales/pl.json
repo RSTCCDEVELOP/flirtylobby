@@ -10195,5 +10195,6 @@
   "Opzet": "Układ",
   "Kies een andere indeling": "Wybierz inny układ",
   "Elementen": "Elementy",
-  "Structuur": "Struktura"
+  "Structuur": "Struktura",
+  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "Połączenie KVK jest włączone, ale nie ma jeszcze klucza. Klucz przyjdzie z serwera easy2edit, gdy ta strona zostanie zatwierdzona. Możesz też wpisać go sam w Admin → API keys (KVK Handelsregister)."
 }

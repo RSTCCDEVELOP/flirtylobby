@@ -278,3 +278,23 @@ def test_the_kvk_lookup_fetches_its_key_when_it_is_missing(monkeypatch):
     r = c.post("/api/system/setup/kvk/search/", {"q": "Acme"}, format="json")
     assert calls == [1]
     assert r.status_code == 200 and r.json()["linked"] is True, r.content
+
+
+@pytest.mark.django_db
+def test_the_kvk_status_says_when_only_the_key_is_missing(monkeypatch):
+    """mijngolfanalyse.nl: the link was on, but without a key the screen said 'the link is off'. The status now tells the difference."""
+    from django.core.cache import cache
+    from rest_framework.test import APIClient
+
+    from apps.accounts.models import User
+    from apps.core import modules
+
+    monkeypatch.setattr(modules, "enabled", lambda *_a, **_k: True)
+    monkeypatch.setattr(default_links, "apply", lambda **_k: [])
+    cache.delete("kvk:fetch-key")
+    admin = User.objects.create(username="ad2", email="ad2@x.nl", is_staff=True, is_superadmin_plus=True)
+    c = APIClient()
+    c.force_authenticate(admin)
+    assert c.get("/api/entities/kvk/status/").json() == {"linked": False, "state": "off"}
+    make("kvk", "kvk", key="", flag=True)
+    assert c.get("/api/entities/kvk/status/").json() == {"linked": False, "state": "nokey"}

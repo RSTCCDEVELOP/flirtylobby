@@ -10229,5 +10229,6 @@
   "Wil je een rekening voor dit bedrag ({0}) op naam van {1}?": "Do you want an invoice for this amount ({0}) in the name of {1}?",
   "Zwevend onder de header": "Floating below the header",
   "Elementen": "Elements",
-  "Structuur": "Structure"
+  "Structuur": "Structure",
+  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "The KVK link is on, but it has no key yet. The key comes from the easy2edit server once this website is approved. You can also fill it in yourself at Admin → API keys (KVK Handelsregister)."
 }

@@ -10195,5 +10195,6 @@
   "Opzet": "सेटअप",
   "Kies een andere indeling": "दूसरा लेआउट चुनें",
   "Elementen": "तत्व",
-  "Structuur": "संरचना"
+  "Structuur": "संरचना",
+  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "KVK लिंक चालू है, लेकिन इसकी अभी कोई कुंजी नहीं है। यह वेबसाइट स्वीकृत होते ही कुंजी easy2edit सर्वर से आती है। आप इसे Admin → API keys (KVK Handelsregister) में खुद भी भर सकते हैं।"
 }

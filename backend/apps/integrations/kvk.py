@@ -57,6 +57,16 @@ def ready():
     return cfg
 
 
+def state():
+    """Why the lookup works or not, for the message on the screen: "ok", "off" (no KVK link switched on) or "nokey" (the link is on, but it has no key yet: on a new installation
+    the key comes from the easy2edit server once the website is approved and that server has the key)."""
+    from .models import Integration
+
+    if ready():
+        return "ok"
+    return "nokey" if Integration.objects.filter(provider="kvk", enabled=True).exists() else "off"
+
+
 def _get(path, params, cfg=None):
     """One call to the KVK API -> parsed JSON. Raises ValueError (Dutch message)."""
     cfg = cfg or settings()

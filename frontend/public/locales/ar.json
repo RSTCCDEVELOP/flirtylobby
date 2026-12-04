@@ -10195,5 +10195,6 @@
   "Opzet": "الإعداد",
   "Kies een andere indeling": "اختر تخطيطًا آخر",
   "Elementen": "العناصر",
-  "Structuur": "البنية"
+  "Structuur": "البنية",
+  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "ربط KVK مفعّل، لكن ليس له مفتاح بعد. يأتي المفتاح من خادم easy2edit بمجرد الموافقة على هذا الموقع. يمكنك أيضًا إدخاله بنفسك في Admin → API keys (KVK Handelsregister)."
 }

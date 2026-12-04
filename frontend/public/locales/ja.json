@@ -10195,5 +10195,6 @@
   "Opzet": "構成",
   "Kies een andere indeling": "別のレイアウトを選択",
   "Elementen": "要素",
-  "Structuur": "構造"
+  "Structuur": "構造",
+  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "KVK 連携はオンですが、まだキーがありません。このウェブサイトが承認されると、キーは easy2edit サーバーから届きます。Admin → API keys (KVK Handelsregister) で自分で入力することもできます。"
 }

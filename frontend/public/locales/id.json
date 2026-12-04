@@ -10195,5 +10195,6 @@
   "Opzet": "Pengaturan",
   "Kies een andere indeling": "Pilih tata letak lain",
   "Elementen": "Elemen",
-  "Structuur": "Struktur"
+  "Structuur": "Struktur",
+  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "Tautan KVK aktif, tetapi belum memiliki kunci. Kunci datang dari server easy2edit setelah situs web ini disetujui. Anda juga dapat mengisinya sendiri di Admin → API keys (KVK Handelsregister)."
 }

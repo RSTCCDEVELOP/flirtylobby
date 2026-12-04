@@ -10195,5 +10195,6 @@
   "Opzet": "Düzen",
   "Kies een andere indeling": "Başka bir düzen seç",
   "Elementen": "Öğeler",
-  "Structuur": "Yapı"
+  "Structuur": "Yapı",
+  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "KVK bağlantısı açık, ancak henüz anahtarı yok. Anahtar, bu web sitesi onaylandığında easy2edit sunucusundan gelir. Anahtarı Admin → API keys (KVK Handelsregister) bölümünde kendiniz de girebilirsiniz."
 }

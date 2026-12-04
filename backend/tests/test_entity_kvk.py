@@ -31,10 +31,10 @@ def link():
 
 
 def test_the_screen_only_offers_the_search_when_the_link_is_on(admin):
-    assert admin.get("/api/entities/kvk/status/").json() == {"linked": False}
+    assert admin.get("/api/entities/kvk/status/").json() == {"linked": False, "state": "off"}
     assert admin.post("/api/entities/kvk/search/", {"q": "rstcc"}, format="json").json() == {"linked": False, "results": []}
     link()
-    assert admin.get("/api/entities/kvk/status/").json() == {"linked": True}
+    assert admin.get("/api/entities/kvk/status/").json() == {"linked": True, "state": "ok"}
 
 
 def test_only_somebody_with_entity_rights_searches(db):

@@ -150,7 +150,8 @@ def entity_kvk(request, step):
     from apps.integrations import kvk
 
     if step == "status":
-        return Response({"linked": bool(kvk.ready())})
+        st = kvk.state()
+        return Response({"linked": st == "ok", "state": st})
     if step == "web" and request.method == "POST":  # read a website: what it says about the company (no KVK link needed)
         from django.utils import timezone
 

@@ -24,6 +24,7 @@ const KIND = { bedrijf: "Bedrijf", organisatie: "Organisatie", vereniging: "Vere
 // asButton: only a "KVK" button; the search field is in the popup (the licence wizard). initial: the text that the search field starts with. noPersons: no tab to make users of the contact persons.
 export default function KvkSearch({ onFill, canEdit, asButton = false, initial = "", noPersons = false }) {
   const [linked, setLinked] = useState(null);
+  const [linkState, setLinkState] = useState("");  // "off": no KVK link on; "nokey": the link is on but has no key yet
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState(false);
   const [results, setResults] = useState(null); // null = popup closed (as a button: no results yet)
@@ -33,7 +34,7 @@ export default function KvkSearch({ onFill, canEdit, asButton = false, initial =
   const [online, setOnline] = useState({ busy: false, res: null, err: "", site: "" }); // the Online tab: the update button searches the internet
   const [pick, setPick] = useState(null); // { row, fields, kind, persons: [{first_name, last_name, role, email, phone, on}] }
 
-  useEffect(() => { api("/entities/kvk/status/").then((r) => setLinked(!!r.linked)).catch(() => setLinked(false)); }, []);
+  useEffect(() => { api("/entities/kvk/status/").then((r) => { setLinked(!!r.linked); setLinkState(r.state || ""); }).catch(() => setLinked(false)); }, []);
   if (!canEdit || (!linked && !asButton)) return null;  // (the button always shows: without the link its popup says where to switch it on)
 
   async function search(e) {
@@ -111,7 +112,7 @@ export default function KvkSearch({ onFill, canEdit, asButton = false, initial =
     <div className="overlay" onClick={close} style={asButton ? { zIndex: 3100 } : undefined}>
       <div className="card modal picker" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 760 }}>
         <h2 style={{ display: "flex", alignItems: "center", gap: ".5rem" }}><IconSearch />{pick ? tx("Gegevens van de KVK") : asButton ? tx("Zoeken in het Handelsregister (KVK)") : tx("Kies een bedrijf")}</h2>
-        {asButton && !pick && (linked ? form : linked === false && <div className="alert">{tx("De KVK-koppeling staat uit. Zet hem aan bij Admin → API keys (KVK Handelsregister) om bedrijven te zoeken.")}</div>)}
+        {asButton && !pick && (linked ? form : linked === false && <div className="alert">{linkState === "nokey" ? tx("De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).") : tx("De KVK-koppeling staat uit. Zet hem aan bij Admin → API keys (KVK Handelsregister) om bedrijven te zoeken.")}</div>)}
         {err && <div className="alert">{err}</div>}
         {!pick && results !== null && (results.length ? (
           <>
