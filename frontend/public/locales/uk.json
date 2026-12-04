@@ -10293,5 +10293,22 @@
   "Vul deze bij de eerste stap van de installatie in. Geldig tot {0}.": "Введіть їх на першому кроці встановлення. Дійсні до {0}.",
   "bewaard (ook in gebruik bij iets anders)": "збережено (використовується й деінде)",
   "op inactief gezet": "зроблено неактивним",
-  "verwijderd": "видалено"
+  "verwijderd": "видалено",
+  "Aan deze reseller hangen: {0} orders ({1} open), {2} websites, {3} facturen en {4} logins. De logins vervallen.": "Пов'язано з цим реселером: замовлень {0} (відкритих {1}), сайтів {2}, рахунків {3} і логінів {4}. Логіни видаляються.",
+  "Alleen wat nergens anders bij hoort wordt verwijderd.": "Видаляється лише те, що більше ні до чого не належить.",
+  "De orders worden verwijderd; de websites hebben daarna geen reseller meer.": "Замовлення видаляються; сайти більше не матимуть реселера.",
+  "De orders, de koppelingen met de websites en de facturen gaan naar de gekozen reseller.": "Замовлення, зв'язки із сайтами та рахунки переходять до вибраного реселера.",
+  "De {0} orders van {1} verwijderen, met de bedrijven en gebruikers die nergens anders bij horen?": "Видалити замовлення ({0}) реселера {1} разом із компаніями та користувачами, які більше ні до чого не належать?",
+  "De {0} orders van {1} verwijderen? De gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "Видалити замовлення ({0}) реселера {1}? Користувачі стануть неактивними й не зможуть увійти.",
+  "Naar reseller {0}": "Реселеру {0}",
+  "Niet verplaatsen: de orders verwijderen": "Не переносити: видалити замовлення",
+  "Ook de bedrijven en gekoppelde gebruikers van deze orders verwijderen": "Також видалити компанії та пов'язаних користувачів цих замовлень",
+  "Reseller verwijderen": "Видалити реселера",
+  "Reseller {0} is verwijderd, met {1} orders. Gebruikers verwijderd: {2}, op inactief: {3}, bewaard: {4}. Bedrijven verwijderd: {5}, bewaard: {6}.": "Реселера {0} видалено разом із замовленнями ({1}). Користувачів видалено: {2}, неактивних: {3}, збережено: {4}. Компаній видалено: {5}, збережено: {6}.",
+  "Reseller {0} is verwijderd. Naar {1}: {2} orders, {3} websites, {4} facturen.": "Реселера {0} видалено. Реселеру {1}: замовлень {2}, сайтів {3}, рахунків {4}.",
+  "Reseller {0} verwijderen": "Видалити реселера {0}",
+  "Uit: de bedrijven blijven bewaard, de gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "Вимк.: компанії зберігаються, користувачі стають неактивними й не можуть увійти.",
+  "Waar moeten de orders, websites en facturen naartoe?": "Куди перенести замовлення, сайти й рахунки?",
+  "Reseller {0} verwijderen? Zijn logins vervallen.": "Видалити реселера {0}? Його логіни буде видалено.",
+  "Reseller {0} is verwijderd.": "Реселера {0} видалено."
 }

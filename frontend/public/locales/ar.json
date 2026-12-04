@@ -10293,5 +10293,22 @@
   "Vul deze bij de eerste stap van de installatie in. Geldig tot {0}.": "أدخلهما في الخطوة الأولى من التثبيت. صالحان حتى {0}.",
   "bewaard (ook in gebruik bij iets anders)": "محفوظ (مستخدم في مكان آخر أيضاً)",
   "op inactief gezet": "أصبح غير نشط",
-  "verwijderd": "محذوف"
+  "verwijderd": "محذوف",
+  "Aan deze reseller hangen: {0} orders ({1} open), {2} websites, {3} facturen en {4} logins. De logins vervallen.": "مرتبط بهذا الموزع: {0} طلبات ({1} مفتوحة)، {2} مواقع، {3} فواتير و{4} حسابات دخول. تُحذف حسابات الدخول.",
+  "Alleen wat nergens anders bij hoort wordt verwijderd.": "يُحذف فقط ما لا ينتمي إلى شيء آخر.",
+  "De orders worden verwijderd; de websites hebben daarna geen reseller meer.": "تُحذف الطلبات؛ وتصبح المواقع بلا موزع.",
+  "De orders, de koppelingen met de websites en de facturen gaan naar de gekozen reseller.": "تنتقل الطلبات وروابط المواقع والفواتير إلى الموزع المختار.",
+  "De {0} orders van {1} verwijderen, met de bedrijven en gebruikers die nergens anders bij horen?": "حذف {0} طلبات {1} مع الشركات والمستخدمين الذين لا ينتمون إلى شيء آخر؟",
+  "De {0} orders van {1} verwijderen? De gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "حذف {0} طلبات {1}؟ يصبح المستخدمون غير نشطين ولا يمكنهم تسجيل الدخول.",
+  "Naar reseller {0}": "إلى الموزع {0}",
+  "Niet verplaatsen: de orders verwijderen": "عدم النقل: حذف الطلبات",
+  "Ook de bedrijven en gekoppelde gebruikers van deze orders verwijderen": "احذف أيضاً الشركات والمستخدمين المرتبطين بهذه الطلبات",
+  "Reseller verwijderen": "حذف الموزع",
+  "Reseller {0} is verwijderd, met {1} orders. Gebruikers verwijderd: {2}, op inactief: {3}, bewaard: {4}. Bedrijven verwijderd: {5}, bewaard: {6}.": "تم حذف الموزع {0} مع {1} طلبات. المستخدمون المحذوفون: {2}، غير النشطين: {3}، المحفوظون: {4}. الشركات المحذوفة: {5}، المحفوظة: {6}.",
+  "Reseller {0} is verwijderd. Naar {1}: {2} orders, {3} websites, {4} facturen.": "تم حذف الموزع {0}. إلى {1}: {2} طلبات، {3} مواقع، {4} فواتير.",
+  "Reseller {0} verwijderen": "حذف الموزع {0}",
+  "Uit: de bedrijven blijven bewaard, de gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "إيقاف: تُحفظ الشركات، ويصبح المستخدمون غير نشطين ولا يمكنهم تسجيل الدخول.",
+  "Waar moeten de orders, websites en facturen naartoe?": "إلى أين تذهب الطلبات والمواقع والفواتير؟",
+  "Reseller {0} verwijderen? Zijn logins vervallen.": "حذف الموزع {0}؟ تُحذف حسابات دخوله.",
+  "Reseller {0} is verwijderd.": "تم حذف الموزع {0}."
 }

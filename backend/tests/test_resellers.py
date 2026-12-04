@@ -44,7 +44,7 @@ def test_reseller_crud_and_validation(plus):
     put = plus.put(f"/api/system/resellers/{d['id']}/", {"rst_share": ""}, format="json").json()
     assert put["rst_share"] is None and put["share"] == put["default_share"]  # empty = the default of the price list
     assert plus.get("/api/system/resellers/").json()["resellers"][-1]["name"] == "Studio Test"
-    assert plus.delete(f"/api/system/resellers/{d['id']}/").status_code == 204
+    assert plus.delete(f"/api/system/resellers/{d['id']}/").status_code == 200
 
 
 @pytest.mark.django_db

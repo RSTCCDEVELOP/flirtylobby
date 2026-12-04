@@ -10293,5 +10293,22 @@
   "Vul deze bij de eerste stap van de installatie in. Geldig tot {0}.": "インストールの最初のステップで入力してください。{0} まで有効。",
   "bewaard (ook in gebruik bij iets anders)": "保持（他でも使用中）",
   "op inactief gezet": "無効にしました",
-  "verwijderd": "削除しました"
+  "verwijderd": "削除しました",
+  "Aan deze reseller hangen: {0} orders ({1} open), {2} websites, {3} facturen en {4} logins. De logins vervallen.": "このリセラーに関連：注文 {0} 件（未処理 {1} 件）、ウェブサイト {2} 件、請求書 {3} 件、ログイン {4} 件。ログインは削除されます。",
+  "Alleen wat nergens anders bij hoort wordt verwijderd.": "他に関連のないものだけが削除されます。",
+  "De orders worden verwijderd; de websites hebben daarna geen reseller meer.": "注文は削除され、ウェブサイトはリセラーなしになります。",
+  "De orders, de koppelingen met de websites en de facturen gaan naar de gekozen reseller.": "注文、ウェブサイトとの関連、請求書は選択したリセラーに移ります。",
+  "De {0} orders van {1} verwijderen, met de bedrijven en gebruikers die nergens anders bij horen?": "{1} の注文 {0} 件を、他に関連のない会社とユーザーとともに削除しますか？",
+  "De {0} orders van {1} verwijderen? De gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "{1} の注文 {0} 件を削除しますか？ユーザーは無効になり、ログインできなくなります。",
+  "Naar reseller {0}": "リセラー {0} へ",
+  "Niet verplaatsen: de orders verwijderen": "移動しない：注文を削除",
+  "Ook de bedrijven en gekoppelde gebruikers van deze orders verwijderen": "これらの注文の会社と関連ユーザーも削除",
+  "Reseller verwijderen": "リセラーを削除",
+  "Reseller {0} is verwijderd, met {1} orders. Gebruikers verwijderd: {2}, op inactief: {3}, bewaard: {4}. Bedrijven verwijderd: {5}, bewaard: {6}.": "リセラー {0} を注文 {1} 件とともに削除しました。削除したユーザー：{2}、無効：{3}、保持：{4}。削除した会社：{5}、保持：{6}。",
+  "Reseller {0} is verwijderd. Naar {1}: {2} orders, {3} websites, {4} facturen.": "リセラー {0} を削除しました。{1} へ：注文 {2} 件、ウェブサイト {3} 件、請求書 {4} 件。",
+  "Reseller {0} verwijderen": "リセラー {0} を削除",
+  "Uit: de bedrijven blijven bewaard, de gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "オフ：会社は保持され、ユーザーは無効になりログインできなくなります。",
+  "Waar moeten de orders, websites en facturen naartoe?": "注文、ウェブサイト、請求書の移動先は？",
+  "Reseller {0} verwijderen? Zijn logins vervallen.": "リセラー {0} を削除しますか？ログインは削除されます。",
+  "Reseller {0} is verwijderd.": "リセラー {0} を削除しました。"
 }

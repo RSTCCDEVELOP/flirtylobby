@@ -10293,5 +10293,22 @@
   "Vul deze bij de eerste stap van de installatie in. Geldig tot {0}.": "Saisissez-les à la première étape de l'installation. Valable jusqu'au {0}.",
   "bewaard (ook in gebruik bij iets anders)": "conservé (aussi utilisé ailleurs)",
   "op inactief gezet": "rendu inactif",
-  "verwijderd": "supprimé"
+  "verwijderd": "supprimé",
+  "Aan deze reseller hangen: {0} orders ({1} open), {2} websites, {3} facturen en {4} logins. De logins vervallen.": "Liés à ce revendeur : {0} commandes ({1} ouvertes), {2} sites, {3} factures et {4} identifiants. Les identifiants sont supprimés.",
+  "Alleen wat nergens anders bij hoort wordt verwijderd.": "Seul ce qui n'appartient à rien d'autre est supprimé.",
+  "De orders worden verwijderd; de websites hebben daarna geen reseller meer.": "Les commandes sont supprimées ; les sites n'ont ensuite plus de revendeur.",
+  "De orders, de koppelingen met de websites en de facturen gaan naar de gekozen reseller.": "Les commandes, les liens avec les sites et les factures vont au revendeur choisi.",
+  "De {0} orders van {1} verwijderen, met de bedrijven en gebruikers die nergens anders bij horen?": "Supprimer les {0} commandes de {1}, avec les entreprises et utilisateurs qui n'appartiennent à rien d'autre ?",
+  "De {0} orders van {1} verwijderen? De gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "Supprimer les {0} commandes de {1} ? Les utilisateurs sont rendus inactifs et ne peuvent plus se connecter.",
+  "Naar reseller {0}": "Vers le revendeur {0}",
+  "Niet verplaatsen: de orders verwijderen": "Ne pas déplacer : supprimer les commandes",
+  "Ook de bedrijven en gekoppelde gebruikers van deze orders verwijderen": "Supprimer aussi les entreprises et les utilisateurs liés à ces commandes",
+  "Reseller verwijderen": "Supprimer le revendeur",
+  "Reseller {0} is verwijderd, met {1} orders. Gebruikers verwijderd: {2}, op inactief: {3}, bewaard: {4}. Bedrijven verwijderd: {5}, bewaard: {6}.": "Le revendeur {0} a été supprimé, avec {1} commandes. Utilisateurs supprimés : {2}, inactifs : {3}, conservés : {4}. Entreprises supprimées : {5}, conservées : {6}.",
+  "Reseller {0} is verwijderd. Naar {1}: {2} orders, {3} websites, {4} facturen.": "Le revendeur {0} a été supprimé. Vers {1} : {2} commandes, {3} sites, {4} factures.",
+  "Reseller {0} verwijderen": "Supprimer le revendeur {0}",
+  "Uit: de bedrijven blijven bewaard, de gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "Désactivé : les entreprises sont conservées, les utilisateurs sont rendus inactifs et ne peuvent plus se connecter.",
+  "Waar moeten de orders, websites en facturen naartoe?": "Où doivent aller les commandes, les sites et les factures ?",
+  "Reseller {0} verwijderen? Zijn logins vervallen.": "Supprimer le revendeur {0} ? Ses identifiants sont supprimés.",
+  "Reseller {0} is verwijderd.": "Le revendeur {0} a été supprimé."
 }

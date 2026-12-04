@@ -10293,5 +10293,22 @@
   "Vul deze bij de eerste stap van de installatie in. Geldig tot {0}.": "Isi ini pada langkah pertama instalasi. Berlaku hingga {0}.",
   "bewaard (ook in gebruik bij iets anders)": "disimpan (juga dipakai di tempat lain)",
   "op inactief gezet": "dinonaktifkan",
-  "verwijderd": "dihapus"
+  "verwijderd": "dihapus",
+  "Aan deze reseller hangen: {0} orders ({1} open), {2} websites, {3} facturen en {4} logins. De logins vervallen.": "Terkait dengan reseller ini: {0} pesanan ({1} terbuka), {2} situs web, {3} faktur, dan {4} login. Login dihapus.",
+  "Alleen wat nergens anders bij hoort wordt verwijderd.": "Hanya yang tidak terkait dengan hal lain yang dihapus.",
+  "De orders worden verwijderd; de websites hebben daarna geen reseller meer.": "Pesanan dihapus; situs web tidak lagi punya reseller.",
+  "De orders, de koppelingen met de websites en de facturen gaan naar de gekozen reseller.": "Pesanan, tautan ke situs web, dan faktur pindah ke reseller yang dipilih.",
+  "De {0} orders van {1} verwijderen, met de bedrijven en gebruikers die nergens anders bij horen?": "Hapus {0} pesanan {1}, beserta perusahaan dan pengguna yang tidak terkait dengan hal lain?",
+  "De {0} orders van {1} verwijderen? De gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "Hapus {0} pesanan {1}? Pengguna dinonaktifkan dan tidak bisa masuk lagi.",
+  "Naar reseller {0}": "Ke reseller {0}",
+  "Niet verplaatsen: de orders verwijderen": "Jangan pindahkan: hapus pesanan",
+  "Ook de bedrijven en gekoppelde gebruikers van deze orders verwijderen": "Hapus juga perusahaan dan pengguna terkait dari pesanan ini",
+  "Reseller verwijderen": "Hapus reseller",
+  "Reseller {0} is verwijderd, met {1} orders. Gebruikers verwijderd: {2}, op inactief: {3}, bewaard: {4}. Bedrijven verwijderd: {5}, bewaard: {6}.": "Reseller {0} dihapus, dengan {1} pesanan. Pengguna dihapus: {2}, nonaktif: {3}, disimpan: {4}. Perusahaan dihapus: {5}, disimpan: {6}.",
+  "Reseller {0} is verwijderd. Naar {1}: {2} orders, {3} websites, {4} facturen.": "Reseller {0} dihapus. Ke {1}: {2} pesanan, {3} situs web, {4} faktur.",
+  "Reseller {0} verwijderen": "Hapus reseller {0}",
+  "Uit: de bedrijven blijven bewaard, de gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "Mati: perusahaan disimpan, pengguna dinonaktifkan dan tidak bisa masuk lagi.",
+  "Waar moeten de orders, websites en facturen naartoe?": "Ke mana pesanan, situs web, dan faktur dipindahkan?",
+  "Reseller {0} verwijderen? Zijn logins vervallen.": "Hapus reseller {0}? Login-nya akan dihapus.",
+  "Reseller {0} is verwijderd.": "Reseller {0} dihapus."
 }

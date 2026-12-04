@@ -61,9 +61,16 @@ export default function ResellerAdmin() {
   const load = () => api("/system/resellers/").then((r) => { setList(r.resellers); setSites(r.sites); setDefShare(r.default_share); }).catch((e) => setError(errorText(e)));
   useEffect(() => { load(); }, []);
   const shown = (list || []).filter((r) => !q.trim() || [r.name, r.website, r.address?.city, r.contacts?.sales?.email].join(" ").toLowerCase().includes(q.trim().toLowerCase()));
+  const [del, setDel] = useState(null);  // {r, links}: the pop-up that asks where the orders, websites and invoices of a reseller go before it is deleted
+  const [done, setDone] = useState("");
   const remove = async (r) => {
-    if (!(await confirmDialog(tx("Reseller {0} verwijderen? Zijn logins en koppelingen met websites vervallen.", r.name), { okLabel: tx("Verwijderen"), cancelLabel: tx("Annuleren") }))) return;
-    try { await api(`/system/resellers/${r.id}/`, { method: "DELETE" }); load(); } catch (e) { setError(errorText(e)); }
+    setError(""); setDone("");
+    if (!(await confirmDialog(tx("Reseller {0} verwijderen? Zijn logins vervallen.", r.name), { okLabel: tx("Verwijderen"), cancelLabel: tx("Annuleren"), danger: true }))) return;
+    try {
+      const links = await api(`/system/resellers/${r.id}/?links=1`);
+      if (links.orders || links.sites || links.invoices) { setDel({ r, links }); return; }
+      await api(`/system/resellers/${r.id}/`, { method: "DELETE" }); setDone(tx("Reseller {0} is verwijderd.", r.name)); load();
+    } catch (e) { setError(errorText(e)); }
   };
   return (
     <KitScope tag="ui-form-fields">
@@ -74,6 +81,7 @@ export default function ResellerAdmin() {
           <button type="button" className="e2e-btn" onClick={() => setEdit({ ...EMPTY })}>{tx("Reseller toevoegen")}</button>
         </div>
         {error && <span className="e2e-error">{error}</span>}
+        {done && <span className="e2e-hint" style={{ color: "var(--ok, #1a7f37)" }}>{done}</span>}
         {!list ? <span className="e2e-hint">{<Loading compact />}</span> : shown.length === 0 ? <span className="e2e-hint">{tx("Nog geen resellers.")}</span> : (
           <div className="e2e-grid" style={{ "--e2e-min": "300px", gap: ".8rem" }}>
             {shown.map((r) => (
@@ -95,8 +103,56 @@ export default function ResellerAdmin() {
         )}
       </div>
       {edit && <ResellerDialog start={edit} sites={sites} defShare={defShare} onClose={() => { setEdit(null); load(); }} />}
+      {del && <DeleteReseller r={del.r} links={del.links} onClose={(text) => { setDel(null); if (text) { setDone(text); load(); } }} />}
     </KitScope>
   );
+}
+
+// Deleting a reseller with data: where its orders, websites and invoices go (another reseller), or the orders are removed, and then whether the companies and users of those orders go too.
+function DeleteReseller({ r, links, onClose }) {
+  const [to, setTo] = useState(String(links.targets?.[0]?.id || ""));
+  const [people, setPeople] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const move = to !== "";
+  const go = async () => {
+    if (!move && links.orders && !(await confirmDialog(people ? tx("De {0} orders van {1} verwijderen, met de bedrijven en gebruikers die nergens anders bij horen?", links.orders, r.name) : tx("De {0} orders van {1} verwijderen? De gebruikers worden op inactief gezet en kunnen niet meer inloggen.", links.orders, r.name), { okLabel: tx("Verwijderen"), danger: true }))) return;
+    setBusy(true); setErr("");
+    try {
+      const x = await api(`/system/resellers/${r.id}/?${move ? `move_to=${to}` : `people=${people ? 1 : 0}`}`, { method: "DELETE" });
+      const target = links.targets.find((t) => String(t.id) === to)?.name;
+      onClose(move ? tx("Reseller {0} is verwijderd. Naar {1}: {2} orders, {3} websites, {4} facturen.", r.name, target, x.moved.orders, x.moved.sites, x.moved.invoices)
+        : tx("Reseller {0} is verwijderd, met {1} orders. Gebruikers verwijderd: {2}, op inactief: {3}, bewaard: {4}. Bedrijven verwijderd: {5}, bewaard: {6}.", r.name, x.removed_orders, x.persons.deleted, x.persons.inactive, x.persons.kept, x.entities.deleted, x.entities.kept));
+    } catch (e) { setErr(errorText(e)); setBusy(false); }
+  };
+  return createPortal(
+    <div className="overlay" style={{ zIndex: 3060 }} onClick={() => !busy && onClose("")}>
+      <div className="card modal" role="dialog" aria-label={tx("Reseller verwijderen")} style={{ width: "min(560px, 94vw)", padding: "1.3rem 1.5rem" }} onClick={(e) => e.stopPropagation()}>
+        <KitScope tag="ui-form-fields">
+          <div className="e2e-stack" style={{ gap: "1rem" }}>
+            <div><h2 style={{ margin: 0 }}>{tx("Reseller {0} verwijderen", r.name)}</h2>
+              <span className="e2e-hint">{tx("Aan deze reseller hangen: {0} orders ({1} open), {2} websites, {3} facturen en {4} logins. De logins vervallen.", links.orders, links.orders_open, links.sites, links.invoices, links.logins)}</span></div>
+            <div className="e2e-field"><label className="e2e-label" htmlFor="del-to"><span>{tx("Waar moeten de orders, websites en facturen naartoe?")}</span></label>
+              <select id="del-to" className="e2e-input" value={to} onChange={(e) => setTo(e.target.value)}>
+                {(links.targets || []).map((t) => <option key={t.id} value={t.id}>{tx("Naar reseller {0}", t.name)}</option>)}
+                <option value="">{tx("Niet verplaatsen: de orders verwijderen")}</option>
+              </select>
+              <span className="e2e-hint">{move ? tx("De orders, de koppelingen met de websites en de facturen gaan naar de gekozen reseller.") : tx("De orders worden verwijderd; de websites hebben daarna geen reseller meer.")}</span></div>
+            {!move && links.orders > 0 && (
+              <label className="e2e-switch" style={{ display: "inline-flex", flexDirection: "row", alignItems: "flex-start", gap: ".5rem" }}>
+                <input type="checkbox" checked={people} onChange={(e) => setPeople(e.target.checked)} />
+                <span><strong>{tx("Ook de bedrijven en gekoppelde gebruikers van deze orders verwijderen")}</strong><br /><span className="e2e-hint">{people ? tx("Alleen wat nergens anders bij hoort wordt verwijderd.") : tx("Uit: de bedrijven blijven bewaard, de gebruikers worden op inactief gezet en kunnen niet meer inloggen.")}</span></span>
+              </label>
+            )}
+            {err && <span className="e2e-error">{err}</span>}
+            <div className="e2e-row" style={{ gap: ".5rem", justifyContent: "flex-end" }}>
+              <button type="button" className="e2e-btn e2e-btn--ghost" disabled={busy} onClick={() => onClose("")}>{tx("Annuleren")}</button>
+              <button type="button" className="e2e-btn" style={{ background: "var(--danger, #c62828)", borderColor: "var(--danger, #c62828)", color: "#fff" }} disabled={busy} onClick={go}>{busy ? tx("Bezig…") : tx("Reseller verwijderen")}</button>
+            </div>
+          </div>
+        </KitScope>
+      </div>
+    </div>, document.body);
 }
 
 function ResellerDialog({ start, sites, defShare, onClose }) {

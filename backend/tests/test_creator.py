@@ -198,3 +198,24 @@ def test_remove_without_the_people_makes_the_person_inactive_and_with_them_remov
     User.objects.filter(pk=pid).delete()  # (the inactive person of the first order is gone, so the company is free)
     assert c.delete(f"/api/easy2edit/creator/{o.pk}/?people=1").json() == {"removed": True, "person": "deleted", "entity": "deleted"}
     assert not User.objects.filter(pk=pid2).exists() and not Entity.objects.filter(pk=eid).exists()
+
+
+def test_deleting_a_reseller_moves_its_orders_and_websites_or_removes_them(server):
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    gone, keep = Reseller.objects.create(name="Weg"), Reseller.objects.create(name="Blijft")
+    c = client(plus)
+    c.post("/api/easy2edit/creator/", form(reseller_id=gone.pk), format="json")
+    site = EasySite.objects.create(instance_id="s1", url="https://a.nl", reseller=gone)
+    with pytest.MonkeyPatch.context() as m:
+        m.setattr(sitemanager, "server_enabled", lambda: True)
+        info = c.get(f"/api/system/resellers/{gone.pk}/", {"links": 1}).json()
+        assert info["orders"] == 1 and info["sites"] == 1 and {"id": keep.pk, "name": "Blijft"} in info["targets"]
+        r = c.delete(f"/api/system/resellers/{gone.pk}/?move_to={keep.pk}").json()
+    assert r["moved"]["orders"] == 1 and r["moved"]["sites"] == 1
+    assert InstallOrder.objects.get().reseller == keep and EasySite.objects.get(pk=site.pk).reseller == keep and not Reseller.objects.filter(pk=gone.pk).exists()
+    # without moving: the orders go, and with people=1 also the company and the person
+    o = InstallOrder.objects.get()
+    pid, eid = o.person_id, o.entity_id
+    r = c.delete(f"/api/system/resellers/{keep.pk}/?people=1").json()
+    assert r["removed_orders"] == 1 and r["persons"]["deleted"] == 1 and r["entities"]["deleted"] == 1
+    assert not InstallOrder.objects.exists() and not User.objects.filter(pk=pid).exists() and not Entity.objects.filter(pk=eid).exists()

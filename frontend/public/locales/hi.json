@@ -10293,5 +10293,22 @@
   "Vul deze bij de eerste stap van de installatie in. Geldig tot {0}.": "इन्हें इंस्टॉलेशन के पहले चरण में भरें। {0} तक मान्य।",
   "bewaard (ook in gebruik bij iets anders)": "रखा गया (कहीं और भी उपयोग में)",
   "op inactief gezet": "निष्क्रिय किया गया",
-  "verwijderd": "हटाया गया"
+  "verwijderd": "हटाया गया",
+  "Aan deze reseller hangen: {0} orders ({1} open), {2} websites, {3} facturen en {4} logins. De logins vervallen.": "इस रीसेलर से जुड़े: {0} ऑर्डर ({1} खुले), {2} वेबसाइटें, {3} इनवॉइस और {4} लॉगिन। लॉगिन हटा दिए जाते हैं।",
+  "Alleen wat nergens anders bij hoort wordt verwijderd.": "केवल वही हटाया जाता है जो किसी और से नहीं जुड़ा।",
+  "De orders worden verwijderd; de websites hebben daarna geen reseller meer.": "ऑर्डर हटा दिए जाते हैं; वेबसाइटों का फिर कोई रीसेलर नहीं रहता।",
+  "De orders, de koppelingen met de websites en de facturen gaan naar de gekozen reseller.": "ऑर्डर, वेबसाइटों के लिंक और इनवॉइस चुने गए रीसेलर को जाते हैं।",
+  "De {0} orders van {1} verwijderen, met de bedrijven en gebruikers die nergens anders bij horen?": "{1} के {0} ऑर्डर उन कंपनियों और उपयोगकर्ताओं सहित हटाएँ जो किसी और से नहीं जुड़े?",
+  "De {0} orders van {1} verwijderen? De gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "{1} के {0} ऑर्डर हटाएँ? उपयोगकर्ता निष्क्रिय हो जाएँगे और लॉग इन नहीं कर पाएँगे।",
+  "Naar reseller {0}": "रीसेलर {0} को",
+  "Niet verplaatsen: de orders verwijderen": "न ले जाएँ: ऑर्डर हटाएँ",
+  "Ook de bedrijven en gekoppelde gebruikers van deze orders verwijderen": "इन ऑर्डर की कंपनियाँ और जुड़े उपयोगकर्ता भी हटाएँ",
+  "Reseller verwijderen": "रीसेलर हटाएँ",
+  "Reseller {0} is verwijderd, met {1} orders. Gebruikers verwijderd: {2}, op inactief: {3}, bewaard: {4}. Bedrijven verwijderd: {5}, bewaard: {6}.": "रीसेलर {0} {1} ऑर्डर सहित हटा दिया गया। उपयोगकर्ता हटाए: {2}, निष्क्रिय: {3}, रखे: {4}। कंपनियाँ हटाईं: {5}, रखीं: {6}।",
+  "Reseller {0} is verwijderd. Naar {1}: {2} orders, {3} websites, {4} facturen.": "रीसेलर {0} हटा दिया गया। {1} को: {2} ऑर्डर, {3} वेबसाइटें, {4} इनवॉइस।",
+  "Reseller {0} verwijderen": "रीसेलर {0} हटाएँ",
+  "Uit: de bedrijven blijven bewaard, de gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "बंद: कंपनियाँ रखी जाती हैं, उपयोगकर्ता निष्क्रिय होकर लॉग इन नहीं कर पाते।",
+  "Waar moeten de orders, websites en facturen naartoe?": "ऑर्डर, वेबसाइटें और इनवॉइस कहाँ जाएँ?",
+  "Reseller {0} verwijderen? Zijn logins vervallen.": "रीसेलर {0} हटाएँ? उसके लॉगिन हटा दिए जाएँगे।",
+  "Reseller {0} is verwijderd.": "रीसेलर {0} हटा दिया गया।"
 }

@@ -10293,5 +10293,22 @@
   "Vul deze bij de eerste stap van de installatie in. Geldig tot {0}.": "Bunları kurulumun ilk adımında girin. {0} tarihine kadar geçerli.",
   "bewaard (ook in gebruik bij iets anders)": "saklandı (başka yerde de kullanılıyor)",
   "op inactief gezet": "pasif yapıldı",
-  "verwijderd": "silindi"
+  "verwijderd": "silindi",
+  "Aan deze reseller hangen: {0} orders ({1} open), {2} websites, {3} facturen en {4} logins. De logins vervallen.": "Bu bayiye bağlı: {0} sipariş ({1} açık), {2} web sitesi, {3} fatura ve {4} giriş. Girişler silinir.",
+  "Alleen wat nergens anders bij hoort wordt verwijderd.": "Yalnızca başka hiçbir şeye ait olmayanlar silinir.",
+  "De orders worden verwijderd; de websites hebben daarna geen reseller meer.": "Siparişler silinir; web sitelerinin artık bayisi olmaz.",
+  "De orders, de koppelingen met de websites en de facturen gaan naar de gekozen reseller.": "Siparişler, web sitesi bağlantıları ve faturalar seçilen bayiye geçer.",
+  "De {0} orders van {1} verwijderen, met de bedrijven en gebruikers die nergens anders bij horen?": "{1} bayisinin {0} siparişi, başka hiçbir şeye ait olmayan şirket ve kullanıcılarla birlikte silinsin mi?",
+  "De {0} orders van {1} verwijderen? De gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "{1} bayisinin {0} siparişi silinsin mi? Kullanıcılar pasif yapılır ve artık giriş yapamaz.",
+  "Naar reseller {0}": "{0} bayisine",
+  "Niet verplaatsen: de orders verwijderen": "Taşıma: siparişleri sil",
+  "Ook de bedrijven en gekoppelde gebruikers van deze orders verwijderen": "Bu siparişlerin şirketlerini ve bağlı kullanıcılarını da sil",
+  "Reseller verwijderen": "Bayiyi sil",
+  "Reseller {0} is verwijderd, met {1} orders. Gebruikers verwijderd: {2}, op inactief: {3}, bewaard: {4}. Bedrijven verwijderd: {5}, bewaard: {6}.": "{0} bayisi {1} siparişle birlikte silindi. Silinen kullanıcılar: {2}, pasif: {3}, saklanan: {4}. Silinen şirketler: {5}, saklanan: {6}.",
+  "Reseller {0} is verwijderd. Naar {1}: {2} orders, {3} websites, {4} facturen.": "{0} bayisi silindi. {1} bayisine: {2} sipariş, {3} web sitesi, {4} fatura.",
+  "Reseller {0} verwijderen": "{0} bayisini sil",
+  "Uit: de bedrijven blijven bewaard, de gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "Kapalı: şirketler saklanır, kullanıcılar pasif yapılır ve artık giriş yapamaz.",
+  "Waar moeten de orders, websites en facturen naartoe?": "Siparişler, web siteleri ve faturalar nereye gitsin?",
+  "Reseller {0} verwijderen? Zijn logins vervallen.": "{0} bayisi silinsin mi? Girişleri silinir.",
+  "Reseller {0} is verwijderd.": "{0} bayisi silindi."
 }

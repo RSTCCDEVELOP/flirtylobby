@@ -10327,5 +10327,22 @@
   "Vul deze bij de eerste stap van de installatie in. Geldig tot {0}.": "Fill these in at the first step of the installation. Valid until {0}.",
   "bewaard (ook in gebruik bij iets anders)": "kept (also in use elsewhere)",
   "op inactief gezet": "set to inactive",
-  "verwijderd": "removed"
+  "verwijderd": "removed",
+  "Aan deze reseller hangen: {0} orders ({1} open), {2} websites, {3} facturen en {4} logins. De logins vervallen.": "Linked to this reseller: {0} orders ({1} open), {2} websites, {3} invoices and {4} logins. The logins are removed.",
+  "Alleen wat nergens anders bij hoort wordt verwijderd.": "Only what belongs to nothing else is removed.",
+  "De orders worden verwijderd; de websites hebben daarna geen reseller meer.": "The orders are removed; the websites then have no reseller.",
+  "De orders, de koppelingen met de websites en de facturen gaan naar de gekozen reseller.": "The orders, the links with the websites and the invoices go to the chosen reseller.",
+  "De {0} orders van {1} verwijderen, met de bedrijven en gebruikers die nergens anders bij horen?": "Remove the {0} orders of {1}, with the companies and users that belong to nothing else?",
+  "De {0} orders van {1} verwijderen? De gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "Remove the {0} orders of {1}? The users are set to inactive and can no longer log in.",
+  "Naar reseller {0}": "To reseller {0}",
+  "Niet verplaatsen: de orders verwijderen": "Do not move: remove the orders",
+  "Ook de bedrijven en gekoppelde gebruikers van deze orders verwijderen": "Also remove the companies and linked users of these orders",
+  "Reseller verwijderen": "Remove reseller",
+  "Reseller {0} is verwijderd, met {1} orders. Gebruikers verwijderd: {2}, op inactief: {3}, bewaard: {4}. Bedrijven verwijderd: {5}, bewaard: {6}.": "Reseller {0} was removed, with {1} orders. Users removed: {2}, inactive: {3}, kept: {4}. Companies removed: {5}, kept: {6}.",
+  "Reseller {0} is verwijderd. Naar {1}: {2} orders, {3} websites, {4} facturen.": "Reseller {0} was removed. To {1}: {2} orders, {3} websites, {4} invoices.",
+  "Reseller {0} verwijderen": "Remove reseller {0}",
+  "Uit: de bedrijven blijven bewaard, de gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "Off: the companies are kept, the users are set to inactive and can no longer log in.",
+  "Waar moeten de orders, websites en facturen naartoe?": "Where should the orders, websites and invoices go?",
+  "Reseller {0} verwijderen? Zijn logins vervallen.": "Remove reseller {0}? Its logins are removed.",
+  "Reseller {0} is verwijderd.": "Reseller {0} was removed."
 }

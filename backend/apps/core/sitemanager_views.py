@@ -634,10 +634,21 @@ def reseller_admin(request, pk):
     if (deny := _reseller_guard(request)):
         return deny
     r = _reseller_or_404(pk)
-    if request.method == "DELETE":
-        r.delete()
+    if request.method == "GET" and request.query_params.get("links"):
+        return Response(resellers.links(r))
+    if request.method == "DELETE":  # ?move_to=<id>: its orders, websites and invoices go to that reseller; else ?people=1 also removes the companies and persons of its orders
+        from .models import Reseller
+
+        mt = str(request.query_params.get("move_to") or "")
+        target = Reseller.objects.filter(pk=mt).first() if mt.isdigit() else None
+        if mt and not target:
+            return Response({"detail": "Kies een reseller uit de lijst."}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            out = resellers.delete(r, move_to=target, people=str(request.query_params.get("people") or "") in ("1", "true", "yes"))
+        except resellers.ResellerError as e:
+            return _res_error(e)
         resellers.sync_host()
-        return Response(status=status.HTTP_204_NO_CONTENT)
+        return Response(out)
     if request.method == "PUT":
         try:
             r = resellers.save(r, request.data if isinstance(request.data, dict) else {}, site_url=_site_url_of(r))

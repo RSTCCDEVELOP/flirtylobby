@@ -10293,5 +10293,22 @@
   "Vul deze bij de eerste stap van de installatie in. Geldig tot {0}.": "请在安装的第一步填写。有效期至 {0}。",
   "bewaard (ook in gebruik bij iets anders)": "保留（在其他地方也在使用）",
   "op inactief gezet": "已停用",
-  "verwijderd": "已删除"
+  "verwijderd": "已删除",
+  "Aan deze reseller hangen: {0} orders ({1} open), {2} websites, {3} facturen en {4} logins. De logins vervallen.": "与此经销商关联：{0} 个订单（{1} 个未完成）、{2} 个网站、{3} 张发票和 {4} 个登录。登录将被删除。",
+  "Alleen wat nergens anders bij hoort wordt verwijderd.": "只删除不属于其他任何内容的项目。",
+  "De orders worden verwijderd; de websites hebben daarna geen reseller meer.": "订单将被删除；网站将不再有经销商。",
+  "De orders, de koppelingen met de websites en de facturen gaan naar de gekozen reseller.": "订单、网站关联和发票将转给所选经销商。",
+  "De {0} orders van {1} verwijderen, met de bedrijven en gebruikers die nergens anders bij horen?": "删除 {1} 的 {0} 个订单，以及不属于其他内容的公司和用户？",
+  "De {0} orders van {1} verwijderen? De gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "删除 {1} 的 {0} 个订单？用户将被停用，无法再登录。",
+  "Naar reseller {0}": "转给经销商 {0}",
+  "Niet verplaatsen: de orders verwijderen": "不转移：删除订单",
+  "Ook de bedrijven en gekoppelde gebruikers van deze orders verwijderen": "同时删除这些订单的公司和关联用户",
+  "Reseller verwijderen": "删除经销商",
+  "Reseller {0} is verwijderd, met {1} orders. Gebruikers verwijderd: {2}, op inactief: {3}, bewaard: {4}. Bedrijven verwijderd: {5}, bewaard: {6}.": "已删除经销商 {0} 及其 {1} 个订单。删除的用户：{2}，停用：{3}，保留：{4}。删除的公司：{5}，保留：{6}。",
+  "Reseller {0} is verwijderd. Naar {1}: {2} orders, {3} websites, {4} facturen.": "已删除经销商 {0}。转给 {1}：{2} 个订单、{3} 个网站、{4} 张发票。",
+  "Reseller {0} verwijderen": "删除经销商 {0}",
+  "Uit: de bedrijven blijven bewaard, de gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "关闭：保留公司，用户将被停用且无法再登录。",
+  "Waar moeten de orders, websites en facturen naartoe?": "订单、网站和发票应转到哪里？",
+  "Reseller {0} verwijderen? Zijn logins vervallen.": "删除经销商 {0}？其登录将被删除。",
+  "Reseller {0} is verwijderd.": "已删除经销商 {0}。"
 }

@@ -10293,5 +10293,22 @@
   "Vul deze bij de eerste stap van de installatie in. Geldig tot {0}.": "Введите их на первом шаге установки. Действительны до {0}.",
   "bewaard (ook in gebruik bij iets anders)": "сохранён (используется и в другом месте)",
   "op inactief gezet": "сделан неактивным",
-  "verwijderd": "удалён"
+  "verwijderd": "удалён",
+  "Aan deze reseller hangen: {0} orders ({1} open), {2} websites, {3} facturen en {4} logins. De logins vervallen.": "Связано с этим реселлером: заказов {0} (открытых {1}), сайтов {2}, счетов {3} и логинов {4}. Логины удаляются.",
+  "Alleen wat nergens anders bij hoort wordt verwijderd.": "Удаляется только то, что больше ни к чему не относится.",
+  "De orders worden verwijderd; de websites hebben daarna geen reseller meer.": "Заказы удаляются; у сайтов больше не будет реселлера.",
+  "De orders, de koppelingen met de websites en de facturen gaan naar de gekozen reseller.": "Заказы, связи с сайтами и счета переходят к выбранному реселлеру.",
+  "De {0} orders van {1} verwijderen, met de bedrijven en gebruikers die nergens anders bij horen?": "Удалить заказы ({0}) реселлера {1} вместе с компаниями и пользователями, которые больше ни к чему не относятся?",
+  "De {0} orders van {1} verwijderen? De gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "Удалить заказы ({0}) реселлера {1}? Пользователи станут неактивными и не смогут войти.",
+  "Naar reseller {0}": "Реселлеру {0}",
+  "Niet verplaatsen: de orders verwijderen": "Не переносить: удалить заказы",
+  "Ook de bedrijven en gekoppelde gebruikers van deze orders verwijderen": "Также удалить компании и связанных пользователей этих заказов",
+  "Reseller verwijderen": "Удалить реселлера",
+  "Reseller {0} is verwijderd, met {1} orders. Gebruikers verwijderd: {2}, op inactief: {3}, bewaard: {4}. Bedrijven verwijderd: {5}, bewaard: {6}.": "Реселлер {0} удалён вместе с заказами ({1}). Пользователей удалено: {2}, неактивных: {3}, сохранено: {4}. Компаний удалено: {5}, сохранено: {6}.",
+  "Reseller {0} is verwijderd. Naar {1}: {2} orders, {3} websites, {4} facturen.": "Реселлер {0} удалён. Реселлеру {1}: заказов {2}, сайтов {3}, счетов {4}.",
+  "Reseller {0} verwijderen": "Удалить реселлера {0}",
+  "Uit: de bedrijven blijven bewaard, de gebruikers worden op inactief gezet en kunnen niet meer inloggen.": "Выкл.: компании сохраняются, пользователи становятся неактивными и не могут войти.",
+  "Waar moeten de orders, websites en facturen naartoe?": "Куда перенести заказы, сайты и счета?",
+  "Reseller {0} verwijderen? Zijn logins vervallen.": "Удалить реселлера {0}? Его логины будут удалены.",
+  "Reseller {0} is verwijderd.": "Реселлер {0} удалён."
 }

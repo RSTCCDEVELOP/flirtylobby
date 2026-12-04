@@ -464,3 +464,40 @@ def default_reseller():
         return Reseller.objects.create(**vals)
     except Exception:  # noqa: BLE001
         return None
+
+
+# ── deleting a reseller ─────────────────────────────────────────────────────
+def links(r):
+    """What hangs on this reseller (asked before it is deleted): orders of the easy2edit creator, websites, invoices, logins; and the resellers its data can move to."""
+    from .models import Invoice
+
+    orders = list(r.install_orders.all())
+    return {"orders": len(orders), "orders_open": sum(1 for o in orders if o.status == "open"), "sites": r.sites.count(), "invoices": Invoice.objects.filter(reseller=r).count(),
+            "logins": r.logins.count(), "people": sum(1 for o in orders if o.person_id), "targets": [{"id": x.pk, "name": x.name} for x in Reseller.objects.exclude(pk=r.pk).filter(active=True).order_by("name")]}
+
+
+def delete(r, move_to=None, people=False):
+    """Delete a reseller. move_to (a reseller): its orders, websites and invoices go to that one. Without move_to the orders are removed
+    (people=True: also the company and the contact person of each order, when nothing else uses them; else the person is made inactive) and the websites have no reseller.
+    Its logins always go. -> {moved: {orders, sites, invoices}, removed_orders, persons: {deleted, inactive, kept}, entities: {deleted, kept}}."""
+    from django.db import transaction
+
+    from . import creator
+    from .models import Invoice
+
+    out = {"moved": {"orders": 0, "sites": 0, "invoices": 0}, "removed_orders": 0, "persons": {"deleted": 0, "inactive": 0, "kept": 0}, "entities": {"deleted": 0, "kept": 0}}
+    if move_to is not None and move_to.pk == r.pk:
+        raise ResellerError({"move_to": "Kies een andere reseller."})
+    with transaction.atomic():
+        if move_to is not None:
+            out["moved"] = {"orders": r.install_orders.update(reseller=move_to), "sites": r.sites.update(reseller=move_to), "invoices": Invoice.objects.filter(reseller=r).update(reseller=move_to)}
+        else:
+            for o in list(r.install_orders.all()):
+                res = creator.remove(o, people=people)
+                out["removed_orders"] += 1
+                if res["person"]:
+                    out["persons"][res["person"]] += 1
+                if res["entity"]:
+                    out["entities"][res["entity"]] += 1
+        r.delete()
+    return out
