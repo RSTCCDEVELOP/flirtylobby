@@ -350,6 +350,12 @@ def creator_order(request, pk):
         if action == "team":  # the people (of the reseller, the staff) linked to the project
             creator.set_team(order, request.user, request.data.get("team"))
             return Response({**creator.brief(order), "people": creator.team_people(request.user, order)})
+        if action == "design":  # the design picture: the newest picture or PDF of the messages (how=latest, fid) or a picture of the live website (how=screenshot)
+            if request.data.get("how") == "screenshot":
+                creator.design_screenshot(order)
+            else:
+                creator.design_from_message(order, str(request.data.get("fid") or ""))
+            return Response(creator.brief(order))
         if action == "complete":  # the project is finished: it goes to the list of finished orders
             creator.complete(order, request.user)
             return Response(creator.brief(order))

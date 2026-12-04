@@ -10641,5 +10641,13 @@
   "De order van je dashboard halen? Je vindt hem terug onder Mijn bestellingen, en op de orderpagina zet je hem weer terug.": "Retirer la commande de ton tableau de bord ? Tu la retrouves sous Mes commandes, et tu peux la remettre depuis la page de la commande.",
   "Van dashboard halen": "Retirer du tableau de bord",
   "Implementatie": "Implémentation",
-  "Geen bestellingen met dit filter.": "Aucune commande avec ce filtre."
+  "Geen bestellingen met dit filter.": "Aucune commande avec ce filtre.",
+  "Het designbeeld bijwerken naar het laatste bestand: {0}?": "Mettre à jour l'image de design avec le dernier fichier : {0} ?",
+  "Design bijwerken": "Mettre à jour le design",
+  "Nog geen designbeeld.": "Pas encore d'image de design.",
+  "Laatste bestand als design": "Dernier fichier comme design",
+  "Schermafbeelding live website": "Capture du site en ligne",
+  "Een schermafbeelding van de live website wordt gemaakt…": "Une capture du site en ligne est en cours…",
+  "De schermafbeelding van de live website staat nu bij Design.": "La capture du site en ligne est maintenant sous Design.",
+  "Het designbeeld is bijgewerkt.": "L'image de design a été mise à jour."
 }

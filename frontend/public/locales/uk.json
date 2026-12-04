@@ -10641,5 +10641,13 @@
   "De order van je dashboard halen? Je vindt hem terug onder Mijn bestellingen, en op de orderpagina zet je hem weer terug.": "Прибрати замовлення з панелі? Воно залишиться в розділі «Мої замовлення», а на сторінці замовлення його можна повернути.",
   "Van dashboard halen": "Прибрати з панелі",
   "Implementatie": "Впровадження",
-  "Geen bestellingen met dit filter.": "Немає замовлень із цим фільтром."
+  "Geen bestellingen met dit filter.": "Немає замовлень із цим фільтром.",
+  "Het designbeeld bijwerken naar het laatste bestand: {0}?": "Оновити зображення дизайну на останній файл: {0}?",
+  "Design bijwerken": "Оновити дизайн",
+  "Nog geen designbeeld.": "Зображення дизайну ще немає.",
+  "Laatste bestand als design": "Останній файл як дизайн",
+  "Schermafbeelding live website": "Знімок живого сайту",
+  "Een schermafbeelding van de live website wordt gemaakt…": "Створюється знімок живого сайту…",
+  "De schermafbeelding van de live website staat nu bij Design.": "Знімок живого сайту тепер у розділі «Дизайн».",
+  "Het designbeeld is bijgewerkt.": "Зображення дизайну оновлено."
 }

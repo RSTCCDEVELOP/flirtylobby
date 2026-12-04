@@ -10641,5 +10641,13 @@
   "De order van je dashboard halen? Je vindt hem terug onder Mijn bestellingen, en op de orderpagina zet je hem weer terug.": "ダッシュボードから注文を外しますか？「注文履歴」に残り、注文ページから戻せます。",
   "Van dashboard halen": "ダッシュボードから外す",
   "Implementatie": "導入",
-  "Geen bestellingen met dit filter.": "このフィルターに該当する注文はありません。"
+  "Geen bestellingen met dit filter.": "このフィルターに該当する注文はありません。",
+  "Het designbeeld bijwerken naar het laatste bestand: {0}?": "デザイン画像を最新のファイルに更新しますか：{0}？",
+  "Design bijwerken": "デザインを更新",
+  "Nog geen designbeeld.": "デザイン画像はまだありません。",
+  "Laatste bestand als design": "最新ファイルをデザインに",
+  "Schermafbeelding live website": "公開サイトのスクリーンショット",
+  "Een schermafbeelding van de live website wordt gemaakt…": "公開サイトのスクリーンショットを作成中…",
+  "De schermafbeelding van de live website staat nu bij Design.": "公開サイトのスクリーンショットがデザインに追加されました。",
+  "Het designbeeld is bijgewerkt.": "デザイン画像を更新しました。"
 }

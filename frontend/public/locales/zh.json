@@ -10641,5 +10641,13 @@
   "De order van je dashboard halen? Je vindt hem terug onder Mijn bestellingen, en op de orderpagina zet je hem weer terug.": "从仪表板移除该订单？你仍可在“我的订单”中找到它，并可在订单页面重新显示。",
   "Van dashboard halen": "从仪表板移除",
   "Implementatie": "实施",
-  "Geen bestellingen met dit filter.": "没有符合此筛选条件的订单。"
+  "Geen bestellingen met dit filter.": "没有符合此筛选条件的订单。",
+  "Het designbeeld bijwerken naar het laatste bestand: {0}?": "将设计图片更新为最新文件：{0}？",
+  "Design bijwerken": "更新设计",
+  "Nog geen designbeeld.": "还没有设计图片。",
+  "Laatste bestand als design": "将最新文件设为设计",
+  "Schermafbeelding live website": "在线网站截图",
+  "Een schermafbeelding van de live website wordt gemaakt…": "正在生成在线网站截图…",
+  "De schermafbeelding van de live website staat nu bij Design.": "在线网站截图现已放入“设计”。",
+  "Het designbeeld is bijgewerkt.": "设计图片已更新。"
 }

@@ -10641,5 +10641,13 @@
   "De order van je dashboard halen? Je vindt hem terug onder Mijn bestellingen, en op de orderpagina zet je hem weer terug.": "Hapus pesanan dari dasbormu? Kamu tetap menemukannya di Pesanan saya, dan di halaman pesanan kamu bisa mengembalikannya.",
   "Van dashboard halen": "Hapus dari dasbor",
   "Implementatie": "Implementasi",
-  "Geen bestellingen met dit filter.": "Tidak ada pesanan dengan filter ini."
+  "Geen bestellingen met dit filter.": "Tidak ada pesanan dengan filter ini.",
+  "Het designbeeld bijwerken naar het laatste bestand: {0}?": "Perbarui gambar desain ke file terbaru: {0}?",
+  "Design bijwerken": "Perbarui desain",
+  "Nog geen designbeeld.": "Belum ada gambar desain.",
+  "Laatste bestand als design": "File terbaru sebagai desain",
+  "Schermafbeelding live website": "Tangkapan layar situs live",
+  "Een schermafbeelding van de live website wordt gemaakt…": "Tangkapan layar situs live sedang dibuat…",
+  "De schermafbeelding van de live website staat nu bij Design.": "Tangkapan layar situs live sekarang ada di Desain.",
+  "Het designbeeld is bijgewerkt.": "Gambar desain telah diperbarui."
 }

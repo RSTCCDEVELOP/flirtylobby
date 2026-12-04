@@ -695,3 +695,28 @@ def test_a_reseller_sees_only_his_own_projects(server):
     assert [o["reseller"] for o in conf["orders"]] == ["Studio2"] and {p["email"] for p in conf["people"]} == {"jan@studio2.nl"}
     theirs = InstallOrder.objects.get(reseller=other)
     assert client(jan).get(f"/api/easy2edit/creator/{theirs.pk}/").status_code == 404
+
+
+def test_the_design_picture_follows_the_newest_file_and_the_live_website(server, monkeypatch, tmp_path, settings):
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    from apps.communication import sending
+    from apps.core import siteshots
+
+    settings.SITE_DIR = tmp_path
+    monkeypatch.setattr(sending, "send_email", lambda *a, **kw: None)
+    monkeypatch.setattr(siteshots, "capture", lambda url, **kw: b"\xff\xd8\xff jpg")
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    assert client(plus).post("/api/easy2edit/creator/", form(send_mail=False), format="json").status_code == 201
+    o = InstallOrder.objects.get()
+    assert client(plus).get(f"/api/easy2edit/creator/{o.pk}/").json()["design_latest"] is None
+    f = client(plus).post(f"/api/easy2edit/creator/{o.pk}/talk/files/", {"file": SimpleUploadedFile("ontwerp.png", b"\x89PNG x", content_type="image/png")}, format="multipart").json()
+    client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "update", "text": "Het ontwerp", "files": [f]}, format="json")
+    latest = client(plus).get(f"/api/easy2edit/creator/{o.pk}/").json()["design_latest"]
+    assert latest["id"] == f["id"] and latest["name"] == "ontwerp.png"
+    res = client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "design", "how": "latest"}, format="json").json()
+    assert res["design"]["files"][0]["name"] == "ontwerp.png" and res["design_latest"] is None  # asked once per file
+    pic = res["design"]["files"][0]["id"]
+    assert client(plus).get(f"/api/easy2edit/creator/design/{pic}/").status_code == 200
+    res = client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "design", "how": "screenshot"}, format="json").json()
+    assert res["design"]["files"][0]["name"].startswith("homepage-") and res["design"]["history"][0]["id"] == pic

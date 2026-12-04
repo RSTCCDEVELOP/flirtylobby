@@ -10641,5 +10641,13 @@
   "De order van je dashboard halen? Je vindt hem terug onder Mijn bestellingen, en op de orderpagina zet je hem weer terug.": "ऑर्डर को डैशबोर्ड से हटाएं? यह मेरे ऑर्डर में मिलेगा, और ऑर्डर पेज से आप इसे वापस ला सकते हैं।",
   "Van dashboard halen": "डैशबोर्ड से हटाएं",
   "Implementatie": "कार्यान्वयन",
-  "Geen bestellingen met dit filter.": "इस फ़िल्टर के साथ कोई ऑर्डर नहीं।"
+  "Geen bestellingen met dit filter.": "इस फ़िल्टर के साथ कोई ऑर्डर नहीं।",
+  "Het designbeeld bijwerken naar het laatste bestand: {0}?": "डिज़ाइन चित्र को नवीनतम फ़ाइल में अपडेट करें: {0}?",
+  "Design bijwerken": "डिज़ाइन अपडेट करें",
+  "Nog geen designbeeld.": "अभी कोई डिज़ाइन चित्र नहीं।",
+  "Laatste bestand als design": "नवीनतम फ़ाइल को डिज़ाइन बनाएं",
+  "Schermafbeelding live website": "लाइव वेबसाइट का स्क्रीनशॉट",
+  "Een schermafbeelding van de live website wordt gemaakt…": "लाइव वेबसाइट का स्क्रीनशॉट बनाया जा रहा है…",
+  "De schermafbeelding van de live website staat nu bij Design.": "लाइव वेबसाइट का स्क्रीनशॉट अब डिज़ाइन में है।",
+  "Het designbeeld is bijgewerkt.": "डिज़ाइन चित्र अपडेट हो गया।"
 }

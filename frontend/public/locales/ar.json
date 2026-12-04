@@ -10641,5 +10641,13 @@
   "De order van je dashboard halen? Je vindt hem terug onder Mijn bestellingen, en op de orderpagina zet je hem weer terug.": "إزالة الطلب من لوحتك؟ ستجده ضمن طلباتي، ويمكنك إعادته من صفحة الطلب.",
   "Van dashboard halen": "إزالة من اللوحة",
   "Implementatie": "تنفيذ",
-  "Geen bestellingen met dit filter.": "لا توجد طلبات بهذا الفلتر."
+  "Geen bestellingen met dit filter.": "لا توجد طلبات بهذا الفلتر.",
+  "Het designbeeld bijwerken naar het laatste bestand: {0}?": "تحديث صورة التصميم إلى أحدث ملف: {0}؟",
+  "Design bijwerken": "تحديث التصميم",
+  "Nog geen designbeeld.": "لا توجد صورة تصميم بعد.",
+  "Laatste bestand als design": "أحدث ملف كتصميم",
+  "Schermafbeelding live website": "لقطة شاشة للموقع المباشر",
+  "Een schermafbeelding van de live website wordt gemaakt…": "يتم إنشاء لقطة شاشة للموقع المباشر…",
+  "De schermafbeelding van de live website staat nu bij Design.": "لقطة شاشة الموقع المباشر موجودة الآن ضمن التصميم.",
+  "Het designbeeld is bijgewerkt.": "تم تحديث صورة التصميم."
 }

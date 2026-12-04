@@ -82,7 +82,12 @@ function OrderFacts({ o }) {
   );
 }
 
-export default function OrderView({ o, staff = false, busy = false, onUpdate, onMessage, onMailUpdate, onPoll, onTask, onAnswer, onInvoice, onComplete, actions = null }) {
+export default function OrderView({ o, staff = false, busy = false, onUpdate, onMessage, onMailUpdate, onPoll, onTask, onAnswer, onInvoice, onComplete: onCompleteRaw, onDesign, actions = null }) {
+  const onComplete = onCompleteRaw ? async () => {  // finished: a picture of the homepage of the live website becomes the design picture (in the background)
+    const ok = await onCompleteRaw();
+    if (ok !== false && onDesign) onDesign({ how: "screenshot", quiet: true });
+    return ok;
+  } : null;
   const [invoicing, setInvoicing] = useState(false);  // the pop-up that sends the invoice
   // While the order is open: every 30 seconds look for new messages in the background (only when this tab of the browser is visible).
   const poll = useRef(onPoll);
@@ -123,7 +128,7 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
       <Tabs tabs={[["info", "Info"], ["updates", "Updates", null, ups.length || null]]} value={tab} onChange={setTab} />
       {tab === "info" && <>
         <ol className="wz-steps">{st.map((x, i) => <li key={x.key} className={i === at ? "on" : i < at ? "done" : ""}><button type="button" disabled><span className="wz-n">{i < at ? "✓" : i + 1}</span><span>{tx(x.label)}</span></button></li>)}</ol>
-        <WithDesign o={o}>
+        <WithDesign o={o} staff={staff} busy={busy} onDesign={onDesign}>
           {!!(o.code || o.licence) && (
             <div className="pgs-card" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".8rem 2rem", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
               <CopyValue label="Licentiesleutel" value={o.licence} size="1.2rem" />
@@ -151,7 +156,7 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
         <StageTasks o={o} staff={staff} topic={topic} busy={busy} onTask={onTask} onAnswer={staff || (o.stages || []).findIndex((x) => x.key === topic) <= at ? onAnswer : null} onInvoice={onInvoice ? () => setInvoicing(true) : null} />
         <Chat o={o} staff={staff} topic={topic} busy={busy} onMailUpdate={onMailUpdate} />
         {(staff ? onUpdate : onMessage) && <Composer o={o} staff={staff} busy={busy} topic={topic} onUpdate={onUpdate} onMessage={onMessage} onMoved={setTopic} />}
-        {staff && onUpdate && <FinishStage o={o} topic={topic} busy={busy} onUpdate={onUpdate} onMoved={setTopic} onComplete={onComplete} onInvoice={onInvoice ? () => setInvoicing(true) : null} />}
+        {staff && onUpdate && <FinishStage o={o} topic={topic} busy={busy} onDesign={onDesign} onUpdate={onUpdate} onMoved={setTopic} onComplete={onComplete} onInvoice={onInvoice ? () => setInvoicing(true) : null} />}
         {invoicing && <InvoiceDialog o={o} busy={busy} onClose={() => setInvoicing(false)} onSend={async (x) => {
           const ok = await onInvoice(x);
           if (ok && x.mode === "later" && o.stage === "opgeleverd" && !o.completed_at && onComplete) {  // invoiced later by the reseller: the project can be finished now
@@ -317,7 +322,7 @@ function InvoiceDialog({ o, busy, onSend, onClose }) {
 }
 
 // Finish the stage that is open: the order goes to the next stage, with a message to the customer (and an e-mail).
-function FinishStage({ o, topic, busy, onUpdate, onMoved, onComplete, onInvoice }) {
+function FinishStage({ o, topic, busy, onUpdate, onMoved, onComplete, onInvoice, onDesign }) {
   const st = o.stages || [];
   const at = st.findIndex((x) => x.key === o.stage);
   const next = st[at + 1];
@@ -328,7 +333,10 @@ function FinishStage({ o, topic, busy, onUpdate, onMoved, onComplete, onInvoice 
   const finish = async () => {
     const warn = open.length ? tx("Nog open: {0}.", open.map((t) => tx(t.label)).join(", ")) + " " : "";
     if (!(await confirmDialog(warn + tx("De fase {0} afronden en de order naar {1} zetten? De klant krijgt er een bericht en een e-mail over.", tx(st[at].label), tx(next.label)), { okLabel: tx("Stap afronden") }))) return;
-    if (await onUpdate({ stage: next.key, topic: next.key, text: `De fase ${st[at].label} is afgerond. We gaan verder met ${next.label}.`, finished: true, notify: true, files: [] })) onMoved?.(next.key);
+    if (!(await onUpdate({ stage: next.key, topic: next.key, text: `De fase ${st[at].label} is afgerond. We gaan verder met ${next.label}.`, finished: true, notify: true, files: [] }))) return;
+    onMoved?.(next.key);
+    const latest = o.design_latest;  // at every finished stage: the design picture to the newest file of the messages?
+    if (latest && onDesign && (await confirmDialog(tx("Het designbeeld bijwerken naar het laatste bestand: {0}?", latest.name), { okLabel: tx("Design bijwerken"), cancelLabel: tx("Niet nu") }))) await onDesign({ how: "latest", fid: latest.id });
   };
   return (
     <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: ".8rem", flexWrap: "wrap" }}>
@@ -577,19 +585,25 @@ function FileViewer({ f, path, onClose }) {
 }
 
 // A card with design files (pictures or PDFs the customer uploaded): two columns, the text left and the files right (a click downloads the file).
-export function WithDesign({ o, children }) {
+export function WithDesign({ o, children, staff = false, busy = false, onDesign = null }) {
   const files = o.design?.files || [];
-  if (!files.length) return children;
+  const tools = staff && onDesign;  // the team: the newest file of the messages, or a picture of the live website, as the design picture
+  if (!files.length && !tools) return children;
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1rem 1.4rem", alignItems: "start" }}>
       <div style={{ display: "grid", gap: "1rem", minWidth: 0 }}>{children}</div>
       <div style={{ display: "grid", gap: ".6rem" }}>
         <strong>{tx("Design")}</strong>
+        {!files.length && <small className="muted">{tx("Nog geen designbeeld.")}</small>}
         <div style={{ display: "grid", gridTemplateColumns: files.length > 1 ? "repeat(auto-fill, minmax(140px, 1fr))" : "1fr", gap: ".6rem" }}>
           {files.map((x) => (
             <DesignFile key={x.id} x={x} many={files.length > 1} />
           ))}
         </div>
+        {tools && <div style={{ display: "flex", gap: ".4rem", flexWrap: "wrap" }}>
+          {o.design_latest && <button type="button" className="btn sm" disabled={busy} title={o.design_latest.name} onClick={() => onDesign({ how: "latest", fid: o.design_latest.id })}>{tx("Laatste bestand als design")}</button>}
+          {o.frontend_url && <button type="button" className="btn sm" disabled={busy} onClick={() => onDesign({ how: "screenshot" })}>{tx("Schermafbeelding live website")}</button>}
+        </div>}
       </div>
     </div>
   );

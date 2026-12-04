@@ -294,6 +294,11 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
       <OrderView key={view.id} o={view} staff busy={acting}
         onInvoice={async ({ mode, files, text, own }) => { try { await api(`/easy2edit/creator/${view.id}/`, { method: "POST", body: { action: "invoice", mode, files, text, own: !!own } }); await openOrder(view.id); setMsg({ ok: true, text: mode === "later" ? tx("Genoteerd: de klant wordt later gefactureerd.") : own ? tx("Genoteerd: de factuur komt uit de eigen administratie van de reseller.") : tx("De factuur is verstuurd naar {0}.", view.contact_email) }); return true; } catch (e) { setMsg({ ok: false, text: errorText(e) }); return false; } }}
+        onDesign={async ({ how, fid, quiet }) => {  // the design picture: the newest file of the messages, or a picture of the live website (that takes a while)
+          if (how === "screenshot") setMsg({ ok: true, text: tx("Een schermafbeelding van de live website wordt gemaakt…") });
+          try { await api(`/easy2edit/creator/${view.id}/`, { method: "POST", body: { action: "design", how, fid } }); await openOrder(view.id); setMsg({ ok: true, text: how === "screenshot" ? tx("De schermafbeelding van de live website staat nu bij Design.") : tx("Het designbeeld is bijgewerkt.") }); return true; }
+          catch (e) { setMsg({ ok: false, text: errorText(e) }); return false; }
+        }}
         onComplete={async () => { try { await api(`/easy2edit/creator/${view.id}/`, { method: "POST", body: { action: "complete" } }); await openOrder(view.id); setMsg({ ok: true, text: tx("Het project is afgerond.") }); return true; } catch (e) { setMsg({ ok: false, text: errorText(e) }); return false; } }}
         onTask={async (stage, key, change) => { try { await api(`/easy2edit/creator/${view.id}/`, { method: "POST", body: { action: "task", stage, key, ...change } }); await openOrder(view.id); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } }}
         onPoll={() => { const id = view.id; api(`/easy2edit/creator/${id}/?lang=${getLanguage()}`).then((r) => setView((v) => (v && v.id === id ? r : v))).catch(() => {}); }}

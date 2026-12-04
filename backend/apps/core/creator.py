@@ -268,6 +268,67 @@ def _msg_files(order, raw):
     return out
 
 
+def latest_design_file(order):
+    """The newest picture or PDF in the messages of the order ({id, name, type}), when it is not the design picture yet; else None. Asked at every finished stage."""
+    d = order.data or {}
+    used = ((d.get("design") or {}).get("from")) or ""
+    for u in reversed(d.get("updates") or []):
+        for f in reversed(u.get("files") or []):
+            if str(f.get("type") or "").startswith("image/") or f.get("type") == "application/pdf":
+                return None if f.get("id") == used else {"id": f.get("id"), "name": f.get("name"), "type": f.get("type")}
+    return None
+
+
+def _set_design(order, path, name, source):
+    """Make this file (a picture or a PDF) the design picture of the order. The design files it had stay kept (design.history) and go when the order is removed."""
+    import shutil
+
+    ext = path.suffix.lower()
+    fid = secrets.token_hex(12)
+    shutil.copyfile(path, design_dir() / f"{fid}{ext}")
+    if ext == ".pdf":
+        _pdf_thumb(design_dir() / f"{fid}{ext}", fid)
+    d = dict(order.data or {})
+    des = dict(d.get("design") or {"mode": "later"})
+    des["history"] = [*(des.get("history") or []), *(des.get("files") or [])][-20:]
+    des["files"] = [{"id": fid, "name": str(name)[:120], "size": path.stat().st_size, "type": DESIGN_EXT[ext]}]
+    des["from"] = source
+    d["design"] = des
+    order.data = d
+    order.save(update_fields=["data"])
+    return order
+
+
+def design_from_message(order, fid=""):
+    """The design picture becomes the newest picture or PDF of the messages (or this file of the messages)."""
+    f = {"id": fid} if fid else latest_design_file(order)
+    path = _msg_path(order, (f or {}).get("id"))
+    if not path or path.suffix.lower() not in DESIGN_EXT:
+        raise CreatorError("Er is geen afbeelding of PDF in de berichten om als design te gebruiken.")
+    name = next((x.get("name") for u in (order.data or {}).get("updates") or [] for x in u.get("files") or [] if x.get("id") == f["id"]), None) or path.name
+    return _set_design(order, path, name, f["id"])
+
+
+def design_screenshot(order):
+    """A picture of the homepage of the live website becomes the design picture (when the project is finished). Raises CreatorError."""
+    import tempfile
+
+    from . import siteshots
+
+    url = str((order.data or {}).get("frontend_url") or "").strip()
+    if not url:
+        raise CreatorError("Deze order heeft geen adres van de website.")
+    try:
+        jpg = siteshots.capture(url)
+    except siteshots.ShotError as e:
+        raise CreatorError(f"Geen schermafbeelding: {e}")
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "homepage.jpg"
+        path.write_bytes(jpg)
+        host = re.sub(r"^https?://", "", url).strip("/").split("/")[0]
+        return _set_design(order, path, f"homepage-{host}.jpg", "screenshot")
+
+
 def message_file(order, fid, thumb=False):
     """(path, content type, name) of a file of a message of this order (thumb: the small picture of a PDF, or the picture itself); else None."""
     path = _msg_path(order, fid)
@@ -950,7 +1011,7 @@ def complete(order, user):
     d["completed_at"] = timezone.now().isoformat(timespec="minutes")
     order.data = d
     order.save(update_fields=["data"])
-    return order
+    return order  # (the screen then asks for a picture of the live website: action design, how=screenshot)
 
 
 def stage_of(o):
@@ -1078,7 +1139,8 @@ def remove(order, people=False):
 
     person, entity = order.person, order.entity
     out = {"removed": True, "person": "", "entity": "", "files": 0, "invoices": 0, "invoices_kept": 0}
-    for x in ((order.data or {}).get("design") or {}).get("files") or []:  # the design proposals go with it
+    des = (order.data or {}).get("design") or {}
+    for x in [*(des.get("files") or []), *(des.get("history") or [])]:  # the design proposals go with it (also the earlier design pictures)
         path = _design_path(x.get("id"))
         if path:
             path.unlink(missing_ok=True)
@@ -1198,7 +1260,7 @@ def brief(o):
             "renew_months": d.get("renew_months"), "license_until": d.get("license_until", ""), "reseller": o.reseller.name if o.reseller else "", "entity_id": o.entity_id, "person_id": o.person_id,
             "site": {"id": o.site.pk, "name": o.site.name, "url": o.site.url} if o.site else None, "created_at": o.created_at.isoformat(timespec="minutes"),
             "expires_at": o.expires_at.date().isoformat() if o.expires_at else "", "used_at": o.used_at.isoformat(timespec="minutes") if o.used_at else "", "mailed_to": o.mailed_to,
-            "stage": stage_of(o), "updates": list(reversed([{**u, "id": u.get("id") or f"i{n}", "from": u.get("from") or ("customer" if u.get("text") == "De offerte is akkoord gegeven." else "team")} for n, u in enumerate(d.get("updates") or [])])), "stages": [{"key": k, "label": v} for k, v in STAGES if k != "offerte" or o.status == "quote" or d.get("accepted_at")], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}, "tasks": d.get("tasks") or {}, "task_ask": d.get("task_ask") or {}, "task_answers": d.get("task_answers") or {}, "stage_tasks": STAGE_TASKS, "completed_at": d.get("completed_at", ""), "invoice_sent": invoice_sent(o), "invoice": d.get("invoice") or {}, "team": team_of(o)}
+            "stage": stage_of(o), "updates": list(reversed([{**u, "id": u.get("id") or f"i{n}", "from": u.get("from") or ("customer" if u.get("text") == "De offerte is akkoord gegeven." else "team")} for n, u in enumerate(d.get("updates") or [])])), "stages": [{"key": k, "label": v} for k, v in STAGES if k != "offerte" or o.status == "quote" or d.get("accepted_at")], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}, "tasks": d.get("tasks") or {}, "task_ask": d.get("task_ask") or {}, "task_answers": d.get("task_answers") or {}, "stage_tasks": STAGE_TASKS, "completed_at": d.get("completed_at", ""), "invoice_sent": invoice_sent(o), "invoice": d.get("invoice") or {}, "team": team_of(o), "design_latest": latest_design_file(o)}
 
 
 def orders_for(user):

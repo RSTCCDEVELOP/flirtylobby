@@ -10641,5 +10641,13 @@
   "De order van je dashboard halen? Je vindt hem terug onder Mijn bestellingen, en op de orderpagina zet je hem weer terug.": "Sipariş panelinden kaldırılsın mı? Siparişlerim altında bulursun, sipariş sayfasından geri ekleyebilirsin.",
   "Van dashboard halen": "Panelden kaldır",
   "Implementatie": "Uygulama",
-  "Geen bestellingen met dit filter.": "Bu filtreyle sipariş yok."
+  "Geen bestellingen met dit filter.": "Bu filtreyle sipariş yok.",
+  "Het designbeeld bijwerken naar het laatste bestand: {0}?": "Tasarım görseli en son dosyayla güncellensin mi: {0}?",
+  "Design bijwerken": "Tasarımı güncelle",
+  "Nog geen designbeeld.": "Henüz tasarım görseli yok.",
+  "Laatste bestand als design": "Son dosyayı tasarım yap",
+  "Schermafbeelding live website": "Canlı web sitesinin ekran görüntüsü",
+  "Een schermafbeelding van de live website wordt gemaakt…": "Canlı web sitesinin ekran görüntüsü alınıyor…",
+  "De schermafbeelding van de live website staat nu bij Design.": "Canlı web sitesinin ekran görüntüsü artık Tasarım'da.",
+  "Het designbeeld is bijgewerkt.": "Tasarım görseli güncellendi."
 }
