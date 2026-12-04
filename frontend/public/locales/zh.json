@@ -10397,5 +10397,7 @@
   "Sleep bestanden hierheen of klik om te kiezen": "将文件拖到这里或点击选择",
   "Afbeeldingen of PDF, maximaal 20 MB per bestand": "图片或PDF，每个文件最大20 MB",
   "Een website is niet geldig. Gebruik bijvoorbeeld www.voorbeeld.nl.": "有一个网站无效。请使用例如 www.voorbeeld.nl。",
-  "Geef maximaal 5 websites op.": "最多填写5个网站。"
+  "Geef maximaal 5 websites op.": "最多填写5个网站。",
+  "Sleep een link hierheen, plak met Ctrl+V of klik om te typen": "将链接拖到这里、用 Ctrl+V 粘贴或点击输入",
+  "Afbeeldingen of PDF, maximaal 20 MB per bestand. Een afbeelding kun je ook plakken met Ctrl+V.": "图片或PDF，每个文件最大20 MB。也可以用 Ctrl+V 粘贴图片。"
 }

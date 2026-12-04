@@ -10397,5 +10397,7 @@
   "Sleep bestanden hierheen of klik om te kiezen": "ここにファイルをドラッグするか、クリックして選択",
   "Afbeeldingen of PDF, maximaal 20 MB per bestand": "画像またはPDF、1ファイル最大20 MB",
   "Een website is niet geldig. Gebruik bijvoorbeeld www.voorbeeld.nl.": "ウェブサイトが無効です。例：www.voorbeeld.nl",
-  "Geef maximaal 5 websites op.": "ウェブサイトは最大5件までです。"
+  "Geef maximaal 5 websites op.": "ウェブサイトは最大5件までです。",
+  "Sleep een link hierheen, plak met Ctrl+V of klik om te typen": "リンクをここにドラッグ、Ctrl+Vで貼り付け、またはクリックして入力",
+  "Afbeeldingen of PDF, maximaal 20 MB per bestand. Een afbeelding kun je ook plakken met Ctrl+V.": "画像またはPDF、1ファイル最大20 MB。画像はCtrl+Vで貼り付けることもできます。"
 }

@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import KvkSearch from "../../../../components/KvkSearch";
 import PhoneInput from "../../../../components/PhoneInput";
 import Tabs from "../../../../components/Tabs";
-import { IconEdit, IconGrid, IconPlus, IconUpload, IconImage, IconRefresh, IconSearch, IconTrash, IconHistory, PresetIcon } from "../../../../components/Icons";
+import { IconEdit, IconGrid, IconLink, IconPlus, IconUpload, IconImage, IconRefresh, IconSearch, IconTrash, IconHistory, PresetIcon } from "../../../../components/Icons";
 import { api, apiBase, apiUpload, downloadFile, mediaUrl, downloadPost, errorText } from "../../../../lib/api";
 import { confirmDialog } from "../../../../lib/dialog";
 import { getLanguage, tx } from "../../../../lib/t";
@@ -406,6 +406,13 @@ const DESIGN = [
   ["later", "Geen keuze, later", "Het design wordt later gekozen.", "history"],
 ];
 const SITES_MAX = 5;  // websites the customer likes (custom made)
+// the web addresses in a text (pasted or dropped): https://..., www.... or a bare domain
+const urlsIn = (text) => {
+  const t = String(text || "");
+  const found = t.match(/(https?:\/\/[^\s<>"']+|www\.[^\s<>"']+)/gi) || [];
+  if (!found.length && /^\s*([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?\s*$/i.test(t)) found.push(t.trim());
+  return found.map((u) => u.replace(/[.,;)\]]+$/, ""));
+};
 const DESIGN_ICON = { edit: IconEdit, grid: IconGrid, image: IconImage, history: IconHistory };
 
 function designError(d) {
@@ -453,6 +460,30 @@ function DesignStep({ conf, d, err, onChange }) {
     setBusy(false); setReplacing(-1);
   };
   const remove = (i) => onChange({ ...d, files: (d.files || []).filter((_, n) => n !== i) });
+  const [siteOver, setSiteOver] = useState(false);
+  const addSites = (list) => {
+    const have = (d.sites || []).filter((x) => String(x).trim());
+    const norm = (u) => u.replace(/^https?:\/\//i, "").replace(/\/$/, "").toLowerCase();
+    const add = list.filter((u, i) => !have.some((x) => norm(x) === norm(u)) && list.findIndex((y) => norm(y) === norm(u)) === i);
+    if (add.length) onChange({ ...d, sites: [...have, ...add].slice(0, SITES_MAX) });
+  };
+  // Ctrl+V on this screen (not in a text field): a web address is added to the websites (custom made), a picture or PDF to the files
+  const latest = useRef({});
+  latest.current = { d, add, addSites };
+  useEffect(() => {
+    if (d.mode !== "custom" && d.mode !== "proposal") return undefined;
+    const onPaste = (e) => {
+      const el = document.activeElement;
+      if (el && (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && !["button", "checkbox", "radio", "file"].includes(el.type)) || el.isContentEditable)) return;
+      const { d: cur, add: addFiles, addSites: addS } = latest.current;
+      const files = Array.from(e.clipboardData?.files || []).filter((f) => /^image\/|pdf$/.test(f.type));
+      if (files.length) { e.preventDefault(); addFiles(files); return; }
+      const urls = urlsIn(e.clipboardData?.getData("text/plain"));
+      if (urls.length && cur.mode === "custom") { e.preventDefault(); addS(urls); }
+    };
+    document.addEventListener("paste", onPaste);
+    return () => document.removeEventListener("paste", onPaste);
+  }, [d.mode]);
   const open = async (x) => {
     if (x.url) { window.open(x.url, "_blank", "noopener"); return; }
     try { await downloadFile(`/easy2edit/creator/design/${x.id}/`, x.name); } catch (e) { setUpErr(errorText(e)); }
@@ -474,7 +505,7 @@ function DesignStep({ conf, d, err, onChange }) {
                 border: `2px dashed ${over ? "var(--blue)" : "color-mix(in srgb, var(--blue) 35%, transparent)"}`, background: over ? "color-mix(in srgb, var(--blue) 12%, var(--card))" : "var(--card, #fff)", color: "var(--blue)", transition: "background .15s, border-color .15s" }}>
               <IconUpload width={28} height={28} />
               <strong>{busy ? tx("Bezig met uploaden…") : tx("Sleep bestanden hierheen of klik om te kiezen")}</strong>
-              <small className="muted">{tx("Afbeeldingen of PDF, maximaal 20 MB per bestand")} · {(d.files || []).length}/{max}</small>
+              <small className="muted">{tx("Afbeeldingen of PDF, maximaal 20 MB per bestand. Een afbeelding kun je ook plakken met Ctrl+V.")} · {(d.files || []).length}/{max}</small>
             </div>
           )}
           {!!(d.files || []).length && (
@@ -519,7 +550,18 @@ function DesignStep({ conf, d, err, onChange }) {
               <strong>{tx("Websites die de klant mooi vindt")}<InfoTip text="Voorbeelden van websites die de klant mooi vindt, als inspiratie voor het ontwerp. Maximaal 5." /> <span className="muted" style={{ fontWeight: 400 }}>({(d.sites || []).length}/{SITES_MAX})</span></strong>
               <button type="button" className="btn" disabled={(d.sites || []).length >= SITES_MAX} onClick={() => put("sites")([...(d.sites || []), ""])}><IconPlus width={14} height={14} /> {tx("Website toevoegen")}</button>
             </div>
-            {!(d.sites || []).length ? <p className="muted" style={{ margin: 0 }}>{tx("Nog geen websites toegevoegd.")}</p> : (
+            {(d.sites || []).length < SITES_MAX && (
+              <div role="button" tabIndex={0} onClick={() => put("sites")([...(d.sites || []), ""])} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); put("sites")([...(d.sites || []), ""]); } }}
+                onDragOver={(e) => { e.preventDefault(); setSiteOver(true); }} onDragLeave={() => setSiteOver(false)}
+                onDrop={(e) => { e.preventDefault(); setSiteOver(false); addSites(urlsIn(e.dataTransfer.getData("text/uri-list") || e.dataTransfer.getData("text/plain"))); }}
+                style={{ display: "grid", placeItems: "center", gap: ".3rem", padding: "1.1rem 1rem", textAlign: "center", borderRadius: 12, cursor: "pointer",
+                  border: `2px dashed ${siteOver ? "var(--blue)" : "color-mix(in srgb, var(--blue) 35%, transparent)"}`, background: siteOver ? "color-mix(in srgb, var(--blue) 12%, var(--card))" : "var(--card, #fff)", color: "var(--blue)", transition: "background .15s, border-color .15s" }}>
+                <IconLink width={24} height={24} />
+                <strong>{tx("Sleep een link hierheen, plak met Ctrl+V of klik om te typen")}</strong>
+                <small className="muted">{(d.sites || []).length}/{SITES_MAX}</small>
+              </div>
+            )}
+            {!!(d.sites || []).length && (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: ".7rem 1rem" }}>
                 {(d.sites || []).map((u, i) => (
                   <div key={i} style={{ display: "flex", gap: ".4rem", alignItems: "center" }}>
