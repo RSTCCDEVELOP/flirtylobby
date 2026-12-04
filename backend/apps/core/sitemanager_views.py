@@ -627,6 +627,30 @@ def resellers_admin(request):
                      "sites": [{"id": s.pk, "name": s.name, "url": s.url, "reseller": s.reseller_id} for s in EasySite.objects.all()]})
 
 
+@api_view(["POST"])
+def reseller_logo(request, step):
+    """The logo of a reseller from the internet: find {url: website} -> {logos: [url]}; take {url: picture} -> {logo: /media/...} (into the media library)."""
+    from . import resellers
+
+    if (deny := _reseller_guard(request)):
+        return deny
+    url = str(request.data.get("url") or "")[:500]
+    try:
+        if step == "find":
+            logos = resellers.find_logos(url)
+            return Response({"logos": logos} if logos else {"logos": [], "detail": "Op deze website is geen logo gevonden."})
+        if step == "person":
+            photos = resellers.find_person_photos(url, request.data.get("first_name"), request.data.get("last_name"))
+            return Response({"photos": photos} if photos else {"photos": [], "detail": "Op deze website is geen foto gevonden die bij deze naam past."})
+        if step == "take":
+            return Response({"logo": resellers.take_logo(url, request.user)})
+        if step == "describe":  # a public description written by AI from the content of the website
+            return Response({"info": resellers.describe(url, str(request.data.get("name") or "")[:150], str(request.data.get("lang") or "nl"))})
+    except resellers.ResellerError as e:
+        return _res_error(e)
+    return Response({"detail": "Onbekende stap."}, status=status.HTTP_404_NOT_FOUND)
+
+
 @api_view(["GET", "PUT", "DELETE"])
 def reseller_admin(request, pk):
     from . import resellers

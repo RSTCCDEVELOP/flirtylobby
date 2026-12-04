@@ -11,9 +11,10 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { api, errorText } from "../lib/api";
 import { confirmDialog } from "../lib/dialog";
-import { tx } from "../lib/t";
+import { getLanguage, tx } from "../lib/t";
 import KitScope from "../lib/ui-kit/KitScope";
-import { IconCheck, IconEdit, IconTrash, IconX } from "./Icons";
+import { IconCheck, IconEdit, IconSparkle, IconTrash, IconX } from "./Icons";
+import ImageDrop from "./ImageDrop";
 import KvkSearch from "./KvkSearch";
 import Loading from "./Loading";
 import PhoneInput from "./PhoneInput";
@@ -26,7 +27,7 @@ const ADDR = [["street", "Straat"], ["house_number", "Huisnummer"], ["postal_cod
 const TABS = [["data", "Bedrijf"], ["address", "Adres"], ["info", "Informatie"], ["contact", "Contactpersonen"], ["margin", "Marge"], ["sites", "Websites"], ["logins", "Logins"]];
 const ACCESS = [["user", "User"], ["admin", "Admin"], ["superadmin", "Superadmin"]];
 const ACCESS_HINT = { user: "Gewone gebruiker, zonder extra rechten.", admin: "Beheerder: kan de website beheren (rol Admin).", superadmin: "Superadmin: alle rechten van een superadmin in de website van de klant." };
-const EMPTY = { name: "", active: true, website: "", websites: [], info: "", address: {}, kvk: "", vat_id: "", contacts: {}, rst_share: "", notes: "" };
+const EMPTY = { name: "", logo: "", active: true, website: "", websites: [], info: "", address: {}, kvk: "", vat_id: "", contacts: {}, rst_share: "", notes: "" };
 // how the share of a reseller compares to the standard of the price list: {kind: higher|lower|same, diff}
 const compare = (own, def) => { const d = Math.round((Number(own) - Number(def)) * 100) / 100; return { kind: d > 0 ? "higher" : d < 0 ? "lower" : "same", diff: Math.abs(d) }; };
 const ShareBadge = ({ own, def }) => { const c = compare(own, def); return <span className={`e2e-badge ${c.kind === "higher" ? "e2e-badge--success" : ""}`}>{c.kind === "same" ? tx("Gelijk aan de standaard") : c.kind === "higher" ? tx("Hoger dan de standaard ({0}%)", `+${c.diff}`) : tx("Lager dan de standaard ({0}%)", `-${c.diff}`)}</span>; };
@@ -212,10 +213,23 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
       address: { ...(o.address || {}), ...Object.fromEntries(["street", "house_number", "postal_code", "city", "country"].filter((x) => v(k[x])).map((x) => [x, v(k[x])])) },
       website: o.website || (v(k.website) ? (/^https?:\/\//i.test(v(k.website)) ? v(k.website) : `https://${v(k.website)}`) : ""), email: o.email || v(k.email), phone: o.phone || v(k.phone) }));
   };
+  // pictures from the internet: the logo from the website of the reseller, a photo of a contact person (only when it fits his name)
+  const takePic = async (url) => (await api("/system/resellers/logo/take/", { method: "POST", body: { url } })).logo;
+  const findLogo = async () => (await api("/system/resellers/logo/find/", { method: "POST", body: { url: r.website } })).logos || [];
+  const findPhoto = (p) => async () => (await api("/system/resellers/logo/person/", { method: "POST", body: { url: r.website, first_name: p.first_name, last_name: p.last_name } })).photos || [];
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiNote, setAiNote] = useState("");
+  const describe = async () => {
+    if (String(r.info || "").replace(/<[^>]+>|html:/g, "").trim() && !(await confirmDialog(tx("De huidige beschrijving vervangen door een nieuwe, gemaakt met AI?"), { okLabel: tx("Vervangen") }))) return;
+    setAiBusy(true); setAiNote("");
+    try { const x = await api("/system/resellers/logo/describe/", { method: "POST", body: { url: r.website, name: r.name, lang: getLanguage() } }); set("info", x.info); setAiNote(tx("Beschrijving gemaakt met AI uit de website. Lees hem na en sla op.")); }
+    catch (e) { setAiNote(errorText(e)); }
+    setAiBusy(false);
+  };
   const addPerson = () => { const np = { id: `n${Date.now()}`, role: ["sales", "financial", "support"].find((k) => !people.some((p) => p.role === k)) || "other", first_name: "", last_name: "", function: "", email: "", phone: "", mobile: "", same_address: true, address: {} }; setPeople([...people, np]); setOpenP(np.id); };
   const save = async () => {
     setBusy(true); setError(""); setErrs({}); setNote("");
-    const body = { name: r.name, active: r.active, website: r.website, email: r.email, phone: r.phone, websites: r.websites, info: r.info, address: r.address, kvk: r.kvk, vat_id: r.vat_id, contacts: r.contacts, rst_share: Number(String(r.rst_share ?? "").replace(",", ".")) === Number(defShare) ? "" : (r.rst_share ?? ""), notes: r.notes };
+    const body = { name: r.name, logo: r.logo || "", active: r.active, website: r.website, email: r.email, phone: r.phone, websites: r.websites, info: r.info, address: r.address, kvk: r.kvk, vat_id: r.vat_id, contacts: r.contacts, rst_share: Number(String(r.rst_share ?? "").replace(",", ".")) === Number(defShare) ? "" : (r.rst_share ?? ""), notes: r.notes };
     try { const x = saved ? await api(`/system/resellers/${r.id}/`, { method: "PUT", body }) : await api("/system/resellers/", { method: "POST", body }); setR(x); setNote(tx("Opgeslagen.")); if (x.new_logins?.length) { const l = x.new_logins[0]; rememberPw(null, l.email, l.password, l.sent); setTab("logins"); } }
     catch (e) { const er = e?.data?.errors || {}; setErrs(er); setError(Object.keys(er).length ? Object.values(er).map((m) => tx(m)).join(" ") : errorText(e)); if (er.name) setTab("data"); else if (Object.keys(er).some((k) => k.startsWith("contact_"))) setTab("contact"); else if (er.rst_share) setTab("margin"); }
     setBusy(false);
@@ -300,8 +314,20 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
               )}
               {tab === "info" && (
                 <div className="e2e-stack" style={{ gap: "1.6rem" }}>
+                  <Section title="Logo" hint="Wordt getoond op de openbare pagina Resellers. Sleep een afbeelding in het vak, kies er een uit de mediabibliotheek, of zoek het logo op de website van de reseller.">
+                    <ImageDrop value={r.logo || ""} onChange={(v) => set("logo", v)} find={r.website ? findLogo : null} take={takePic} findLabel="Zoek logo op de website"
+                      findHint={r.website ? "" : "Vul bij Bedrijf de website in om het logo op internet te zoeken."} />
+                  </Section>
                   <Section title="Openbare informatie" hint="Wordt getoond op de openbare pagina Resellers.">
-                  <div className="e2e-field" style={{ gridColumn: "1 / -1" }}><label className="e2e-label"><span>{tx("Meer informatie (openbaar)")}</span></label><SmallEditor value={r.info} onChange={(v) => set("info", v)} minHeight={110} /></div>
+                  <div className="e2e-field" style={{ gridColumn: "1 / -1" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
+                      <label className="e2e-label" style={{ margin: 0 }}><span>{tx("Meer informatie (openbaar)")}</span></label>
+                      <button type="button" className="e2e-btn e2e-btn--sm" disabled={!r.website || aiBusy} title={r.website ? "" : tx("Vul bij Bedrijf de website in om een beschrijving te maken.")}
+                        style={{ background: "var(--blue)", borderColor: "var(--blue)", color: "#fff", display: "inline-flex", alignItems: "center", gap: ".35rem" }} onClick={describe}><IconSparkle width={13} height={13} /> {aiBusy ? tx("Bezig met schrijven…") : tx("Beschrijving maken met AI")}</button>
+                    </div>
+                    <SmallEditor value={r.info} onChange={(v) => set("info", v)} minHeight={110} />
+                    <span className="e2e-hint">{aiNote || (r.website ? tx("De AI leest de website van de reseller en schrijft een korte beschrijving; je kunt die daarna aanpassen.") : tx("Vul bij Bedrijf de website in om een beschrijving te laten maken met AI."))}</span>
+                  </div>
                   </Section>
                   <Section title="Intern" hint="Alleen zichtbaar voor een superadmin+.">
                   <div className="e2e-field" style={{ gridColumn: "1 / -1" }}><label className="e2e-label" htmlFor="rs-notes"><span>{tx("Interne notitie")}</span></label><textarea id="rs-notes" className="e2e-input" rows={3} value={r.notes || ""} onChange={(e) => set("notes", e.target.value)} /><span className="e2e-hint">{tx("Alleen zichtbaar voor een superadmin+.")}</span></div>
@@ -330,13 +356,19 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
                         <select className="e2e-input" style={{ width: "auto" }} value={p.role} aria-label={tx("Rol")} onChange={(e) => person(n, "role", e.target.value)}>{ROLES.map(([k, label]) => <option key={k} value={k}>{tx(label)}</option>)}</select>
                         <button type="button" className="e2e-btn e2e-btn--sm" onClick={() => setOpenP(null)}>{tx("Klaar")}</button>
                       </div>
-                      <div className="e2e-grid" style={{ "--e2e-min": "210px" }}>
+                      <div style={{ display: "flex", gap: "1.2rem", alignItems: "flex-start", flexWrap: "wrap" }}>
+                      <div className="e2e-grid" style={{ "--e2e-min": "210px", flex: "1 1 420px", minWidth: 0 }}>
                         {lines("Voornaam *", <><input className={`e2e-input${errs[`contact_name_${n}`] && !p.first_name ? " e2e-input--error" : ""}`} value={p.first_name || ""} maxLength={60} onChange={(e) => person(n, "first_name", e.target.value)} /></>, `p${n}-fn`)}
                         {lines("Achternaam *", <><input className={`e2e-input${errs[`contact_name_${n}`] && !p.last_name ? " e2e-input--error" : ""}`} value={p.last_name || ""} maxLength={60} onChange={(e) => person(n, "last_name", e.target.value)} />{errs[`contact_name_${n}`] && <span className="e2e-error">{tx(errs[`contact_name_${n}`])}</span>}</>, `p${n}-ln`)}
                         {lines("Functie", <input className="e2e-input" value={p.function || ""} onChange={(e) => person(n, "function", e.target.value)} />, `p${n}-f`)}
                         {lines("E-mail", <><input type="email" className={`e2e-input${errs[`contact_${n}`] ? " e2e-input--error" : ""}`} value={p.email || ""} onChange={(e) => person(n, "email", e.target.value)} />{errs[`contact_${n}`] && <span className="e2e-error">{tx(errs[`contact_${n}`])}</span>}</>, `p${n}-e`)}
                         {lines("Telefoon", <PhoneInput value={p.phone || ""} onChange={(v) => person(n, "phone", v)} />, `p${n}-p`)}
                         {lines("Mobiel", <><PhoneInput value={p.mobile || ""} onChange={(v) => person(n, "mobile", v)} />{errs[`contact_phone_${n}`] && <span className="e2e-error">{tx(errs[`contact_phone_${n}`])}</span>}</>, `p${n}-m`)}
+                      </div>
+                      <div className="e2e-field" style={{ flex: "0 0 auto", maxWidth: 360 }}><label className="e2e-label"><span>{tx("Foto")}</span></label>
+                        <ImageDrop round size={110} value={p.photo || ""} onChange={(v) => person(n, "photo", v)} take={takePic} findLabel="Zoek foto op internet"
+                          find={r.website && p.last_name ? findPhoto(p) : null} findHint={!r.website ? "Vul bij Bedrijf de website in om een foto op internet te zoeken." : !p.last_name ? "Vul de naam in om een foto op internet te zoeken." : "Alleen foto's die bij de naam passen."} />
+                      </div>
                       </div>
                       <label className="e2e-switch" style={{ display: "inline-flex", flexDirection: "row", alignItems: "center", gap: ".5rem" }}><input type="checkbox" disabled={busy || work?.state === "busy"} checked={!!loginOf(p)} onChange={(e) => toggleLogin(p, e.target.checked)} /> {tx("Ook een login maken")}</label>
                       <span className="e2e-hint">{loginOf(p) ? tx("Deze persoon heeft een login (zie Logins). Zet je de schakelaar uit, dan wordt de login verwijderd.") : tx("Zet je de schakelaar aan, dan wordt direct een login gemaakt met dit e-mailadres (rechten Admin, code per e-mail) en het wachtwoord gemaild. Rechten en websites pas je aan bij Logins.")}</span>

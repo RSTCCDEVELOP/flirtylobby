@@ -90,6 +90,10 @@ def clean(d):
             out[k] = str(d[k] or "").strip()[:40]
     if "notes" in d:
         out["notes"] = str(d["notes"] or "").strip()[:2000]
+    if "logo" in d:
+        out["logo"] = str(d["logo"] or "").strip()[:500]
+        if out["logo"] and not re.match(r"^(/media/|https?://)\S+$", out["logo"]):
+            err["logo"] = "Kies een afbeelding uit de mediabibliotheek."
     if "contacts" in d and isinstance(d["contacts"], (list, dict)):
         people, bad = clean_people(d["contacts"])
         out["contacts"] = people
@@ -160,7 +164,8 @@ def clean_people(raw):
         addr = row.get("address") if isinstance(row.get("address"), dict) else {}
         out.append({"id": re.sub(r"[^a-zA-Z0-9-]", "", str(row.get("id") or ""))[:40] or secrets.token_hex(6), "role": row.get("role") if row.get("role") in ROLES else "other", "make_login": make_login,
                     "first_name": first, "last_name": last, "name": f"{first} {last}".strip(), "function": function, "email": email, "phone": phone, "mobile": mobile,
-                    "same_address": row.get("same_address") is not False, "address": {k: str(addr.get(k) or "").strip()[:100] for k in ADDRESS}})
+                    "same_address": row.get("same_address") is not False, "address": {k: str(addr.get(k) or "").strip()[:100] for k in ADDRESS},
+                    "photo": str(row.get("photo") or "").strip()[:500] if re.match(r"^(/media/|https?://)\S+$", str(row.get("photo") or "").strip()) else ""})
     return out, err
 
 
@@ -168,13 +173,211 @@ def first_of(people, role):
     return next((p for p in people if p.get("role") == role), None) or {}
 
 
+def logo_url(v):
+    """The logo as a full address (the public page of other websites shows it from this server)."""
+    from . import system
+
+    v = str(v or "")
+    if v.startswith("/"):
+        base = system.origin(system.get().get("backend_url") or "")
+        return f"{base}{v}" if base else v
+    return v
+
+
+# ── the logo, found on the website of the reseller ─────────────────────────
+def find_logos(url):
+    """Pictures on a website that are probably its logo, best first: [url]. Only public addresses (see webfind)."""
+    import html as _html
+
+    from apps.integrations import webfind
+
+    url = str(url or "").strip()
+    if url and not re.match(r"^https?://", url, re.I):
+        url = "https://" + url
+    page = webfind.fetch(url) if url else None
+    if not page:
+        return []
+    found = []
+
+    def add(src):
+        src = _html.unescape(str(src or "")).strip()
+        if not src or src.startswith("data:"):
+            return
+        full = urllib.parse.urljoin(url, src)
+        if full.startswith(("http://", "https://")) and full not in found:
+            found.append(full)
+    for m in re.finditer(r'"logo"\s*:\s*(?:\{[^}]*?"url"\s*:\s*)?"([^"]+)"', page):  # schema.org Organization.logo
+        add(m.group(1).replace("\\/", "/"))
+    for m in re.finditer(r"(?is)<img\b[^>]*>", page):  # <img> with "logo" in its class, id, alt or file name
+        tag = m.group(0)
+        if re.search(r"logo", tag, re.I):
+            src = re.search(r'(?i)\s(?:data-src|src)=["\']([^"\']+)["\']', tag)
+            if src:
+                add(src.group(1))
+    for m in re.finditer(r"(?is)<link\b[^>]*rel=[\"'][^\"']*(?:apple-touch-icon|icon)[^\"']*[\"'][^>]*>", page):  # the icons of the website
+        href = re.search(r'(?i)href=["\']([^"\']+)["\']', m.group(0))
+        if href:
+            add(href.group(1))
+    for name in ("og:image", "twitter:image"):
+        m = re.search(r'(?is)<meta[^>]+(?:property|name)=["\']%s["\'][^>]*content=["\']([^"\']+)' % re.escape(name), page)
+        if m:
+            add(m.group(1))
+    return found[:8]
+
+
+TEAM_WORDS = ("team", "over-ons", "over", "about", "contact", "medewerkers", "wie-zijn-wij", "mensen", "people", "organisatie")
+
+
+def find_person_photos(url, first, last):
+    """Photos of a contact person on the website of the reseller (home page and its team, about and contact pages): pictures whose alt text, title,
+    file name or caption has his name. Only when it fits the name (the first and last name, or the last name with the first letter). -> [url], best first."""
+    import html as _html
+
+    from apps.integrations import webfind
+
+    first, last = str(first or "").strip().lower(), str(last or "").strip().lower()
+    if not last:
+        return []
+    url = str(url or "").strip()
+    if url and not re.match(r"^https?://", url, re.I):
+        url = "https://" + url
+    home = webfind.fetch(url) if url else None
+    if not home:
+        return []
+    host = urllib.parse.urlparse(url).hostname
+    pages = [(url, home)]
+    for m in re.finditer(r'(?is)<a\s[^>]*href=["\']([^"\'#]+)["\']', home):
+        full = urllib.parse.urljoin(url, m.group(1).strip())
+        p = urllib.parse.urlparse(full)
+        if p.hostname == host and any(w in p.path.lower() for w in TEAM_WORDS) and full not in [x[0] for x in pages] and len(pages) < 6:
+            page = webfind.fetch(full)
+            if page:
+                pages.append((full, page))
+    last_slug = re.sub(r"[^a-z0-9]", "", last.split()[-1])
+    first_slug = re.sub(r"[^a-z0-9]", "", first)
+
+    def score(text):
+        t = re.sub(r"[^a-z0-9 ]", " ", _html.unescape(text).lower())
+        flat = t.replace(" ", "")
+        if first_slug and first_slug in flat and last_slug in flat:
+            return 2
+        if last_slug and last_slug in flat and (not first_slug or re.search(rf"\b{first_slug[0]}\b", t)):
+            return 1
+        return 0
+    found = []
+    for base, page in pages:
+        for m in re.finditer(r"(?is)<img\b[^>]*>", page):
+            tag = m.group(0)
+            src = re.search(r'(?i)\s(?:data-src|src)=["\']([^"\']+)["\']', tag)
+            if not src or src.group(1).startswith("data:"):
+                continue
+            near = re.split(r"(?i)<img\b", page[m.end():m.end() + 300])[0]  # the caption next to the picture (a name under a team photo), up to the next picture
+            sc = max(score(tag), score(re.sub(r"<[^>]+>", " ", near)) and 1)
+            if sc:
+                full = urllib.parse.urljoin(base, _html.unescape(src.group(1)))
+                if full.startswith(("http://", "https://")) and full not in [f for _, f in found]:
+                    found.append((sc, full))
+    found.sort(key=lambda x: -x[0])
+    return [f for _, f in found][:6]
+
+
+def describe(url, name="", lang="nl"):
+    """A public description of the reseller written by AI from what its own website says (title, description, about page, the text of the home page).
+    -> "html:<p>…</p>" for the small editor. Raises ResellerError (no website, website not readable, AI not linked)."""
+    import html as _html
+
+    from apps.integrations import ai, webfind
+
+    url = str(url or "").strip()
+    if not url:
+        raise ResellerError({"info": "Vul bij Bedrijf eerst de website in."})
+    if not re.match(r"^https?://", url, re.I):
+        url = "https://" + url
+    try:
+        found = webfind.scan(url)
+    except ValueError as e:
+        raise ResellerError({"info": str(e)})
+    home = webfind.fetch(url) or ""
+    text = re.sub(r"(?is)<(script|style|noscript|svg|nav|footer|header)\b.*?</\1>", " ", home)
+    text = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", text))).strip()[:6000]
+    c = found.get("content") or {}
+    source = "\n".join(x for x in [f"Titel: {c.get('title', '')}", f"Omschrijving: {c.get('description', '')}", f"Over ons: {c.get('about', '')}", f"Tekst van de homepage: {text}"] if x.split(": ", 1)[1].strip())
+    if len(source) < 80:
+        raise ResellerError({"info": "Op deze website staat te weinig tekst om een beschrijving van te maken."})
+    language = {"nl": "Dutch", "en": "English", "de": "German", "fr": "French", "es": "Spanish"}.get(str(lang or "nl")[:2], "Dutch")
+    system = ("You write a short public description of a company that resells the website system easy2edit, for the page where visitors choose a reseller. "
+              f"Write in {language}. Use only facts from the website text you get; never invent services, numbers, prices, awards or customers. "
+              "Write 2 or 3 short paragraphs (together at most 120 words): who they are, what they do, for whom, where they are. Friendly and factual, no superlatives. "
+              "Reply with ONLY the HTML: <p> paragraphs, optionally <strong>; nothing else.")
+    try:
+        out = ai.claude(system, f"Bedrijf: {name}\nWebsite: {url}\n\n{source}", max_tokens=700, timeout=60)
+    except ValueError as e:
+        raise ResellerError({"info": str(e)})
+    body = re.sub(r"(?s)^```(?:html)?|```$", "", out.strip()).strip()
+    if "<p" not in body:
+        body = "".join(f"<p>{_html.escape(x.strip())}</p>" for x in body.split("\n\n") if x.strip())
+    value = richtext.clean_small("html:" + body, 4000)
+    if not value:
+        raise ResellerError({"info": "De AI gaf geen bruikbare beschrijving. Probeer het opnieuw."})
+    return value
+
+
+def take_logo(src, user=None):
+    """Download a picture from the internet into the media library of this server. -> its address (/media/...). Raises ResellerError."""
+    import io
+    import uuid
+    from datetime import date
+
+    from django.core.files.base import ContentFile
+    from django.core.files.storage import default_storage
+
+    from apps.integrations import webfind
+    from apps.medialib import areas
+    from apps.medialib.models import MediaItem
+
+    u = urllib.parse.urlparse(str(src or ""))
+    if u.scheme not in ("http", "https") or not u.hostname or not webfind._public(u.hostname):
+        raise ResellerError({"logo": "Dit adres kan niet worden opgehaald."})
+    try:
+        op = urllib.request.build_opener(webfind._Guard)
+        with op.open(urllib.request.Request(src, headers={"User-Agent": webfind.UA, "Accept": "image/*"}), timeout=10) as res:
+            data = res.read(5 * 2**20 + 1)
+            ctype = str(res.headers.get("Content-Type") or "").lower()
+    except Exception:  # noqa: BLE001
+        raise ResellerError({"logo": "De afbeelding kon niet worden opgehaald."})
+    if len(data) > 5 * 2**20:
+        raise ResellerError({"logo": "De afbeelding is te groot (max 5 MB)."})
+    ext = {"image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp", "image/x-icon": "ico", "image/vnd.microsoft.icon": "ico", "image/avif": "avif"}.get(ctype.split(";")[0].strip())
+    if not ext:
+        m = re.search(r"\.(png|jpe?g|gif|webp|ico|avif)$", u.path, re.I)
+        ext = m.group(1).lower().replace("jpeg", "jpg") if m else ""
+    if not ext:
+        raise ResellerError({"logo": "Dit is geen afbeelding die kan worden gebruikt (png, jpg, gif, webp of ico)."})
+    if ext != "ico":
+        try:
+            from PIL import Image
+
+            Image.open(io.BytesIO(data)).verify()
+        except Exception:  # noqa: BLE001
+            raise ResellerError({"logo": "Dit is geen geldige afbeelding."})
+    base = re.sub(r"[^a-zA-Z0-9._-]", "", (u.path.rsplit("/", 1)[-1] or "logo").rsplit(".", 1)[0])[:40] or "logo"
+    name = default_storage.save(areas.site_path("library", f"{date.today():%Y/%m}/{uuid.uuid4().hex[:8]}-{base}.{ext}"), ContentFile(data))
+    item = MediaItem.objects.filter(key=name).first()
+    if item:
+        item.name = f"{base}.{ext}"[:255]
+        if user is not None and getattr(user, "pk", None):
+            item.uploaded_by = user
+        item.save(update_fields=["name", "uploaded_by"])
+    return default_storage.url(name)
+
+
 def brief(r, full=True):
     """A reseller for the admin screen (full) or the public page (only what may be public)."""
     c = people_of(r.contacts)
     if not full:
-        return {"id": r.pk, "name": r.name, "website": r.website, "email": r.email, "phone": r.phone, "websites": r.websites or [], "info": r.info, "city": (r.address or {}).get("city", ""), "country": (r.address or {}).get("country", ""),
-                "sales": {"name": first_of(c, "sales").get("name", ""), "email": first_of(c, "sales").get("email", ""), "phone": first_of(c, "sales").get("phone", "")}, "support_email": first_of(c, "support").get("email", "")}
-    return {"id": r.pk, "name": r.name, "active": r.active, "website": r.website, "email": r.email, "phone": r.phone, "websites": r.websites or [], "info": r.info, "address": {k: (r.address or {}).get(k, "") for k in ADDRESS}, "kvk": r.kvk, "vat_id": r.vat_id,
+        return {"id": r.pk, "name": r.name, "logo": logo_url(r.logo), "website": r.website, "email": r.email, "phone": r.phone, "websites": r.websites or [], "info": r.info, "city": (r.address or {}).get("city", ""), "country": (r.address or {}).get("country", ""),
+                "sales": {"name": first_of(c, "sales").get("name", ""), "email": first_of(c, "sales").get("email", ""), "phone": first_of(c, "sales").get("phone", ""), "photo": logo_url(first_of(c, "sales").get("photo", ""))}, "support_email": first_of(c, "support").get("email", "")}
+    return {"id": r.pk, "name": r.name, "logo": r.logo, "active": r.active, "website": r.website, "email": r.email, "phone": r.phone, "websites": r.websites or [], "info": r.info, "address": {k: (r.address or {}).get(k, "") for k in ADDRESS}, "kvk": r.kvk, "vat_id": r.vat_id,
             "contacts": [{**p, "has_login": bool(p.get("email")) and any(l.email.lower() == str(p["email"]).lower() for l in r.logins.all()), "full_address": ({k: (r.address or {}).get(k, "") for k in ADDRESS} if p.get("same_address", True) else p.get("address", {}))} for p in c],
             "rst_share": None if r.rst_share is None else str(r.rst_share), "share": str(share_of(r)), "default_share": str(default_share()), "notes": r.notes,
             "sites": [{"id": s.pk, "name": s.name, "url": s.url} for s in r.sites.all()], "logins": [login_brief(x) for x in r.logins.all()], "created_at": r.created_at, **({"new_logins": r.new_logins} if getattr(r, "new_logins", None) else {})}

@@ -5747,3 +5747,7 @@ html[data-box="boxed"] .site-header, html[data-box="boxed"] .site-footer { max-w
 .dash-order-tile .dot-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--blue); color: #fff; flex: none; }
 .dash-order-tile .dot-bar { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--blue) 15%, var(--card)); overflow: hidden; max-width: 360px; }
 .dash-order-tile .dot-bar i { display: block; height: 100%; background: var(--blue); border-radius: 3px; }
+
+/* a picture found on the internet to choose (ImageDrop) */
+.imgdrop-pick { transition: border-color .15s, box-shadow .15s, transform .15s; }
+.imgdrop-pick:hover:not(:disabled) { border-color: var(--blue) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 25%, transparent) !important; transform: translateY(-1px); }

@@ -249,3 +249,73 @@ def test_quote_keeps_marks_and_colours():
     items = layout.clean({"rows": [{"id": "row00001", "cols": 1, "cells": [cell]}]})["rows"][0]["cells"][0]["items"]
     assert items[0]["data"]["marks"] is False and items[0]["style"]["qcolor"] == "#aa0000" and items[0]["style"]["color"] == "#112233"
     assert items[1]["data"]["marks"] is True  # the two big quotation marks are on by default
+
+
+def test_the_logo_is_found_on_the_website_and_taken_into_the_media_library(db, monkeypatch, tmp_path, settings):
+    import io
+
+    from PIL import Image
+
+    from apps.core import resellers
+    from apps.integrations import webfind
+
+    page = '<html><head><link rel="icon" href="/favicon.ico"><script type="application/ld+json">{"@type":"Organization","logo":"https://www.rst.nl/img/brand.png"}</script></head>' \
+           '<body><img class="site-logo" src="/img/logo.png" alt="RST"><img src="/img/team.jpg"></body></html>'
+    monkeypatch.setattr(webfind, "fetch", lambda url: page)
+    assert resellers.find_logos("www.rst.nl") == ["https://www.rst.nl/img/brand.png", "https://www.rst.nl/img/logo.png", "https://www.rst.nl/favicon.ico"]
+
+    buf = io.BytesIO()
+    Image.new("RGB", (4, 4), "red").save(buf, "PNG")
+
+    class Res(io.BytesIO):
+        headers = {"Content-Type": "image/png"}
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    class Opener:
+        def open(self, req, timeout=10):
+            return Res(buf.getvalue())
+
+    monkeypatch.setattr(webfind, "_public", lambda host: True)
+    monkeypatch.setattr(resellers.urllib.request, "build_opener", lambda *a: Opener())
+    settings.MEDIA_ROOT = str(tmp_path)
+    url = resellers.take_logo("https://www.rst.nl/img/logo.png")
+    assert url.endswith(".png") and "logo" in url
+    monkeypatch.setattr(webfind, "_public", lambda host: False)
+    with pytest.raises(resellers.ResellerError):
+        resellers.take_logo("http://127.0.0.1/x.png")
+
+
+def test_a_photo_of_a_contact_person_is_only_found_when_it_fits_his_name(db, monkeypatch):
+    from apps.core import resellers
+    from apps.integrations import webfind
+
+    pages = {"https://www.rst.nl": '<a href="/over-ons">Over ons</a><img src="/img/hero.jpg" alt="Kantoor">',
+             "https://www.rst.nl/over-ons": '<img src="/team/ronald-stolk.jpg" alt=""><img src="/team/x.jpg" alt="Piet Jansen"><figure><img src="/team/r.jpg"><figcaption>R. Stolk</figcaption></figure>'}
+    monkeypatch.setattr(webfind, "fetch", lambda url: pages.get(url.rstrip("/")))
+    assert resellers.find_person_photos("www.rst.nl", "Ronald", "Stolk") == ["https://www.rst.nl/team/ronald-stolk.jpg", "https://www.rst.nl/team/r.jpg"]
+    assert resellers.find_person_photos("www.rst.nl", "Kees", "Bakker") == []
+
+
+def test_ai_writes_a_description_from_the_content_of_the_website(db, monkeypatch):
+    from apps.core import resellers
+    from apps.integrations import ai, webfind
+
+    monkeypatch.setattr(webfind, "scan", lambda url: {"fields": {}, "content": {"title": "RST Coaching", "description": "Websites en coaching in Utrecht", "about": "Wij bouwen websites voor mkb."}})
+    monkeypatch.setattr(webfind, "fetch", lambda url: "<html><script>x()</script><body><h1>Welkom bij RST</h1><p>Wij maken websites met easy2edit.</p></body></html>")
+    asked = {}
+
+    def claude(system, prompt, **k):
+        asked["prompt"] = prompt
+        return "```html\n<p>RST bouwt websites voor het <strong>mkb</strong>.</p><script>bad()</script>\n```"
+
+    monkeypatch.setattr(ai, "claude", claude)
+    out = resellers.describe("www.rst.nl", "RST", "nl")
+    assert out.startswith("html:<p>RST bouwt") and "<strong>mkb</strong>" in out and "script" not in out
+    assert "Wij bouwen websites voor mkb." in asked["prompt"] and "x()" not in asked["prompt"]
+    with pytest.raises(resellers.ResellerError):
+        resellers.describe("", "RST")

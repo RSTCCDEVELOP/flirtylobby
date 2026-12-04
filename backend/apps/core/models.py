@@ -114,6 +114,7 @@ class Reseller(models.Model):
     address = models.JSONField(default=dict, blank=True)  # street, house_number, postal_code, city, country
     kvk = models.CharField(max_length=40, blank=True)
     vat_id = models.CharField(max_length=40, blank=True)
+    logo = models.CharField(max_length=500, blank=True)  # the logo (an address in the media library of this server), shown on the public Resellers page
     contacts = models.JSONField(default=list, blank=True)  # contact persons (a list; more than one of each kind): [{id, role: sales|financial|support|other, name, function, email, phone, mobile, same_address, address}]
     rst_share = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)  # percent of the software price RST gets for the use of easy2edit (empty = the default of the price list)
     notes = models.TextField(blank=True)  # internal, never public
