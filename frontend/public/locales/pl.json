@@ -10471,5 +10471,17 @@
   "De login is gemaild naar {0}.": "Login wysłano do {0}.",
   "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "Wyślij klientowi ponownie jego login (z linkiem do ustawienia hasła, jeśli jeszcze go nie ma). Jeśli nie ma jeszcze konta, zostanie teraz utworzone.",
   "Deze link is niet meer geldig": "Ten link nie jest już ważny",
-  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "Link do aktywacji konta wygasł lub został już użyty. Masz już hasło? Zaloguj się. Nie pamiętasz hasła? Wybierz 'Nie pamiętam hasła' na stronie logowania."
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "Link do aktywacji konta wygasł lub został już użyty. Masz już hasło? Zaloguj się. Nie pamiętasz hasła? Wybierz 'Nie pamiętam hasła' na stronie logowania.",
+  "Zet de order in deze fase": "Ustaw zamówienie w tej fazie",
+  "Bericht aan de klant": "Wiadomość do klienta",
+  "Bericht aan je reseller": "Wiadomość do resellera",
+  "Bijvoorbeeld: het design is klaar, kijk je even mee?": "Na przykład: projekt jest gotowy, rzucisz okiem?",
+  "Een vraag of een wijziging? Schrijf het hier.": "Pytanie lub zmiana? Napisz tutaj.",
+  "Je reseller krijgt je bericht per e-mail.": "Twój reseller otrzyma wiadomość e-mailem.",
+  "Fase en bericht opslaan": "Zapisz fazę i wiadomość",
+  "klant": "klient",
+  "Bericht van de klant": "Wiadomość od klienta",
+  "Je bericht is verstuurd naar je reseller.": "Twoja wiadomość została wysłana do resellera.",
+  "Order van de klant": "Zamówienie klienta",
+  "Terug naar de orders": "Wróć do zamówień"
 }

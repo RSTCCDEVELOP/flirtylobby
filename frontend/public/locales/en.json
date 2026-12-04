@@ -10505,5 +10505,17 @@
   "De login is gemaild naar {0}.": "The login was e-mailed to {0}.",
   "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "E-mail the customer their login again (with a link to choose a password if they have none yet). If they have no account yet, it is created now.",
   "Deze link is niet meer geldig": "This link is no longer valid",
-  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "The link to activate your account has expired or was already used. Already chose a password? Then log in. Forgot your password? Choose 'Forgot password' on the login page."
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "The link to activate your account has expired or was already used. Already chose a password? Then log in. Forgot your password? Choose 'Forgot password' on the login page.",
+  "Zet de order in deze fase": "Put the order in this stage",
+  "Bericht aan de klant": "Message to the customer",
+  "Bericht aan je reseller": "Message to your reseller",
+  "Bijvoorbeeld: het design is klaar, kijk je even mee?": "For example: the design is ready, will you take a look?",
+  "Een vraag of een wijziging? Schrijf het hier.": "A question or a change? Write it here.",
+  "Je reseller krijgt je bericht per e-mail.": "Your reseller gets your message by e-mail.",
+  "Fase en bericht opslaan": "Save stage and message",
+  "klant": "customer",
+  "Bericht van de klant": "Message from the customer",
+  "Je bericht is verstuurd naar je reseller.": "Your message was sent to your reseller.",
+  "Order van de klant": "Customer order",
+  "Terug naar de orders": "Back to the orders"
 }

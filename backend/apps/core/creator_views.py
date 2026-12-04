@@ -198,6 +198,23 @@ def creator_preview_pdf(request):
     return _pdf_response(pdf, res["code"], data)
 
 
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def creator_mine_message(request, pk):
+    """The customer writes a message to his reseller about his order (kept with the updates, mailed to the reseller)."""
+    if not sitemanager.server_enabled():
+        raise Http404
+    creator.use_origin(request)
+    order = InstallOrder.objects.filter(pk=pk).exclude(status="cancelled").first()
+    if not order or not creator.customer_of(order, request.user):
+        return Response({"detail": "Deze order bestaat niet."}, status=404)
+    try:
+        creator.customer_message(order, request.user, request.data.get("text"))
+    except creator.CreatorError as e:
+        return Response({"detail": str(e)}, status=400)
+    return Response({"ok": True})
+
+
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
 def creator_mine(request):
@@ -223,7 +240,7 @@ def creator_pdf(request, pk):
     return _pdf_response(creator.pdf(order, lang), order.code, order.data)
 
 
-@api_view(["POST", "DELETE"])
+@api_view(["GET", "POST", "DELETE"])
 @permission_classes([IsAuthenticated])
 def creator_order(request, pk):
     """POST {action: mail (default) | renew | cancel | update, mail_to, stage, text, notify}: send the code (again), a new code and key (and mail them),
@@ -235,6 +252,8 @@ def creator_order(request, pk):
     order = next((o for o in creator.orders_for(request.user) if o.pk == pk), None)
     if not order:
         return Response({"detail": "Deze order bestaat niet."}, status=404)
+    if request.method == "GET":  # the order as the customer sees it (to follow it and to talk with the customer)
+        return Response(creator.detail(order, str(request.query_params.get("lang") or "nl")[:2]))
     if request.method == "DELETE":
         return Response(creator.remove(order, people=str(request.query_params.get("people") or "") in ("1", "true", "yes")))
     action = str(request.data.get("action") or "mail")

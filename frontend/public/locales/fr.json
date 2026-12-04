@@ -10471,5 +10471,17 @@
   "De login is gemaild naar {0}.": "L’identifiant a été envoyé à {0}.",
   "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "Renvoyer au client son identifiant (avec un lien pour choisir un mot de passe s’il n’en a pas encore). S’il n’a pas encore de compte, il est créé maintenant.",
   "Deze link is niet meer geldig": "Ce lien n’est plus valable",
-  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "Le lien pour activer votre compte a expiré ou a déjà été utilisé. Vous avez déjà choisi un mot de passe ? Connectez-vous. Mot de passe oublié ? Choisissez « Mot de passe oublié » sur la page de connexion."
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "Le lien pour activer votre compte a expiré ou a déjà été utilisé. Vous avez déjà choisi un mot de passe ? Connectez-vous. Mot de passe oublié ? Choisissez « Mot de passe oublié » sur la page de connexion.",
+  "Zet de order in deze fase": "Mettre la commande à cette étape",
+  "Bericht aan de klant": "Message au client",
+  "Bericht aan je reseller": "Message à votre revendeur",
+  "Bijvoorbeeld: het design is klaar, kijk je even mee?": "Par exemple : le design est prêt, pouvez-vous jeter un œil ?",
+  "Een vraag of een wijziging? Schrijf het hier.": "Une question ou une modification ? Écrivez-la ici.",
+  "Je reseller krijgt je bericht per e-mail.": "Votre revendeur reçoit votre message par e-mail.",
+  "Fase en bericht opslaan": "Enregistrer l’étape et le message",
+  "klant": "client",
+  "Bericht van de klant": "Message du client",
+  "Je bericht is verstuurd naar je reseller.": "Votre message a été envoyé à votre revendeur.",
+  "Order van de klant": "Commande du client",
+  "Terug naar de orders": "Retour aux commandes"
 }

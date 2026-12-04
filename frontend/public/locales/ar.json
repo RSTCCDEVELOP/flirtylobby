@@ -10471,5 +10471,17 @@
   "De login is gemaild naar {0}.": "تم إرسال تسجيل الدخول إلى {0}.",
   "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "أعد إرسال تسجيل الدخول إلى العميل (مع رابط لاختيار كلمة مرور إن لم تكن لديه). إن لم يكن لديه حساب بعد، يُنشأ الآن.",
   "Deze link is niet meer geldig": "هذا الرابط لم يعد صالحًا",
-  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "انتهت صلاحية رابط تفعيل حسابك أو تم استخدامه. هل اخترت كلمة مرور بالفعل؟ سجّل الدخول إذن. نسيت كلمة المرور؟ اختر 'نسيت كلمة المرور' في صفحة تسجيل الدخول."
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "انتهت صلاحية رابط تفعيل حسابك أو تم استخدامه. هل اخترت كلمة مرور بالفعل؟ سجّل الدخول إذن. نسيت كلمة المرور؟ اختر 'نسيت كلمة المرور' في صفحة تسجيل الدخول.",
+  "Zet de order in deze fase": "ضع الطلب في هذه المرحلة",
+  "Bericht aan de klant": "رسالة إلى العميل",
+  "Bericht aan je reseller": "رسالة إلى الموزّع",
+  "Bijvoorbeeld: het design is klaar, kijk je even mee?": "مثلًا: التصميم جاهز، هل تلقي نظرة؟",
+  "Een vraag of een wijziging? Schrijf het hier.": "سؤال أو تعديل؟ اكتبه هنا.",
+  "Je reseller krijgt je bericht per e-mail.": "يتلقى الموزّع رسالتك بالبريد الإلكتروني.",
+  "Fase en bericht opslaan": "حفظ المرحلة والرسالة",
+  "klant": "العميل",
+  "Bericht van de klant": "رسالة من العميل",
+  "Je bericht is verstuurd naar je reseller.": "تم إرسال رسالتك إلى الموزّع.",
+  "Order van de klant": "طلب العميل",
+  "Terug naar de orders": "العودة إلى الطلبات"
 }

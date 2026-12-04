@@ -10471,5 +10471,17 @@
   "De login is gemaild naar {0}.": "Дані для входу надіслано на {0}.",
   "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "Знову надіслати клієнту дані для входу (з посиланням для вибору пароля, якщо його ще немає). Якщо облікового запису ще немає, його буде створено зараз.",
   "Deze link is niet meer geldig": "Це посилання більше не дійсне",
-  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "Термін дії посилання для активації облікового запису минув або його вже використано. Уже вибрали пароль? Увійдіть. Забули пароль? Виберіть «Забули пароль» на сторінці входу."
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "Термін дії посилання для активації облікового запису минув або його вже використано. Уже вибрали пароль? Увійдіть. Забули пароль? Виберіть «Забули пароль» на сторінці входу.",
+  "Zet de order in deze fase": "Перевести замовлення в цей етап",
+  "Bericht aan de klant": "Повідомлення клієнту",
+  "Bericht aan je reseller": "Повідомлення вашому реселеру",
+  "Bijvoorbeeld: het design is klaar, kijk je even mee?": "Наприклад: дизайн готовий, подивитеся?",
+  "Een vraag of een wijziging? Schrijf het hier.": "Питання чи зміна? Напишіть тут.",
+  "Je reseller krijgt je bericht per e-mail.": "Ваш реселер отримає повідомлення електронною поштою.",
+  "Fase en bericht opslaan": "Зберегти етап і повідомлення",
+  "klant": "клієнт",
+  "Bericht van de klant": "Повідомлення від клієнта",
+  "Je bericht is verstuurd naar je reseller.": "Ваше повідомлення надіслано реселеру.",
+  "Order van de klant": "Замовлення клієнта",
+  "Terug naar de orders": "Назад до замовлень"
 }

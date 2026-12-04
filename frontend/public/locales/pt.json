@@ -10471,5 +10471,17 @@
   "De login is gemaild naar {0}.": "O acesso foi enviado para {0}.",
   "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "Reenviar ao cliente o seu acesso (com uma ligação para escolher a palavra-passe se ainda não tiver). Se ainda não tiver conta, é criada agora.",
   "Deze link is niet meer geldig": "Esta ligação já não é válida",
-  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "A ligação para ativar a sua conta expirou ou já foi usada. Já escolheu uma palavra-passe? Inicie sessão. Esqueceu a palavra-passe? Escolha 'Esqueci a palavra-passe' na página de login."
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "A ligação para ativar a sua conta expirou ou já foi usada. Já escolheu uma palavra-passe? Inicie sessão. Esqueceu a palavra-passe? Escolha 'Esqueci a palavra-passe' na página de login.",
+  "Zet de order in deze fase": "Colocar a encomenda nesta fase",
+  "Bericht aan de klant": "Mensagem para o cliente",
+  "Bericht aan je reseller": "Mensagem para o seu revendedor",
+  "Bijvoorbeeld: het design is klaar, kijk je even mee?": "Por exemplo: o design está pronto, pode dar uma vista de olhos?",
+  "Een vraag of een wijziging? Schrijf het hier.": "Uma pergunta ou alteração? Escreva aqui.",
+  "Je reseller krijgt je bericht per e-mail.": "O seu revendedor recebe a mensagem por e-mail.",
+  "Fase en bericht opslaan": "Guardar fase e mensagem",
+  "klant": "cliente",
+  "Bericht van de klant": "Mensagem do cliente",
+  "Je bericht is verstuurd naar je reseller.": "A sua mensagem foi enviada ao seu revendedor.",
+  "Order van de klant": "Encomenda do cliente",
+  "Terug naar de orders": "Voltar às encomendas"
 }

@@ -10471,5 +10471,17 @@
   "De login is gemaild naar {0}.": "El acceso se ha enviado a {0}.",
   "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "Volver a enviar al cliente su acceso (con un enlace para elegir contraseña si aún no tiene). Si aún no tiene cuenta, se crea ahora.",
   "Deze link is niet meer geldig": "Este enlace ya no es válido",
-  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "El enlace para activar tu cuenta ha caducado o ya se ha usado. ¿Ya elegiste una contraseña? Inicia sesión. ¿Olvidaste tu contraseña? Elige 'He olvidado mi contraseña' en la página de inicio de sesión."
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "El enlace para activar tu cuenta ha caducado o ya se ha usado. ¿Ya elegiste una contraseña? Inicia sesión. ¿Olvidaste tu contraseña? Elige 'He olvidado mi contraseña' en la página de inicio de sesión.",
+  "Zet de order in deze fase": "Poner el pedido en esta fase",
+  "Bericht aan de klant": "Mensaje al cliente",
+  "Bericht aan je reseller": "Mensaje a tu revendedor",
+  "Bijvoorbeeld: het design is klaar, kijk je even mee?": "Por ejemplo: el diseño está listo, ¿le echas un vistazo?",
+  "Een vraag of een wijziging? Schrijf het hier.": "¿Una pregunta o un cambio? Escríbelo aquí.",
+  "Je reseller krijgt je bericht per e-mail.": "Tu revendedor recibe tu mensaje por correo.",
+  "Fase en bericht opslaan": "Guardar fase y mensaje",
+  "klant": "cliente",
+  "Bericht van de klant": "Mensaje del cliente",
+  "Je bericht is verstuurd naar je reseller.": "Tu mensaje se ha enviado a tu revendedor.",
+  "Order van de klant": "Pedido del cliente",
+  "Terug naar de orders": "Volver a los pedidos"
 }

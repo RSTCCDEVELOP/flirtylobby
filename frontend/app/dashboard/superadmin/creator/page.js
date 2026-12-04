@@ -13,6 +13,7 @@ import PhoneInput from "../../../../components/PhoneInput";
 import Tabs from "../../../../components/Tabs";
 import { IconBriefcase, IconUser, IconEdit, IconGrid, IconLink, IconPlus, IconUpload, IconImage, IconRefresh, IconSearch, IconTrash, IconHistory, PresetIcon } from "../../../../components/Icons";
 import DesignThumb from "../../../../components/DesignThumb";
+import OrderView from "../../../../components/OrderView";
 import { api, apiBase, apiUpload, downloadFile, mediaUrl, errorText } from "../../../../lib/api";
 import { confirmDialog } from "../../../../lib/dialog";
 import { getLanguage, tx } from "../../../../lib/t";
@@ -38,7 +39,7 @@ const QUOTE = (o) => o.status === "quote";
 const nlDate = (v) => (v ? String(v).slice(0, 10).split("-").reverse().join("-") : "");
 
 // One order in the lists: code and key, the actions (PDF, mail, new code, cancel, remove) and the status updates of the implementation (seen by the customer on his dashboard).
-function OrderCard({ o, act, busy, onEdit }) {
+function OrderCard({ o, act, busy, onEdit, onOpen }) {
   const [open, setOpen] = useState(false);
   const [up, setUp] = useState({ stage: o.stage, text: "", notify: true });
   const stageLabel = (k) => tx(o.stages?.find((x) => x.key === k)?.label || k);
@@ -56,6 +57,7 @@ function OrderCard({ o, act, busy, onEdit }) {
         </span>
       </div>
       <div className="row" style={{ gap: ".35rem", justifyContent: "flex-start" }}>
+        {!QUOTE(o) && <button type="button" className="btn sm primary" onClick={onOpen}>{tx("Openen")}</button>}
         <button type="button" className="btn sm" onClick={() => act(o, "pdf")}>{tx("PDF")}</button>
         {QUOTE(o) && <button type="button" className="btn sm" disabled={busy} onClick={onEdit}>{tx("Aanpassen")}</button>}
         {QUOTE(o) && <button type="button" className="btn sm" disabled={busy} onClick={() => act(o, "mail")}>{tx("Offerte mailen")}</button>}
@@ -101,6 +103,8 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
   const [conf, setConf] = useState(null);
   const [tab, setTab] = useState("new");
   const [editQuote, setEditQuote] = useState(null);  // the creator changes a quote (the wizard of the quote)
+  const [view, setView] = useState(null);  // an order opened as the customer sees it: to follow it and to talk with the customer
+  const openOrder = async (id) => { try { setView(await api(`/easy2edit/creator/${id}/?lang=${getLanguage()}`)); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } };
   const [step, setStep] = useState(0);
   const [f, setF] = useState({ ...EMPTY, license_until: oneYear() });
   const [errs, setErrs] = useState({});
@@ -263,6 +267,22 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
   const hostName = (k) => conf.hosting.find((h) => h.key === k)?.label || k;
   const resellerName = conf.may_choose_reseller ? (conf.resellers || []).find((r) => String(r.id) === String(f.reseller_id))?.name : conf.reseller?.name;
   const period = (m) => (Number(m) === 1 ? tx("Per maand") : Number(m) === 3 ? tx("Per kwartaal") : tx("Per jaar"));
+  if (view) return (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      <div className="row" style={{ justifyContent: "space-between", alignItems: "center" }}>
+        <h1 style={{ margin: 0 }}>{tx("Order van de klant")}</h1>
+        <button type="button" className="btn" onClick={() => { setView(null); load(); }}>{tx("Terug naar de orders")}</button>
+      </div>
+      {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
+      <OrderView key={`${view.id}-${view.updates?.length || 0}-${view.stage}`} o={view} staff busy={acting}
+        onUpdate={async (up) => { const done = await orderAct(view, "update", up); if (done) await openOrder(view.id); return done; }}
+        actions={<>
+          <button type="button" className="btn" onClick={() => orderAct(view, "pdf")}>{tx("PDF om te printen")}</button>
+          <button type="button" className="btn" disabled={acting} onClick={() => orderAct(view, "login")}>{tx("Login mailen")}</button>
+          {view.status === "open" && <button type="button" className="btn" disabled={acting} onClick={() => orderAct(view, "mail")}>{tx("Opnieuw mailen")}</button>}
+        </>} />
+    </div>
+  );
   if (editQuote) return (
     <div style={{ display: "grid", gap: "1rem" }}>
       <div className="row" style={{ justifyContent: "space-between", alignItems: "center" }}>
@@ -465,7 +485,7 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
         <section className="card" style={{ display: "grid", gap: ".6rem" }}>
           {tab === "open" && <p className="muted" style={{ margin: 0 }}>{tx("Orders waarvan de code nog niet is gebruikt. Mail de code opnieuw, maak een nieuwe code en sleutel, of verwijder de order.")}</p>}
           {!list.length && <p className="muted">{tab === "quotes" ? tx("Geen offertes.") : tab === "open" ? tx("Geen openstaande orders.") : tx("Nog geen orders.")}</p>}
-          {list.map((o) => <OrderCard key={`${o.id}-${o.code}-${o.updates?.length || 0}`} o={o} act={orderAct} busy={acting} onEdit={() => setEditQuote(o.id)} />)}
+          {list.map((o) => <OrderCard key={`${o.id}-${o.code}-${o.updates?.length || 0}`} o={o} act={orderAct} busy={acting} onEdit={() => setEditQuote(o.id)} onOpen={() => openOrder(o.id)} />)}
         </section>
         );
       })()}

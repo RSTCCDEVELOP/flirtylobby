@@ -10471,5 +10471,17 @@
   "De login is gemaild naar {0}.": "Giriş {0} adresine gönderildi.",
   "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "Müşteriye girişini yeniden gönder (henüz şifresi yoksa şifre seçme bağlantısıyla). Henüz hesabı yoksa şimdi oluşturulur.",
   "Deze link is niet meer geldig": "Bu bağlantı artık geçerli değil",
-  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "Hesabını etkinleştirme bağlantısının süresi doldu veya zaten kullanıldı. Zaten bir şifre seçtin mi? O zaman giriş yap. Şifreni mi unuttun? Giriş sayfasında 'Şifremi unuttum'u seç."
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "Hesabını etkinleştirme bağlantısının süresi doldu veya zaten kullanıldı. Zaten bir şifre seçtin mi? O zaman giriş yap. Şifreni mi unuttun? Giriş sayfasında 'Şifremi unuttum'u seç.",
+  "Zet de order in deze fase": "Siparişi bu aşamaya al",
+  "Bericht aan de klant": "Müşteriye mesaj",
+  "Bericht aan je reseller": "Bayine mesaj",
+  "Bijvoorbeeld: het design is klaar, kijk je even mee?": "Örneğin: tasarım hazır, bir göz atar mısın?",
+  "Een vraag of een wijziging? Schrijf het hier.": "Bir soru veya değişiklik mi? Buraya yaz.",
+  "Je reseller krijgt je bericht per e-mail.": "Bayin mesajını e-postayla alır.",
+  "Fase en bericht opslaan": "Aşamayı ve mesajı kaydet",
+  "klant": "müşteri",
+  "Bericht van de klant": "Müşteriden mesaj",
+  "Je bericht is verstuurd naar je reseller.": "Mesajın bayine gönderildi.",
+  "Order van de klant": "Müşteri siparişi",
+  "Terug naar de orders": "Siparişlere dön"
 }

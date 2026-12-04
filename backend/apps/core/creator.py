@@ -753,7 +753,7 @@ def add_update(order, user, stage="", text="", notify=False):
         raise CreatorError("Kies een nieuwe fase of schrijf een bericht.")
     d = dict(order.data or {})
     by = (f"{getattr(user, 'first_name', '')} {getattr(user, 'last_name', '')}".strip() or getattr(user, "username", "")) if user else ""
-    d["updates"] = [*(d.get("updates") or []), {"at": timezone.now().isoformat(timespec="minutes"), "by": by[:80], "stage": stage, "text": text}][-100:]
+    d["updates"] = [*(d.get("updates") or []), {"at": timezone.now().isoformat(timespec="minutes"), "by": by[:80], "stage": stage, "text": text, "from": "team"}][-100:]
     d["stage"] = stage
     order.data = d
     order.save(update_fields=["data"])
@@ -767,6 +767,35 @@ def add_update(order, user, stage="", text="", notify=False):
                     + "\nJe kunt de status altijd volgen op je dashboard (tegel 'Mijn easy2edit-order').\n")
             sending.send_email(to, f"Status van je easy2edit-website: {name}", body, force_real=True)
     return order
+
+
+def customer_message(order, user, text):
+    """The customer writes to his reseller (on his dashboard): the message is added to the updates and mailed to the reseller."""
+    text = re.sub(r"[ \t]+", " ", str(text or "")).strip()[:2000]
+    if not text:
+        raise CreatorError("Schrijf een bericht.")
+    d = dict(order.data or {})
+    by = (f"{getattr(user, 'first_name', '')} {getattr(user, 'last_name', '')}".strip() or getattr(user, "email", "")) if user else ""
+    d["updates"] = [*(d.get("updates") or []), {"at": timezone.now().isoformat(timespec="minutes"), "by": by[:80], "stage": stage_of(order), "text": text, "from": "customer"}][-100:]
+    order.data = d
+    order.save(update_fields=["data"])
+    to = reseller_address(order)
+    if to:
+        from apps.communication import sending
+
+        site = site_url()
+        body = (f"{by} stuurt een bericht over de easy2edit-website {d.get('site_name') or ''}" + (f" ({d.get('company_name')})" if d.get("company_name") else "") + f":\n\n{text}\n"
+                + (f"\nAntwoorden of de status bijwerken: {site}/dashboard/superadmin/creator (de order openen).\n" if site else ""))
+        try:
+            sending.send_email(to, f"Bericht van de klant: {d.get('site_name') or ''}"[:150], body, force_real=True, reply_to=d.get("contact_email") or None)
+        except Exception:  # noqa: BLE001 - the message is kept; only the e-mail failed
+            pass
+    return order
+
+
+def detail(order, lang="nl"):
+    """One order as its customer sees it (the same view), for the reseller or the superadmin who opens it."""
+    return {**brief(order), "how": how_lines(order.data or {}, names_for(order.data or {}, order.reseller), lang if lang in HOW else "en")}
 
 
 # ── open orders: new code and key, remove ───────────────────────────────────

@@ -15,10 +15,8 @@ import InfoTip from "../../../components/InfoTip";
 import { orderPdfName } from "../../../lib/orderpdf";
 import { confirmDialog } from "../../../lib/dialog";
 import Creator from "../superadmin/creator/page";
-import DesignThumb from "../../../components/DesignThumb";
+import OrderView, { WithDesign } from "../../../components/OrderView";
 
-const nlDate = (v) => (v ? String(v).slice(0, 10).split("-").reverse().join("-") : "");
-const STATUS = { quote: "Offerte", open: "Klaar om te installeren", used: "Geïnstalleerd", expired: "Code verlopen" };
 
 // The customer of the easy2edit creator: the status of his order and of the implementation of his website, the updates, the code and the key, and the PDF.
 export default function MyOrder() {
@@ -45,6 +43,11 @@ export default function MyOrder() {
       <Creator quoteId={edit} onAccepted={accepted} />
     </div>
   );
+  const message = async (o, text) => {  // the customer writes to his reseller
+    setBusy(true); setMsg(""); setOk("");
+    try { await api(`/easy2edit/creator/mine/${o.id}/message/`, { method: "POST", body: { text } }); setOk(tx("Je bericht is verstuurd naar je reseller.")); load(); return true; }
+    catch (e) { setMsg(errorText(e)); return false; } finally { setBusy(false); }
+  };
   const pdf = (o) => downloadFile(`/easy2edit/creator/${o.id}/pdf/?lang=${getLanguage()}`, orderPdfName(o.code, o.company_name, o.frontend_url)).catch((e) => setMsg(errorText(e)));
   return (
     <div style={{ display: "grid", gap: "1rem" }}>
@@ -55,8 +58,6 @@ export default function MyOrder() {
       {ok && <div className="alert ok">{ok}</div>}
       {!orders.length && <div className="card"><p className="muted" style={{ margin: 0 }}>{tx("Je hebt geen lopende order.")}</p></div>}
       {orders.map((o) => {
-        const st = o.stages || [];
-        const at = Math.max(0, st.findIndex((x) => x.key === o.stage));
         if (o.kind === "quote") return (
           <section key={o.id} className="card" style={{ display: "grid", gap: "1rem" }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap", alignItems: "center" }}>
@@ -82,66 +83,8 @@ export default function MyOrder() {
             </div>
           </section>
         );
-        return (
-          <section key={o.id} className="card" style={{ display: "grid", gap: "1rem" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap", alignItems: "center" }}>
-              <div><h2 style={{ margin: 0 }}>{o.site_name}</h2><small className="muted">{o.company_name} · {o.frontend_url}</small></div>
-              <span className={`badge${o.status === "used" ? " ok" : ""}`}>{tx(STATUS[o.status] || o.status)}</span>
-            </div>
-            <ol className="wz-steps">{st.map((x, i) => <li key={x.key} className={i === at ? "on" : i < at ? "done" : ""}><button type="button" disabled><span className="wz-n">{i < at ? "✓" : i + 1}</span><span>{tx(x.label)}</span></button></li>)}</ol>
-            <WithDesign o={o}>
-            {o.status !== "used" && (
-              <div className="pgs-card" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".8rem 2rem", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
-                <div><small className="muted">{tx("Licentiesleutel")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.2rem", fontWeight: 700, whiteSpace: "nowrap" }}>{o.licence}</div></div>
-                <div><small className="muted">{tx("Installatiecode")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.5rem", fontWeight: 700, letterSpacing: ".1em", whiteSpace: "nowrap" }}>{o.code}</div></div>
-                <small className="muted" style={{ flex: "1 1 200px" }}>{tx("Vul deze bij de eerste stap van de installatie in. Geldig tot {0}.", nlDate(o.expires_at))}</small>
-              </div>
-            )}
-            {!!(o.how || []).length && o.status !== "used" && (
-              <div className="pgs-card" style={{ display: "grid", gap: ".4rem" }}>
-                <strong>{tx("Hoe werkt het")}</strong>
-                <ul style={{ margin: 0, paddingLeft: "1.1rem", display: "grid", gap: ".3rem" }}>{o.how.map((x, i) => <li key={i}>{x}</li>)}</ul>
-              </div>
-            )}
-            </WithDesign>
-            <div className="row" style={{ justifyContent: "flex-start" }}><button type="button" className="btn" onClick={() => pdf(o)}>{tx("PDF om te printen")}</button></div>
-            <div style={{ display: "grid", gap: ".5rem" }}>
-              <h3 style={{ margin: 0 }}>{tx("Updates")}</h3>
-              {!(o.updates || []).length && <p className="muted" style={{ margin: 0 }}>{tx("Nog geen updates. Je krijgt bericht zodra er nieuws is.")}</p>}
-              {(o.updates || []).map((u, i) => (
-                <div key={i} className="pgs-card" style={{ display: "grid", gap: ".2rem" }}>
-                  <small className="muted">{nlDate(u.at)} {String(u.at).slice(11, 16)}{u.by ? ` · ${u.by}` : ""}</small>
-                  <strong>{tx(st.find((x) => x.key === u.stage)?.label || u.stage)}</strong>
-                  {u.text && <div style={{ whiteSpace: "pre-wrap" }}>{u.text}</div>}
-                </div>
-              ))}
-            </div>
-          </section>
-        );
+        return <OrderView key={o.id} o={o} busy={busy} onMessage={(t) => message(o, t)} actions={<button type="button" className="btn" onClick={() => pdf(o)}>{tx("PDF om te printen")}</button>} />;
       })}
-    </div>
-  );
-}
-
-// A card with design files (pictures or PDFs the customer uploaded): two columns, the text left and the files right (a click downloads the file).
-function WithDesign({ o, children }) {
-  const files = o.design?.files || [];
-  if (!files.length) return children;
-  return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1rem 1.4rem", alignItems: "start" }}>
-      <div style={{ display: "grid", gap: "1rem", minWidth: 0 }}>{children}</div>
-      <div style={{ display: "grid", gap: ".6rem" }}>
-        <strong>{tx("Design")}</strong>
-        <div style={{ display: "grid", gridTemplateColumns: files.length > 1 ? "repeat(auto-fill, minmax(140px, 1fr))" : "1fr", gap: ".6rem" }}>
-          {files.map((x) => (
-            <button key={x.id} type="button" title={x.name} onClick={() => downloadFile(`/easy2edit/creator/design/${x.id}/`, x.name).catch(() => {})}
-              style={{ display: "grid", gap: ".3rem", padding: 0, border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden", background: "var(--card)", cursor: "pointer", textAlign: "left" }}>
-              <span style={{ display: "grid", placeItems: "center", aspectRatio: files.length > 1 ? "3 / 4" : "4 / 3", background: "color-mix(in srgb, var(--blue) 5%, var(--card))", color: "var(--blue)" }}><DesignThumb x={x} /></span>
-              <small className="muted" style={{ padding: "0 .6rem .5rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{x.name}</small>
-            </button>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }

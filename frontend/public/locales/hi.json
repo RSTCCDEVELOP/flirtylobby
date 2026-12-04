@@ -10471,5 +10471,17 @@
   "De login is gemaild naar {0}.": "लॉगिन {0} को ई-मेल किया गया।",
   "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "ग्राहक को उसका लॉगिन फिर से भेजें (पासवर्ड न हो तो उसे चुनने के लिंक के साथ)। अगर अभी खाता नहीं है तो अब बनाया जाएगा।",
   "Deze link is niet meer geldig": "यह लिंक अब मान्य नहीं है",
-  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "आपका खाता सक्रिय करने का लिंक समाप्त हो गया है या पहले ही उपयोग हो चुका है। पासवर्ड पहले ही चुन लिया है? तो लॉग इन करें। पासवर्ड भूल गए? लॉगिन पेज पर 'पासवर्ड भूल गए' चुनें।"
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "आपका खाता सक्रिय करने का लिंक समाप्त हो गया है या पहले ही उपयोग हो चुका है। पासवर्ड पहले ही चुन लिया है? तो लॉग इन करें। पासवर्ड भूल गए? लॉगिन पेज पर 'पासवर्ड भूल गए' चुनें।",
+  "Zet de order in deze fase": "ऑर्डर को इस चरण में रखें",
+  "Bericht aan de klant": "ग्राहक को संदेश",
+  "Bericht aan je reseller": "अपने रीसेलर को संदेश",
+  "Bijvoorbeeld: het design is klaar, kijk je even mee?": "उदाहरण: डिज़ाइन तैयार है, एक नज़र डालेंगे?",
+  "Een vraag of een wijziging? Schrijf het hier.": "कोई सवाल या बदलाव? यहाँ लिखें।",
+  "Je reseller krijgt je bericht per e-mail.": "आपके रीसेलर को संदेश ई-मेल से मिलेगा।",
+  "Fase en bericht opslaan": "चरण और संदेश सहेजें",
+  "klant": "ग्राहक",
+  "Bericht van de klant": "ग्राहक का संदेश",
+  "Je bericht is verstuurd naar je reseller.": "आपका संदेश रीसेलर को भेजा गया।",
+  "Order van de klant": "ग्राहक का ऑर्डर",
+  "Terug naar de orders": "ऑर्डर पर वापस"
 }

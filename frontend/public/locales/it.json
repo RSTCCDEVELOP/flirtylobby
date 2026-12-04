@@ -10471,5 +10471,17 @@
   "De login is gemaild naar {0}.": "L’accesso è stato inviato a {0}.",
   "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "Invia di nuovo al cliente il suo accesso (con un link per scegliere la password se non ne ha ancora una). Se non ha ancora un account, viene creato ora.",
   "Deze link is niet meer geldig": "Questo link non è più valido",
-  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "Il link per attivare il tuo account è scaduto o è già stato usato. Hai già scelto una password? Accedi. Password dimenticata? Scegli 'Password dimenticata' nella pagina di accesso."
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "Il link per attivare il tuo account è scaduto o è già stato usato. Hai già scelto una password? Accedi. Password dimenticata? Scegli 'Password dimenticata' nella pagina di accesso.",
+  "Zet de order in deze fase": "Porta l’ordine a questa fase",
+  "Bericht aan de klant": "Messaggio al cliente",
+  "Bericht aan je reseller": "Messaggio al tuo rivenditore",
+  "Bijvoorbeeld: het design is klaar, kijk je even mee?": "Per esempio: il design è pronto, ci dai un’occhiata?",
+  "Een vraag of een wijziging? Schrijf het hier.": "Una domanda o una modifica? Scrivila qui.",
+  "Je reseller krijgt je bericht per e-mail.": "Il tuo rivenditore riceve il messaggio via e-mail.",
+  "Fase en bericht opslaan": "Salva fase e messaggio",
+  "klant": "cliente",
+  "Bericht van de klant": "Messaggio del cliente",
+  "Je bericht is verstuurd naar je reseller.": "Il tuo messaggio è stato inviato al tuo rivenditore.",
+  "Order van de klant": "Ordine del cliente",
+  "Terug naar de orders": "Torna agli ordini"
 }

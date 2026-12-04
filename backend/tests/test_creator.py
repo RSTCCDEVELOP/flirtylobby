@@ -445,3 +445,30 @@ def test_links_point_to_the_local_frontend_only_while_testing(settings, db):
     settings.DEBUG = False
     creator.use_origin(req("https://localhost:5173"))
     assert creator.site_url() == live  # a live server: always its own address
+
+
+def test_the_reseller_opens_the_order_as_the_customer_sees_it_and_they_write_to_each_other(server, monkeypatch):
+    from apps.communication import sending
+
+    mails = []
+    monkeypatch.setattr(sending, "send_email", lambda to, subject, body, **kw: mails.append((to, subject, body)))
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    r = Reseller.objects.create(name="Studio2", email="info@studio2.nl")
+    assert client(plus).post("/api/easy2edit/creator/", form(reseller_id=r.pk, send_mail=False), format="json").status_code == 201
+    o = InstallOrder.objects.get()
+    d = client(plus).get(f"/api/easy2edit/creator/{o.pk}/").json()
+    assert d["code"] == o.code and d["how"] and d["stage"] == "besteld"
+    # the team: a new stage and a message, mailed to the customer
+    mails.clear()
+    assert client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "update", "stage": "in_behandeling", "text": "We zijn begonnen.", "notify": True}, format="json").status_code == 200
+    assert mails[-1][0] == "piet@bakkerijjansen.nl" and "We zijn begonnen." in mails[-1][2]
+    # the customer answers: kept with the updates and mailed to the reseller
+    c = client(o.person)
+    assert c.post(f"/api/easy2edit/creator/mine/{o.pk}/message/", {"text": "Mooi, dank je!"}, format="json").status_code == 200
+    assert mails[-1][0] == "info@studio2.nl" and "Mooi, dank je!" in mails[-1][2]
+    ups = c.get("/api/easy2edit/creator/mine/").json()["orders"][0]["updates"]
+    assert ups[0]["from"] == "customer" and ups[1]["from"] == "team"
+    assert c.post(f"/api/easy2edit/creator/mine/{o.pk}/message/", {"text": " "}, format="json").status_code == 400
+    stranger = User.objects.create(username="s", email="s@x.nl")
+    assert client(stranger).post(f"/api/easy2edit/creator/mine/{o.pk}/message/", {"text": "hoi"}, format="json").status_code == 404
+    assert client(o.person).get(f"/api/easy2edit/creator/{o.pk}/").status_code in (403, 404)

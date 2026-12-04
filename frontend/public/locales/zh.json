@@ -10471,5 +10471,17 @@
   "De login is gemaild naar {0}.": "登录信息已发送至 {0}。",
   "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "重新向客户发送登录信息（如尚无密码，附设置密码的链接）。如尚无账户，现在创建。",
   "Deze link is niet meer geldig": "此链接已失效",
-  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "激活账户的链接已过期或已被使用。已经设置了密码？请登录。忘记密码？请在登录页面选择“忘记密码”。"
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "激活账户的链接已过期或已被使用。已经设置了密码？请登录。忘记密码？请在登录页面选择“忘记密码”。",
+  "Zet de order in deze fase": "将订单设为此阶段",
+  "Bericht aan de klant": "给客户的消息",
+  "Bericht aan je reseller": "给经销商的消息",
+  "Bijvoorbeeld: het design is klaar, kijk je even mee?": "例如：设计已完成，请看一下？",
+  "Een vraag of een wijziging? Schrijf het hier.": "有问题或修改？写在这里。",
+  "Je reseller krijgt je bericht per e-mail.": "你的经销商会通过邮件收到消息。",
+  "Fase en bericht opslaan": "保存阶段和消息",
+  "klant": "客户",
+  "Bericht van de klant": "客户的消息",
+  "Je bericht is verstuurd naar je reseller.": "你的消息已发送给经销商。",
+  "Order van de klant": "客户订单",
+  "Terug naar de orders": "返回订单"
 }

@@ -10471,5 +10471,17 @@
   "De login is gemaild naar {0}.": "ログインを {0} に送信しました。",
   "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "顧客にログインを再送します（パスワード未設定の場合は設定用リンク付き）。アカウントがない場合は今作成されます。",
   "Deze link is niet meer geldig": "このリンクは無効になりました",
-  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "アカウント有効化のリンクは期限切れか、すでに使用されています。パスワードを設定済みならログインしてください。パスワードを忘れた場合は、ログインページで「パスワードを忘れた」を選んでください。"
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "アカウント有効化のリンクは期限切れか、すでに使用されています。パスワードを設定済みならログインしてください。パスワードを忘れた場合は、ログインページで「パスワードを忘れた」を選んでください。",
+  "Zet de order in deze fase": "注文をこの段階にする",
+  "Bericht aan de klant": "顧客へのメッセージ",
+  "Bericht aan je reseller": "リセラーへのメッセージ",
+  "Bijvoorbeeld: het design is klaar, kijk je even mee?": "例：デザインができました。ご確認いただけますか？",
+  "Een vraag of een wijziging? Schrijf het hier.": "質問や変更はありますか？ここに書いてください。",
+  "Je reseller krijgt je bericht per e-mail.": "リセラーにメールで届きます。",
+  "Fase en bericht opslaan": "段階とメッセージを保存",
+  "klant": "顧客",
+  "Bericht van de klant": "顧客からのメッセージ",
+  "Je bericht is verstuurd naar je reseller.": "メッセージをリセラーに送信しました。",
+  "Order van de klant": "顧客の注文",
+  "Terug naar de orders": "注文一覧へ戻る"
 }
