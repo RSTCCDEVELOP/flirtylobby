@@ -10616,5 +10616,8 @@
   "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "リセラーが後で請求します。今プロジェクトを完了しますか？完了したプロジェクトの一覧に移り、顧客にメッセージとメールが届きます。",
   "De factuur komt uit de eigen administratie van de reseller": "請求書はリセラー自身の会計から発行されます",
   "Je verstuurt de factuur vanuit je eigen boekhouding. Er hoeft niets te worden geüpload; de klant krijgt in de chat een bericht dat de factuur van de reseller komt.": "自分の会計システムから請求書を送ります。アップロードは不要です。顧客にはチャットで請求書がリセラーから届くと通知されます。",
-  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "記録しました：請求書はリセラー自身の会計から発行されます。"
+  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "記録しました：請求書はリセラー自身の会計から発行されます。",
+  "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "{0} の注文を削除しますか？コードとキーは使えなくなります。注文のすべてのファイル（メッセージとデザイン）と未払いの請求書も削除されます。",
+  "Opgeruimd: {0} bestanden, {1} facturen.": "削除済み：ファイル {0} 件、請求書 {1} 件。",
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "支払い済みの請求書 {0} 件は会計のために保持されます。"
 }

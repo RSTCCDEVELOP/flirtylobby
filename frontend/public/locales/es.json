@@ -10616,5 +10616,8 @@
   "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "El revendedor factura más tarde. ¿Finalizar el proyecto ahora? Pasa a la lista de proyectos finalizados y el cliente recibe un mensaje y un correo.",
   "De factuur komt uit de eigen administratie van de reseller": "La factura viene de la administración propia del revendedor",
   "Je verstuurt de factuur vanuit je eigen boekhouding. Er hoeft niets te worden geüpload; de klant krijgt in de chat een bericht dat de factuur van de reseller komt.": "Envías la factura desde tu propia contabilidad. No hace falta subir nada; el cliente recibe un mensaje en el chat de que la factura viene del revendedor.",
-  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Anotado: la factura viene de la administración propia del revendedor."
+  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Anotado: la factura viene de la administración propia del revendedor.",
+  "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "¿Eliminar el pedido de {0}? El código y la clave dejarán de funcionar. También se eliminan todos los archivos del pedido (mensajes y diseños) y las facturas aún no pagadas.",
+  "Opgeruimd: {0} bestanden, {1} facturen.": "Limpiado: {0} archivos, {1} facturas.",
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "Se conservan {0} facturas pagadas para la contabilidad."
 }

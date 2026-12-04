@@ -10616,5 +10616,8 @@
   "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "الموزّع يصدر الفاتورة لاحقًا. هل تريد إنهاء المشروع الآن؟ سينتقل إلى قائمة المشاريع المنتهية وسيتلقى العميل رسالة وبريدًا إلكترونيًا.",
   "De factuur komt uit de eigen administratie van de reseller": "الفاتورة تأتي من محاسبة الموزّع الخاصة",
   "Je verstuurt de factuur vanuit je eigen boekhouding. Er hoeft niets te worden geüpload; de klant krijgt in de chat een bericht dat de factuur van de reseller komt.": "ترسل الفاتورة من محاسبتك الخاصة. لا حاجة لرفع أي شيء؛ يتلقى العميل رسالة في الدردشة بأن الفاتورة تأتي من الموزّع.",
-  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "تم التسجيل: الفاتورة تأتي من محاسبة الموزّع الخاصة."
+  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "تم التسجيل: الفاتورة تأتي من محاسبة الموزّع الخاصة.",
+  "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "حذف طلب {0}؟ لن يعمل الرمز والمفتاح بعد ذلك. تُحذف أيضًا جميع ملفات الطلب (الرسائل والتصاميم) والفواتير غير المدفوعة.",
+  "Opgeruimd: {0} bestanden, {1} facturen.": "تم التنظيف: {0} ملفات، {1} فواتير.",
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "تم الاحتفاظ بـ {0} فواتير مدفوعة للمحاسبة."
 }

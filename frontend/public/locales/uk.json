@@ -10616,5 +10616,8 @@
   "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "Реселер виставить рахунок пізніше. Завершити проєкт зараз? Він потрапить до списку завершених проєктів, а клієнт отримає повідомлення та лист.",
   "De factuur komt uit de eigen administratie van de reseller": "Рахунок надходить із власної бухгалтерії реселера",
   "Je verstuurt de factuur vanuit je eigen boekhouding. Er hoeft niets te worden geüpload; de klant krijgt in de chat een bericht dat de factuur van de reseller komt.": "Ви надсилаєте рахунок зі своєї бухгалтерії. Нічого завантажувати не потрібно; клієнт отримає в чаті повідомлення, що рахунок надійде від реселера.",
-  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Зазначено: рахунок надходить із власної бухгалтерії реселера."
+  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Зазначено: рахунок надходить із власної бухгалтерії реселера.",
+  "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "Видалити замовлення {0}? Код і ключ перестануть працювати. Усі файли замовлення (повідомлення та дизайни) і неоплачені рахунки теж буде видалено.",
+  "Opgeruimd: {0} bestanden, {1} facturen.": "Очищено: файлів {0}, рахунків {1}.",
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "Оплачені рахунки ({0}) збережено для бухгалтерії."
 }

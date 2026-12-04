@@ -10616,5 +10616,8 @@
   "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "Reseller menagih nanti. Selesaikan proyek sekarang? Proyek masuk ke daftar proyek selesai dan pelanggan menerima pesan dan e-mail.",
   "De factuur komt uit de eigen administratie van de reseller": "Faktur berasal dari administrasi reseller sendiri",
   "Je verstuurt de factuur vanuit je eigen boekhouding. Er hoeft niets te worden geüpload; de klant krijgt in de chat een bericht dat de factuur van de reseller komt.": "Kamu mengirim faktur dari pembukuanmu sendiri. Tidak perlu mengunggah apa pun; pelanggan menerima pesan di chat bahwa faktur datang dari reseller.",
-  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Dicatat: faktur berasal dari administrasi reseller sendiri."
+  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Dicatat: faktur berasal dari administrasi reseller sendiri.",
+  "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "Hapus pesanan {0}? Kode dan kunci tidak akan berfungsi lagi. Semua file pesanan (pesan dan desain) dan faktur yang belum dibayar juga dihapus.",
+  "Opgeruimd: {0} bestanden, {1} facturen.": "Dibersihkan: {0} file, {1} faktur.",
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} faktur yang sudah dibayar disimpan untuk pembukuan."
 }

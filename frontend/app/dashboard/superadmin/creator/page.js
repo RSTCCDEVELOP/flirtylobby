@@ -249,7 +249,7 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
     if (how === "cancel" && !(await confirmDialog(tx("De order van {0} intrekken? De code werkt dan niet meer.", o.site_name), { okLabel: tx("Intrekken"), danger: true }))) return false;
     let people = null;
     if (how === "remove") {
-      if (!(await confirmDialog(tx("De order van {0} verwijderen? De code en de sleutel werken dan niet meer.", o.site_name), { okLabel: tx("Verwijderen"), danger: true }))) return false;
+      if (!(await confirmDialog(tx("De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.", o.site_name), { okLabel: tx("Verwijderen"), danger: true }))) return false;
       people = await confirmDialog(tx("Ook de gebruiker ({0}) en het bedrijf ({1}) verwijderen? Kies Nee om ze te bewaren: de gebruiker wordt dan op inactief gezet en kan niet meer inloggen.", o.contact_email, o.company_name), { okLabel: tx("Ja, verwijderen"), cancelLabel: tx("Nee, op inactief"), danger: true });
     }
     setActing(true);
@@ -257,7 +257,7 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
       if (how === "remove") {
         const r = await api(`/easy2edit/creator/${o.id}/?people=${people ? 1 : 0}`, { method: "DELETE" });
         const who = { deleted: tx("verwijderd"), inactive: tx("op inactief gezet"), kept: tx("bewaard (ook in gebruik bij iets anders)") };
-        setMsg({ ok: true, text: tx("De order is verwijderd. Gebruiker: {0}. Bedrijf: {1}.", who[r.person] || "-", who[r.entity] || "-") });
+        setMsg({ ok: true, text: tx("De order is verwijderd. Gebruiker: {0}. Bedrijf: {1}.", who[r.person] || "-", who[r.entity] || "-") + " " + tx("Opgeruimd: {0} bestanden, {1} facturen.", r.files || 0, r.invoices || 0) + (r.invoices_kept ? " " + tx("{0} betaalde facturen zijn bewaard voor de boekhouding.", r.invoices_kept) : "") });
       } else {
         const body = how === "update" || how === "mail_update" ? { action: how, ...extra } : { action: how, mail_to: o.contact_email };
         const r = await api(`/easy2edit/creator/${o.id}/`, { method: "POST", body });

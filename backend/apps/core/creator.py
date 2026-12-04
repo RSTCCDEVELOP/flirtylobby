@@ -1070,19 +1070,31 @@ def renew(order):
 
 
 def remove(order, people=False):
-    """Remove the order. people=True: also the contact person (user) and the company, when nothing else uses them;
-    else the contact person is set to inactive, so he can no longer log in. -> {removed, person, entity}: what happened to them."""
+    """Remove the order and everything that hangs on it: the design proposals and the files of the messages (with their small pictures), and the invoices made for
+    the order (the invoice to the customer, the commission note of the reseller) that are not paid; a paid invoice is kept (the books must keep it) and loses only
+    its link. people=True: also the contact person (user) and the company, when nothing else uses them; else the contact person is set to inactive, so he can no
+    longer log in. -> {removed, person, entity, files, invoices, invoices_kept}: what happened."""
+    from .models import Invoice
+
     person, entity = order.person, order.entity
-    out = {"removed": True, "person": "", "entity": ""}
+    out = {"removed": True, "person": "", "entity": "", "files": 0, "invoices": 0, "invoices_kept": 0}
     for x in ((order.data or {}).get("design") or {}).get("files") or []:  # the design proposals go with it
         path = _design_path(x.get("id"))
         if path:
             path.unlink(missing_ok=True)
-            _thumb_path(x.get("id")).unlink(missing_ok=True)
+            out["files"] += 1
+        if re.fullmatch(r"[0-9a-f]{24}", str(x.get("id") or "")):
+            _thumb_path(x["id"]).unlink(missing_ok=True)
+            cache.delete(f"creator-design:{x['id']}")
     for f in msg_dir().glob(f"{order.pk}-*"):  # the files of the messages too
         _thumb_path(f.stem.split("-", 1)[-1]).unlink(missing_ok=True)
         f.unlink(missing_ok=True)
+        out["files"] += 1
     with transaction.atomic():
+        invoices = Invoice.objects.filter(lines__ref__startswith=f"order-{order.pk}-").distinct()
+        out["invoices_kept"] = invoices.filter(status="paid").count()
+        out["invoices"] = invoices.exclude(status="paid").count()
+        Invoice.objects.filter(pk__in=list(invoices.exclude(status="paid").values_list("pk", flat=True))).delete()  # (the lines go with them)
         order.delete()
         if person:
             busy = person.is_staff or getattr(person, "is_superadmin_plus", False) or InstallOrder.objects.filter(person=person).exists()

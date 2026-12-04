@@ -190,13 +190,13 @@ def test_remove_without_the_people_makes_the_person_inactive_and_with_them_remov
     c.post("/api/easy2edit/creator/", form(), format="json")
     o = InstallOrder.objects.get()
     pid, eid = o.person_id, o.entity_id
-    assert c.delete(f"/api/easy2edit/creator/{o.pk}/?people=0").json() == {"removed": True, "person": "inactive", "entity": "kept"}
+    assert c.delete(f"/api/easy2edit/creator/{o.pk}/?people=0").json() == {"removed": True, "person": "inactive", "entity": "kept", "files": 0, "invoices": 0, "invoices_kept": 0}
     assert not User.objects.get(pk=pid).is_active and Entity.objects.filter(pk=eid).exists() and not InstallOrder.objects.exists()
     c.post("/api/easy2edit/creator/", form(contact_email="kees@bakkerijjansen.nl"), format="json")
     o = InstallOrder.objects.get()
     pid2 = o.person_id
     User.objects.filter(pk=pid).delete()  # (the inactive person of the first order is gone, so the company is free)
-    assert c.delete(f"/api/easy2edit/creator/{o.pk}/?people=1").json() == {"removed": True, "person": "deleted", "entity": "deleted"}
+    assert c.delete(f"/api/easy2edit/creator/{o.pk}/?people=1").json() == {"removed": True, "person": "deleted", "entity": "deleted", "files": 0, "invoices": 0, "invoices_kept": 0}
     assert not User.objects.filter(pk=pid2).exists() and not Entity.objects.filter(pk=eid).exists()
 
 
@@ -640,3 +640,26 @@ def test_the_invoice_comes_from_the_own_administration_of_the_reseller(server, m
     assert res["invoice_sent"] and res["invoice"]["own"] and res["invoice"]["commission"]
     o.refresh_from_db()
     assert "Studio2" in o.data["updates"][-1]["text"] and not o.data["updates"][-1]["files"]
+
+
+def test_removing_an_order_cleans_up_its_files_and_invoices(server, monkeypatch, tmp_path, settings):
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    from apps.communication import sending
+    from apps.core import creator
+    from apps.core.models import Invoice
+
+    settings.SITE_DIR = tmp_path
+    monkeypatch.setattr(sending, "send_email", lambda *a, **kw: None)
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    r = Reseller.objects.create(name="Studio2", email="info@studio2.nl")
+    assert client(plus).post("/api/easy2edit/creator/", form(reseller_id=r.pk, send_mail=False), format="json").status_code == 201
+    o = InstallOrder.objects.get()
+    f = client(plus).post(f"/api/easy2edit/creator/{o.pk}/talk/files/", {"file": SimpleUploadedFile("factuur.pdf", b"%PDF-1.4 x", content_type="application/pdf")}, format="multipart").json()
+    client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "invoice", "mode": "upload", "files": [f]}, format="json")  # a commission note
+    client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "invoice", "mode": "easy2edit"}, format="json")  # an invoice to the customer
+    assert Invoice.objects.count() == 2 and list(creator.msg_dir().glob(f"{o.pk}-*"))
+    Invoice.objects.filter(bill_name="Studio2").update(status="paid")
+    res = client(plus).delete(f"/api/easy2edit/creator/{o.pk}/").json()
+    assert res["files"] == 1 and res["invoices"] == 1 and res["invoices_kept"] == 1
+    assert not InstallOrder.objects.exists() and not list(creator.msg_dir().glob(f"{o.pk}-*")) and list(Invoice.objects.values_list("bill_name", flat=True)) == ["Studio2"]

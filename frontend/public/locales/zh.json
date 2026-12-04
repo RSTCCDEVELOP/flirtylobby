@@ -10616,5 +10616,8 @@
   "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "经销商稍后开票。现在完成项目吗？项目将移至已完成项目列表，客户会收到一条消息和一封邮件。",
   "De factuur komt uit de eigen administratie van de reseller": "发票来自经销商自己的财务系统",
   "Je verstuurt de factuur vanuit je eigen boekhouding. Er hoeft niets te worden geüpload; de klant krijgt in de chat een bericht dat de factuur van de reseller komt.": "你从自己的财务系统发送发票。无需上传任何内容；客户会在聊天中收到发票来自经销商的消息。",
-  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "已记录：发票来自经销商自己的财务系统。"
+  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "已记录：发票来自经销商自己的财务系统。",
+  "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "删除 {0} 的订单？代码和密钥将失效。订单的所有文件（消息和设计）以及尚未支付的发票也会被删除。",
+  "Opgeruimd: {0} bestanden, {1} facturen.": "已清理：{0} 个文件，{1} 张发票。",
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} 张已支付的发票已保留用于记账。"
 }
