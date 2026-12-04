@@ -398,3 +398,12 @@ def test_extract_after_a_longer_list_reads_the_right_element():
     assert len(props["kaarten"]) == 4
     vals = [v for k, v in props.items() if k != "kaarten"]
     assert "Nieuw binnen" in vals and "Elke week" in vals and "Ontdek" in vals
+
+
+def test_frame_puts_header_in_the_column_over_the_model():
+    """A design model that says header_width full does not win over the boxed frame of the customer's design."""
+    from apps.core import sitecreator as sc
+
+    b = {"name": "X", "design_model": "shop-classic", "frame": sc.frame_of({"width": 960, "page_bg": "#692323", "photos": "sides", "radius": 14})}
+    v = sc.theme_values(b)
+    assert v["header_width"] == "content" and v["footer_width"] == "content"

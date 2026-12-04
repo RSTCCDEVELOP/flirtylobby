@@ -1291,6 +1291,8 @@ def theme_values(b):
     if isinstance(b.get("layout_theme"), dict) and b["layout_theme"]:  # the header, top bar and footer that the customer's own design shows win over the model
         extra2, _e2 = T.validate({k: x for k, x in b["layout_theme"].items() if k in designmodel.LAYOUT_THEME_KEYS})
         v.update({k: x for k, x in extra2.items() if not (k == "header_width" and b.get("header_wide"))})
+    if frame_of(b.get("frame")):  # a boxed frame of the customer's design: the header and the footer stand in the column (never over the whole screen, whatever the model says)
+        v["header_width"] = v["footer_width"] = "content"
     clean, _errors = T.validate(TI._complete(v))
     return clean
 
