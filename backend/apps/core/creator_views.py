@@ -38,6 +38,7 @@ def _guard(request):
 @permission_classes([IsAuthenticated])
 def creator_index(request):
     """GET: the choices and the orders. POST: make an order ({..., send_mail, mail_to}) -> the order (with the code and the licence key)."""
+    creator.use_origin(request)  # links in the e-mails: the local frontend while testing on a development computer
     refusal = _guard(request)
     if refusal:
         return refusal
@@ -113,6 +114,7 @@ def creator_design_thumb(request, fid):
 def creator_quote(request, pk):
     """A quote (offerte), for its customer (on his dashboard) or for the creator. GET: the choices and the data (the wizard). PUT: change it.
     POST {action: accept}: approve it -> an order with an installation code and a licence key, mailed to the customer."""
+    creator.use_origin(request)  # links in the e-mails: the local frontend while testing on a development computer
     if not sitemanager.server_enabled():
         raise Http404
     order = creator.quote_for(pk, request.user)
@@ -226,6 +228,7 @@ def creator_pdf(request, pk):
 def creator_order(request, pk):
     """POST {action: mail (default) | renew | cancel | update, mail_to, stage, text, notify}: send the code (again), a new code and key (and mail them),
     cancel an open order, or a status update of the implementation. DELETE ?people=1|0: remove the order; people=1 also the contact person and the company, else the person is made inactive."""
+    creator.use_origin(request)  # links in the e-mails: the local frontend while testing on a development computer
     refusal = _guard(request)
     if refusal:
         return refusal

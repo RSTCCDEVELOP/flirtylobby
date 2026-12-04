@@ -426,3 +426,22 @@ def test_the_creator_mails_the_login_again_and_makes_the_account_when_there_is_n
     o.refresh_from_db()
     assert r.json()["mailed"] == "piet@bakkerijjansen.nl" and o.person and o.entity and "account-activeren" in mails[-1][1]
     assert client(o.person).get(f"/api/easy2edit/creator/quote/{o.pk}/").json()["staff"] is False
+
+
+def test_links_point_to_the_local_frontend_only_while_testing(settings, db):
+    from types import SimpleNamespace
+
+    from apps.core import system
+
+    live = system.origin(system.get()["frontend_url"]).rstrip("/")
+    req = lambda origin: SimpleNamespace(headers={"Origin": origin})  # noqa: E731
+    settings.DEBUG = True
+    creator.use_origin(req("https://localhost:5173"))
+    assert creator.site_url() == "https://localhost:5173"
+    creator.use_origin(req("https://10.36.1.116:5173"))
+    assert creator.site_url() == "https://10.36.1.116:5173"
+    creator.use_origin(req("https://evil.example.com"))
+    assert creator.site_url() == live  # not a local address
+    settings.DEBUG = False
+    creator.use_origin(req("https://localhost:5173"))
+    assert creator.site_url() == live  # a live server: always its own address

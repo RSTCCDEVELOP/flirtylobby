@@ -12,6 +12,7 @@ Entity), the contact person (a user) and the link with the reseller. A superadmi
 standard reseller.
 The new installation fills in the licence key and the code in the first step of its onboarding (`redeem`): it gets everything of the order, needs no payment, its licence gets that
 key, and this server approves the website and links it to the reseller and the customer."""
+import contextvars
 import hmac
 import re
 import secrets
@@ -23,6 +24,33 @@ from django.db import transaction
 from django.utils import timezone
 
 from .models import Entity, EasySite, InstallOrder, Reseller
+
+# The address of the site in the e-mails (dashboard, account link). On a development computer (DEBUG) the request comes from a local
+# frontend (localhost or a local network address): the links then point there, so they can be tested. Never on a live server.
+_ORIGIN = contextvars.ContextVar("creator_origin", default="")
+_LOCAL = re.compile(r"^https?://(localhost|127\.0\.0\.1|10(\.\d{1,3}){3}|192\.168(\.\d{1,3}){2}|172\.(1[6-9]|2\d|3[01])(\.\d{1,3}){2})(:\d{1,5})?$", re.I)
+
+
+def use_origin(request):
+    """Called by the views: remember the local frontend this request came from (only with DEBUG and a local address)."""
+    from django.conf import settings as dj_settings
+
+    o = ""
+    if dj_settings.DEBUG and request is not None:
+        o = str(request.headers.get("Origin") or "").rstrip("/")
+        if not o:
+            m = re.match(r"^(https?://[^/]+)", str(request.headers.get("Referer") or ""))
+            o = m.group(1) if m else ""
+        if not _LOCAL.match(o):
+            o = ""
+    _ORIGIN.set(o)
+
+
+def site_url():
+    """The address of the site for links in e-mails: the local frontend while testing (see use_origin), else the frontend address from the settings."""
+    from . import system
+
+    return _ORIGIN.get() or system.origin(system.get()["frontend_url"]).rstrip("/")
 
 DAYS_VALID = 90  # an order that is not used within this time is no longer accepted
 ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # (as the licence numbers: no 0/O/1/I)
@@ -603,7 +631,7 @@ def mail_reseller(order, old=None, accepted=False):
     diff = changes(old or {}, d) if old is not None else []
     if not to or (not accepted and not diff):
         return ""
-    site = system.origin(system.get()["frontend_url"]).rstrip("/")
+    site = site_url()
     who = f"{d.get('contact_first_name', '')} {d.get('contact_last_name', '')}".strip() or d.get("contact_email", "")
     what = f"{d.get('site_name') or ''}" + (f" ({d.get('company_name')})" if d.get("company_name") else "")
     body = (f"{who} heeft " + ("de offerte akkoord gegeven" if accepted else "de offerte aangepast") + f" voor de easy2edit-website {what}.\n\n"
@@ -649,7 +677,7 @@ def mail_account(order):
 
     d = order.data or {}
     to = str(d.get("contact_email") or (order.person.email if order.person else "") or "").strip()
-    site = system.origin(system.get()["frontend_url"]).rstrip("/")
+    site = site_url()
     if "@" not in to or not site:
         return ""
     what = "offerte" if order.status == "quote" else "order"
@@ -671,7 +699,7 @@ def mail_quote(order, to=None):
     if "@" not in to:
         raise CreatorError("Geef een geldig e-mailadres.")
     d = order.data or {}
-    site = system.origin(system.get()["frontend_url"]).rstrip("/")
+    site = site_url()
     body = (f"Beste {d.get('contact_first_name') or ''},\n\n"
             f"Er staat een offerte klaar voor je nieuwe easy2edit-website {d.get('site_name') or ''}.\n\n"
             + (f"{'Je kunt de offerte op je dashboard bekijken, aanpassen of akkoord geven.' if order.person_id else 'Je kunt de offerte laten aanpassen of akkoord geven via je reseller.'} Na je akkoord krijg je de installatiecode en de licentiesleutel.\n\n{login_text(order, site, to)}" if site else
@@ -889,7 +917,7 @@ def mail(order, to=None):
     d = order.data or {}
     from . import system
 
-    site = system.origin(system.get()["frontend_url"]).rstrip("/")
+    site = site_url()
     body = (f"Beste {d.get('contact_first_name') or ''},\n\n"
             f"Je nieuwe easy2edit-website {d.get('site_name') or ''} staat klaar om te installeren.\n\n"
             f"Licentiesleutel: {order.licence}\n\n"
