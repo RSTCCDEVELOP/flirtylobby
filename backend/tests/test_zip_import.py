@@ -333,3 +333,19 @@ def test_the_designer_allows_a_grid_inside_a_column_but_not_a_grid_inside_that_g
     two = {"model": D.MODEL, "pages": [{"file": "index.html", "sections": [band([band([band([{"tag": "ui-hero-split"}, {"tag": "ui-hero-split"}]), {"tag": "ui-hero-split"}])])]}]}
     assert any(n["what"] == "a grid inside a grid" for n in D.check(two)["needs"])
     assert D.check({"model": D.MODEL, "pages": [{"file": "a.html", "sections": [band([{"tag": "ui-hero-split"}], width="wide")]}]})["errors"]
+
+
+def test_frame_of_customer_design_makes_boxed_site():
+    """The frame read from the customer's design: boxed column width, page colour around it, side photos, round corners."""
+    from apps.core import sitecreator as sc
+
+    fr = sc.frame_of({"width": 1100, "page_bg": "#5A0F1E", "photos": "sides", "radius": 24, "shadow": "soft"})
+    assert fr == {"width": 1100, "page_bg": "#5a0f1e", "photos": "sides", "radius": 24, "shadow": "soft"}
+    assert sc.frame_of({"photos": "sides"}) == {}
+    b = {"name": "Test", "frame": fr}
+    assert sc.max_width_of(b) == 1100
+    css = sc.layout_css(b)
+    assert ".pagebg-sides" in css and "border-radius: 24px" in css and "box-shadow: 0 8px 30px" in css
+    assert "img/side-1.jpg" in sc._side_slots(b)
+    v = sc.theme_values(b)
+    assert v["light_page"] == "#5a0f1e" and v.get("layout_box") == "boxed" and v.get("box_radius") == 24

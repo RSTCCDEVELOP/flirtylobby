@@ -1253,11 +1253,11 @@ def theme_values(b):
     mix = TI._mix
     from . import designmodel as _dmx
 
-    _dm = _dmx.get(b.get("design_model")) if b.get("design_model") else None
+    _dm = design_of(b)
     role = _dmx.surfaces(_dm)
     own = b.get("colors") or {}
     if "page" not in own:  # the background of the PAGE differs from the background of the CONTENT in every design (set by the design, a measured page colour of the customer wins)
-        c["page"] = _page_surface(c, role, dark=False)
+        c["page"] = frame_of(b.get("frame")).get("page_bg") or _page_surface(c, role, dark=False)  # the page colour around the column that the customer's design shows wins
     if "dpage" not in own:
         c["dpage"] = _page_surface(c, role, dark=True)
     r = int(b.get("radius") if b.get("radius") is not None else 14)
@@ -1274,7 +1274,7 @@ def theme_values(b):
     }
     from . import designmodel
 
-    dm = designmodel.get(b.get("design_model")) if b.get("design_model") else None
+    dm = design_of(b)
     if dm:  # the header, menu, top bar and fonts of the chosen design model (the colours stay those of the brief)
         extra, _e = T.validate(designmodel.layout_theme(dm))  # layout only
         v.update({k: x for k, x in extra.items() if not (k == "header_width" and b.get("header_wide"))})
@@ -1351,6 +1351,8 @@ def max_width_of(b):
 
     mw = _dmw.content_width(_dmw.get((b or {}).get("design_model"))) if (b or {}).get("design_model") else None
     own = bool((b or {}).get("uploads") or (b or {}).get("design_shots")) and (b or {}).get("max_width") is not None  # the customer sent his own design: the width of his brief wins over the model
+    if frame_of((b or {}).get("frame")).get("width") and "max_width" not in ((b or {}).get("locked") or []):
+        return frame_of(b["frame"])["width"]  # the width of the boxed column that the designer read in the customer's design
     if col_width_of((b or {}).get("col_width")) and "max_width" not in ((b or {}).get("locked") or []):
         return col_width_of(b["col_width"])  # the column width that the designer measured in the customer's design (like the slider of the page editor)
     if mw is not None and "max_width" not in ((b or {}).get("locked") or []) and not own:
@@ -1393,6 +1395,47 @@ def col_width_of(v):
     return min(max(w, COL_MIN), COL_MAX) if w else 0
 
 
+def frame_of(raw):
+    """The frame of a boxed design that the designer read from the customer's design: the whole website as a centred column on a page background of its own.
+    {"width": 600-1800 px, "page_bg": "#hex" of the area around the column, "photos": "sides" (pictures left and right) | "photo" (one photo behind the page) | "none",
+     "radius": round corners of the column 0-60 px, "shadow": none|soft|strong}; {} = no frame (a page-wide design)."""
+    if not isinstance(raw, dict):
+        return {}
+    out = {}
+    w = col_width_of(raw.get("width"))
+    if w:
+        out["width"] = w
+    bg = str(raw.get("page_bg") or "").strip().lower()
+    if re.fullmatch(r"#[0-9a-f]{6}", bg):
+        out["page_bg"] = bg
+    out["photos"] = raw.get("photos") if raw.get("photos") in ("sides", "photo", "none") else "none"
+    try:
+        out["radius"] = min(max(int(float(raw.get("radius") or 0)), 0), 60)
+    except (TypeError, ValueError):
+        out["radius"] = 0
+    out["shadow"] = raw.get("shadow") if raw.get("shadow") in ("none", "soft", "strong") else "none"
+    return out if (out.get("width") or out.get("page_bg")) else {}
+
+
+def design_of(b):
+    """The design model of the brief, with the frame that the designer read from the customer's own design on top (the customer's design wins):
+    a boxed layout, the container with its round corners and shadow, and the pictures or the photo in the page background. None = no model and no frame."""
+    from . import designmodel as _dmd
+
+    dm = _dmd.get((b or {}).get("design_model")) if (b or {}).get("design_model") else None
+    fr = frame_of((b or {}).get("frame"))
+    if not fr:
+        return dm
+    m = {**(dm or {}), "layout_type": "boxed", "container": {**((dm or {}).get("container") or {}), "radius": fr["radius"], "shadow": fr["shadow"]}}
+    m.pop("page_background", None)
+    m.pop("page_photo", None)
+    if fr["photos"] == "sides":
+        m["page_background"] = {"layout": "sides", "places": 4}
+    elif fr["photos"] == "photo":
+        m["page_photo"] = {"overlay": 0.35}
+    return m
+
+
 def content_block_css(b, inner):
     """The css of the content block of the design: the column of the page (body > main) becomes one panel behind all the sections."""
     c = (b or {}).get("content_block") or {}
@@ -1411,7 +1454,7 @@ def layout_css(b):
     inner = f"{w}px" if w else f"{CONTENT_CAP}px"
     from . import designmodel as _dmz
 
-    _dmm = _dmz.get(b.get("design_model")) if b.get("design_model") else None
+    _dmm = design_of(b)  # the design model, with the frame of the customer's own design on top
     side_css = ""
     if _dmz.page_background(_dmm).get("layout") == "sides":  # the pictures at the left and right are the PAGE background; the content stands in the middle (100% of that column)
         side_css = (".pagebg-sides{position:fixed;inset:0;z-index:0;display:grid;grid-template-columns:1fr min(var(--content-w,1100px),60%) 1fr;grid-template-rows:1fr 1fr;gap:.8rem;padding:.8rem;pointer-events:none}"
@@ -2205,7 +2248,7 @@ def _site_plan(pk, job, pages):
                 b = {**b, "layout_theme": lt}
                 SiteDesignJob.objects.filter(pk=pk).update(brief={**(SiteDesignJob.objects.get(pk=pk).brief or {}), "layout_theme": lt})
         if up_imgs and isinstance(plan, dict):  # the content block and the column width of the customer's design (the page editor has them as well)
-            got = {k: v for k, v in (("content_block", content_block_of(plan.get("content_block"))), ("col_width", col_width_of(plan.get("column_width")))) if v}
+            got = {k: v for k, v in (("content_block", content_block_of(plan.get("content_block"))), ("col_width", col_width_of(plan.get("column_width"))), ("frame", frame_of(plan.get("frame")))) if v}
             if got:
                 b = {**b, **got}
                 SiteDesignJob.objects.filter(pk=pk).update(brief={**(SiteDesignJob.objects.get(pk=pk).brief or {}), **got})
@@ -2332,6 +2375,11 @@ DESIGN_READ_RULES = (
     "CONTENT BLOCK: when the design shows ONE panel behind ALL the sections of the page (a coloured or tinted area with the content on it, often narrower than the page and with round corners, the page colour around it), "
     "add a top level field \"content_block\": {\"width\": \"header\" (as wide as the header) | \"column\" (the content column) | \"full\" (the whole page), \"bg\": a theme colour name (card, page, muted, primary, secondary, white, black) or the hex colour of the panel, "
     "\"radius\": round corners in px (0-60), \"padding\": the space above and below the sections inside the panel in px (0-160)}; no such panel: leave the field out. "
+    "FRAME (BOXED WEBSITE): when the WHOLE website (header, sections and footer) stands as ONE centred column on a page background of its own (another colour around it, often dark, "
+    "often with photos or videos at the left and right of the column, the column often with round corners and a shadow), add a top level field \"frame\": {\"width\": the width of the column in px (600-1800) at a screen of 1440 px, "
+    "\"page_bg\": the hex colour of the page AROUND the column, \"photos\": \"sides\" (pictures or videos left and right of the column) | \"photo\" (one photo behind the whole page) | \"none\", "
+    "\"radius\": the round corners of the column in px (0-60), \"shadow\": \"none\" | \"soft\" | \"strong\"}. Never make such a design page-wide: the column, the page colour around it and the round corners are part of the design. "
+    "A page-wide design (bands from edge to edge): leave the field out. "
     "COLUMN WIDTH: when the design clearly shows how wide the content column is, add a top level field \"column_width\": the width in px (600-1800) as the design shows it at a screen of 1440 px. "
     "TOP BLOCK: a strip of two to four short promises with small icons DIRECTLY UNDER the header (free shipping, 14 days to return, carefully selected) is the first section of the page: ui-usp-bar with those words and icons; "
     "a strip ABOVE the header is the top bar of the layout (topbar settings), never a section. "
@@ -2465,7 +2513,7 @@ def _side_slots(brief):
     """The four picture places of a design whose pictures are in the PAGE background (two at the left, two at the right of the content), as photo slots of the design; '' for other designs."""
     from . import designmodel as _dmz
 
-    dm = _dmz.get((brief or {}).get("design_model")) if (brief or {}).get("design_model") else None
+    dm = design_of(brief)
     if _dmz.page_photo(dm):  # one photograph behind the whole page (a boxed design): the PAGE background, darkened by a layer
         return '<div class="pagebg-photo" aria-hidden="true"><img src="img/page-photo.jpg" alt="Photographic background of the page, matching the business and the mood of the design"></div>\n'
     if _dmz.page_background(dm).get("layout") != "sides":

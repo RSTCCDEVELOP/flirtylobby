@@ -588,6 +588,7 @@ All mandatory criteria must pass before final delivery.
 - The header, the footer and the sections share one content width.
 - Headings are in the language of the website; words in quotes in a model are examples, never copied.
 - Elegant serif or italic headings with plain text are a font pair (serif-sans), not one serif font for everything.
+- A design that shows the whole website as ONE centred column on a page background of its own (a dark or coloured area around it, often with photos or videos at the left and right, the column with round corners) is a boxed design: keep its column width, the colour of the page around it, the side photos and the round corners and shadow of the column. Never build it page-wide (the frame of the read plan: width, page_bg, photos, radius, shadow).
 
 ## 19c. The page editor tools (read a design, PDF or picture as the editor builds a page)
 
