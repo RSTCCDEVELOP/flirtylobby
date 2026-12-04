@@ -226,3 +226,42 @@ def test_the_pdf_name_has_the_company_and_the_address():
 
     assert creator.pdf_name("171-297", {"company_name": "RST Coaching & Consultancy B.V.", "frontend_url": "https://www.rstcc.net/x"}) == "easy2edit-order-RST-Coaching-Consultancy-B.V-rstcc.net-171-297.pdf"
     assert creator.pdf_name("171-297", {}) == "easy2edit-order-171-297.pdf"
+
+
+def test_the_design_choice_custom_template_proposal_or_later(server, monkeypatch, tmp_path, settings):
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    from apps.core import templatepacks
+
+    settings.SITE_DIR = tmp_path
+    monkeypatch.setattr(templatepacks, "all_templates", lambda: {"starter": (None, {"name": "Starter"}, "product")})
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    c = client(plus)
+    # no choice: later
+    assert c.post("/api/easy2edit/creator/", form(), format="json").status_code == 201
+    assert InstallOrder.objects.get().data["design"]["mode"] == "later"
+    InstallOrder.objects.all().delete()
+    # custom made needs hours; a template must exist
+    assert "design" in c.post("/api/easy2edit/creator/", form(design={"mode": "custom"}), format="json").json()["errors"]
+    assert "design" in c.post("/api/easy2edit/creator/", form(design={"mode": "template", "template": "nope"}), format="json").json()["errors"]
+    assert c.post("/api/easy2edit/creator/", form(design={"mode": "custom", "hours": "12,5"}), format="json").status_code == 201
+    assert InstallOrder.objects.get().data["design"] == {"mode": "custom", "hours": 12.5, "text": ""}
+    assert "12.5" in creator.design_label(InstallOrder.objects.get().data["design"])
+    InstallOrder.objects.all().delete()
+    assert c.post("/api/easy2edit/creator/", form(design={"mode": "template", "template": "starter"}), format="json").status_code == 201
+    assert InstallOrder.objects.get().data["design"]["template_name"] == "Starter"
+    InstallOrder.objects.all().delete()
+    # a proposal: a picture or PDF is uploaded first; other files are refused
+    assert c.post("/api/easy2edit/creator/design/", {"file": SimpleUploadedFile("x.exe", b"MZ")}, format="multipart").status_code == 400
+    up = c.post("/api/easy2edit/creator/design/", {"file": SimpleUploadedFile("voorstel.pdf", b"%PDF-1.4", content_type="application/pdf")}, format="multipart")
+    assert up.status_code == 201, up.content
+    fid = up.json()["id"]
+    assert "design" in c.post("/api/easy2edit/creator/", form(design={"mode": "proposal", "files": []}), format="json").json()["errors"]
+    assert c.post("/api/easy2edit/creator/", form(design={"mode": "proposal", "files": [{"id": fid, "name": "voorstel.pdf"}, {"id": "0" * 24}]}), format="json").status_code == 201
+    o = InstallOrder.objects.get()
+    assert [x["id"] for x in o.data["design"]["files"]] == [fid]
+    assert c.get(f"/api/easy2edit/creator/design/{fid}/").status_code == 200
+    other = User.objects.create(username="o", email="o@x.nl")
+    assert client(other).get(f"/api/easy2edit/creator/design/{fid}/").status_code == 403
+    creator.remove(o)
+    assert not list((tmp_path / "private" / "creator_designs").glob(f"{fid}.*"))

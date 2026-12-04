@@ -16,6 +16,7 @@ import hmac
 import re
 import secrets
 from datetime import date, timedelta
+from pathlib import Path
 
 from django.core.cache import cache
 from django.db import transaction
@@ -28,6 +29,11 @@ ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # (as the licence numbers: no 0/O
 FIELDS = ("site_name", "company_name", "frontend_url", "street", "house_number", "postal_code", "city", "country", "contact_first_name", "contact_last_name", "contact_email", "mobile", "phone")
 REQUIRED = ("site_name", "company_name", "frontend_url", "street", "house_number", "postal_code", "city", "country", "contact_first_name", "contact_last_name", "contact_email", "mobile")
 EXTRA = ("kvk", "vat_id")  # of the company (not required)
+# the design of the new website: custom made (a number of hours), a web template, a proposal of the customer (pictures or PDFs), or no choice yet (later)
+DESIGN_MODES = ("custom", "template", "proposal", "later")
+DESIGN_EXT = {".pdf": "application/pdf", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif"}
+DESIGN_MAX = 20 * 1024 * 1024  # bytes per file
+DESIGN_FILES = 10  # files per order
 
 
 class CreatorError(ValueError):
@@ -95,13 +101,107 @@ def _new_licence():
 
 
 # ── the choices ─────────────────────────────────────────────────────────────
+def design_dir():
+    """The design proposals that were uploaded (private: not under media, only given out through the API)."""
+    from django.conf import settings
+
+    d = Path(getattr(settings, "SITE_DIR", settings.BASE_DIR)) / "private" / "creator_designs"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def _design_path(fid):
+    if not re.fullmatch(r"[0-9a-f]{24}", str(fid or "")):
+        return None
+    return next((f for f in design_dir().glob(f"{fid}.*") if f.suffix.lower() in DESIGN_EXT), None)
+
+
+def design_upload(upload, user):
+    """Keep a design proposal (picture or PDF) of an order that is being made. -> {id, name, size, type}. Raises CreatorError."""
+    name = Path(str(getattr(upload, "name", "") or "file")).name[:120]
+    ext = Path(name).suffix.lower()
+    if ext not in DESIGN_EXT:
+        raise CreatorError("Kies een afbeelding (jpg, png, webp, gif) of een PDF.")
+    if getattr(upload, "size", 0) > DESIGN_MAX:
+        raise CreatorError("Het bestand is te groot (maximaal 20 MB).")
+    fid = secrets.token_hex(12)
+    with open(design_dir() / f"{fid}{ext}", "wb") as out:
+        for chunk in upload.chunks():
+            out.write(chunk)
+    cache.set(f"creator-design:{fid}", user.pk, 60 * 60 * 24 * 7)  # who uploaded it (may see it before the order is made)
+    return {"id": fid, "name": name, "size": upload.size, "type": DESIGN_EXT[ext]}
+
+
+def design_file(fid, user):
+    """(path, content type, name) of a design proposal, for whoever uploaded it or may see an order that has it; else None."""
+    path = _design_path(fid)
+    if not path:
+        return None
+    mine = cache.get(f"creator-design:{fid}") == user.pk
+    order = next((o for o in orders_for(user) if any(x.get("id") == fid for x in ((o.data or {}).get("design") or {}).get("files") or [])), None)
+    if not (mine or order):
+        return None
+    name = next((x.get("name") for x in (((order.data or {}).get("design") or {}).get("files") or []) if x.get("id") == fid), None) if order else None
+    return path, DESIGN_EXT[path.suffix.lower()], name or path.name
+
+
+def _clean_design(raw, errors):
+    from . import templatepacks
+
+    d = raw.get("design") if isinstance(raw.get("design"), dict) else {}
+    mode = str(d.get("mode") or "later")
+    if mode not in DESIGN_MODES:
+        mode = "later"
+    out = {"mode": mode}
+    if mode == "custom":
+        try:
+            hours = round(float(str(d.get("hours") or "0").replace(",", ".")), 1)
+        except ValueError:
+            hours = 0
+        if not 0 < hours <= 1000:
+            errors["design"] = "Geef het aantal uren voor het ontwerp op maat."
+        out["hours"] = hours
+    elif mode == "template":
+        key = str(d.get("template") or "")
+        t = templatepacks.all_templates().get(key) if key else None
+        if not t:
+            errors["design"] = "Kies een template."
+        out.update({"template": key, "template_name": t[1]["name"] if t else ""})
+    elif mode == "proposal":
+        files = []
+        for x in (d.get("files") or [])[:DESIGN_FILES]:
+            fid = str((x or {}).get("id") or "") if isinstance(x, dict) else ""
+            path = _design_path(fid)
+            if path:
+                files.append({"id": fid, "name": str(x.get("name") or path.name)[:120], "size": path.stat().st_size, "type": DESIGN_EXT[path.suffix.lower()]})
+        if not files:
+            errors["design"] = "Voeg een afbeelding of PDF van het voorstel toe."
+        out["files"] = files
+    out["text"] = str(d.get("text") or "").strip()[:1000]
+    return out
+
+
+def design_label(design, t=None):
+    """The design choice in words; t = the texts of the PDF in its language (default Dutch)."""
+    t = t or {"d_custom": "Op maat gemaakt, {0} uur", "d_template": "Template: {0}", "d_proposal": "Voorstel design ({0} bestanden)", "d_later": "Nog geen keuze (later)"}
+    d = design or {}
+    m = d.get("mode") or "later"
+    if m == "custom":
+        return t["d_custom"].format(f"{float(d.get('hours') or 0):g}")
+    if m == "template":
+        return t["d_template"].format(d.get("template_name") or d.get("template") or "")
+    if m == "proposal":
+        return t["d_proposal"].format(len(d.get("files") or []))
+    return t["d_later"]
+
+
 def options(user):
     """What the creator offers: the standard installations, the hosting, the periods, the resellers (only for a superadmin+) and the reseller that is fixed for the others."""
     from . import license_price, presets, resellers
 
     out = {"presets": [{"key": p["key"], "name": p["name"], "desc": p.get("desc", ""), "icon": p.get("icon", "")} for p in presets.PRESETS],
            "hosting": [{"key": o["key"], "label": o["label"], "desc": o.get("desc", ""), "price": o.get("price")} for o in license_price.hosting_options()],
-           "periods": [1, 3, 12], "may_choose_reseller": may_choose_reseller(user), "days_valid": DAYS_VALID}
+           "periods": [1, 3, 12], "may_choose_reseller": may_choose_reseller(user), "days_valid": DAYS_VALID, "templates": _template_tiles(), "design_max_files": DESIGN_FILES}
     if may_choose_reseller(user):
         dflt = resellers.default_reseller()
         out["resellers"] = [tile(r) for r in Reseller.objects.filter(active=True).order_by("name")]
@@ -110,6 +210,15 @@ def options(user):
         r = fixed_reseller(user)
         out["reseller"] = tile(r) if r else None
     return out
+
+
+def _template_tiles():
+    from . import templatepacks
+
+    try:
+        return [{"key": t["key"], "name": t["name"], "description": t["description"], "previews": t["previews"]} for t in templatepacks.listing()]
+    except Exception:  # noqa: BLE001 - no template library: no templates to choose
+        return []
 
 
 def clean(raw, user):
@@ -144,7 +253,7 @@ def clean(raw, user):
         until = u.isoformat()
     except ValueError:
         errors["license_until"] = "Geef een geldige datum."
-    data.update({"preset": preset, "hosting": hosting, "renew_months": months, "license_until": until, "note": str(raw.get("note") or "").strip()[:500]})
+    data.update({"preset": preset, "hosting": hosting, "renew_months": months, "license_until": until, "note": str(raw.get("note") or "").strip()[:500], "design": _clean_design(raw, errors)})
     reseller = None
     if may_choose_reseller(user):
         rid = raw.get("reseller_id")
@@ -352,6 +461,10 @@ def remove(order, people=False):
     else the contact person is set to inactive, so he can no longer log in. -> {removed, person, entity}: what happened to them."""
     person, entity = order.person, order.entity
     out = {"removed": True, "person": "", "entity": ""}
+    for x in ((order.data or {}).get("design") or {}).get("files") or []:  # the design proposals go with it
+        path = _design_path(x.get("id"))
+        if path:
+            path.unlink(missing_ok=True)
     with transaction.atomic():
         order.delete()
         if person:
@@ -423,7 +536,7 @@ def brief(o):
             "renew_months": d.get("renew_months"), "license_until": d.get("license_until", ""), "reseller": o.reseller.name if o.reseller else "", "entity_id": o.entity_id, "person_id": o.person_id,
             "site": {"id": o.site.pk, "name": o.site.name, "url": o.site.url} if o.site else None, "created_at": o.created_at.isoformat(timespec="minutes"),
             "expires_at": o.expires_at.date().isoformat() if o.expires_at else "", "used_at": o.used_at.isoformat(timespec="minutes") if o.used_at else "", "mailed_to": o.mailed_to,
-            "stage": stage_of(o), "updates": list(reversed(d.get("updates") or [])), "stages": [{"key": k, "label": v} for k, v in STAGES], "note": d.get("note", "")}
+            "stage": stage_of(o), "updates": list(reversed(d.get("updates") or [])), "stages": [{"key": k, "label": v} for k, v in STAGES], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}}
 
 
 def orders_for(user):

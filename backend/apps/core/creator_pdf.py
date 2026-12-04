@@ -12,6 +12,7 @@ from datetime import date, datetime
 
 from . import system
 from .pricing_pdf import DARK, GREY, LIGHT, ORANGE
+from .creator import design_label
 from .setup_pdf import _logo
 
 T = {
@@ -19,13 +20,13 @@ T = {
            "how": "Zo installeer je de website", "s1": "Open de installatie van je nieuwe easy2edit-website.", "s2": "Kies bij de eerste stap 'Ik heb een installatiecode'.",
            "s3": "Vul de licentiesleutel en de installatiecode hierboven in en kies Gebruiken.", "s4": "Je gegevens, de standaard installatie en de hosting staan dan klaar. Je hoeft niet te betalen.",
            "data": "Gegevens", "site": "Website", "url": "Adres", "company": "Bedrijf", "kvk": "KVK-nummer", "address": "Adres bedrijf", "contact": "Contactpersoon", "email": "E-mail", "mobile": "Mobiel",
-           "preset": "Standaard installatie", "hosting": "Hosting", "term": "Betalen", "until": "Licentie geldig tot", "reseller": "Reseller", "month": "Per maand", "quarter": "Per kwartaal", "year": "Per jaar",
+           "preset": "Standaard installatie", "hosting": "Hosting", "term": "Betalen", "until": "Licentie geldig tot", "reseller": "Reseller", "design": "Design", "d_custom": "Op maat gemaakt, {0} uur", "d_template": "Template: {0}", "d_proposal": "Voorstel design ({0} bestanden)", "d_later": "Nog geen keuze (later)", "month": "Per maand", "quarter": "Per kwartaal", "year": "Per jaar",
            "keep": "Bewaar dit document goed: met de licentiesleutel en de installatiecode kan de website worden geïnstalleerd.", "page": "Pagina"},
     "en": {"title": "Installation order", "sub": "Your new easy2edit website is ready to be installed", "date": "Date", "licence": "Licence key", "code": "Installation code", "valid": "Valid until",
            "how": "How to install the website", "s1": "Open the installation of your new easy2edit website.", "s2": "In the first step choose 'I have an installation code'.",
            "s3": "Fill in the licence key and the installation code above and choose Use.", "s4": "Your details, the default installation and the hosting are then ready. You do not have to pay.",
            "data": "Details", "site": "Website", "url": "Address", "company": "Company", "kvk": "Chamber of Commerce no.", "address": "Company address", "contact": "Contact person", "email": "E-mail", "mobile": "Mobile",
-           "preset": "Default installation", "hosting": "Hosting", "term": "Payment", "until": "Licence valid until", "reseller": "Reseller", "month": "Monthly", "quarter": "Quarterly", "year": "Yearly",
+           "preset": "Default installation", "hosting": "Hosting", "term": "Payment", "until": "Licence valid until", "reseller": "Reseller", "design": "Design", "d_custom": "Custom made, {0} hours", "d_template": "Template: {0}", "d_proposal": "Design proposal ({0} files)", "d_later": "No choice yet (later)", "month": "Monthly", "quarter": "Quarterly", "year": "Yearly",
            "keep": "Keep this document safe: with the licence key and the installation code the website can be installed.", "page": "Page"},
 }
 
@@ -88,7 +89,7 @@ def build(data, code, licence, expires="", lang="nl", names=None):
     months = int(data.get("renew_months") or 12) if str(data.get("renew_months") or "12").isdigit() else 12
     story += [Paragraph(t["data"], h2), kv([(t["site"], data.get("site_name")), (t["url"], data.get("frontend_url")), (t["company"], data.get("company_name")), (t["kvk"], data.get("kvk")),
                                            (t["address"], addr), (t["contact"], " ".join(x for x in (data.get("contact_first_name"), data.get("contact_last_name")) if x)),
-                                           (t["email"], data.get("contact_email")), (t["mobile"], data.get("mobile")), (t["preset"], names.get("preset")), (t["hosting"], names.get("hosting")),
+                                           (t["email"], data.get("contact_email")), (t["mobile"], data.get("mobile")), (t["preset"], names.get("preset")), (t["design"], design_label(data.get("design"), t)), (t["hosting"], names.get("hosting")),
                                            (t["term"], {1: t["month"], 3: t["quarter"]}.get(months, t["year"])), (t["until"], nl_date(data.get("license_until"))), (t["reseller"], names.get("reseller"))])]
     story += [Spacer(1, 5 * mm), Paragraph(esc(t["keep"]), small)]
 

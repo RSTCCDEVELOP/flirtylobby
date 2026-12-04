@@ -13,8 +13,9 @@ import logging
 import urllib.error
 import urllib.request
 
-from django.http import Http404, HttpResponse
-from rest_framework.decorators import api_view, authentication_classes, permission_classes
+from django.http import FileResponse, Http404, HttpResponse
+from rest_framework.decorators import api_view, authentication_classes, parser_classes, permission_classes
+from rest_framework.parsers import MultiPartParser
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
@@ -53,6 +54,39 @@ def creator_index(request):
         except Exception as e:  # noqa: BLE001 - the order is made; only the e-mail failed
             mail_error = str(e)[:300] or "De e-mail kon niet worden verstuurd."
     return Response({"order": creator.brief(order), "mailed": mailed, "mail_error": mail_error}, status=201)
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+@parser_classes([MultiPartParser])
+def creator_design_upload(request):
+    """A design proposal (picture or PDF) for the order that is being made: POST file -> {id, name, size, type}."""
+    refusal = _guard(request)
+    if refusal:
+        return refusal
+    upload = request.FILES.get("file")
+    if not upload:
+        return Response({"detail": "Kies een bestand."}, status=400)
+    try:
+        return Response(creator.design_upload(upload, request.user), status=201)
+    except creator.CreatorError as e:
+        return Response({"detail": str(e)}, status=400)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def creator_design_file(request, fid):
+    """A design proposal to look at: for whoever uploaded it or may see the order that has it."""
+    refusal = _guard(request)
+    if refusal:
+        return refusal
+    found = creator.design_file(fid, request.user)
+    if not found:
+        return Response({"detail": "Niet gevonden."}, status=404)
+    path, ctype, name = found
+    resp = FileResponse(open(path, "rb"), content_type=ctype)
+    resp["Content-Disposition"] = f'inline; filename="{name.replace(chr(34), "")}"'
+    return resp
 
 
 @api_view(["GET"])

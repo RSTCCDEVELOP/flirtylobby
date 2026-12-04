@@ -7,24 +7,26 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import KvkSearch from "../../../../components/KvkSearch";
 import PhoneInput from "../../../../components/PhoneInput";
 import Tabs from "../../../../components/Tabs";
-import { IconSearch, PresetIcon } from "../../../../components/Icons";
-import { api, downloadFile, downloadPost, errorText } from "../../../../lib/api";
+import { IconEdit, IconGrid, IconImage, IconRefresh, IconSearch, IconTrash, IconHistory, PresetIcon } from "../../../../components/Icons";
+import { api, apiBase, apiUpload, downloadFile, mediaUrl, downloadPost, errorText } from "../../../../lib/api";
 import { confirmDialog } from "../../../../lib/dialog";
 import { getLanguage, tx } from "../../../../lib/t";
 import InfoTip from "../../../../components/InfoTip";
 import { orderPdfName } from "../../../../lib/orderpdf";
 
 const EMPTY = { site_name: "", company_name: "", frontend_url: "", kvk: "", vat_id: "", street: "", house_number: "", postal_code: "", city: "", country: "Nederland",
-  contact_first_name: "", contact_last_name: "", contact_email: "", mobile: "", phone: "", preset: "", hosting: "", renew_months: 12, license_until: "", reseller_id: "", note: "", send_mail: true };
+  contact_first_name: "", contact_last_name: "", contact_email: "", mobile: "", phone: "", preset: "", hosting: "", renew_months: 12, license_until: "", reseller_id: "", note: "", send_mail: true,
+  design: { mode: "later", hours: "", template: "", files: [], text: "" } };
 const STEPS = [
   ["site", "Website", ["site_name", "company_name", "frontend_url"]],
   ["address", "Adres", ["street", "house_number", "postal_code", "city", "country"]],
   ["contact", "Contact", ["contact_first_name", "contact_last_name", "contact_email", "mobile"]],
   ["preset", "Standaard installatie", ["preset"]],
+  ["design", "Design", ["design"]],
   ["hosting", "Hosting en periode", ["hosting"]],
   ["reseller", "Reseller", []],
   ["overview", "Overzicht", []],
@@ -44,6 +46,8 @@ function OrderCard({ o, act, busy }) {
         <div style={{ display: "grid", gap: ".15rem", minWidth: 0 }}>
           <strong>{o.site_name} <span className="muted" style={{ fontWeight: 400 }}>· {o.company_name}</span></strong>
           <small className="muted">{o.contact} · {o.contact_email} · {o.reseller || tx("Geen reseller")}{o.site ? ` · ${tx("Geïnstalleerd")}: ${o.site.url || o.site.name}` : ""}</small>
+          <small className="muted">{tx("Design")}: {designText(o.design, { templates: [{ key: o.design?.template, name: o.design?.template_name }] })}
+            {(o.design?.files || []).map((x) => <button key={x.id} type="button" className="link" style={{ marginLeft: ".5rem", background: "none", border: 0, padding: 0, color: "var(--blue)", cursor: "pointer", font: "inherit" }} onClick={() => downloadFile(`/easy2edit/creator/design/${x.id}/`, x.name).catch(() => {})}>{x.name}</button>)}</small>
           <small style={{ fontFamily: "ui-monospace, monospace", whiteSpace: "nowrap" }}>{tx("Code")} {o.code} · {tx("Licentie")} {o.licence}{OPEN(o) && o.expires_at ? ` · ${tx("Geldig tot")} ${nlDate(o.expires_at)}` : ""}</small>
         </div>
         <span className="row" style={{ gap: ".35rem", flexWrap: "nowrap" }}>
@@ -165,6 +169,7 @@ export default function Creator() {
   const previewPdf = async () => { setMsg(null); try { await downloadPost("/easy2edit/creator/pdf/", { ...f, lang: getLanguage() }, orderPdfName(reserved?.code, f.company_name, f.frontend_url)); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } };
   const next = async () => {
     const m = missing(step); if (m.length) { setErrs(Object.fromEntries(m.map((k) => [k, "Dit veld is verplicht."]))); return; }
+    if (STEPS[step][0] === "design") { const e = designError(f.design); if (e) { setErrs((x) => ({ ...x, design: e })); return; } }
     if (STEPS[step][0] === "site") { setBusy(true); await lookupSite(); setBusy(false); }
     setStep((s) => Math.min(s + 1, STEPS.length - 1));
   };
@@ -188,7 +193,7 @@ export default function Creator() {
       if (first >= 0) setStep(first);
     } finally { setBusy(false); }
   };
-  const again = () => { setDone(null); setStep(0); setF({ ...EMPTY, license_until: oneYear(), preset: conf?.presets?.[0]?.key || "", hosting: conf?.hosting?.[0]?.key || "", reseller_id: conf?.reseller_default || "" }); setErrs({}); setMsg(null); };
+  const again = () => { setDone(null); setStep(0); setF({ ...EMPTY, design: { ...EMPTY.design, files: [] }, license_until: oneYear(), preset: conf?.presets?.[0]?.key || "", hosting: conf?.hosting?.[0]?.key || "", reseller_id: conf?.reseller_default || "" }); setErrs({}); setMsg(null); };
   const copy = (t) => navigator.clipboard?.writeText(t);
   const [acting, setActing] = useState(false);
   const orderAct = async (o, how, extra = {}) => {
@@ -291,6 +296,7 @@ export default function Creator() {
               ))}
             </div>
           )}
+          {STEPS[step][0] === "design" && <DesignStep conf={conf} d={f.design} err={errs.design} onChange={(d) => { setF((x) => ({ ...x, design: d })); setErrs((x) => ({ ...x, design: "" })); }} />}
           {STEPS[step][0] === "hosting" && <>{foundBox}
             <div className="preset-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))" }}>
               {conf.hosting.map((h) => (
@@ -305,10 +311,10 @@ export default function Creator() {
             </div>
           </>}
           {STEPS[step][0] === "reseller" && (conf.may_choose_reseller ? (
-            <div className="e2e-stack" style={{ gap: ".8rem" }}>
-              <div className="e2e-row" style={{ gap: ".6rem", alignItems: "center", flexWrap: "wrap" }}>
-                <strong style={{ flex: "1 1 200px" }}>{tx("Reseller van deze website")}<InfoTip text="Kies wie deze website verkoopt. Kies je niets, dan wordt de standaard reseller genomen." /></strong>
-                <input className="e2e-input" type="search" style={{ flex: "0 1 280px" }} value={rq} onChange={(e) => setRq(e.target.value)} placeholder={tx("Zoek een reseller")} aria-label={tx("Zoek een reseller")} />
+            <div style={{ display: "grid", gap: "1.1rem", paddingTop: ".4rem" }}>
+              <div style={{ display: "flex", gap: ".8rem 1.2rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+                <strong style={{ flex: "0 1 auto" }}>{tx("Reseller van deze website")}<InfoTip text="Kies wie deze website verkoopt. Kies je niets, dan wordt de standaard reseller genomen." /></strong>
+                <input className="e2e-input" type="search" style={{ flex: "0 1 260px", width: 260, maxWidth: "100%" }} value={rq} onChange={(e) => setRq(e.target.value)} placeholder={tx("Zoek een reseller")} aria-label={tx("Zoek een reseller")} />
               </div>
               {(() => {
                 const q = rq.trim().toLowerCase();
@@ -316,7 +322,7 @@ export default function Creator() {
                 const picked = String(f.reseller_id || conf.reseller_default || "");
                 if (!list.length) return <p className="muted">{tx("Geen resellers gevonden.")}</p>;
                 return (
-                  <div role="radiogroup" aria-label={tx("Reseller van deze website")} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: ".7rem" }}>
+                  <div role="radiogroup" aria-label={tx("Reseller van deze website")} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: "1rem" }}>
                     {list.map((r) => <ResellerTile key={r.id} r={r} on={picked === String(r.id)} isDefault={r.id === conf.reseller_default} onPick={() => setF((x) => ({ ...x, reseller_id: r.id }))} />)}
                   </div>
                 );
@@ -324,7 +330,7 @@ export default function Creator() {
               {errs.reseller_id && <small className="err">{tx(errs.reseller_id)}</small>}
             </div>
           ) : (
-            <div className="e2e-stack" style={{ gap: ".6rem" }}>
+            <div style={{ display: "grid", gap: ".9rem", paddingTop: ".4rem" }}>
               <strong>{tx("Reseller van deze website")}<InfoTip text="Als reseller maak je een website altijd voor je eigen reseller." /></strong>
               {conf.reseller ? <div style={{ maxWidth: 340 }}><ResellerTile r={conf.reseller} on fixed /></div> : <p className="muted">{tx("Deze website komt bij de standaard reseller.")}</p>}
             </div>
@@ -339,7 +345,7 @@ export default function Creator() {
               </div>
               <div className="pgs-card" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: ".6rem 1.2rem" }}>
                 {[["Website", `${f.site_name} · ${f.frontend_url}`], ["Bedrijf", `${f.company_name}${f.kvk ? ` · KVK ${f.kvk}` : ""}`], ["Adres", `${f.street} ${f.house_number}, ${f.postal_code} ${f.city}, ${f.country}`],
-                  ["Contactpersoon", `${f.contact_first_name} ${f.contact_last_name} · ${f.contact_email}`], ["Standaard installatie", presetName(f.preset)], ["Hosting", hostName(f.hosting)],
+                  ["Contactpersoon", `${f.contact_first_name} ${f.contact_last_name} · ${f.contact_email}`], ["Standaard installatie", presetName(f.preset)], ["Design", designText(f.design, conf)], ["Hosting", hostName(f.hosting)],
                   ["Betalen", period(f.renew_months)], ["Licentie geldig tot", f.license_until], ["Reseller", resellerName || tx("De standaard reseller")]].map(([l, v]) => (
                   <div key={l}><small className="muted">{tx(l)}</small><div>{v}</div></div>
                 ))}
@@ -373,13 +379,14 @@ export default function Creator() {
 
 // a reseller as a tile in the step Reseller: logo (or its first letter), name, place and website; the chosen one is marked in the theme colour
 function ResellerTile({ r, on, fixed = false, isDefault = false, onPick }) {
+  const [bad, setBad] = useState(false);  // the logo does not load: the first letter
   const host = String(r.website || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
   return (
     <button type="button" role="radio" aria-checked={!!on} disabled={fixed} onClick={onPick}
-      style={{ display: "flex", gap: ".75rem", alignItems: "center", textAlign: "left", padding: ".75rem .85rem", borderRadius: 12, cursor: fixed ? "default" : "pointer", font: "inherit", color: "inherit", width: "100%",
+      style={{ display: "flex", gap: ".75rem", alignItems: "center", textAlign: "left", padding: ".95rem 1rem", borderRadius: 12, cursor: fixed ? "default" : "pointer", font: "inherit", color: "inherit", width: "100%",
         border: `${on ? 2 : 1}px solid ${on ? "var(--blue)" : "var(--line, rgba(0,0,0,.12))"}`, background: on ? "color-mix(in srgb, var(--blue) 8%, var(--card, #fff))" : "var(--card, #fff)" }}>
       <span style={{ width: 46, height: 46, flex: "0 0 46px", borderRadius: 10, display: "grid", placeItems: "center", overflow: "hidden", background: "color-mix(in srgb, var(--blue) 10%, transparent)", color: "var(--blue)", fontWeight: 700, fontSize: "1.2rem" }}>
-        {r.logo ? <img src={r.logo} alt="" style={{ width: "100%", height: "100%", objectFit: "contain" }} /> : (r.name || "?").slice(0, 1).toUpperCase()}
+        {r.logo && !bad ? <img src={mediaUrl(r.logo)} alt="" onError={() => setBad(true)} style={{ width: "100%", height: "100%", objectFit: "contain" }} /> : (r.name || "?").slice(0, 1).toUpperCase()}
       </span>
       <span style={{ minWidth: 0, display: "flex", flexDirection: "column", gap: ".15rem" }}>
         <strong style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: on ? "var(--blue)" : "inherit" }}>{r.name}</strong>
@@ -387,5 +394,139 @@ function ResellerTile({ r, on, fixed = false, isDefault = false, onPick }) {
         {isDefault && <span className="e2e-badge" style={{ alignSelf: "flex-start", background: "var(--blue)", color: "#fff", borderColor: "var(--blue)", fontSize: ".7rem" }}>{tx("Standaard")}</span>}
       </span>
     </button>
+  );
+}
+
+// ── the step Design: custom made (hours), a web template, a proposal of the customer (pictures or PDFs), or no choice yet ──
+const DESIGN = [
+  ["custom", "Op maat gemaakt", "Een eigen ontwerp, gemaakt in een aantal uren.", "edit"],
+  ["template", "Keuze template", "Kies een van de templates uit de bibliotheek.", "grid"],
+  ["proposal", "Voorstel design", "De klant heeft een voorstel: upload afbeeldingen of PDF's.", "image"],
+  ["later", "Geen keuze, later", "Het design wordt later gekozen.", "history"],
+];
+const DESIGN_ICON = { edit: IconEdit, grid: IconGrid, image: IconImage, history: IconHistory };
+
+function designError(d) {
+  if (!d || d.mode === "later") return "";
+  if (d.mode === "custom" && !(Number(String(d.hours || "").replace(",", ".")) > 0)) return "Geef het aantal uren voor het ontwerp op maat.";
+  if (d.mode === "template" && !d.template) return "Kies een template.";
+  if (d.mode === "proposal" && !(d.files || []).length) return "Voeg een afbeelding of PDF van het voorstel toe.";
+  return "";
+}
+
+function designText(d, conf) {
+  if (!d || d.mode === "later") return tx("Nog geen keuze (later)");
+  if (d.mode === "custom") return tx("Op maat gemaakt, {0} uur", String(d.hours || 0).replace(".", ","));
+  if (d.mode === "template") return `${tx("Template")}: ${(conf.templates || []).find((t) => t.key === d.template)?.name || d.template}`;
+  return tx("Voorstel design ({0} bestanden)", (d.files || []).length);
+}
+
+function DesignStep({ conf, d, err, onChange }) {
+  const [busy, setBusy] = useState(false);
+  const [upErr, setUpErr] = useState("");
+  const [tq, setTq] = useState("");
+  const addRef = useRef(null);
+  const repRef = useRef(null);
+  const [replacing, setReplacing] = useState(-1);
+  const put = (k) => (v) => onChange({ ...d, [k]: v });
+  const max = conf.design_max_files || 10;
+  const upload = async (file) => {
+    const form = new FormData(); form.append("file", file);
+    const r = await apiUpload("/easy2edit/creator/design/", form);
+    return { ...r, url: URL.createObjectURL(file) };  // url: only to show it here (the server keeps the file)
+  };
+  const add = async (list) => {
+    setUpErr(""); setBusy(true);
+    const files = [...(d.files || [])];
+    try { for (const file of Array.from(list || []).slice(0, Math.max(0, max - files.length))) files.push(await upload(file)); }
+    catch (e) { setUpErr(errorText(e)); }
+    onChange({ ...d, files }); setBusy(false);
+  };
+  const replace = async (file) => {
+    if (!file || replacing < 0) return;
+    setUpErr(""); setBusy(true);
+    try { const r = await upload(file); onChange({ ...d, files: (d.files || []).map((x, i) => (i === replacing ? r : x)) }); }
+    catch (e) { setUpErr(errorText(e)); }
+    setBusy(false); setReplacing(-1);
+  };
+  const remove = (i) => onChange({ ...d, files: (d.files || []).filter((_, n) => n !== i) });
+  const open = async (x) => {
+    if (x.url) { window.open(x.url, "_blank", "noopener"); return; }
+    try { await downloadFile(`/easy2edit/creator/design/${x.id}/`, x.name); } catch (e) { setUpErr(errorText(e)); }
+  };
+  const q = tq.trim().toLowerCase();
+  const templates = (conf.templates || []).filter((t) => !q || `${t.name} ${t.description}`.toLowerCase().includes(q));
+  return (
+    <div style={{ display: "grid", gap: "1.1rem", paddingTop: ".4rem" }}>
+      <strong>{tx("Design van de website")}<InfoTip text="Kies hoe het design van de nieuwe website tot stand komt. Je kunt dit ook later kiezen." /></strong>
+      <div role="radiogroup" aria-label={tx("Design van de website")} className="preset-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))" }}>
+        {DESIGN.map(([k, l, desc, ic]) => { const I = DESIGN_ICON[ic]; return (
+          <button type="button" role="radio" aria-checked={d.mode === k} key={k} className={`preset opt${d.mode === k ? " active" : ""}`} onClick={() => put("mode")(k)} style={{ display: "grid", gap: ".4rem", textAlign: "left", padding: ".9rem" }}>
+            <span style={{ display: "flex", alignItems: "center", gap: ".5rem" }}><I width={20} height={20} /><strong>{tx(l)}</strong></span>
+            <small className="muted">{tx(desc)}</small>
+          </button>
+        ); })}
+      </div>
+
+      {d.mode === "custom" && (
+        <div className="pgs-card" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: ".8rem 1.2rem", background: "color-mix(in srgb, var(--blue) 5%, var(--card))" }}>
+          <label className={err ? "invalid" : ""}>{tx("Aantal uren")}<input type="number" min="0.5" step="0.5" inputMode="decimal" value={d.hours} onChange={(e) => put("hours")(e.target.value)} /></label>
+          <label>{tx("Wensen voor het ontwerp")}<textarea rows={2} value={d.text || ""} onChange={(e) => put("text")(e.target.value)} /></label>
+        </div>
+      )}
+
+      {d.mode === "template" && (
+        <div style={{ display: "grid", gap: "1rem" }}>
+          <div style={{ display: "flex", gap: ".8rem 1.2rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+            <strong style={{ flex: "0 1 auto" }}>{tx("Kies template")}</strong>
+            <input className="e2e-input" type="search" style={{ flex: "0 1 260px", width: 260, maxWidth: "100%" }} value={tq} onChange={(e) => setTq(e.target.value)} placeholder={tx("Zoek een template")} aria-label={tx("Zoek een template")} />
+          </div>
+          {!templates.length ? <p className="muted">{tx("Geen templates gevonden.")}</p> : (
+            <div role="radiogroup" aria-label={tx("Kies template")} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: "1rem" }}>
+              {templates.map((t) => { const on = d.template === t.key; return (
+                <button type="button" role="radio" aria-checked={on} key={t.key} onClick={() => put("template")(t.key)}
+                  style={{ display: "grid", gap: ".45rem", textAlign: "left", padding: ".6rem", borderRadius: 12, cursor: "pointer", font: "inherit", color: "inherit",
+                    border: `${on ? 2 : 1}px solid ${on ? "var(--blue)" : "var(--line, rgba(0,0,0,.12))"}`, background: on ? "color-mix(in srgb, var(--blue) 8%, var(--card, #fff))" : "var(--card, #fff)" }}>
+                  <span style={{ aspectRatio: "16 / 10", borderRadius: 8, overflow: "hidden", display: "grid", placeItems: "center", background: "color-mix(in srgb, var(--blue) 8%, transparent)", color: "var(--blue)" }}>
+                    {t.previews ? <img src={`${apiBase()}/api/templates/${t.key}/preview/0/`} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <IconGrid width={28} height={28} />}
+                  </span>
+                  <strong style={{ color: on ? "var(--blue)" : "inherit" }}>{t.name}</strong>
+                  {t.description && <small className="muted" style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{t.description}</small>}
+                </button>
+              ); })}
+            </div>
+          )}
+        </div>
+      )}
+
+      {d.mode === "proposal" && (
+        <div style={{ display: "grid", gap: "1rem" }}>
+          <div style={{ display: "flex", gap: ".8rem 1.2rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+            <strong style={{ flex: "0 1 auto" }}>{tx("Voorstel design")}<InfoTip text="Upload afbeeldingen (jpg, png, webp, gif) of PDF's van het voorstel, maximaal 20 MB per bestand." /> <span className="muted" style={{ fontWeight: 400 }}>({(d.files || []).length}/{max})</span></strong>
+            <button type="button" className="btn primary" disabled={busy || (d.files || []).length >= max} onClick={() => addRef.current?.click()}>{busy ? tx("Bezig…") : tx("Toevoegen")}</button>
+            <input ref={addRef} type="file" multiple hidden accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
+            <input ref={repRef} type="file" hidden accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" onChange={(e) => { replace(e.target.files?.[0]); e.target.value = ""; }} />
+          </div>
+          {!(d.files || []).length ? <p className="muted">{tx("Nog geen bestanden toegevoegd.")}</p> : (
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: "1rem" }}>
+              {(d.files || []).map((x, i) => (
+                <div key={x.id} className="pgs-card" style={{ display: "grid", gap: ".45rem", padding: ".6rem" }}>
+                  <button type="button" onClick={() => open(x)} title={tx("Bekijken")} style={{ aspectRatio: "16 / 10", borderRadius: 8, overflow: "hidden", display: "grid", placeItems: "center", border: 0, padding: 0, cursor: "pointer", background: "color-mix(in srgb, var(--blue) 8%, transparent)", color: "var(--blue)", font: "inherit" }}>
+                    {x.url && String(x.type).startsWith("image/") ? <img src={x.url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <strong>{String(x.type).includes("pdf") ? "PDF" : <IconImage width={28} height={28} />}</strong>}
+                  </button>
+                  <small style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{i + 1}. {x.name}</small>
+                  <div className="row" style={{ gap: ".35rem", justifyContent: "flex-start" }}>
+                    <button type="button" className="btn sm" disabled={busy} onClick={() => { setReplacing(i); repRef.current?.click(); }}><IconRefresh width={14} height={14} /> {tx("Vervangen")}</button>
+                    <button type="button" className="btn sm danger" disabled={busy} onClick={() => remove(i)}><IconTrash width={14} height={14} /> {tx("Verwijderen")}</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+          <label>{tx("Toelichting bij het voorstel")}<textarea rows={2} value={d.text || ""} onChange={(e) => put("text")(e.target.value)} /></label>
+        </div>
+      )}
+      {(err || upErr) && <small className="err">{tx(err || upErr)}</small>}
+    </div>
   );
 }
