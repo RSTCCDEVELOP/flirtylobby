@@ -10341,5 +10341,6 @@
   "Kies user, admin, superadmin of superadmin+.": "user、admin、superadmin、superadmin+ から選んでください。",
   "{0} is nu de standaard reseller.": "{0} が標準のリセラーになりました。",
   "De standaard reseller wordt altijd genomen als er geen reseller gekozen is.": "リセラーが選ばれていないときは、常に標準のリセラーが使われます。",
-  "Een reseller die niet actief is kan niet de standaard zijn.": "有効でないリセラーは標準にできません。"
+  "Een reseller die niet actief is kan niet de standaard zijn.": "有効でないリセラーは標準にできません。",
+  "Nieuwe implementatie": "新しい導入"
 }

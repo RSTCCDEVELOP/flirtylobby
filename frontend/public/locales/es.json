@@ -10341,5 +10341,6 @@
   "Kies user, admin, superadmin of superadmin+.": "Elija user, admin, superadmin o superadmin+.",
   "{0} is nu de standaard reseller.": "{0} es ahora el revendedor predeterminado.",
   "De standaard reseller wordt altijd genomen als er geen reseller gekozen is.": "El revendedor predeterminado se usa siempre que no se elige ningún revendedor.",
-  "Een reseller die niet actief is kan niet de standaard zijn.": "Un revendedor inactivo no puede ser el predeterminado."
+  "Een reseller die niet actief is kan niet de standaard zijn.": "Un revendedor inactivo no puede ser el predeterminado.",
+  "Nieuwe implementatie": "Nueva implementación"
 }

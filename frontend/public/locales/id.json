@@ -10341,5 +10341,6 @@
   "Kies user, admin, superadmin of superadmin+.": "Pilih user, admin, superadmin atau superadmin+.",
   "{0} is nu de standaard reseller.": "{0} sekarang menjadi reseller default.",
   "De standaard reseller wordt altijd genomen als er geen reseller gekozen is.": "Reseller default selalu digunakan jika tidak ada reseller yang dipilih.",
-  "Een reseller die niet actief is kan niet de standaard zijn.": "Reseller yang tidak aktif tidak bisa menjadi default."
+  "Een reseller die niet actief is kan niet de standaard zijn.": "Reseller yang tidak aktif tidak bisa menjadi default.",
+  "Nieuwe implementatie": "Implementasi baru"
 }

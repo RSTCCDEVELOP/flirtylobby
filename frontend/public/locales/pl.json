@@ -10341,5 +10341,6 @@
   "Kies user, admin, superadmin of superadmin+.": "Wybierz user, admin, superadmin lub superadmin+.",
   "{0} is nu de standaard reseller.": "{0} jest teraz domyślnym sprzedawcą.",
   "De standaard reseller wordt altijd genomen als er geen reseller gekozen is.": "Domyślny sprzedawca jest zawsze używany, gdy nie wybrano sprzedawcy.",
-  "Een reseller die niet actief is kan niet de standaard zijn.": "Nieaktywny sprzedawca nie może być domyślny."
+  "Een reseller die niet actief is kan niet de standaard zijn.": "Nieaktywny sprzedawca nie może być domyślny.",
+  "Nieuwe implementatie": "Nowe wdrożenie"
 }

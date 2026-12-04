@@ -10341,5 +10341,6 @@
   "Kies user, admin, superadmin of superadmin+.": "Wählen Sie user, admin, superadmin oder superadmin+.",
   "{0} is nu de standaard reseller.": "{0} ist jetzt der Standard-Reseller.",
   "De standaard reseller wordt altijd genomen als er geen reseller gekozen is.": "Der Standard-Reseller wird immer genommen, wenn kein Reseller gewählt ist.",
-  "Een reseller die niet actief is kan niet de standaard zijn.": "Ein inaktiver Reseller kann nicht der Standard sein."
+  "Een reseller die niet actief is kan niet de standaard zijn.": "Ein inaktiver Reseller kann nicht der Standard sein.",
+  "Nieuwe implementatie": "Neue Implementierung"
 }
