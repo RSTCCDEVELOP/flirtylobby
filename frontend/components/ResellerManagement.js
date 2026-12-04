@@ -26,7 +26,7 @@ export default function ResellerManagement() {
   if (!plus || !server) return null;
   return (
     <>
-      <SuperTile icon={IconBriefcase} label={tx("Resellers")} title={tx("Reseller management")} text={tx("Resellers met contactpersonen, marge, websites en logins")}
+      <SuperTile icon={IconBriefcase} label={tx("Resellers")} title={tx("Reseller management")} text={tx("Resellers met contactpersonen, marge, websites en logins")} lock
         footer={<button type="button" className="btn sm primary" onClick={() => setOpen(true)}>{tx("Openen")}</button>} />
       {open && createPortal(
         <div className="overlay" style={{ zIndex: 3000 }} onClick={() => setOpen(false)}>
