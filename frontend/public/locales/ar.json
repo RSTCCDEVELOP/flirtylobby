@@ -10389,5 +10389,13 @@
   "Kies een bestand.": "اختر ملفًا.",
   "Geef het aantal uren voor het ontwerp op maat.": "أدخل عدد ساعات التصميم حسب الطلب.",
   "Kies een template.": "اختر قالبًا.",
-  "Voeg een afbeelding of PDF van het voorstel toe.": "أضف صورة أو ملف PDF للمقترح."
+  "Voeg een afbeelding of PDF van het voorstel toe.": "أضف صورة أو ملف PDF للمقترح.",
+  "Websites die de klant mooi vindt": "مواقع يحبها العميل",
+  "Voorbeelden van websites die de klant mooi vindt, als inspiratie voor het ontwerp. Maximaal 5.": "أمثلة لمواقع يحبها العميل، كإلهام للتصميم. 5 كحد أقصى.",
+  "Nog geen websites toegevoegd.": "لم تتم إضافة مواقع بعد.",
+  "Afbeeldingen (jpg, png, webp, gif) of PDF's als voorbeeld voor het ontwerp, maximaal 20 MB per bestand.": "صور (jpg, png, webp, gif) أو ملفات PDF كمثال للتصميم، بحد أقصى 20 ميغابايت لكل ملف.",
+  "Sleep bestanden hierheen of klik om te kiezen": "اسحب الملفات إلى هنا أو انقر للاختيار",
+  "Afbeeldingen of PDF, maximaal 20 MB per bestand": "صور أو PDF، بحد أقصى 20 ميغابايت لكل ملف",
+  "Een website is niet geldig. Gebruik bijvoorbeeld www.voorbeeld.nl.": "أحد المواقع غير صالح. استخدم مثلًا www.voorbeeld.nl.",
+  "Geef maximaal 5 websites op.": "أدخل 5 مواقع كحد أقصى."
 }

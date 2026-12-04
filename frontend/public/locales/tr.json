@@ -10389,5 +10389,13 @@
   "Kies een bestand.": "Bir dosya seçin.",
   "Geef het aantal uren voor het ontwerp op maat.": "Özel tasarım için saat sayısını girin.",
   "Kies een template.": "Bir şablon seçin.",
-  "Voeg een afbeelding of PDF van het voorstel toe.": "Önerinin bir resmini veya PDF'ini ekleyin."
+  "Voeg een afbeelding of PDF van het voorstel toe.": "Önerinin bir resmini veya PDF'ini ekleyin.",
+  "Websites die de klant mooi vindt": "Müşterinin beğendiği web siteleri",
+  "Voorbeelden van websites die de klant mooi vindt, als inspiratie voor het ontwerp. Maximaal 5.": "Tasarım için ilham olarak müşterinin beğendiği site örnekleri. En fazla 5.",
+  "Nog geen websites toegevoegd.": "Henüz web sitesi eklenmedi.",
+  "Afbeeldingen (jpg, png, webp, gif) of PDF's als voorbeeld voor het ontwerp, maximaal 20 MB per bestand.": "Tasarım için örnek olarak resimler (jpg, png, webp, gif) veya PDF'ler, dosya başına en fazla 20 MB.",
+  "Sleep bestanden hierheen of klik om te kiezen": "Dosyaları buraya sürükleyin veya seçmek için tıklayın",
+  "Afbeeldingen of PDF, maximaal 20 MB per bestand": "Resim veya PDF, dosya başına en fazla 20 MB",
+  "Een website is niet geldig. Gebruik bijvoorbeeld www.voorbeeld.nl.": "Bir web sitesi geçerli değil. Örneğin www.voorbeeld.nl kullanın.",
+  "Geef maximaal 5 websites op.": "En fazla 5 web sitesi girin."
 }

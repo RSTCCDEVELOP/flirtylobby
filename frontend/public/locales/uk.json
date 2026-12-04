@@ -10389,5 +10389,13 @@
   "Kies een bestand.": "Виберіть файл.",
   "Geef het aantal uren voor het ontwerp op maat.": "Вкажіть кількість годин для дизайну на замовлення.",
   "Kies een template.": "Виберіть шаблон.",
-  "Voeg een afbeelding of PDF van het voorstel toe.": "Додайте зображення або PDF пропозиції."
+  "Voeg een afbeelding of PDF van het voorstel toe.": "Додайте зображення або PDF пропозиції.",
+  "Websites die de klant mooi vindt": "Сайти, які подобаються клієнту",
+  "Voorbeelden van websites die de klant mooi vindt, als inspiratie voor het ontwerp. Maximaal 5.": "Приклади сайтів, які подобаються клієнту, як натхнення для дизайну. Не більше 5.",
+  "Nog geen websites toegevoegd.": "Сайти ще не додано.",
+  "Afbeeldingen (jpg, png, webp, gif) of PDF's als voorbeeld voor het ontwerp, maximaal 20 MB per bestand.": "Зображення (jpg, png, webp, gif) або PDF як приклад для дизайну, не більше 20 МБ на файл.",
+  "Sleep bestanden hierheen of klik om te kiezen": "Перетягніть файли сюди або натисніть, щоб вибрати",
+  "Afbeeldingen of PDF, maximaal 20 MB per bestand": "Зображення або PDF, не більше 20 МБ на файл",
+  "Een website is niet geldig. Gebruik bijvoorbeeld www.voorbeeld.nl.": "Один із сайтів недійсний. Використовуйте, наприклад, www.voorbeeld.nl.",
+  "Geef maximaal 5 websites op.": "Вкажіть не більше 5 сайтів."
 }

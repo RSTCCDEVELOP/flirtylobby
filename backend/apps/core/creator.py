@@ -145,6 +145,37 @@ def design_file(fid, user):
     return path, DESIGN_EXT[path.suffix.lower()], name or path.name
 
 
+DESIGN_SITES = 5  # websites the customer likes (custom made)
+SITE_RE = re.compile(r"^(https?://)?([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?(/\S*)?$", re.I)
+
+
+def _design_files(d):
+    files = []
+    for x in (d.get("files") or [])[:DESIGN_FILES]:
+        fid = str((x or {}).get("id") or "") if isinstance(x, dict) else ""
+        path = _design_path(fid)
+        if path:
+            files.append({"id": fid, "name": str(x.get("name") or path.name)[:120], "size": path.stat().st_size, "type": DESIGN_EXT[path.suffix.lower()]})
+    return files
+
+
+def _design_sites(d, errors):
+    sites = []
+    for u in d.get("sites") or []:
+        u = str(u or "").strip()[:300]
+        if not u:
+            continue
+        if not SITE_RE.match(u):
+            errors["design"] = "Een website is niet geldig. Gebruik bijvoorbeeld www.voorbeeld.nl."
+            continue
+        u = u if u.lower().startswith(("http://", "https://")) else f"https://{u}"
+        if u not in sites:
+            sites.append(u)
+    if len(sites) > DESIGN_SITES:
+        errors["design"] = "Geef maximaal 5 websites op."
+    return sites[:DESIGN_SITES]
+
+
 def _clean_design(raw, errors):
     from . import templatepacks
 
@@ -161,6 +192,8 @@ def _clean_design(raw, errors):
         if not 0 < hours <= 1000:
             errors["design"] = "Geef het aantal uren voor het ontwerp op maat."
         out["hours"] = hours
+        out["sites"] = _design_sites(d, errors)
+        out["files"] = _design_files(d)
     elif mode == "template":
         key = str(d.get("template") or "")
         t = templatepacks.all_templates().get(key) if key else None
@@ -168,15 +201,9 @@ def _clean_design(raw, errors):
             errors["design"] = "Kies een template."
         out.update({"template": key, "template_name": t[1]["name"] if t else ""})
     elif mode == "proposal":
-        files = []
-        for x in (d.get("files") or [])[:DESIGN_FILES]:
-            fid = str((x or {}).get("id") or "") if isinstance(x, dict) else ""
-            path = _design_path(fid)
-            if path:
-                files.append({"id": fid, "name": str(x.get("name") or path.name)[:120], "size": path.stat().st_size, "type": DESIGN_EXT[path.suffix.lower()]})
-        if not files:
+        out["files"] = _design_files(d)
+        if not out["files"]:
             errors["design"] = "Voeg een afbeelding of PDF van het voorstel toe."
-        out["files"] = files
     out["text"] = str(d.get("text") or "").strip()[:1000]
     return out
 
@@ -201,7 +228,7 @@ def options(user):
 
     out = {"presets": [{"key": p["key"], "name": p["name"], "desc": p.get("desc", ""), "icon": p.get("icon", "")} for p in presets.PRESETS],
            "hosting": [{"key": o["key"], "label": o["label"], "desc": o.get("desc", ""), "price": o.get("price")} for o in license_price.hosting_options()],
-           "periods": [1, 3, 12], "may_choose_reseller": may_choose_reseller(user), "days_valid": DAYS_VALID, "templates": _template_tiles(), "design_max_files": DESIGN_FILES}
+           "periods": [1, 3, 12], "may_choose_reseller": may_choose_reseller(user), "days_valid": DAYS_VALID, "templates": _template_tiles(), "design_max_files": DESIGN_FILES, "design_max_sites": DESIGN_SITES}
     if may_choose_reseller(user):
         dflt = resellers.default_reseller()
         out["resellers"] = [tile(r) for r in Reseller.objects.filter(active=True).order_by("name")]

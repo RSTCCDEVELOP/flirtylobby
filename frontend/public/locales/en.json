@@ -10423,5 +10423,13 @@
   "Kies een bestand.": "Choose a file.",
   "Geef het aantal uren voor het ontwerp op maat.": "Give the number of hours for the custom design.",
   "Kies een template.": "Choose a template.",
-  "Voeg een afbeelding of PDF van het voorstel toe.": "Add a picture or PDF of the proposal."
+  "Voeg een afbeelding of PDF van het voorstel toe.": "Add a picture or PDF of the proposal.",
+  "Websites die de klant mooi vindt": "Websites the customer likes",
+  "Voorbeelden van websites die de klant mooi vindt, als inspiratie voor het ontwerp. Maximaal 5.": "Examples of websites the customer likes, as inspiration for the design. At most 5.",
+  "Nog geen websites toegevoegd.": "No websites added yet.",
+  "Afbeeldingen (jpg, png, webp, gif) of PDF's als voorbeeld voor het ontwerp, maximaal 20 MB per bestand.": "Pictures (jpg, png, webp, gif) or PDFs as an example for the design, at most 20 MB per file.",
+  "Sleep bestanden hierheen of klik om te kiezen": "Drag files here or click to choose",
+  "Afbeeldingen of PDF, maximaal 20 MB per bestand": "Pictures or PDF, at most 20 MB per file",
+  "Een website is niet geldig. Gebruik bijvoorbeeld www.voorbeeld.nl.": "A website is not valid. Use for example www.voorbeeld.nl.",
+  "Geef maximaal 5 websites op.": "Give at most 5 websites."
 }

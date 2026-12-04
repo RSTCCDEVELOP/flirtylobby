@@ -10389,5 +10389,13 @@
   "Kies een bestand.": "एक फ़ाइल चुनें।",
   "Geef het aantal uren voor het ontwerp op maat.": "कस्टम डिज़ाइन के घंटों की संख्या दें।",
   "Kies een template.": "एक टेम्पलेट चुनें।",
-  "Voeg een afbeelding of PDF van het voorstel toe.": "प्रस्ताव का चित्र या PDF जोड़ें।"
+  "Voeg een afbeelding of PDF van het voorstel toe.": "प्रस्ताव का चित्र या PDF जोड़ें।",
+  "Websites die de klant mooi vindt": "ग्राहक को पसंद वेबसाइटें",
+  "Voorbeelden van websites die de klant mooi vindt, als inspiratie voor het ontwerp. Maximaal 5.": "ग्राहक को पसंद वेबसाइटों के उदाहरण, डिज़ाइन की प्रेरणा के लिए। अधिकतम 5।",
+  "Nog geen websites toegevoegd.": "अभी तक कोई वेबसाइट नहीं जोड़ी गई।",
+  "Afbeeldingen (jpg, png, webp, gif) of PDF's als voorbeeld voor het ontwerp, maximaal 20 MB per bestand.": "डिज़ाइन के उदाहरण के रूप में चित्र (jpg, png, webp, gif) या PDF, प्रति फ़ाइल अधिकतम 20 MB।",
+  "Sleep bestanden hierheen of klik om te kiezen": "फ़ाइलें यहाँ खींचें या चुनने के लिए क्लिक करें",
+  "Afbeeldingen of PDF, maximaal 20 MB per bestand": "चित्र या PDF, प्रति फ़ाइल अधिकतम 20 MB",
+  "Een website is niet geldig. Gebruik bijvoorbeeld www.voorbeeld.nl.": "एक वेबसाइट मान्य नहीं है। उदाहरण के लिए www.voorbeeld.nl उपयोग करें।",
+  "Geef maximaal 5 websites op.": "अधिकतम 5 वेबसाइटें दें।"
 }

@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import KvkSearch from "../../../../components/KvkSearch";
 import PhoneInput from "../../../../components/PhoneInput";
 import Tabs from "../../../../components/Tabs";
-import { IconEdit, IconGrid, IconImage, IconRefresh, IconSearch, IconTrash, IconHistory, PresetIcon } from "../../../../components/Icons";
+import { IconEdit, IconGrid, IconPlus, IconUpload, IconImage, IconRefresh, IconSearch, IconTrash, IconHistory, PresetIcon } from "../../../../components/Icons";
 import { api, apiBase, apiUpload, downloadFile, mediaUrl, downloadPost, errorText } from "../../../../lib/api";
 import { confirmDialog } from "../../../../lib/dialog";
 import { getLanguage, tx } from "../../../../lib/t";
@@ -20,7 +20,7 @@ import { orderPdfName } from "../../../../lib/orderpdf";
 
 const EMPTY = { site_name: "", company_name: "", frontend_url: "", kvk: "", vat_id: "", street: "", house_number: "", postal_code: "", city: "", country: "Nederland",
   contact_first_name: "", contact_last_name: "", contact_email: "", mobile: "", phone: "", preset: "", hosting: "", renew_months: 12, license_until: "", reseller_id: "", note: "", send_mail: true,
-  design: { mode: "later", hours: "", template: "", files: [], text: "" } };
+  design: { mode: "later", hours: "", template: "", files: [], sites: [], text: "" } };
 const STEPS = [
   ["site", "Website", ["site_name", "company_name", "frontend_url"]],
   ["address", "Adres", ["street", "house_number", "postal_code", "city", "country"]],
@@ -47,7 +47,8 @@ function OrderCard({ o, act, busy }) {
           <strong>{o.site_name} <span className="muted" style={{ fontWeight: 400 }}>· {o.company_name}</span></strong>
           <small className="muted">{o.contact} · {o.contact_email} · {o.reseller || tx("Geen reseller")}{o.site ? ` · ${tx("Geïnstalleerd")}: ${o.site.url || o.site.name}` : ""}</small>
           <small className="muted">{tx("Design")}: {designText(o.design, { templates: [{ key: o.design?.template, name: o.design?.template_name }] })}
-            {(o.design?.files || []).map((x) => <button key={x.id} type="button" className="link" style={{ marginLeft: ".5rem", background: "none", border: 0, padding: 0, color: "var(--blue)", cursor: "pointer", font: "inherit" }} onClick={() => downloadFile(`/easy2edit/creator/design/${x.id}/`, x.name).catch(() => {})}>{x.name}</button>)}</small>
+            {(o.design?.files || []).map((x) => <button key={x.id} type="button" className="link" style={{ marginLeft: ".5rem", background: "none", border: 0, padding: 0, color: "var(--blue)", cursor: "pointer", font: "inherit" }} onClick={() => downloadFile(`/easy2edit/creator/design/${x.id}/`, x.name).catch(() => {})}>{x.name}</button>)}
+            {(o.design?.sites || []).map((u) => <a key={u} href={u} target="_blank" rel="noopener noreferrer" style={{ marginLeft: ".5rem" }}>{u.replace(/^https?:\/\//, "")}</a>)}</small>
           <small style={{ fontFamily: "ui-monospace, monospace", whiteSpace: "nowrap" }}>{tx("Code")} {o.code} · {tx("Licentie")} {o.licence}{OPEN(o) && o.expires_at ? ` · ${tx("Geldig tot")} ${nlDate(o.expires_at)}` : ""}</small>
         </div>
         <span className="row" style={{ gap: ".35rem", flexWrap: "nowrap" }}>
@@ -193,7 +194,7 @@ export default function Creator() {
       if (first >= 0) setStep(first);
     } finally { setBusy(false); }
   };
-  const again = () => { setDone(null); setStep(0); setF({ ...EMPTY, design: { ...EMPTY.design, files: [] }, license_until: oneYear(), preset: conf?.presets?.[0]?.key || "", hosting: conf?.hosting?.[0]?.key || "", reseller_id: conf?.reseller_default || "" }); setErrs({}); setMsg(null); };
+  const again = () => { setDone(null); setStep(0); setF({ ...EMPTY, design: { ...EMPTY.design, files: [], sites: [] }, license_until: oneYear(), preset: conf?.presets?.[0]?.key || "", hosting: conf?.hosting?.[0]?.key || "", reseller_id: conf?.reseller_default || "" }); setErrs({}); setMsg(null); };
   const copy = (t) => navigator.clipboard?.writeText(t);
   const [acting, setActing] = useState(false);
   const orderAct = async (o, how, extra = {}) => {
@@ -404,6 +405,7 @@ const DESIGN = [
   ["proposal", "Voorstel design", "De klant heeft een voorstel: upload afbeeldingen of PDF's.", "image"],
   ["later", "Geen keuze, later", "Het design wordt later gekozen.", "history"],
 ];
+const SITES_MAX = 5;  // websites the customer likes (custom made)
 const DESIGN_ICON = { edit: IconEdit, grid: IconGrid, image: IconImage, history: IconHistory };
 
 function designError(d) {
@@ -428,6 +430,7 @@ function DesignStep({ conf, d, err, onChange }) {
   const addRef = useRef(null);
   const repRef = useRef(null);
   const [replacing, setReplacing] = useState(-1);
+  const [over, setOver] = useState(false);  // a file is dragged over the drop zone
   const put = (k) => (v) => onChange({ ...d, [k]: v });
   const max = conf.design_max_files || 10;
   const upload = async (file) => {
@@ -455,6 +458,43 @@ function DesignStep({ conf, d, err, onChange }) {
     try { await downloadFile(`/easy2edit/creator/design/${x.id}/`, x.name); } catch (e) { setUpErr(errorText(e)); }
   };
   const q = tq.trim().toLowerCase();
+  const filesBox = (title, info) => (
+    <div style={{ display: "grid", gap: ".9rem" }}>
+          <div style={{ display: "flex", gap: ".8rem 1.2rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+            <strong style={{ flex: "0 1 auto" }}>{tx(title)}<InfoTip text={info} /> <span className="muted" style={{ fontWeight: 400 }}>({(d.files || []).length}/{max})</span></strong>
+            
+            <input ref={addRef} type="file" multiple hidden accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
+            <input ref={repRef} type="file" hidden accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" onChange={(e) => { replace(e.target.files?.[0]); e.target.value = ""; }} />
+          </div>
+          {(d.files || []).length < max && (
+            <div role="button" tabIndex={0} aria-label={tx("Sleep bestanden hierheen of klik om te kiezen")} onClick={() => !busy && addRef.current?.click()}
+              onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && !busy) { e.preventDefault(); addRef.current?.click(); } }}
+              onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); if (!busy) add(e.dataTransfer.files); }}
+              style={{ display: "grid", placeItems: "center", gap: ".35rem", padding: "1.6rem 1rem", textAlign: "center", borderRadius: 12, cursor: busy ? "progress" : "pointer",
+                border: `2px dashed ${over ? "var(--blue)" : "color-mix(in srgb, var(--blue) 35%, transparent)"}`, background: over ? "color-mix(in srgb, var(--blue) 12%, var(--card))" : "var(--card, #fff)", color: "var(--blue)", transition: "background .15s, border-color .15s" }}>
+              <IconUpload width={28} height={28} />
+              <strong>{busy ? tx("Bezig met uploaden…") : tx("Sleep bestanden hierheen of klik om te kiezen")}</strong>
+              <small className="muted">{tx("Afbeeldingen of PDF, maximaal 20 MB per bestand")} · {(d.files || []).length}/{max}</small>
+            </div>
+          )}
+          {!!(d.files || []).length && (
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: "1rem" }}>
+              {(d.files || []).map((x, i) => (
+                <div key={x.id} className="pgs-card" style={{ display: "grid", gap: ".45rem", padding: ".6rem" }}>
+                  <button type="button" onClick={() => open(x)} title={tx("Bekijken")} style={{ aspectRatio: "16 / 10", borderRadius: 8, overflow: "hidden", display: "grid", placeItems: "center", border: 0, padding: 0, cursor: "pointer", background: "color-mix(in srgb, var(--blue) 8%, transparent)", color: "var(--blue)", font: "inherit" }}>
+                    {x.url && String(x.type).startsWith("image/") ? <img src={x.url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <strong>{String(x.type).includes("pdf") ? "PDF" : <IconImage width={28} height={28} />}</strong>}
+                  </button>
+                  <small style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{i + 1}. {x.name}</small>
+                  <div className="row" style={{ gap: ".35rem", justifyContent: "flex-start" }}>
+                    <button type="button" className="btn sm" disabled={busy} onClick={() => { setReplacing(i); repRef.current?.click(); }}><IconRefresh width={14} height={14} /> {tx("Vervangen")}</button>
+                    <button type="button" className="btn sm danger" disabled={busy} onClick={() => remove(i)}><IconTrash width={14} height={14} /> {tx("Verwijderen")}</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+    </div>
+  );
   const templates = (conf.templates || []).filter((t) => !q || `${t.name} ${t.description}`.toLowerCase().includes(q));
   return (
     <div style={{ display: "grid", gap: "1.1rem", paddingTop: ".4rem" }}>
@@ -469,9 +509,29 @@ function DesignStep({ conf, d, err, onChange }) {
       </div>
 
       {d.mode === "custom" && (
-        <div className="pgs-card" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: ".8rem 1.2rem", background: "color-mix(in srgb, var(--blue) 5%, var(--card))" }}>
-          <label className={err ? "invalid" : ""}>{tx("Aantal uren")}<input type="number" min="0.5" step="0.5" inputMode="decimal" value={d.hours} onChange={(e) => put("hours")(e.target.value)} /></label>
-          <label>{tx("Wensen voor het ontwerp")}<textarea rows={2} value={d.text || ""} onChange={(e) => put("text")(e.target.value)} /></label>
+        <div className="pgs-card" style={{ display: "grid", gap: "1.3rem", padding: "1.2rem", background: "color-mix(in srgb, var(--blue) 5%, var(--card))" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "minmax(140px, 180px) minmax(0, 1fr)", gap: "1rem 1.4rem", alignItems: "start" }}>
+            <label className={err && !(Number(String(d.hours || "").replace(",", ".")) > 0) ? "invalid" : ""}>{tx("Aantal uren")}<input type="number" min="0.5" step="0.5" inputMode="decimal" value={d.hours} onChange={(e) => put("hours")(e.target.value)} /></label>
+            <label>{tx("Wensen voor het ontwerp")}<textarea rows={3} value={d.text || ""} onChange={(e) => put("text")(e.target.value)} /></label>
+          </div>
+          <div style={{ display: "grid", gap: ".7rem" }}>
+            <div style={{ display: "flex", gap: ".8rem 1.2rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+              <strong>{tx("Websites die de klant mooi vindt")}<InfoTip text="Voorbeelden van websites die de klant mooi vindt, als inspiratie voor het ontwerp. Maximaal 5." /> <span className="muted" style={{ fontWeight: 400 }}>({(d.sites || []).length}/{SITES_MAX})</span></strong>
+              <button type="button" className="btn" disabled={(d.sites || []).length >= SITES_MAX} onClick={() => put("sites")([...(d.sites || []), ""])}><IconPlus width={14} height={14} /> {tx("Website toevoegen")}</button>
+            </div>
+            {!(d.sites || []).length ? <p className="muted" style={{ margin: 0 }}>{tx("Nog geen websites toegevoegd.")}</p> : (
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: ".7rem 1rem" }}>
+                {(d.sites || []).map((u, i) => (
+                  <div key={i} style={{ display: "flex", gap: ".4rem", alignItems: "center" }}>
+                    <span className="muted" style={{ width: "1.2rem", textAlign: "right" }}>{i + 1}.</span>
+                    <input type="url" inputMode="url" placeholder="www.voorbeeld.nl" value={u} style={{ flex: 1, minWidth: 0 }} onChange={(e) => put("sites")((d.sites || []).map((x, n) => (n === i ? e.target.value : x)))} />
+                    <button type="button" className="btn sm danger" title={tx("Verwijderen")} aria-label={tx("Verwijderen")} onClick={() => put("sites")((d.sites || []).filter((_, n) => n !== i))}><IconTrash width={14} height={14} /></button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+          {filesBox("Voorbeelden", "Afbeeldingen (jpg, png, webp, gif) of PDF's als voorbeeld voor het ontwerp, maximaal 20 MB per bestand.")}
         </div>
       )}
 
@@ -500,30 +560,9 @@ function DesignStep({ conf, d, err, onChange }) {
       )}
 
       {d.mode === "proposal" && (
-        <div style={{ display: "grid", gap: "1rem" }}>
-          <div style={{ display: "flex", gap: ".8rem 1.2rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
-            <strong style={{ flex: "0 1 auto" }}>{tx("Voorstel design")}<InfoTip text="Upload afbeeldingen (jpg, png, webp, gif) of PDF's van het voorstel, maximaal 20 MB per bestand." /> <span className="muted" style={{ fontWeight: 400 }}>({(d.files || []).length}/{max})</span></strong>
-            <button type="button" className="btn primary" disabled={busy || (d.files || []).length >= max} onClick={() => addRef.current?.click()}>{busy ? tx("Bezig…") : tx("Toevoegen")}</button>
-            <input ref={addRef} type="file" multiple hidden accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
-            <input ref={repRef} type="file" hidden accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" onChange={(e) => { replace(e.target.files?.[0]); e.target.value = ""; }} />
-          </div>
-          {!(d.files || []).length ? <p className="muted">{tx("Nog geen bestanden toegevoegd.")}</p> : (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: "1rem" }}>
-              {(d.files || []).map((x, i) => (
-                <div key={x.id} className="pgs-card" style={{ display: "grid", gap: ".45rem", padding: ".6rem" }}>
-                  <button type="button" onClick={() => open(x)} title={tx("Bekijken")} style={{ aspectRatio: "16 / 10", borderRadius: 8, overflow: "hidden", display: "grid", placeItems: "center", border: 0, padding: 0, cursor: "pointer", background: "color-mix(in srgb, var(--blue) 8%, transparent)", color: "var(--blue)", font: "inherit" }}>
-                    {x.url && String(x.type).startsWith("image/") ? <img src={x.url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <strong>{String(x.type).includes("pdf") ? "PDF" : <IconImage width={28} height={28} />}</strong>}
-                  </button>
-                  <small style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{i + 1}. {x.name}</small>
-                  <div className="row" style={{ gap: ".35rem", justifyContent: "flex-start" }}>
-                    <button type="button" className="btn sm" disabled={busy} onClick={() => { setReplacing(i); repRef.current?.click(); }}><IconRefresh width={14} height={14} /> {tx("Vervangen")}</button>
-                    <button type="button" className="btn sm danger" disabled={busy} onClick={() => remove(i)}><IconTrash width={14} height={14} /> {tx("Verwijderen")}</button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-          <label>{tx("Toelichting bij het voorstel")}<textarea rows={2} value={d.text || ""} onChange={(e) => put("text")(e.target.value)} /></label>
+        <div className="pgs-card" style={{ display: "grid", gap: "1.3rem", padding: "1.2rem", background: "color-mix(in srgb, var(--blue) 5%, var(--card))" }}>
+          {filesBox("Voorstel design", "Upload afbeeldingen (jpg, png, webp, gif) of PDF's van het voorstel, maximaal 20 MB per bestand.")}
+          <label>{tx("Toelichting bij het voorstel")}<textarea rows={3} value={d.text || ""} onChange={(e) => put("text")(e.target.value)} /></label>
         </div>
       )}
       {(err || upErr) && <small className="err">{tx(err || upErr)}</small>}

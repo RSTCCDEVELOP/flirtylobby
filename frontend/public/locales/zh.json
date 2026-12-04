@@ -10389,5 +10389,13 @@
   "Kies een bestand.": "请选择文件。",
   "Geef het aantal uren voor het ontwerp op maat.": "请填写定制设计的小时数。",
   "Kies een template.": "请选择模板。",
-  "Voeg een afbeelding of PDF van het voorstel toe.": "请添加方案的图片或PDF。"
+  "Voeg een afbeelding of PDF van het voorstel toe.": "请添加方案的图片或PDF。",
+  "Websites die de klant mooi vindt": "客户喜欢的网站",
+  "Voorbeelden van websites die de klant mooi vindt, als inspiratie voor het ontwerp. Maximaal 5.": "客户喜欢的网站示例，作为设计灵感。最多5个。",
+  "Nog geen websites toegevoegd.": "尚未添加网站。",
+  "Afbeeldingen (jpg, png, webp, gif) of PDF's als voorbeeld voor het ontwerp, maximaal 20 MB per bestand.": "作为设计示例的图片（jpg、png、webp、gif）或PDF，每个文件最大20 MB。",
+  "Sleep bestanden hierheen of klik om te kiezen": "将文件拖到这里或点击选择",
+  "Afbeeldingen of PDF, maximaal 20 MB per bestand": "图片或PDF，每个文件最大20 MB",
+  "Een website is niet geldig. Gebruik bijvoorbeeld www.voorbeeld.nl.": "有一个网站无效。请使用例如 www.voorbeeld.nl。",
+  "Geef maximaal 5 websites op.": "最多填写5个网站。"
 }

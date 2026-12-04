@@ -10389,5 +10389,13 @@
   "Kies een bestand.": "Wybierz plik.",
   "Geef het aantal uren voor het ontwerp op maat.": "Podaj liczbę godzin projektu na zamówienie.",
   "Kies een template.": "Wybierz szablon.",
-  "Voeg een afbeelding of PDF van het voorstel toe.": "Dodaj obraz lub plik PDF propozycji."
+  "Voeg een afbeelding of PDF van het voorstel toe.": "Dodaj obraz lub plik PDF propozycji.",
+  "Websites die de klant mooi vindt": "Witryny, które podobają się klientowi",
+  "Voorbeelden van websites die de klant mooi vindt, als inspiratie voor het ontwerp. Maximaal 5.": "Przykłady witryn, które podobają się klientowi, jako inspiracja do projektu. Maksymalnie 5.",
+  "Nog geen websites toegevoegd.": "Nie dodano jeszcze witryn.",
+  "Afbeeldingen (jpg, png, webp, gif) of PDF's als voorbeeld voor het ontwerp, maximaal 20 MB per bestand.": "Obrazy (jpg, png, webp, gif) lub pliki PDF jako przykład do projektu, maksymalnie 20 MB na plik.",
+  "Sleep bestanden hierheen of klik om te kiezen": "Przeciągnij pliki tutaj lub kliknij, aby wybrać",
+  "Afbeeldingen of PDF, maximaal 20 MB per bestand": "Obrazy lub PDF, maksymalnie 20 MB na plik",
+  "Een website is niet geldig. Gebruik bijvoorbeeld www.voorbeeld.nl.": "Jedna z witryn jest nieprawidłowa. Użyj np. www.voorbeeld.nl.",
+  "Geef maximaal 5 websites op.": "Podaj maksymalnie 5 witryn."
 }

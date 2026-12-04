@@ -86,6 +86,7 @@ export const PRESET_ICONS = {
 };
 export const PresetIcon = ({ name, size = 26 }) => PRESET_ICONS[name] ? <svg {...p} width={size} height={size}>{PRESET_ICONS[name]}</svg> : null;
 export const IconTag = I(<><path d="M3 12V4a1 1 0 011-1h8l9 9-9 9z" /><circle cx="8" cy="8" r="1.3" /></>);
+export const IconUpload = I(<path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />);
 export const IconTrash = I(<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" />);
 export const IconChart = I(<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />);
 export const IconTree = I(<><path d="M12 22v-6" /><path d="M12 16c-4 0-7-2.6-7-6 0-1.7.8-3.1 2-4 .3-2.6 2.5-4.5 5-4.5s4.7 1.9 5 4.5c1.2.9 2 2.3 2 4 0 3.4-3 6-7 6z" /></>);

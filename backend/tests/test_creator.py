@@ -245,8 +245,13 @@ def test_the_design_choice_custom_template_proposal_or_later(server, monkeypatch
     assert "design" in c.post("/api/easy2edit/creator/", form(design={"mode": "custom"}), format="json").json()["errors"]
     assert "design" in c.post("/api/easy2edit/creator/", form(design={"mode": "template", "template": "nope"}), format="json").json()["errors"]
     assert c.post("/api/easy2edit/creator/", form(design={"mode": "custom", "hours": "12,5"}), format="json").status_code == 201
-    assert InstallOrder.objects.get().data["design"] == {"mode": "custom", "hours": 12.5, "text": ""}
-    assert "12.5" in creator.design_label(InstallOrder.objects.get().data["design"])
+    assert InstallOrder.objects.get().data["design"] == {"mode": "custom", "hours": 12.5, "sites": [], "files": [], "text": ""}
+    InstallOrder.objects.all().delete()
+    assert "design" in c.post("/api/easy2edit/creator/", form(design={"mode": "custom", "hours": 4, "sites": ["geen website"]}), format="json").json()["errors"]
+    assert "design" in c.post("/api/easy2edit/creator/", form(design={"mode": "custom", "hours": 4, "sites": [f"site{n}.nl" for n in range(6)]}), format="json").json()["errors"]
+    assert c.post("/api/easy2edit/creator/", form(design={"mode": "custom", "hours": 4, "sites": ["www.mooi.nl", "", "https://ook.mooi.nl/pagina"]}), format="json").status_code == 201
+    assert InstallOrder.objects.get().data["design"]["sites"] == ["https://www.mooi.nl", "https://ook.mooi.nl/pagina"]
+    assert "12.5" in creator.design_label({"mode": "custom", "hours": 12.5})
     InstallOrder.objects.all().delete()
     assert c.post("/api/easy2edit/creator/", form(design={"mode": "template", "template": "starter"}), format="json").status_code == 201
     assert InstallOrder.objects.get().data["design"]["template_name"] == "Starter"
