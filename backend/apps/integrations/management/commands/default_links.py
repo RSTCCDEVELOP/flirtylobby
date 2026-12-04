@@ -18,6 +18,7 @@ class Command(BaseCommand):
         parser.add_argument("action", choices=["capture", "apply", "seal"])
         parser.add_argument("--password-env", default="", help="seal: the name of the environment variable that holds the password of the installation file")
         parser.add_argument("--force", action="store_true")
+        parser.add_argument("--refresh", action="store_true", help="apply: also bring the keys and settings of the easy2edit server links up to date when they changed there (at every start/update)")
 
     def handle(self, *args, **o):
         if o["action"] == "capture":
@@ -27,7 +28,7 @@ class Command(BaseCommand):
 
             slugs = default_links.seal_file(os.environ.get(o["password_env"] or "EASY2EDIT_SEAL_PASSWORD", ""))
             return self.stdout.write("default_links: installatiebestand gemaakt: " + ", ".join(slugs))
-        res = default_links.apply(force=o["force"])
+        res = default_links.apply(force=o["force"], refresh_keys=o["refresh"])
         from apps.integrations import activation
 
         on = activation.ensure_always_on()  # the links that are always on: switched on at every start, no password needed

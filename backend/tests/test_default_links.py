@@ -298,3 +298,19 @@ def test_the_kvk_status_says_when_only_the_key_is_missing(monkeypatch):
     assert c.get("/api/entities/kvk/status/").json() == {"linked": False, "state": "off"}
     make("kvk", "kvk", key="", flag=True)
     assert c.get("/api/entities/kvk/status/").json() == {"linked": False, "state": "nokey"}
+
+
+@pytest.mark.django_db
+def test_every_start_brings_the_keys_of_the_server_up_to_date(monkeypatch):
+    """entrypoint.sh runs 'default_links apply --refresh' after site_register: a key or setting that changed on the easy2edit server (KVK key, Stripe sandbox mode) comes along with an update."""
+    from pathlib import Path
+
+    from django.conf import settings
+    from django.core.management import call_command
+
+    seen = {}
+    monkeypatch.setattr(default_links, "apply", lambda **k: seen.update(k) or [])
+    call_command("default_links", "apply", "--refresh")
+    assert seen == {"force": False, "refresh_keys": True}
+    lines = [x.split("#")[0].strip() for x in (Path(settings.BASE_DIR) / "entrypoint.sh").read_text().splitlines()]
+    assert lines.index("python manage.py site_register") < lines.index("python manage.py default_links apply --refresh")
