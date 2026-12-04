@@ -10611,5 +10611,7 @@
   "Provisienota voor {0}": "{0} için komisyon faturası",
   "Factureert easy2edit de klant niet, dan maakt easy2edit een provisienota voor de reseller: het aandeel van easy2edit over de licentie en de inkoop van de hosting, volgens de instellingen.": "easy2edit müşteriyi faturalandırmazsa, easy2edit bayi için bir komisyon faturası oluşturur: lisans üzerinden easy2edit payı ve barındırmanın alış fiyatı, ayarlara göre.",
   "Factuur maken en versturen": "Fatura oluştur ve gönder",
-  "Genoteerd: de klant wordt later gefactureerd.": "Not edildi: müşteri daha sonra faturalandırılacak."
+  "Genoteerd: de klant wordt later gefactureerd.": "Not edildi: müşteri daha sonra faturalandırılacak.",
+  "Je factureert de klant later zelf; de taak wordt afgevinkt": "Müşteriyi daha sonra kendin faturalandırırsın; görev işaretlenir",
+  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "Bayi daha sonra faturalandıracak. Proje şimdi tamamlansın mı? Tamamlanan projeler listesine geçer ve müşteri bir mesaj ile e-posta alır."
 }

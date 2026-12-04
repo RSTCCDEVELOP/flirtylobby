@@ -10611,5 +10611,7 @@
   "Provisienota voor {0}": "{0} 的佣金单",
   "Factureert easy2edit de klant niet, dan maakt easy2edit een provisienota voor de reseller: het aandeel van easy2edit over de licentie en de inkoop van de hosting, volgens de instellingen.": "如果 easy2edit 不向客户开票，easy2edit 会为经销商生成佣金单：按设置计算 easy2edit 在许可证中的份额以及主机的采购价。",
   "Factuur maken en versturen": "生成并发送发票",
-  "Genoteerd: de klant wordt later gefactureerd.": "已记录：稍后向客户开票。"
+  "Genoteerd: de klant wordt later gefactureerd.": "已记录：稍后向客户开票。",
+  "Je factureert de klant later zelf; de taak wordt afgevinkt": "你稍后自己向客户开票；任务会被勾选完成",
+  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "经销商稍后开票。现在完成项目吗？项目将移至已完成项目列表，客户会收到一条消息和一封邮件。"
 }

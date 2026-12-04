@@ -10611,5 +10611,7 @@
   "Provisienota voor {0}": "مذكرة عمولة لـ {0}",
   "Factureert easy2edit de klant niet, dan maakt easy2edit een provisienota voor de reseller: het aandeel van easy2edit over de licentie en de inkoop van de hosting, volgens de instellingen.": "إذا لم تُصدر easy2edit الفاتورة للعميل، تُنشئ easy2edit مذكرة عمولة للموزّع: حصة easy2edit من الترخيص وسعر شراء الاستضافة، وفق الإعدادات.",
   "Factuur maken en versturen": "إنشاء الفاتورة وإرسالها",
-  "Genoteerd: de klant wordt later gefactureerd.": "تم التسجيل: ستتم فوترة العميل لاحقًا."
+  "Genoteerd: de klant wordt later gefactureerd.": "تم التسجيل: ستتم فوترة العميل لاحقًا.",
+  "Je factureert de klant later zelf; de taak wordt afgevinkt": "ستصدر الفاتورة للعميل بنفسك لاحقًا؛ يتم وضع علامة على المهمة",
+  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "الموزّع يصدر الفاتورة لاحقًا. هل تريد إنهاء المشروع الآن؟ سينتقل إلى قائمة المشاريع المنتهية وسيتلقى العميل رسالة وبريدًا إلكترونيًا."
 }

@@ -10611,5 +10611,7 @@
   "Provisienota voor {0}": "{0} के लिए कमीशन नोट",
   "Factureert easy2edit de klant niet, dan maakt easy2edit een provisienota voor de reseller: het aandeel van easy2edit over de licentie en de inkoop van de hosting, volgens de instellingen.": "यदि easy2edit ग्राहक को चालान नहीं देता, तो easy2edit रीसेलर के लिए कमीशन नोट बनाता है: लाइसेंस पर easy2edit का हिस्सा और होस्टिंग की खरीद कीमत, सेटिंग्स के अनुसार।",
   "Factuur maken en versturen": "चालान बनाएं और भेजें",
-  "Genoteerd: de klant wordt later gefactureerd.": "नोट किया गया: ग्राहक को बाद में चालान दिया जाएगा।"
+  "Genoteerd: de klant wordt later gefactureerd.": "नोट किया गया: ग्राहक को बाद में चालान दिया जाएगा।",
+  "Je factureert de klant later zelf; de taak wordt afgevinkt": "आप बाद में खुद ग्राहक को चालान देंगे; कार्य पूरा चिह्नित होता है",
+  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "रीसेलर बाद में चालान बनाएगा। प्रोजेक्ट अभी पूरा करें? यह पूरे हुए प्रोजेक्ट्स की सूची में जाएगा और ग्राहक को संदेश और ई-मेल मिलेगा।"
 }

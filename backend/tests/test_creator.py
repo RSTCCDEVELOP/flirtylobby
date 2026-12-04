@@ -608,12 +608,12 @@ def test_easy2edit_invoices_or_the_reseller_gets_a_commission_note(server, monke
     inv = Invoice.objects.get()
     assert inv.reseller == r and inv.person == o.person and inv.lines.count() >= 1
     assert inv.number in InstallOrder.objects.get().data["updates"][-1]["text"] and mails[-1][0] == "piet@bakkerijjansen.nl"
-    # the reseller invoices later himself: a commission note for the reseller (once), the task stays open
+    # the reseller invoices later himself: a commission note for the reseller (once), the task is ticked off
     o.refresh_from_db()
     o.data = {k: v for k, v in o.data.items() if k not in ("tasks", "invoice")}
     o.save()
     res = client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "invoice", "mode": "later"}, format="json").json()
-    assert res["invoice"]["mode"] == "later" and res["invoice"]["commission"] and not res["invoice_sent"]
+    assert res["invoice"]["mode"] == "later" and res["invoice"]["commission"] and res["invoice_sent"]  # ticked off: the project can be finished
     note = Invoice.objects.get(number=res["invoice"]["commission"])
     assert note.bill_name == "Studio2" and note.reseller == r and note.person is None and mails[-1][0] == "info@studio2.nl"
     client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "invoice", "mode": "later"}, format="json")

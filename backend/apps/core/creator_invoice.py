@@ -8,7 +8,7 @@
 """The invoice of a creator order (the task "Factuur verstuurd" in the stage Opgeleverd). The team chooses:
 - easy2edit: easy2edit makes the invoice to the customer (the licence for the period he chose, the hosting and a design made to measure) and mails it;
 - upload: the reseller sends his own invoice (a PDF);
-- later: the reseller invoices the customer later himself.
+- later: the reseller invoices the customer later himself (the task is ticked off, so the project can be finished).
 When easy2edit does not invoice the customer, the reseller collects the money: easy2edit then makes a commission note (provisienota) for the reseller,
 following the settings: the share of RST over the software (the reseller's own share, else the default of the price list) plus the purchase price of the hosting.
 The standard reseller (the house itself) gets no commission note. Every invoice is made once per order (the references of its lines are unique)."""

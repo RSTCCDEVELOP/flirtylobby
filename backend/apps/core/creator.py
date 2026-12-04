@@ -905,7 +905,7 @@ def invoice_sent(order):
 
 def send_invoice(order, user, files, text="", mode="upload"):
     """The invoice of the order (creator_invoice.py): mode easy2edit (easy2edit invoices the customer), upload (the team sends its own invoice, a PDF) or later (the reseller invoices later
-    himself). The first two are a message in the stage Opgeleverd, mailed, and tick the task off. When easy2edit does not invoice, the reseller gets a commission note."""
+    himself). The first two are a message in the stage Opgeleverd, mailed; all three tick the task off. When easy2edit does not invoice, the reseller gets a commission note."""
     from . import creator_invoice
 
     mode = mode if mode in creator_invoice.MODES else "upload"
@@ -926,7 +926,7 @@ def send_invoice(order, user, files, text="", mode="upload"):
     d["invoice"] = {"mode": mode, "at": timezone.now().isoformat(timespec="minutes"), **({"number": inv.number} if mode == "easy2edit" else {}), **({"commission": note.number} if note else {})}
     order.data = d
     order.save(update_fields=["data"])
-    return order if mode == "later" else set_task(order, "opgeleverd", "factuur", done=True)
+    return set_task(order, "opgeleverd", "factuur", done=True)  # (later too: the invoice is in the hands of the reseller, so the project can be finished)
 
 
 def complete(order, user):

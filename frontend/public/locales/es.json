@@ -10611,5 +10611,7 @@
   "Provisienota voor {0}": "Nota de comisión para {0}",
   "Factureert easy2edit de klant niet, dan maakt easy2edit een provisienota voor de reseller: het aandeel van easy2edit over de licentie en de inkoop van de hosting, volgens de instellingen.": "Si easy2edit no factura al cliente, easy2edit crea una nota de comisión para el revendedor: la parte de easy2edit sobre la licencia y el precio de compra del hosting, según la configuración.",
   "Factuur maken en versturen": "Crear y enviar factura",
-  "Genoteerd: de klant wordt later gefactureerd.": "Anotado: el cliente será facturado más tarde."
+  "Genoteerd: de klant wordt later gefactureerd.": "Anotado: el cliente será facturado más tarde.",
+  "Je factureert de klant later zelf; de taak wordt afgevinkt": "Facturas al cliente tú mismo más tarde; la tarea se marca como hecha",
+  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "El revendedor factura más tarde. ¿Finalizar el proyecto ahora? Pasa a la lista de proyectos finalizados y el cliente recibe un mensaje y un correo."
 }

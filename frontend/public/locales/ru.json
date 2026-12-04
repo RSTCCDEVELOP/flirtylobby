@@ -10611,5 +10611,7 @@
   "Provisienota voor {0}": "Комиссионный счёт для {0}",
   "Factureert easy2edit de klant niet, dan maakt easy2edit een provisienota voor de reseller: het aandeel van easy2edit over de licentie en de inkoop van de hosting, volgens de instellingen.": "Если easy2edit не выставляет счёт клиенту, easy2edit создаёт комиссионный счёт для реселлера: доля easy2edit от лицензии и закупочная цена хостинга, согласно настройкам.",
   "Factuur maken en versturen": "Создать и отправить счёт",
-  "Genoteerd: de klant wordt later gefactureerd.": "Отмечено: счёт клиенту будет выставлен позже."
+  "Genoteerd: de klant wordt later gefactureerd.": "Отмечено: счёт клиенту будет выставлен позже.",
+  "Je factureert de klant later zelf; de taak wordt afgevinkt": "Вы сами выставите счёт клиенту позже; задача отмечается выполненной",
+  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "Реселлер выставит счёт позже. Завершить проект сейчас? Он попадёт в список завершённых проектов, а клиент получит сообщение и письмо."
 }

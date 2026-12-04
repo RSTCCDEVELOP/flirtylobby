@@ -10611,5 +10611,7 @@
   "Provisienota voor {0}": "Nota komisi untuk {0}",
   "Factureert easy2edit de klant niet, dan maakt easy2edit een provisienota voor de reseller: het aandeel van easy2edit over de licentie en de inkoop van de hosting, volgens de instellingen.": "Jika easy2edit tidak menagih pelanggan, easy2edit membuat nota komisi untuk reseller: bagian easy2edit atas lisensi dan harga beli hosting, sesuai pengaturan.",
   "Factuur maken en versturen": "Buat dan kirim faktur",
-  "Genoteerd: de klant wordt later gefactureerd.": "Dicatat: pelanggan akan ditagih nanti."
+  "Genoteerd: de klant wordt later gefactureerd.": "Dicatat: pelanggan akan ditagih nanti.",
+  "Je factureert de klant later zelf; de taak wordt afgevinkt": "Kamu menagih pelanggan sendiri nanti; tugas dicentang",
+  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "Reseller menagih nanti. Selesaikan proyek sekarang? Proyek masuk ke daftar proyek selesai dan pelanggan menerima pesan dan e-mail."
 }

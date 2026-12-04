@@ -115,7 +115,8 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
         <div><h2 style={{ margin: 0 }}>{o.site_name}</h2><small className="muted">{[o.company_name, o.frontend_url].filter(Boolean).join(" · ")}</small></div>
         <span style={{ display: "flex", gap: ".4rem", flexWrap: "wrap" }}>
           {o.completed_at && <span className="badge ok">{tx("Project afgerond")} · {nlDate(o.completed_at)}</span>}
-          {o.stage === "opgeleverd" && !o.invoice_sent && <span className="badge">{(o.invoice || {}).mode === "later" ? tx("Reseller factureert later") : tx("Factuur nog niet verstuurd")}</span>}
+          {(o.invoice || {}).mode === "later" ? <span className="badge">{tx("Reseller factureert later")}</span>
+            : o.stage === "opgeleverd" && !o.invoice_sent && <span className="badge">{tx("Factuur nog niet verstuurd")}</span>}
           <span className={`badge${o.status === "used" ? " ok" : ""}`}>{tx(STATUS[o.status] || o.status)}</span>
         </span>
       </div>
@@ -151,7 +152,14 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
         <Chat o={o} staff={staff} topic={topic} busy={busy} onMailUpdate={onMailUpdate} />
         {(staff ? onUpdate : onMessage) && <Composer o={o} staff={staff} busy={busy} topic={topic} onUpdate={onUpdate} onMessage={onMessage} onMoved={setTopic} />}
         {staff && onUpdate && <FinishStage o={o} topic={topic} busy={busy} onUpdate={onUpdate} onMoved={setTopic} onComplete={onComplete} onInvoice={onInvoice ? () => setInvoicing(true) : null} />}
-        {invoicing && <InvoiceDialog o={o} busy={busy} onSend={onInvoice} onClose={() => setInvoicing(false)} />}
+        {invoicing && <InvoiceDialog o={o} busy={busy} onClose={() => setInvoicing(false)} onSend={async (x) => {
+          const ok = await onInvoice(x);
+          if (ok && x.mode === "later" && o.stage === "opgeleverd" && !o.completed_at && onComplete) {  // invoiced later by the reseller: the project can be finished now
+            setInvoicing(false);
+            if (await confirmDialog(tx("De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over."), { okLabel: tx("Project afronden") })) await onComplete();
+          }
+          return ok;
+        }} />}
       </>}
     </section>
   );
@@ -245,7 +253,7 @@ function InvoiceDialog({ o, busy, onSend, onClose }) {
   const choices = [
     { key: "easy2edit", label: tx("Factuur van easy2edit"), help: tx("easy2edit maakt de factuur en mailt hem naar de klant"), off: !(plan && plan.ex > 0) },
     { key: "upload", label: tx("Eigen factuur uploaden"), help: tx("Je stuurt je eigen factuur (PDF) naar de klant") },
-    { key: "later", label: tx("Later factureren"), help: tx("Je factureert de klant later zelf; de taak blijft open") },
+    { key: "later", label: tx("Later factureren"), help: tx("Je factureert de klant later zelf; de taak wordt afgevinkt") },
   ];
   const ok = mode === "upload" ? !!files.length && !up : mode === "easy2edit" ? !!(plan && plan.ex > 0) : true;
   const go = async () => { if (await onSend({ mode, files: mode === "upload" ? files : [], text })) onClose(); };
