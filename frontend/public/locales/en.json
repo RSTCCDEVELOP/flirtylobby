@@ -10277,5 +10277,11 @@
   "Vul de licentiesleutel (XXXX-XXXX-XXXX-XXXX) en de installatiecode (000-000) in.": "Fill in the licence key (XXXX-XXXX-XXXX-XXXX) and the installation code (000-000).",
   "Zoek het bedrijf in het Handelsregister (KVK): de naam, het KVK-nummer en het adres worden ingevuld.": "Look up the company in the Trade Register (KVK): the name, the KVK number and the address are filled in.",
   "easy2edit creator": "easy2edit creator",
-  "per maand, ex btw": "per month, excl. VAT"
+  "per maand, ex btw": "per month, excl. VAT",
+  "Zoek gegevens op internet": "Search details on the internet",
+  "Zoekt de website van het bedrijf en vult het e-mailadres en de telefoonnummers in als die gevonden worden.": "Looks up the company's website and fills in the e-mail address and phone numbers when they are found.",
+  "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "First fill in the company name or the website address (step Website).",
+  "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "No website of this company was found on the internet. Fill in the details yourself.",
+  "Op {0} zijn geen nieuwe gegevens gevonden.": "No new details were found on {0}.",
+  "Gegevens gevonden op {0} en ingevuld.": "Details found on {0} and filled in."
 }

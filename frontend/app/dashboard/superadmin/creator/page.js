@@ -11,7 +11,7 @@ import { useEffect, useState } from "react";
 import KvkSearch from "../../../../components/KvkSearch";
 import PhoneInput from "../../../../components/PhoneInput";
 import Tabs from "../../../../components/Tabs";
-import { PresetIcon } from "../../../../components/Icons";
+import { IconSearch, PresetIcon } from "../../../../components/Icons";
 import { api, errorText } from "../../../../lib/api";
 import { tx } from "../../../../lib/t";
 
@@ -49,6 +49,26 @@ export default function Creator() {
   const fillFromKvk = (k) => { const v = (x) => String(x || "").trim(); setF((o) => ({ ...o, company_name: v(k.company_name) || o.company_name, kvk: v(k.registration_no) || o.kvk, street: v(k.street) || o.street, house_number: v(k.house_number) || o.house_number,
     postal_code: v(k.postal_code) || o.postal_code, city: v(k.city) || o.city, country: v(k.country) || o.country, phone: o.phone || v(k.phone), contact_email: o.contact_email || v(k.email),
     frontend_url: o.frontend_url || v(k.website).replace(/^https?:\/\//i, "").replace(/\/+$/, ""), site_name: o.site_name || v(k.company_name) })); };
+  // The Contact step: look for the company on the internet (its website: e-mail, phone, VAT number) and fill in what is found and still empty; else a message.
+  const [web, setWeb] = useState({ busy: false, msg: null });
+  async function searchWeb() {
+    if (!f.company_name && !f.frontend_url) { setWeb({ busy: false, msg: { ok: false, text: tx("Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).") } }); return; }
+    setWeb({ busy: true, msg: null });
+    try {
+      const r = await api("/entities/kvk/online/", { method: "POST", body: { name: f.company_name, kvk: f.kvk, postal_code: f.postal_code, city: f.city, website: f.frontend_url } });
+      const g = r?.fields || {}; const v = (x) => String(x || "").trim();
+      const tel = v(g.phone); const mob = /^(\+31\s*\(?0?\)?\s*6|0031\s*6|06)/.test(tel.replace(/[\s-]/g, ""));
+      const add = {};
+      if (v(g.email) && !v(f.contact_email)) add.contact_email = v(g.email);
+      if (tel && mob && !v(f.mobile)) add.mobile = tel;
+      if (tel && !mob && !v(f.phone)) add.phone = tel;
+      if (v(g.vat_no) && !v(f.vat_id)) add.vat_id = v(g.vat_no);
+      if (v(r?.website) && !v(f.frontend_url)) add.frontend_url = v(r.website).replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+      if (!r?.found) setWeb({ busy: false, msg: { ok: false, text: tx("Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.") } });
+      else if (!Object.keys(add).length) setWeb({ busy: false, msg: { ok: false, text: tx("Op {0} zijn geen nieuwe gegevens gevonden.", r.website) } });
+      else { setF((o) => ({ ...o, ...add })); setErrs((x) => ({ ...x, ...Object.fromEntries(Object.keys(add).map((k) => [k, ""])) })); setWeb({ busy: false, msg: { ok: true, text: tx("Gegevens gevonden op {0} en ingevuld.", r.website) } }); }
+    } catch (x) { setWeb({ busy: false, msg: { ok: false, text: errorText(x) } }); }
+  }
   const missing = (i) => STEPS[i][2].filter((k) => !String(f[k] || "").trim());
   const next = () => { const m = missing(step); if (m.length) { setErrs(Object.fromEntries(m.map((k) => [k, "Dit veld is verplicht."]))); return; } setStep((s) => Math.min(s + 1, STEPS.length - 1)); };
   const make = async () => {
@@ -120,13 +140,18 @@ export default function Creator() {
             </div>
           </>}
           {STEPS[step][0] === "address" && <div className="form-grid">{field("street", "Straat")}{field("house_number", "Huisnummer")}{field("postal_code", "Postcode")}{field("city", "Plaats")}{field("country", "Land")}</div>}
-          {STEPS[step][0] === "contact" && (
+          {STEPS[step][0] === "contact" && <>
+            <div style={{ display: "flex", alignItems: "center", gap: ".7rem", flexWrap: "wrap", marginBottom: ".8rem" }}>
+              <button type="button" className="btn primary" disabled={web.busy} onClick={searchWeb} style={{ display: "inline-flex", alignItems: "center", gap: ".4rem" }}><IconSearch width={14} height={14} /> {web.busy ? tx("Zoeken…") : tx("Zoek gegevens op internet")}</button>
+              <small className="muted">{tx("Zoekt de website van het bedrijf en vult het e-mailadres en de telefoonnummers in als die gevonden worden.")}</small>
+            </div>
+            {web.msg && <div className={`alert${web.msg.ok ? " ok" : ""}`} style={{ marginBottom: ".8rem" }}>{web.msg.text}</div>}
             <div className="form-grid">
               {field("contact_first_name", "Voornaam")}{field("contact_last_name", "Achternaam")}{field("contact_email", "E-mailadres", { type: "email" })}
               <label className={errs.mobile ? "invalid" : ""}>{tx("Mobiel nummer")}<PhoneInput value={f.mobile || ""} onChange={set("mobile")} />{errs.mobile && <small className="err">{tx(errs.mobile)}</small>}</label>
               <label>{tx("Telefoonnummer")}<PhoneInput value={f.phone || ""} onChange={set("phone")} /></label>
             </div>
-          )}
+          </>}
           {STEPS[step][0] === "preset" && (
             <div className="preset-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))" }}>
               {conf.presets.map((p) => (

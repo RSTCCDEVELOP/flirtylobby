@@ -10243,5 +10243,11 @@
   "Vul de licentiesleutel (XXXX-XXXX-XXXX-XXXX) en de installatiecode (000-000) in.": "Lisans anahtarını (XXXX-XXXX-XXXX-XXXX) ve kurulum kodunu (000-000) girin.",
   "Zoek het bedrijf in het Handelsregister (KVK): de naam, het KVK-nummer en het adres worden ingevuld.": "Şirketi Ticaret Sicili'nde (KVK) arayın: ad, KVK numarası ve adres doldurulur.",
   "easy2edit creator": "easy2edit creator",
-  "per maand, ex btw": "aylık, KDV hariç"
+  "per maand, ex btw": "aylık, KDV hariç",
+  "Zoek gegevens op internet": "İnternette bilgi ara",
+  "Zoekt de website van het bedrijf en vult het e-mailadres en de telefoonnummers in als die gevonden worden.": "Şirketin web sitesini arar ve bulunursa e-posta adresini ve telefon numaralarını doldurur.",
+  "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "Önce şirket adını veya web sitesi adresini girin (Web sitesi adımı).",
+  "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "İnternette bu şirkete ait bir web sitesi bulunamadı. Bilgileri kendiniz girin.",
+  "Op {0} zijn geen nieuwe gegevens gevonden.": "{0} üzerinde yeni bilgi bulunamadı.",
+  "Gegevens gevonden op {0} en ingevuld.": "Bilgiler {0} üzerinde bulundu ve dolduruldu."
 }

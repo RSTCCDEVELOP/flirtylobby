@@ -10243,5 +10243,11 @@
   "Vul de licentiesleutel (XXXX-XXXX-XXXX-XXXX) en de installatiecode (000-000) in.": "أدخل مفتاح الترخيص (XXXX-XXXX-XXXX-XXXX) ورمز التثبيت (000-000).",
   "Zoek het bedrijf in het Handelsregister (KVK): de naam, het KVK-nummer en het adres worden ingevuld.": "ابحث عن الشركة في السجل التجاري (KVK): يتم ملء الاسم ورقم KVK والعنوان.",
   "easy2edit creator": "easy2edit creator",
-  "per maand, ex btw": "شهريًا، دون ضريبة القيمة المضافة"
+  "per maand, ex btw": "شهريًا، دون ضريبة القيمة المضافة",
+  "Zoek gegevens op internet": "ابحث عن البيانات على الإنترنت",
+  "Zoekt de website van het bedrijf en vult het e-mailadres en de telefoonnummers in als die gevonden worden.": "يبحث عن موقع الشركة ويملأ البريد الإلكتروني وأرقام الهاتف إذا وُجدت.",
+  "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "أدخل أولاً اسم الشركة أو عنوان الموقع (خطوة الموقع).",
+  "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "لم يُعثر على موقع لهذه الشركة على الإنترنت. أدخل البيانات بنفسك.",
+  "Op {0} zijn geen nieuwe gegevens gevonden.": "لم يُعثر على بيانات جديدة في {0}.",
+  "Gegevens gevonden op {0} en ingevuld.": "تم العثور على البيانات في {0} وتعبئتها."
 }

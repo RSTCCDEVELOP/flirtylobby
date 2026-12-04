@@ -10243,5 +10243,11 @@
   "Vul de licentiesleutel (XXXX-XXXX-XXXX-XXXX) en de installatiecode (000-000) in.": "Введите ключ лицензии (XXXX-XXXX-XXXX-XXXX) и код установки (000-000).",
   "Zoek het bedrijf in het Handelsregister (KVK): de naam, het KVK-nummer en het adres worden ingevuld.": "Найдите компанию в Торговом реестре (KVK): название, номер KVK и адрес будут заполнены.",
   "easy2edit creator": "easy2edit creator",
-  "per maand, ex btw": "в месяц, без НДС"
+  "per maand, ex btw": "в месяц, без НДС",
+  "Zoek gegevens op internet": "Искать данные в интернете",
+  "Zoekt de website van het bedrijf en vult het e-mailadres en de telefoonnummers in als die gevonden worden.": "Ищет сайт компании и заполняет адрес эл. почты и номера телефонов, если они найдены.",
+  "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "Сначала введите название компании или адрес сайта (шаг «Сайт»).",
+  "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "Сайт этой компании в интернете не найден. Введите данные сами.",
+  "Op {0} zijn geen nieuwe gegevens gevonden.": "На {0} новых данных не найдено.",
+  "Gegevens gevonden op {0} en ingevuld.": "Данные найдены на {0} и заполнены."
 }

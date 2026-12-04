@@ -10243,5 +10243,11 @@
   "Vul de licentiesleutel (XXXX-XXXX-XXXX-XXXX) en de installatiecode (000-000) in.": "请填写许可证密钥（XXXX-XXXX-XXXX-XXXX）和安装代码（000-000）。",
   "Zoek het bedrijf in het Handelsregister (KVK): de naam, het KVK-nummer en het adres worden ingevuld.": "在商业登记处（KVK）查找公司：名称、KVK 编号和地址将自动填写。",
   "easy2edit creator": "easy2edit creator",
-  "per maand, ex btw": "每月，不含增值税"
+  "per maand, ex btw": "每月，不含增值税",
+  "Zoek gegevens op internet": "在互联网上搜索资料",
+  "Zoekt de website van het bedrijf en vult het e-mailadres en de telefoonnummers in als die gevonden worden.": "查找公司网站，找到后填写电子邮件地址和电话号码。",
+  "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "请先填写公司名称或网站地址（步骤：网站）。",
+  "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "在互联网上未找到该公司的网站。请自行填写资料。",
+  "Op {0} zijn geen nieuwe gegevens gevonden.": "在 {0} 上未找到新的资料。",
+  "Gegevens gevonden op {0} en ingevuld.": "已在 {0} 上找到资料并填写。"
 }

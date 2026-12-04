@@ -10243,5 +10243,11 @@
   "Vul de licentiesleutel (XXXX-XXXX-XXXX-XXXX) en de installatiecode (000-000) in.": "ライセンスキー（XXXX-XXXX-XXXX-XXXX）とインストールコード（000-000）を入力してください。",
   "Zoek het bedrijf in het Handelsregister (KVK): de naam, het KVK-nummer en het adres worden ingevuld.": "商業登記簿（KVK）で会社を検索します。名前、KVK 番号、住所が入力されます。",
   "easy2edit creator": "easy2edit creator",
-  "per maand, ex btw": "月額、税抜"
+  "per maand, ex btw": "月額、税抜",
+  "Zoek gegevens op internet": "インターネットで情報を検索",
+  "Zoekt de website van het bedrijf en vult het e-mailadres en de telefoonnummers in als die gevonden worden.": "会社のウェブサイトを探し、見つかればメールアドレスと電話番号を入力します。",
+  "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "まず会社名またはウェブサイトのアドレスを入力してください（ステップ：ウェブサイト）。",
+  "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "この会社のウェブサイトはインターネット上で見つかりませんでした。情報を手動で入力してください。",
+  "Op {0} zijn geen nieuwe gegevens gevonden.": "{0} に新しい情報は見つかりませんでした。",
+  "Gegevens gevonden op {0} en ingevuld.": "{0} で情報が見つかり、入力されました。"
 }

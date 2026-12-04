@@ -10243,5 +10243,11 @@
   "Vul de licentiesleutel (XXXX-XXXX-XXXX-XXXX) en de installatiecode (000-000) in.": "लाइसेंस कुंजी (XXXX-XXXX-XXXX-XXXX) और इंस्टॉलेशन कोड (000-000) भरें।",
   "Zoek het bedrijf in het Handelsregister (KVK): de naam, het KVK-nummer en het adres worden ingevuld.": "व्यापार रजिस्टर (KVK) में कंपनी खोजें: नाम, KVK नंबर और पता भर दिए जाते हैं।",
   "easy2edit creator": "easy2edit creator",
-  "per maand, ex btw": "प्रति माह, वैट को छोड़कर"
+  "per maand, ex btw": "प्रति माह, वैट को छोड़कर",
+  "Zoek gegevens op internet": "इंटरनेट पर जानकारी खोजें",
+  "Zoekt de website van het bedrijf en vult het e-mailadres en de telefoonnummers in als die gevonden worden.": "कंपनी की वेबसाइट खोजता है और मिलने पर ई-मेल पता और फ़ोन नंबर भरता है।",
+  "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "पहले कंपनी का नाम या वेबसाइट का पता भरें (चरण वेबसाइट)।",
+  "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "इंटरनेट पर इस कंपनी की कोई वेबसाइट नहीं मिली। जानकारी स्वयं भरें।",
+  "Op {0} zijn geen nieuwe gegevens gevonden.": "{0} पर कोई नई जानकारी नहीं मिली।",
+  "Gegevens gevonden op {0} en ingevuld.": "{0} पर जानकारी मिली और भर दी गई।"
 }

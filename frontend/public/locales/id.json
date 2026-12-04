@@ -10243,5 +10243,11 @@
   "Vul de licentiesleutel (XXXX-XXXX-XXXX-XXXX) en de installatiecode (000-000) in.": "Isi kunci lisensi (XXXX-XXXX-XXXX-XXXX) dan kode instalasi (000-000).",
   "Zoek het bedrijf in het Handelsregister (KVK): de naam, het KVK-nummer en het adres worden ingevuld.": "Cari perusahaan di Daftar Perdagangan (KVK): nama, nomor KVK, dan alamat akan diisi.",
   "easy2edit creator": "easy2edit creator",
-  "per maand, ex btw": "per bulan, belum termasuk PPN"
+  "per maand, ex btw": "per bulan, belum termasuk PPN",
+  "Zoek gegevens op internet": "Cari data di internet",
+  "Zoekt de website van het bedrijf en vult het e-mailadres en de telefoonnummers in als die gevonden worden.": "Mencari situs web perusahaan dan mengisi alamat e-mail serta nomor telepon jika ditemukan.",
+  "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "Isi dulu nama perusahaan atau alamat situs web (langkah Situs web).",
+  "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "Tidak ada situs web perusahaan ini yang ditemukan di internet. Isi data sendiri.",
+  "Op {0} zijn geen nieuwe gegevens gevonden.": "Tidak ada data baru yang ditemukan di {0}.",
+  "Gegevens gevonden op {0} en ingevuld.": "Data ditemukan di {0} dan diisi."
 }

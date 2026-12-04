@@ -10243,5 +10243,11 @@
   "Vul de licentiesleutel (XXXX-XXXX-XXXX-XXXX) en de installatiecode (000-000) in.": "Inserisci la chiave di licenza (XXXX-XXXX-XXXX-XXXX) e il codice di installazione (000-000).",
   "Zoek het bedrijf in het Handelsregister (KVK): de naam, het KVK-nummer en het adres worden ingevuld.": "Cerca l'azienda nel Registro delle imprese (KVK): nome, numero KVK e indirizzo vengono compilati.",
   "easy2edit creator": "easy2edit creator",
-  "per maand, ex btw": "al mese, IVA esclusa"
+  "per maand, ex btw": "al mese, IVA esclusa",
+  "Zoek gegevens op internet": "Cerca dati su internet",
+  "Zoekt de website van het bedrijf en vult het e-mailadres en de telefoonnummers in als die gevonden worden.": "Cerca il sito web dell'azienda e compila l'indirizzo e-mail e i numeri di telefono se vengono trovati.",
+  "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "Inserisci prima il nome dell'azienda o l'indirizzo del sito web (passo Sito web).",
+  "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "Su internet non è stato trovato alcun sito web di questa azienda. Inserisci tu i dati.",
+  "Op {0} zijn geen nieuwe gegevens gevonden.": "Nessun nuovo dato trovato su {0}.",
+  "Gegevens gevonden op {0} en ingevuld.": "Dati trovati su {0} e compilati."
 }
