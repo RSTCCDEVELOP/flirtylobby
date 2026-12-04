@@ -51,6 +51,33 @@ function CopyValue({ label, value, size, spacing }) {
   );
 }
 
+// The data of the order in a table of two columns: what was ordered, for whom, and when.
+function OrderFacts({ o }) {
+  const url = String(o.frontend_url || "");
+  const rows = [
+    ["Website", o.site_name],
+    ["Adres", url && <a href={url} target="_blank" rel="noopener noreferrer">{url}</a>],
+    ["Bedrijf", o.company_name],
+    ["Contactpersoon", [o.contact, o.contact_email].filter(Boolean).join(" · ")],
+    ["Reseller", o.reseller],
+    ["Standaard installatie", o.preset_label || o.preset],
+    ["Hosting", o.hosting_label || o.hosting],
+    ["Periode", o.renew_months ? tx("{0} maanden", o.renew_months) : ""],
+    ["Licentie tot", nlDate(o.license_until)],
+    ["Besteld op", nlDate(o.created_at)],
+    ["Geïnstalleerd op", nlDate(o.used_at)],
+  ].filter(([, v]) => v);
+  if (!rows.length) return null;
+  return (
+    <div className="pgs-card" style={{ display: "grid", gap: ".5rem" }}>
+      <strong>{tx("Ordergegevens")}</strong>
+      <dl style={{ display: "grid", gridTemplateColumns: "minmax(120px, max-content) 1fr", gap: ".35rem 1.2rem", margin: 0 }}>
+        {rows.map(([k, v]) => <div key={k} style={{ display: "contents" }}><dt className="muted" style={{ fontSize: ".9rem" }}>{tx(k)}</dt><dd style={{ margin: 0, overflowWrap: "anywhere" }}>{v}</dd></div>)}
+      </dl>
+    </div>
+  );
+}
+
 export default function OrderView({ o, staff = false, busy = false, onUpdate, onMessage, onMailUpdate, actions = null }) {
   const st = o.stages || [];
   const [tab, setTab] = useState("info");
@@ -68,13 +95,14 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
       {tab === "info" && <>
         <ol className="wz-steps">{st.map((x, i) => <li key={x.key} className={i === at ? "on" : i < at ? "done" : ""}><button type="button" disabled><span className="wz-n">{i < at ? "✓" : i + 1}</span><span>{tx(x.label)}</span></button></li>)}</ol>
         <WithDesign o={o}>
-          {o.status !== "used" && o.code && (
+          {!!(o.code || o.licence) && (
             <div className="pgs-card" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".8rem 2rem", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
               <CopyValue label="Licentiesleutel" value={o.licence} size="1.2rem" />
               <CopyValue label="Installatiecode" value={o.code} size="1.5rem" spacing=".1em" />
-              <small className="muted" style={{ flex: "1 1 200px" }}>{tx("Vul deze bij de eerste stap van de installatie in. Geldig tot {0}.", nlDate(o.expires_at))}</small>
+              <small className="muted" style={{ flex: "1 1 200px" }}>{o.status === "used" ? tx("De website is geïnstalleerd op {0}.", nlDate(o.used_at)) : tx("Vul deze bij de eerste stap van de installatie in. Geldig tot {0}.", nlDate(o.expires_at))}</small>
             </div>
           )}
+          <OrderFacts o={o} />
           {!!(o.how || []).length && o.status !== "used" && (
             <div className="pgs-card" style={{ display: "grid", gap: ".4rem" }}>
               <strong>{tx("Hoe werkt het")}</strong>

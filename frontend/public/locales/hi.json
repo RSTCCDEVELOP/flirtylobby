@@ -10496,5 +10496,11 @@
   "Naar fase {0} en versturen": "चरण {0} पर जाएँ और भेजें",
   "Nog geen berichten in de fase {0}.": "चरण {0} में अभी कोई संदेश नहीं है।",
   "fase": "चरण",
-  "Kopiëren is niet gelukt": "कॉपी नहीं हो सका"
+  "Kopiëren is niet gelukt": "कॉपी नहीं हो सका",
+  "De website is geïnstalleerd op {0}.": "वेबसाइट {0} को इंस्टॉल की गई।",
+  "{0} maanden": "{0} महीने",
+  "Licentie tot": "लाइसेंस तक",
+  "Besteld op": "ऑर्डर की तिथि",
+  "Geïnstalleerd op": "इंस्टॉल की तिथि",
+  "Ordergegevens": "ऑर्डर विवरण"
 }

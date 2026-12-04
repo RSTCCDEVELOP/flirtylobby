@@ -10496,5 +10496,11 @@
   "Naar fase {0} en versturen": "الانتقال إلى المرحلة {0} والإرسال",
   "Nog geen berichten in de fase {0}.": "لا توجد رسائل في المرحلة {0} بعد.",
   "fase": "مرحلة",
-  "Kopiëren is niet gelukt": "تعذر النسخ"
+  "Kopiëren is niet gelukt": "تعذر النسخ",
+  "De website is geïnstalleerd op {0}.": "تم تثبيت الموقع في {0}.",
+  "{0} maanden": "{0} أشهر",
+  "Licentie tot": "الترخيص حتى",
+  "Besteld op": "تاريخ الطلب",
+  "Geïnstalleerd op": "تاريخ التثبيت",
+  "Ordergegevens": "بيانات الطلب"
 }

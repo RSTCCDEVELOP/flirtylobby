@@ -10496,5 +10496,11 @@
   "Naar fase {0} en versturen": "进入阶段 {0} 并发送",
   "Nog geen berichten in de fase {0}.": "阶段 {0} 中还没有消息。",
   "fase": "阶段",
-  "Kopiëren is niet gelukt": "复制失败"
+  "Kopiëren is niet gelukt": "复制失败",
+  "De website is geïnstalleerd op {0}.": "网站已于 {0} 安装。",
+  "{0} maanden": "{0} 个月",
+  "Licentie tot": "许可证有效期至",
+  "Besteld op": "下单日期",
+  "Geïnstalleerd op": "安装日期",
+  "Ordergegevens": "订单信息"
 }

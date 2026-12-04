@@ -896,9 +896,18 @@ def customer_message(order, user, text, files=None, topic=""):
     return order
 
 
+def labels_for(order):
+    """The names of the standard installation and of the hosting of the order, to show them (the keys are for the program)."""
+    from . import license_price, presets
+
+    d = order.data or {}
+    host = next((o["label"] for o in license_price.hosting_options() if o["key"] == d.get("hosting")), d.get("hosting") or "")
+    return {"preset_label": (presets.BY_KEY.get(d.get("preset")) or {}).get("name") or d.get("preset") or "", "hosting_label": host}
+
+
 def detail(order, lang="nl"):
     """One order as its customer sees it (the same view), for the reseller or the superadmin who opens it."""
-    return {**brief(order), "how": how_lines(order.data or {}, names_for(order.data or {}, order.reseller), lang if lang in HOW else "en")}
+    return {**brief(order), **labels_for(order), "how": how_lines(order.data or {}, names_for(order.data or {}, order.reseller), lang if lang in HOW else "en")}
 
 
 # ── open orders: new code and key, remove ───────────────────────────────────
@@ -1006,8 +1015,8 @@ def mine(user, lang="nl"):
     qs = InstallOrder.objects.select_related("site", "reseller").filter(Q(person=user) | Q(entity__users=user)).exclude(status="cancelled").distinct().order_by("-created_at")[:20]
     out = []
     for o in qs:
-        b = brief(o)
-        out.append({"how": how_lines(o.data or {}, names_for(o.data or {}, o.reseller), lang if lang in HOW else "en"), **{k: b[k] for k in ("id", "kind", "design", "code", "licence", "status", "site_name", "company_name", "frontend_url", "preset", "hosting", "renew_months", "license_until", "site", "created_at", "expires_at", "used_at", "stage", "updates", "stages", "reseller")}})
+        b = {**brief(o), **labels_for(o)}
+        out.append({"how": how_lines(o.data or {}, names_for(o.data or {}, o.reseller), lang if lang in HOW else "en"), **{k: b[k] for k in ("id", "kind", "design", "code", "licence", "status", "site_name", "company_name", "frontend_url", "preset", "hosting", "preset_label", "hosting_label", "contact", "contact_email", "renew_months", "license_until", "site", "created_at", "expires_at", "used_at", "stage", "updates", "stages", "reseller")}})
     return out
 
 

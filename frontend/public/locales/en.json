@@ -10530,5 +10530,11 @@
   "Naar fase {0} en versturen": "To stage {0} and send",
   "Nog geen berichten in de fase {0}.": "No messages in the stage {0} yet.",
   "fase": "stage",
-  "Kopiëren is niet gelukt": "Copying did not work"
+  "Kopiëren is niet gelukt": "Copying did not work",
+  "De website is geïnstalleerd op {0}.": "The website was installed on {0}.",
+  "{0} maanden": "{0} months",
+  "Licentie tot": "Licence until",
+  "Besteld op": "Ordered on",
+  "Geïnstalleerd op": "Installed on",
+  "Ordergegevens": "Order details"
 }

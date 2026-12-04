@@ -10496,5 +10496,11 @@
   "Naar fase {0} en versturen": "{0} aşamasına geç ve gönder",
   "Nog geen berichten in de fase {0}.": "{0} aşamasında henüz mesaj yok.",
   "fase": "aşama",
-  "Kopiëren is niet gelukt": "Kopyalama başarısız oldu"
+  "Kopiëren is niet gelukt": "Kopyalama başarısız oldu",
+  "De website is geïnstalleerd op {0}.": "Web sitesi {0} tarihinde kuruldu.",
+  "{0} maanden": "{0} ay",
+  "Licentie tot": "Lisans bitişi",
+  "Besteld op": "Sipariş tarihi",
+  "Geïnstalleerd op": "Kurulum tarihi",
+  "Ordergegevens": "Sipariş bilgileri"
 }

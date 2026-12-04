@@ -10496,5 +10496,11 @@
   "Naar fase {0} en versturen": "Перейти к этапу {0} и отправить",
   "Nog geen berichten in de fase {0}.": "Пока нет сообщений на этапе {0}.",
   "fase": "этап",
-  "Kopiëren is niet gelukt": "Не удалось скопировать"
+  "Kopiëren is niet gelukt": "Не удалось скопировать",
+  "De website is geïnstalleerd op {0}.": "Сайт установлен {0}.",
+  "{0} maanden": "{0} мес.",
+  "Licentie tot": "Лицензия до",
+  "Besteld op": "Заказано",
+  "Geïnstalleerd op": "Установлено",
+  "Ordergegevens": "Данные заказа"
 }

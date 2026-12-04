@@ -10496,5 +10496,11 @@
   "Naar fase {0} en versturen": "フェーズ{0}に進めて送信",
   "Nog geen berichten in de fase {0}.": "フェーズ{0}にはまだメッセージがありません。",
   "fase": "フェーズ",
-  "Kopiëren is niet gelukt": "コピーできませんでした"
+  "Kopiëren is niet gelukt": "コピーできませんでした",
+  "De website is geïnstalleerd op {0}.": "ウェブサイトは{0}にインストールされました。",
+  "{0} maanden": "{0}か月",
+  "Licentie tot": "ライセンス期限",
+  "Besteld op": "注文日",
+  "Geïnstalleerd op": "インストール日",
+  "Ordergegevens": "注文情報"
 }
