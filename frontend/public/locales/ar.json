@@ -10593,5 +10593,9 @@
   "Bekijk de website en werk er verder aan. Opmerkingen? Schrijf ze in de chat hieronder.": "اطّلع على الموقع وتابع العمل عليه. ملاحظات؟ اكتبها في الدردشة أدناه.",
   "Inloggen om te bewerken": "تسجيل الدخول للتعديل",
   "Afgeronde projecten": "المشاريع المكتملة",
-  "Het project afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "هل تريد إنهاء المشروع؟ سينتقل إلى قائمة المكتملة وسيتلقى العميل رسالة وبريدًا إلكترونيًا بذلك."
+  "Het project afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "هل تريد إنهاء المشروع؟ سينتقل إلى قائمة المكتملة وسيتلقى العميل رسالة وبريدًا إلكترونيًا بذلك.",
+  "Vrijgeven aan de klant": "إتاحة للعميل",
+  "Deze fase is nog niet vrijgegeven": "لم تُتح هذه المرحلة بعد",
+  "Deze fase is nog niet vrijgegeven.": "لم تُتح هذه المرحلة بعد.",
+  "Deze taak is nog niet vrijgegeven.": "لم تُتح هذه المهمة بعد."
 }

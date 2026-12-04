@@ -98,7 +98,7 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
   const keep = `order-view-${o.id}`;
   const kept = () => { try { return JSON.parse(sessionStorage.getItem(keep) || "{}"); } catch { return {}; } };
   const [tab, setTab] = useState("info");
-  useEffect(() => { const k = kept(); if (k.tab) setTab(k.tab); if (k.topic && (o.stages || []).some((x) => x.key === k.topic)) setTopic(k.topic); }, [o.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const k = kept(); if (k.tab) setTab(k.tab); const i = (o.stages || []).findIndex((x) => x.key === k.topic); const now = (o.stages || []).findIndex((x) => x.key === o.stage); if (k.topic && i >= 0 && (staff || i <= now)) setTopic(k.topic); }, [o.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const [topic, setTopic] = useState(o.stage);  // the stage whose conversation is shown (and that a new message is about)
   useEffect(() => { try { sessionStorage.setItem(keep, JSON.stringify({ tab, topic })); } catch { /* private mode */ } }, [tab, topic]); // eslint-disable-line react-hooks/exhaustive-deps
   const was = useRef(o.stage);
@@ -142,11 +142,11 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
       {tab === "updates" && <>
         <ol className="wz-steps">{st.map((x, i) => {
           const n = count(x.key);
-          return <li key={x.key} className={x.key === topic ? "on" : i < at ? "done" : ""}><button type="button" title={tx("De berichten van deze fase")} onClick={() => setTopic(x.key)}>
+          return <li key={x.key} className={x.key === topic ? "on" : i < at ? "done" : ""}><button type="button" disabled={!staff && i > at} title={!staff && i > at ? tx("Deze fase is nog niet vrijgegeven") : tx("De berichten van deze fase")} onClick={() => setTopic(x.key)}>
             <span className="wz-n">{i < at && x.key !== topic ? "✓" : i + 1}</span><span>{tx(x.label)}{n ? ` (${n})` : ""}</span></button></li>;
         })}</ol>
         <LiveSite o={o} topic={topic} />
-        <StageTasks o={o} staff={staff} topic={topic} busy={busy} onTask={onTask} onAnswer={onAnswer} onInvoice={onInvoice ? () => setInvoicing(true) : null} />
+        <StageTasks o={o} staff={staff} topic={topic} busy={busy} onTask={onTask} onAnswer={staff || (o.stages || []).findIndex((x) => x.key === topic) <= at ? onAnswer : null} onInvoice={onInvoice ? () => setInvoicing(true) : null} />
         <Chat o={o} staff={staff} topic={topic} busy={busy} onMailUpdate={onMailUpdate} />
         {(staff ? onUpdate : onMessage) && <Composer o={o} staff={staff} busy={busy} topic={topic} onUpdate={onUpdate} onMessage={onMessage} onMoved={setTopic} />}
         {staff && onUpdate && <FinishStage o={o} topic={topic} busy={busy} onUpdate={onUpdate} onMoved={setTopic} onComplete={onComplete} onInvoice={onInvoice ? () => setInvoicing(true) : null} />}
@@ -156,7 +156,7 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
   );
 }
 
-// The standard tasks of a stage as blocks. The team ticks them off with a click, and switches "Klant vult in" on for a task the customer must fill in:
+// The standard tasks of a stage as blocks. The team ticks them off with a click, and switches "Vrijgeven aan de klant" on for a task the customer must fill in:
 // the customer then sees its question and answers it in the block (it is ticked off and sent to the reseller as a message). Otherwise the customer only looks.
 function StageTasks({ o, staff, topic, busy, onTask, onAnswer, onInvoice }) {
   const list = (o.stage_tasks || {})[topic] || [];
@@ -193,7 +193,7 @@ function TaskTile({ t, topic, staff, busy, on, asked, answer, onTask, onAnswer, 
       {staff && t.question && (
         <label className="check" onClick={(e) => e.stopPropagation()} style={{ display: "inline-flex", alignItems: "center", gap: ".45rem", margin: 0, fontWeight: 500, fontSize: ".85rem", justifySelf: "start" }}>
           <span className="switch"><input type="checkbox" checked={asked} disabled={busy} onChange={(e) => onTask?.(topic, t.key, { ask: e.target.checked })} /><span /></span>
-          <span>{tx("Klant vult in")}</span>
+          <span>{tx("Vrijgeven aan de klant")}</span>
         </label>
       )}
       {staff && asked && !on && <small className="muted">{tx("Wacht op het akkoord van de klant")}</small>}

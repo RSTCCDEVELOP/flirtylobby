@@ -878,8 +878,10 @@ def answer_task(order, user, stage, key, text=""):
     """The customer approves a task that the team asked him to (remarks go in the chat): the task is done, the approval is kept with it
     and it is a message to the reseller (mailed)."""
     t = _task(stage, key)
+    if not released(order, stage):
+        raise CreatorError("Deze fase is nog niet vrijgegeven.")
     if key not in ((order.data or {}).get("task_ask") or {}).get(stage, []):
-        raise CreatorError("Deze taak hoef je niet in te vullen.")
+        raise CreatorError("Deze taak is nog niet vrijgegeven.")
     customer_message(order, user, f"{t['label']}: akkoord", topic=stage)
     order.refresh_from_db()
     d = dict(order.data or {})
@@ -890,6 +892,11 @@ def answer_task(order, user, stage, key, text=""):
     order.data = d
     order.save(update_fields=["data"])
     return order
+
+
+def released(order, stage):
+    """The customer can only work in a stage that the team has reached (released): the current one and the ones before it."""
+    return stage in STAGE_KEYS and STAGE_KEYS.index(stage) <= STAGE_KEYS.index(stage_of(order))
 
 
 def invoice_sent(order):
@@ -989,7 +996,7 @@ def customer_message(order, user, text, files=None, topic=""):
         raise CreatorError("Schrijf een bericht.")
     d = dict(order.data or {})
     by = (f"{getattr(user, 'first_name', '')} {getattr(user, 'last_name', '')}".strip() or getattr(user, "email", "")) if user else ""
-    about = topic if topic in STAGE_KEYS else stage_of(order)
+    about = topic if topic in STAGE_KEYS and released(order, topic) else stage_of(order)  # never in a stage that is not released yet
     d["updates"] = [*(d.get("updates") or []), {"id": secrets.token_hex(6), "at": timezone.now().isoformat(timespec="minutes"), "by": by[:80], "stage": about, "text": text, "from": "customer", "files": files}][-200:]
     order.data = d
     order.save(update_fields=["data"])

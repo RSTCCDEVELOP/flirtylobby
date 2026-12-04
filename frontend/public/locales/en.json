@@ -10627,5 +10627,9 @@
   "Bekijk de website en werk er verder aan. Opmerkingen? Schrijf ze in de chat hieronder.": "Look at the website and keep working on it. Remarks? Write them in the chat below.",
   "Inloggen om te bewerken": "Log in to edit",
   "Afgeronde projecten": "Completed projects",
-  "Het project afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "Complete the project? It moves to the Completed list and the customer gets a message and an email about it."
+  "Het project afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "Complete the project? It moves to the Completed list and the customer gets a message and an email about it.",
+  "Vrijgeven aan de klant": "Release to the customer",
+  "Deze fase is nog niet vrijgegeven": "This stage has not been released yet",
+  "Deze fase is nog niet vrijgegeven.": "This stage has not been released yet.",
+  "Deze taak is nog niet vrijgegeven.": "This task has not been released yet."
 }

@@ -10593,5 +10593,9 @@
   "Bekijk de website en werk er verder aan. Opmerkingen? Schrijf ze in de chat hieronder.": "Regarde le site et continue à y travailler. Des remarques ? Écris-les dans le chat ci-dessous.",
   "Inloggen om te bewerken": "Se connecter pour modifier",
   "Afgeronde projecten": "Projets terminés",
-  "Het project afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "Terminer le projet ? Il passe dans la liste Terminé et le client reçoit un message et un e-mail à ce sujet."
+  "Het project afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "Terminer le projet ? Il passe dans la liste Terminé et le client reçoit un message et un e-mail à ce sujet.",
+  "Vrijgeven aan de klant": "Ouvrir au client",
+  "Deze fase is nog niet vrijgegeven": "Cette étape n'est pas encore ouverte",
+  "Deze fase is nog niet vrijgegeven.": "Cette étape n'est pas encore ouverte.",
+  "Deze taak is nog niet vrijgegeven.": "Cette tâche n'est pas encore ouverte."
 }

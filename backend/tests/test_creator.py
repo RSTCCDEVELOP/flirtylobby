@@ -508,7 +508,7 @@ def test_messages_per_stage_with_files_and_mailing_one_update(server, monkeypatc
     g = c.post(f"/api/easy2edit/creator/{o.pk}/talk/files/", {"file": SimpleUploadedFile("foto.png", b"\\x89PNG", content_type="image/png")}, format="multipart").json()
     assert c.post(f"/api/easy2edit/creator/mine/{o.pk}/message/", {"text": "", "files": [g], "topic": "installatie"}, format="json").status_code == 200
     o.refresh_from_db()
-    assert o.data["updates"][-1]["from"] == "customer" and o.data["updates"][-1]["stage"] == "installatie" and "foto.png" in mails[-1][2]
+    assert o.data["updates"][-1]["from"] == "customer" and o.data["updates"][-1]["stage"] == "besteld" and "foto.png" in mails[-1][2]  # installatie is not released yet: the current stage
     # moving the order to another stage puts the message in that stage
     assert client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "update", "stage": "inrichting", "text": "Door naar inrichting.", "topic": "installatie"}, format="json").status_code == 200
     o.refresh_from_db()
@@ -530,10 +530,15 @@ def test_standard_tasks_per_stage(server):
     mine = client(o.person).get("/api/easy2edit/creator/mine/").json()["orders"][0]
     assert "stage_tasks" in mine and "tasks" in mine
     assert client(o.person).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "task", "stage": "in_behandeling", "key": "design", "done": True}, format="json").status_code in (403, 404)
-    # the customer approves only a task the team asked him to (remarks go in the chat)
+    # the customer approves only a task the team released, in a stage the order has reached (remarks go in the chat)
     c = client(o.person)
+    client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "task", "stage": "inrichting", "key": "controle", "ask": True}, format="json")
+    assert c.post(f"/api/easy2edit/creator/mine/{o.pk}/task/", {"stage": "inrichting", "key": "controle"}, format="json").status_code == 400  # a later stage: not yet
+    o.refresh_from_db()
+    o.data = {**o.data, "stage": "in_behandeling"}
+    o.save()
     assert c.post(f"/api/easy2edit/creator/mine/{o.pk}/task/", {"stage": "in_behandeling", "key": "huisstijl", "answer": "Blauw"}, format="json").status_code == 400
-    assert client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "task", "stage": "in_behandeling", "key": "huisstijl", "ask": True}, format="json").json()["task_ask"] == {"in_behandeling": ["huisstijl"]}
+    assert client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "task", "stage": "in_behandeling", "key": "huisstijl", "ask": True}, format="json").json()["task_ask"]["in_behandeling"] == ["huisstijl"]
     assert c.post(f"/api/easy2edit/creator/mine/{o.pk}/task/", {"stage": "in_behandeling", "key": "huisstijl", "answer": "Blauw en Arial"}, format="json").status_code == 200
     o.refresh_from_db()
     assert o.data["task_answers"]["in_behandeling"]["huisstijl"]["ok"] is True and "huisstijl" in o.data["tasks"]["in_behandeling"]

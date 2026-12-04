@@ -10593,5 +10593,9 @@
   "Bekijk de website en werk er verder aan. Opmerkingen? Schrijf ze in de chat hieronder.": "ウェブサイトを確認して作業を続けてください。ご意見は下のチャットへ。",
   "Inloggen om te bewerken": "ログインして編集",
   "Afgeronde projecten": "完了したプロジェクト",
-  "Het project afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "プロジェクトを完了しますか？完了リストに移動し、お客様にメッセージとメールで通知されます。"
+  "Het project afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "プロジェクトを完了しますか？完了リストに移動し、お客様にメッセージとメールで通知されます。",
+  "Vrijgeven aan de klant": "顧客に公開",
+  "Deze fase is nog niet vrijgegeven": "このフェーズはまだ公開されていません",
+  "Deze fase is nog niet vrijgegeven.": "このフェーズはまだ公開されていません。",
+  "Deze taak is nog niet vrijgegeven.": "このタスクはまだ公開されていません。"
 }
