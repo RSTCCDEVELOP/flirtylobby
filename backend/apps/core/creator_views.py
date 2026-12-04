@@ -184,7 +184,7 @@ def creator_mine(request):
     """The orders of the person who is logged in (the customer): stage, status updates, code and key. Empty when this is not the easy2edit server."""
     if not sitemanager.server_enabled():
         return Response({"orders": []})
-    return Response({"orders": creator.mine(request.user)})
+    return Response({"orders": creator.mine(request.user, str(request.query_params.get("lang") or "nl")[:2])})
 
 
 @api_view(["GET"])

@@ -26,7 +26,7 @@ export default function MyOrder() {
   const [ok, setOk] = useState("");
   const [edit, setEdit] = useState(null);  // the quote that is open in the wizard
   const [busy, setBusy] = useState(false);
-  const load = () => api("/easy2edit/creator/mine/").then((r) => setOrders(r?.orders || [])).catch((e) => { setOrders([]); setMsg(errorText(e)); });
+  const load = () => api(`/easy2edit/creator/mine/?lang=${getLanguage()}`).then((r) => setOrders(r?.orders || [])).catch((e) => { setOrders([]); setMsg(errorText(e)); });
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const accepted = (r) => { setEdit(null); setOk(r.mailed ? tx("Bedankt voor je akkoord. De installatiecode en de licentiesleutel zijn gemaild naar {0}.", r.mailed) : tx("Bedankt voor je akkoord. Je installatiecode is {0}.", r.order.code)); load(); };
   const accept = async (o) => {
@@ -66,6 +66,12 @@ export default function MyOrder() {
               <strong>{tx("Er staat een offerte voor je klaar")}</strong>
               <small className="muted">{tx("Bekijk de offerte en pas hem aan waar nodig: de gegevens, de installatie, het design en de hosting. Geef daarna akkoord; je krijgt dan de installatiecode en de licentiesleutel per e-mail.")}</small>
             </div>
+            {!!(o.how || []).length && o.status !== "used" && (
+              <div className="pgs-card" style={{ display: "grid", gap: ".4rem" }}>
+                <strong>{tx("Hoe werkt het")}</strong>
+                <ul style={{ margin: 0, paddingLeft: "1.1rem", display: "grid", gap: ".3rem" }}>{o.how.map((x, i) => <li key={i}>{x}</li>)}</ul>
+              </div>
+            )}
             <div className="row" style={{ justifyContent: "flex-start", gap: ".5rem" }}>
               <button type="button" className="btn" onClick={() => setEdit(o.id)}>{tx("Bekijken en aanpassen")}</button>
               <button type="button" className="btn" onClick={() => pdf(o)}>{tx("PDF om te printen")}</button>
@@ -85,6 +91,12 @@ export default function MyOrder() {
                 <div><small className="muted">{tx("Licentiesleutel")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.2rem", fontWeight: 700, whiteSpace: "nowrap" }}>{o.licence}</div></div>
                 <div><small className="muted">{tx("Installatiecode")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.5rem", fontWeight: 700, letterSpacing: ".1em", whiteSpace: "nowrap" }}>{o.code}</div></div>
                 <small className="muted" style={{ flex: "1 1 200px" }}>{tx("Vul deze bij de eerste stap van de installatie in. Geldig tot {0}.", nlDate(o.expires_at))}</small>
+              </div>
+            )}
+            {!!(o.how || []).length && o.status !== "used" && (
+              <div className="pgs-card" style={{ display: "grid", gap: ".4rem" }}>
+                <strong>{tx("Hoe werkt het")}</strong>
+                <ul style={{ margin: 0, paddingLeft: "1.1rem", display: "grid", gap: ".3rem" }}>{o.how.map((x, i) => <li key={i}>{x}</li>)}</ul>
               </div>
             )}
             <div className="row" style={{ justifyContent: "flex-start" }}><button type="button" className="btn" onClick={() => pdf(o)}>{tx("PDF om te printen")}</button></div>

@@ -10440,5 +10440,6 @@
   "Geef een geldig uurtarief (in euro, ex btw).": "有効な時間単価を入力してください（ユーロ、税抜）。",
   "Deze offerte is al akkoord gegeven.": "この見積もりはすでに承認されています。",
   "Deze offerte bestaat niet (meer).": "この見積もりは存在しません。",
-  "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "これは見積もりです：承認されるまでコードは発行されません。"
+  "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "これは見積もりです：承認されるまでコードは発行されません。",
+  "Hoe werkt het": "仕組み"
 }

@@ -301,6 +301,8 @@ def test_a_quote_has_no_code_and_its_customer_changes_and_approves_it(server, mo
     c = client(piet)
     mine = c.get("/api/easy2edit/creator/mine/").json()["orders"]
     assert mine[0]["kind"] == "quote" and mine[0]["code"] == ""
+    assert "live" in mine[0]["how"][0] and "bakkerijjansen.nl" in mine[0]["how"][0] and len(mine[0]["how"]) == 2  # no custom design: address live + where the status is
+    assert len(creator.how_lines({"frontend_url": "x.nl", "design": {"mode": "custom"}}, {"reseller": "Studio2"})) == 3
     q = c.get(f"/api/easy2edit/creator/quote/{o.pk}/").json()
     assert q["quote"]["data"]["site_name"] == "Bakkerij Jansen" and q["may_choose_reseller"] is False
     assert c.put(f"/api/easy2edit/creator/quote/{o.pk}/", {**q["quote"]["data"], "site_name": "Bakkerij Jansen & Zn"}, format="json").status_code == 200

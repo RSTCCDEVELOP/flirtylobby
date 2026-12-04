@@ -12,7 +12,7 @@ from datetime import date, datetime
 
 from . import system
 from .pricing_pdf import DARK, GREY, LIGHT, ORANGE
-from .creator import design_label
+from .creator import HOW, design_label, how_lines
 from .setup_pdf import _logo
 
 T = {
@@ -92,6 +92,12 @@ def build(data, code, licence, expires="", lang="nl", names=None):
     if str(data.get("country") or "").strip():
         addr = f"{addr}, {data.get('country')}" if addr else str(data.get("country"))
     months = int(data.get("renew_months") or 12) if str(data.get("renew_months") or "12").isdigit() else 12
+    # how it works: when the website can be installed, and where to follow the status
+    hl = how_lines(data, names, lang if lang in HOW else "en")
+    howbox = Table([[Paragraph(f"<font color='{ORANGE}'><b>•</b></font>", body), Paragraph(esc(x), body)] for x in hl], colWidths=[6 * mm, 164 * mm])
+    howbox.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor(LIGHT)), ("VALIGN", (0, 0), (-1, -1), "TOP"), ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+                                ("LEFTPADDING", (0, 0), (0, -1), 8), ("TOPPADDING", (0, 0), (-1, 0), 8), ("BOTTOMPADDING", (0, -1), (-1, -1), 8)]))
+    story += [Paragraph((HOW.get(lang) or HOW["en"])["how_title"], h2), howbox]
     story += [Paragraph(t["data"], h2), kv([(t["site"], data.get("site_name")), (t["url"], data.get("frontend_url")), (t["company"], data.get("company_name")), (t["kvk"], data.get("kvk")),
                                            (t["address"], addr), (t["contact"], " ".join(x for x in (data.get("contact_first_name"), data.get("contact_last_name")) if x)),
                                            (t["email"], data.get("contact_email")), (t["mobile"], data.get("mobile")), (t["preset"], names.get("preset")), (t["design"], design_label(data.get("design"), t)), (t["hosting"], names.get("hosting")),
@@ -104,7 +110,7 @@ def build(data, code, licence, expires="", lang="nl", names=None):
         canvas.rect(0, 0, A4[0], 4 * mm, stroke=0, fill=1)
         canvas.setFont("Helvetica", 8)
         canvas.setFillColor(colors.HexColor(GREY))
-        canvas.drawString(20 * mm, 9 * mm, f"easy2edit · easy2edit.com · {code}"[:110])
+        canvas.drawString(20 * mm, 9 * mm, " · ".join(x for x in ("easy2edit", names.get("status_site") or "easy2edit.com", code) if x)[:110])
         canvas.drawRightString(A4[0] - 20 * mm, 9 * mm, f"{t['page']} {d.page}")
         canvas.restoreState()
 

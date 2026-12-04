@@ -10440,5 +10440,6 @@
   "Geef een geldig uurtarief (in euro, ex btw).": "请填写有效的小时费率（欧元，不含税）。",
   "Deze offerte is al akkoord gegeven.": "此报价已被同意。",
   "Deze offerte bestaat niet (meer).": "此报价不存在（或已不存在）。",
-  "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "这是报价：同意后才会生成代码。"
+  "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "这是报价：同意后才会生成代码。",
+  "Hoe werkt het": "运作方式"
 }

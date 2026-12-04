@@ -563,7 +563,8 @@ def mail_quote(order, to=None):
             f"Er staat een offerte klaar voor je nieuwe easy2edit-website {d.get('site_name') or ''}.\n\n"
             + (f"Bekijk de offerte op {site}/dashboard/mijn-order: log in met dit e-mailadres (heb je nog geen wachtwoord? Kies dan 'Wachtwoord vergeten'). "
                f"Je kunt de offerte daar aanpassen of akkoord geven. Na je akkoord krijg je de installatiecode en de licentiesleutel.\n" if site else
-               "Log in op je dashboard om de offerte te bekijken, aan te passen of akkoord te geven.\n"))
+               "Log in op je dashboard om de offerte te bekijken, aan te passen of akkoord te geven.\n")
+            + "\nHoe werkt het:\n" + "".join(f"- {x}\n" for x in how_lines(d, names_for(d, order.reseller))))
     sending.send_email(to, "Je offerte voor easy2edit", body, force_real=True)
     order.mailed_to = to[:160]
     order.save(update_fields=["mailed_to"])
@@ -680,7 +681,40 @@ def names_for(data, reseller=None):
 
     p = presets.BY_KEY.get(str(data.get("preset") or "")) or {}
     h = next((o for o in license_price.hosting_options() if o["key"] == data.get("hosting")), None)
-    return {"preset": p.get("name", ""), "hosting": h["label"] if h else "", "reseller": reseller.name if reseller else ""}
+    contact = " · ".join(x for x in ((reseller.email or "").strip(), (reseller.phone or "").strip()) if x) if reseller else ""
+    return {"preset": p.get("name", ""), "hosting": h["label"] if h else "", "reseller": reseller.name if reseller else "", "reseller_contact": contact, "status_site": status_site()}
+
+
+def status_site():
+    """The address of this easy2edit server (where the customer follows his order), e.g. easy2edit.com."""
+    from . import system
+
+    return re.sub(r"^https?://", "", system.origin(system.get().get("frontend_url") or "").rstrip("/")) or "easy2edit.com"
+
+
+# How it works (the PDF, the e-mails and the page of the customer): when the website can be installed.
+HOW = {
+    "nl": {"how_title": "Hoe werkt het", "live": "De website kan pas worden geïnstalleerd als het adres {0} live staat: de domeinnaam moet naar de server van de website wijzen.",
+           "custom": "Je hebt een design op maat aangevraagd. De installatie kan pas als dit design klaar is.",
+           "status": "Wil je weten hoe ver het is? Bekijk de status op {0} (log in en kies 'Mijn easy2edit-order') of vraag het je reseller{1}."},
+    "en": {"how_title": "How it works", "live": "The website can only be installed once the address {0} is live: the domain name must point to the server of the website.",
+           "custom": "You asked for a custom-made design. The installation can only be done once this design is finished.",
+           "status": "Want to know how far it is? Check the status on {0} (log in and choose 'My easy2edit order') or ask your reseller{1}."},
+}
+
+
+def how_lines(data, names, lang="nl"):
+    """The lines of "How it works" for this order: the address must be live; a custom-made design must be finished; where to follow the status."""
+    h = HOW.get(lang) or HOW["en"]
+    url = str(data.get("frontend_url") or "").strip() or "-"
+    out = [h["live"].format(url)]
+    if ((data.get("design") or {}).get("mode")) == "custom":
+        out.append(h["custom"])
+    res = (names or {}).get("reseller") or ""
+    contact = (names or {}).get("reseller_contact") or ""
+    who = f" ({res}{', ' + contact if contact else ''})" if res else ""
+    out.append(h["status"].format((names or {}).get("status_site") or "easy2edit.com", who))
+    return out
 
 
 def pdf(order, lang="nl"):
@@ -690,7 +724,7 @@ def pdf(order, lang="nl"):
 
 
 # ── the customer himself ────────────────────────────────────────────────────
-def mine(user):
+def mine(user, lang="nl"):
     """The orders of the person who is logged in (as contact person or as a user of the company): status and updates, for his dashboard."""
     from django.db.models import Q
 
@@ -698,7 +732,7 @@ def mine(user):
     out = []
     for o in qs:
         b = brief(o)
-        out.append({k: b[k] for k in ("id", "kind", "design", "code", "licence", "status", "site_name", "company_name", "frontend_url", "preset", "hosting", "renew_months", "license_until", "site", "created_at", "expires_at", "used_at", "stage", "updates", "stages", "reseller")})
+        out.append({"how": how_lines(o.data or {}, names_for(o.data or {}, o.reseller), lang if lang in HOW else "en"), **{k: b[k] for k in ("id", "kind", "design", "code", "licence", "status", "site_name", "company_name", "frontend_url", "preset", "hosting", "renew_months", "license_until", "site", "created_at", "expires_at", "used_at", "stage", "updates", "stages", "reseller")}})
     return out
 
 
@@ -749,7 +783,8 @@ def mail(order, to=None):
             f"Licentiesleutel: {order.licence}\n\n"
             f"Vul bij de eerste stap van de installatie de licentiesleutel en deze installatiecode in:\n\n{order.code}\n\n"
             f"Daarna staan je gegevens, de installatie en de hosting al klaar en hoef je niet te betalen. De code is geldig tot {order.expires_at.date().strftime('%d-%m-%Y') if order.expires_at else ''}.\n"
-            + (f"\nDe status van je order en de implementatie volg je op {site}/login met dit e-mailadres (tegel 'Mijn easy2edit-order'). Heb je nog geen wachtwoord? Kies dan 'Wachtwoord vergeten'.\n" if site else ""))
+            + (f"\nDe status van je order en de implementatie volg je op {site}/login met dit e-mailadres (tegel 'Mijn easy2edit-order'). Heb je nog geen wachtwoord? Kies dan 'Wachtwoord vergeten'.\n" if site else "")
+            + "\nHoe werkt het:\n" + "".join(f"- {x}\n" for x in how_lines(d, names_for(d, order.reseller))))
     sending.send_email(to, "Je installatiecode voor easy2edit", body, code=order.code, force_real=True)
     order.mailed_to = to[:160]
     order.save(update_fields=["mailed_to"])
