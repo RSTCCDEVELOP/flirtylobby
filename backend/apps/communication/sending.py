@@ -22,7 +22,31 @@ logger = logging.getLogger(__name__)
 
 
 class DeliveryError(Exception):
-    pass
+    def __init__(self, message, error_code=None):
+        super().__init__(message)
+        self.error_code = error_code  # the error code of the provider (Postmark: 406 = the recipient is inactive)
+
+
+POSTMARK_INACTIVE = 406  # Postmark: the address is on the suppression list (hard bounce, spam complaint or manual)
+
+
+def postmark_reactivate(token, addresses, stream="outbound"):
+    """Take addresses off the Postmark suppression list of this stream, so e-mail to them goes out again (a new login must get its code).
+    Postmark allows it for a hard bounce and a manual suppression, not for a spam complaint. -> the addresses that were reactivated."""
+    req = urllib.request.Request(f"https://api.postmarkapp.com/message-streams/{stream}/suppressions/delete", method="POST",
+                                 data=json.dumps({"Suppressions": [{"EmailAddress": a} for a in addresses]}).encode(),
+                                 headers={"Content-Type": "application/json", "Accept": "application/json", "X-Postmark-Server-Token": token})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            rows = json.loads(r.read(20000).decode("utf-8", "ignore") or "{}").get("Suppressions") or []
+    except Exception as e:  # noqa: BLE001
+        logger.warning("Postmark: reactivating %s failed: %s", addresses, e)
+        return []
+    done = [str(x.get("EmailAddress") or "") for x in rows if str(x.get("Status") or "").lower() == "deleted"]
+    for x in rows:
+        if str(x.get("Status") or "").lower() != "deleted":
+            logger.warning("Postmark: %s not reactivated: %s", x.get("EmailAddress"), x.get("Message"))
+    return done
 
 
 def post_json(url, headers, payload):
@@ -36,10 +60,11 @@ def post_json(url, headers, payload):
             return
     except urllib.error.HTTPError as e:
         try:  # the provider says why (Postmark: {"ErrorCode": 400, "Message": "Sender signature not found ..."})
-            why = str(json.loads(e.read(3000).decode("utf-8", "ignore")).get("Message") or "")[:200]
+            data = json.loads(e.read(3000).decode("utf-8", "ignore"))
+            why, code = str(data.get("Message") or "")[:200], data.get("ErrorCode")
         except Exception:  # noqa: BLE001
-            why = ""
-        raise DeliveryError(f"Verzenden mislukt (HTTP {e.code}){': ' + why if why else ''}.")
+            why, code = "", None
+        raise DeliveryError(f"Verzenden mislukt (HTTP {e.code}){': ' + why if why else ''}.", code)
     except Exception as e:
         raise DeliveryError(f"Verzenden mislukt: {e}")
 
@@ -101,7 +126,18 @@ def send_email(to, subject, body, purpose=None, from_addr=None, base_url=None, a
             import base64 as _b64
 
             payload["Attachments"] = payload.get("Attachments", []) + [{"Name": n, "Content": _b64.b64encode(d).decode(), "ContentType": m} for n, d, m in attachments]
-        return post_json("https://api.postmarkapp.com/email", {"X-Postmark-Server-Token": c["server_token"]}, payload)
+        try:
+            return post_json("https://api.postmarkapp.com/email", {"X-Postmark-Server-Token": c["server_token"]}, payload)
+        except DeliveryError as e:
+            if e.error_code != POSTMARK_INACTIVE:
+                raise
+            # the address is inactive at Postmark (an old bounce): take it off the suppression list and send once more
+            addrs = [a.strip() for a in str(to).split(",") if "@" in a]
+            if not postmark_reactivate(c["server_token"], addrs, payload["MessageStream"]):
+                raise DeliveryError(f"Het e-mailadres {to} is bij Postmark geblokkeerd (eerder een bounce of een spammelding) en kon niet automatisch worden vrijgegeven. "
+                                    "Geef het vrij in Postmark (Suppressions) of gebruik een ander e-mailadres.", e.error_code)
+            logger.info("Postmark: %s reactivated, sending again", addrs)
+            return post_json("https://api.postmarkapp.com/email", {"X-Postmark-Server-Token": c["server_token"]}, payload)
     msg = EmailMessage()
     msg["From"], msg["To"], msg["Subject"] = frm, to, subject
     if reply:
