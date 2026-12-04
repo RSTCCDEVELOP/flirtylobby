@@ -5791,3 +5791,7 @@ html[data-box="boxed"] .site-header, html[data-box="boxed"] .site-footer { max-w
 .pb-gridprev-cell i.gp-text { width: 90%; height: 5px; background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--muted) 70%, transparent) 0 1.5px, transparent 1.5px 3px); }
 .pb-gridprev-cell i.gp-image { width: 100%; flex: 1 1 auto; min-height: 6px; background: color-mix(in srgb, var(--blue) 35%, transparent); }
 .pb-gridprev-cell i.gp-button { width: 34%; height: 4px; border-radius: 99px; background: var(--blue); }
+/* the + between two blocks: with the grids and examples it can get long, so it scrolls */
+.pb-structpick { max-height: min(70vh, 640px); overflow: auto; }
+.pb-structpick .pb-gridtiles { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+.pb-structpick .pb-gridprev { height: 48px; }

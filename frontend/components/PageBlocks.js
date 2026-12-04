@@ -32,7 +32,7 @@ import { BgControls, BgLayer } from "./SectionBg";
 import Tabs from "./Tabs";
 import PageButtonPopup from "./PageButtonPopup";
 import PageAddMenu from "./PageAddMenu";
-import { gridPreset } from "./GridPresets";
+import { gridPreset, GRID_PRESETS, GridPreview } from "./GridPresets";
 import { anchorFromEvent, anchorStyle } from "../lib/anchor";
 import ComponentPicker from "./ComponentPicker";
 import EditorShell from "./EditorShell";
@@ -404,6 +404,18 @@ export default function PageBlocks({ pageKey, title = "" }) {
                 </button>
               ))}
             </span>
+            {[["rasters", "Rasters"], ["voorbeelden", "Voorbeelden"]].map(([g, l]) => (
+              <span key={g} style={{ display: "contents" }}>
+                <strong>{tx(l)}</strong>
+                <span className="pb-gridtiles">
+                  {GRID_PRESETS.filter((p) => p.group === g).map((p) => (
+                    <button key={p.key} type="button" className="pb-gridtile" onClick={() => addGridAt(p.key, after || null)} title={p.desc ? tx(p.desc) : tx(p.name)}>
+                      <GridPreview preset={p} /><small>{tx(p.name)}</small>
+                    </button>
+                  ))}
+                </span>
+              </span>
+            ))}
             <strong>{tx("Hero")}</strong>
             <span className="pb-coltiles">
               {HERO_PRESETS.map(([name, widths, hero]) => (
