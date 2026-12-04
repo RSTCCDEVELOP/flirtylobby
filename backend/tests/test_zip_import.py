@@ -364,3 +364,12 @@ def test_sub_pages_fallback_varies_per_page():
     assert len(set(heroes)) == len(heroes) and all(h.startswith(("ui-hero-", "ui-video")) for h in heroes)
     assert len({tuple(x["tag"] for x in p[1:]) for p in plans}) == len(plans)
     assert sc.page_kind("contact.html", "Contact") == "contact" and sc.page_kind("lookbook.html", "Lookbook") == "gallery"
+
+
+def test_frame_from_material_brief():
+    """The frame that the chat reads from the customer's mock-up is kept in the brief; the header and the footer then stand in the column."""
+    from apps.core import sitecreator as sc
+
+    b = sc.clean_brief({"frame": {"width": 960, "page_bg": "#692323", "photos": "sides", "radius": 14, "shadow": "soft"}, "header_wide": True}, {"name": "X", "header_wide": True, "footer_wide": True})
+    assert b["frame"]["photos"] == "sides" and b["header_wide"] is False and b["footer_wide"] is False
+    assert "body > header { max-width: 960px" in sc.layout_css(b)
