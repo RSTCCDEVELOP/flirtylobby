@@ -10358,5 +10358,8 @@
   "Een * is precies één deel van het adres en www. telt niet mee: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, *.easy2edit.com voor alle subdomeinen.": "Ein * ist genau ein Teil der Adresse und www. zählt nicht: easy2edit.* gilt für easy2edit.com und easy2edit.nl, *.easy2edit.com für alle Subdomains.",
   "beschermd (via {0}): alleen een superadmin+ kan bewerken": "geschützt (über {0}): nur ein Superadmin+ kann bearbeiten",
   "op de witte lijst (via {0}): de gewone rechten": "auf der Whitelist (über {0}): die normalen Rechte",
-  "niet beschermd: de gewone rechten": "nicht geschützt: die normalen Rechte"
+  "niet beschermd: de gewone rechten": "nicht geschützt: die normalen Rechte",
+  "Zoek een reseller": "Reseller suchen",
+  "Kies wie deze website verkoopt. Kies je niets, dan wordt de standaard reseller genomen.": "Wählen Sie, wer diese Website verkauft. Wählen Sie nichts, wird der Standard-Reseller genommen.",
+  "Als reseller maak je een website altijd voor je eigen reseller.": "Als Reseller erstellen Sie eine Website immer für Ihren eigenen Reseller."
 }

@@ -53,6 +53,13 @@ def may_choose_reseller(user):
     return bool(getattr(user, "is_superadmin_plus", False))
 
 
+def tile(r):
+    """A reseller as a tile in the step Reseller: name, logo, place and website."""
+    from . import resellers
+
+    return {"id": r.pk, "name": r.name, "logo": resellers.logo_url(r.logo), "city": (r.address or {}).get("city", ""), "website": r.website}
+
+
 def fixed_reseller(user):
     """The reseller of an order of someone who may not choose: his own, else the standard reseller."""
     from . import resellers
@@ -97,11 +104,11 @@ def options(user):
            "periods": [1, 3, 12], "may_choose_reseller": may_choose_reseller(user), "days_valid": DAYS_VALID}
     if may_choose_reseller(user):
         dflt = resellers.default_reseller()
-        out["resellers"] = [{"id": r.pk, "name": r.name} for r in Reseller.objects.filter(active=True).order_by("name")]
+        out["resellers"] = [tile(r) for r in Reseller.objects.filter(active=True).order_by("name")]
         out["reseller_default"] = dflt.pk if dflt else None
-    else:
+    else:  # a reseller (or someone else who may not choose): only his own reseller, the server ignores any other choice
         r = fixed_reseller(user)
-        out["reseller"] = {"id": r.pk, "name": r.name} if r else None
+        out["reseller"] = tile(r) if r else None
     return out
 
 

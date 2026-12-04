@@ -10358,5 +10358,8 @@
   "Een * is precies één deel van het adres en www. telt niet mee: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, *.easy2edit.com voor alle subdomeinen.": "Tanda * adalah tepat satu bagian alamat dan www. tidak dihitung: easy2edit.* berlaku untuk easy2edit.com dan easy2edit.nl, *.easy2edit.com untuk semua subdomain.",
   "beschermd (via {0}): alleen een superadmin+ kan bewerken": "dilindungi (melalui {0}): hanya superadmin+ yang dapat mengedit",
   "op de witte lijst (via {0}): de gewone rechten": "di daftar putih (melalui {0}): hak biasa",
-  "niet beschermd: de gewone rechten": "tidak dilindungi: hak biasa"
+  "niet beschermd: de gewone rechten": "tidak dilindungi: hak biasa",
+  "Zoek een reseller": "Cari reseller",
+  "Kies wie deze website verkoopt. Kies je niets, dan wordt de standaard reseller genomen.": "Pilih siapa yang menjual situs web ini. Jika tidak memilih, reseller default digunakan.",
+  "Als reseller maak je een website altijd voor je eigen reseller.": "Sebagai reseller Anda selalu membuat situs web untuk reseller Anda sendiri."
 }

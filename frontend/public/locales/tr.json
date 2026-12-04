@@ -10358,5 +10358,8 @@
   "Een * is precies één deel van het adres en www. telt niet mee: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, *.easy2edit.com voor alle subdomeinen.": "* adresin tam olarak bir parçasıdır ve www. sayılmaz: easy2edit.* easy2edit.com ve easy2edit.nl için, *.easy2edit.com tüm alt alan adları için geçerlidir.",
   "beschermd (via {0}): alleen een superadmin+ kan bewerken": "korumalı ({0} ile): yalnızca bir superadmin+ düzenleyebilir",
   "op de witte lijst (via {0}): de gewone rechten": "beyaz listede ({0} ile): normal yetkiler",
-  "niet beschermd: de gewone rechten": "korumasız: normal yetkiler"
+  "niet beschermd: de gewone rechten": "korumasız: normal yetkiler",
+  "Zoek een reseller": "Bayi ara",
+  "Kies wie deze website verkoopt. Kies je niets, dan wordt de standaard reseller genomen.": "Bu web sitesini kimin sattığını seçin. Hiçbir şey seçmezseniz varsayılan bayi kullanılır.",
+  "Als reseller maak je een website altijd voor je eigen reseller.": "Bayi olarak bir web sitesini her zaman kendi bayiniz için oluşturursunuz."
 }

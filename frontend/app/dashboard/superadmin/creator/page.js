@@ -159,6 +159,7 @@ export default function Creator() {
     else if (web) setRead({ busy: false, msg: { ok: false, text: tx("De website bestaat, maar er zijn geen nieuwe gegevens op gevonden.") } });
     else setRead({ busy: false, msg: { ok: false, text: why || tx("Deze website is niet bereikbaar.") } });
   }
+  const [rq, setRq] = useState("");  // the search in the step Reseller
   const [reserved, setReserved] = useState(null);  // the code and key this order gets (shown in the overview)
   useEffect(() => { if (STEPS[step][0] === "overview" && tab === "new") api("/easy2edit/creator/reserve/", { method: "POST" }).then(setReserved).catch(() => setReserved(null)); }, [step, tab]);
   const previewPdf = async () => { setMsg(null); try { await downloadPost("/easy2edit/creator/pdf/", { ...f, lang: getLanguage() }, orderPdfName(reserved?.code, f.company_name, f.frontend_url)); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } };
@@ -304,10 +305,30 @@ export default function Creator() {
             </div>
           </>}
           {STEPS[step][0] === "reseller" && (conf.may_choose_reseller ? (
-            <div className="form-grid">
-              <label className={errs.reseller_id ? "invalid" : ""}>{tx("Reseller van deze website")}<select value={f.reseller_id || ""} onChange={set("reseller_id")}><option value="">{tx("De standaard reseller")}</option>{(conf.resellers || []).map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}</select>{errs.reseller_id && <small className="err">{tx(errs.reseller_id)}</small>}</label>
+            <div className="e2e-stack" style={{ gap: ".8rem" }}>
+              <div className="e2e-row" style={{ gap: ".6rem", alignItems: "center", flexWrap: "wrap" }}>
+                <strong style={{ flex: "1 1 200px" }}>{tx("Reseller van deze website")}<InfoTip text="Kies wie deze website verkoopt. Kies je niets, dan wordt de standaard reseller genomen." /></strong>
+                <input className="e2e-input" type="search" style={{ flex: "0 1 280px" }} value={rq} onChange={(e) => setRq(e.target.value)} placeholder={tx("Zoek een reseller")} aria-label={tx("Zoek een reseller")} />
+              </div>
+              {(() => {
+                const q = rq.trim().toLowerCase();
+                const list = (conf.resellers || []).filter((r) => !q || `${r.name} ${r.city} ${r.website}`.toLowerCase().includes(q));
+                const picked = String(f.reseller_id || conf.reseller_default || "");
+                if (!list.length) return <p className="muted">{tx("Geen resellers gevonden.")}</p>;
+                return (
+                  <div role="radiogroup" aria-label={tx("Reseller van deze website")} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: ".7rem" }}>
+                    {list.map((r) => <ResellerTile key={r.id} r={r} on={picked === String(r.id)} isDefault={r.id === conf.reseller_default} onPick={() => setF((x) => ({ ...x, reseller_id: r.id }))} />)}
+                  </div>
+                );
+              })()}
+              {errs.reseller_id && <small className="err">{tx(errs.reseller_id)}</small>}
             </div>
-          ) : <p className="muted">{conf.reseller ? tx("Deze website komt bij jouw reseller: {0}.", conf.reseller.name) : tx("Deze website komt bij de standaard reseller.")}</p>)}
+          ) : (
+            <div className="e2e-stack" style={{ gap: ".6rem" }}>
+              <strong>{tx("Reseller van deze website")}<InfoTip text="Als reseller maak je een website altijd voor je eigen reseller." /></strong>
+              {conf.reseller ? <div style={{ maxWidth: 340 }}><ResellerTile r={conf.reseller} on fixed /></div> : <p className="muted">{tx("Deze website komt bij de standaard reseller.")}</p>}
+            </div>
+          ))}
           {STEPS[step][0] === "overview" && (
             <div style={{ display: "grid", gap: ".8rem" }}>
               <div className="pgs-card" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".8rem 2rem", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
@@ -347,5 +368,24 @@ export default function Creator() {
         </section>
       )}
     </div>
+  );
+}
+
+// a reseller as a tile in the step Reseller: logo (or its first letter), name, place and website; the chosen one is marked in the theme colour
+function ResellerTile({ r, on, fixed = false, isDefault = false, onPick }) {
+  const host = String(r.website || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+  return (
+    <button type="button" role="radio" aria-checked={!!on} disabled={fixed} onClick={onPick}
+      style={{ display: "flex", gap: ".75rem", alignItems: "center", textAlign: "left", padding: ".75rem .85rem", borderRadius: 12, cursor: fixed ? "default" : "pointer", font: "inherit", color: "inherit", width: "100%",
+        border: `${on ? 2 : 1}px solid ${on ? "var(--blue)" : "var(--line, rgba(0,0,0,.12))"}`, background: on ? "color-mix(in srgb, var(--blue) 8%, var(--card, #fff))" : "var(--card, #fff)" }}>
+      <span style={{ width: 46, height: 46, flex: "0 0 46px", borderRadius: 10, display: "grid", placeItems: "center", overflow: "hidden", background: "color-mix(in srgb, var(--blue) 10%, transparent)", color: "var(--blue)", fontWeight: 700, fontSize: "1.2rem" }}>
+        {r.logo ? <img src={r.logo} alt="" style={{ width: "100%", height: "100%", objectFit: "contain" }} /> : (r.name || "?").slice(0, 1).toUpperCase()}
+      </span>
+      <span style={{ minWidth: 0, display: "flex", flexDirection: "column", gap: ".15rem" }}>
+        <strong style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: on ? "var(--blue)" : "inherit" }}>{r.name}</strong>
+        <small className="muted" style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{[r.city, host].filter(Boolean).join(" · ") || "–"}</small>
+        {isDefault && <span className="e2e-badge" style={{ alignSelf: "flex-start", background: "var(--blue)", color: "#fff", borderColor: "var(--blue)", fontSize: ".7rem" }}>{tx("Standaard")}</span>}
+      </span>
+    </button>
   );
 }

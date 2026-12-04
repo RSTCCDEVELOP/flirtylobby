@@ -10358,5 +10358,8 @@
   "Een * is precies één deel van het adres en www. telt niet mee: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, *.easy2edit.com voor alle subdomeinen.": "* 恰好代表地址的一个部分，www. 不计入：easy2edit.* 适用于 easy2edit.com 和 easy2edit.nl，*.easy2edit.com 适用于所有子域名。",
   "beschermd (via {0}): alleen een superadmin+ kan bewerken": "受保护（通过 {0}）：仅 superadmin+ 可以编辑",
   "op de witte lijst (via {0}): de gewone rechten": "在白名单中（通过 {0}）：常规权限",
-  "niet beschermd: de gewone rechten": "未受保护：常规权限"
+  "niet beschermd: de gewone rechten": "未受保护：常规权限",
+  "Zoek een reseller": "搜索经销商",
+  "Kies wie deze website verkoopt. Kies je niets, dan wordt de standaard reseller genomen.": "选择谁销售此网站。如果不选择，则使用默认经销商。",
+  "Als reseller maak je een website altijd voor je eigen reseller.": "作为经销商，您始终为自己的经销商创建网站。"
 }

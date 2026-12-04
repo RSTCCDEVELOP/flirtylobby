@@ -10358,5 +10358,8 @@
   "Een * is precies één deel van het adres en www. telt niet mee: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, *.easy2edit.com voor alle subdomeinen.": "* — це рівно одна частина адреси, www. не враховується: easy2edit.* діє для easy2edit.com і easy2edit.nl, *.easy2edit.com — для всіх піддоменів.",
   "beschermd (via {0}): alleen een superadmin+ kan bewerken": "захищено (через {0}): редагувати може лише superadmin+",
   "op de witte lijst (via {0}): de gewone rechten": "у білому списку (через {0}): звичайні права",
-  "niet beschermd: de gewone rechten": "не захищено: звичайні права"
+  "niet beschermd: de gewone rechten": "не захищено: звичайні права",
+  "Zoek een reseller": "Знайти реселера",
+  "Kies wie deze website verkoopt. Kies je niets, dan wordt de standaard reseller genomen.": "Виберіть, хто продає цей сайт. Якщо нічого не вибрати, використовується стандартний реселер.",
+  "Als reseller maak je een website altijd voor je eigen reseller.": "Як реселер ви завжди створюєте сайт для свого реселера."
 }

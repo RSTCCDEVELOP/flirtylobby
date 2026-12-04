@@ -10358,5 +10358,8 @@
   "Een * is precies één deel van het adres en www. telt niet mee: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, *.easy2edit.com voor alle subdomeinen.": "علامة * هي جزء واحد بالضبط من العنوان ولا يُحتسب www.: easy2edit.* تنطبق على easy2edit.com وeasy2edit.nl، و*.easy2edit.com على كل النطاقات الفرعية.",
   "beschermd (via {0}): alleen een superadmin+ kan bewerken": "محمي (عبر {0}): يمكن لـ superadmin+ فقط التحرير",
   "op de witte lijst (via {0}): de gewone rechten": "في القائمة البيضاء (عبر {0}): الصلاحيات العادية",
-  "niet beschermd: de gewone rechten": "غير محمي: الصلاحيات العادية"
+  "niet beschermd: de gewone rechten": "غير محمي: الصلاحيات العادية",
+  "Zoek een reseller": "ابحث عن موزع",
+  "Kies wie deze website verkoopt. Kies je niets, dan wordt de standaard reseller genomen.": "اختر من يبيع هذا الموقع. إذا لم تختر شيئًا، يُستخدم الموزع الافتراضي.",
+  "Als reseller maak je een website altijd voor je eigen reseller.": "بصفتك موزعًا، تُنشئ الموقع دائمًا لموزعك الخاص."
 }
