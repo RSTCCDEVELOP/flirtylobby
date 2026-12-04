@@ -89,6 +89,20 @@ def creator_design_file(request, fid):
     return resp
 
 
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def creator_design_thumb(request, fid):
+    """The small picture of a design file (the first page of a PDF, or the picture itself), for the same people as the file."""
+    if not sitemanager.server_enabled():
+        raise Http404
+    found = creator.design_thumb(fid, request.user)
+    if not found:
+        return Response({"detail": "Niet gevonden."}, status=404)
+    resp = FileResponse(open(found[0], "rb"), content_type=found[1])
+    resp["Cache-Control"] = "private, max-age=3600"
+    return resp
+
+
 @api_view(["GET", "PUT", "POST"])
 @permission_classes([IsAuthenticated])
 def creator_quote(request, pk):

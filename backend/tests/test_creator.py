@@ -266,6 +266,17 @@ def test_the_design_choice_custom_template_proposal_or_later(server, monkeypatch
     o = InstallOrder.objects.get()
     assert [x["id"] for x in o.data["design"]["files"]] == [fid]
     assert c.get(f"/api/easy2edit/creator/design/{fid}/").status_code == 200
+    import shutil
+
+    from apps.core import creator_pdf
+
+    real = creator_pdf.build({"site_name": "X"}, "", "", "", "nl", {})  # a real PDF: its first page becomes the small picture of the tile
+    up2 = c.post("/api/easy2edit/creator/design/", {"file": SimpleUploadedFile("echt.pdf", real, content_type="application/pdf")}, format="multipart").json()
+    th = c.get(f"/api/easy2edit/creator/design/{up2['id']}/thumb/")
+    if shutil.which("pdftoppm"):
+        assert up2["thumb"] is True and th.status_code == 200 and th["Content-Type"] == "image/jpeg"
+    else:
+        assert th.status_code == 404
     other = User.objects.create(username="o", email="o@x.nl")
     assert client(other).get(f"/api/easy2edit/creator/design/{fid}/").status_code == 404
     creator.remove(o)

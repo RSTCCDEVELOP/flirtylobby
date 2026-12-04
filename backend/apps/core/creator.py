@@ -134,7 +134,44 @@ def design_upload(upload, user):
         for chunk in upload.chunks():
             out.write(chunk)
     cache.set(f"creator-design:{fid}", user.pk, 60 * 60 * 24 * 7)  # who uploaded it (may see it before the order is made)
-    return {"id": fid, "name": name, "size": upload.size, "type": DESIGN_EXT[ext]}
+    thumb = ext == ".pdf" and _pdf_thumb(design_dir() / f"{fid}{ext}", fid)
+    return {"id": fid, "name": name, "size": upload.size, "type": DESIGN_EXT[ext], "thumb": bool(thumb or ext != ".pdf")}
+
+
+def _thumb_path(fid):
+    d = design_dir() / "thumbs"
+    d.mkdir(exist_ok=True)
+    return d / f"{fid}.jpg"
+
+
+def _pdf_thumb(src, fid):
+    """The first page of a PDF as a small jpeg (with pdftoppm, when the server has it), for the tile of the file. -> the path or None."""
+    import shutil
+    import subprocess
+
+    exe = shutil.which("pdftoppm")
+    if not exe:
+        return None
+    out = _thumb_path(fid)
+    try:
+        subprocess.run([exe, "-jpeg", "-r", "60", "-f", "1", "-l", "1", "-singlefile", str(src), str(out.with_suffix(""))], check=True, timeout=60, capture_output=True)
+    except Exception:  # noqa: BLE001 - no picture: the tile shows "PDF"
+        return None
+    return out if out.exists() else None
+
+
+def design_thumb(fid, user):
+    """(path, content type) of the small picture of a design file: the first page of a PDF, or the picture itself; else None."""
+    found = design_file(fid, user)
+    if not found:
+        return None
+    path, ctype, _name = found
+    if ctype.startswith("image/"):
+        return path, ctype
+    thumb = _thumb_path(fid)
+    if not thumb.exists() and not _pdf_thumb(path, fid):
+        return None
+    return thumb, "image/jpeg"
 
 
 def design_file(fid, user):
@@ -613,6 +650,7 @@ def remove(order, people=False):
         path = _design_path(x.get("id"))
         if path:
             path.unlink(missing_ok=True)
+            _thumb_path(x.get("id")).unlink(missing_ok=True)
     with transaction.atomic():
         order.delete()
         if person:
