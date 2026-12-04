@@ -330,3 +330,36 @@ def test_the_hourly_rate_is_remembered_per_reseller(server):
     assert o.data["design"]["rate"] == 85.5 and "855,00" in creator.design_label(o.data["design"])
     tiles = c.get("/api/easy2edit/creator/").json()["resellers"]
     assert next(t for t in tiles if t["id"] == r.pk)["hourly_rate"] == "85.50"
+
+
+def test_the_contact_person_gets_a_link_to_activate_his_account_and_is_logged_in(server, monkeypatch):
+    from apps.accounts import activation
+    from apps.communication import sending
+    from apps.core import system
+
+    mails = []
+    monkeypatch.setattr(sending, "send_email", lambda to, subject, body, **kw: mails.append((to, subject, body)))
+    real = system.get()
+    monkeypatch.setattr(system, "get", lambda: {**real, "frontend_url": "https://api.easy2edit.com"})
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    assert client(plus).post("/api/easy2edit/creator/", form(kind="quote", send_mail=False), format="json").status_code == 201
+    o = InstallOrder.objects.get()
+    assert len(mails) == 1 and mails[0][0] == "piet@bakkerijjansen.nl" and "/account-activeren?t=" in mails[0][2]
+    t = mails[0][2].split("account-activeren?t=")[1].split()[0]
+    anon = APIClient()
+    assert anon.post("/api/auth/activate/check/", {"t": t}, format="json").json()["email"] == "piet@bakkerijjansen.nl"
+    assert anon.post("/api/auth/activate/check/", {"t": t + "x"}, format="json").status_code == 410
+    assert anon.post("/api/auth/activate/", {"t": t, "password": "123"}, format="json").status_code == 400
+    res = anon.post("/api/auth/activate/", {"t": t, "password": "Zon-Bakker-2026!x"}, format="json")
+    assert res.status_code == 200, res.content
+    assert res.json()["token"]
+    o.person.refresh_from_db()
+    assert o.person.check_password("Zon-Bakker-2026!x") and o.person.email_verified
+    assert anon.post("/api/auth/activate/", {"t": t, "password": "Ander-Wachtwoord-99!"}, format="json").status_code == 410  # used: the link stops working
+    # he has a password now: the next mail tells him to log in, without a link; a link never goes to another address
+    assert "/login" in creator.login_text(o, "https://api.easy2edit.com") and "account-activeren" not in creator.login_text(o, "https://api.easy2edit.com")
+    new = User.objects.create(username="n", email="n@x.nl")
+    new.set_unusable_password()
+    new.save()
+    o.person = new
+    assert activation.link(new, "https://x.nl") and "account-activeren" not in creator.login_text(o, "https://x.nl", "other@x.nl")

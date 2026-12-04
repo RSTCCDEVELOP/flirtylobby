@@ -10443,5 +10443,10 @@
   "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "Это предложение: код появится только после согласия.",
   "Hoe werkt het": "Как это работает",
   "De installatiecode, de licentiesleutel en de prijzen worden zichtbaar zodra je de order maakt. Daarna kun je ook de PDF printen.": "Код установки, лицензионный ключ и цены станут видны, как только вы создадите заказ. Затем можно будет распечатать PDF.",
-  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "Код установки и лицензионный ключ пока не создаются; они появятся после согласия клиента. Цены и PDF видны после создания предложения."
+  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "Код установки и лицензионный ключ пока не создаются; они появятся после согласия клиента. Цены и PDF видны после создания предложения.",
+  "Account activeren": "Активировать аккаунт",
+  "Welkom {0}. Kies een wachtwoord voor je account {1}; daarna ben je meteen ingelogd.": "Добро пожаловать, {0}. Выберите пароль для аккаунта {1}; после этого вы сразу войдёте.",
+  "Herhaal het wachtwoord": "Повторите пароль",
+  "Activeren en inloggen": "Активировать и войти",
+  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "Срок действия ссылки истёк или она уже использована. Войдите или выберите «Забыли пароль»."
 }

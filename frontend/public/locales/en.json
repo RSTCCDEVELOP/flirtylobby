@@ -10477,5 +10477,10 @@
   "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "This is a quote: it only gets a code once it has been approved.",
   "Hoe werkt het": "How it works",
   "De installatiecode, de licentiesleutel en de prijzen worden zichtbaar zodra je de order maakt. Daarna kun je ook de PDF printen.": "The installation code, the licence key and the prices become visible as soon as you make the order. You can then also print the PDF.",
-  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "No installation code and licence key are made yet; they only come when the customer approves. The prices and the PDF are visible once the quote has been made."
+  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "No installation code and licence key are made yet; they only come when the customer approves. The prices and the PDF are visible once the quote has been made.",
+  "Account activeren": "Activate account",
+  "Welkom {0}. Kies een wachtwoord voor je account {1}; daarna ben je meteen ingelogd.": "Welcome {0}. Choose a password for your account {1}; you are then logged in right away.",
+  "Herhaal het wachtwoord": "Repeat the password",
+  "Activeren en inloggen": "Activate and log in",
+  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "This link has expired or was already used. Log in, or choose 'Forgot password'."
 }

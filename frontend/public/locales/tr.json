@@ -10443,5 +10443,10 @@
   "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "Bu bir tekliftir: ancak onaylandıktan sonra kod alır.",
   "Hoe werkt het": "Nasıl çalışır",
   "De installatiecode, de licentiesleutel en de prijzen worden zichtbaar zodra je de order maakt. Daarna kun je ook de PDF printen.": "Kurulum kodu, lisans anahtarı ve fiyatlar siparişi oluşturduğunuzda görünür. Ardından PDF'i de yazdırabilirsiniz.",
-  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "Henüz kurulum kodu ve lisans anahtarı oluşturulmaz; müşteri onayladığında gelir. Fiyatlar ve PDF teklif oluşturulduktan sonra görünür."
+  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "Henüz kurulum kodu ve lisans anahtarı oluşturulmaz; müşteri onayladığında gelir. Fiyatlar ve PDF teklif oluşturulduktan sonra görünür.",
+  "Account activeren": "Hesabı etkinleştir",
+  "Welkom {0}. Kies een wachtwoord voor je account {1}; daarna ben je meteen ingelogd.": "Hoş geldin {0}. {1} hesabın için bir şifre seç; ardından hemen giriş yapmış olursun.",
+  "Herhaal het wachtwoord": "Şifreyi tekrarla",
+  "Activeren en inloggen": "Etkinleştir ve giriş yap",
+  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "Bu bağlantının süresi doldu veya zaten kullanıldı. Giriş yap ya da 'Şifremi unuttum'u seç."
 }

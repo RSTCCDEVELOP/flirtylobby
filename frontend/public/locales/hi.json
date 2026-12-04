@@ -10443,5 +10443,10 @@
   "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "यह एक कोटेशन है: स्वीकृति के बाद ही इसे कोड मिलता है।",
   "Hoe werkt het": "यह कैसे काम करता है",
   "De installatiecode, de licentiesleutel en de prijzen worden zichtbaar zodra je de order maakt. Daarna kun je ook de PDF printen.": "ऑर्डर बनाते ही इंस्टॉलेशन कोड, लाइसेंस कुंजी और कीमतें दिखाई देंगी। उसके बाद आप PDF भी प्रिंट कर सकते हैं।",
-  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "अभी इंस्टॉलेशन कोड और लाइसेंस कुंजी नहीं बनती; ये ग्राहक की स्वीकृति पर आती हैं। कोटेशन बनने के बाद कीमतें और PDF दिखाई देते हैं।"
+  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "अभी इंस्टॉलेशन कोड और लाइसेंस कुंजी नहीं बनती; ये ग्राहक की स्वीकृति पर आती हैं। कोटेशन बनने के बाद कीमतें और PDF दिखाई देते हैं।",
+  "Account activeren": "खाता सक्रिय करें",
+  "Welkom {0}. Kies een wachtwoord voor je account {1}; daarna ben je meteen ingelogd.": "स्वागत है {0}। अपने खाते {1} के लिए पासवर्ड चुनें; फिर आप तुरंत लॉग इन हो जाएंगे।",
+  "Herhaal het wachtwoord": "पासवर्ड दोहराएं",
+  "Activeren en inloggen": "सक्रिय करें और लॉग इन करें",
+  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "यह लिंक समाप्त हो गया है या पहले ही उपयोग हो चुका है। लॉग इन करें या 'पासवर्ड भूल गए' चुनें।"
 }

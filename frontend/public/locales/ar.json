@@ -10443,5 +10443,10 @@
   "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "هذا عرض: يحصل على رمز فقط بعد الموافقة عليه.",
   "Hoe werkt het": "كيف يعمل",
   "De installatiecode, de licentiesleutel en de prijzen worden zichtbaar zodra je de order maakt. Daarna kun je ook de PDF printen.": "يظهر رمز التثبيت ومفتاح الترخيص والأسعار بمجرد إنشاء الطلب. بعدها يمكنك أيضًا طباعة ملف PDF.",
-  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "لن يتم إنشاء رمز تثبيت ومفتاح ترخيص بعد؛ يأتيان عندما يوافق العميل. تظهر الأسعار وملف PDF بمجرد إنشاء العرض."
+  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "لن يتم إنشاء رمز تثبيت ومفتاح ترخيص بعد؛ يأتيان عندما يوافق العميل. تظهر الأسعار وملف PDF بمجرد إنشاء العرض.",
+  "Account activeren": "تفعيل الحساب",
+  "Welkom {0}. Kies een wachtwoord voor je account {1}; daarna ben je meteen ingelogd.": "مرحبًا {0}. اختر كلمة مرور لحسابك {1}؛ بعد ذلك يتم تسجيل دخولك فورًا.",
+  "Herhaal het wachtwoord": "أعد كتابة كلمة المرور",
+  "Activeren en inloggen": "تفعيل وتسجيل الدخول",
+  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "انتهت صلاحية هذا الرابط أو تم استخدامه. سجّل الدخول أو اختر 'نسيت كلمة المرور'."
 }

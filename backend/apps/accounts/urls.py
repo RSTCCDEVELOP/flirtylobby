@@ -8,7 +8,7 @@
 from django.urls import path
 from rest_framework.routers import DefaultRouter
 
-from . import fakeusers, invitations, payment_views, pwreset, registration, rights_views, setups, sso, tilecounts, views
+from . import activation, fakeusers, invitations, payment_views, pwreset, registration, rights_views, setups, sso, tilecounts, views
 
 router = DefaultRouter()
 router.register("users", views.UserViewSet, basename="users")
@@ -41,6 +41,8 @@ urlpatterns = [
     path("auth/passkey/register/", sso.passkey_register),
     path("auth/passkeys/", sso.passkeys),
     path("auth/passkeys/<int:pk>/", sso.passkey_remove),
+    path("auth/activate/check/", activation.check),
+    path("auth/activate/", activation.activate),
     path("auth/password-reset/request/", pwreset.request_code),
     path("auth/password-reset/confirm/", pwreset.confirm),
     path("auth/login/verify/", views.login_verify),

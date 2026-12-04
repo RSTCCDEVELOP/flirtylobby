@@ -10443,5 +10443,10 @@
   "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "Es un presupuesto: solo recibe un código cuando se aprueba.",
   "Hoe werkt het": "Cómo funciona",
   "De installatiecode, de licentiesleutel en de prijzen worden zichtbaar zodra je de order maakt. Daarna kun je ook de PDF printen.": "El código de instalación, la clave de licencia y los precios se ven en cuanto crea el pedido. Después también puede imprimir el PDF.",
-  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "Aún no se crean código de instalación ni clave de licencia; llegan cuando el cliente apruebe. Los precios y el PDF se ven cuando el presupuesto está creado."
+  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "Aún no se crean código de instalación ni clave de licencia; llegan cuando el cliente apruebe. Los precios y el PDF se ven cuando el presupuesto está creado.",
+  "Account activeren": "Activar cuenta",
+  "Welkom {0}. Kies een wachtwoord voor je account {1}; daarna ben je meteen ingelogd.": "Bienvenido {0}. Elige una contraseña para tu cuenta {1}; después iniciarás sesión enseguida.",
+  "Herhaal het wachtwoord": "Repite la contraseña",
+  "Activeren en inloggen": "Activar e iniciar sesión",
+  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "Este enlace ha caducado o ya se ha usado. Inicia sesión o elige 'He olvidado mi contraseña'."
 }

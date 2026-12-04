@@ -10443,5 +10443,10 @@
   "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "这是报价：同意后才会生成代码。",
   "Hoe werkt het": "运作方式",
   "De installatiecode, de licentiesleutel en de prijzen worden zichtbaar zodra je de order maakt. Daarna kun je ook de PDF printen.": "创建订单后即可看到安装码、许可证密钥和价格。之后也可以打印 PDF。",
-  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "暂不生成安装码和许可证密钥，客户同意后才会生成。报价创建后即可看到价格和 PDF。"
+  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "暂不生成安装码和许可证密钥，客户同意后才会生成。报价创建后即可看到价格和 PDF。",
+  "Account activeren": "激活账户",
+  "Welkom {0}. Kies een wachtwoord voor je account {1}; daarna ben je meteen ingelogd.": "欢迎 {0}。请为你的账户 {1} 设置密码；之后将立即登录。",
+  "Herhaal het wachtwoord": "再次输入密码",
+  "Activeren en inloggen": "激活并登录",
+  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "此链接已过期或已被使用。请登录，或选择“忘记密码”。"
 }

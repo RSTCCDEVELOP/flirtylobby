@@ -53,6 +53,11 @@ def creator_index(request):
             mailed = creator.mail_quote(order, request.data.get("mail_to")) if order.status == "quote" else creator.mail(order, request.data.get("mail_to"))
         except Exception as e:  # noqa: BLE001 - the order is made; only the e-mail failed
             mail_error = str(e)[:300] or "De e-mail kon niet worden verstuurd."
+    elif order.person_id:  # not mailed: the contact person still gets his login, to follow or change the order (or quote)
+        try:
+            mailed = creator.mail_account(order)
+        except Exception as e:  # noqa: BLE001
+            mail_error = str(e)[:300] or "De e-mail kon niet worden verstuurd."
     return Response({"order": creator.brief(order), "mailed": mailed, "mail_error": mail_error}, status=201)
 
 

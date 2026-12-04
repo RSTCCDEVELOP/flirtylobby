@@ -548,6 +548,37 @@ def accept(order, user):
     return order
 
 
+def login_text(order, site, to=""):
+    """How the customer logs in: a new account gets a link to choose a password (and is logged in), an account with a password logs in as usual."""
+    from apps.accounts import activation
+
+    u = order.person
+    url = activation.link(u, site) if u and (not to or to.lower() == (u.email or "").lower()) else ""  # the link only goes to his own address
+    if url:
+        return f"Er is een account voor je gemaakt met dit e-mailadres. Kies je wachtwoord en log meteen in via deze link (30 dagen geldig):\n{url}\n"
+    return f"Log in op {site}/login met dit e-mailadres. Wachtwoord kwijt? Kies dan 'Wachtwoord vergeten'.\n"
+
+
+def mail_account(order):
+    """Only the login (when the order or quote itself was not mailed): the customer gets his account and follows or changes his order."""
+    from apps.communication import sending
+
+    from . import system
+
+    d = order.data or {}
+    to = str(d.get("contact_email") or (order.person.email if order.person else "") or "").strip()
+    site = system.origin(system.get()["frontend_url"]).rstrip("/")
+    if "@" not in to or not site:
+        return ""
+    what = "offerte" if order.status == "quote" else "order"
+    body = (f"Beste {d.get('contact_first_name') or ''},\n\n"
+            f"Er staat een {what} klaar voor je nieuwe easy2edit-website {d.get('site_name') or ''}. "
+            + ("Op je dashboard bekijk je de offerte, pas je hem aan of geef je akkoord.\n\n" if what == "offerte" else "Op je dashboard volg je de status van je order en de implementatie.\n\n")
+            + login_text(order, site, to))
+    sending.send_email(to, "Je account voor easy2edit", body, force_real=True)
+    return to
+
+
 def mail_quote(order, to=None):
     """Tell the customer that a quote is ready: he looks at it, changes it or approves it on his dashboard."""
     from apps.communication import sending
@@ -561,8 +592,7 @@ def mail_quote(order, to=None):
     site = system.origin(system.get()["frontend_url"]).rstrip("/")
     body = (f"Beste {d.get('contact_first_name') or ''},\n\n"
             f"Er staat een offerte klaar voor je nieuwe easy2edit-website {d.get('site_name') or ''}.\n\n"
-            + (f"Bekijk de offerte op {site}/dashboard/mijn-order: log in met dit e-mailadres (heb je nog geen wachtwoord? Kies dan 'Wachtwoord vergeten'). "
-               f"Je kunt de offerte daar aanpassen of akkoord geven. Na je akkoord krijg je de installatiecode en de licentiesleutel.\n" if site else
+            + (f"Je kunt de offerte op je dashboard bekijken, aanpassen of akkoord geven. Na je akkoord krijg je de installatiecode en de licentiesleutel.\n\n{login_text(order, site, to)}" if site else
                "Log in op je dashboard om de offerte te bekijken, aan te passen of akkoord te geven.\n")
             + "\nHoe werkt het:\n" + "".join(f"- {x}\n" for x in how_lines(d, names_for(d, order.reseller))))
     sending.send_email(to, "Je offerte voor easy2edit", body, force_real=True)
@@ -783,7 +813,7 @@ def mail(order, to=None):
             f"Licentiesleutel: {order.licence}\n\n"
             f"Vul bij de eerste stap van de installatie de licentiesleutel en deze installatiecode in:\n\n{order.code}\n\n"
             f"Daarna staan je gegevens, de installatie en de hosting al klaar en hoef je niet te betalen. De code is geldig tot {order.expires_at.date().strftime('%d-%m-%Y') if order.expires_at else ''}.\n"
-            + (f"\nDe status van je order en de implementatie volg je op {site}/login met dit e-mailadres (tegel 'Mijn easy2edit-order'). Heb je nog geen wachtwoord? Kies dan 'Wachtwoord vergeten'.\n" if site else "")
+            + (f"\nDe status van je order en de implementatie volg je op je dashboard (tegel 'Mijn easy2edit-order').\n\n{login_text(order, site, to)}" if site else "")
             + "\nHoe werkt het:\n" + "".join(f"- {x}\n" for x in how_lines(d, names_for(d, order.reseller))))
     sending.send_email(to, "Je installatiecode voor easy2edit", body, code=order.code, force_real=True)
     order.mailed_to = to[:160]
