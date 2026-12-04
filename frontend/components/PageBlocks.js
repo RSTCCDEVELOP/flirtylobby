@@ -32,6 +32,7 @@ import { BgControls, BgLayer } from "./SectionBg";
 import Tabs from "./Tabs";
 import PageButtonPopup from "./PageButtonPopup";
 import PageAddMenu from "./PageAddMenu";
+import { gridPreset } from "./GridPresets";
 import { anchorFromEvent, anchorStyle } from "../lib/anchor";
 import ComponentPicker from "./ComponentPicker";
 import EditorShell from "./EditorShell";
@@ -360,6 +361,23 @@ export default function PageBlocks({ pageKey, title = "" }) {
     cells[0].items.push({ id: uid(), type: "heading", ref: "", style: { tag: "k1" } }, { id: uid(), type: "text", ref: "" });
     return { id: uid(), cols: n, gap: "lg", hero: "custom", screen: true, inner: true, top: "touch", h_mode: "pct", h: 10, padding: { t: 96, b: 96 }, style: { bg: hero.bg === "dark" ? "#111827" : themeHex("--blue", "#1b97d3"), bg_a: 100, color: "#ffffff", radius: 0 }, cells };
   };
+  // a ready-made grid (GridPresets): one or more blocks with columns, empty or with example parts; added after the block `after` (null = at the top, undefined = at the end)
+  const gridRows = (key) => (gridPreset(key)?.rows || []).map((pr) => {
+    const row = makeRow(pr.w);
+    row.cells.forEach((c, i) => {
+      if (pr.al) c.halign = pr.al;
+      if (pr.va) c.valign = pr.va;
+      c.items = (pr.c[i] || []).map((t) => { const it = makeItem(t); if (it.style) { delete it.style.w; if (t === "heading" && pr.w.length > 2) it.style.tag = "k3"; if (!Object.keys(it.style).length) delete it.style; } return it; });
+    });
+    return row;
+  });
+  const addGridAt = (key, after) => {
+    const rows = gridRows(key);
+    if (!rows.length) return;
+    setInsAt(undefined);
+    change((l) => { const i = after ? l.rows.findIndex((x) => x.id === after) : -1; const at = after === undefined || (after && i < 0) ? l.rows.length : after ? i + 1 : 0; l.rows.splice(at, 0, ...rows); return l; });
+    setCurCell(rows[rows.length - 1].cells[0].id);
+  };
   const addRowAt = (widths, after, hero) => { setInsAt(undefined); change((l) => { const at = after ? l.rows.findIndex((x) => x.id === after) + 1 : 0; l.rows.splice(at, 0, makeRow(Array.isArray(widths) ? widths : Array.from({ length: widths }, () => "auto"), hero)); return l; }); };
   const insertBar = (after) => {
     const key = after || "top", open = insAt === key;
@@ -466,6 +484,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
   const dropPanel = (cid, beforeId) => {
     const pd = panelDrag(); setPanelDrag(null);
     if (!pd) return;
+    if (pd.kind === "grid") { addGridAt(pd.grid, layout.rows.find((r) => r.cells.some((c) => c.id === cid))?.id); return; }  // a grid is never put inside a column: it comes after the block of that column
     const it = itemFromPanel(pd);
     change((l) => { const cell = l.rows.flatMap((r) => r.cells).find((c) => c.id === cid); if (!cell) return l; const at = beforeId ? cell.items.findIndex((x) => x.id === beforeId) : -1; cell.items.splice(at < 0 ? cell.items.length : at, 0, it); return l; });
     setCurCell(cid); afterPanelDrop(pd, it);
@@ -473,6 +492,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
   const dropPanelRow = (after) => {
     const pd = panelDrag(); setPanelDrag(null);
     if (!pd) return;
+    if (pd.kind === "grid") { addGridAt(pd.grid, after || null); return; }
     const it = itemFromPanel(pd), row = makeRow(["auto"]);
     row.cells[0].items.push(it);
     change((l) => { const at = after ? l.rows.findIndex((x) => x.id === after) + 1 : 0; l.rows.splice(at, 0, row); return l; });
@@ -763,6 +783,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
       onComponent={(comp) => addToPage(compItem(comp))}
       objectGroups={objOn ? objGroups : null} onObject={(slug) => addToPage(makeItem("object", slug))}
       mediaOn={mediaOn} onMedia={addMedia} onMediaKind={addMediaKind}
+      onGrid={(key) => addGridAt(key, targetRow?.id)}
       onClose={() => {}} />
   ) : null;
   const sbStructure = shell ? (
@@ -1113,7 +1134,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
                       {clip?.kind === "item" && <button type="button" className="btn sm" title={tx("Het gekopieerde onderdeel hier plakken")} onClick={() => pasteItem(c.id, null)}>{PasteIcon} {tx("Plakken")}</button>}
                       <button type="button" className="btn sm primary pb-addbtn" onClick={() => setMenu(menu === c.id ? null : c.id)}>+ {tx("Toevoegen")}</button>
                       {menu === c.id && (
-                        <PageAddMenu cols={r.cols} objectCount={objOn ? objects.length : undefined} onAdd={(type, widget) => addItem(c.id, type, "", widget)} onCols={(n) => { setMenu(null); setRow(r.id, { cols: n }); }} onObjects={() => { setMenu(null); setObjQ(""); setObjPop({ cell: c.id, row: r.id }); }} onComponents={() => { setMenu(null); setCompPop({ cell: c.id }); }} onComponent={(comp) => { setMenu(null); addComponent(c.id, comp); }} onClose={() => setMenu(null)} />
+                        <PageAddMenu cols={r.cols} objectCount={objOn ? objects.length : undefined} onGrid={(key) => { setMenu(null); addGridAt(key, r.id); }} onAdd={(type, widget) => addItem(c.id, type, "", widget)} onCols={(n) => { setMenu(null); setRow(r.id, { cols: n }); }} onObjects={() => { setMenu(null); setObjQ(""); setObjPop({ cell: c.id, row: r.id }); }} onComponents={() => { setMenu(null); setCompPop({ cell: c.id }); }} onComponent={(comp) => { setMenu(null); addComponent(c.id, comp); }} onClose={() => setMenu(null)} />
                       )}
                     </span>
                   </div>

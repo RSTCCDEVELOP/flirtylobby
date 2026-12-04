@@ -5772,3 +5772,22 @@ html[data-box="boxed"] .site-header, html[data-box="boxed"] .site-footer { max-w
 .kvk-hit { transition: border-color .15s, background .15s; }
 .kvk-hit:hover, .kvk-hit:focus-visible { border-color: var(--blue, #2f7de1) !important; background: color-mix(in srgb, var(--blue, #2f7de1) 11%, var(--card, #fff)) !important; outline: none; }
 .kvk-hit:hover .e2e-btn { background: var(--blue, #2f7de1) !important; color: #fff !important; }
+
+/* Elements panel > Raster: ready-made grids (GridPresets.js), a small drawing per grid */
+.pb-gridgroups { display: grid; gap: .3rem; }
+.pb-gridhead { display: flex; align-items: center; gap: .35rem; margin: .7rem 0 .35rem; font-size: .85rem; }
+.pb-gridtiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .5rem; }
+.pb-gridtile { display: grid; gap: .35rem; padding: .5rem; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--text) 3%, var(--card)); color: var(--text); cursor: pointer; font: inherit; text-align: center; }
+.pb-gridtile:hover, .pb-gridtile:focus-visible { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 7%, var(--card)); }
+.pb-gridtile[draggable=true] { cursor: grab; }
+.pb-gridtile > small { font-size: .74rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-gridprev { display: flex; flex-direction: column; gap: 3px; height: 64px; padding: 4px; border-radius: 6px; background: var(--card); }
+.pb-gridprev-row { display: flex; gap: 3px; flex: 1; min-height: 0; }
+.pb-gridprev-cell { display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 2px; padding: 3px; min-width: 0; border-radius: 3px; overflow: hidden;
+  background: color-mix(in srgb, var(--muted) 18%, transparent); border: 1px dashed color-mix(in srgb, var(--muted) 45%, transparent); }
+.pb-gridprev-cell.mid { align-items: center; } .pb-gridprev-cell.vmid { justify-content: center; }
+.pb-gridprev-cell i { display: block; flex: none; border-radius: 2px; background: color-mix(in srgb, var(--muted) 70%, transparent); }
+.pb-gridprev-cell i.gp-heading { width: 70%; height: 4px; background: var(--text); opacity: .75; }
+.pb-gridprev-cell i.gp-text { width: 90%; height: 5px; background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--muted) 70%, transparent) 0 1.5px, transparent 1.5px 3px); }
+.pb-gridprev-cell i.gp-image { width: 100%; flex: 1 1 auto; min-height: 6px; background: color-mix(in srgb, var(--blue) 35%, transparent); }
+.pb-gridprev-cell i.gp-button { width: 34%; height: 4px; border-radius: 99px; background: var(--blue); }

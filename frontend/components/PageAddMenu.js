@@ -18,6 +18,7 @@ import Loading from "./Loading";
 import WidgetFrame from "./WidgetFrame";
 import WidgetCategories, { ViewToggle, useWidgetView, widgetGroups, widgetTree } from "./WidgetCategories";
 import { matches } from "../lib/useView";
+import { GridTiles } from "./GridPresets";
 
 // One-colour icons (they follow the colour of the text)
 const I = (d) => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>;
@@ -66,7 +67,7 @@ const GROUPS = [
 
 // The pop-up of "+ Toevoegen" in a block (edit mode): tabs (basis, media, company, layout, system), each with parts with an icon and a line of explanation; search over all of them.
 // onAdd(type, widget), onCols(n), onObjects(); cols = the number of columns now; objectCount = how many system objects there are (undefined = the module is off).
-export default function PageAddMenu({ cols, objectCount, onAdd, onCols, onObjects, onComponents, onComponent, objectGroups = null, onObject = null, mediaOn = false, onMedia = null, onMediaKind = null, onClose }) {
+export default function PageAddMenu({ cols, objectCount, onAdd, onCols, onObjects, onComponents, onComponent, objectGroups = null, onObject = null, mediaOn = false, onMedia = null, onMediaKind = null, onGrid = null, onClose }) {
   const [q, setQ] = useState("");
   const [tab, setTab] = useState("basis");
   const [shut, setShut] = useState(() => { try { return JSON.parse(localStorage.getItem("pb-comp-shut") || "{}"); } catch { return {}; } });  // the groups of the components that are folded (remembered)
@@ -80,7 +81,7 @@ export default function PageAddMenu({ cols, objectCount, onAdd, onCols, onObject
   const widgetItems = (objectGroups || []).flatMap((g) => g.items).filter((o) => o.kind === "widget");  // the installed widgets: each with its example, to click or drag onto the page
   const [wView, setWView] = useWidgetView();
   const [wCat, setWCat] = useState(""); const [wSub, setWSub] = useState("");  // the chosen category and sub category of the widgets
-  const tabs = [...GROUPS.map(([k, l]) => [k, l]), ["componenten", "Componenten"], ["widgets", "Widgets"], ...(objectCount !== undefined ? [["systeem", "Systeem"]] : [])];
+  const tabs = [...GROUPS.slice(0, 1).map(([k, l]) => [k, l]), ...(onGrid ? [["raster", "Raster"]] : []), ...GROUPS.slice(1).map(([k, l]) => [k, l]), ["componenten", "Componenten"], ["widgets", "Widgets"], ...(objectCount !== undefined ? [["systeem", "Systeem"]] : [])];
   const tile = ([type, widget, label, desc, icon]) => (
     <button type="button" key={`${type}-${widget}`} className="pb-addtile" onClick={() => onAdd(type, widget)} {...dragProps({ kind: "basic", type, widget })}>
       <span className="pb-addico">{ICON[icon]}</span>
@@ -146,12 +147,14 @@ export default function PageAddMenu({ cols, objectCount, onAdd, onCols, onObject
             <>
               {hits.length > 0 && <div className="pb-addgrid">{hits.map((h) => (h === "obj" ? objTile : tile(h)))}</div>}
               {objHits.length > 0 && onObject && <><h4 style={{ margin: ".7rem 0 .3rem" }}>{tx("Systeemobjecten")}</h4><div className="pb-addgrid">{objHits.map((o) => <button type="button" key={o.slug} className="pb-addtile" onClick={() => onObject(o.slug)} title={o.slug} {...dragProps({ kind: "object", slug: o.slug })}><span className="pb-addico">{ICON.object}</span><span className="pb-addtext"><strong>{o.name}</strong><small>{tx(o.label)}</small></span></button>)}</div></>}
+              {onGrid && <GridTiles onGrid={onGrid} dragProps={dragProps} find={find} />}
               {comps.some(compMatch) && <><h4 style={{ margin: ".7rem 0 .3rem" }}>{tx("Componenten")}</h4><div className="pb-addgrid">{comps.filter(compMatch).map(compTile)}</div></>}
             </>
           ) : <p className="muted" style={{ padding: ".6rem" }}>{tx("Niets gevonden.")}</p>
         ) : (
           <>
             {GROUPS.filter(([k]) => k === tab).map(([k, , items]) => <div className="pb-addgrid" key={k}>{items.map(tile)}</div>)}
+            {tab === "raster" && onGrid && <GridTiles onGrid={onGrid} dragProps={dragProps} />}
             {tab === "opmaak" && colsRow}
             {tab === "componenten" && compList}
             {tab === "widgets" && (() => {
