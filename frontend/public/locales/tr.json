@@ -10469,5 +10469,7 @@
   "Login mailen": "Girişi e-postala",
   "Offerte opnieuw mailen": "Teklifi yeniden e-postala",
   "De login is gemaild naar {0}.": "Giriş {0} adresine gönderildi.",
-  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "Müşteriye girişini yeniden gönder (henüz şifresi yoksa şifre seçme bağlantısıyla). Henüz hesabı yoksa şimdi oluşturulur."
+  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "Müşteriye girişini yeniden gönder (henüz şifresi yoksa şifre seçme bağlantısıyla). Henüz hesabı yoksa şimdi oluşturulur.",
+  "Deze link is niet meer geldig": "Bu bağlantı artık geçerli değil",
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "Hesabını etkinleştirme bağlantısının süresi doldu veya zaten kullanıldı. Zaten bir şifre seçtin mi? O zaman giriş yap. Şifreni mi unuttun? Giriş sayfasında 'Şifremi unuttum'u seç."
 }

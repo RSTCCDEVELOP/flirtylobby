@@ -10503,5 +10503,7 @@
   "Login mailen": "E-mail login",
   "Offerte opnieuw mailen": "E-mail quote again",
   "De login is gemaild naar {0}.": "The login was e-mailed to {0}.",
-  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "E-mail the customer their login again (with a link to choose a password if they have none yet). If they have no account yet, it is created now."
+  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "E-mail the customer their login again (with a link to choose a password if they have none yet). If they have no account yet, it is created now.",
+  "Deze link is niet meer geldig": "This link is no longer valid",
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "The link to activate your account has expired or was already used. Already chose a password? Then log in. Forgot your password? Choose 'Forgot password' on the login page."
 }

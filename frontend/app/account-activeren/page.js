@@ -28,11 +28,13 @@ export default function ActivateAccount() {
   const [pw2, setPw2] = useState("");
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [gone, setGone] = useState(false);  // the link is no longer valid (expired, used, or wrong)
 
   useEffect(() => {
     const tok = new URLSearchParams(window.location.search).get("t") || "";
     setT(tok);
-    api("/auth/activate/check/", { method: "POST", body: { t: tok } }).then(setWho).catch((e) => setError(errorText(e)));
+    if (!tok) { setGone(true); return; }
+    api("/auth/activate/check/", { method: "POST", body: { t: tok } }).then(setWho).catch((e) => { if (e?.status === 410 || e?.status === 404 || e?.status === 400) setGone(true); else setError(errorText(e)); });
   }, []);
 
   const submit = async (e) => {
@@ -43,7 +45,7 @@ export default function ActivateAccount() {
       const r = await api("/auth/activate/", { method: "POST", body: { t, password: pw } });
       setToken(r.token);
       router.push("/dashboard");
-    } catch (err) { setError(errorText(err)); setBusy(false); }
+    } catch (err) { if (err?.status === 410) setGone(true); else setError(errorText(err)); setBusy(false); }
   };
 
   return (
@@ -51,8 +53,13 @@ export default function ActivateAccount() {
       <div className="login-theme"><LanguageSwitcher flags /><ThemeToggle /></div>
       <form className="card login-card" onSubmit={submit}>
         <Logo />
-        <h1>{tx("Account activeren")}</h1>
-        {who ? (
+        <h1>{gone ? tx("Deze link is niet meer geldig") : tx("Account activeren")}</h1>
+        {gone ? (
+          <>
+            <p className="muted" style={{ margin: 0 }}>{tx("De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.")}</p>
+            <Link className="btn primary" href="/login?next=/dashboard">{tx("Naar inloggen")}</Link>
+          </>
+        ) : who ? (
           <>
             <p className="muted" style={{ margin: 0 }}>{tx("Welkom {0}. Kies een wachtwoord voor je account {1}; daarna ben je meteen ingelogd.", who.first_name || "", who.email)}</p>
             <label>{tx("Nieuw wachtwoord")}
@@ -69,7 +76,7 @@ export default function ActivateAccount() {
         ) : error ? (
           <>
             <div className="alert">{error}</div>
-            <Link className="btn primary" href="/login">{tx("Naar inloggen")}</Link>
+            <Link className="btn primary" href="/login?next=/dashboard">{tx("Naar inloggen")}</Link>
           </>
         ) : <p className="muted">{tx("Bezig…")}</p>}
       </form>

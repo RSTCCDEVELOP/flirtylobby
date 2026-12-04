@@ -10469,5 +10469,7 @@
   "Login mailen": "发送登录信息",
   "Offerte opnieuw mailen": "重新发送报价",
   "De login is gemaild naar {0}.": "登录信息已发送至 {0}。",
-  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "重新向客户发送登录信息（如尚无密码，附设置密码的链接）。如尚无账户，现在创建。"
+  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "重新向客户发送登录信息（如尚无密码，附设置密码的链接）。如尚无账户，现在创建。",
+  "Deze link is niet meer geldig": "此链接已失效",
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "激活账户的链接已过期或已被使用。已经设置了密码？请登录。忘记密码？请在登录页面选择“忘记密码”。"
 }

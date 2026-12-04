@@ -10469,5 +10469,7 @@
   "Login mailen": "लॉगिन ई-मेल करें",
   "Offerte opnieuw mailen": "कोटेशन फिर से ई-मेल करें",
   "De login is gemaild naar {0}.": "लॉगिन {0} को ई-मेल किया गया।",
-  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "ग्राहक को उसका लॉगिन फिर से भेजें (पासवर्ड न हो तो उसे चुनने के लिंक के साथ)। अगर अभी खाता नहीं है तो अब बनाया जाएगा।"
+  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "ग्राहक को उसका लॉगिन फिर से भेजें (पासवर्ड न हो तो उसे चुनने के लिंक के साथ)। अगर अभी खाता नहीं है तो अब बनाया जाएगा।",
+  "Deze link is niet meer geldig": "यह लिंक अब मान्य नहीं है",
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "आपका खाता सक्रिय करने का लिंक समाप्त हो गया है या पहले ही उपयोग हो चुका है। पासवर्ड पहले ही चुन लिया है? तो लॉग इन करें। पासवर्ड भूल गए? लॉगिन पेज पर 'पासवर्ड भूल गए' चुनें।"
 }

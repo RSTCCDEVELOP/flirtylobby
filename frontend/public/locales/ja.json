@@ -10469,5 +10469,7 @@
   "Login mailen": "ログインをメール",
   "Offerte opnieuw mailen": "見積もりを再送",
   "De login is gemaild naar {0}.": "ログインを {0} に送信しました。",
-  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "顧客にログインを再送します（パスワード未設定の場合は設定用リンク付き）。アカウントがない場合は今作成されます。"
+  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "顧客にログインを再送します（パスワード未設定の場合は設定用リンク付き）。アカウントがない場合は今作成されます。",
+  "Deze link is niet meer geldig": "このリンクは無効になりました",
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "アカウント有効化のリンクは期限切れか、すでに使用されています。パスワードを設定済みならログインしてください。パスワードを忘れた場合は、ログインページで「パスワードを忘れた」を選んでください。"
 }

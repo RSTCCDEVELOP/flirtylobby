@@ -10469,5 +10469,7 @@
   "Login mailen": "إرسال تسجيل الدخول",
   "Offerte opnieuw mailen": "إعادة إرسال العرض",
   "De login is gemaild naar {0}.": "تم إرسال تسجيل الدخول إلى {0}.",
-  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "أعد إرسال تسجيل الدخول إلى العميل (مع رابط لاختيار كلمة مرور إن لم تكن لديه). إن لم يكن لديه حساب بعد، يُنشأ الآن."
+  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "أعد إرسال تسجيل الدخول إلى العميل (مع رابط لاختيار كلمة مرور إن لم تكن لديه). إن لم يكن لديه حساب بعد، يُنشأ الآن.",
+  "Deze link is niet meer geldig": "هذا الرابط لم يعد صالحًا",
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "انتهت صلاحية رابط تفعيل حسابك أو تم استخدامه. هل اخترت كلمة مرور بالفعل؟ سجّل الدخول إذن. نسيت كلمة المرور؟ اختر 'نسيت كلمة المرور' في صفحة تسجيل الدخول."
 }

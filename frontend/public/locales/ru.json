@@ -10469,5 +10469,7 @@
   "Login mailen": "Отправить вход",
   "Offerte opnieuw mailen": "Отправить предложение снова",
   "De login is gemaild naar {0}.": "Данные для входа отправлены на {0}.",
-  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "Снова отправить клиенту данные для входа (со ссылкой для выбора пароля, если его ещё нет). Если аккаунта ещё нет, он будет создан сейчас."
+  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "Снова отправить клиенту данные для входа (со ссылкой для выбора пароля, если его ещё нет). Если аккаунта ещё нет, он будет создан сейчас.",
+  "Deze link is niet meer geldig": "Эта ссылка больше не действительна",
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "Срок действия ссылки для активации аккаунта истёк или она уже использована. Уже выбрали пароль? Войдите. Забыли пароль? Выберите «Забыли пароль» на странице входа."
 }

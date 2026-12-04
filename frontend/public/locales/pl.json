@@ -10469,5 +10469,7 @@
   "Login mailen": "Wyślij login",
   "Offerte opnieuw mailen": "Wyślij ofertę ponownie",
   "De login is gemaild naar {0}.": "Login wysłano do {0}.",
-  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "Wyślij klientowi ponownie jego login (z linkiem do ustawienia hasła, jeśli jeszcze go nie ma). Jeśli nie ma jeszcze konta, zostanie teraz utworzone."
+  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "Wyślij klientowi ponownie jego login (z linkiem do ustawienia hasła, jeśli jeszcze go nie ma). Jeśli nie ma jeszcze konta, zostanie teraz utworzone.",
+  "Deze link is niet meer geldig": "Ten link nie jest już ważny",
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "Link do aktywacji konta wygasł lub został już użyty. Masz już hasło? Zaloguj się. Nie pamiętasz hasła? Wybierz 'Nie pamiętam hasła' na stronie logowania."
 }

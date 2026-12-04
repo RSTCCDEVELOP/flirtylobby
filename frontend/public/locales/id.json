@@ -10469,5 +10469,7 @@
   "Login mailen": "Kirim login",
   "Offerte opnieuw mailen": "Kirim ulang penawaran",
   "De login is gemaild naar {0}.": "Login telah dikirim ke {0}.",
-  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "Kirim ulang login pelanggan (dengan tautan untuk memilih kata sandi jika belum punya). Jika belum punya akun, akun dibuat sekarang."
+  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "Kirim ulang login pelanggan (dengan tautan untuk memilih kata sandi jika belum punya). Jika belum punya akun, akun dibuat sekarang.",
+  "Deze link is niet meer geldig": "Tautan ini tidak berlaku lagi",
+  "De link om je account te activeren is verlopen of al gebruikt. Heb je al een wachtwoord gekozen? Log dan in. Weet je je wachtwoord niet meer? Kies dan 'Wachtwoord vergeten' op de inlogpagina.": "Tautan untuk mengaktifkan akun Anda sudah kedaluwarsa atau sudah digunakan. Sudah memilih kata sandi? Silakan masuk. Lupa kata sandi? Pilih 'Lupa kata sandi' di halaman masuk."
 }
