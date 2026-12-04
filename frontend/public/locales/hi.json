@@ -10251,5 +10251,13 @@
   "Op {0} zijn geen nieuwe gegevens gevonden.": "{0} पर कोई नई जानकारी नहीं मिली।",
   "Gegevens gevonden op {0} en ingevuld.": "{0} पर जानकारी मिली और भर दी गई।",
   "Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.": "{0} पर पहले से easy2edit है ({1}, बिल्ड {2})। मानक इंस्टॉलेशन, होस्टिंग और अवधि API से लेकर भर दी गई हैं।",
-  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "वेबसाइट ने अपना इंस्टॉलेशन और होस्टिंग नहीं बताया: इन्हें स्वयं चुनें।"
+  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "वेबसाइट ने अपना इंस्टॉलेशन और होस्टिंग नहीं बताया: इन्हें स्वयं चुनें।",
+  "Vul eerst het adres van de website in.": "पहले वेबसाइट का पता भरें।",
+  "Dit is een easy2edit-website ({0}, build {1}): de gegevens zijn via de API opgehaald en ingevuld, ook de standaard installatie en de hosting.": "यह एक easy2edit वेबसाइट है ({0}, बिल्ड {1}): जानकारी API से लेकर भर दी गई है, मानक इंस्टॉलेशन और होस्टिंग सहित।",
+  "De website is gelezen: {0} gegevens ingevuld.": "वेबसाइट पढ़ी गई: {0} जानकारियाँ भरी गईं।",
+  "De website bestaat, maar er zijn geen nieuwe gegevens op gevonden.": "वेबसाइट मौजूद है, पर उस पर कोई नई जानकारी नहीं मिली।",
+  "Deze website is niet bereikbaar.": "यह वेबसाइट उपलब्ध नहीं है।",
+  "Lees de website en vul de naam en de gegevens in; bij een easy2edit-website via de API": "वेबसाइट पढ़ें और नाम व जानकारी भरें; easy2edit वेबसाइट के लिए API से",
+  "Lezen": "पढ़ें",
+  "Lezen…": "पढ़ रहे हैं…"
 }

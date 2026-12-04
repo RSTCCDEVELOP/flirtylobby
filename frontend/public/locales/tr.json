@@ -10251,5 +10251,13 @@
   "Op {0} zijn geen nieuwe gegevens gevonden.": "{0} üzerinde yeni bilgi bulunamadı.",
   "Gegevens gevonden op {0} en ingevuld.": "Bilgiler {0} üzerinde bulundu ve dolduruldu.",
   "Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.": "{0} üzerinde zaten easy2edit var ({1}, build {2}). Standart kurulum, barındırma ve dönem API üzerinden alınıp dolduruldu.",
-  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "Web sitesi kurulumunu ve barındırmasını bildirmedi: bunları kendiniz seçin."
+  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "Web sitesi kurulumunu ve barındırmasını bildirmedi: bunları kendiniz seçin.",
+  "Vul eerst het adres van de website in.": "Önce web sitesinin adresini girin.",
+  "Dit is een easy2edit-website ({0}, build {1}): de gegevens zijn via de API opgehaald en ingevuld, ook de standaard installatie en de hosting.": "Bu bir easy2edit web sitesi ({0}, build {1}): bilgiler API üzerinden alınıp dolduruldu, standart kurulum ve barındırma dahil.",
+  "De website is gelezen: {0} gegevens ingevuld.": "Web sitesi okundu: {0} bilgi dolduruldu.",
+  "De website bestaat, maar er zijn geen nieuwe gegevens op gevonden.": "Web sitesi var, ancak yeni bilgi bulunamadı.",
+  "Deze website is niet bereikbaar.": "Bu web sitesine ulaşılamıyor.",
+  "Lees de website en vul de naam en de gegevens in; bij een easy2edit-website via de API": "Web sitesini oku, adı ve bilgileri doldur; easy2edit sitesinde API üzerinden",
+  "Lezen": "Oku",
+  "Lezen…": "Okunuyor…"
 }

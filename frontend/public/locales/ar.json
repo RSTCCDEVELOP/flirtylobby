@@ -10251,5 +10251,13 @@
   "Op {0} zijn geen nieuwe gegevens gevonden.": "لم يُعثر على بيانات جديدة في {0}.",
   "Gegevens gevonden op {0} en ingevuld.": "تم العثور على البيانات في {0} وتعبئتها.",
   "Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.": "يعمل easy2edit بالفعل على {0} ({1}، الإصدار {2}). تم جلب التثبيت القياسي والاستضافة والمدة عبر واجهة API وتعبئتها.",
-  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "لم يُبلغ الموقع عن تثبيته واستضافته: اخترهما بنفسك."
+  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "لم يُبلغ الموقع عن تثبيته واستضافته: اخترهما بنفسك.",
+  "Vul eerst het adres van de website in.": "أدخل عنوان الموقع أولاً.",
+  "Dit is een easy2edit-website ({0}, build {1}): de gegevens zijn via de API opgehaald en ingevuld, ook de standaard installatie en de hosting.": "هذا موقع easy2edit ({0}، الإصدار {1}): تم جلب البيانات عبر واجهة API وتعبئتها، بما في ذلك التثبيت القياسي والاستضافة.",
+  "De website is gelezen: {0} gegevens ingevuld.": "تمت قراءة الموقع: تم ملء {0} من البيانات.",
+  "De website bestaat, maar er zijn geen nieuwe gegevens op gevonden.": "الموقع موجود، لكن لم يُعثر على بيانات جديدة.",
+  "Deze website is niet bereikbaar.": "لا يمكن الوصول إلى هذا الموقع.",
+  "Lees de website en vul de naam en de gegevens in; bij een easy2edit-website via de API": "اقرأ الموقع واملأ الاسم والبيانات؛ لموقع easy2edit عبر API",
+  "Lezen": "قراءة",
+  "Lezen…": "جارٍ القراءة…"
 }

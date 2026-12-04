@@ -10285,5 +10285,13 @@
   "Op {0} zijn geen nieuwe gegevens gevonden.": "No new details were found on {0}.",
   "Gegevens gevonden op {0} en ingevuld.": "Details found on {0} and filled in.",
   "Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.": "{0} already runs easy2edit ({1}, build {2}). The default installation, the hosting and the period were fetched through the API and filled in.",
-  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "The website did not report its installation and hosting: choose them yourself."
+  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "The website did not report its installation and hosting: choose them yourself.",
+  "Vul eerst het adres van de website in.": "First fill in the address of the website.",
+  "Dit is een easy2edit-website ({0}, build {1}): de gegevens zijn via de API opgehaald en ingevuld, ook de standaard installatie en de hosting.": "This is an easy2edit website ({0}, build {1}): the details were fetched through the API and filled in, including the default installation and the hosting.",
+  "De website is gelezen: {0} gegevens ingevuld.": "The website was read: {0} details filled in.",
+  "De website bestaat, maar er zijn geen nieuwe gegevens op gevonden.": "The website exists, but no new details were found on it.",
+  "Deze website is niet bereikbaar.": "This website cannot be reached.",
+  "Lees de website en vul de naam en de gegevens in; bij een easy2edit-website via de API": "Read the website and fill in the name and the details; for an easy2edit website through the API",
+  "Lezen": "Read",
+  "Lezen…": "Reading…"
 }

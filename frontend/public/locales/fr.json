@@ -10251,5 +10251,13 @@
   "Op {0} zijn geen nieuwe gegevens gevonden.": "Aucune nouvelle donnée trouvée sur {0}.",
   "Gegevens gevonden op {0} en ingevuld.": "Données trouvées sur {0} et remplies.",
   "Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.": "{0} utilise déjà easy2edit ({1}, build {2}). L'installation standard, l'hébergement et la période ont été récupérés via l'API et remplis.",
-  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "Le site n'a pas transmis son installation ni son hébergement : choisissez-les vous-même."
+  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "Le site n'a pas transmis son installation ni son hébergement : choisissez-les vous-même.",
+  "Vul eerst het adres van de website in.": "Saisissez d'abord l'adresse du site web.",
+  "Dit is een easy2edit-website ({0}, build {1}): de gegevens zijn via de API opgehaald en ingevuld, ook de standaard installatie en de hosting.": "C'est un site easy2edit ({0}, build {1}) : les données ont été récupérées via l'API et remplies, y compris l'installation standard et l'hébergement.",
+  "De website is gelezen: {0} gegevens ingevuld.": "Le site a été lu : {0} données remplies.",
+  "De website bestaat, maar er zijn geen nieuwe gegevens op gevonden.": "Le site existe, mais aucune nouvelle donnée n'y a été trouvée.",
+  "Deze website is niet bereikbaar.": "Ce site web est injoignable.",
+  "Lees de website en vul de naam en de gegevens in; bij een easy2edit-website via de API": "Lire le site et remplir le nom et les données ; pour un site easy2edit via l'API",
+  "Lezen": "Lire",
+  "Lezen…": "Lecture…"
 }

@@ -10251,5 +10251,13 @@
   "Op {0} zijn geen nieuwe gegevens gevonden.": "Tidak ada data baru yang ditemukan di {0}.",
   "Gegevens gevonden op {0} en ingevuld.": "Data ditemukan di {0} dan diisi.",
   "Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.": "{0} sudah menjalankan easy2edit ({1}, build {2}). Instalasi standar, hosting, dan periode diambil melalui API dan diisi.",
-  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "Situs web tidak melaporkan instalasi dan hostingnya: pilih sendiri."
+  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "Situs web tidak melaporkan instalasi dan hostingnya: pilih sendiri.",
+  "Vul eerst het adres van de website in.": "Isi dulu alamat situs web.",
+  "Dit is een easy2edit-website ({0}, build {1}): de gegevens zijn via de API opgehaald en ingevuld, ook de standaard installatie en de hosting.": "Ini situs easy2edit ({0}, build {1}): data diambil melalui API dan diisi, termasuk instalasi standar dan hosting.",
+  "De website is gelezen: {0} gegevens ingevuld.": "Situs web telah dibaca: {0} data diisi.",
+  "De website bestaat, maar er zijn geen nieuwe gegevens op gevonden.": "Situs web ada, tetapi tidak ditemukan data baru.",
+  "Deze website is niet bereikbaar.": "Situs web ini tidak dapat dijangkau.",
+  "Lees de website en vul de naam en de gegevens in; bij een easy2edit-website via de API": "Baca situs web dan isi nama serta datanya; untuk situs easy2edit melalui API",
+  "Lezen": "Baca",
+  "Lezen…": "Membaca…"
 }

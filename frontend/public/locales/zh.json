@@ -10251,5 +10251,13 @@
   "Op {0} zijn geen nieuwe gegevens gevonden.": "在 {0} 上未找到新的资料。",
   "Gegevens gevonden op {0} en ingevuld.": "已在 {0} 上找到资料并填写。",
   "Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.": "{0} 上已运行 easy2edit（{1}，版本 {2}）。已通过 API 获取并填写标准安装、主机和期限。",
-  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "该网站未报告其安装和主机：请自行选择。"
+  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "该网站未报告其安装和主机：请自行选择。",
+  "Vul eerst het adres van de website in.": "请先填写网站地址。",
+  "Dit is een easy2edit-website ({0}, build {1}): de gegevens zijn via de API opgehaald en ingevuld, ook de standaard installatie en de hosting.": "这是一个 easy2edit 网站（{0}，版本 {1}）：已通过 API 获取并填写资料，包括标准安装和主机。",
+  "De website is gelezen: {0} gegevens ingevuld.": "已读取网站：填写了 {0} 项资料。",
+  "De website bestaat, maar er zijn geen nieuwe gegevens op gevonden.": "网站存在，但未找到新的资料。",
+  "Deze website is niet bereikbaar.": "无法访问此网站。",
+  "Lees de website en vul de naam en de gegevens in; bij een easy2edit-website via de API": "读取网站并填写名称和资料；easy2edit 网站通过 API",
+  "Lezen": "读取",
+  "Lezen…": "读取中…"
 }

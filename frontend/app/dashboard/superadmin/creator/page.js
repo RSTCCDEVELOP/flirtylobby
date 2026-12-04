@@ -72,16 +72,38 @@ export default function Creator() {
   const missing = (i) => STEPS[i][2].filter((k) => !String(f[k] || "").trim());
   // Next in the Website step: is there already an easy2edit at this address? Then its data come through the API: the installation, the hosting and the period (and empty basic fields).
   const [found, setFound] = useState(null);
-  async function lookupSite() {
+  async function lookupSite(force = false) {
     const url = String(f.frontend_url || "").trim();
-    if (!url || found?.url === url) return;
+    if (!url || (!force && found?.url === url)) return found?.r || null;
     try {
       const r = await api(`/easy2edit/creator/lookup/?url=${encodeURIComponent(url)}`);
-      if (!r?.found) { setFound({ url, r: null }); return; }
+      if (!r?.found) { setFound({ url, r: null }); return null; }
       const fill = r.fill || {};
       setF((o) => { const n = { ...o }; Object.entries(fill).forEach(([k, v]) => { if (["preset", "hosting", "renew_months", "license_until"].includes(k) || !String(o[k] || "").trim()) n[k] = v; }); return n; });
       setFound({ url, r });
-    } catch { setFound({ url, r: null }); }
+      return r;
+    } catch { setFound({ url, r: null }); return null; }
+  }
+  // The button Read behind the address: is it an easy2edit website (Site manager, its API)? Then its data first. Then the website itself is read (name, company, KVK, VAT, address, e-mail, phone).
+  const [read, setRead] = useState({ busy: false, msg: null });
+  async function readSite() {
+    const url = String(f.frontend_url || "").trim();
+    if (!url) { setRead({ busy: false, msg: { ok: false, text: tx("Vul eerst het adres van de website in.") } }); return; }
+    setRead({ busy: true, msg: null });
+    const e2e = await lookupSite(true);
+    let web = null, why = "";
+    try { web = await api("/entities/kvk/web/", { method: "POST", body: { url } }); } catch (x) { why = errorText(x); }
+    const g = web?.fields || {}; const v = (x) => String(x || "").trim();
+    const title = v(web?.content?.title).split(/\s+[|\-–—]\s+/)[0];
+    const map = { site_name: title, company_name: v(g.company_name) || v(g.legal_name), kvk: v(g.registration_no), vat_id: v(g.vat_no), street: v(g.street), house_number: v(g.house_number),
+      postal_code: v(g.postal_code), city: v(g.city), country: v(g.country), contact_email: v(g.email), phone: v(g.phone) };
+    const add = Object.fromEntries(Object.entries(map).filter(([k, x]) => x && !v(f[k]) && !(e2e?.fill || {})[k]));
+    if (Object.keys(add).length) { setF((o) => ({ ...o, ...add })); setErrs((x) => ({ ...x, ...Object.fromEntries(Object.keys(add).map((k) => [k, ""])) })); }
+    const n = Object.keys(add).length + Object.keys(e2e?.fill || {}).length;
+    if (e2e) setRead({ busy: false, msg: { ok: true, text: tx("Dit is een easy2edit-website ({0}, build {1}): de gegevens zijn via de API opgehaald en ingevuld, ook de standaard installatie en de hosting.", e2e.site?.name || url, e2e.site?.build || "-") } });
+    else if (web && n) setRead({ busy: false, msg: { ok: true, text: tx("De website is gelezen: {0} gegevens ingevuld.", n) } });
+    else if (web) setRead({ busy: false, msg: { ok: false, text: tx("De website bestaat, maar er zijn geen nieuwe gegevens op gevonden.") } });
+    else setRead({ busy: false, msg: { ok: false, text: why || tx("Deze website is niet bereikbaar.") } });
   }
   const next = async () => {
     const m = missing(step); if (m.length) { setErrs(Object.fromEntries(m.map((k) => [k, "Dit veld is verplicht."]))); return; }
@@ -158,7 +180,14 @@ export default function Creator() {
             <div className="form-grid">
               {field("site_name", "Naam van de website")}
               {field("company_name", "Bedrijfsnaam")}
-              {field("frontend_url", "Adres van de website", { placeholder: "www.voorbeeld.nl" })}
+              <label className={errs.frontend_url ? "invalid" : ""}>{tx("Adres van de website")}
+                <span style={{ display: "flex", gap: ".5rem" }}>
+                  <input value={f.frontend_url || ""} onChange={set("frontend_url")} placeholder="www.voorbeeld.nl" style={{ flex: 1, minWidth: 0 }} />
+                  <button type="button" className="btn primary" disabled={read.busy} onClick={readSite} title={tx("Lees de website en vul de naam en de gegevens in; bij een easy2edit-website via de API")} style={{ display: "inline-flex", alignItems: "center", gap: ".35rem" }}><IconSearch width={14} height={14} /> {read.busy ? tx("Lezen…") : tx("Lezen")}</button>
+                </span>
+                {errs.frontend_url && <small className="err">{tx(errs.frontend_url)}</small>}
+                {read.msg && <small className={read.msg.ok ? "" : "err"} style={read.msg.ok ? { color: "var(--ok, #1a7f37)" } : undefined}>{read.msg.text}</small>}
+              </label>
               {field("kvk", "KVK-nummer")}
               {field("vat_id", "Btw-nummer")}
             </div>

@@ -10251,5 +10251,13 @@
   "Op {0} zijn geen nieuwe gegevens gevonden.": "На {0} новых данных не найдено.",
   "Gegevens gevonden op {0} en ingevuld.": "Данные найдены на {0} и заполнены.",
   "Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.": "На {0} уже установлен easy2edit ({1}, сборка {2}). Стандартная установка, хостинг и период получены через API и заполнены.",
-  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "Сайт не сообщил свою установку и хостинг: выберите их сами."
+  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "Сайт не сообщил свою установку и хостинг: выберите их сами.",
+  "Vul eerst het adres van de website in.": "Сначала введите адрес сайта.",
+  "Dit is een easy2edit-website ({0}, build {1}): de gegevens zijn via de API opgehaald en ingevuld, ook de standaard installatie en de hosting.": "Это сайт easy2edit ({0}, сборка {1}): данные получены через API и заполнены, включая стандартную установку и хостинг.",
+  "De website is gelezen: {0} gegevens ingevuld.": "Сайт прочитан: заполнено данных — {0}.",
+  "De website bestaat, maar er zijn geen nieuwe gegevens op gevonden.": "Сайт существует, но новых данных на нём не найдено.",
+  "Deze website is niet bereikbaar.": "Этот сайт недоступен.",
+  "Lees de website en vul de naam en de gegevens in; bij een easy2edit-website via de API": "Прочитать сайт и заполнить название и данные; для сайта easy2edit через API",
+  "Lezen": "Прочитать",
+  "Lezen…": "Чтение…"
 }
