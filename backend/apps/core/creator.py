@@ -813,6 +813,50 @@ STAGES = (("offerte", "Offerte"), ("besteld", "Besteld"), ("in_behandeling", "In
 STAGE_KEYS = [k for k, _ in STAGES]
 
 
+# The standard tasks of every stage, as blocks in the order view: the team ticks them off; "question" is a ready message to ask the customer.
+STAGE_TASKS = {
+    "besteld": [
+        {"key": "gegevens", "label": "Gegevens gecontroleerd", "question": "Kloppen je gegevens nog? Laat het weten als er iets moet worden aangepast."},
+        {"key": "account", "label": "Account van de klant", "question": "Heb je je inloggegevens ontvangen en kun je inloggen op je dashboard?"},
+        {"key": "domein", "label": "Domeinnaam", "question": "Wie beheert je domeinnaam? Dan laten we het adres naar de server van je website wijzen."},
+    ],
+    "in_behandeling": [
+        {"key": "design", "label": "Design", "question": "Het design staat klaar. Wil je het bekijken en laten weten of het akkoord is?"},
+        {"key": "content", "label": "Teksten en beelden", "question": "Wil je de teksten, je logo en de foto's voor de website aanleveren?"},
+        {"key": "huisstijl", "label": "Huisstijl", "question": "Heb je een huisstijl (kleuren, lettertype) die we moeten gebruiken?"},
+    ],
+    "installatie": [
+        {"key": "dns", "label": "Adres wijst naar de server", "question": "Je adres wijst nog niet naar de server. Kun je dit laten aanpassen, of geef je ons toegang?"},
+        {"key": "ssl", "label": "SSL-certificaat", "question": ""},
+        {"key": "installatie", "label": "Installatie uitgevoerd", "question": ""},
+    ],
+    "inrichting": [
+        {"key": "paginas", "label": "Pagina's gevuld", "question": ""},
+        {"key": "mail", "label": "E-mail en formulieren", "question": "Op welk e-mailadres wil je de berichten van het contactformulier ontvangen?"},
+        {"key": "controle", "label": "Controle door de klant", "question": "De website is ingericht. Wil je alles nalopen en laten weten wat er nog anders moet?"},
+    ],
+    "opgeleverd": [
+        {"key": "uitleg", "label": "Uitleg gegeven", "question": "Wil je een korte uitleg over het beheren van je website? Laat weten welk moment je uitkomt."},
+        {"key": "akkoord", "label": "Akkoord op de oplevering", "question": "Is de website naar wens? Dan ronden we de oplevering af."},
+        {"key": "factuur", "label": "Factuur verstuurd", "question": ""},
+    ],
+}
+
+
+def set_task(order, stage, key, done):
+    """Tick a standard task of a stage off (or on again)."""
+    if key not in {t["key"] for t in STAGE_TASKS.get(stage, [])}:
+        raise CreatorError("Deze taak bestaat niet.")
+    d = dict(order.data or {})
+    tasks = {k: list(v) for k, v in (d.get("tasks") or {}).items()}
+    now = [x for x in tasks.get(stage, []) if x != key] + ([key] if done else [])
+    tasks[stage] = now
+    d["tasks"] = tasks
+    order.data = d
+    order.save(update_fields=["data"])
+    return order
+
+
 def stage_of(o):
     st = (o.data or {}).get("stage")
     if st in STAGE_KEYS:
@@ -1016,7 +1060,7 @@ def mine(user, lang="nl"):
     out = []
     for o in qs:
         b = {**brief(o), **labels_for(o)}
-        out.append({"how": how_lines(o.data or {}, names_for(o.data or {}, o.reseller), lang if lang in HOW else "en"), **{k: b[k] for k in ("id", "kind", "design", "code", "licence", "status", "site_name", "company_name", "frontend_url", "preset", "hosting", "preset_label", "hosting_label", "contact", "contact_email", "renew_months", "license_until", "site", "created_at", "expires_at", "used_at", "stage", "updates", "stages", "reseller")}})
+        out.append({"how": how_lines(o.data or {}, names_for(o.data or {}, o.reseller), lang if lang in HOW else "en"), **{k: b[k] for k in ("id", "kind", "design", "code", "licence", "status", "site_name", "company_name", "frontend_url", "preset", "hosting", "preset_label", "hosting_label", "contact", "contact_email", "tasks", "stage_tasks", "renew_months", "license_until", "site", "created_at", "expires_at", "used_at", "stage", "updates", "stages", "reseller")}})
     return out
 
 
@@ -1040,7 +1084,7 @@ def brief(o):
             "renew_months": d.get("renew_months"), "license_until": d.get("license_until", ""), "reseller": o.reseller.name if o.reseller else "", "entity_id": o.entity_id, "person_id": o.person_id,
             "site": {"id": o.site.pk, "name": o.site.name, "url": o.site.url} if o.site else None, "created_at": o.created_at.isoformat(timespec="minutes"),
             "expires_at": o.expires_at.date().isoformat() if o.expires_at else "", "used_at": o.used_at.isoformat(timespec="minutes") if o.used_at else "", "mailed_to": o.mailed_to,
-            "stage": stage_of(o), "updates": list(reversed([{**u, "id": u.get("id") or f"i{n}", "from": u.get("from") or ("customer" if u.get("text") == "De offerte is akkoord gegeven." else "team")} for n, u in enumerate(d.get("updates") or [])])), "stages": [{"key": k, "label": v} for k, v in STAGES if k != "offerte" or o.status == "quote" or d.get("accepted_at")], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}}
+            "stage": stage_of(o), "updates": list(reversed([{**u, "id": u.get("id") or f"i{n}", "from": u.get("from") or ("customer" if u.get("text") == "De offerte is akkoord gegeven." else "team")} for n, u in enumerate(d.get("updates") or [])])), "stages": [{"key": k, "label": v} for k, v in STAGES if k != "offerte" or o.status == "quote" or d.get("accepted_at")], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}, "tasks": d.get("tasks") or {}, "stage_tasks": STAGE_TASKS}
 
 
 def orders_for(user):

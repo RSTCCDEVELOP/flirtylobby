@@ -15,6 +15,7 @@
 import { useEffect, useRef, useState } from "react";
 import { apiBase, apiUpload, downloadFile, errorText, getToken } from "../lib/api";
 import { tx } from "../lib/t";
+import { confirmDialog } from "../lib/dialog";
 import DesignThumb from "./DesignThumb";
 import { IconCheck, IconCopy, IconMail, IconPaperclip, IconSend, IconVideo, IconX } from "./Icons";
 import Tabs from "./Tabs";
@@ -78,7 +79,7 @@ function OrderFacts({ o }) {
   );
 }
 
-export default function OrderView({ o, staff = false, busy = false, onUpdate, onMessage, onMailUpdate, onPoll, actions = null }) {
+export default function OrderView({ o, staff = false, busy = false, onUpdate, onMessage, onMailUpdate, onPoll, onTask, actions = null }) {
   // While the order is open: every 30 seconds look for new messages in the background (only when this tab of the browser is visible).
   const poll = useRef(onPoll);
   poll.current = onPoll;
@@ -90,7 +91,8 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
   }, []);
   const st = o.stages || [];
   const [tab, setTab] = useState("info");
-  const [topic, setTopic] = useState(o.stage);  // the stage whose conversation is shown (and that a new message is about)
+  const [topic, setTopic] = useState(o.stage);
+  const [draft, setDraft] = useState(null);  // a standard question put into the message box: {text, n}  // the stage whose conversation is shown (and that a new message is about)
   const ups = o.updates || [];
   const count = (k) => ups.filter((u) => u.stage === k).length;
   const at = Math.max(0, st.findIndex((x) => x.key === o.stage));
@@ -127,10 +129,64 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
           return <li key={x.key} className={x.key === topic ? "on" : i < at ? "done" : ""}><button type="button" title={tx("De berichten van deze fase")} onClick={() => setTopic(x.key)}>
             <span className="wz-n">{i < at && x.key !== topic ? "✓" : i + 1}</span><span>{tx(x.label)}{n ? ` (${n})` : ""}</span></button></li>;
         })}</ol>
+        <StageTasks o={o} staff={staff} topic={topic} busy={busy} onTask={onTask} onAsk={(text) => setDraft((d) => ({ text, n: (d?.n || 0) + 1 }))} />
         <Chat o={o} staff={staff} topic={topic} busy={busy} onMailUpdate={onMailUpdate} />
-        {(staff ? onUpdate : onMessage) && <Composer o={o} staff={staff} busy={busy} topic={topic} onUpdate={onUpdate} onMessage={onMessage} onMoved={setTopic} />}
+        {(staff ? onUpdate : onMessage) && <Composer o={o} staff={staff} busy={busy} topic={topic} draft={draft} onUpdate={onUpdate} onMessage={onMessage} onMoved={setTopic} />}
+        {staff && onUpdate && <FinishStage o={o} topic={topic} busy={busy} onUpdate={onUpdate} onMoved={setTopic} />}
       </>}
     </section>
+  );
+}
+
+// The standard tasks of a stage as blocks: the team ticks them off with a click (the customer sees them, read only);
+// "Vragen" puts the standard question of the task into the message box.
+function StageTasks({ o, staff, topic, busy, onTask, onAsk }) {
+  const list = (o.stage_tasks || {})[topic] || [];
+  if (!list.length) return null;
+  const done = (o.tasks || {})[topic] || [];
+  const ready = list.filter((t) => done.includes(t.key)).length;
+  return (
+    <div style={{ display: "grid", gap: ".5rem" }}>
+      <strong style={{ fontSize: ".95rem" }}>{tx("Taken in deze fase")} <small className="muted" style={{ fontWeight: 500 }}>{ready}/{list.length}</small></strong>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: ".6rem" }}>
+        {list.map((t) => {
+          const on = done.includes(t.key);
+          return (
+            <div key={t.key} style={{ display: "grid", gap: ".45rem", alignContent: "space-between", padding: ".7rem .8rem", borderRadius: 12,
+              border: `1px solid ${on ? "color-mix(in srgb, #22c55e 45%, var(--line))" : "var(--line)"}`, background: on ? "color-mix(in srgb, #22c55e 12%, var(--card))" : "color-mix(in srgb, var(--blue) 5%, var(--card))" }}>
+              <button type="button" disabled={!staff || !onTask || busy} onClick={() => onTask(topic, t.key, !on)} title={staff ? (on ? tx("Weer open zetten") : tx("Afvinken")) : undefined}
+                style={{ display: "flex", alignItems: "center", gap: ".55rem", background: "none", border: 0, padding: 0, font: "inherit", color: "var(--text)", textAlign: "left", cursor: staff ? "pointer" : "default" }}>
+                <span style={{ flex: "none", width: 22, height: 22, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center",
+                  border: `2px solid ${on ? "#16a34a" : "var(--line)"}`, background: on ? "#16a34a" : "var(--card)", color: "#fff" }}>{on && <IconCheck width={14} height={14} />}</span>
+                <span style={{ fontWeight: 600, textDecoration: on ? "line-through" : "none", opacity: on ? 0.75 : 1 }}>{tx(t.label)}</span>
+              </button>
+              {staff && t.question && !on && <button type="button" className="btn" onClick={() => onAsk(tx(t.question))} style={{ justifySelf: "start", padding: ".25rem .6rem", fontSize: ".8rem" }}><IconMail width={13} height={13} /> {tx("Vragen aan de klant")}</button>}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// Finish the stage that is open: the order goes to the next stage, with a message to the customer (and an e-mail).
+function FinishStage({ o, topic, busy, onUpdate, onMoved }) {
+  const st = o.stages || [];
+  const at = st.findIndex((x) => x.key === o.stage);
+  const next = st[at + 1];
+  if (topic !== o.stage || !next) return null;
+  const list = (o.stage_tasks || {})[o.stage] || [];
+  const open = list.filter((t) => !((o.tasks || {})[o.stage] || []).includes(t.key));
+  const finish = async () => {
+    const warn = open.length ? tx("Nog open: {0}.", open.map((t) => tx(t.label)).join(", ")) + " " : "";
+    if (!(await confirmDialog(warn + tx("De fase {0} afronden en de order naar {1} zetten? De klant krijgt er een bericht en een e-mail over.", tx(st[at].label), tx(next.label)), { okLabel: tx("Stap afronden") }))) return;
+    if (await onUpdate({ stage: next.key, topic: next.key, text: tx("De fase {0} is afgerond. We gaan verder met {1}.", tx(st[at].label), tx(next.label)), notify: true, files: [] })) onMoved?.(next.key);
+  };
+  return (
+    <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: ".8rem", flexWrap: "wrap" }}>
+      {!!open.length && <small className="muted">{tx("{0} taken nog open", open.length)}</small>}
+      <button type="button" className="btn primary" disabled={busy} onClick={finish}><IconCheck width={15} height={15} /> {tx("Stap afronden: naar {0}", tx(next.label))}</button>
+    </div>
   );
 }
 
@@ -175,8 +231,10 @@ function Chat({ o, staff, topic, busy, onMailUpdate }) {
 }
 
 // Write a message about this stage, with pictures, videos and PDFs (choose, drop, or paste with Ctrl+V). Staff: also move the order to the chosen stage and mail it.
-function Composer({ o, staff, busy, topic, onUpdate, onMessage, onMoved }) {
+function Composer({ o, staff, busy, topic, draft, onUpdate, onMessage, onMoved }) {
   const [text, setText] = useState("");
+  const box = useRef(null);
+  useEffect(() => { if (draft?.text) { setText((t) => (t.trim() ? `${t.trimEnd()}\n\n${draft.text}` : draft.text)); box.current?.focus(); } }, [draft?.n]); // eslint-disable-line react-hooks/exhaustive-deps
   const [stage, setStage] = useState(o.stage);  // staff: the stage the order is in (another one moves it)
   useEffect(() => { setStage(o.stage); }, [o.stage]);
   const [files, setFiles] = useState([]);
@@ -208,7 +266,7 @@ function Composer({ o, staff, busy, topic, onUpdate, onMessage, onMoved }) {
     <div onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOver(false); }} onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
       style={{ display: "grid", gap: ".6rem", padding: ".8rem", borderRadius: 14, background: "color-mix(in srgb, var(--blue) 5%, var(--card))" }}>
       <strong>{staff ? tx("Bericht aan de klant") : tx("Bericht aan je reseller")} <small className="muted" style={{ fontWeight: 400 }}>· {tx("fase")} {label(moving ? stage : topic)}</small></strong>
-      <textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder={staff ? tx("Bijvoorbeeld: het design is klaar, kijk je even mee?") : tx("Een vraag of een wijziging? Schrijf het hier.")}
+      <textarea ref={box} rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder={staff ? tx("Bijvoorbeeld: het design is klaar, kijk je even mee?") : tx("Een vraag of een wijziging? Schrijf het hier.")}
         onPaste={(e) => { if (e.clipboardData?.files?.length) { e.preventDefault(); add(e.clipboardData.files); } }} />
       <input ref={pick} type="file" multiple accept={ACCEPT} hidden onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
       <button type="button" disabled={!!up || files.length >= 10} onClick={() => pick.current?.click()}

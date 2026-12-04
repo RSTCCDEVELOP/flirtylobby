@@ -513,3 +513,20 @@ def test_messages_per_stage_with_files_and_mailing_one_update(server, monkeypatc
     assert client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "update", "stage": "inrichting", "text": "Door naar inrichting.", "topic": "installatie"}, format="json").status_code == 200
     o.refresh_from_db()
     assert o.data["stage"] == "inrichting" and o.data["updates"][-1]["stage"] == "inrichting" and o.data["updates"][-1]["moved"]
+
+
+def test_standard_tasks_per_stage(server):
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    r = Reseller.objects.create(name="Studio2", email="info@studio2.nl")
+    assert client(plus).post("/api/easy2edit/creator/", form(reseller_id=r.pk, send_mail=False), format="json").status_code == 201
+    o = InstallOrder.objects.get()
+    d = client(plus).get(f"/api/easy2edit/creator/{o.pk}/").json()
+    assert [t["key"] for t in d["stage_tasks"]["in_behandeling"]][0] == "design" and d["tasks"] == {}
+    ok = client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "task", "stage": "in_behandeling", "key": "design", "done": True}, format="json")
+    assert ok.status_code == 200 and ok.json()["tasks"] == {"in_behandeling": ["design"]}
+    assert client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "task", "stage": "in_behandeling", "key": "design", "done": False}, format="json").json()["tasks"] == {"in_behandeling": []}
+    assert client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "task", "stage": "in_behandeling", "key": "nope", "done": True}, format="json").status_code == 400
+    # the customer sees the tasks, but cannot tick them
+    mine = client(o.person).get("/api/easy2edit/creator/mine/").json()["orders"][0]
+    assert "stage_tasks" in mine and "tasks" in mine
+    assert client(o.person).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "task", "stage": "in_behandeling", "key": "design", "done": True}, format="json").status_code in (403, 404)

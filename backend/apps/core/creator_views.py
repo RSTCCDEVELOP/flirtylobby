@@ -310,6 +310,9 @@ def creator_order(request, pk):
             creator.add_update(order, request.user, str(request.data.get("stage") or ""), request.data.get("text"), request.data.get("notify") in (True, "true", "1", "yes"),
                                files=request.data.get("files") if isinstance(request.data.get("files"), list) else None, topic=str(request.data.get("topic") or ""))
             return Response(creator.brief(order))
+        if action == "task":  # a standard task of a stage ticked off (or on again)
+            creator.set_task(order, str(request.data.get("stage") or ""), str(request.data.get("key") or ""), bool(request.data.get("done")))
+            return Response(creator.brief(order))
         if action == "mail_update":  # one update (a message of the team) to the customer by e-mail
             return Response({**creator.brief(order), "mailed": creator.mail_update(order, str(request.data.get("update") or ""))})
         if action == "renew":
