@@ -116,3 +116,34 @@ def test_a_cancelled_order_is_refused(server):
     assert c.delete(f"/api/easy2edit/creator/{o.pk}/").json()["status"] == "cancelled"
     with pytest.raises(creator.CreatorError):
         creator.redeem(o.licence, o.code)
+
+
+def test_next_finds_an_easy2edit_on_the_address_and_takes_its_installation_and_hosting(server, monkeypatch):
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    EasySite.objects.create(instance_id="abc", name="Jansen", url="https://www.bakkerijjansen.nl", status="active", build="509", billing={"renew_months": 3})
+    key = presets.PRESETS[1]["key"]
+    asked = []
+
+    def call_site(site, path, params=None, body=None, allow_blocked=False):
+        asked.append((path, params))
+        return {"choices": {"preset": key, "hosting": "shared", "renew_months": 12, "valid_until": "2027-05-01"}, "site": {"company_name": "Jansen BV", "kvk": "87654321", "phone": ""}}
+
+    monkeypatch.setattr(sitemanager, "call_site", call_site)
+    r = client(plus).get("/api/easy2edit/creator/lookup/", {"url": "bakkerijjansen.nl/"}).json()
+    assert r["found"] and asked == [("info", {"part": "info"})]
+    assert r["fill"]["preset"] == key and r["fill"]["hosting"] == "shared" and r["fill"]["renew_months"] == 12 and r["fill"]["license_until"] == "2027-05-01"
+    assert r["fill"]["company_name"] == "Jansen BV" and "phone" not in r["fill"] and r["fill"]["site_name"] == "Jansen"
+    assert client(plus).get("/api/easy2edit/creator/lookup/", {"url": "andere.nl"}).json() == {"found": False}
+
+
+def test_lookup_uses_the_site_manager_when_the_website_does_not_answer(server, monkeypatch):
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    EasySite.objects.create(instance_id="abc", name="Jansen", url="https://bakkerijjansen.nl", status="pending", install_name=presets.PRESETS[0]["name"], billing={"renew_months": 3})
+
+    def call_site(*a, **k):
+        raise sitemanager.RemoteError("pending", "Keur deze website eerst goed.")
+
+    monkeypatch.setattr(sitemanager, "call_site", call_site)
+    r = client(plus).get("/api/easy2edit/creator/lookup/", {"url": "https://bakkerijjansen.nl"}).json()
+    assert r["found"] and r["warning"] == "Keur deze website eerst goed."
+    assert r["fill"]["preset"] == presets.PRESETS[0]["key"] and r["fill"]["renew_months"] == 3 and "hosting" not in r["fill"]

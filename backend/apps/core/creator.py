@@ -157,6 +157,64 @@ def _host(url):
     return re.sub(r"^https?://", "", str(url or ""), flags=re.I).split("/")[0].lower()
 
 
+def _www(host):
+    return host[4:] if host.startswith("www.") else host
+
+
+def find_site(url):
+    """The easy2edit website (Site manager) at this address, or None. www. and http(s) do not matter."""
+    h = _www(_host(url))
+    if not h or "." not in h:
+        return None
+    for s in EasySite.objects.exclude(status="disconnected").only("pk", "url", "api_url", "status"):
+        if h in (_www(_host(s.url)), _www(_host(s.api_url))):
+            return EasySite.objects.get(pk=s.pk)
+    return None
+
+
+def lookup(url):
+    """Is there already an easy2edit at this address? Then its data, asked through its API (Info), for the steps of the creator:
+    -> {found, site: {name, url, build, status}, fill: {preset, hosting, renew_months, license_until, site_name, company_name, kvk, vat_id, contact_email, phone}, warning}."""
+    from . import license_price, presets, remote_info, sitemanager, system
+
+    site = find_site(url)
+    if not site:
+        return {"found": False}
+    out = {"found": True, "site": {"name": site.name, "url": site.url, "build": site.build, "status": site.status, "install_name": site.install_name}, "fill": {}, "warning": ""}
+    info = {}
+    try:
+        own = _www(_host(system.get()["frontend_url"])) == _www(_host(site.url)) or site.instance_id == sitemanager.instance_id()
+        info = remote_info.info() if own else sitemanager.call_site(site, "info", {"part": "info"})
+    except sitemanager.RemoteError as e:
+        out["warning"] = str(getattr(e, "message", "") or e)[:300]
+    except Exception:  # noqa: BLE001 - the data of the Site manager are used then
+        out["warning"] = "De website gaf geen antwoord via zijn API."
+    ch = info.get("choices") or {}
+    fill = {}
+    preset = ch.get("preset") or ""
+    if preset not in presets.BY_KEY:  # (an older website: its installation by name)
+        name = str((info.get("installation") or {}).get("name") or site.install_name or "").strip().lower()
+        preset = next((p["key"] for p in presets.PRESETS if name in (p["key"].lower(), p["name"].lower())), "")
+    if preset:
+        fill["preset"] = preset
+    hosts = {o["key"] for o in license_price.hosting_options()}
+    if ch.get("hosting") in hosts:
+        fill["hosting"] = ch["hosting"]
+    months = ch.get("renew_months") or (site.billing or {}).get("renew_months")
+    if months in (1, 3, 12):
+        fill["renew_months"] = months
+    until = ch.get("valid_until") or (info.get("license") or {}).get("valid_until") or site.license_until or ""
+    if re.match(r"^\d{4}-\d{2}-\d{2}", str(until)):
+        fill["license_until"] = str(until)[:10]
+    for k, v in ((info.get("site") or {}).items()):
+        if k in ("site_name", "company_name", "kvk", "vat_id", "contact_email", "phone") and str(v or "").strip():
+            fill[k] = str(v).strip()[:200]
+    if "site_name" not in fill and site.name:
+        fill["site_name"] = site.name
+    out["fill"] = fill
+    return out
+
+
 def _customer(d):
     """The company on this server: the one with the same KVK number or name, completed where it is empty; else a new one."""
     e = (Entity.objects.filter(is_own=False, registration_no=d["kvk"]).first() if d["kvk"] else None) or Entity.objects.filter(is_own=False, name__iexact=d["company_name"]).first()

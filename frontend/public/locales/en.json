@@ -10283,5 +10283,7 @@
   "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "First fill in the company name or the website address (step Website).",
   "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "No website of this company was found on the internet. Fill in the details yourself.",
   "Op {0} zijn geen nieuwe gegevens gevonden.": "No new details were found on {0}.",
-  "Gegevens gevonden op {0} en ingevuld.": "Details found on {0} and filled in."
+  "Gegevens gevonden op {0} en ingevuld.": "Details found on {0} and filled in.",
+  "Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.": "{0} already runs easy2edit ({1}, build {2}). The default installation, the hosting and the period were fetched through the API and filled in.",
+  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "The website did not report its installation and hosting: choose them yourself."
 }

@@ -10249,5 +10249,7 @@
   "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "पहले कंपनी का नाम या वेबसाइट का पता भरें (चरण वेबसाइट)।",
   "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "इंटरनेट पर इस कंपनी की कोई वेबसाइट नहीं मिली। जानकारी स्वयं भरें।",
   "Op {0} zijn geen nieuwe gegevens gevonden.": "{0} पर कोई नई जानकारी नहीं मिली।",
-  "Gegevens gevonden op {0} en ingevuld.": "{0} पर जानकारी मिली और भर दी गई।"
+  "Gegevens gevonden op {0} en ingevuld.": "{0} पर जानकारी मिली और भर दी गई।",
+  "Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.": "{0} पर पहले से easy2edit है ({1}, बिल्ड {2})। मानक इंस्टॉलेशन, होस्टिंग और अवधि API से लेकर भर दी गई हैं।",
+  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "वेबसाइट ने अपना इंस्टॉलेशन और होस्टिंग नहीं बताया: इन्हें स्वयं चुनें।"
 }

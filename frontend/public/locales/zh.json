@@ -10249,5 +10249,7 @@
   "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "请先填写公司名称或网站地址（步骤：网站）。",
   "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "在互联网上未找到该公司的网站。请自行填写资料。",
   "Op {0} zijn geen nieuwe gegevens gevonden.": "在 {0} 上未找到新的资料。",
-  "Gegevens gevonden op {0} en ingevuld.": "已在 {0} 上找到资料并填写。"
+  "Gegevens gevonden op {0} en ingevuld.": "已在 {0} 上找到资料并填写。",
+  "Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.": "{0} 上已运行 easy2edit（{1}，版本 {2}）。已通过 API 获取并填写标准安装、主机和期限。",
+  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "该网站未报告其安装和主机：请自行选择。"
 }

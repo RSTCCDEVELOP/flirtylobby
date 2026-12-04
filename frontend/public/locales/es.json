@@ -10249,5 +10249,7 @@
   "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "Primero introduce el nombre de la empresa o la dirección del sitio web (paso Sitio web).",
   "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "No se encontró ningún sitio web de esta empresa en internet. Introduce los datos tú mismo.",
   "Op {0} zijn geen nieuwe gegevens gevonden.": "No se encontraron datos nuevos en {0}.",
-  "Gegevens gevonden op {0} en ingevuld.": "Datos encontrados en {0} y rellenados."
+  "Gegevens gevonden op {0} en ingevuld.": "Datos encontrados en {0} y rellenados.",
+  "Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.": "{0} ya tiene easy2edit ({1}, build {2}). La instalación estándar, el alojamiento y el periodo se obtuvieron mediante la API y se rellenaron.",
+  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "El sitio web no indicó su instalación ni su alojamiento: elígelos tú mismo."
 }

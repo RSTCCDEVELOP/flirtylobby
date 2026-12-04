@@ -132,6 +132,7 @@ urlpatterns = [
     path("easy2edit/default-links/", sitemanager_views.default_links),
     path("easy2edit/creator/", creator_views.creator_index),
     path("easy2edit/creator/redeem/", creator_views.creator_redeem),
+    path("easy2edit/creator/lookup/", creator_views.creator_lookup),
     path("easy2edit/creator/<int:pk>/", creator_views.creator_order),
     path("system/setup/order/", creator_views.setup_order),
     path("easy2edit/pricing/", sitemanager_views.pricing_list),

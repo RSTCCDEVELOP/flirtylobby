@@ -54,6 +54,16 @@ def creator_index(request):
     return Response({"order": creator.brief(order), "mailed": mailed, "mail_error": mail_error}, status=201)
 
 
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def creator_lookup(request):
+    """?url=: is there already an easy2edit at this address (Site manager)? Then its installation, hosting, period and basic data, asked through its API."""
+    refusal = _guard(request)
+    if refusal:
+        return refusal
+    return Response(creator.lookup(str(request.query_params.get("url") or "")[:300]))
+
+
 @api_view(["POST", "DELETE"])
 @permission_classes([IsAuthenticated])
 def creator_order(request, pk):

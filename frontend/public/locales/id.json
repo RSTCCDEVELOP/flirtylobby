@@ -10249,5 +10249,7 @@
   "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "Isi dulu nama perusahaan atau alamat situs web (langkah Situs web).",
   "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "Tidak ada situs web perusahaan ini yang ditemukan di internet. Isi data sendiri.",
   "Op {0} zijn geen nieuwe gegevens gevonden.": "Tidak ada data baru yang ditemukan di {0}.",
-  "Gegevens gevonden op {0} en ingevuld.": "Data ditemukan di {0} dan diisi."
+  "Gegevens gevonden op {0} en ingevuld.": "Data ditemukan di {0} dan diisi.",
+  "Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.": "{0} sudah menjalankan easy2edit ({1}, build {2}). Instalasi standar, hosting, dan periode diambil melalui API dan diisi.",
+  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "Situs web tidak melaporkan instalasi dan hostingnya: pilih sendiri."
 }

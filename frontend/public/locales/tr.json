@@ -10249,5 +10249,7 @@
   "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "Önce şirket adını veya web sitesi adresini girin (Web sitesi adımı).",
   "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "İnternette bu şirkete ait bir web sitesi bulunamadı. Bilgileri kendiniz girin.",
   "Op {0} zijn geen nieuwe gegevens gevonden.": "{0} üzerinde yeni bilgi bulunamadı.",
-  "Gegevens gevonden op {0} en ingevuld.": "Bilgiler {0} üzerinde bulundu ve dolduruldu."
+  "Gegevens gevonden op {0} en ingevuld.": "Bilgiler {0} üzerinde bulundu ve dolduruldu.",
+  "Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.": "{0} üzerinde zaten easy2edit var ({1}, build {2}). Standart kurulum, barındırma ve dönem API üzerinden alınıp dolduruldu.",
+  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "Web sitesi kurulumunu ve barındırmasını bildirmedi: bunları kendiniz seçin."
 }

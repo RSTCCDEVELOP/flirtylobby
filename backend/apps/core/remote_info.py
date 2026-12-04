@@ -52,7 +52,16 @@ def info():
             "site": {k: s.get(k, "") for k in ("site_name", "company_name", "frontend_url", "contact_email", "support_email", "phone", "address", "kvk", "vat_id")},
             "plugins": {"on": sum(1 for e in plugins if e), "total": len(plugins)},
             "modules": {"on": sum(1 for m in modules.MODULES if on.get(m["key"], True)), "total": len(modules.MODULES)},
-            "installation": sitemanager.licence_and_installation()["installation"]}
+            "installation": sitemanager.licence_and_installation()["installation"],
+            "choices": _choices(lic)}
+
+
+def _choices(lic):
+    """What the website was set up with: the standard installation (preset key), the hosting and the period of the licence (for the easy2edit creator)."""
+    from . import presets
+
+    return {"preset": str(presets._data().get("active_preset") or ""), "hosting": lic.hosting if lic else "", "renew_months": lic.renew_months if lic else None,
+            "valid_until": lic.valid_until.isoformat() if lic and lic.valid_until else ""}
 
 
 def users():

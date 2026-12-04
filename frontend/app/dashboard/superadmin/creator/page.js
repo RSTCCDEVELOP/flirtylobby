@@ -70,7 +70,31 @@ export default function Creator() {
     } catch (x) { setWeb({ busy: false, msg: { ok: false, text: errorText(x) } }); }
   }
   const missing = (i) => STEPS[i][2].filter((k) => !String(f[k] || "").trim());
-  const next = () => { const m = missing(step); if (m.length) { setErrs(Object.fromEntries(m.map((k) => [k, "Dit veld is verplicht."]))); return; } setStep((s) => Math.min(s + 1, STEPS.length - 1)); };
+  // Next in the Website step: is there already an easy2edit at this address? Then its data come through the API: the installation, the hosting and the period (and empty basic fields).
+  const [found, setFound] = useState(null);
+  async function lookupSite() {
+    const url = String(f.frontend_url || "").trim();
+    if (!url || found?.url === url) return;
+    try {
+      const r = await api(`/easy2edit/creator/lookup/?url=${encodeURIComponent(url)}`);
+      if (!r?.found) { setFound({ url, r: null }); return; }
+      const fill = r.fill || {};
+      setF((o) => { const n = { ...o }; Object.entries(fill).forEach(([k, v]) => { if (["preset", "hosting", "renew_months", "license_until"].includes(k) || !String(o[k] || "").trim()) n[k] = v; }); return n; });
+      setFound({ url, r });
+    } catch { setFound({ url, r: null }); }
+  }
+  const next = async () => {
+    const m = missing(step); if (m.length) { setErrs(Object.fromEntries(m.map((k) => [k, "Dit veld is verplicht."]))); return; }
+    if (STEPS[step][0] === "site") { setBusy(true); await lookupSite(); setBusy(false); }
+    setStep((s) => Math.min(s + 1, STEPS.length - 1));
+  };
+  const foundBox = found?.r && found.url === String(f.frontend_url || "").trim() && (["site", "preset", "hosting"].includes(STEPS[step][0])) && (
+    <div className="alert ok" style={{ marginBottom: ".8rem" }}>
+      {tx("Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.", found.r.site.url || found.url, found.r.site.name || "-", found.r.site.build || "-")}
+      {!found.r.fill?.preset && !found.r.fill?.hosting && <> {tx("De website gaf zijn installatie en hosting niet door: kies ze zelf.")}</>}
+      {found.r.warning && <><br /><small>{found.r.warning}</small></>}
+    </div>
+  );
   const make = async () => {
     setBusy(true); setMsg(null);
     try {
@@ -152,6 +176,7 @@ export default function Creator() {
               <label>{tx("Telefoonnummer")}<PhoneInput value={f.phone || ""} onChange={set("phone")} /></label>
             </div>
           </>}
+          {STEPS[step][0] === "preset" && foundBox}
           {STEPS[step][0] === "preset" && (
             <div className="preset-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))" }}>
               {conf.presets.map((p) => (
@@ -162,7 +187,7 @@ export default function Creator() {
               ))}
             </div>
           )}
-          {STEPS[step][0] === "hosting" && <>
+          {STEPS[step][0] === "hosting" && <>{foundBox}
             <div className="preset-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))" }}>
               {conf.hosting.map((h) => (
                 <button type="button" key={h.key} className={`preset opt${f.hosting === h.key ? " active" : ""}`} onClick={() => set("hosting")(h.key)} style={{ display: "grid", gap: ".3rem", textAlign: "left", padding: ".9rem" }}>
@@ -199,7 +224,7 @@ export default function Creator() {
           )}
           <div className="row" style={{ gap: ".5rem" }}>
             {step > 0 && <button type="button" className="btn" onClick={() => setStep(step - 1)}>{tx("Terug")}</button>}
-            {step < STEPS.length - 1 ? <button type="button" className="btn primary" onClick={next}>{tx("Volgende")}</button>
+            {step < STEPS.length - 1 ? <button type="button" className="btn primary" disabled={busy} onClick={next}>{busy && STEPS[step][0] === "site" ? tx("Zoeken…") : tx("Volgende")}</button>
               : <button type="button" className="btn primary" disabled={busy} onClick={make}>{busy ? tx("Bezig…") : tx("Order maken")}</button>}
           </div>
         </section>

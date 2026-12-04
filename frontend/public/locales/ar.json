@@ -10249,5 +10249,7 @@
   "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "أدخل أولاً اسم الشركة أو عنوان الموقع (خطوة الموقع).",
   "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "لم يُعثر على موقع لهذه الشركة على الإنترنت. أدخل البيانات بنفسك.",
   "Op {0} zijn geen nieuwe gegevens gevonden.": "لم يُعثر على بيانات جديدة في {0}.",
-  "Gegevens gevonden op {0} en ingevuld.": "تم العثور على البيانات في {0} وتعبئتها."
+  "Gegevens gevonden op {0} en ingevuld.": "تم العثور على البيانات في {0} وتعبئتها.",
+  "Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.": "يعمل easy2edit بالفعل على {0} ({1}، الإصدار {2}). تم جلب التثبيت القياسي والاستضافة والمدة عبر واجهة API وتعبئتها.",
+  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "لم يُبلغ الموقع عن تثبيته واستضافته: اخترهما بنفسك."
 }

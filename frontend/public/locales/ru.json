@@ -10249,5 +10249,7 @@
   "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "Сначала введите название компании или адрес сайта (шаг «Сайт»).",
   "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "Сайт этой компании в интернете не найден. Введите данные сами.",
   "Op {0} zijn geen nieuwe gegevens gevonden.": "На {0} новых данных не найдено.",
-  "Gegevens gevonden op {0} en ingevuld.": "Данные найдены на {0} и заполнены."
+  "Gegevens gevonden op {0} en ingevuld.": "Данные найдены на {0} и заполнены.",
+  "Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.": "На {0} уже установлен easy2edit ({1}, сборка {2}). Стандартная установка, хостинг и период получены через API и заполнены.",
+  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "Сайт не сообщил свою установку и хостинг: выберите их сами."
 }

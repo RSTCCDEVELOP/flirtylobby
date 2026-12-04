@@ -10249,5 +10249,7 @@
   "Vul eerst de bedrijfsnaam of het adres van de website in (stap Website).": "まず会社名またはウェブサイトのアドレスを入力してください（ステップ：ウェブサイト）。",
   "Er is op internet geen website van dit bedrijf gevonden. Vul de gegevens zelf in.": "この会社のウェブサイトはインターネット上で見つかりませんでした。情報を手動で入力してください。",
   "Op {0} zijn geen nieuwe gegevens gevonden.": "{0} に新しい情報は見つかりませんでした。",
-  "Gegevens gevonden op {0} en ingevuld.": "{0} で情報が見つかり、入力されました。"
+  "Gegevens gevonden op {0} en ingevuld.": "{0} で情報が見つかり、入力されました。",
+  "Op {0} staat al een easy2edit ({1}, build {2}). De standaard installatie, de hosting en de periode zijn via de API opgehaald en ingevuld.": "{0} ではすでに easy2edit が動いています（{1}、ビルド {2}）。標準インストール、ホスティング、期間を API で取得して入力しました。",
+  "De website gaf zijn installatie en hosting niet door: kies ze zelf.": "ウェブサイトがインストールとホスティングを報告しませんでした。ご自身で選択してください。"
 }
