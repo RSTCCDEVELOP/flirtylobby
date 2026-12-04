@@ -196,11 +196,19 @@ function Composer({ o, staff, busy, topic, onUpdate, onMessage, onMoved }) {
     if (done) { setText(""); setFiles([]); if (moving) onMoved?.(stage); }
   };
   return (
-    <div onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
-      style={{ display: "grid", gap: ".6rem", padding: ".8rem", borderRadius: 14, border: `2px dashed ${over ? "var(--blue)" : "transparent"}`, background: "color-mix(in srgb, var(--blue) 5%, var(--card))" }}>
+    <div onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOver(false); }} onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
+      style={{ display: "grid", gap: ".6rem", padding: ".8rem", borderRadius: 14, background: "color-mix(in srgb, var(--blue) 5%, var(--card))" }}>
       <strong>{staff ? tx("Bericht aan de klant") : tx("Bericht aan je reseller")} <small className="muted" style={{ fontWeight: 400 }}>· {tx("fase")} {label(moving ? stage : topic)}</small></strong>
       <textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder={staff ? tx("Bijvoorbeeld: het design is klaar, kijk je even mee?") : tx("Een vraag of een wijziging? Schrijf het hier.")}
         onPaste={(e) => { if (e.clipboardData?.files?.length) { e.preventDefault(); add(e.clipboardData.files); } }} />
+      <input ref={pick} type="file" multiple accept={ACCEPT} hidden onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
+      <button type="button" disabled={!!up || files.length >= 10} onClick={() => pick.current?.click()}
+        style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: ".6rem", flexWrap: "wrap", padding: "1rem", borderRadius: 12, cursor: "pointer", font: "inherit", color: "var(--text)",
+          border: `2px dashed ${over ? "var(--blue)" : "var(--line)"}`, background: over ? "color-mix(in srgb, var(--blue) 12%, var(--card))" : "var(--card)", transition: ".15s" }}>
+        <IconPaperclip width={18} height={18} />
+        <span><strong>{over ? tx("Laat los om toe te voegen") : tx("Sleep bestanden hierheen")}</strong> <span className="muted">{tx("of klik om te kiezen")}</span></span>
+        <small className="muted" style={{ flexBasis: "100%", textAlign: "center" }}>{tx("Afbeeldingen, video's en PDF's · tot 10 bestanden, max. 100 MB per bestand")}</small>
+      </button>
       {(!!files.length || up) && (
         <div style={{ display: "flex", gap: ".4rem", flexWrap: "wrap" }}>
           {files.map((f) => (
@@ -212,8 +220,6 @@ function Composer({ o, staff, busy, topic, onUpdate, onMessage, onMoved }) {
       )}
       {err && <small className="err">{err}</small>}
       <div style={{ display: "flex", gap: ".6rem 1.2rem", alignItems: "center", flexWrap: "wrap", paddingTop: ".7rem", borderTop: "1px solid var(--line)" }}>
-        <input ref={pick} type="file" multiple accept={ACCEPT} hidden onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
-        <button type="button" className="btn" disabled={!!up || files.length >= 10} onClick={() => pick.current?.click()} title={tx("Afbeeldingen, video's of PDF's toevoegen (of sleep ze hierheen)")}><IconPaperclip width={15} height={15} /> {tx("Bijlage")}</button>
         {staff ? <>
           <div style={{ display: "inline-flex", alignItems: "center", gap: ".5rem" }}>
             <label htmlFor={`ov-stage-${o.id}`} style={{ display: "inline", fontWeight: 500, whiteSpace: "nowrap" }} className="muted">{tx("Fase van de order")}</label>

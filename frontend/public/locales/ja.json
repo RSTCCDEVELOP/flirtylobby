@@ -10502,5 +10502,9 @@
   "Licentie tot": "ライセンス期限",
   "Besteld op": "注文日",
   "Geïnstalleerd op": "インストール日",
-  "Ordergegevens": "注文情報"
+  "Ordergegevens": "注文情報",
+  "Laat los om toe te voegen": "離して追加",
+  "Sleep bestanden hierheen": "ここにファイルをドラッグ",
+  "of klik om te kiezen": "またはクリックして選択",
+  "Afbeeldingen, video's en PDF's · tot 10 bestanden, max. 100 MB per bestand": "画像・動画・PDF · 最大10ファイル、1ファイル100MBまで"
 }
