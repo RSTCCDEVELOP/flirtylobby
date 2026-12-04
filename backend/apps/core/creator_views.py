@@ -119,7 +119,7 @@ def creator_quote(request, pk):
     if not order:
         return Response({"detail": "Deze offerte bestaat niet (meer)."}, status=404)
     if request.method == "GET":
-        return Response(creator.quote_options(order))
+        return Response(creator.quote_options(order, request.user))
     by_customer = not creator.may_use(request.user)  # the customer himself: his reseller hears what he changed or that he approved
     old = dict(order.data or {})
     try:
@@ -127,7 +127,7 @@ def creator_quote(request, pk):
             creator.update_quote(order, request.data, request.user)
             if by_customer:
                 _tell_reseller(order, old)
-            return Response(creator.quote_options(order))
+            return Response(creator.quote_options(order, request.user))
         if str(request.data.get("action") or "") != "accept":
             return Response({"detail": "Onbekende actie."}, status=400)
         if request.data.get("data"):
@@ -242,6 +242,8 @@ def creator_order(request, pk):
             order.status = "cancelled"
             order.save(update_fields=["status"])
             return Response(creator.brief(order))
+        if action == "login":  # the login (and the link to choose a password) to the customer again; the account is made when there is none
+            return Response({**creator.brief(order), "mailed": creator.send_login(order)})
         if action == "accept":  # the creator turns the quote into an order (as if the customer approved it), and mails the code
             creator.accept(order, request.user)
         elif order.status == "quote" and action == "mail":

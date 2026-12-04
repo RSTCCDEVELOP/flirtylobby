@@ -406,3 +406,23 @@ def test_the_reseller_hears_what_the_customer_changed_and_that_he_approved(serve
     assert len(mails) == n  # the creator himself changed it: no message
     assert c.post(f"/api/easy2edit/creator/quote/{o.pk}/", {"action": "accept"}, format="json").status_code == 200
     assert mails[-1][0] == "sales@studio2.nl" and "akkoord" in mails[-1][1]
+
+
+def test_the_creator_mails_the_login_again_and_makes_the_account_when_there_is_none(server, monkeypatch):
+    from apps.communication import sending
+    from apps.core import system
+
+    mails = []
+    monkeypatch.setattr(sending, "send_email", lambda to, subject, body, **kw: mails.append((to, body)))
+    real = system.get()
+    monkeypatch.setattr(system, "get", lambda: {**real, "frontend_url": "https://api.easy2edit.com"})
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    res = client(plus).post("/api/easy2edit/creator/", form(kind="quote", make_account=False, send_mail=False), format="json")
+    o = InstallOrder.objects.get(pk=res.json()["order"]["id"])
+    assert o.person is None and not mails
+    assert client(plus).get(f"/api/easy2edit/creator/quote/{o.pk}/").json()["staff"] is True
+    r = client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "login"}, format="json")
+    assert r.status_code == 200, r.content
+    o.refresh_from_db()
+    assert r.json()["mailed"] == "piet@bakkerijjansen.nl" and o.person and o.entity and "account-activeren" in mails[-1][1]
+    assert client(o.person).get(f"/api/easy2edit/creator/quote/{o.pk}/").json()["staff"] is False

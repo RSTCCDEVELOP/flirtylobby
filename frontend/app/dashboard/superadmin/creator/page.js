@@ -58,6 +58,7 @@ function OrderCard({ o, act, busy, onEdit }) {
         <button type="button" className="btn sm" onClick={() => act(o, "pdf")}>{tx("PDF")}</button>
         {QUOTE(o) && <button type="button" className="btn sm" disabled={busy} onClick={onEdit}>{tx("Aanpassen")}</button>}
         {QUOTE(o) && <button type="button" className="btn sm" disabled={busy} onClick={() => act(o, "mail")}>{tx("Offerte mailen")}</button>}
+        <button type="button" className="btn sm" disabled={busy} title={tx("Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.")} onClick={() => act(o, "login")}>{tx("Login mailen")}</button>
         {QUOTE(o) && <button type="button" className="btn sm primary" disabled={busy} onClick={() => act(o, "accept")}>{tx("Omzetten naar order")}</button>}
         {OPEN(o) && <button type="button" className="btn sm" disabled={busy} onClick={() => act(o, "mail")}>{tx("Opnieuw mailen")}</button>}
         {OPEN(o) && <button type="button" className="btn sm" disabled={busy} onClick={() => act(o, "renew")}>{tx("Code en sleutel vernieuwen en mailen")}</button>}
@@ -191,6 +192,12 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
       {found.r.warning && <><br /><small>{found.r.warning}</small></>}
     </div>
   );
+  const resend = async (action) => {  // the creator, in a quote: the quote or the login to the customer again (what is saved)
+    setBusy(true); setMsg(null);
+    try { const r = await api(`/easy2edit/creator/${quoteId}/`, { method: "POST", body: { action } }); setMsg({ ok: true, text: action === "login" ? tx("De login is gemaild naar {0}.", r.mailed) : tx("De offerte is gemaild naar {0}.", r.mailed) }); }
+    catch (e) { setMsg({ ok: false, text: errorText(e) }); }
+    setBusy(false);
+  };
   const make = async () => {
     setBusy(true); setMsg(null);
     try {
@@ -244,7 +251,7 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
       } else {
         const body = how === "update" ? { action: "update", ...extra } : { action: how, mail_to: o.contact_email };
         const r = await api(`/easy2edit/creator/${o.id}/`, { method: "POST", body });
-        setMsg({ ok: true, text: how === "accept" ? tx("De offerte is omgezet naar een order: code {0} is gemaild naar {1}.", r.code, r.mailed) : how === "mail" && o.status === "quote" ? tx("De offerte is gemaild naar {0}.", r.mailed) : how === "update" ? tx("De status is bijgewerkt.") : how === "cancel" ? tx("De order is ingetrokken.") : how === "renew" ? tx("Nieuwe code {0} gemaild naar {1}.", r.code, r.mailed) : tx("De code is gemaild naar {0}.", r.mailed) });
+        setMsg({ ok: true, text: how === "login" ? tx("De login is gemaild naar {0}.", r.mailed) : how === "accept" ? tx("De offerte is omgezet naar een order: code {0} is gemaild naar {1}.", r.code, r.mailed) : how === "mail" && o.status === "quote" ? tx("De offerte is gemaild naar {0}.", r.mailed) : how === "update" ? tx("De status is bijgewerkt.") : how === "cancel" ? tx("De order is ingetrokken.") : how === "renew" ? tx("Nieuwe code {0} gemaild naar {1}.", r.code, r.mailed) : tx("De code is gemaild naar {0}.", r.mailed) });
       }
       load();
       return true;
@@ -402,6 +409,10 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
                 <div className="pgs-card" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".8rem 2rem", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
                   <div><small className="muted">{tx("Soort")}</small><div style={{ fontSize: "1.4rem", fontWeight: 700 }}>{tx("Offerte")}</div></div>
                   <small className="muted" style={{ flex: "1 1 240px" }}>{customer ? tx("Pas de offerte aan waar nodig en geef akkoord. Daarna krijg je de installatiecode en de licentiesleutel per e-mail.") : tx("Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.")}</small>
+                  {customer && conf?.staff && <>
+                    <button type="button" className="btn" disabled={busy} onClick={() => resend("mail")}>{tx("Offerte opnieuw mailen")}</button>
+                    <button type="button" className="btn" disabled={busy} title={tx("Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.")} onClick={() => resend("login")}>{tx("Login mailen")}</button>
+                  </>}
                   {customer && <button type="button" className="btn" onClick={() => downloadFile(`/easy2edit/creator/${quoteId}/pdf/?lang=${getLanguage()}`, orderPdfName("", f.company_name, f.frontend_url)).catch((e) => setMsg({ ok: false, text: errorText(e) }))}>{tx("PDF om te printen")}</button>}
                 </div>
               ) : (

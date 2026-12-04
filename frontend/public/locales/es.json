@@ -10465,5 +10465,9 @@
   "{0} krijgt een login om de eigen offerte of order te bekijken.": "{0} recibe un acceso para ver su propio presupuesto o pedido.",
   "{0} krijgt een login; het bedrijf {1} wordt aangemaakt als het nog niet bestaat.": "{0} recibe un acceso; la empresa {1} se crea si aún no existe.",
   "Geen gebruiker en geen bedrijf: de klant ziet de offerte of order niet op een dashboard.": "Sin usuario ni empresa: el cliente no ve el presupuesto o pedido en un panel.",
-  "{0} krijgt de offerte per e-mail.": "{0} recibe el presupuesto por correo."
+  "{0} krijgt de offerte per e-mail.": "{0} recibe el presupuesto por correo.",
+  "Login mailen": "Enviar acceso",
+  "Offerte opnieuw mailen": "Reenviar presupuesto",
+  "De login is gemaild naar {0}.": "El acceso se ha enviado a {0}.",
+  "Mail de klant opnieuw zijn login (met een link om een wachtwoord te kiezen als hij er nog geen heeft). Heeft hij nog geen account, dan wordt het nu gemaakt.": "Volver a enviar al cliente su acceso (con un enlace para elegir contraseña si aún no tiene). Si aún no tiene cuenta, se crea ahora."
 }

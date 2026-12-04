@@ -519,13 +519,13 @@ def quote_for(pk, user):
     return None
 
 
-def quote_options(order):
+def quote_options(order, user=None):
     """What the wizard of the customer needs: the choices (no reseller to choose: the quote keeps its reseller) and the data of the quote."""
     from . import license_price, presets
 
     return {"presets": [{"key": p["key"], "name": p["name"], "desc": p.get("desc", ""), "icon": p.get("icon", "")} for p in presets.PRESETS],
             "hosting": [{"key": o["key"], "label": o["label"], "desc": o.get("desc", ""), "price": o.get("price")} for o in license_price.hosting_options()],
-            "periods": [1, 3, 12], "may_choose_reseller": False, "reseller": tile(order.reseller) if order.reseller else None, "days_valid": DAYS_VALID,
+            "periods": [1, 3, 12], "may_choose_reseller": False, "staff": bool(user and may_use(user)), "reseller": tile(order.reseller) if order.reseller else None, "days_valid": DAYS_VALID,
             "templates": _template_tiles(), "design_max_files": DESIGN_FILES, "design_max_sites": DESIGN_SITES, "orders": [],
             "quote": {**brief(order), "data": {k: v for k, v in (order.data or {}).items() if k not in ("updates", "stage")}}}
 
@@ -626,6 +626,19 @@ def login_text(order, site, to=""):
     if url:
         return f"Er is een account voor je gemaakt met dit e-mailadres. Kies je wachtwoord en log meteen in via deze link (30 dagen geldig):\n{url}\n"
     return f"Log in op {site}/login met dit e-mailadres. Wachtwoord kwijt? Kies dan 'Wachtwoord vergeten'.\n"
+
+
+def send_login(order):
+    """The creator mails the customer his login again (a link to choose a password while he has none). No account yet: it is made first (and the company, for a company). -> the address."""
+    if order.person_id is None:
+        d = {**(order.data or {}), "make_account": True}
+        order.entity, order.person = _account(d)
+        order.data = d
+        order.save(update_fields=["data", "entity", "person"])
+    to = mail_account(order)
+    if not to:
+        raise CreatorError("De login kon niet worden gemaild: er is geen geldig e-mailadres of geen adres van de website ingesteld.")
+    return to
 
 
 def mail_account(order):
