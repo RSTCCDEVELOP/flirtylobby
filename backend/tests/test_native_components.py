@@ -339,3 +339,40 @@ def test_other_hero_designs_become_text_and_picture_objects():
     node = _node('<div data-easy2edit-tag="ui-hero-bold"><section class="e2e-hero"><div class="e2e-hero__body"><h1>Titel</h1><p>Tekst</p><a class="e2e-btn" href="x.html">Ga</a></div><img src="img/h.jpg"></section></div>')
     rows = DR.native_component_rows(node, {"img/h.jpg": 5})
     assert rows and [i["type"] for c in rows[0]["cells"] for i in c["items"]] == ["heading", "text", "button", "image"]
+
+
+@pytest.mark.django_db
+def test_a_grid_inside_a_cell_becomes_a_grid_part_and_the_block_keeps_its_width():
+    """The AI answer can put a grid of boxes inside one column (a hero with feature boxes); a block can be narrower in px and placed."""
+    from siteimport_lib import importer
+
+    from apps.pages import layout as page_layout
+
+    ctx = _mode_ctx()
+    rows = [{"width": "720px", "balign": "left", "v": "center", "cells": [{"items": [
+        {"type": "heading", "html": "Welkom"},
+        {"type": "grid", "gap": "lg", "rows": [{"cells": [{"items": [{"type": "heading", "html": "Een"}]}, {"items": [{"type": "text", "html": "<p>Twee</p>"}]},
+                                                          {"items": [{"type": "grid", "rows": [{"cells": [{"items": [{"type": "heading", "html": "Nee"}]}]}]}]}]}]},
+    ]}]}]
+    out = importer._rows_from_ai(rows, ctx)
+    row = out[0]
+    assert row["wpx"] == 720 and row["balign"] == "left" and row["v"] == "center"
+    grid = row["cells"][0]["items"][1]
+    assert grid["type"] == "grid" and grid["gap"] == "lg" and len(grid["rows"][0]["cells"]) == 2  # the grid inside the grid is left out (its cell is then empty and dropped)
+    assert [i["type"] for i in grid["rows"][0]["cells"][0]["items"]] == ["heading"]
+    clean = page_layout.clean({"rows": out})
+    assert clean["rows"][0]["wpx"] == 720 and clean["rows"][0]["cells"][0]["items"][1]["type"] == "grid"
+
+
+@pytest.mark.django_db
+def test_a_system_object_becomes_an_object_part_with_its_width_and_space():
+    from siteimport_lib import importer
+
+    from apps.sysobjects.models import SystemObject
+
+    SystemObject.objects.get_or_create(slug="easy2edit-orderform", defaults={"kind": "plugin", "ref_id": 1})
+    ctx = _mode_ctx()
+    rows = [{"cells": [{"items": [{"type": "sysobject", "slug": "easy2edit-orderform", "w": "80%", "align": "center", "pad": {"t": 20, "b": 20}, "mt": 1}]}]}]
+    it = importer._rows_from_ai(rows, ctx)[0]["cells"][0]["items"][0]
+    assert it["type"] == "object" and it["ref"] == "easy2edit-orderform"
+    assert it["style"] == {"align": "center", "mt": 1.0, "w": "80%", "pad": {"t": 20, "b": 20}}
