@@ -660,7 +660,7 @@ def accept(order, user):
     order.expires_at = timezone.now() + timedelta(days=DAYS_VALID)
     d = dict(order.data or {})
     by = (f"{getattr(user, 'first_name', '')} {getattr(user, 'last_name', '')}".strip() or getattr(user, "username", "")) if user else ""
-    d["updates"] = [*(d.get("updates") or []), {"at": timezone.now().isoformat(timespec="minutes"), "by": by[:80], "stage": "besteld", "text": "De offerte is akkoord gegeven."}][-100:]
+    d["updates"] = [*(d.get("updates") or []), {"at": timezone.now().isoformat(timespec="minutes"), "by": by[:80], "stage": "besteld", "text": "De offerte is akkoord gegeven.", "id": secrets.token_hex(6), "from": "team" if user and may_use(user) else "customer"}][-100:]
     d["stage"] = "besteld"
     d["accepted_at"] = timezone.now().isoformat(timespec="minutes")
     order.data = d
@@ -1031,7 +1031,7 @@ def brief(o):
             "renew_months": d.get("renew_months"), "license_until": d.get("license_until", ""), "reseller": o.reseller.name if o.reseller else "", "entity_id": o.entity_id, "person_id": o.person_id,
             "site": {"id": o.site.pk, "name": o.site.name, "url": o.site.url} if o.site else None, "created_at": o.created_at.isoformat(timespec="minutes"),
             "expires_at": o.expires_at.date().isoformat() if o.expires_at else "", "used_at": o.used_at.isoformat(timespec="minutes") if o.used_at else "", "mailed_to": o.mailed_to,
-            "stage": stage_of(o), "updates": list(reversed([{**u, "id": u.get("id") or f"i{n}"} for n, u in enumerate(d.get("updates") or [])])), "stages": [{"key": k, "label": v} for k, v in STAGES if k != "offerte" or o.status == "quote" or d.get("accepted_at")], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}}
+            "stage": stage_of(o), "updates": list(reversed([{**u, "id": u.get("id") or f"i{n}", "from": u.get("from") or ("customer" if u.get("text") == "De offerte is akkoord gegeven." else "team")} for n, u in enumerate(d.get("updates") or [])])), "stages": [{"key": k, "label": v} for k, v in STAGES if k != "offerte" or o.status == "quote" or d.get("accepted_at")], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}}
 
 
 def orders_for(user):

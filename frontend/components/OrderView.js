@@ -183,20 +183,20 @@ function Composer({ o, staff, busy, topic, onUpdate, onMessage, onMoved }) {
         </div>
       )}
       {err && <small className="err">{err}</small>}
-      <div style={{ display: "flex", gap: ".8rem 1.2rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
-        <span style={{ display: "flex", gap: ".8rem", alignItems: "center", flexWrap: "wrap" }}>
-          <input ref={pick} type="file" multiple accept={ACCEPT} hidden onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
-          <button type="button" className="btn" disabled={!!up || files.length >= 10} onClick={() => pick.current?.click()} title={tx("Afbeeldingen, video's of PDF's toevoegen (of sleep ze hierheen)")} style={{ display: "inline-flex", alignItems: "center", gap: ".35rem" }}><IconPaperclip width={15} height={15} /> {tx("Bijlage")}</button>
-          {staff ? <>
-            <label style={{ display: "inline-flex", alignItems: "center", gap: ".4rem" }}><small className="muted">{tx("Fase van de order")}</small>
-              <select value={stage} onChange={(e) => setStage(e.target.value)} style={{ width: "auto" }}>{st.map((x) => <option key={x.key} value={x.key}>{tx(x.label)}</option>)}</select></label>
-            <label className="check sec-toggle" style={{ alignItems: "center" }}>
-              <span className="switch"><input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} /><span /></span>
-              <span>{tx("Ook mailen naar de klant")}</span>
-            </label>
-          </> : <small className="muted">{tx("Je reseller krijgt je bericht per e-mail.")}</small>}
-        </span>
-        <button type="button" className="btn primary" disabled={busy || !!up || (!text.trim() && !files.length && !moving)} onClick={send} style={{ display: "inline-flex", alignItems: "center", gap: ".35rem" }}>
+      <div style={{ display: "flex", gap: ".6rem 1.2rem", alignItems: "center", flexWrap: "wrap", paddingTop: ".7rem", borderTop: "1px solid var(--line)" }}>
+        <input ref={pick} type="file" multiple accept={ACCEPT} hidden onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
+        <button type="button" className="btn" disabled={!!up || files.length >= 10} onClick={() => pick.current?.click()} title={tx("Afbeeldingen, video's of PDF's toevoegen (of sleep ze hierheen)")}><IconPaperclip width={15} height={15} /> {tx("Bijlage")}</button>
+        {staff ? <>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: ".5rem" }}>
+            <label htmlFor={`ov-stage-${o.id}`} style={{ display: "inline", fontWeight: 500, whiteSpace: "nowrap" }} className="muted">{tx("Fase van de order")}</label>
+            <select id={`ov-stage-${o.id}`} value={stage} onChange={(e) => setStage(e.target.value)} style={{ width: "auto", minWidth: 150, padding: ".5rem .7rem" }}>{st.map((x) => <option key={x.key} value={x.key}>{tx(x.label)}</option>)}</select>
+          </div>
+          <label className="check" style={{ display: "inline-flex", alignItems: "center", gap: ".5rem", margin: 0, fontWeight: 500, whiteSpace: "nowrap" }}>
+            <span className="switch"><input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} /><span /></span>
+            <span>{tx("Ook mailen naar de klant")}</span>
+          </label>
+        </> : <small className="muted">{tx("Je reseller krijgt je bericht per e-mail.")}</small>}
+        <button type="button" className="btn primary" disabled={busy || !!up || (!text.trim() && !files.length && !moving)} onClick={send} style={{ marginLeft: "auto" }}>
           <IconSend width={15} height={15} /> {busy ? tx("Bezig…") : moving ? tx("Naar fase {0} en versturen", label(stage)) : tx("Versturen")}</button>
       </div>
     </div>
