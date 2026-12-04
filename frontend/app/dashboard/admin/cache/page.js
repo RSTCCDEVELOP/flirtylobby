@@ -15,6 +15,7 @@ import Loading from "../../../../components/Loading";
 import { IconLeaf } from "../../../../components/Icons";
 import { SpeedRuns } from "../../../../components/SpeedTest";
 import { speed } from "../../../../lib/speedStore";
+import InfoTip from "../../../../components/InfoTip";
 
 const SECONDS = [15, 30, 60, 120, 300, 600, 1800, 3600];
 const label = (s) => (s >= 60 ? `${s / 60} ${s === 60 ? tx("minuut") : tx("minuten")}` : `${s} ${tx("seconden")}`);
@@ -39,24 +40,21 @@ export default function CachePage() {
   const psecs = Number(c.page_cache_seconds) || 60;
   return (
     <div className="eco">
-      <h1>{tx("Cache en snelheid")}</h1>
-      <p className="muted" style={{ marginTop: 0 }}>{tx("De website bewaart de antwoorden die elke bezoeker vraagt even. Zo hoeft de server minder te rekenen: de pagina's laden sneller en er is minder stroom nodig. Een wijziging die je opslaat is meteen zichtbaar.")}</p>
+      <h1>{tx("Cache en snelheid")}<InfoTip text="De website bewaart de antwoorden die elke bezoeker vraagt even. Zo hoeft de server minder te rekenen: de pagina's laden sneller en er is minder stroom nodig. Een wijziging die je opslaat is meteen zichtbaar." /></h1>
       {msg && <div className={msg.ok ? "alert ok" : "alert"} role="status" style={{ margin: "1rem 0 1.2rem" }}>{msg.text}</div>}
       <div className="eco-cols two">
         <div className="card eco-form" style={{ gridTemplateColumns: "1fr" }}>
-          <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={on} disabled={!!busy} onChange={(e) => send("on", "PUT", { system_cache: e.target.checked }, e.target.checked ? tx("De cache staat aan.") : tx("De cache staat uit."))} /><span /></span><span>{tx("Cache gebruiken")}<br /><small className="muted">{tx("Aanbevolen: sneller en zuiniger.")}</small></span></label>
-          <label style={{ opacity: on ? 1 : .5 }}>{tx("Bewaren gedurende")}
+          <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={on} disabled={!!busy} onChange={(e) => send("on", "PUT", { system_cache: e.target.checked }, e.target.checked ? tx("De cache staat aan.") : tx("De cache staat uit."))} /><span /></span><span>{tx("Cache gebruiken")}<InfoTip text="Aanbevolen: sneller en zuiniger." /></span></label>
+          <label style={{ opacity: on ? 1 : .5 }}>{tx("Bewaren gedurende")}<InfoTip text="Langer is zuiniger; elke wijziging die je opslaat maakt de cache toch meteen weer vers." />
             <select value={SECONDS.includes(secs) ? secs : 60} disabled={!on || !!busy} onChange={(e) => send("secs", "PUT", { system_cache_seconds: e.target.value }, tx("Opgeslagen."))}>{SECONDS.map((s) => <option key={s} value={s}>{label(s)}</option>)}</select>
-            <small className="muted">{tx("Langer is zuiniger; elke wijziging die je opslaat maakt de cache toch meteen weer vers.")}</small>
           </label>
           <div className="row" style={{ justifyContent: "flex-start", gap: ".6rem", flexWrap: "wrap" }}>
             {[[15, "Altijd vers"], [60, "Gebalanceerd"], [600, "Groen"]].map(([n, l]) => <button key={n} type="button" className={`btn sm${on && secs === n ? " primary" : ""}`} disabled={!!busy} onClick={() => send("pre", "PUT", { system_cache: true, system_cache_seconds: String(n) }, tx("Opgeslagen."))}>{tx(l)} · {label(n)}</button>)}
           </div>
           <div style={{ borderTop: "1px solid var(--line)", paddingTop: ".9rem", display: "grid", gap: ".7rem" }}>
-            <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={pon} disabled={!!busy} onChange={(e) => send("pon", "PUT", { page_cache: e.target.checked }, e.target.checked ? tx("De paginacache staat aan.") : tx("De paginacache staat uit."))} /><span /></span><span>{tx("Snelle pagina's (paginacache)")}<br /><small className="muted">{tx("De webserver onthoudt de gegevens die elke pagina nodig heeft (thema, menu, talen, modules). Zo hoeft een pagina ze niet steeds opnieuw bij de backend te vragen en staat hij sneller op het scherm. Aanbevolen.")}</small></span></label>
-            <label style={{ opacity: pon ? 1 : .5 }}>{tx("Paginacache bewaren gedurende")}
+            <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={pon} disabled={!!busy} onChange={(e) => send("pon", "PUT", { page_cache: e.target.checked }, e.target.checked ? tx("De paginacache staat aan.") : tx("De paginacache staat uit."))} /><span /></span><span>{tx("Snelle pagina's (paginacache)")}<InfoTip text="De webserver onthoudt de gegevens die elke pagina nodig heeft (thema, menu, talen, modules). Zo hoeft een pagina ze niet steeds opnieuw bij de backend te vragen en staat hij sneller op het scherm. Aanbevolen." /></span></label>
+            <label style={{ opacity: pon ? 1 : .5 }}>{tx("Paginacache bewaren gedurende")}<InfoTip text="Elke wijziging die je opslaat maakt de paginacache meteen weer vers." />
               <select value={[10, 30, 60, 300, 600].includes(psecs) ? psecs : 60} disabled={!pon || !!busy} onChange={(e) => send("psecs", "PUT", { page_cache_seconds: e.target.value }, tx("Opgeslagen."))}>{[10, 30, 60, 300, 600].map((s) => <option key={s} value={s}>{label(s)}</option>)}</select>
-              <small className="muted">{tx("Elke wijziging die je opslaat maakt de paginacache meteen weer vers.")}</small>
             </label>
           </div>
           <div className="row" style={{ justifyContent: "flex-start", gap: ".6rem", flexWrap: "wrap" }}><button type="button" className="btn" disabled={!!busy} onClick={() => send("clear", "POST", {}, tx("De cache is gewist."))}>{busy === "clear" ? tx("Bezig…") : tx("Cache nu wissen")}</button><button type="button" className="btn primary" onClick={() => speed.openPanel()}>{tx("Snelheidstest starten")}</button></div>

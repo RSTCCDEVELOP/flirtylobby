@@ -14,6 +14,7 @@ import { Widgets } from "../../../../components/StatWidgets";
 import { api, errorText } from "../../../../lib/api";
 
 import Loading from "../../../../components/Loading";
+import InfoTip from "../../../../components/InfoTip";
 const PERIODS = [7, 30, 90];
 
 export default function StatistiekenPage() {
@@ -58,7 +59,7 @@ export default function StatistiekenPage() {
   return (
     <div className="stat-page">
       <div className="stat-head">
-        <div><h1>{tx("Statistieken")}</h1><p className="muted">{tx("Bezoekers, zoekmachines, AI-verkeer en gebruik per module en plugin. Zonder cookies en zonder persoonlijke profielen.")}</p></div>
+        <div><h1>{tx("Statistieken")}<InfoTip text="Bezoekers, zoekmachines, AI-verkeer en gebruik per module en plugin. Zonder cookies en zonder persoonlijke profielen." /></h1></div>
         <div className="stat-period" role="group" aria-label={tx("Periode")}>
           {PERIODS.map((p) => <button key={p} type="button" className={`btn sm ${days === p ? "primary" : ""}`} onClick={() => setDays(p)}>{tx("{0} dagen", p)}</button>)}
         </div>

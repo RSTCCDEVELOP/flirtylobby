@@ -18,6 +18,7 @@ import CodeEditor from "./CodeEditor";
 import PositionTab, { FontTab, TextAlignTab } from "./PositionTab";
 import Tabs from "./Tabs";
 import KitHtml from "../lib/ui-kit/KitHtml";
+import InfoTip from "./InfoTip";
 
 // Ready-made parts for a page: contact data, social media, map, video, quote, figures, logo and opening hours.
 // The data of the website itself (address, phone, social media) comes from Admin → Systeem → Basisgegevens.
@@ -139,12 +140,11 @@ export function WidgetPopup({ widget, data = {}, onChange, onClose, anchor, posi
         {onPosition && <Tabs tabs={[...(widget === "map" ? [["settings", "Adres"], ["mapt", "Kaart"], ["zoomb", "Zoom"], ["route", "Route"]] : [["settings", widget === "quote" ? "Tekst" : "Instellingen"]]), ["pos", "Position"], ["align", "Uitlijnen"], ["font", "Lettertype"], ...(renderColor && ["contact", "quote", "stats", "hours", "social"].includes(widget) ? [["color", "Kleur"]] : [])]} value={wtab} onChange={setWtab} />}
         {onPosition && wtab === "pos" ? <PositionTab withSize value={position} onChange={onPosition} /> : onPosition && wtab === "align" ? <TextAlignTab value={position} onChange={onPosition} /> : onPosition && wtab === "font" ? <FontTab value={position} onChange={onPosition} /> : onPosition && wtab === "color" && renderColor ? (
           <div className="pb-cols">
-            <div className="pb-stylerow"><span>{tx("Kleur")}</span>{renderColor("color")}</div>
+            <div className="pb-stylerow"><span>{tx("Kleur")}<InfoTip text="Leeg is de kleur van het thema." /></span>{renderColor("color")}</div>
             {widget === "quote" && <>
               <div className="pb-stylerow"><span>{tx("Aanhalingstekens")}</span>{renderColor("qcolor")}</div>
               <label className="check"><span className="switch"><input type="checkbox" checked={data.marks !== false} onChange={(e) => set({ marks: e.target.checked })} /><span /></span><span>{tx("Twee grote aanhalingstekens tonen")}</span></label>
             </>}
-            <small className="muted">{tx("Leeg is de kleur van het thema.")}</small>
           </div>
         ) : (<>
         {widget === "contact" && ["address", "phone", "email"].map((k) => (

@@ -22,6 +22,7 @@ import ManualButtons from "../../../components/ManualButtons";
 import { useModules } from "../../../components/Modules";
 import { can } from "../../../lib/perms";
 import { useAdminSetup } from "../../../lib/adminsetup";
+import InfoTip from "../../../components/InfoTip";
 
 // Admin dashboard: only the modules this user has access to (with their access level)
 export default function AdminHome() {
@@ -39,8 +40,7 @@ export default function AdminHome() {
   }
   return (
     <>
-      <h1>{tx("Admin")}</h1>
-      <p className="muted">{tx("Alleen de onderdelen waar jij toegang toe hebt. Het niveau (gebruik, bewerken of beheer) staat op de tegel.")}</p>
+      <h1>{tx("Admin")}<InfoTip text="Alleen de onderdelen waar jij toegang toe hebt. Het niveau (gebruik, bewerken of beheer) staat op de tegel." /></h1>
       <TileSearch />
       <Collapsible id="admin-overview" title={tx("Mijn beheeronderdelen")}>
         <AdminTiles />
@@ -86,7 +86,7 @@ export default function AdminHome() {
           {credit !== null && (
             <label className="check sec-toggle" style={{ marginTop: ".6rem" }}>
               <span className="switch"><input type="checkbox" checked={credit} onChange={(e) => toggle(e.target.checked)} /><span /></span>
-              <span>{tx("easy2edit-vermelding onderaan elke pagina tonen")} <small className="muted">{tx("© easy2edit {0} met een link naar easy2edit.com.", new Date().getFullYear())}</small></span>
+              <span>{tx("easy2edit-vermelding onderaan elke pagina tonen")}<InfoTip text={tx("© easy2edit {0} met een link naar easy2edit.com.", new Date().getFullYear())} raw /></span>
             </label>
           )}
           <p style={{ margin: 0 }}>{tx("Meer informatie:")} <a href="https://easy2edit.com" target="_blank" rel="noopener noreferrer" style={{ color: "var(--blue)", fontWeight: 600 }}>easy2edit.com</a></p>

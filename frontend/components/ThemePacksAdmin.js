@@ -19,6 +19,7 @@ import { api, apiBase, errorText, getToken } from "../lib/api";
 import { alertDialog, confirmDialog } from "../lib/dialog";
 import { lvl } from "../lib/perms";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 
 // Theme packages: every theme besides the two house styles (RSTCC, Studio2) is a package in the themes folder; switched on = it shows in Vormgeving -> Thema's.
 export default function ThemePacksAdmin() {
@@ -152,9 +153,8 @@ export default function ThemePacksAdmin() {
         </div>
       )}
 
-      <Collapsible id="theme-pack-all" title={tx("Alle thema's (exporteren)")}>
+      <Collapsible id="theme-pack-all" title={<>{tx("Alle thema's (exporteren)")}<InfoTip raw text={tx("Alle thema's in één zipbestand, met hun logo's en afbeeldingen. Importeer het in een andere website met Pakket uploaden hieronder. Ook van elk thema los staat een zip in de map {0}; die map hoort niet bij de repository.", d.dist)} /></>}>
         <div style={{ display: "grid", gap: ".6rem" }}>
-          <p className="muted" style={{ margin: 0 }}>{tx("Alle thema's in één zipbestand, met hun logo's en afbeeldingen. Importeer het in een andere website met Pakket uploaden hieronder. Ook van elk thema los staat een zip in de map {0}; die map hoort niet bij de repository.", d.dist)}</p>
           <div className="row">
             <button type="button" className="btn primary" style={{ whiteSpace: "nowrap" }} onClick={downloadAll}>{tx("Alle thema's downloaden (zip)")}</button>
             {user?.is_staff && L >= 2 && <button type="button" className="btn" style={{ whiteSpace: "nowrap" }} disabled={busy} onClick={buildDist}>{tx("Exporteer alle thema's (resource/themas)")}</button>}
@@ -162,17 +162,15 @@ export default function ThemePacksAdmin() {
         </div>
       </Collapsible>
 
-      <Collapsible id="theme-pack-library" title={tx("Thema toevoegen of updaten uit de bibliotheek")}>
+      <Collapsible id="theme-pack-library" title={<>{tx("Thema toevoegen of updaten uit de bibliotheek")}<InfoTip text="De map resource/themas van het product bevat de thema's (alleen de nieuwste versie): je hoeft niets te uploaden." /></>}>
         <div className="row" style={{ justifyContent: "flex-start", gap: ".6rem", flexWrap: "wrap" }}>
           <ResourceButtons kind="themas" onChanged={() => window.location.reload()} />
         </div>
-        <p className="muted" style={{ margin: ".5rem 0 0" }}>{tx("De map resource/themas van het product bevat de thema's (alleen de nieuwste versie): je hoeft niets te uploaden.")}</p>
         <ThemeGallery onChanged={() => window.location.reload()} canManage={!!user?.is_staff} />
       </Collapsible>
 
-      <Collapsible id="theme-pack-upload" title={tx("Pakket uploaden")}>
+      <Collapsible id="theme-pack-upload" title={<>{tx("Pakket uploaden")}<InfoTip text="Een themapakket is een zipbestand met één bestand: theme.json. Een zip met alle thema's (één map per thema) wordt ook geïmporteerd. Download een bestaand pakket als voorbeeld." /></>}>
         <div>
-          <p className="muted">{tx("Een themapakket is een zipbestand met één bestand: theme.json. Een zip met alle thema's (één map per thema) wordt ook geïmporteerd. Download een bestaand pakket als voorbeeld.")}</p>
           {L >= 2 ? (
             <div className={`dropzone ${over ? "over" : ""}`} role="button" tabIndex={0} onClick={() => input.current.click()} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && input.current.click()}
               onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); upload(e.dataTransfer.files[0]); }}>
@@ -183,10 +181,9 @@ export default function ThemePacksAdmin() {
         </div>
       </Collapsible>
 
-      <Collapsible id="theme-pack-folder" title={tx("Themamap")}>
+      <Collapsible id="theme-pack-folder" title={<>{tx("Themamap")}<InfoTip text="Elk thema is een map met een bestand theme.json (naam, omschrijving, versie en de instellingen van Vormgeving die het thema wijzigt). Zet een nieuwe map in de themamap en kies Map scannen." /></>}>
         <div className="stack-sm">
           <p>{tx("De themamap:")} <code>{d.folder}</code></p>
-          <p className="muted">{tx("Elk thema is een map met een bestand theme.json (naam, omschrijving, versie en de instellingen van Vormgeving die het thema wijzigt). Zet een nieuwe map in de themamap en kies Map scannen.")}</p>
           <div><button className="btn" disabled={busy} onClick={scan}>{tx("Map scannen")}</button></div>
         </div>
       </Collapsible>

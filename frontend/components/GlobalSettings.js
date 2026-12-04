@@ -53,22 +53,21 @@ const Sec = ({ title, hint, children }) => (
 const LocalOnly = ({ tab, form, setForm }) => (
   <label className="e2e-switch gs-sw gs-local">
     <input type="checkbox" checked={form[`keep_${tab}`] === "1"} onChange={(e) => setForm((f) => ({ ...f, [`keep_${tab}`]: e.target.checked ? "1" : "0" }))} />
-    <span><strong>{tx("Niet overschrijven bij een update")}</strong><br /><span className="e2e-hint">{tx("Aangevinkt: deze instellingen gaan wel mee met nieuwe installaties, maar worden bij een update en vanaf de easy2edit-server niet overschreven op deze installatie (tenzij de server het forceert). Niet aangevinkt (standaard): ze worden bij elke update bijgewerkt.")}</span></span>
+    <span><strong>{tx("Niet overschrijven bij een update")}<InfoTip text="Aangevinkt: deze instellingen gaan wel mee met nieuwe installaties, maar worden bij een update en vanaf de easy2edit-server niet overschreven op deze installatie (tenzij de server het forceert). Niet aangevinkt (standaard): ze worden bij elke update bijgewerkt." /></strong></span>
   </label>
 );
 // a switch with its explanation
 const Sw = ({ checked, onChange, title, hint }) => (
   <label className="e2e-switch gs-sw">
     <input type="checkbox" checked={!!checked} onChange={(e) => onChange(e.target.checked)} />
-    <span><strong>{tx(title)}</strong>{hint && <><br /><span className="e2e-hint">{tx(hint)}</span></>}</span>
+    <span><strong>{tx(title)}{hint && <InfoTip text={hint} />}</strong></span>
   </label>
 );
 // a number field with its unit
 const Num = ({ id, label, unit, hint, ...rest }) => (
   <div className="e2e-field">
-    <label className="e2e-label" htmlFor={id}>{tx(label)}</label>
+    <label className="e2e-label" htmlFor={id}>{tx(label)}{hint && <InfoTip text={hint} />}</label>
     <div className="gs-unit"><input id={id} className="e2e-input" type="number" {...rest} />{unit && <span className="e2e-hint">{tx(unit)}</span>}</div>
-    {hint && <span className="e2e-hint">{tx(hint)}</span>}
   </div>
 );
 
@@ -262,8 +261,7 @@ export default function GlobalSettings() {
                     <div style={{ display: "flex", gap: ".9rem", alignItems: "center", minWidth: 0 }}>
                       <span aria-hidden="true" style={{ display: "inline-flex", width: 44, height: 44, borderRadius: "var(--e2e-radius, 10px)", alignItems: "center", justifyContent: "center", background: "var(--e2e-primary-soft, rgba(0,0,0,.06))", color: "var(--e2e-primary)", flex: "0 0 auto" }}><span style={{ display: "inline-flex", width: 24, height: 24 }}><IconSettings /></span></span>
                       <div style={{ minWidth: 0 }}>
-                        <h2 style={{ margin: 0 }}>{tx("Standaard en globale instellingen")}<PlusLock /></h2>
-                        <span className="e2e-hint">{tx("De gegevens van de standaard easy2edit-server. Ze gaan mee met elke installatie.")}</span>
+                        <h2 style={{ margin: 0 }}>{tx("Standaard en globale instellingen")}<PlusLock /><InfoTip text="De gegevens van de standaard easy2edit-server. Ze gaan mee met elke installatie." /></h2>
                       </div>
                     </div>
                     <button type="button" className="e2e-btn e2e-btn--ghost e2e-btn--sm" aria-label={tx("Sluiten")} title={tx("Sluiten")} onClick={() => setOpen(false)} style={{ flex: "0 0 auto", padding: ".4rem" }}><span style={{ display: "inline-flex", width: 18, height: 18 }}><IconX /></span></button>
@@ -277,9 +275,8 @@ export default function GlobalSettings() {
                     <div className="e2e-grid" style={{ "--e2e-min": "300px" }}>
                       {FIELDS.map(([k, label, ph, hint], i) => (
                         <div key={k} className="e2e-field" style={i === 0 ? undefined : undefined}>
-                          <label className="e2e-label" htmlFor={`gs-${k}`}>{tx(label)}</label>
+                          <label className="e2e-label" htmlFor={`gs-${k}`}>{tx(label)}<InfoTip text={hint} /></label>
                           <input id={`gs-${k}`} className="e2e-input" value={form[k] || ""} placeholder={ph} autoComplete="off" spellCheck={false} onChange={(e) => setForm({ ...form, [k]: e.target.value })} />
-                          <span className="e2e-hint">{tx(hint)}</span>
                         </div>
                       ))}
                       <LocalOnly tab="server" form={form} setForm={setForm} />
@@ -294,7 +291,7 @@ export default function GlobalSettings() {
                         <Sec title="Bron van de bibliotheek">
                         <label className="e2e-switch" style={{ display: "flex", flexDirection: "row", alignItems: "flex-start", gap: ".75rem" }}>
                         <input type="checkbox" checked={form.source_mode === "easy2edit"} onChange={(e) => { setForm({ ...form, source_mode: e.target.checked ? "easy2edit" : "local" }); setTest(null); }} />
-                        <span><strong>{tx("Bron: easy2edit-server gebruiken")}</strong><br /><span className="e2e-hint">{tx("Uit: de bibliotheek (plugins, thema's, talen en componenten) komt uit de map resource van deze installatie. Aan: ze komt van de easy2edit-server (het API-adres hiervoor), zodat die map niet in elke installatie hoeft te staan.")}</span></span>
+                        <span><strong>{tx("Bron: easy2edit-server gebruiken")}<InfoTip text="Uit: de bibliotheek (plugins, thema's, talen en componenten) komt uit de map resource van deze installatie. Aan: ze komt van de easy2edit-server (het API-adres hiervoor), zodat die map niet in elke installatie hoeft te staan." /></strong></span>
                       </label>
                       <div className="e2e-alert" role="status" data-easy2edit-tag="ui-alerts"><span className="e2e-alert__icon">i</span><div>{tx("Bron nu")}: <strong>{form.source_mode === "easy2edit" ? tx("easy2edit-server ({0})", (form.api_url || "").replace(/^https?:\/\//, "")) : tx("Lokaal (de map resource van deze installatie)")}</strong></div></div>
                       {test && <div className="e2e-alert" role="status" data-easy2edit-tag="ui-alerts"><span className="e2e-alert__icon">{test.ok ? <IconCheck width={14} height={14} /> : "!"}</span><div>{test.text}</div></div>}
@@ -354,12 +351,12 @@ export default function GlobalSettings() {
                   {tab === "licence" && (
                     <div className="e2e-stack" style={{ gap: "1rem" }}>
                       <p style={{ margin: 0 }}>{tx("Wat er gebeurt als de licentie niet meer geldig is. Elke fase duurt zoveel dagen, geteld vanaf de einddatum van de licentie.")}</p>
-                      {/* three rows with the same four columns (names, then the day fields, then the explanations): so the fields are on one line, whatever the length of a name */}
+                      {/* two rows with the same four columns (names with their i, then the day fields): so the fields are on one line, whatever the length of a name */}
                       <div className="gs-phases" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", columnGap: "1.4rem", rowGap: ".55rem", alignItems: "start" }}>
-                        {PHASES.map(([k, label], i) => (
+                        {PHASES.map(([k, label, hint], i) => (
                           <label key={`l${k}`} className="e2e-label" htmlFor={`gs-${k}`} style={{ display: "flex", alignItems: "flex-start", gap: ".5rem", margin: 0 }}>
                             <span style={{ display: "inline-flex", flex: "0 0 22px", width: 22, height: 22, borderRadius: "50%", background: "var(--e2e-primary)", color: "var(--e2e-on-primary, #fff)", alignItems: "center", justifyContent: "center", fontSize: ".75rem" }}>{i + 1}</span>
-                            <span>{tx(label)}</span>
+                            <span>{tx(label)}<InfoTip text={hint} /></span>
                           </label>
                         ))}
                         {PHASES.map(([k]) => (
@@ -368,12 +365,11 @@ export default function GlobalSettings() {
                             <span className="e2e-hint">{tx("dagen")}</span>
                           </div>
                         ))}
-                        {PHASES.map(([k, , hint]) => <span key={`h${k}`} className="e2e-hint">{tx(hint)}</span>)}
                       </div>
                       <div className="e2e-alert" role="status" data-easy2edit-tag="ui-alerts"><span className="e2e-alert__icon">i</span><div><strong>{tx("Samen")}:</strong> {tx("{0} dagen tot de website offline gaat.", (Number(form.grace_1) || 0) + (Number(form.grace_2) || 0) + (Number(form.grace_3) || 0))}</div></div>
                       <label className="e2e-switch" style={{ display: "flex", flexDirection: "row", alignItems: "flex-start", gap: ".75rem" }}>
                         <input type="checkbox" checked={form.grace_reminder !== "0"} onChange={(e) => setForm({ ...form, grace_reminder: e.target.checked ? "1" : "0" })} />
-                        <span><strong>{tx("Dagelijks een herinnering mailen")}</strong><br /><span className="e2e-hint">{tx("Elke dag een e-mail aan de beheerder zolang de licentie niet is bijgewerkt.")}</span></span>
+                        <span><strong>{tx("Dagelijks een herinnering mailen")}<InfoTip text="Elke dag een e-mail aan de beheerder zolang de licentie niet is bijgewerkt." /></strong></span>
                       </label>
                       <LocalOnly tab="licence" form={form} setForm={setForm} />
                     </div>
@@ -384,9 +380,8 @@ export default function GlobalSettings() {
                       <div className="e2e-grid" style={{ "--e2e-min": "300px" }}>
                         {NOTIFY.map(([k, label, hint]) => (
                           <div key={k} className="e2e-field">
-                            <label className="e2e-label" htmlFor={`gs-${k}`}>{label}</label>
+                            <label className="e2e-label" htmlFor={`gs-${k}`}>{label}<InfoTip text={hint} /></label>
                             <input id={`gs-${k}`} className="e2e-input" type="text" inputMode="email" autoComplete="off" spellCheck={false} placeholder="naam@bedrijf.nl, naam2@bedrijf.nl" value={form[k] || ""} onChange={(e) => setForm({ ...form, [k]: e.target.value })} />
-                            <span className="e2e-hint">{tx(hint)}</span>
                           </div>
                         ))}
                       </div>

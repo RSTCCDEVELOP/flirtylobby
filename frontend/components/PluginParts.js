@@ -23,15 +23,15 @@ import InfoTip from "./InfoTip";
 // A field of a plugin's settings (the plugin describes them in plugin.json): label above, the field, the explanation underneath. A switch is a card with its explanation next to it.
 function Field({ c, value, onChange }) {
   const id = `pf-${c.key}`;
-  const hint = c.hint ? <small className="pl-hint">{tx(c.hint)}</small> : null;
-  if (c.type === "bool") return <label className="pl-switchcard" htmlFor={id}><span className="switch"><input id={id} type="checkbox" checked={!!value} onChange={(e) => onChange(e.target.checked)} /><span /></span><span className="pl-switchcard__text"><strong>{tx(c.label)}</strong>{hint}</span></label>;
+  const hint = c.hint ? <InfoTip text={c.hint} /> : null;  // the explanation is an i behind the label
+  if (c.type === "bool") return <label className="pl-switchcard" htmlFor={id}><span className="switch"><input id={id} type="checkbox" checked={!!value} onChange={(e) => onChange(e.target.checked)} /><span /></span><span className="pl-switchcard__text"><strong>{tx(c.label)}{hint}</strong></span></label>;
   const wide = c.type === "textarea" || c.type === "secret" || (c.type === "text" && String(c.hint || "").length > 90);
   let control;
   if (c.type === "textarea") control = <textarea id={id} rows={4} value={value ?? ""} onChange={(e) => onChange(e.target.value)} />;
   else if (c.type === "select") control = <select id={id} value={value ?? ""} onChange={(e) => onChange(e.target.value)}>{c.options.map((o) => <option key={o} value={o}>{c.labels?.[o] ? tx(c.labels[o]) : o}</option>)}</select>;
   else if (c.type === "secret") control = <input id={id} type="password" autoComplete="new-password" value={value === true ? "" : value ?? ""} placeholder={value === true ? tx("Ingesteld (laat leeg om te behouden)") : ""} onChange={(e) => onChange(e.target.value)} />;
   else control = <input id={id} type={c.type === "number" ? "number" : "text"} value={value ?? ""} onChange={(e) => onChange(e.target.value)} />;
-  return <div className={`pl-field${wide ? " wide" : ""}`}><label htmlFor={id}>{tx(c.label)}</label>{control}{hint}</div>;
+  return <div className={`pl-field${wide ? " wide" : ""}`}><label htmlFor={id}>{tx(c.label)}{hint}</label>{control}</div>;
 }
 
 // Warnings about one plugin: version against the system, signature, languages
@@ -219,14 +219,13 @@ export function PluginDetails({ p }) {
 // The tabs of one plugin, the same in the list and on its admin page: Overzicht, Instellingen, Details (+ extra tabs the page adds in front)
 // The options of an item (a game) as a form: text, long text, number, on/off, choice and colour
 function OptionField({ c, value, onChange }) {
-  if (c.type === "bool") return <label className="check"><input type="checkbox" checked={!!value} onChange={(e) => onChange(e.target.checked)} /><span>{tx(c.label)} {c.hint && <small className="muted">{tx(c.hint)}</small>}</span></label>;
+  if (c.type === "bool") return <label className="check"><input type="checkbox" checked={!!value} onChange={(e) => onChange(e.target.checked)} /><span>{tx(c.label)}{c.hint && <InfoTip text={c.hint} />}</span></label>;
   return (
-    <label>{tx(c.label)}
+    <label><span>{tx(c.label)}{c.hint && <InfoTip text={c.hint} />}</span>
       {c.type === "select" ? <select value={value} onChange={(e) => onChange(e.target.value)}>{c.options.map((o) => <option key={o.value} value={o.value}>{tx(o.label)}</option>)}</select>
         : c.type === "textarea" ? <textarea rows={3} value={value} onChange={(e) => onChange(e.target.value)} />
         : c.type === "color" ? <ColorInput value={value} onChange={(e) => onChange(e.target.value)} style={{ height: "2.6rem", padding: 2 }} />
         : <input type={c.type === "number" ? "number" : "text"} min={c.min ?? undefined} max={c.max ?? undefined} value={value} onChange={(e) => onChange(c.type === "number" ? (e.target.value === "" ? "" : Number(e.target.value)) : e.target.value)} />}
-      {c.hint && c.type !== "bool" && <small className="muted">{tx(c.hint)}</small>}
     </label>
   );
 }
@@ -254,8 +253,7 @@ function GamePreview({ p, item, config, onClose }) {
   return (
     <div className="overlay" style={{ zIndex: 4000 }} onClick={onClose}>
       <div className="card modal" style={{ maxWidth: 820, width: "100%" }} onClick={(e) => e.stopPropagation()}>
-        <div className="row" style={{ justifyContent: "space-between" }}><h2 style={{ margin: 0 }}>{tx("Voorbeeld")}: {item.title}</h2><button type="button" className="btn" onClick={onClose}>{tx("Sluiten")}</button></div>
-        <small className="muted">{tx("Zo ziet een lid het spel met de huidige configuratie. Scores en voortgang worden hier niet bewaard.")}</small>
+        <div className="row" style={{ justifyContent: "space-between" }}><h2 style={{ margin: 0 }}>{tx("Voorbeeld")}: {item.title}<InfoTip text="Zo ziet een lid het spel met de huidige configuratie. Scores en voortgang worden hier niet bewaard." /></h2><button type="button" className="btn" onClick={onClose}>{tx("Sluiten")}</button></div>
         <div style={{ position: "relative", height: "min(62vh, 560px)", background: "#000", borderRadius: 12, overflow: "hidden" }}>
           {err && <div className="alert" style={{ margin: "1rem" }}>{err}</div>}
           {src && <iframe ref={frame} title={item.title} sandbox="allow-scripts allow-pointer-lock" allow="fullscreen" allowFullScreen style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }} src={src} />}
@@ -326,13 +324,13 @@ function ItemSettings({ p, item, onSaved, onClose, onPreview }) {
               <span style={{ width: 160, height: 100, background: "var(--bg)", borderRadius: 10, display: "grid", placeItems: "center", overflow: "hidden", flex: "none" }}>
                 {picture && cover ? /* eslint-disable-next-line @next/next/no-img-element */ <img loading="lazy" decoding="async" src={`${cover}${picture}`} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <small className="muted">{tx("Geen afbeelding")}</small>}
               </span>
-              <span style={{ flex: 1 }}><strong>{tx("Afbeelding")}</strong><br /><small className="muted">{tx("De afbeelding van het spel in het overzicht van de leden. Zonder eigen afbeelding geldt die van het spel zelf.")}</small></span>
+              <span style={{ flex: 1 }}><strong>{tx("Afbeelding")}<InfoTip text="De afbeelding van het spel in het overzicht van de leden. Zonder eigen afbeelding geldt die van het spel zelf." /></strong></span>
               <span className="col-actions" style={{ display: "grid", gap: ".4rem", width: 110, flex: "none" }}>
                 <MediaField onFiles={upload} />
                 {item.meta?.image ? <button type="button" className="btn sm danger" onClick={removeCover}>{tx("Verwijder")}</button> : <span />}
               </span>
             </div>
-            <div className="row" style={{ justifyContent: "space-between" }}><strong>{tx("Titel en uitleg in alle talen")}</strong><SaveStatus auto={autoMeta} /></div>
+            <div className="row" style={{ justifyContent: "space-between" }}><strong>{tx("Titel en uitleg in alle talen")}<InfoTip text="Alleen de talen die aan staan. Een taal die je leeg laat, valt terug op het Nederlands en daarna op de tekst van het spel zelf." /></strong><SaveStatus auto={autoMeta} /></div>
             {user?.is_staff && (
               <div className="row" style={{ justifyContent: "flex-start", alignItems: "center" }}>
                 <button type="button" className="btn sm primary" disabled={aiBusy} onClick={translateAll}>{aiBusy ? tx("Claude vertaalt…") : tx("Alle talen invullen met AI")}</button>
@@ -341,7 +339,6 @@ function ItemSettings({ p, item, onSaved, onClose, onPreview }) {
             )}
             {aiBusy && <div className="imp-bar imp-wait" role="progressbar"><span /></div>}
             {note && <div className="alert ok">{note}</div>}
-            <small className="muted" style={{ marginTop: "-.4rem" }}>{tx("Alleen de talen die aan staan. Een taal die je leeg laat, valt terug op het Nederlands en daarna op de tekst van het spel zelf.")}</small>
             {(() => {
               const cur = langs.find((l) => l.code === lt) || langs[0];
               if (!cur) return null;
@@ -355,17 +352,16 @@ function ItemSettings({ p, item, onSaved, onClose, onPreview }) {
                 </>
               );
             })()}
-            <label>{tx("Leeftijdsgrens")}
+            <label><span>{tx("Leeftijdsgrens")}<InfoTip text="Leden die volgens hun profiel te jong zijn, kunnen het spel niet spelen en krijgen een waarschuwing. Is de geboortedatum onbekend, dan bevestigt het lid eerst zijn leeftijd." /></span>
               <select value={item.min_age || 0} onChange={(e) => patch({ min_age: Number(e.target.value) })}>{[0, 6, 8, 10, 12, 14, 16, 18, 21].map((a) => <option key={a} value={a}>{a ? `${a}+` : tx("Geen")}</option>)}</select>
             </label>
-            <small className="muted" style={{ marginTop: "-.4rem" }}>{tx("Leden die volgens hun profiel te jong zijn, kunnen het spel niet spelen en krijgen een waarschuwing. Is de geboortedatum onbekend, dan bevestigt het lid eerst zijn leeftijd.")}</small>
             <label className="check sec-toggle" style={{ marginTop: ".2rem" }}>
               <span className="switch"><input type="checkbox" checked={!!item.public} onChange={(e) => patch({ public: e.target.checked })} /><span /></span>
-              <span>{tx("Publiek zichtbaar")} <small className="muted">{item.public ? tx("Iedereen ziet dit spel, ook bezoekers zonder account.") : tx("Alleen zichtbaar achter de login van een account.")}</small></span>
+              <span>{tx("Publiek zichtbaar")}<InfoTip raw text={item.public ? tx("Iedereen ziet dit spel, ook bezoekers zonder account.") : tx("Alleen zichtbaar achter de login van een account.")} /></span>
             </label>
             <label className="check sec-toggle" style={{ marginTop: ".2rem" }}>
               <span className="switch"><input type="checkbox" checked={item.object} disabled={!item.enabled} onChange={(e) => patch({ object: e.target.checked })} /><span /></span>
-              <span>{tx("Systeemobject")} <small className="muted">{item.enabled ? tx("Dit spel kan als systeemobject op een pagina worden gezet (paginabewerker, Admin → Systeemobjecten).") : tx("Zet het spel eerst aan.")}</small></span>
+              <span>{tx("Systeemobject")}<InfoTip raw text={item.enabled ? tx("Dit spel kan als systeemobject op een pagina worden gezet (paginabewerker, Admin → Systeemobjecten).") : tx("Zet het spel eerst aan.")} /></span>
             </label>
           </>
         )}
@@ -392,8 +388,7 @@ function ItemSettings({ p, item, onSaved, onClose, onPreview }) {
           };
           return (
             <>
-              <div className="row" style={{ justifyContent: "space-between" }}><strong>{tx("Uitlegblok met afbeeldingen")}</strong><SaveStatus auto={autoMeta} /></div>
-              <small className="muted" style={{ marginTop: "-.4rem" }}>{tx("Het blok krijgt de blokstijl van de gekozen website. Je kunt meerdere afbeeldingen plaatsen (maximaal 8).")}</small>
+              <div className="row" style={{ justifyContent: "space-between" }}><strong>{tx("Uitlegblok met afbeeldingen")}<InfoTip text="Het blok krijgt de blokstijl van de gekozen website. Je kunt meerdere afbeeldingen plaatsen (maximaal 8)." /></strong><SaveStatus auto={autoMeta} /></div>
               <Tabs value={lay} onChange={(v) => setMeta((m) => ({ ...m, about: { ...m.about, layout: v } }))} tabs={[["right", tx("Afbeeldingen rechts")], ["left", tx("Afbeeldingen links")], ["top", tx("Afbeeldingen boven")], ["gallery", tx("Galerij onder")]]} />
               <div className="row" style={{ justifyContent: "flex-start", alignItems: "center", flexWrap: "wrap" }}>
                 <div style={{ width: 110 }}><MediaField onFiles={addAbout} /></div>
@@ -450,11 +445,11 @@ function ItemSettings({ p, item, onSaved, onClose, onPreview }) {
             )}
             <label className="check sec-toggle">
               <span className="switch"><input type="checkbox" checked={pl.chat} disabled={pl.mode !== "multi"} onChange={(e) => patch({ players: { chat: e.target.checked } })} /><span /></span>
-              <span>{tx("Chat in het spel")} <small className="muted">{pl.mode === "multi" ? tx("Spelers in dezelfde kamer kunnen naast het spel met elkaar chatten.") : tx("Alleen beschikbaar bij meerdere spelers.")}</small></span>
+              <span>{tx("Chat in het spel")}<InfoTip raw text={pl.mode === "multi" ? tx("Spelers in dezelfde kamer kunnen naast het spel met elkaar chatten.") : tx("Alleen beschikbaar bij meerdere spelers.")} /></span>
             </label>
             <label className="check sec-toggle">
               <span className="switch"><input type="checkbox" checked={pl.direct} disabled={!canDirect} onChange={(e) => patch({ players: { direct: e.target.checked } })} /><span /></span>
-              <span>{tx("Direct mode")} <small className="muted">{canDirect ? tx("Twee personen die via een link of code direct verbonden zijn (Directe verbinding) kunnen dit spel samen spelen.") : tx("Dit spel ondersteunt geen spel met twee personen.")}</small></span>
+              <span>{tx("Direct mode")}<InfoTip raw text={canDirect ? tx("Twee personen die via een link of code direct verbonden zijn (Directe verbinding) kunnen dit spel samen spelen.") : tx("Dit spel ondersteunt geen spel met twee personen.")} /></span>
             </label>
           </div>
         )}

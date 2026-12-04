@@ -14,6 +14,7 @@ import { alertDialog, confirmDialog } from "../../../../lib/dialog";
 import { tx } from "../../../../lib/t";
 import KitScope from "../../../../lib/ui-kit/KitScope";
 
+import InfoTip from "../../../../components/InfoTip";
 import Loading from "../../../../components/Loading";
 import TemplateCreate from "../../../../components/TemplateCreate";
 const MODES = [["copy", "Naast mijn pagina's zetten", "De pagina's van de template komen erbij. Jouw bestaande pagina's blijven staan."], ["replace", "In plaats van mijn pagina's", "Een pagina met hetzelfde adres wordt vervangen door die van de template."]];
@@ -77,8 +78,7 @@ export default function TemplatesPage() {
   const list = d.templates.filter((t) => !q.trim() || `${t.name} ${t.description} ${t.author}`.toLowerCase().includes(q.trim().toLowerCase()));
   return (
     <KitScope tag="ui-cards" className="stack">
-      <div className="page-head"><div><h1>{tx("Templates")}</h1>
-        <p className="muted" style={{ margin: 0 }}>{tx("Een template is een complete website om mee te beginnen: pagina's, afbeeldingen en menu, soms met een eigen thema. Kies er een, bekijk de voorbeelden en gebruik hem. Daarna pas je alles zelf aan in de editor.")}</p></div></div>
+      <div className="page-head"><div><h1>{tx("Templates")}<InfoTip text="Een template is een complete website om mee te beginnen: pagina's, afbeeldingen en menu, soms met een eigen thema. Kies er een, bekijk de voorbeelden en gebruik hem. Daarna pas je alles zelf aan in de editor." /></h1></div></div>
       {err && <div className="alert">{err}</div>}
       {notice && <div className="alert ok" role="status">{notice}</div>}
       {d.templates.some((t) => t.update) && <div className="alert" role="status">{tx("Er is een nieuwe versie van:")} {d.templates.filter((t) => t.update).map((t) => `${t.name} (v${t.applied_version} → v${t.version})`).join(", ")}. {tx("Gebruik de template opnieuw om hem bij te werken.")}</div>}

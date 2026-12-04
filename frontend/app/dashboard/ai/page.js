@@ -16,6 +16,7 @@ import AiCreditPopup from "../../../components/AiCreditPopup";
 import { money, num, short } from "../../../components/AiCharts";
 
 import Loading from "../../../components/Loading";
+import InfoTip from "../../../components/InfoTip";
 const KIND = { topup: "Gekocht", usage: "Gebruikt", adjust: "Aangepast" };
 
 // The AI of the user himself: credit (when it has to be bought), the use of the last 30 days and the history.
@@ -48,8 +49,7 @@ export default function MyAi() {
   const m = (n) => money(n, d.currency);
   return (
     <>
-      <h1>{tx("AI")}</h1>
-      <p className="muted">{tx("Wat jij aan AI hebt gebruikt en, als je tegoed moet kopen, hoeveel tegoed je nog hebt.")}</p>
+      <h1>{tx("AI")} <InfoTip text="Wat jij aan AI hebt gebruikt en, als je tegoed moet kopen, hoeveel tegoed je nog hebt." /></h1>
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
       <div className="ai-stack">
       <div className="cards" style={{ marginTop: 0 }}>

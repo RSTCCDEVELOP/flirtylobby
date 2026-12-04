@@ -65,9 +65,9 @@ def creator_lookup(request):
     return Response(creator.lookup(str(request.query_params.get("url") or "")[:300]))
 
 
-def _pdf_response(pdf, code):
+def _pdf_response(pdf, code, data=None):
     resp = HttpResponse(pdf, content_type="application/pdf")
-    resp["Content-Disposition"] = f'attachment; filename="easy2edit-order-{code}.pdf"'
+    resp["Content-Disposition"] = f'attachment; filename="{creator.pdf_name(code, data)}"'
     return resp
 
 
@@ -93,7 +93,7 @@ def creator_preview_pdf(request):
     data, reseller, _errors = creator.clean(request.data, request.user)
     res = creator.reserve(request.user)
     pdf = creator_pdf.build({**data, "note": ""}, res["code"], res["licence"], res["expires_at"], str(request.data.get("lang") or "nl")[:2], creator.names_for(data, reseller))
-    return _pdf_response(pdf, res["code"])
+    return _pdf_response(pdf, res["code"], data)
 
 
 @api_view(["GET"])
@@ -118,7 +118,7 @@ def creator_pdf(request, pk):
         order = InstallOrder.objects.select_related("reseller").filter(pk=pk).first() if pk in mine else None
     if not order:
         return Response({"detail": "Deze order bestaat niet."}, status=404)
-    return _pdf_response(creator.pdf(order, lang), order.code)
+    return _pdf_response(creator.pdf(order, lang), order.code, order.data)
 
 
 @api_view(["POST", "DELETE"])

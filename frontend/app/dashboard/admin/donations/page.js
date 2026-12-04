@@ -27,6 +27,7 @@ import { useView } from "../../../../lib/useView";
 import { alertDialog, confirmDialog } from "../../../../lib/dialog";
 import { money } from "../../../../lib/format";
 import { lvl } from "../../../../lib/perms";
+import InfoTip from "../../../../components/InfoTip";
 
 const BTN = { as_button: false, labels: {}, icon: "heart", variant: "primary", size: "md", radius: "default", color: "" };
 const blank = { names: {}, descriptions: {}, recipients: {}, button: BTN, system_object: false, actions: [], info: { titles: {}, texts: {}, media: null }, thanks: { titles: {}, texts: {}, media: null }, min_amount: "2", max_amount: "100", step: "1", default_amount: "10", goal: "", allow_message: true, allow_anonymous: true, grants: [], grant_days: 30, min_for_grants: "0", active: true, order: 0 };
@@ -122,8 +123,7 @@ export default function DonationsAdmin() {
     <>
       <div className="page-head">
         <div>
-          <h1>{tx("Donaties")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Een donatie is een eenmalige gift aan de makers. Bezoekers kiezen het bedrag met een schuifbalk tussen jouw minimum en maximum.")}</p>
+          <h1>{tx("Donaties")}<InfoTip text="Een donatie is een eenmalige gift aan de makers. Bezoekers kiezen het bedrag met een schuifbalk tussen jouw minimum en maximum." /></h1>
         </div>
         {L >= 3 && tab === "campaigns" && <button className="btn primary" onClick={() => openForm(null)}>{tx("+ Nieuwe actie")}</button>}
       </div>
@@ -249,7 +249,7 @@ export default function DonationsAdmin() {
               </>
             )}
             {sysOn
-              ? <label className="check sec-toggle"><input type="checkbox" checked={!!modal.system_object} onChange={set("system_object")} /><span><strong>{tx("Systeemobject")}</strong><br /><small className="muted">{tx("Kan in bewerkmodus op een pagina worden gezet (Admin → Systeemobjecten).")}</small></span></label>
+              ? <label className="check sec-toggle"><input type="checkbox" checked={!!modal.system_object} onChange={set("system_object")} /><span><strong>{tx("Systeemobject")}<InfoTip text="Kan in bewerkmodus op een pagina worden gezet (Admin → Systeemobjecten)." /></strong></span></label>
               : <p className="muted" style={{ margin: 0, fontSize: ".82rem" }}>{tx("Wil je deze actie op een pagina kunnen zetten? Zet dan de module Systeemobjecten aan bij Super admin → Modules.")}</p>}
             <div className="row-checks">
               <label className="check"><input type="checkbox" checked={modal.allow_message} onChange={set("allow_message")} /> {tx("Bericht toestaan")}</label>

@@ -15,6 +15,7 @@ import { api, errorText } from "../../../../lib/api";
 import { confirmDialog } from "../../../../lib/dialog";
 import { tx } from "../../../../lib/t";
 import Loading from "../../../../components/Loading";
+import InfoTip from "../../../../components/InfoTip";
 
 const nf = (n, d = 0) => { try { return new Intl.NumberFormat(undefined, { maximumFractionDigits: d, minimumFractionDigits: d }).format(n); } catch { return String(n); } };
 const money = (n, cur = "EUR") => { try { return new Intl.NumberFormat(undefined, { style: "currency", currency: cur || "EUR" }).format(n); } catch { return `${cur} ${nf(n, 2)}`; } };
@@ -30,7 +31,7 @@ function MyCosts({ s }) {
   return (
     <div className="eco-costs" style={{ marginTop: "1rem" }}>
       <div className="eco-panel eco-forecast">
-        <div className="eco-forecast-head"><div><strong>{tx("Verwachte kosten deze maand, per onderdeel")}</strong><br /><small className="muted">{money(s.per_tree, cur)} {tx("per boom")}{s.max_eur ? ` · ${tx("maximum")} ${money(s.max_eur, cur)}` : ""}</small></div><div className="eco-forecast-total"><small>{tx("Totaal verwacht")}</small><strong>{money(s.month_estimate, cur)}</strong></div></div>
+        <div className="eco-forecast-head"><div><strong>{tx("Verwachte kosten deze maand, per onderdeel")}<InfoTip raw text={`${tx("Gestreept: geschat voor de lopende maand.")} ${tx("Ecologi factureert maandelijks de eigenaar van de koppeling; de bedragen zijn een indicatie.")}`} /></strong><br /><small className="muted">{money(s.per_tree, cur)} {tx("per boom")}{s.max_eur ? ` · ${tx("maximum")} ${money(s.max_eur, cur)}` : ""}</small></div><div className="eco-forecast-total"><small>{tx("Totaal verwacht")}</small><strong>{money(s.month_estimate, cur)}</strong></div></div>
         <div className="eco-rows">
           {s.parts.map((x) => (
             <div key={x.key} className={`eco-part${x.on ? "" : " off"}`}>
@@ -63,7 +64,6 @@ function MyCosts({ s }) {
             <div key={m.month} className="eco-row eco-month"><span>{new Date(`${m.month}-01T00:00:00`).toLocaleDateString([], { month: "long", year: "numeric" })}</span><span className="muted">{nf(m.trees)} {tx("bomen")}</span><b>{i === 0 ? `${money(Math.max(m.cost, s.month_estimate), cur)} (${tx("geschat")})` : money(m.cost, cur)}</b></div>
           ))}
         </div>
-        <small className="muted">{tx("Gestreept: geschat voor de lopende maand.")} {tx("Ecologi factureert maandelijks de eigenaar van de koppeling; de bedragen zijn een indicatie.")}</small>
       </div>
     </div>
   );
@@ -95,8 +95,7 @@ export default function TreesAdminPage() {
   const setFunc = (k, patch, send = true) => { const next = { ...funcs, [k]: { ...(funcs[k] || {}), ...patch } }; setFuncs(next); if (send) save({ admin_funcs: { [k]: patch } }); };
   return (
     <div className="eco">
-      <h1>{tx("Bomen en giften")}</h1>
-      <p className="muted" style={{ marginTop: 0 }}>{tx("Plant bomen voor je website met easy2edit: stel je eigen maandelijkse bijdrage in en geef zelf bomen. Het telt mee als bijdrage van de gebruiker.")}</p>
+      <h1>{tx("Bomen en giften")}<InfoTip text="Plant bomen voor je website met easy2edit: stel je eigen maandelijkse bijdrage in en geef zelf bomen. Het telt mee als bijdrage van de gebruiker." /></h1>
       <Tabs tabs={[["mine", "Mijn bijdrage", <IconTree key="m" />], ["costs", "Kosten en resultaat", <IconReceipt key="k" />], ["history", "Geschiedenis", <IconReceipt key="h" />]]} value={tab} onChange={(t) => { setTab(t); setMsg(null); }} />
       {msg && <div className={msg.ok ? "alert ok" : "alert"} role="status">{msg.text}</div>}
       {d.settings.test_mode && <div className="alert" role="status">{tx("Testmodus: bijdragen en giften zijn nu proefbestellingen; er wordt niets gekocht.")}</div>}
@@ -115,7 +114,7 @@ export default function TreesAdminPage() {
               <span style={{ display: "inline-flex", alignItems: "center", gap: ".5rem", whiteSpace: "nowrap" }}><input type="number" min="0" max={max} value={form.admin_trees} onChange={(e) => setForm({ ...form, admin_trees: e.target.value })} onBlur={() => save({ admin_trees: Number(form.admin_trees) || 0 })} style={{ maxWidth: 140 }} /><span className="muted">{tx("(hoogstens {0})", String(max))}</span></span>
               <small className="muted">{tx("Elke maand wordt de vorige maand afgerekend; de volgende afrekening is op {0}.", new Date(d.next_settlement).toLocaleDateString())}</small>
             </label>
-            <label style={{ display: "grid", gap: ".25rem" }}>{tx("Naam bij de bomen")} <small className="muted">{tx("(zichtbaar bij Ecologi)")}</small><select value={form.admin_name === "easy2edit" ? "easy2edit" : "site"} onChange={(e) => { setForm({ ...form, admin_name: e.target.value }); save({ admin_name: e.target.value }); }}><option value="site">{tx("Naam van de website")}</option><option value="easy2edit">easy2edit</option></select></label>
+            <label style={{ display: "grid", gap: ".25rem" }}>{tx("Naam bij de bomen")}<InfoTip text="(zichtbaar bij Ecologi)" /><select value={form.admin_name === "easy2edit" ? "easy2edit" : "site"} onChange={(e) => { setForm({ ...form, admin_name: e.target.value }); save({ admin_name: e.target.value }); }}><option value="site">{tx("Naam van de website")}</option><option value="easy2edit">easy2edit</option></select></label>
           </section>
           <section className="card" style={{ display: "grid", gap: ".8rem" }}>
             <strong>{tx("Nu bomen geven")}</strong>
@@ -126,8 +125,7 @@ export default function TreesAdminPage() {
           </section>
           </div>
           <section className="card" style={{ display: "grid", gap: ".8rem" }}>
-            <strong>{tx("Voor welke functie plant ik bomen")}</strong>
-            <small className="muted">{tx("Zet een functie van easy2edit aan: voor elk aantal gebruik wordt er een boom geplant, bij de maandelijkse afrekening.")}</small>
+            <strong>{tx("Voor welke functie plant ik bomen")}<InfoTip text="Zet een functie van easy2edit aan: voor elk aantal gebruik wordt er een boom geplant, bij de maandelijkse afrekening." /></strong>
             <div className="eco-rows">
               {(d.plan?.rows || []).map((r) => (
                 <div key={r.key} className="eco-func">

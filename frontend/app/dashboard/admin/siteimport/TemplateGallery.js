@@ -12,6 +12,7 @@ import Link from "next/link";
 import { api, apiBase, errorText } from "../../../../lib/api";
 import { tx } from "../../../../lib/t";
 import Loading from "../../../../components/Loading";
+import InfoTip from "../../../../components/InfoTip";
 import { IconHelp, IconSearch } from "../../../../components/Icons";
 
 // The templates in the pop-up of the wizard: a gallery with the example pictures, a detail view (big picture with thumbnails, what is in it, how to use it) and the installation from the pop-up itself.
@@ -162,8 +163,7 @@ export default function TemplateGallery({ onInstalled, onDetail, subtitle, onHel
       <div style={{ display: "grid", gridTemplateColumns: onHelp ? "repeat(auto-fit, minmax(300px, 1fr))" : "1fr", gap: "1rem", alignItems: "stretch" }}>
         {onHelp && (
           <div style={{ display: "grid", gap: ".6rem", alignContent: "center", padding: ".75rem .95rem", borderRadius: 14, background: tint(14), border: "1px solid var(--line, rgba(0,0,0,.08))" }}>
-            <strong>{tx("Hulp nodig?")}</strong>
-            <span className="muted" style={{ lineHeight: 1.4, fontSize: ".9rem" }}>{tx("De handleiding met uitleg en video's laat zien hoe je een template kiest, installeert en daarna aanpast.")}</span>
+            <strong>{tx("Hulp nodig?")}<InfoTip text="De handleiding met uitleg en video's laat zien hoe je een template kiest, installeert en daarna aanpast." /></strong>
             <div><button type="button" className="btn primary" onClick={onHelp}><span style={{ display: "inline-flex", width: 16, height: 16, marginRight: ".4rem", verticalAlign: "middle" }}><IconHelp /></span>{tx("Help openen")}</button></div>
           </div>
         )}

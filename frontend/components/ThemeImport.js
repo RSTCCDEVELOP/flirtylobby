@@ -10,6 +10,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 import { IconGrid, IconImage, IconSettings } from "./Icons";
 const IconAi = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" /><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" /></svg>;
 import Tabs from "./Tabs";
@@ -112,11 +113,7 @@ export default function ThemeImport({ ai, onClose, onSaved }) {
 
         {step === "url" && (
           <form className="form" onSubmit={begin}>
-            <label>{tx("Webadres van de website")}<input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://www.voorbeeld.nl" required autoFocus /></label>
-            <p className="muted" style={{ margin: 0 }}>
-              {ai ? tx("Claude is gekoppeld: de kleuren, lettertypen, vormen, logo's en afbeeldingen van de website worden uitgelezen en Claude ontwerpt daaruit een compleet thema.") : tx("Claude is niet gekoppeld of staat uit: het thema wordt afgeleid uit de kleuren, lettertypen en vormen van de website. Koppel Claude bij API keys voor een completer resultaat.")}
-            </p>
-            <small className="muted">{tx("Er wordt nog niets opgeslagen. Eerst bekijk je het resultaat met voorbeelden.")}</small>
+            <label>{tx("Webadres van de website")}<InfoTip raw text={<>{ai ? tx("Claude is gekoppeld: de kleuren, lettertypen, vormen, logo's en afbeeldingen van de website worden uitgelezen en Claude ontwerpt daaruit een compleet thema.") : tx("Claude is niet gekoppeld of staat uit: het thema wordt afgeleid uit de kleuren, lettertypen en vormen van de website. Koppel Claude bij API keys voor een completer resultaat.")} {tx("Er wordt nog niets opgeslagen. Eerst bekijk je het resultaat met voorbeelden.")}</>} /><input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://www.voorbeeld.nl" required autoFocus /></label>
             <div className="row" style={{ justifyContent: "flex-end" }}><button type="button" className="btn" onClick={onClose}>{tx("Annuleren")}</button><button className="btn primary">{tx("Thema maken")}</button></div>
           </form>
         )}

@@ -14,6 +14,7 @@ import { tx } from "../../../../lib/t";
 import { PresetIcon } from "../../../../components/Icons";
 import Tabs from "../../../../components/Tabs";
 import PriceBlock from "../../../../components/PriceBlock";
+import InfoTip from "../../../../components/InfoTip";
 
 const eur = (v) => new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" }).format(Number(v));
 
@@ -83,8 +84,7 @@ export default function Wizard() {
 
       {step === 0 && (
         <div className="card wz-card" style={{ maxWidth: 900 }}>
-          <h2 style={{ margin: 0 }}>{tx("Voor wie is deze website?")}</h2>
-          <p className="muted" style={{ margin: 0 }}>{tx("De belangrijkste gegevens. KvK- en btw-nummer vragen we aan het eind.")}</p>
+          <h2 style={{ margin: 0 }}>{tx("Voor wie is deze website?")} <InfoTip text="De belangrijkste gegevens. KvK- en btw-nummer vragen we aan het eind." /></h2>
           <Tabs tabs={[["customer", tx("Klant")], ["reseller", tx("Reseller")]]} value={tab0} onChange={setTab0} />
           {tab0 === "customer" ? (
           <div className="pe-cols">
@@ -122,8 +122,7 @@ export default function Wizard() {
       {step === 1 && (
         <div className="stack" style={{ gap: "1.6rem", maxWidth: 980 }}>
           <div>
-            <h2 style={{ margin: 0 }}>{tx("Welke standaard installatie?")}</h2>
-            <p className="muted" style={{ margin: ".3rem 0 0" }}>{tx("Kies een standaard installatie als beginpunt. In de volgende stap kun je nog onderdelen aan- of uitzetten.")}</p>
+            <h2 style={{ margin: 0 }}>{tx("Welke standaard installatie?")} <InfoTip text="Kies een standaard installatie als beginpunt. In de volgende stap kun je nog onderdelen aan- of uitzetten." /></h2>
           </div>
           <div className="wz-grid">
             <label className={`wz-q${!inst.preset ? " on" : ""}`}>
@@ -140,7 +139,7 @@ export default function Wizard() {
           <div className="stack" style={{ gap: ".8rem" }}>
             <h3 style={{ margin: 0 }}>{tx("Bij het installeren")}</h3>
             <div className="wz-opts">
-            <label className="wz-q"><span className="switch"><input type="checkbox" checked={inst.demo} onChange={(e) => setInst({ ...inst, demo: e.target.checked })} /><span /></span><span className="wz-text"><strong>{tx("Demo-gegevens installeren")}</strong><small className="muted">{tx("Voorbeeldplaatjes, gebruikers, inhoud, systeemobjecten en bestellingen om alles te testen.")}</small></span></label>
+            <label className="wz-q"><span className="switch"><input type="checkbox" checked={inst.demo} onChange={(e) => setInst({ ...inst, demo: e.target.checked })} /><span /></span><span className="wz-text"><strong>{tx("Demo-gegevens installeren")} <InfoTip text="Voorbeeldplaatjes, gebruikers, inhoud, systeemobjecten en bestellingen om alles te testen." /></strong></span></label>
             {inst.demo && cur?.webshop && (
               <label>{tx("Welke shopindeling wil je als demo?")}
                 <select value={inst.shops} onChange={(e) => setInst({ ...inst, shops: e.target.value })}>
@@ -152,7 +151,7 @@ export default function Wizard() {
                 </select>
               </label>
             )}
-            {conf.defaults_available && <label className="wz-q"><span className="switch"><input type="checkbox" checked={inst.defaults} onChange={(e) => setInst({ ...inst, defaults: e.target.checked })} /><span /></span><span className="wz-text"><strong>{tx("Standaard instellingen toepassen")}</strong><small className="muted">{tx("De vastgelegde standaard: beveiliging, community, talen, dashboard, vormgeving en vernieuwen.")}</small></span></label>}
+            {conf.defaults_available && <label className="wz-q"><span className="switch"><input type="checkbox" checked={inst.defaults} onChange={(e) => setInst({ ...inst, defaults: e.target.checked })} /><span /></span><span className="wz-text"><strong>{tx("Standaard instellingen toepassen")} <InfoTip text="De vastgelegde standaard: beveiliging, community, talen, dashboard, vormgeving en vernieuwen." /></strong></span></label>}
             </div>
           </div>
           <div className="row" style={{ gap: ".5rem" }}><button type="button" className="btn" onClick={() => setStep(0)}>{tx("Terug")}</button><button type="button" className="btn primary" onClick={() => setStep(2)}>{tx("Volgende")}</button></div>
@@ -162,14 +161,13 @@ export default function Wizard() {
       {step === 2 && (
         <div className="stack" style={{ gap: "2rem", maxWidth: 980 }}>
           <div>
-            <h2 style={{ margin: 0 }}>{tx("Wat heb je nodig?")}</h2>
-            <p className="muted" style={{ margin: ".3rem 0 0" }}>{tx("Zet aan wat voor jou geldt. De basis (website, bewerkmodus, media, thema's, talen en beveiliging) zit er altijd bij.")}</p>
+            <h2 style={{ margin: 0 }}>{tx("Wat heb je nodig?")} <InfoTip text="Zet aan wat voor jou geldt. De basis (website, bewerkmodus, media, thema's, talen en beveiliging) zit er altijd bij." /></h2>
           </div>
           <div className="wz-grid">
             {visible.map((q) => (
               <label key={q.key} className={`wz-q${answers[q.key] ? " on" : ""}`}>
                 <span className="switch"><input type="checkbox" checked={!!answers[q.key]} onChange={(e) => setAnswers({ ...answers, [q.key]: e.target.checked })} /><span /></span>
-                <span className="wz-text"><strong>{tx(q.label)}</strong>{q.help && <small className="muted">{tx(q.help)}</small>}</span>
+                <span className="wz-text"><strong>{tx(q.label)}{q.help && <> <InfoTip text={q.help} /></>}</strong></span>
               </label>
             ))}
           </div>
@@ -180,8 +178,7 @@ export default function Wizard() {
       {step === 3 && (
         <div className="stack" style={{ gap: "2rem", maxWidth: 980 }}>
           <div>
-            <h2 style={{ margin: "0 0 .3rem" }}>{tx("Welke hosting wil je?")}</h2>
-            <p className="muted" style={{ margin: 0 }}>{tx("Shared is het goedkoopst. Met een eigen VPS heb je meer snelheid en ruimte.")}</p>
+            <h2 style={{ margin: "0 0 .3rem" }}>{tx("Welke hosting wil je?")} <InfoTip text="Shared is het goedkoopst. Met een eigen VPS heb je meer snelheid en ruimte." /></h2>
           </div>
           <div className="wz-grid">
             {conf.hosting.map((h) => (
@@ -192,8 +189,7 @@ export default function Wizard() {
             ))}
           </div>
           <div>
-            <h2 style={{ margin: "0 0 .3rem" }}>{tx("E-mail op je eigen domein")}</h2>
-            <p className="muted" style={{ margin: 0 }}>{tx("Kies hoeveel e-mailadressen je wilt, bijvoorbeeld info@jouwbedrijf.nl.")}</p>
+            <h2 style={{ margin: "0 0 .3rem" }}>{tx("E-mail op je eigen domein")} <InfoTip text="Kies hoeveel e-mailadressen je wilt, bijvoorbeeld info@jouwbedrijf.nl." /></h2>
           </div>
           <div className="wz-slider">
             <div className="wz-slider-top">
@@ -229,15 +225,14 @@ export default function Wizard() {
       {step === 5 && (
         <div className="stack" style={{ gap: "2rem" }}>
           <div className="card wz-card" style={{ maxWidth: 980 }}>
-            <h2 style={{ margin: 0 }}>{tx("Gegevens voor de facturatie")}</h2>
-            <p className="muted" style={{ margin: 0 }}>{tx("Deze komen in de installatieconfiguratie (JSON).")}</p>
+            <h2 style={{ margin: 0 }}>{tx("Gegevens voor de facturatie")} <InfoTip text="Deze komen in de installatieconfiguratie (JSON)." /></h2>
             <div className="pe-cols">
               <label>{tx("KvK-nummer")}<input value={cu.kvk} onChange={setC("kvk")} /></label>
               <label>{tx("Btw-nummer")}<input value={cu.vat_id} onChange={setC("vat_id")} /></label>
             </div>
           </div>
           <div className="card wz-card" style={{ maxWidth: 980 }}>
-            <h2 style={{ margin: 0 }}>{tx("Downloaden en mailen")}</h2>
+            <h2 style={{ margin: 0 }}>{tx("Downloaden en mailen")} <InfoTip raw text={`${tx("De JSON installeer je op een server met: python manage.py install_config bestand.json")} ${tx("De offerte heeft de huisstijl van easy2edit, met de gekozen looptijd gemarkeerd. De namen van de onderdelen staan in het Nederlands.")}`} /></h2>
             <div className="pe-cols">
               <label>{tx("Taal van de offerte")}<select value={lang} onChange={(e) => setLang(e.target.value)}>{[["nl", "Nederlands"], ["en", "English"], ["de", "Deutsch"], ["fr", "Français"], ["es", "Español"]].map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
               <label>{tx("E-mailadres om de offerte naartoe te sturen")}<input type="email" value={mailTo || cu.email} onChange={(e) => setMailTo(e.target.value)} placeholder="naam@bedrijf.nl" /></label>
@@ -248,8 +243,6 @@ export default function Wizard() {
               <button type="button" className="btn primary" onClick={downloadConfig}>⬇ {tx("Installatie JSON downloaden")}</button>
             </div>
             <label className="wz-q" style={{ alignItems: "center" }}><span className="switch"><input type="checkbox" checked={withJson} onChange={(e) => setWithJson(e.target.checked)} /><span /></span><span>{tx("Bij het mailen ook de installatieconfiguratie (JSON) meesturen")}</span></label>
-            <small className="muted">{tx("De JSON installeer je op een server met: python manage.py install_config bestand.json")}</small>
-            <small className="muted">{tx("De offerte heeft de huisstijl van easy2edit, met de gekozen looptijd gemarkeerd. De namen van de onderdelen staan in het Nederlands.")}</small>
           </div>
           <div className="row" style={{ gap: ".5rem" }}><button type="button" className="btn" onClick={() => setStep(4)}>{tx("Terug")}</button><button type="button" className="btn primary" onClick={() => { window.location.href = "/dashboard/superadmin"; }}>{tx("Klaar")}</button></div>
         </div>

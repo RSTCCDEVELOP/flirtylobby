@@ -13,6 +13,7 @@ import { createPortal } from "react-dom";
 import { api, downloadFile, errorText } from "../lib/api";
 import { confirmDialog, promptDialog } from "../lib/dialog";
 import { IconX } from "./Icons";
+import InfoTip from "./InfoTip";
 
 const nameOf = (p, lang) => p.title?.[lang] || Object.values(p.title || {}).find(Boolean) || p.key;
 
@@ -29,8 +30,7 @@ function PagePicker({ title, text, pages, lang, onApply, onClose }) {
   return createPortal(
     <div className="overlay" style={{ zIndex: 3100 }} role="dialog" aria-modal="true" aria-label={title} onClick={() => !busy && onClose()}>
       <div className="card modal form pgs" onClick={(e) => e.stopPropagation()} data-easy2edit-tag="ui-page-picker">
-        <div className="row between"><h2 style={{ margin: 0 }}>{title}</h2><button type="button" className="btn sm" onClick={onClose} aria-label={tx("Sluiten")}><IconX /></button></div>
-        <p className="muted" style={{ margin: 0 }}>{text}</p>
+        <div className="row between"><h2 style={{ margin: 0 }}>{title}<InfoTip text={text} raw /></h2><button type="button" className="btn sm" onClick={onClose} aria-label={tx("Sluiten")}><IconX /></button></div>
         <div className="row" style={{ gap: ".5rem" }}>
           <button type="button" className="btn sm" onClick={() => setSel(new Set(pages.map((p) => p.id)))}>{tx("Alles selecteren")}</button>
           <button type="button" className="btn sm" onClick={() => setSel(new Set())}>{tx("Niets selecteren")}</button>
@@ -110,14 +110,12 @@ export default function PageTemplatesTab({ page, lang, getSettings, onLoaded }) 
   return (
     <>
       <section className="pgs-card" data-easy2edit-tag="ui-page-settings-spread">
-        <strong>{tx("Instellingen doorvoeren")}</strong>
-        <small className="muted">{tx("Geef andere pagina's dezelfde pagina-opzet, achtergrond en top block als deze pagina. Wat is opgeslagen wordt gebruikt.")}</small>
+        <strong>{tx("Instellingen doorvoeren")}<InfoTip text="Geef andere pagina's dezelfde pagina-opzet, achtergrond en top block als deze pagina. Wat is opgeslagen wordt gebruikt." /></strong>
         <div><button type="button" className="btn primary" onClick={() => setPick({ kind: "settings" })}>{tx("Doorvoeren naar andere pagina's…")}</button></div>
       </section>
 
       <section className="pgs-card" data-easy2edit-tag="ui-page-templates">
-        <strong>{tx("Design templates")}</strong>
-        <small className="muted">{tx("Bewaar de pagina-opzet en de achtergrond van deze pagina als template. Je kunt hem later op andere pagina's laden en toepassen, en als json exporteren of weer inlezen.")}</small>
+        <strong>{tx("Design templates")}<InfoTip text="Bewaar de pagina-opzet en de achtergrond van deze pagina als template. Je kunt hem later op andere pagina's laden en toepassen, en als json exporteren of weer inlezen." /></strong>
         <label>{tx("Naam van de template")}<input value={name} maxLength={120} onChange={(e) => setName(e.target.value)} /></label>
         <div className="row" style={{ gap: ".5rem", flexWrap: "wrap" }}>
           <button type="button" className="btn primary" onClick={save}>{tx("Template opslaan")}</button>

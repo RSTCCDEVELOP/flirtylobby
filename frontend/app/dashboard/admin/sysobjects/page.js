@@ -18,6 +18,7 @@ import ViewBar from "../../../../components/ViewBar";
 import { api, errorText } from "../../../../lib/api";
 import { useView } from "../../../../lib/useView";
 import { lvl } from "../../../../lib/perms";
+import InfoTip from "../../../../components/InfoTip";
 
 const PAGE_PATH = (k) => (k === "home" ? "/" : `/p/${k}`);
 
@@ -42,8 +43,7 @@ export default function SysObjectsAdmin() {
     <>
       <div className="page-head">
         <div>
-          <h1>{tx("Systeemobjecten")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Onderdelen van andere modules die je in bewerkmodus op een pagina kunt zetten, via de knop Systeemobject in de uitgebreide tekstbewerker. Een object komt hier vanzelf bij als je bij een donatie-actie of abonnement het vinkje Systeemobject aanzet.")}</p>
+          <h1>{tx("Systeemobjecten")}<InfoTip text="Onderdelen van andere modules die je in bewerkmodus op een pagina kunt zetten, via de knop Systeemobject in de uitgebreide tekstbewerker. Een object komt hier vanzelf bij als je bij een donatie-actie of abonnement het vinkje Systeemobject aanzet." /></h1>
         </div>
       </div>
       {msg && <div className={msg.ok ? "alert ok" : "alert"} style={{ marginBottom: "1rem" }}>{msg.text}</div>}

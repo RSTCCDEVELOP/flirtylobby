@@ -10,6 +10,7 @@
 import { useEffect, useState } from "react";
 import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 import CodeInput from "./CodeInput";
 import Tabs from "./Tabs";
 import { useAuth } from "./AuthContext";
@@ -122,8 +123,7 @@ export default function StandardAdmin() {
                 )}
                 {tab === "confirm" && (
                   <div style={{ display: "grid", gap: ".8rem" }}>
-                    <p className="muted" style={{ margin: 0 }}>{tx("Om dit te mogen doen vul je je eigen wachtwoord in ({0}). Daarna krijgt het huidige e-mailadres van de standaard superadmin een code, die je op het volgende tabblad invult.", cur?.you || "")}</p>
-                    <label style={lab}><span>{tx("Jouw wachtwoord (controle)")}</span><input type="password" value={f.confirm_password} onChange={set("confirm_password")} autoComplete="current-password" /></label>
+                    <label style={lab}><span>{tx("Jouw wachtwoord (controle)")}<InfoTip raw text={tx("Om dit te mogen doen vul je je eigen wachtwoord in ({0}). Daarna krijgt het huidige e-mailadres van de standaard superadmin een code, die je op het volgende tabblad invult.", cur?.you || "")} /></span><input type="password" value={f.confirm_password} onChange={set("confirm_password")} autoComplete="current-password" /></label>
                   </div>
                 )}
                 {tab === "code" && (

@@ -9,6 +9,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Tabs from "./Tabs";
+import InfoTip from "./InfoTip";
 import Loading from "./Loading";
 import { IconPlus, IconTrash, IconRefresh, IconX } from "./Icons";
 import { api, errorText } from "../lib/api";
@@ -16,10 +17,11 @@ import { confirmDialog } from "../lib/dialog";
 import { tx } from "../lib/t";
 
 const tint = { padding: ".9rem 1rem", borderRadius: 12, background: "color-mix(in srgb, var(--eco-leaf, #7cc59a) 12%, transparent)", display: "grid", gap: ".7rem" };
-const Switch = ({ checked, onChange, title, hint, disabled }) => (
+// a switch: the explanation (hint) is an i behind the title; sub is data that stays visible under it (e.g. an e-mail address)
+const Switch = ({ checked, onChange, title, hint, sub, disabled }) => (
   <label className="e2e-switch gs-sw" style={disabled ? { opacity: .6 } : undefined}>
     <input type="checkbox" checked={!!checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} />
-    <span><strong>{tx(title)}</strong>{hint && <><br /><span className="e2e-hint">{tx(hint)}</span></>}</span>
+    <span><strong>{tx(title)}{hint && <InfoTip text={hint} />}</strong>{sub && <><br /><span className="e2e-hint">{sub}</span></>}</span>
   </label>
 );
 const when = (v) => (v ? new Date(v).toLocaleString() : "–");
@@ -84,8 +86,7 @@ export default function DemoTab({ setMsg }) {
       {sub === "general" && (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: ".9rem", alignItems: "start" }}>
           <section style={tint}>
-            <strong>{tx("Gekoppelde backup")}</strong>
-            <span className="e2e-hint">{tx("Deze backup wordt teruggezet (gebruikers, pagina's, bestanden en ook de creator-bestanden). Je kunt hem altijd wisselen.")}</span>
+            <strong>{tx("Gekoppelde backup")}<InfoTip text="Deze backup wordt teruggezet (gebruikers, pagina's, bestanden en ook de creator-bestanden). Je kunt hem altijd wisselen." /></strong>
             <select className="e2e-input" value={d.backup || ""} disabled={!!busy || d.restoring} onChange={(e) => put({ backup: e.target.value ? Number(e.target.value) : null }, "Backup gekoppeld.")} aria-label={tx("Gekoppelde backup")}>
               <option value="">{tx("Geen backup gekoppeld")}</option>
               {d.backups.map((b) => <option key={b.id} value={b.id}>{`${when(b.created_at)} · ${b.frequency}${b.note ? ` · ${b.note}` : ""}`}</option>)}
@@ -95,8 +96,7 @@ export default function DemoTab({ setMsg }) {
             </div>
           </section>
           <section style={tint}>
-            <strong>{tx("Terugzetten op vaste tijden")}</strong>
-            <span className="e2e-hint">{tx("Meerdere tijden per dag, tijd van de website. Voeg een tijd toe met +. Bezoekers zien een melding als het bezig is.")}</span>
+            <strong>{tx("Terugzetten op vaste tijden")}<InfoTip text="Meerdere tijden per dag, tijd van de website. Voeg een tijd toe met +. Bezoekers zien een melding als het bezig is." /></strong>
             <div className="e2e-row" style={{ gap: ".6rem", flexWrap: "wrap", alignItems: "center" }}>
               {times.map((t, i) => (
                 <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: ".2rem", padding: ".2rem .3rem .2rem .5rem", borderRadius: 99, background: "color-mix(in srgb, var(--eco-green, #2f7d5b) 12%, transparent)" }}>
@@ -246,7 +246,7 @@ function FirmPopup({ d, firm, onClose, onSaved }) {
         {tab === "users" && (
           <section style={tint}>
             <strong>{tx("Demo gebruikers in dit bedrijf")}</strong>
-            {d.users.length ? d.users.map((u) => <Switch key={u.id} checked={f.members.includes(u.email)} onChange={(v) => toggle(u.email, v)} title={u.note || u.email} hint={u.email} />) : <span className="e2e-hint">{tx("Maak eerst demo gebruikers aan.")}</span>}
+            {d.users.length ? d.users.map((u) => <Switch key={u.id} checked={f.members.includes(u.email)} onChange={(v) => toggle(u.email, v)} title={u.note || u.email} sub={u.email} />) : <span className="e2e-hint">{tx("Maak eerst demo gebruikers aan.")}</span>}
           </section>
         )}
         {err && <div className="e2e-error" role="alert">{err}</div>}

@@ -19,6 +19,7 @@ import KitScope from "../../../../lib/ui-kit/KitScope";
 import { TagChip, TagPicker, useTagMap } from "../../../../components/Tags";
 import { api, errorText } from "../../../../lib/api";
 import { lvl } from "../../../../lib/perms";
+import InfoTip from "../../../../components/InfoTip";
 
 const EMPTY = { name: "", description: "", roles: [], members: [], entity_ids: [] };
 const nameOf = (u) => [u.first_name, u.last_name].filter(Boolean).join(" ") || u.email;
@@ -94,8 +95,7 @@ export default function Groups() {
     <>
       <div className="page-head">
         <div>
-          <h1>{tx("User groups")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Groepen van users. Een groep kun je koppelen aan rollen en aan modules: alle leden krijgen die rechten.")}</p>
+          <h1>{tx("User groups")}<InfoTip text="Groepen van users. Een groep kun je koppelen aan rollen en aan modules: alle leden krijgen die rechten." /></h1>
         </div>
         {L >= 3 && <button className="btn primary" onClick={() => openEdit(null)}>{tx("+ Nieuwe groep")}</button>}
       </div>

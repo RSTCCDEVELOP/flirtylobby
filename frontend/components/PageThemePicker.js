@@ -13,6 +13,7 @@ import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
 import { IconCheck, IconPalette, IconEdit, IconX } from "./Icons";
 import ThemePackEdit from "./ThemePackEdit";
+import InfoTip from "./InfoTip";
 
 // A small picture of a theme: its page colour, a card with a heading in its heading font, a line of text and a button in the main colour.
 export function ThemeSwatch({ pack, height = 92 }) {
@@ -93,10 +94,9 @@ export default function PageThemePicker({ value, onChange, compact = false }) { 
         <div className="overlay" onClick={() => setOpen(false)}>
           <div className="card modal picker" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 980, width: "min(980px, 100%)", display: "grid", gap: ".9rem" }}>
             <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
-              <h2 style={{ margin: 0, flex: 1, display: "flex", alignItems: "center", gap: ".5rem" }}><IconPalette />{tx("Kies een thema voor deze pagina")}</h2>
+              <h2 style={{ margin: 0, flex: 1, display: "flex", alignItems: "center", gap: ".5rem" }}><IconPalette />{tx("Kies een thema voor deze pagina")}<InfoTip text="Het thema bepaalt de kleuren, lettertypen en vormen van deze pagina, ook van de header en de footer. Bewerken van een standaard thema maakt eerst een eigen kopie; die wordt bij de website bewaard." /></h2>
               <button type="button" className="btn" aria-label={tx("Sluiten")} onClick={() => setOpen(false)}><IconX width={14} height={14} /></button>
             </div>
-            <p className="muted" style={{ margin: 0 }}>{tx("Het thema bepaalt de kleuren, lettertypen en vormen van deze pagina, ook van de header en de footer. Bewerken van een standaard thema maakt eerst een eigen kopie; die wordt bij de website bewaard.")}</p>
             {err && <div className="alert">{err}</div>}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: ".8rem", maxHeight: "62vh", overflow: "auto", padding: 2 }}>
               {tile("", tx("Zoals de website"), tx("Het thema van de hele website"), site)}

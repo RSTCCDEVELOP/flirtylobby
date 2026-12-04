@@ -10,6 +10,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 import Tabs from "./Tabs";
 
 // The website settings at the top of the Settings of the editor. First the tab "Muis" (more tabs can follow); under it the tabs of the mouse settings: the pointer that follows the mouse,
@@ -40,7 +41,7 @@ export default function SiteFxSettings() {
   };
   const off = (k) => val(k) === "no" || val(k) === "off";
   const sw = (k, label, hint) => (
-    <label key={k} className="hed-sw"><span className="switch"><input type="checkbox" checked={val(k) === "yes"} onChange={(e) => set(k, e.target.checked ? "yes" : "no")} /><span /></span><span className="hed-swt"><strong>{tx(label)}</strong>{hint && <small className="muted">{tx(hint)}</small>}</span></label>
+    <label key={k} className="hed-sw"><span className="switch"><input type="checkbox" checked={val(k) === "yes"} onChange={(e) => set(k, e.target.checked ? "yes" : "no")} /><span /></span><span className="hed-swt"><strong>{tx(label)}{hint && <InfoTip text={hint} />}</strong></span></label>
   );
   const slider = (k, label, dep) => {  // (a function, not a component: a component made here would start again at every move of the slider)
     const f = fields[k]; if (!f) return null;

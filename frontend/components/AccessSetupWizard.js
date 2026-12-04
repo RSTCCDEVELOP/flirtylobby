@@ -14,6 +14,7 @@ import { confirmDialog } from "../lib/dialog";
 import { tx } from "../lib/t";
 import Loading from "./Loading";
 import Tabs from "./Tabs";
+import InfoTip from "./InfoTip";
 
 // The steps of a set-up, each with a switch before anything is made: [key, title, text, needs (another step), count]
 const STEPS = [
@@ -59,10 +60,9 @@ export default function AccessSetupWizard({ onClose, onDone }) {
     <div className="overlay" role="dialog" aria-modal="true" aria-label={tx("Standaard setup")} onClick={() => !busy && onClose()}>
       <form className="card modal form int-modal inv-modal" onClick={(e) => e.stopPropagation()} onSubmit={(e) => e.preventDefault()} data-easy2edit-tag="ui-setup-wizard">
         <div className="row between" style={{ flex: "0 0 auto" }}>
-          <h2 style={{ margin: 0 }}>{cur ? cur.name : tx("Standaard setup kiezen")}</h2>
+          <h2 style={{ margin: 0 }}>{cur ? cur.name : tx("Standaard setup kiezen")}{!cur && <InfoTip text="Kies een setup die past bij je installatie. Je krijgt rollen, groepen met toegang tot modules en demo-gebruikers. Er wordt alleen iets toegevoegd: wat al bestaat blijft zoals het is." />}</h2>
           <button type="button" className="btn sm" disabled={busy} onClick={onClose} aria-label={tx("Sluiten")}>×</button>
         </div>
-        {!cur && <p className="muted" style={{ margin: 0 }}>{tx("Kies een setup die past bij je installatie. Je krijgt rollen, groepen met toegang tot modules en demo-gebruikers. Er wordt alleen iets toegevoegd: wat al bestaat blijft zoals het is.")}</p>}
         {cur && !confirm && <Tabs className="tabs-one-row" value={tab} onChange={setTab} tabs={[["groups", "Groepen", null, cur.groups.length], ["roles", "Rollen", null, cur.roles.length], ["people", "Gebruikers", null, cur.people]]} />}
         <div className="inv-body">
           {err && <div className="alert">{err}</div>}
@@ -98,7 +98,7 @@ export default function AccessSetupWizard({ onClose, onDone }) {
                 const off = need && !steps[need];
                 return (
                   <label key={k} className="en-row" style={off ? { opacity: .5, cursor: "not-allowed" } : undefined}>
-                    <span className="en-text"><strong>{tx(title)}{count(cur) != null && <small className="muted"> · {count(cur)}</small>}</strong><small className="muted">{tx(text)}</small></span>
+                    <span className="en-text"><strong>{tx(title)}{count(cur) != null && <small className="muted"> · {count(cur)}</small>}<InfoTip text={text} /></strong></span>
                     <span className="switch"><input type="checkbox" disabled={off} checked={!off && !!steps[k]} onChange={(e) => setSteps({ ...steps, [k]: e.target.checked })} /><span /></span>
                   </label>
                 );
@@ -135,7 +135,7 @@ export default function AccessSetupWizard({ onClose, onDone }) {
           )}
           {cur && !confirm && tab === "people" && (
             <div style={{ display: "grid", gap: ".8rem" }}>
-              <label className="en-row"><span className="en-text"><strong>{tx("Demo-gebruikers aanmaken")}</strong><small className="muted">{tx("Zonder wachtwoord, ze kunnen niet inloggen en hebben een @example.com-adres. Je kunt ze later weer verwijderen.")}</small></span><span className="switch"><input type="checkbox" checked={!!steps.people && !!steps.groups} disabled={!steps.groups} onChange={(e) => setSteps({ ...steps, people: e.target.checked })} /><span /></span></label>
+              <label className="en-row"><span className="en-text"><strong>{tx("Demo-gebruikers aanmaken")}<InfoTip text="Zonder wachtwoord, ze kunnen niet inloggen en hebben een @example.com-adres. Je kunt ze later weer verwijderen." /></strong></span><span className="switch"><input type="checkbox" checked={!!steps.people && !!steps.groups} disabled={!steps.groups} onChange={(e) => setSteps({ ...steps, people: e.target.checked })} /><span /></span></label>
               <ul className="acl-list" style={steps.people && steps.groups ? undefined : { opacity: .5 }}>{cur.groups.map((g) => <li key={g.name}><span className="acl-name"><strong>{g.name}</strong><small className="muted">{g.people.join(", ") || "—"}</small></span></li>)}</ul>
             </div>
           )}

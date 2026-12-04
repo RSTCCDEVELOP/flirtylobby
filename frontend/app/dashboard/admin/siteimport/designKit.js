@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { IconBolt, IconCheck, IconEdit, IconEye, IconInfo, IconFolder, IconGrid, IconImage, IconPalette, IconSliders } from "../../../../components/Icons";
 import Tabs from "../../../../components/Tabs";
+import InfoTip from "../../../../components/InfoTip";
 import { api, mediaUrl } from "../../../../lib/api";
 import { confirmDialog } from "../../../../lib/dialog";
 import { tx } from "../../../../lib/t";
@@ -258,7 +259,7 @@ export function HexField({ value, onChange, label, className = "", style }) {
     onChange={type} onBlur={done} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); done(); } }} style={style} />;
 }
 
-export function Field({ label, hint, children }) { return <label className="dw-f">{tx(label)}{hint && <> <small className="muted">{tx(hint)}</small></>}{children}</label>; }
+export function Field({ label, hint, children }) { return <label className="dw-f"><span>{tx(label)}{hint && <InfoTip text={hint} />}</span>{children}</label>; }
 
 export const EN_TAGS = { modern: "modern", warm: "warm", zakelijk: "business-like", speels: "playful", minimalistisch: "minimalist", luxe: "luxurious", natuurlijk: "natural", technisch: "technical", creatief: "creative", klassiek: "classic" };
 
@@ -386,12 +387,11 @@ export function DesignPromptPopup({ b, catalog, onClose }) {
   return createPortal(
     <div className="pb-objback" style={{ zIndex: 1300 }} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="pb-objpop" role="dialog" aria-label={tx("AI-prompt voor een externe AI")} style={{ width: "min(900px, 94vw)", maxHeight: "90vh", display: "flex", flexDirection: "column", overflow: "hidden" }}>
-        <div className="pb-objhead"><strong>{tx("AI-prompt voor een externe AI")}</strong><span style={{ flex: 1 }} /><button type="button" className="pb-panelx" onClick={onClose} aria-label={tx("Sluiten")}>×</button></div>
+        <div className="pb-objhead"><strong>{tx("AI-prompt voor een externe AI")}<InfoTip text="Deze prompt is gemaakt van je keuzes: stijl, kleuren, pagina's, modules, systeemobjecten en foto's. Een externe AI maakt er een ZIP-bestand mee met HTML-pagina's die je hier weer inleest." /></strong><span style={{ flex: 1 }} /><button type="button" className="pb-panelx" onClick={onClose} aria-label={tx("Sluiten")}>×</button></div>
         <div style={{ padding: "1rem 1.2rem 1.2rem", overflowY: "auto", display: "flex", flexDirection: "column", gap: ".8rem" }}>
           <Tabs value={tab} onChange={setTab} tabs={[["prompt", "Prompt"], ["how", "Zo gebruik je het"]]} />
           {tab === "prompt" && (
             <div className="form">
-              <p className="muted" style={{ margin: 0 }}>{tx("Deze prompt is gemaakt van je keuzes: stijl, kleuren, pagina's, modules, systeemobjecten en foto's. Een externe AI maakt er een ZIP-bestand mee met HTML-pagina's die je hier weer inleest.")}</p>
               <div style={{ display: "flex", gap: ".4rem", flexWrap: "wrap" }}>{chips.map(([l, n]) => <span key={l} className="badge">{l}: {n}</span>)}{b.theme_name && <span className="badge">{tx("Thema")}: {b.theme_name}</span>}</div>
               <textarea id="si-dprompt" readOnly rows={16} value={text} onFocus={(e) => e.target.select()} style={{ fontFamily: "ui-monospace, Menlo, monospace", fontSize: ".82rem" }} />
               <div className="row" style={{ justifyContent: "flex-start", alignItems: "center" }}>
@@ -428,9 +428,8 @@ export function ModulePicker({ catalog, b, upd }) {
     <>
       <style>{DW_CSS}</style>
       <div className="dw-panel">
-        <div className="dw-ph"><h3>{tx("Modules en plugins")} <span className="dw-count">{onCount} / {keys.length} {tx("aan")}</span></h3>
+        <div className="dw-ph"><h3>{tx("Modules en plugins")}<InfoTip text="Wat bij de standaard installatie hoort staat aan. De AI richt de pagina's er op in (de juiste knoppen, links en onderdelen) en bij het importeren worden ze aangezet. Zet uit wat je niet wilt. Een module of plugin die niet bij de installatie hoort kun je ook aanzetten; de prijs per maand gaat dan omhoog." /> <span className="dw-count">{onCount} / {keys.length} {tx("aan")}</span></h3>
           <span className="dw-tools"><input className="dw-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Zoeken…")} aria-label={tx("Zoeken…")} /><button type="button" className="btn sm" onClick={() => onChange({ off: [], objects })} title={tx("Zet alles aan wat bij de standaard installatie hoort")}>{tx("Alles aan")}</button><button type="button" className="btn sm" onClick={() => onChange({ off: catalog.modules.filter((m) => m.in_installation !== false).map((m) => m.key), extra: [], objects })}>{tx("Alles uit")}</button></span></div>
-        <p className="dw-hint">{tx("Wat bij de standaard installatie hoort staat aan. De AI richt de pagina's er op in (de juiste knoppen, links en onderdelen) en bij het importeren worden ze aangezet. Zet uit wat je niet wilt. Een module of plugin die niet bij de installatie hoort kun je ook aanzetten; de prijs per maand gaat dan omhoog.")}</p>
         <div className="dw-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))" }}>
           {shown.map((m) => { const out = m.in_installation === false, on = isUsed(m, b); return (
             <label key={m.key} className={`dw-mod ${on ? "on" : ""}`}>
@@ -444,9 +443,8 @@ export function ModulePicker({ catalog, b, upd }) {
         <MonthlyPrice catalog={catalog} b={b} />
       </div>
       <div className="dw-panel">
-        <div className="dw-ph"><h3>{tx("Systeemobjecten")} <span className="dw-count">{objects.length} {tx("gekozen")}</span></h3>
+        <div className="dw-ph"><h3>{tx("Systeemobjecten")}<InfoTip text="Systeemobjecten zijn kant-en-klare, levende blokken (zoals het productenoverzicht, de agenda, een abonnement of een donatieknop). De AI zet ze op de plek waar ze passen; je kunt ze daarna in de pagina-editor verplaatsen. Ze werken bij de weergave Bewerkbaar." /> <span className="dw-count">{objects.length} {tx("gekozen")}</span></h3>
           <span className="dw-tools"><button type="button" className="btn sm" onClick={() => onChange({ off, objects: catalog.objects.map((o) => o.slug) })}>{tx("Alles aan")}</button><button type="button" className="btn sm" onClick={() => onChange({ off, objects: [] })}>{tx("Alles uit")}</button></span></div>
-        <p className="dw-hint">{tx("Systeemobjecten zijn kant-en-klare, levende blokken (zoals het productenoverzicht, de agenda, een abonnement of een donatieknop). De AI zet ze op de plek waar ze passen; je kunt ze daarna in de pagina-editor verplaatsen. Ze werken bij de weergave Bewerkbaar.")}</p>
         {!catalog.objects.length && <span className="muted">{tx("Er zijn nog geen systeemobjecten beschikbaar.")}</span>}
         {kinds.map((kd) => (
           <div key={kd}>

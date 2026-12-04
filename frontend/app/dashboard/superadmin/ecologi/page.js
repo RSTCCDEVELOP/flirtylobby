@@ -18,6 +18,7 @@ import { confirmDialog } from "../../../../lib/dialog";
 import { useEcologiOn } from "../../../../lib/ecologi";
 import { tx } from "../../../../lib/t";
 import Loading from "../../../../components/Loading";
+import InfoTip from "../../../../components/InfoTip";
 
 const nf = (n, d = 0) => { try { return new Intl.NumberFormat(undefined, { maximumFractionDigits: d, minimumFractionDigits: d }).format(n); } catch { return String(n); } };
 const money = (n, cur = "EUR") => { try { return new Intl.NumberFormat(undefined, { style: "currency", currency: cur || "EUR" }).format(n); } catch { return `${cur} ${nf(n, 2)}`; } };
@@ -44,8 +45,7 @@ export default function EcologiPage() {
   }
   return (
     <div className="eco">
-      <h1>{tx("easy2edit: bomen planten")}</h1>
-      <p className="muted" style={{ marginTop: 0 }}>{tx("Plant bomen vanuit het systeem met de Impact API van Ecologi en laat de gevolgen zien met hun Reporting API. Ecologi factureert zelf, per maand.")}</p>
+      <h1>{tx("easy2edit: bomen planten")} <InfoTip text="Plant bomen vanuit het systeem met de Impact API van Ecologi en laat de gevolgen zien met hun Reporting API. Ecologi factureert zelf, per maand." /></h1>
       <Tabs tabs={TABS} value={tab} onChange={(t) => { setTab(t); setMsg(null); }} />
       {msg && <div className={msg.ok ? "alert ok" : "alert"} role="status">{msg.text}</div>}
       {!d ? <p className="muted">{<Loading compact />}</p> : (
@@ -128,9 +128,9 @@ function Plant({ d, onDone }) {
         <label>{tx("Naam bij de bomen")} <small className="muted">{tx("(zichtbaar bij Ecologi)")}</small>
           <select value={f.name === "easy2edit" ? "easy2edit" : "site"} onChange={(e) => setF({ ...f, name: e.target.value })}><option value="site">{tx("Naam van de website")}</option><option value="easy2edit">easy2edit</option></select>
         </label>
-        <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={f.local} onChange={(e) => setF({ ...f, local: e.target.checked })} /><span /></span><span>{tx("Lokaal planten")}<br /><small className="muted">{tx("In een land van je keuze, duurder dan de standaard.")}</small></span></label>
+        <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={f.local} onChange={(e) => setF({ ...f, local: e.target.checked })} /><span /></span><span>{tx("Lokaal planten")} <InfoTip text="In een land van je keuze, duurder dan de standaard." /></span></label>
         {f.local ? <label>{tx("Land")}<select value={f.country} onChange={(e) => setF({ ...f, country: e.target.value })}>{Object.entries(d.countries).map(([k, l]) => <option key={k} value={k}>{tx(l)}</option>)}</select></label> : <span />}
-        <label className="check sec-toggle span"><span className="switch"><input type="checkbox" checked={f.test} onChange={(e) => setF({ ...f, test: e.target.checked })} /><span /></span><span>{tx("Testbestelling")}<br /><small className="muted">{tx("Ecologi antwoordt als bij een echte bestelling, maar er wordt niets gekocht.")}</small></span></label>
+        <label className="check sec-toggle span"><span className="switch"><input type="checkbox" checked={f.test} onChange={(e) => setF({ ...f, test: e.target.checked })} /><span /></span><span>{tx("Testbestelling")} <InfoTip text="Ecologi antwoordt als bij een echte bestelling, maar er wordt niets gekocht." /></span></label>
       </div>
       <div className="card eco-plant-sum">
         <small className="muted">{tx("Indicatie")}</small>
@@ -171,7 +171,7 @@ function Settings({ d, onSaved, setMsg }) {
   };
   return (
     <div className="card eco-form" style={{ marginTop: "1rem" }}>
-      <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={f.test_mode} onChange={(e) => save({ test_mode: e.target.checked })} /><span /></span><span>{tx("Testmodus")} <small className="muted">{tx("Aan (standaard): nieuwe bestellingen zijn testbestellingen. Uit: er wordt echt geplant en Ecologi factureert.")}</small></span></label>
+      <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={f.test_mode} onChange={(e) => save({ test_mode: e.target.checked })} /><span /></span><span>{tx("Testmodus")} <InfoTip text="Aan (standaard): nieuwe bestellingen zijn testbestellingen. Uit: er wordt echt geplant en Ecologi factureert." /></span></label>
       <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={f.local} onChange={(e) => save({ local: e.target.checked })} /><span /></span><span>{tx("Standaard lokaal planten")}</span></label>
       {f.local && <label>{tx("Land")}<select value={f.country} onChange={(e) => save({ country: e.target.value })}>{Object.entries(d.countries).map(([k, l]) => <option key={k} value={k}>{tx(l)}</option>)}</select></label>}
       <label>{tx("Naam bij de bomen")}<select value={f.name === "easy2edit" ? "easy2edit" : "site"} onChange={(e) => { setF({ ...f, name: e.target.value }); save({ name: e.target.value }); }}><option value="site">{tx("Naam van de website")}</option><option value="easy2edit">easy2edit</option></select></label>
@@ -180,15 +180,14 @@ function Settings({ d, onSaved, setMsg }) {
         <label>{tx("Elke maand automatisch planten")} <small className="muted">{tx("bomen, 0 = uit")}</small><input type="number" min="0" value={f.monthly_trees} onChange={(e) => setF({ ...f, monthly_trees: e.target.value })} onBlur={() => save({ monthly_trees: Number(f.monthly_trees) })} /></label>
       </div>
       {f.last_auto_month && <small className="muted">{tx("Laatst automatisch geplant in")}: {f.last_auto_month}</small>}
-      <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={f.show_on_site} onChange={(e) => save({ show_on_site: e.target.checked })} /><span /></span><span>{tx("Aantal bomen tonen in het energievenster van de website")} <small className="muted">{tx("Gebruikt de openbare cijfers van je Ecologi-profiel (gebruikersnaam bij de koppeling).")}</small></span></label>
+      <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={f.show_on_site} onChange={(e) => save({ show_on_site: e.target.checked })} /><span /></span><span>{tx("Aantal bomen tonen in het energievenster van de website")} <InfoTip text="Gebruikt de openbare cijfers van je Ecologi-profiel (gebruikersnaam bij de koppeling)." /></span></label>
     </div>
   );
 }
 
 const Num = ({ label, unit, hint, value, onChange, onBlur, min = 0 }) => (
-  <label style={{ display: "grid", gap: ".25rem" }}>{label}
+  <label style={{ display: "grid", gap: ".25rem" }}><span>{label}{hint && <> <InfoTip text={hint} raw /></>}</span>
     <span style={{ display: "inline-flex", alignItems: "center", gap: ".5rem" }}><input type="number" min={min} value={value} onChange={onChange} onBlur={onBlur} style={{ maxWidth: 160 }} />{unit && <span className="muted">{unit}</span>}</span>
-    {hint && <small className="muted">{hint}</small>}
   </label>
 );
 
@@ -204,11 +203,11 @@ function Sources({ d, onSaved, setMsg }) {
   };
   const blur = (k) => () => save({ [k]: Number(f[k]) || 0 });
   const ch = (k) => (e) => setF({ ...f, [k]: e.target.value });
-  const Card = ({ n, title, children }) => <section className="card" style={{ display: "grid", gap: ".7rem", padding: "1rem 1.1rem", boxShadow: "none" }}><strong><span className="badge" style={{ marginRight: ".5rem" }}>{n}</span>{tx(title)}</strong>{children}</section>;
+  const Card = ({ n, title, hint, children }) => <section className="card" style={{ display: "grid", gap: ".7rem", padding: "1rem 1.1rem", boxShadow: "none" }}><strong><span className="badge" style={{ marginRight: ".5rem" }}>{n}</span>{tx(title)}{hint && <> <InfoTip text={hint} /></>}</strong>{children}</section>;
   return (
     <div className="eco-cols" style={{ marginTop: "1rem" }}>
       <div className="card span" style={{ display: "grid", gap: ".8rem", padding: "1rem 1.1rem" }}>
-        <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={f.auto_on} onChange={(e) => save({ auto_on: e.target.checked })} /><span /></span><span>{tx("Automatische bijdragen")} <small className="muted">{tx("Elke maand rekent het systeem de vorige maand af en plant de bomen van de bronnen hieronder (in de testmodus als test).")}</small></span></label>
+        <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={f.auto_on} onChange={(e) => save({ auto_on: e.target.checked })} /><span /></span><span>{tx("Automatische bijdragen")} <InfoTip text="Elke maand rekent het systeem de vorige maand af en plant de bomen van de bronnen hieronder (in de testmodus als test)." /></span></label>
         <Num label={tx("Maximum per maand")} unit={tx("bomen, 0 = geen limiet")} hint={tx("De automatische bijdragen planten samen nooit meer dan dit. Handmatige bestellingen en de giften van de beheerder tellen hier niet in mee.")} value={f.cap_trees_month} onChange={ch("cap_trees_month")} onBlur={blur("cap_trees_month")} />
       </div>
       <Card n="1" title="Gebruik van de website door bezoekers">
@@ -216,19 +215,18 @@ function Sources({ d, onSaved, setMsg }) {
         {f.visitors_on && <Num label={tx("Eén boom per")} unit={tx("paginabezoeken")} value={f.visitors_per} onChange={ch("visitors_per")} onBlur={blur("visitors_per")} min={1} />}
       </Card>
       <Card n="2" title="Belasting van de machine: gebruik van energie">
-        <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={f.machine_on} onChange={(e) => save({ machine_on: e.target.checked })} /><span /></span><span>{tx("Bomen om de geschatte CO2 van de paginabezoeken te compenseren")} <small className="muted">{tx("Uit de meting van het gewicht van de pagina's (module Energie).")}</small></span></label>
+        <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={f.machine_on} onChange={(e) => save({ machine_on: e.target.checked })} /><span /></span><span>{tx("Bomen om de geschatte CO2 van de paginabezoeken te compenseren")} <InfoTip text="Uit de meting van het gewicht van de pagina's (module Energie)." /></span></label>
         {f.machine_on && <Num label={tx("Eén boom per")} unit={tx("kg CO2")} hint={tx("Een aanname: een boom neemt ongeveer 22 kg CO2 per jaar op.")} value={f.machine_kg} onChange={ch("machine_kg")} onBlur={blur("machine_kg")} min={1} />}
       </Card>
-      <Card n="3" title="Gebruik van easy2edit, door easy2edit">
+      <Card n="3" title="Gebruik van easy2edit, door easy2edit" hint="Standaard plant easy2edit 1 boom per maand voor elke website. Je kunt het aantal altijd aanpassen.">
         <Num label={tx("Bomen per maand die easy2edit voor deze website plant")} unit={tx("bomen")} hint={tx("Dit plant easy2edit zelf, met een eigen Ecologi-account: het komt niet van jouw koppeling en telt niet mee in het maximum. Het wordt hier en in de cijfers getoond.")} value={f.e2e_trees} onChange={ch("e2e_trees")} onBlur={blur("e2e_trees")} />
         <span className="row" style={{ justifyContent: "flex-start", gap: ".4rem", flexWrap: "wrap" }}>
           {[0, 1, 2, 5, 10].map((n) => <button key={n} type="button" className={`btn sm${Number(f.e2e_trees) === n ? " primary" : ""}`} onClick={() => save({ e2e_trees: n })}>{n === 0 ? tx("Uit") : n === 1 ? `1 ${tx("boom per maand")}` : `${n} ${tx("bomen per maand")}`}</button>)}
         </span>
-        <small className="muted">{tx("Standaard plant easy2edit 1 boom per maand voor elke website. Je kunt het aantal altijd aanpassen.")}</small>
       </Card>
       <Card n="4" title="Gebruik van easy2edit, door de gebruiker">
         <Num label={tx("Vast aantal bomen per maand (door jou ingesteld)")} unit={tx("bomen")} value={f.monthly_trees} onChange={ch("monthly_trees")} onBlur={blur("monthly_trees")} />
-        <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={f.admin_enabled} onChange={(e) => save({ admin_enabled: e.target.checked })} /><span /></span><span>{tx("De beheerder mag zelf bijdragen")} <small className="muted">{tx("Hij krijgt een tegel Bomen en giften bij Admin → Systeem: een eigen maandelijkse bijdrage en giften. Het gaat via deze Ecologi-koppeling.")}</small></span></label>
+        <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={f.admin_enabled} onChange={(e) => save({ admin_enabled: e.target.checked })} /><span /></span><span>{tx("De beheerder mag zelf bijdragen")} <InfoTip text="Hij krijgt een tegel Bomen en giften bij Admin → Systeem: een eigen maandelijkse bijdrage en giften. Het gaat via deze Ecologi-koppeling." /></span></label>
         {f.admin_enabled && <Num label={tx("Het meeste dat de beheerder per gift en per maand mag")} unit={tx("bomen")} value={f.admin_max_trees} onChange={ch("admin_max_trees")} onBlur={blur("admin_max_trees")} />}
         {f.admin_enabled && <small className="muted">{tx("Zijn maandelijkse bijdrage nu")}: <strong>{f.admin_trees}</strong> {tx("bomen")}</small>}
       </Card>

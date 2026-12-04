@@ -26,6 +26,7 @@ import S3Browser from "../../../../components/S3Browser";
 import ApiLinksUpdate from "../../../../components/ApiLinksUpdate";
 import { resetIntegrationsCache } from "../../../../lib/integrations";
 import { matches } from "../../../../lib/useView";
+import InfoTip from "../../../../components/InfoTip";
 
 const statusOf = (i) => (i.last_test_ok === true ? "ok" : i.last_test_ok === false ? "fail" : "none");
 const STATUS_TEXT = { ok: "Verbinding OK", fail: "Test mislukt", none: "Nog niet getest", wait: "Testen…" };
@@ -280,8 +281,7 @@ export default function Integrations() {
     <>
       <div className="page-head">
         <div>
-          <h1>{tx("API keys")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Koppel externe systemen. Staat een koppeling uit, dan is de bijbehorende functie in de portal niet actief.")}</p>
+          <h1>{tx("API keys")}<InfoTip text="Koppel externe systemen. Staat een koppeling uit, dan is de bijbehorende functie in de portal niet actief." /></h1>
         </div>
         <div className="head-actions">
           {L >= 3 && <ApiLinksUpdate onChanged={load} />}
@@ -359,8 +359,7 @@ export default function Integrations() {
       {pw && (
         <div className="overlay" onClick={() => setPw(null)}>
           <form className="card modal form" onClick={(e) => e.stopPropagation()} onSubmit={openLink}>
-            <h2>{tx("Koppeling openen")}: {pw.i.name}</h2>
-            <p className="muted" style={{ margin: 0, fontSize: ".9rem" }}>{tx("Deze koppeling is vergrendeld. Vul het wachtwoord in om hem 30 minuten te openen.")}</p>
+            <h2>{tx("Koppeling openen")}: {pw.i.name}<InfoTip text="Deze koppeling is vergrendeld. Vul het wachtwoord in om hem 30 minuten te openen." /></h2>
             <label>{tx("Wachtwoord")}<input type="password" autoComplete="off" autoFocus required value={pw.password} onChange={(e) => setPw({ ...pw, password: e.target.value })} /></label>
             {pw.error && <div className="alert">{pw.error}</div>}
             <div className="row">
@@ -401,12 +400,7 @@ export default function Integrations() {
       {xfer && (
         <div className="overlay" onClick={() => setXfer(null)}>
           <form className="card modal form" onClick={(e) => e.stopPropagation()} onSubmit={runXfer}>
-            <h2>{xfer.mode === "export" ? tx("API-koppelingen exporteren") : tx("API-koppelingen importeren")}</h2>
-            <p className="muted" style={{ margin: 0, fontSize: ".9rem" }}>
-              {xfer.mode === "export"
-                ? tx("Alle koppelingen inclusief hun sleutels gaan in één bestand, beveiligd met een wachtwoord dat je nu kiest. Zonder dat wachtwoord is het bestand onleesbaar.")
-                : tx("Kies het exportbestand en vul het wachtwoord in. Nieuwe koppelingen worden aangemaakt, bestaande met dezelfde sleutelnaam worden bijgewerkt.")}
-            </p>
+            <h2>{xfer.mode === "export" ? tx("API-koppelingen exporteren") : tx("API-koppelingen importeren")}<InfoTip text={xfer.mode === "export" ? "Alle koppelingen inclusief hun sleutels gaan in één bestand, beveiligd met een wachtwoord dat je nu kiest. Zonder dat wachtwoord is het bestand onleesbaar." : "Kies het exportbestand en vul het wachtwoord in. Nieuwe koppelingen worden aangemaakt, bestaande met dezelfde sleutelnaam worden bijgewerkt."} /></h2>
             {xfer.mode === "import" && (
               <label>{tx("Exportbestand")}<input type="file" accept="application/json,.json" onChange={(e) => pickFile(e.target.files?.[0])} required /></label>
             )}
@@ -476,14 +470,14 @@ export default function Integrations() {
               {user?.is_staff && (
                 <div className="int-opts">
                 <label className="check sec-toggle int-opt"><span className="switch"><input type="checkbox" checked={!!modal.superadmin_only} onChange={(e) => setModal({ ...modal, superadmin_only: e.target.checked })} /><span /></span>
-                  <span>{tx("Superadmin-koppeling")}<small className="muted" style={{ display: "block" }}>{tx("Alleen superadmins zien en wijzigen deze koppeling, bijvoorbeeld de AI-koppeling die de reseller betaalt.")}</small></span></label>
+                  <span>{tx("Superadmin-koppeling")}<InfoTip text="Alleen superadmins zien en wijzigen deze koppeling, bijvoorbeeld de AI-koppeling die de reseller betaalt." /></span></label>
                   <label className="check sec-toggle int-opt"><span className="switch"><input type="checkbox" checked={!!modal.in_installation} onChange={(e) => setModal({ ...modal, in_installation: e.target.checked })} /><span /></span>
-                  <span>{tx("In elke installatie meenemen")}<small className="muted" style={{ display: "block" }}>{tx("Deze koppeling gaat met haar sleutel mee met elke nieuwe installatie, staat aan en is meteen beschikbaar zonder instellen. Gebruik dit alleen voor een sleutel die elke installatie mag delen.")}</small></span></label>
+                  <span>{tx("In elke installatie meenemen")}<InfoTip text="Deze koppeling gaat met haar sleutel mee met elke nieuwe installatie, staat aan en is meteen beschikbaar zonder instellen. Gebruik dit alleen voor een sleutel die elke installatie mag delen." /></span></label>
                   {user?.is_superadmin_plus && <label className="check sec-toggle int-opt"><span className="switch"><input type="checkbox" checked={!!modal.locked} onChange={(e) => setModal({ ...modal, locked: e.target.checked })} /><span /></span>
-                  <span>{tx("Eerst met wachtwoord openen")}<small className="muted" style={{ display: "block" }}>{tx("De koppeling is een gesloten kaart tot iemand hem met het wachtwoord opent (30 minuten). Dan pas zijn instellingen, test en wijzigen zichtbaar.")}</small>
-                    {modal.locked && <input type="password" autoComplete="new-password" minLength={8} placeholder={modal.id && !modal.lock_password ? tx("Nieuw wachtwoord (leeg = ongewijzigd)") : tx("Kies een wachtwoord (minstens 8 tekens)")} value={modal.lock_password || ""} onChange={(e) => setModal({ ...modal, lock_password: e.target.value })} style={{ marginTop: ".4rem" }} />}</span></label>}
+                  <span>{tx("Eerst met wachtwoord openen")}<InfoTip text="De koppeling is een gesloten kaart tot iemand hem met het wachtwoord opent (30 minuten). Dan pas zijn instellingen, test en wijzigen zichtbaar." />
+                    {modal.locked && <input type="password" autoComplete="new-password" minLength={8} placeholder={modal.id && !modal.lock_password ? tx("Nieuw wachtwoord (leeg = ongewijzigd)") : tx("Kies een wachtwoord (minstens 8 tekens)")} value={modal.lock_password || ""} onChange={(e) => setModal({ ...modal, lock_password: e.target.value })} style={{ display: "block", marginTop: ".4rem" }} />}</span></label>}
                   {user?.is_superadmin_plus && <label className="check sec-toggle int-opt"><span className="switch"><input type="checkbox" checked={!!modal.always_on} onChange={(e) => setModal({ ...modal, always_on: e.target.checked })} /><span /></span>
-                  <span>{tx("Altijd aan bij opstarten")}<small className="muted" style={{ display: "block" }}>{tx("Nodig om de installatie af te maken: de koppeling wordt bij elke start vanzelf aangezet en kan niet uit. Er is geen wachtwoord nodig om hem te activeren (de sleutel komt uit de omgeving van de server of van de easy2edit-server). Alleen een superadmin+ kan dit instellen.")}</small></span></label>}
+                  <span>{tx("Altijd aan bij opstarten")}<InfoTip text="Nodig om de installatie af te maken: de koppeling wordt bij elke start vanzelf aangezet en kan niet uit. Er is geen wachtwoord nodig om hem te activeren (de sleutel komt uit de omgeving van de server of van de easy2edit-server). Alleen een superadmin+ kan dit instellen." /></span></label>}
                 </div>
               )}
             </div>
@@ -491,7 +485,7 @@ export default function Integrations() {
               {fields.map((f) => f.type === "switch" ? (
                 <label key={f.key} className="check sec-toggle int-opt" style={{ gridColumn: "1 / -1", alignItems: "flex-start" }}>
                   <span className="switch"><input type="checkbox" checked={fieldVal(f.key) === "yes"} onChange={(e) => setModal({ ...modal, config: { ...modal.config, [f.key]: e.target.checked ? "yes" : "no" } })} /><span /></span>
-                  <span style={{ display: "grid", gap: ".2rem" }}><strong>{tx(f.label)}</strong>{f.hint && <small className="muted">{tx(f.hint)}</small>}</span>
+                  <span style={{ display: "grid", gap: ".2rem" }}><strong>{tx(f.label)}{f.hint && <InfoTip text={f.hint} />}</strong></span>
                 </label>
               ) : f.type === "multi" ? (
                 <div key={f.key} style={{ gridColumn: "1 / -1", display: "grid", gap: ".5rem" }}>
@@ -558,7 +552,7 @@ export default function Integrations() {
                 {[["system", "Systeem", "De website zelf: bezoekers, leden en achtergrondtaken zonder inlog."], ["admin", "Admin", "Een ingelogde beheerder met rechten in het beheergedeelte."], ["superadmin", "Superadmin", "Een ingelogde superadmin."], ["superplus", "Superadmin+", "Een ingelogde superadmin+."]].map(([k, label, hint]) => (
                   <label key={k} className="check sec-toggle int-opt" data-help={tx(hint)}>
                     <span className="switch"><input type="checkbox" checked={modal[`allow_${k}`] !== false} disabled={!user?.is_staff} onChange={(e) => setModal({ ...modal, [`allow_${k}`]: e.target.checked })} /><span /></span>
-                    <span>{tx(label)}<small className="muted" style={{ display: "block" }}>{tx(hint)}</small></span>
+                    <span>{tx(label)}<InfoTip text={hint} /></span>
                   </label>
                 ))}
               </div>
@@ -569,7 +563,7 @@ export default function Integrations() {
                 <p className="int-note">{tx("Wat het gebruik van deze API ons kost: de inkoopprijs per request in euro's, voor de input en de output, omgerekend naar tokens (de eenheid van het AI-gebruik). Elke request gaat via het centrale tokensysteem van het tegoed af. Alleen een superadmin+ ziet dit.")}</p>
                 <label className="check sec-toggle int-opt" data-help={tx("Tel elke request van deze API mee: de kosten in tokens komen in het gebruik en gaan van het tegoed af.")}>
                   <span className="switch"><input type="checkbox" checked={!!modal.cost_enabled} onChange={(e) => setModal({ ...modal, cost_enabled: e.target.checked })} /><span /></span>
-                  <span>{tx("Kosten bijhouden")}<small className="muted" style={{ display: "block" }}>{tx("Uit = de requests worden niet geteld en er gaat niets van het tegoed af.")}</small></span>
+                  <span>{tx("Kosten bijhouden")}<InfoTip text="Uit = de requests worden niet geteld en er gaat niets van het tegoed af." /></span>
                 </label>
                 {isAi ? (
                   <div style={{ display: "grid", gap: ".6rem" }}>
@@ -629,11 +623,11 @@ export default function Integrations() {
                 <div className="int-opts">
                   <label className="check sec-toggle int-opt" data-help={tx("Zet de API uit zodra het tegoed op is, of als de aanbieder zegt dat er geen tegoed meer is.")}>
                     <span className="switch"><input type="checkbox" checked={!!modal.off_when_empty} onChange={(e) => setModal({ ...modal, off_when_empty: e.target.checked })} /><span /></span>
-                    <span>{tx("Uitzetten als er geen tegoed meer is")}<small className="muted" style={{ display: "block" }}>{tx("Geldt niet voor een koppeling die altijd aan moet staan.")}</small></span>
+                    <span>{tx("Uitzetten als er geen tegoed meer is")}<InfoTip text="Geldt niet voor een koppeling die altijd aan moet staan." /></span>
                   </label>
                   <label className="check sec-toggle int-opt" data-help={tx("Stuurt één e-mail naar de superadmin+ gebruikers als de API door een tegoedtekort wordt uitgezet. Pas na bijvullen of opnieuw aanzetten volgt weer een e-mail.")}>
                     <span className="switch"><input type="checkbox" checked={modal.mail_when_off !== false} onChange={(e) => setModal({ ...modal, mail_when_off: e.target.checked })} /><span /></span>
-                    <span>{tx("E-mail de superadmin+ als hij door tegoedtekort is uitgezet")}<small className="muted" style={{ display: "block" }}>{tx("Eén keer, niet bij elke test.")}</small></span>
+                    <span>{tx("E-mail de superadmin+ als hij door tegoedtekort is uitgezet")}<InfoTip text="Eén keer, niet bij elke test." /></span>
                   </label>
                 </div>
                 {modal.off_reason && <div className="alert">{tx("Door het systeem uitgezet:")} {modal.off_reason}</div>}

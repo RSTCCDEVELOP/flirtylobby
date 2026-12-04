@@ -22,6 +22,7 @@ import { useView } from "../../../../lib/useView";
 import { confirmDialog, promptDialog } from "../../../../lib/dialog";
 import { money } from "../../../../lib/format";
 import { lvl } from "../../../../lib/perms";
+import InfoTip from "../../../../components/InfoTip";
 
 const STATUS_BADGE = { pending: "off", trial: "ok", active: "ok", past_due: "off", canceled: "off", expired: "off" };
 const blank = { system_object: false, button: {}, name: "", description: "", price: "0", vat_rate: "21", interval: "month", duration_days: 0, trial_days: 0, grants: [], highlight: false, active: true, order: 0 };
@@ -103,8 +104,7 @@ export default function SubscriptionsAdmin() {
     <>
       <div className="page-head">
         <div>
-          <h1>{tx("Abonnementen")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Maak abonnementen die toegang geven tot de site, pagina's, content, chat, video, likes of een dienst. Elke periode wordt een order gemaakt; herhaalde abonnementen krijgen vanzelf een nieuwe order.")}</p>
+          <h1>{tx("Abonnementen")}<InfoTip text="Maak abonnementen die toegang geven tot de site, pagina's, content, chat, video, likes of een dienst. Elke periode wordt een order gemaakt; herhaalde abonnementen krijgen vanzelf een nieuwe order." /></h1>
         </div>
         {L >= 3 && tab === "plans" && <button className="btn primary" onClick={() => setModal({ ...blank })}>{tx("+ Nieuw abonnement")}</button>}
         {L >= 3 && tab === "members" && <button className="btn primary" onClick={give}>{tx("+ Abonnement geven")}</button>}
@@ -184,8 +184,7 @@ export default function SubscriptionsAdmin() {
 
       {tab === "settings" && (
         <div className="card form">
-          <h3 style={{ margin: 0 }}>{tx("Wat vraagt een abonnement?")}</h3>
-          <p className="muted" style={{ margin: 0, fontSize: ".85rem" }}>{tx("Standaard is alles gratis. Zet een onderdeel hier aan om het alleen open te stellen voor leden met een abonnement dat die toegang geeft. Pagina's, content en diensten koppel je bij het abonnement zelf.")} <a href="/dashboard/admin/actions">{tx("Alle onderdelen en voorwaarden beheer je bij Actions.")}</a></p>
+          <h3 style={{ margin: 0 }}>{tx("Wat vraagt een abonnement?")}<InfoTip raw text={<>{tx("Standaard is alles gratis. Zet een onderdeel hier aan om het alleen open te stellen voor leden met een abonnement dat die toegang geeft. Pagina's, content en diensten koppel je bij het abonnement zelf.")} <a href="/dashboard/admin/actions">{tx("Alle onderdelen en voorwaarden beheer je bij Actions.")}</a></>} /></h3>
           <p className="muted" style={{ margin: 0, fontSize: ".85rem" }}><a href="/dashboard/admin/actions">{tx("Wat toegang vraagt (de hele website, chat, videochat, likes en meer) beheer je bij Actions.")}</a></p>
           <div className="grid2">
             <label>{tx("Gratis likes per dag (zonder abonnement)")}<input type="number" min={0} value={cfg.free_likes_per_day} disabled={L < 3} onChange={(e) => setCfg({ ...cfg, free_likes_per_day: e.target.value })} onBlur={(e) => saveCfg({ free_likes_per_day: e.target.value })} /></label>
@@ -193,7 +192,7 @@ export default function SubscriptionsAdmin() {
           </div>
           <label className="check sec-toggle">
             <input type="checkbox" checked={!!cfg.invoice_activate} disabled={L < 3} onChange={(e) => saveCfg({ invoice_activate: e.target.checked })} />
-            <span><strong>{tx("Op factuur direct activeren")}</strong><br /><small className="muted">{tx("Zonder online betaling start een abonnement meteen; de order blijft open tot je hem op betaald zet.")}</small></span>
+            <span><strong>{tx("Op factuur direct activeren")}<InfoTip text="Zonder online betaling start een abonnement meteen; de order blijft open tot je hem op betaald zet." /></strong></span>
           </label>
           <label>{tx("Tekst als de site een abonnement vraagt")}<input value={cfg.site_message} disabled={L < 3} maxLength={500} onChange={(e) => setCfg({ ...cfg, site_message: e.target.value })} onBlur={(e) => saveCfg({ site_message: e.target.value })} /></label>
           <label>{tx("Inleiding op de abonnementenpagina")}<textarea rows={3} value={cfg.intro} disabled={L < 3} maxLength={500} onChange={(e) => setCfg({ ...cfg, intro: e.target.value })} onBlur={(e) => saveCfg({ intro: e.target.value })} /></label>
@@ -225,9 +224,8 @@ export default function SubscriptionsAdmin() {
             <p className="muted" style={{ margin: 0, fontSize: ".85rem" }}>{modal.interval === "once" ? tx("Eenmalig: er wordt één order gemaakt.") : tx("Herhaald: bij elke nieuwe periode wordt automatisch een nieuwe order gemaakt tot het lid opzegt.")}</p>
             <strong style={{ fontSize: ".9rem" }}>{tx("Wat geeft dit abonnement?")}</strong>
             <div className="act-links">
-              <strong style={{ fontSize: ".85rem" }}>{tx("Acties van dit abonnement")}</strong>
+              <strong style={{ fontSize: ".85rem" }}>{tx("Acties van dit abonnement")}<InfoTip raw text={<>{tx("Welke acties een abonnement geeft stel je in bij Actions: kies per onderdeel in welke abonnementen het zit. Een abonnement kan meerdere acties hebben.")} <a href="/dashboard/admin/actions">{tx("Naar Actions")}</a></>} /></strong>
               {(modal.grants_text || []).length > 0 ? <ul className="sub-grants" style={{ margin: ".3rem 0" }}>{modal.grants_text.map((g, i) => <li key={i}>{tx(g.label)}</li>)}</ul> : <small className="muted">{tx("Nog geen acties gekoppeld.")}</small>}
-              <small className="muted">{tx("Welke acties een abonnement geeft stel je in bij Actions: kies per onderdeel in welke abonnementen het zit. Een abonnement kan meerdere acties hebben.")} <a href="/dashboard/admin/actions">{tx("Naar Actions")}</a></small>
             </div>
             <div className="row-checks">
               <label className="check"><input type="checkbox" checked={modal.active} onChange={(e) => setModal({ ...modal, active: e.target.checked })} /> {tx("Te koop")}</label>

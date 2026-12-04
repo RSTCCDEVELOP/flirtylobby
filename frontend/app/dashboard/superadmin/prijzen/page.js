@@ -19,6 +19,7 @@ import PriceList from "../../../../components/PriceList";
 import PlusLock from "../../../../components/PlusLock";
 import PriceAI from "../../../../components/PriceAI";
 import { money } from "../../../../lib/format";
+import InfoTip from "../../../../components/InfoTip";
 
 // The price list (apps/core/pricing.json, goes with every installation): base price, discounts per period and the price of every package, module and plugin, per month ex VAT.
 export default function PriceEditor() {
@@ -65,8 +66,7 @@ export default function PriceEditor() {
   const TABS = [["basis", tx("Basis")], ["subs", tx("Abonnementen")], ["impl", tx("Ontwerp en implementatie")], ["host", tx("Hosting en inkoop")], ["mail", tx("E-mail")], ...groups.map((g) => [g, tx(g)]), ["pricelist", tx("Prijslijst")], ["sales", tx("Sales")], ["marketing", tx("Marketing")]];
   return (
     <>
-      <div className="row between" style={{ alignItems: "center" }}><h1 style={{ margin: 0 }}>{tx("Prijzen")}<PlusLock /></h1><PriceAI onDone={() => api("/system/pricing/").then(load)} /></div>
-      <p className="muted">{tx("Prijzen per maand, exclusief btw. Ze staan in backend/apps/core/pricing.json en gaan mee met elke implementatie: neem dat bestand mee in git, dan gelden dezelfde prijzen overal.")}</p>
+      <div className="row between" style={{ alignItems: "center" }}><h1 style={{ margin: 0 }}>{tx("Prijzen")} <InfoTip text="Prijzen per maand, exclusief btw. Ze staan in backend/apps/core/pricing.json en gaan mee met elke implementatie: neem dat bestand mee in git, dan gelden dezelfde prijzen overal." /><PlusLock /></h1><PriceAI onDone={() => api("/system/pricing/").then(load)} /></div>
       {data.config.note && <small className="muted">{data.config.note}</small>}
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
       <div style={{ margin: "1rem 0 1.2rem" }}><Tabs tabs={TABS} value={tab} onChange={setTab} /></div>
@@ -78,8 +78,7 @@ export default function PriceEditor() {
         </div>
       </div>}
       {tab === "subs" && <div className="card stack" style={{ gap: ".8rem" }}>
-        <strong>{tx("Abonnementen en korting")}</strong>
-        <p className="muted" style={{ margin: 0 }}>{tx("Stel per abonnement de korting op de maandprijs in. De korting werkt door in de prijs van de licentie, in de installatiewizard en in de offerte. Een langere periode is meestal goedkoper.")}</p>
+        <strong>{tx("Abonnementen en korting")} <InfoTip raw text={`${tx("Stel per abonnement de korting op de maandprijs in. De korting werkt door in de prijs van de licentie, in de installatiewizard en in de offerte. Een langere periode is meestal goedkoper.")} ${tx("Het voorbeeld rekent met de basisprijs, exclusief btw.")}`} /></strong>
         <div className="table-wrap"><table className="tbl">
           <thead><tr><th>{tx("Abonnement")}</th><th>{tx("Maanden")}</th><th>{tx("Korting")} (%)</th><th style={{ textAlign: "right" }}>{tx("Voorbeeld per maand")}</th><th style={{ textAlign: "right" }}>{tx("Voorbeeld per periode")}</th></tr></thead>
           <tbody>
@@ -97,13 +96,12 @@ export default function PriceEditor() {
             })}
           </tbody>
         </table></div>
-        <small className="muted">{tx("Het voorbeeld rekent met de basisprijs, exclusief btw.")}</small>
       </div>}
       {tab === "host" && host && <div className="card stack" style={{ gap: "1rem" }}>
         <strong>{tx("Inkoop")}</strong>
         <div className="pe-cols">
           <label>{tx("Aandeel voor RST (%) — inkoop voor het gebruik van easy2edit")}<input type="number" step="1" min="0" max="100" value={cfg.rst_share} onChange={(e) => setCfg({ ...cfg, rst_share: e.target.value })} /></label></div>
-        <strong>{tx("Hosting (per maand, ex btw)")}</strong>
+        <strong>{tx("Hosting (per maand, ex btw)")} <InfoTip text="Een VPS kost de prijs van DigitalOcean × wisselkoers + opslag, afgerond op .95 en maximaal € 35. Shared heeft een vaste prijs. Na het opslaan zie je de nieuwe prijzen." /></strong>
         <div className="pe-cols">
           <label>{tx("Wisselkoers USD → EUR")}<input type="number" step="0.01" min="0.1" value={host.usd_eur} onChange={(e) => setHost({ ...host, usd_eur: e.target.value })} /></label>
           <label>{tx("Opslag op de prijs van DigitalOcean (%)")}<input type="number" step="1" min="0" value={host.markup} onChange={(e) => setHost({ ...host, markup: e.target.value })} /></label>
@@ -118,7 +116,6 @@ export default function PriceEditor() {
             </div>
           ))}
         </div>
-        <small className="muted">{tx("Een VPS kost de prijs van DigitalOcean × wisselkoers + opslag, afgerond op .95 en maximaal € 35. Shared heeft een vaste prijs. Na het opslaan zie je de nieuwe prijzen.")}</small>
       </div>}
       {tab === "mail" && <div className="card pe-table">
         <div className="pe-row head"><strong>{tx("E-mail: prijs per adres per maand (ex btw)")}</strong><span>{tx("Vanaf aantal")}</span><span>{tx("€ per adres")}</span></div>
@@ -132,13 +129,12 @@ export default function PriceEditor() {
         <div className="pe-row"><span className="pe-name">{tx("Maximum aantal adressen op de schuif")}</span><input type="number" min="1" step="1" value={mail.max} onChange={(e) => setMail({ ...mail, max: e.target.value })} /><span /></div>
       </div>}
       {tab === "impl" && <div className="card stack" style={{ gap: ".7rem" }}>
-        <strong>{tx("Ontwerp en implementatie (eenmalig, inschatting)")}</strong>
+        <strong>{tx("Ontwerp en implementatie (eenmalig, inschatting)")} <InfoTip text="Per pakket, module of plugin vul je hieronder ook de uren in. Alle prijzen zijn inclusief domeinnaam en hosting." /></strong>
         <div className="pe-cols">
           <label>{tx("Uurtarief (€, ex btw)")}<input type="number" step="1" min="0" value={cfg.imp.hourly_rate} onChange={(e) => setCfg({ ...cfg, imp: { ...cfg.imp, hourly_rate: e.target.value } })} /></label>
           <label>{tx("Uren ontwerp (design)")}<input type="number" step="0.5" min="0" value={cfg.imp.design_hours} onChange={(e) => setCfg({ ...cfg, imp: { ...cfg.imp, design_hours: e.target.value } })} /></label>
           <label>{tx("Uren installatie en inrichting")}<input type="number" step="0.5" min="0" value={cfg.imp.setup_hours} onChange={(e) => setCfg({ ...cfg, imp: { ...cfg.imp, setup_hours: e.target.value } })} /></label>
         </div>
-        <small className="muted">{tx("Per pakket, module of plugin vul je hieronder ook de uren in. Alle prijzen zijn inclusief domeinnaam en hosting.")}</small>
       </div>}
       {groups.filter((g) => g === tab).map((g) => (
         <div key={g} className="card pe-table">
@@ -165,7 +161,7 @@ export default function PriceEditor() {
             <h2 style={{ margin: 0 }}>{tx("Calculatieformulier")}</h2>
             <label className={`wz-q${sales?.system_object ? " on" : ""}`}>
               <span className="switch"><input type="checkbox" checked={!!sales?.system_object} onChange={(e) => toggleObject(e.target.checked)} /><span /></span>
-              <span className="wz-text"><strong>{tx("Systeemobject: calculatieformulier")}</strong><small className="muted">{tx("Maakt een systeemobject van het calculatieformulier. In de bewerkmodus zet je het op een pagina: bezoekers kiezen wat ze nodig hebben, zien de prijs per maand, kwartaal en jaar en krijgen de offerte als PDF per e-mail. De inkoopprijzen en marges zijn niet zichtbaar.")}</small></span>
+              <span className="wz-text"><strong>{tx("Systeemobject: calculatieformulier")} <InfoTip text="Maakt een systeemobject van het calculatieformulier. In de bewerkmodus zet je het op een pagina: bezoekers kiezen wat ze nodig hebben, zien de prijs per maand, kwartaal en jaar en krijgen de offerte als PDF per e-mail. De inkoopprijzen en marges zijn niet zichtbaar." /></strong></span>
             </label>
             {sales?.system_object && <small className="muted">{tx("Naam van het object")}: <strong>{tx("Prijsberekening")}</strong> · {sales.slug}</small>}
           </div>
@@ -173,13 +169,12 @@ export default function PriceEditor() {
             <>
               <div className="card stack" style={{ gap: "1rem" }}>
                 <h2 style={{ margin: 0 }}>{tx("Aanvragen")}</h2>
-                <label>{tx("E-mailadressen van de reseller die de aanvraag ontvangen")}
+                <label>{tx("E-mailadressen van de reseller die de aanvraag ontvangen")} <InfoTip text="Meerdere adressen scheid je met een komma. Leeg = het e-mailadres van de reseller uit de wizard." />
                   <input value={sd.recipients} onChange={(e) => setSd({ ...sd, recipients: e.target.value })} placeholder="verkoop@bedrijf.nl, tweede@bedrijf.nl" />
-                  <small className="muted">{tx("Meerdere adressen scheid je met een komma. Leeg = het e-mailadres van de reseller uit de wizard.")}</small>
                 </label>
                 <label className={`wz-q${sd.verify_email ? " on" : ""}`}>
                   <span className="switch"><input type="checkbox" checked={sd.verify_email} onChange={(e) => setSd({ ...sd, verify_email: e.target.checked })} /><span /></span>
-                  <span className="wz-text"><strong>{tx("E-mailadres eerst bevestigen")}</strong><small className="muted">{tx("Voor de offerte verstuurd wordt, vult de bezoeker zijn e-mailadres in een venster in en typt de code van 6 letters en cijfers die per e-mail komt. Zo kloppen de adressen en kan niemand de offerte naar een ander sturen.")}</small></span>
+                  <span className="wz-text"><strong>{tx("E-mailadres eerst bevestigen")} <InfoTip text="Voor de offerte verstuurd wordt, vult de bezoeker zijn e-mailadres in een venster in en typt de code van 6 letters en cijfers die per e-mail komt. Zo kloppen de adressen en kan niemand de offerte naar een ander sturen." /></strong></span>
                 </label>
                 {sd.verify_email && (
                   <div className="stack" style={{ gap: ".5rem" }}>
@@ -188,7 +183,7 @@ export default function PriceEditor() {
                       {[["code", "Code per e-mail", "De bezoeker krijgt een code van 6 letters en cijfers per e-mail en typt die over in een venster."], ["screen", "Code op het scherm", "Een willekeurige code van hoofdletters en cijfers staat als plaatje in het venster en wordt met het toetsenbord overgetikt. Er gaat geen e-mail naar de bezoeker; dit stopt robots."], ["link", "Link in de e-mail", "De bezoeker opent een link in de e-mail; het formulier wacht en gaat daarna zelf verder."]].map(([k, name, desc]) => (
                         <label key={k} className={`wz-q${sd.verify_method === k ? " on" : ""}`}>
                           <input type="radio" name="vm" checked={sd.verify_method === k} onChange={() => setSd({ ...sd, verify_method: k })} />
-                          <span className="wz-text"><strong>{tx(name)}</strong><small className="muted">{tx(desc)}</small>
+                          <span className="wz-text"><strong>{tx(name)} <InfoTip text={desc} /></strong>
                             <span><button type="button" className="btn sm" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setTest(k); }}>{tx("Test")}</button></span></span>
                         </label>
                       ))}
@@ -197,8 +192,7 @@ export default function PriceEditor() {
                 )}
               </div>
               <div className="card stack" style={{ gap: "1rem" }}>
-                <h2 style={{ margin: 0 }}>{tx("Opties in het formulier")}</h2>
-                <p className="muted" style={{ margin: 0 }}>{tx("Zet aan wat bezoekers in het calculatieformulier kunnen kiezen. Wat uit staat, is niet te zien en telt niet mee in de prijs.")}</p>
+                <h2 style={{ margin: 0 }}>{tx("Opties in het formulier")} <InfoTip text="Zet aan wat bezoekers in het calculatieformulier kunnen kiezen. Wat uit staat, is niet te zien en telt niet mee in de prijs." /></h2>
                 <h3 style={{ margin: ".2rem 0 0" }}>{tx("Standaard installaties")}</h3>
                 <div className="wz-grid">
                   {sales.installations.map((i) => (
@@ -228,7 +222,7 @@ export default function PriceEditor() {
                 </div>
                 <label className={`wz-q${sd.email ? " on" : ""}`} style={{ maxWidth: 420 }}>
                   <span className="switch"><input type="checkbox" checked={sd.email} onChange={(e) => setSd({ ...sd, email: e.target.checked })} /><span /></span>
-                  <span className="wz-text"><strong>{tx("E-mail op een eigen domein")}</strong><small className="muted">{tx("De schuif met het aantal e-mailadressen.")}</small></span>
+                  <span className="wz-text"><strong>{tx("E-mail op een eigen domein")} <InfoTip text="De schuif met het aantal e-mailadressen." /></strong></span>
                 </label>
               </div>
               <div className="save-bar"><button type="button" className="btn primary" disabled={busy} onClick={saveSales}>{busy ? tx("Bezig…") : tx("Opslaan")}</button></div>
@@ -242,7 +236,7 @@ export default function PriceEditor() {
             <h2 style={{ margin: 0 }}>{tx("easy2edit marketing")}</h2>
             <label className={`wz-q${mk.enabled ? " on" : ""}`}>
               <span className="switch"><input type="checkbox" checked={mk.enabled} onChange={(e) => mkSave({ enabled: e.target.checked })} /><span /></span>
-              <span className="wz-text"><strong>{tx("Marketing-systeemobjecten")}</strong><small className="muted">{tx("Voor elke module komt er een tegel (systeemobject) die je in de bewerkmodus op een pagina zet. De tegel opent een venster met een marketingtekst over de module, met voorbeelden met verzonnen gegevens, in het thema van je site. Zet hier alles of per module aan of uit.")}</small></span>
+              <span className="wz-text"><strong>{tx("Marketing-systeemobjecten")} <InfoTip text="Voor elke module komt er een tegel (systeemobject) die je in de bewerkmodus op een pagina zet. De tegel opent een venster met een marketingtekst over de module, met voorbeelden met verzonnen gegevens, in het thema van je site. Zet hier alles of per module aan of uit." /></strong></span>
             </label>
           </div>
           {mk.enabled && [...new Set(mk.items.map((i) => i.group))].map((g) => (

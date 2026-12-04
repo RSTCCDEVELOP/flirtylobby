@@ -22,16 +22,18 @@ import { PagesPanel } from "../../../../components/PluginPages";
 import { api, errorText } from "../../../../lib/api";
 import { useAutoSave } from "../../../../lib/autosave";
 import SaveStatus from "../../../../components/SaveStatus";
+import InfoTip from "../../../../components/InfoTip";
 
-const Num = ({ label, hint, value, onChange, min, max, disabled }) => (
-  <label>{label}{hint && <small className="muted"> {hint}</small>}
+// hint = a short unit next to the label (stays visible); info = an explanation behind an "i"
+const Num = ({ label, hint, info, value, onChange, min, max, disabled }) => (
+  <label>{label}{info && <InfoTip text={info} raw />}{hint && <small className="muted"> {hint}</small>}
     <input type="number" min={min} max={max} value={value} disabled={disabled} onChange={(e) => e.target.value !== "" && onChange(Number(e.target.value))} />
   </label>
 );
 const Sw = ({ label, hint, checked, onChange, disabled }) => (
   <label className="check sec-toggle">
     <span className="switch"><input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} /><span /></span>
-    <span>{label}{hint && <small className="muted"> {hint}</small>}</span>
+    <span>{label}{hint && <InfoTip text={hint} raw />}</span>
   </label>
 );
 
@@ -75,8 +77,7 @@ export default function CommunityAdmin() {
     <>
       <div className="page-head">
         <div>
-          <h1>{tx("Community")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Instellingen voor profielen, berichten en chat. Members gebruiken ze via hun eigen dashboard (Community).")}</p>
+          <h1>{tx("Community")}<InfoTip text="Instellingen voor profielen, berichten en chat. Members gebruiken ze via hun eigen dashboard (Community)." /></h1>
         </div>
         <div className="row"><CollapseAll /><SaveStatus auto={auto} /></div>
       </div>
@@ -94,8 +95,7 @@ export default function CommunityAdmin() {
       </div>
 
       {show("general") && (
-        <Collapsible id="comm-general" title={tx("Algemeen")}>
-          <p className="muted" style={{ margin: 0 }}>{tx("Waar leden naar kunnen zoeken (Ik zoek). Zet aan wat op jouw site mag. Bij aanzetten worden de bijbehorende profielvelden en zoekfilters toegevoegd; bij uitzetten verdwijnen ze weer. Klik daarna op Opslaan.")}</p>
+        <Collapsible id="comm-general" title={<>{tx("Algemeen")}<InfoTip text="Waar leden naar kunnen zoeken (Ik zoek). Zet aan wat op jouw site mag. Bij aanzetten worden de bijbehorende profielvelden en zoekfilters toegevoegd; bij uitzetten verdwijnen ze weer. Klik daarna op Opslaan." /></>}>
           <div className="grid2" style={{ gap: ".9rem" }}>
             {(d.aim_options || []).map((o) => (
               <div key={o.key} className="card" style={{ padding: ".9rem 1rem", display: "flex", flexDirection: "column", gap: ".4rem" }}>
@@ -117,11 +117,11 @@ export default function CommunityAdmin() {
             <div className="vis-options">
               <label className={`card vis ${s.chat.method === "portal" ? "active" : ""}`}>
                 <input type="radio" name="method" disabled={!can("chat")} checked={s.chat.method === "portal"} onChange={() => set("chat", "method", "portal")} />
-                <span><strong>{tx("Online via de portal")}</strong><small className="muted"> {tx("Berichten en bestanden gaan via de server, worden bewaard en komen ook aan als de ander later inlogt.")}</small></span>
+                <span><strong>{tx("Online via de portal")}<InfoTip text="Berichten en bestanden gaan via de server, worden bewaard en komen ook aan als de ander later inlogt." /></strong></span>
               </label>
               <label className={`card vis ${s.chat.method === "webrtc" ? "active" : ""}`}>
                 <input type="radio" name="method" disabled={!can("chat")} checked={s.chat.method === "webrtc"} onChange={() => set("chat", "method", "webrtc")} />
-                <span><strong>{tx("Rechtstreeks tussen de apparaten van members (WebRTC)")}</strong><small className="muted"> {tx("Berichten en bestanden gaan rechtstreeks van device naar device. De server regelt alleen het opzetten van de verbinding en bewaart niets. Beide mensen moeten online zijn.")}</small></span>
+                <span><strong>{tx("Rechtstreeks tussen de apparaten van members (WebRTC)")}<InfoTip text="Berichten en bestanden gaan rechtstreeks van device naar device. De server regelt alleen het opzetten van de verbinding en bewaart niets. Beide mensen moeten online zijn." /></strong></span>
               </label>
             </div>
             <div className="theme-grid">
@@ -179,27 +179,25 @@ export default function CommunityAdmin() {
           )}
           {ctab === "conn" && (
             <div style={{ display: "flex", flexDirection: "column", gap: ".85rem", paddingTop: ".75rem" }}>
-            <h3>{tx("Verbinding (WebRTC en videochat)")}</h3>
+            <h3>{tx("Verbinding (WebRTC en videochat)")}<InfoTip text="Ingelogde users ontvangen deze serverlijst om de verbinding op te zetten. Het standaard STUN-adres is een publieke dienst van Google." /></h3>
             <label>{tx("STUN-servers")} <small className="muted">{tx("één per regel, bv. stun:stun.l.google.com:19302")}</small>
               <textarea rows={2} disabled={!can("chat")} value={s.chat.stun.join("\n")} onChange={(e) => set("chat", "stun", e.target.value.split("\n").map((x) => x.trim()).filter(Boolean))} />
             </label>
             <div className="theme-grid">
-              <label>{tx("TURN-server")} <small className="muted">{tx("optioneel, nodig achter strenge firewalls")}</small><input value={s.chat.turn_url} placeholder="turn:turn.voorbeeld.nl:3478" disabled={!can("chat")} onChange={(e) => set("chat", "turn_url", e.target.value)} /></label>
+              <label>{tx("TURN-server")}<InfoTip text="optioneel, nodig achter strenge firewalls" /><input value={s.chat.turn_url} placeholder="turn:turn.voorbeeld.nl:3478" disabled={!can("chat")} onChange={(e) => set("chat", "turn_url", e.target.value)} /></label>
               <label>{tx("TURN-gebruikersnaam")}<input value={s.chat.turn_user} disabled={!can("chat")} onChange={(e) => set("chat", "turn_user", e.target.value)} /></label>
               <label>{tx("TURN-wachtwoord")}<input type="password" value={s.chat.turn_credential} disabled={!can("chat")} onChange={(e) => set("chat", "turn_credential", e.target.value)} autoComplete="off" /></label>
             </div>
-            <small className="muted">{tx("Ingelogde users ontvangen deze serverlijst om de verbinding op te zetten. Het standaard STUN-adres is een publieke dienst van Google.")}</small>
             </div>
           )}
 </Collapsible>
       )}
 
       {show("direct") && (
-        <Collapsible id="comm-direct" title={tx("Directe verbinding")}>
+        <Collapsible id="comm-direct" title={<>{tx("Directe verbinding")}<InfoTip raw text={<>{tx("Een rechtstreekse verbinding tussen twee mensen, ook zonder account: één nodigt uit met een code, link of QR-code, de ander verbindt. Pas daarna kiezen ze wat ze doen. De module zet je aan of uit bij Admin → Modules. Bezoekers starten op")} <a href="/directconnect" target="_blank" rel="noreferrer" style={{ color: "var(--blue)" }}>/directconnect</a>.</>} /></>}>
           <Tabs value={dtab} onChange={setDtab} tabs={[["settings", "Instellingen", <IconSettings key="s" />], ["data", "Gegevens", <IconEdit key="a" />], ["connect", "Verbinding", <IconRocket key="p" />], ["actions", "Acties", <IconSliders key="x" />]]} />
           {dtab === "settings" && (
             <div style={{ display: "flex", flexDirection: "column", gap: "1rem", paddingTop: ".75rem" }}>
-              <p className="muted" style={{ margin: 0 }}>{tx("Een rechtstreekse verbinding tussen twee mensen, ook zonder account: één nodigt uit met een code, link of QR-code, de ander verbindt. Pas daarna kiezen ze wat ze doen. De module zet je aan of uit bij Admin → Modules. Bezoekers starten op")} <a href="/directconnect" target="_blank" rel="noreferrer" style={{ color: "var(--blue)" }}>/directconnect</a>.</p>
               <div className="theme-grid">
                 <Num label={tx("Uitnodiging geldig")} hint="uren" min={1} max={72} value={s.direct.hours} disabled={!can("direct")} onChange={(v) => set("direct", "hours", v)} />
                 <Num label={tx("Max. grootte foto")} hint="MB" min={1} max={50} value={s.direct.max_image_mb} disabled={!can("direct")} onChange={(v) => set("direct", "max_image_mb", v)} />
@@ -301,7 +299,7 @@ export default function CommunityAdmin() {
           )}
           {xtab === "distance" && (
             <div style={{ display: "flex", flexDirection: "column", gap: ".85rem", paddingTop: ".75rem" }}>
-            <h3>{tx("Afstand")}</h3>
+            <h3>{tx("Afstand")}<InfoTip text="Plaatsen worden opgezocht bij OpenStreetMap Nominatim (de plaatsnaam gaat naar die dienst; noem dat in je privacybeleid). Staat de sandbox aan, dan wordt de plaats gesimuleerd." /></h3>
             <Sw label={tx("Zoeken op afstand")} hint={tx("De plaats van een lid wordt omgezet naar een plek op de kaart (afgerond op ongeveer 1 km).")} checked={s.discover.distance_enabled} disabled={!can("discover")} onChange={(v) => set("discover", "distance_enabled", v)} />
             {s.discover.distance_enabled && (
               <div className="theme-grid">
@@ -309,17 +307,16 @@ export default function CommunityAdmin() {
                   <input defaultValue={s.discover.radii.join(", ")} disabled={!can("discover")} onBlur={(e) => set("discover", "radii", e.target.value.split(",").map((x) => Number(x.trim())).filter((x) => x > 0))} />
                 </label>
                 <Num label={tx("Maximale afstand")} hint="km" min={5} max={2000} value={s.discover.max_distance_km} disabled={!can("discover")} onChange={(v) => set("discover", "max_distance_km", v)} />
-                <label>{tx("Contactadres voor de plaatsdienst")} <small className="muted">{tx("verplicht volgens de gebruiksregels van OpenStreetMap")}</small>
+                <label>{tx("Contactadres voor de plaatsdienst")}<InfoTip text="verplicht volgens de gebruiksregels van OpenStreetMap" />
                   <input value={s.discover.geocoder_contact} placeholder={tx("info@jouwdomein.nl")} disabled={!can("discover")} onChange={(e) => set("discover", "geocoder_contact", e.target.value)} />
                 </label>
               </div>
             )}
-            <small className="muted">{tx("Plaatsen worden opgezocht bij OpenStreetMap Nominatim (de plaatsnaam gaat naar die dienst; noem dat in je privacybeleid). Staat de sandbox aan, dan wordt de plaats gesimuleerd.")}</small>
             </div>
           )}
           {xtab === "alerts" && (
             <div style={{ display: "flex", flexDirection: "column", gap: ".85rem", paddingTop: ".75rem" }}>
-            <h3>{tx("Overzichten en meldingen")}</h3>
+            <h3>{tx("Overzichten en meldingen")}<InfoTip text="Leden doen zelf mee via hun profiel (geboortedatum nodig). Een zoeker ziet alleen profielen die hij mag zien volgens zichtbaarheid, taal en blokkades." /></h3>
             <Sw label={tx("Bezoekers van je profiel tonen")} checked={s.discover.show_visitors} disabled={!can("discover")} onChange={(v) => set("discover", "show_visitors", v)} />
             {s.discover.show_visitors && <Num label={tx("Bezoekers bewaren")} hint="dagen" min={1} max={365} value={s.discover.visitors_days} disabled={!can("discover")} onChange={(v) => set("discover", "visitors_days", v)} />}
             <Sw label={tx("Overzicht 'Vonden mij leuk'")} hint={tx("Uit = leden zien alleen wederzijdse matches.")} checked={s.discover.show_likes_received} disabled={!can("discover")} onChange={(v) => set("discover", "show_likes_received", v)} />
@@ -334,19 +331,17 @@ export default function CommunityAdmin() {
               <Num label={tx("Weggeswipete profielen verbergen")} hint="dagen" min={1} max={365} value={s.discover.pass_days} disabled={!can("discover") || s.discover.pass_forever} onChange={(v) => set("discover", "pass_days", v)} />
             </div>
             <Sw label={tx("Mensen die je niet leuk vindt nooit meer tonen")} hint={tx("Een profiel dat je wegswipet komt niet meer terug, ook niet in het zoeken. Uit = het komt na het aantal dagen hierboven weer terug. Leden kunnen het ongedaan maken met de gele knop.")} checked={!!s.discover.pass_forever} disabled={!can("discover")} onChange={(v) => set("discover", "pass_forever", v)} />
-            <small className="muted">{tx("Leden doen zelf mee via hun profiel (geboortedatum nodig). Een zoeker ziet alleen profielen die hij mag zien volgens zichtbaarheid, taal en blokkades.")}</small>
             </div>
           )}
 </Collapsible>
       )}
 
       {show("messages") && (
-        <Collapsible id="comm-messages" title={tx("Berichten")}>
+        <Collapsible id="comm-messages" title={<>{tx("Berichten")}<InfoTip text="Berichten gaan door het woordfilter van Beveiliging. De ontvanger krijgt een e-mailmelding via je Communicatie-instellingen (sandbox-postvak als de sandbox aan staat)." /></>}>
           <div className="theme-grid">
             <Num label={tx("Maximale lengte van een bericht")} hint="tekens" min={100} max={20000} value={s.messages.max_length} disabled={!can("messages")} onChange={(v) => set("messages", "max_length", v)} />
             <Num label={tx("Max. berichten per minuut per user")} min={1} max={120} value={s.messages.rate_per_minute} disabled={!can("messages")} onChange={(v) => set("messages", "rate_per_minute", v)} />
           </div>
-          <small className="muted">{tx("Berichten gaan door het woordfilter van Beveiliging. De ontvanger krijgt een e-mailmelding via je Communicatie-instellingen (sandbox-postvak als de sandbox aan staat).")}</small>
         </Collapsible>
       )}
 
@@ -365,7 +360,7 @@ export default function CommunityAdmin() {
       )}
 
       {show("profiles") && (
-        <Collapsible id="comm-profiles" title={tx("Profielen en blokkeren")}>
+        <Collapsible id="comm-profiles" title={<>{tx("Profielen en blokkeren")}<InfoTip text="Users blokkeren elkaar zelf (Community → Geblokkeerd). Een geblokkeerde user kan de ander niet zien, vinden, berichten of chatten. Superadmins zien altijd alles." /></>}>
           <div className="theme-grid">
             <Num label={tx("Max. aantal foto's per profiel")} min={1} max={30} value={s.profiles.max_photos} disabled={!can("profiles")} onChange={(v) => set("profiles", "max_photos", v)} />
             <label>{tx("Standaard zichtbaarheid van een nieuw profiel")}
@@ -380,7 +375,6 @@ export default function CommunityAdmin() {
           </div>
           <Sw label={tx("Users mogen foto's afschermen (wazig voor anderen)")} hint={tx("Zichtbaar na akkoord van de eigenaar of als jullie vrienden zijn")} checked={s.profiles.private_photos} disabled={!can("profiles")} onChange={(v) => set("profiles", "private_photos", v)} />
           <Sw label={tx("Verzoeken toestaan")} hint={tx("vriend worden, foto's of profiel bekijken; de eigenaar accepteert of weigert")} checked={s.profiles.requests_enabled} disabled={!can("profiles")} onChange={(v) => set("profiles", "requests_enabled", v)} />
-          <small className="muted">{tx("Users blokkeren elkaar zelf (Community → Geblokkeerd). Een geblokkeerde user kan de ander niet zien, vinden, berichten of chatten. Superadmins zien altijd alles.")}</small>
         </Collapsible>
       )}
       </>}

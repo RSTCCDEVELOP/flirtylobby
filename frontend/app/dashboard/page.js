@@ -25,6 +25,7 @@ import MyOrderTile from "../../components/MyOrderTile";
 import { byId, defaultLayout, themeLayout, WIDGETS } from "../../components/Widgets";
 import KitScope from "../../lib/ui-kit/KitScope";
 import { api, errorText } from "../../lib/api";
+import InfoTip from "../../components/InfoTip";
 
 // The user's start page: blocks (charts, content, module items) that he can rearrange, extend and remove.
 export default function DashboardHome() {
@@ -160,9 +161,8 @@ export default function DashboardHome() {
       {editing && (
         <div className="card" style={{ marginBottom: "1rem" }}>
           <div className="row" style={{ justifyContent: "flex-start", flexWrap: "nowrap" }}>
-            <strong>{tx("Kolommen")}</strong>
+            <strong>{tx("Kolommen")} <InfoTip text="Sleep blokken naar een andere plek of kolom, of gebruik de pijltjes." /></strong>
             {[1, 2, 3, 4].map((n) => <button key={n} className={`btn sm ${columns === n ? "primary" : ""}`} onClick={() => setColumns(n)}>{n}</button>)}
-            <small className="muted">{tx("Sleep blokken naar een andere plek of kolom, of gebruik de pijltjes.")}</small>
           </div>
         </div>
       )}

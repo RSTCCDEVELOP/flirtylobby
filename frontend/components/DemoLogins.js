@@ -10,6 +10,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../lib/api";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 
 // The demo users with their password, under the login form (only in demo mode, when the superadmin wants them shown). Every verification code is filled in by the screen; nothing is sent.
 export default function DemoLogins({ onPick }) {
@@ -18,8 +19,7 @@ export default function DemoLogins({ onPick }) {
   if (!users.length) return null;
   return (
     <section className="card login-card" aria-label={tx("Demo gebruikers")} style={{ marginTop: "1rem", background: "color-mix(in srgb, var(--eco-leaf, #7cc59a) 14%, var(--card, #fff))", display: "grid", gap: ".6rem" }}>
-      <strong>{tx("Demo om te testen")}</strong>
-      <small className="muted">{tx("Log in met een van deze gebruikers. Codes worden voor je ingevuld; er wordt geen e-mail of sms verstuurd.")}</small>
+      <strong>{tx("Demo om te testen")}<InfoTip text="Log in met een van deze gebruikers. Codes worden voor je ingevuld; er wordt geen e-mail of sms verstuurd." /></strong>
       <div style={{ display: "grid", gap: ".5rem" }}>
         {users.map((u) => (
           <div key={u.email} style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: ".6rem", alignItems: "center", padding: ".55rem .7rem", borderRadius: 10, background: "color-mix(in srgb, var(--eco-green, #2f7d5b) 8%, transparent)" }}>

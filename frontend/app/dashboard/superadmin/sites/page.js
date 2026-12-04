@@ -19,6 +19,7 @@ import { api, errorText } from "../../../../lib/api";
 import { confirmDialog } from "../../../../lib/dialog";
 import { SOURCE_TEXT } from "../../../../lib/sourceNotice";
 import { tx } from "../../../../lib/t";
+import InfoTip from "../../../../components/InfoTip";
 
 const when = (v) => (v ? new Date(v).toLocaleString() : "–");
 
@@ -82,12 +83,11 @@ export default function SiteManager() {
   const list = sites.filter((s) => !q.trim() || `${s.name} ${s.url} ${s.ip || ""} ${s.seen_ip || ""}`.toLowerCase().includes(q.trim().toLowerCase()));
   return (
     <>
-      <h1>{tx("Site manager")}<PlusLock /></h1>
+      <h1>{tx("Site manager")} <InfoTip text="Elke easy2edit-website meldt zich de eerste keer bij de easy2edit-server en daarna bij elke keer dat een beheerder, superadmin of superadmin+ inlogt. De server houdt de lijst bij." /><PlusLock /></h1>
       <p style={{ margin: "0 0 .6rem", display: "flex", flexWrap: "wrap", gap: ".5rem" }}>
         <Link className="btn sm" href="/dashboard/superadmin/sites/bomen">{tx("Bomen planten: alle websites")}</Link>
         <Link className="btn sm" href="/dashboard/admin/admin-setup">{tx("easy2edit admin setup")}</Link>
       </p>
-      <p className="muted">{tx("Elke easy2edit-website meldt zich de eerste keer bij de easy2edit-server en daarna bij elke keer dat een beheerder, superadmin of superadmin+ inlogt. De server houdt de lijst bij.")}</p>
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
 
       <div className="card" style={{ display: "grid", gap: "1.1rem", marginBottom: "1rem" }}>
@@ -126,12 +126,12 @@ export default function SiteManager() {
         <div className="sm-switches">
           <label className="check sec-toggle">
             <span className="switch"><input type="checkbox" checked={!!me.server} disabled={!!busy} onChange={(e) => act({ action: "server", on: e.target.checked }, e.target.checked ? tx("Deze installatie is nu de site manager-server.") : tx("Deze installatie is geen site manager-server meer."))} /><span /></span>
-            <span>{tx("Deze installatie is de easy2edit-server (site manager)")}<small className="muted" style={{ display: "block" }}>{tx("Alleen op de installatie die api.easy2edit.com draait: die neemt dan de meldingen van alle websites aan en toont de lijst hieronder.")}</small></span>
+            <span>{tx("Deze installatie is de easy2edit-server (site manager)")} <InfoTip text="Alleen op de installatie die api.easy2edit.com draait: die neemt dan de meldingen van alle websites aan en toont de lijst hieronder." /></span>
           </label>
           {me.server && (
             <label className="check sec-toggle">
             <span className="switch"><input type="checkbox" checked={!!me.auto_approve} disabled={!!busy} onChange={(e) => act({ action: "auto_approve", on: e.target.checked }, tx("Opgeslagen."))} /><span /></span>
-            <span>{tx("Nieuwe websites automatisch goedkeuren")}<small className="muted" style={{ display: "block" }}>{tx("Uit (aanbevolen): een nieuwe website kan zich melden, maar krijgt pas de bibliotheek en de sleutels als je hem hier goedkeurt.")}</small></span>
+            <span>{tx("Nieuwe websites automatisch goedkeuren")} <InfoTip text="Uit (aanbevolen): een nieuwe website kan zich melden, maar krijgt pas de bibliotheek en de sleutels als je hem hier goedkeurt." /></span>
           </label>
           )}
         </div>
@@ -212,11 +212,11 @@ export default function SiteManager() {
                   <div className="card" style={{ display: "grid", gap: ".8rem" }}>
                     <label className="check sec-toggle">
                       <span className="switch"><input type="checkbox" checked={approved} disabled={blocked || edit.status === "disconnected"} onChange={(e) => setStatus(e.target.checked ? "active" : "pending")} /><span /></span>
-                      <span>{tx("Goedgekeurd")}<small className="muted" style={{ display: "block" }}>{tx("Een goedgekeurde website krijgt de bibliotheek en de sleutels van de server en kan door jou worden opgevraagd.")}</small></span>
+                      <span>{tx("Goedgekeurd")} <InfoTip text="Een goedgekeurde website krijgt de bibliotheek en de sleutels van de server en kan door jou worden opgevraagd." /></span>
                     </label>
                     <label className="check sec-toggle">
                       <span className="switch"><input type="checkbox" checked={blocked} onChange={(e) => setStatus(e.target.checked ? "blocked" : first !== "blocked" ? first : "active")} /><span /></span>
-                      <span>{tx("Geblokkeerd")}<small className="muted" style={{ display: "block" }}>{tx("Een geblokkeerde website gaat offline met een melding, kan zich niet meer melden en krijgt niets meer van de server.")}</small></span>
+                      <span>{tx("Geblokkeerd")} <InfoTip text="Een geblokkeerde website gaat offline met een melding, kan zich niet meer melden en krijgt niets meer van de server." /></span>
                     </label>
                     {blocked && (
                       <label>{tx("Bericht voor bezoekers bij blokkeren")}

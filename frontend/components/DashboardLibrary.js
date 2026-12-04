@@ -13,6 +13,7 @@ import { DASH_LAYOUTS, DASH_THEMES, suggestedFor, WIDGETS } from "./Widgets";
 import { IconBag, IconBolt, IconChat, IconFlask, IconGrid, IconHeart, IconImage, IconLink, IconMail, IconReceipt, IconSearch, IconSend, IconSmile, IconTruck, IconUser, IconUsers } from "./Icons";
 import Tabs from "./Tabs";
 import { matches } from "../lib/useView";
+import InfoTip from "./InfoTip";
 
 const ICON = {
   welcome: <IconSmile />, notice: <IconSend />, shortcuts: <IconGrid />, profile: <IconUser />, messages: <IconMail />, chat: <IconChat />, direct: <IconLink />,
@@ -35,13 +36,12 @@ export default function DashboardLibrary({ theme, ctx, onDashIds, onAdd, onLayou
   return (
     <div className="card dash-panel dash-lib" style={{ marginBottom: "1rem" }}>
       <div className="row" style={{ justifyContent: "space-between" }}>
-        <h2 style={{ margin: 0 }}>{tx("Bibliotheek met blokken")} <span className="badge">{tx(DASH_THEMES[theme] || DASH_THEMES.normal)}</span></h2>
+        <h2 style={{ margin: 0 }}>{tx("Bibliotheek met blokken")}<InfoTip text="Sleep een blok naar je dashboard of klik op +. Een nieuw dashboard begint simpel; voeg alleen toe wat je nodig hebt." /> <span className="badge">{tx(DASH_THEMES[theme] || DASH_THEMES.normal)}</span></h2>
         <span className="row" style={{ gap: ".4rem" }}>
           <small className="muted">{tx("Indeling")}:</small>
           {DASH_LAYOUTS.map(([k, l]) => <button key={k} className="btn sm" onClick={() => onLayout(k)}>{tx(l)}</button>)}
         </span>
       </div>
-      <p className="muted" style={{ margin: 0 }}>{tx("Sleep een blok naar je dashboard of klik op +. Een nieuw dashboard begint simpel; voeg alleen toe wat je nodig hebt.")}</p>
       <Tabs tabs={tabs.map(([k, l]) => [k, l])} value={tab} onChange={setTab} />
       <input type="search" placeholder={tx("Zoek een blok…")} value={q} onChange={(e) => setQ(e.target.value)} style={{ maxWidth: 320 }} />
       <div className="lib-grid">

@@ -11,6 +11,7 @@ import { tx } from "../../../../lib/t";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, errorText } from "../../../../lib/api";
 import { refreshMs } from "../../../../lib/refresh";
+import InfoTip from "../../../../components/InfoTip";
 
 const Av = ({ u }) => (u.photo ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={u.photo.startsWith("http") ? u.photo : `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"}${u.photo}`} alt="" className="avatar-img" data-g={u.gender || undefined} /> : <span className="avatar" data-g={u.gender || undefined}>{u.name[0]}</span>);
 
@@ -41,8 +42,7 @@ export default function Messages() {
 
   return (
     <>
-      <h1>{tx("Berichten")}</h1>
-      <p className="muted">{tx("Je privéberichten met andere leden. Ze krijgen een melding per e-mail.")}</p>
+      <h1>{tx("Berichten")} <InfoTip text="Je privéberichten met andere leden. Ze krijgen een melding per e-mail." /></h1>
       {err && <div className="alert" style={{ marginBottom: ".75rem" }}>{err}</div>}
       <div className="chat" style={{ minHeight: 520 }}>
         <div className="chat-list">

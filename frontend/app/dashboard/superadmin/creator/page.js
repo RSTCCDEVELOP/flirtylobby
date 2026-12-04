@@ -15,6 +15,8 @@ import { IconSearch, PresetIcon } from "../../../../components/Icons";
 import { api, downloadFile, downloadPost, errorText } from "../../../../lib/api";
 import { confirmDialog } from "../../../../lib/dialog";
 import { getLanguage, tx } from "../../../../lib/t";
+import InfoTip from "../../../../components/InfoTip";
+import { orderPdfName } from "../../../../lib/orderpdf";
 
 const EMPTY = { site_name: "", company_name: "", frontend_url: "", kvk: "", vat_id: "", street: "", house_number: "", postal_code: "", city: "", country: "Nederland",
   contact_first_name: "", contact_last_name: "", contact_email: "", mobile: "", phone: "", preset: "", hosting: "", renew_months: 12, license_until: "", reseller_id: "", note: "", send_mail: true };
@@ -159,7 +161,7 @@ export default function Creator() {
   }
   const [reserved, setReserved] = useState(null);  // the code and key this order gets (shown in the overview)
   useEffect(() => { if (STEPS[step][0] === "overview" && tab === "new") api("/easy2edit/creator/reserve/", { method: "POST" }).then(setReserved).catch(() => setReserved(null)); }, [step, tab]);
-  const previewPdf = async () => { setMsg(null); try { await downloadPost("/easy2edit/creator/pdf/", { ...f, lang: getLanguage() }, `easy2edit-order-${reserved?.code || ""}.pdf`); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } };
+  const previewPdf = async () => { setMsg(null); try { await downloadPost("/easy2edit/creator/pdf/", { ...f, lang: getLanguage() }, orderPdfName(reserved?.code, f.company_name, f.frontend_url)); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } };
   const next = async () => {
     const m = missing(step); if (m.length) { setErrs(Object.fromEntries(m.map((k) => [k, "Dit veld is verplicht."]))); return; }
     if (STEPS[step][0] === "site") { setBusy(true); await lookupSite(); setBusy(false); }
@@ -190,7 +192,7 @@ export default function Creator() {
   const [acting, setActing] = useState(false);
   const orderAct = async (o, how, extra = {}) => {
     setMsg(null);
-    if (how === "pdf") { try { await downloadFile(`/easy2edit/creator/${o.id}/pdf/?lang=${getLanguage()}`, `easy2edit-order-${o.code}.pdf`); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } return true; }
+    if (how === "pdf") { try { await downloadFile(`/easy2edit/creator/${o.id}/pdf/?lang=${getLanguage()}`, orderPdfName(o.code, o.company_name, o.frontend_url)); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } return true; }
     if (how === "renew" && !(await confirmDialog(tx("Een nieuwe installatiecode en licentiesleutel maken voor {0}? De oude werken dan niet meer. De nieuwe worden gemaild naar {1}.", o.site_name, o.contact_email), { okLabel: tx("Vernieuwen en mailen") }))) return false;
     if (how === "cancel" && !(await confirmDialog(tx("De order van {0} intrekken? De code werkt dan niet meer.", o.site_name), { okLabel: tx("Intrekken"), danger: true }))) return false;
     let people = null;
@@ -221,8 +223,7 @@ export default function Creator() {
   return (
     <div style={{ display: "grid", gap: "1rem" }}>
       <div>
-        <h1 style={{ marginBottom: ".2rem" }}>{tx("easy2edit creator")}</h1>
-        <p className="muted" style={{ margin: 0 }}>{tx("Maak een nieuwe easy2edit-website zoals bij de onboarding, maar zonder betaling. Je krijgt een installatiecode (000-000) en een licentiesleutel: daarmee installeert de klant de website. De klant, de gebruiker en de koppeling met de reseller worden meteen gemaakt.")}</p>
+        <h1 style={{ marginBottom: ".2rem" }}>{tx("easy2edit creator")} <InfoTip text="Maak een nieuwe easy2edit-website zoals bij de onboarding, maar zonder betaling. Je krijgt een installatiecode (000-000) en een licentiesleutel: daarmee installeert de klant de website. De klant, de gebruiker en de koppeling met de reseller worden meteen gemaakt." /></h1>
       </div>
       <Tabs className="tabs-one-row" value={tab} onChange={setTab} tabs={[["new", tx("Nieuwe order")], ["open", `${tx("Openstaand")} (${conf.orders.filter(OPEN).length})`], ["orders", `${tx("Orders")} (${conf.orders.length})`]]} />
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}

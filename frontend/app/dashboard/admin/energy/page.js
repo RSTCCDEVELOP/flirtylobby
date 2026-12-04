@@ -15,6 +15,7 @@ import EnergySettingsPanel from "../../../../components/EnergySettings";
 import { IconBolt, IconCheck } from "../../../../components/Icons";
 import { api, errorText } from "../../../../lib/api";
 import { tx } from "../../../../lib/t";
+import InfoTip from "../../../../components/InfoTip";
 import Loading from "../../../../components/Loading";
 
 const PERIODS = [7, 30, 90, 365];
@@ -75,8 +76,7 @@ export default function EnergyAdmin() {
 
   return (
     <>
-      <div className="page-head"><div><h1>{tx("Energie & uitstoot")}</h1>
-        <p className="muted" style={{ margin: 0 }}>{tx("Hoeveel data de pagina's versturen en wat dat aan energie en CO2 kost: gemeten bij bezoekers en met een scan, te tonen op je website en via een API te koppelen aan andere websites.")}</p></div></div>
+      <div className="page-head"><div><h1>{tx("Energie & uitstoot")}<InfoTip text="Hoeveel data de pagina's versturen en wat dat aan energie en CO2 kost: gemeten bij bezoekers en met een scan, te tonen op je website en via een API te koppelen aan andere websites." /></h1></div></div>
       {msg && <div className={msg.ok ? "alert ok" : "alert"} style={{ marginBottom: "1rem" }}>{msg.text}</div>}
       <Tabs value={tab} onChange={setTab} tabs={[["overview", "Overzicht", <IconBolt key="o" />], ["advice", "Advies"], ["api", "API"], ["layouts", "Weergaven", null, d.layouts.filter((l) => l.on).length], ["settings", "Instellingen"]]} />
 
@@ -95,7 +95,7 @@ export default function EnergyAdmin() {
           <EnergyBlock key={`${stamp}-${days}`} layout="overview" days={days} />
           {d.scans.length > 0 && (
             <div className="card" style={{ padding: 0, overflow: "hidden" }}>
-              <div style={{ padding: ".9rem 1.1rem .3rem" }}><strong>{tx("Metingen door de server (scan)")}</strong><small className="muted" style={{ display: "block" }}>{tx("De server opent de pagina zoals een browser en telt alle bestanden van je eigen website die erbij horen. Op een testomgeving zijn de bestanden groter dan op de echte website.")}</small></div>
+              <div style={{ padding: ".9rem 1.1rem .3rem" }}><strong>{tx("Metingen door de server (scan)")}<InfoTip text="De server opent de pagina zoals een browser en telt alle bestanden van je eigen website die erbij horen. Op een testomgeving zijn de bestanden groter dan op de echte website." /></strong></div>
               <div className="table-wrap"><table>
                 <thead><tr><th>{tx("Pagina")}</th><th>{tx("Totaal")}</th><th>{tx("Verzoeken")}</th><th>{tx("Uitstoot")}</th><th>HTML</th><th>{tx("Scripts")}</th><th>{tx("Stijlen")}</th><th>{tx("Afbeeldingen")}</th><th>{tx("Lettertypen")}</th><th>{tx("Datum")}</th></tr></thead>
                 <tbody>{d.scans.map((s) => <tr key={s.path}><td>{s.path === "/" ? tx("Startpagina") : s.path}</td><td><b>{fmtBytes(s.bytes)}</b></td><td>{fmtN(s.requests)}</td><td>{fmtG(s.co2_g)}</td>
@@ -111,10 +111,9 @@ export default function EnergyAdmin() {
       {tab === "api" && (
         <div style={{ display: "grid", gap: "1rem", marginTop: "1rem" }}>
           <div className="card" style={{ display: "grid", gap: ".9rem" }}>
-            <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={st.api_public} onChange={(e) => patch({ api_public: e.target.checked })} /><span /></span><span>{tx("Andere websites mogen deze cijfers opvragen")} <small className="muted">{tx("Alleen totalen en cijfers per pagina; niets over bezoekers.")}</small></span></label>
-            <div><strong>{tx("Adres van de API")}</strong>
-              <div style={{ display: "flex", gap: ".5rem", marginTop: ".35rem", flexWrap: "wrap" }}><code style={{ flex: 1, minWidth: 240, padding: ".5rem .7rem", background: "var(--bg)", border: "1px solid var(--line)", borderRadius: 8, overflowWrap: "anywhere" }}>{ep.public}</code><Copy text={ep.public} /></div>
-              <small className="muted" style={{ display: "block", marginTop: ".3rem" }}>{tx("Met ?days=7, 30, 90 of 365 kies je de periode. De verzamelmodule van een andere website (Super admin → Energie) leest dit adres uit.")}</small></div>
+            <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={st.api_public} onChange={(e) => patch({ api_public: e.target.checked })} /><span /></span><span>{tx("Andere websites mogen deze cijfers opvragen")}<InfoTip text="Alleen totalen en cijfers per pagina; niets over bezoekers." /></span></label>
+            <div><strong>{tx("Adres van de API")}<InfoTip text="Met ?days=7, 30, 90 of 365 kies je de periode. De verzamelmodule van een andere website (Super admin → Energie) leest dit adres uit." /></strong>
+              <div style={{ display: "flex", gap: ".5rem", marginTop: ".35rem", flexWrap: "wrap" }}><code style={{ flex: 1, minWidth: 240, padding: ".5rem .7rem", background: "var(--bg)", border: "1px solid var(--line)", borderRadius: 8, overflowWrap: "anywhere" }}>{ep.public}</code><Copy text={ep.public} /></div></div>
             <div><strong>{tx("Sleutel")}</strong> <small className="muted">{st.api_key ? tx("De API vraagt een sleutel (X-Energy-Key of ?key=).") : tx("Geen sleutel: iedereen die het adres kent kan de cijfers opvragen.")}</small>
               <div style={{ display: "flex", gap: ".5rem", marginTop: ".35rem", flexWrap: "wrap", alignItems: "center" }}>
                 {st.api_key && <><code style={{ padding: ".5rem .7rem", background: "var(--bg)", border: "1px solid var(--line)", borderRadius: 8, overflowWrap: "anywhere" }}>{st.api_key}</code><Copy text={st.api_key} /></>}
@@ -126,8 +125,7 @@ export default function EnergyAdmin() {
             <strong>{tx("Voorbeeld")}</strong>
             <Code>{`curl "${ep.public}?days=30"${st.api_key ? ` -H "X-Energy-Key: ${st.api_key}"` : ""}`}</Code>
             <Code>{sample}</Code>
-            <strong>{tx("Op een andere website tonen")}</strong>
-            <small className="muted">{tx("De API mag vanuit elke website in de browser worden opgevraagd. Zo toon je de cijfers van deze website bijvoorbeeld op je hoofdwebsite:")}</small>
+            <strong>{tx("Op een andere website tonen")}<InfoTip text="De API mag vanuit elke website in de browser worden opgevraagd. Zo toon je de cijfers van deze website bijvoorbeeld op je hoofdwebsite:" /></strong>
             <Code>{embed}</Code>
             <Copy text={embed} label={tx("Code kopiëren")} />
           </div>
@@ -146,7 +144,7 @@ export default function EnergyAdmin() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(380px, 1fr))", gap: "1rem" }}>
             {d.layouts.map((l) => (
               <div key={l.key} className="card" style={{ display: "grid", gap: ".7rem", alignContent: "start" }}>
-                <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={l.on} onChange={() => toggleLayout(l)} /><span /></span><span><strong>{tx(l.label)}</strong> <small className="muted" style={{ display: "block" }}>{tx(l.desc)}</small></span></label>
+                <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={l.on} onChange={() => toggleLayout(l)} /><span /></span><span><strong>{tx(l.label)}{l.desc && <InfoTip text={l.desc} />}</strong></span></label>
                 <small className="muted">{tx("Naam op de pagina")}: <code>{l.slug}</code></small>
                 {l.on && <div style={{ border: "1px dashed var(--line)", borderRadius: 12, padding: ".7rem", overflow: "hidden" }}><EnergyBlock key={`${stamp}-${l.key}`} layout={l.key} days={days} /></div>}
               </div>

@@ -14,6 +14,7 @@ import ProgressBar from "./ProgressBar";
 import Tabs from "./Tabs";
 import { api, errorText, clearToken } from "../lib/api";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 import { useAuth } from "./AuthContext";
 
 // Back to a clean system: first a back-up (settings, themes and plugins) if wanted, then a confirmation with the password; then everything of the site goes.
@@ -104,8 +105,7 @@ export default function SystemReset() {
   const ONB = (
     <label className="check sec-toggle" style={{ borderTop: "1px solid var(--e2e-line, rgba(0,0,0,.12))", paddingTop: ".7rem" }}>
                   <span className="switch"><input type="checkbox" checked={replay} onChange={(e) => { setReplay(e.target.checked); setWord(""); setMsg(null); }} /><span /></span>
-      <span>{tx("Onboarding")}
-        <small className="muted" style={{ display: "block" }}>{tx("Aan: er wordt niets verwijderd. Bij het inloggen van een admin of superadmin komt de onboarding opnieuw. Bestaat alles al, dan is het alleen een controle; wat nog niet bestaat wordt aangemaakt.")}</small>
+      <span>{tx("Onboarding")}<InfoTip text="Aan: er wordt niets verwijderd. Bij het inloggen van een admin of superadmin komt de onboarding opnieuw. Bestaat alles al, dan is het alleen een controle; wat nog niet bestaat wordt aangemaakt." />
       </span>
     </label>
   );
@@ -122,8 +122,7 @@ export default function SystemReset() {
             {step === 1 && info && (
               <>
                 <h2 style={{ margin: 0 }}>{tx("Systeem resetten")}</h2>
-                <strong>{tx("Wil je eerst een back-up maken van alle huidige instellingen, thema's en plugins?")}</strong>
-                <p className="muted" style={{ margin: 0 }}>{tx("Het bestand bevat de instellingen, de thema's, de plugins en de logo's en afbeeldingen van de instellingen. Je kunt het later terugzetten bij Super admin → Instellingen back-up.")}</p>
+                <strong>{tx("Wil je eerst een back-up maken van alle huidige instellingen, thema's en plugins?")}<InfoTip text="Het bestand bevat de instellingen, de thema's, de plugins en de logo's en afbeeldingen van de instellingen. Je kunt het later terugzetten bij Super admin → Instellingen back-up." /></strong>
                 {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
                 <ProgressBar running={job === "backup"} done={finished && job === "backup"} label={tx("Back-up wordt gemaakt…")} />
                 <div className="row" style={{ justifyContent: "flex-end" }}>
@@ -161,45 +160,40 @@ export default function SystemReset() {
                     ) : (<>
                 <label className="check sec-toggle">
                   <span className="switch"><input type="checkbox" checked={keepId} onChange={(e) => setKeepId(e.target.checked)} /><span /></span>
-                  <span>{tx("Licentie, entiteiten en users behouden?")}
-                    <small className="muted" style={{ display: "block" }}>{tx("Aan: de licentie, alle entiteiten en alle users (met hun koppelingen) blijven bestaan. Hun berichten, bestanden en andere inhoud gaan wel weg. Uit: alles gaat weg.")}</small>
+                  <span>{tx("Licentie, entiteiten en users behouden?")}<InfoTip text="Aan: de licentie, alle entiteiten en alle users (met hun koppelingen) blijven bestaan. Hun berichten, bestanden en andere inhoud gaan wel weg. Uit: alles gaat weg." />
                   </span>
                 </label>
                 {info.admins > 0 && !keepId && (
                   <label className="check sec-toggle">
                     <span className="switch"><input type="checkbox" checked={adminsToo} onChange={(e) => setAdminsToo(e.target.checked)} /><span /></span>
-                    <span>{tx("Ook de admins verwijderen?")}
-                      <small className="muted" style={{ display: "block" }}>{tx("{0} admins (gebruikers met een rol of eigen rechten). Uit: ze blijven bestaan met hun rol en kunnen blijven inloggen; hun inhoud gaat wel weg.", info.admins)}</small>
+                    <span>{tx("Ook de admins verwijderen?")}<InfoTip raw text={tx("{0} admins (gebruikers met een rol of eigen rechten). Uit: ze blijven bestaan met hun rol en kunnen blijven inloggen; hun inhoud gaat wel weg.", info.admins)} />
                     </span>
                   </label>
                 )}
                 {info.remote_owner && (
                   <label className="check sec-toggle">
                     <span className="switch"><input type="checkbox" checked={remoteToo} onChange={(e) => setRemoteToo(e.target.checked)} /><span /></span>
-                    <span>{tx("Ook de eigenaar en het bedrijf van de easy2edit server verwijderen?")}
-                      <small className="muted" style={{ display: "block" }}>{tx("Bij het aanmaken van de licentie zijn de eigenaar en het bedrijf van deze website ook op de easy2edit server gemaakt (voor de facturen). Aan: ze worden daar weer verwijderd, of alleen het adres van deze website, als ze ook voor een andere website van jou gelden. Uit: ze blijven daar staan.")}</small>
+                    <span>{tx("Ook de eigenaar en het bedrijf van de easy2edit server verwijderen?")}<InfoTip text="Bij het aanmaken van de licentie zijn de eigenaar en het bedrijf van deze website ook op de easy2edit server gemaakt (voor de facturen). Aan: ze worden daar weer verwijderd, of alleen het adres van deze website, als ze ook voor een andere website van jou gelden. Uit: ze blijven daar staan." />
                     </span>
                   </label>
                 )}
                 {info.other_superadmins > 0 && (
                   <label className="check sec-toggle">
                     <span className="switch"><input type="checkbox" checked={superToo} onChange={(e) => setSuperToo(e.target.checked)} /><span /></span>
-                    <span>{tx("Ook de andere superadmins verwijderen?")}
-                      <small className="muted" style={{ display: "block" }}>{tx("{0} andere superadmins. De standaard superadmin blijft altijd. Uit: ze blijven bestaan en kunnen blijven inloggen.", info.other_superadmins)}</small>
+                    <span>{tx("Ook de andere superadmins verwijderen?")}<InfoTip raw text={tx("{0} andere superadmins. De standaard superadmin blijft altijd. Uit: ze blijven bestaan en kunnen blijven inloggen.", info.other_superadmins)} />
                     </span>
                   </label>
                 )}
                 {(info.ai_calls > 0 || info.ai_ledger > 0 || info.ai_credit > 0) && (
                   <label className="check sec-toggle">
                     <span className="switch"><input type="checkbox" checked={aiToo} onChange={(e) => setAiToo(e.target.checked)} /><span /></span>
-                    <span>{tx("Ook de AI-gegevens in de database verwijderen?")}
-                      <small className="muted" style={{ display: "block" }}>{tx("{0} AI-aanroepen met hun kosten, het tegoed (en de geschiedenis van {1} betalingen en boekingen) van de superadmins. De AI-instellingen (prijzen, marges, koppelingen) blijven. Het tegoed van gebruikers verdwijnt sowieso met de gebruikers.", info.ai_calls, info.ai_ledger)}{info.ai_credit > 0 ? ` ${tx("Let op: er staat nog {0} aan tegoed van gebruikers.", info.ai_credit.toFixed(2))}` : ""}</small></span>
+                    <span>{tx("Ook de AI-gegevens in de database verwijderen?")}<InfoTip raw text={tx("{0} AI-aanroepen met hun kosten, het tegoed (en de geschiedenis van {1} betalingen en boekingen) van de superadmins. De AI-instellingen (prijzen, marges, koppelingen) blijven. Het tegoed van gebruikers verdwijnt sowieso met de gebruikers.", info.ai_calls, info.ai_ledger)} />
+                      {info.ai_credit > 0 && <small className="muted" style={{ display: "block" }}>{tx("Let op: er staat nog {0} aan tegoed van gebruikers.", info.ai_credit.toFixed(2))}</small>}</span>
                   </label>
                 )}
                 <label className="check sec-toggle">
                   <span className="switch"><input type="checkbox" checked={logsToo} onChange={(e) => setLogsToo(e.target.checked)} /><span /></span>
-                  <span>{tx("Ook het logboek legen?")}
-                    <small className="muted" style={{ display: "block" }}>{tx("Uit: het logboek blijft bewaard, ook wie de reset deed. Aan: alle regels worden verwijderd en het logboek begint opnieuw met de reset.")}</small>
+                  <span>{tx("Ook het logboek legen?")}<InfoTip text="Uit: het logboek blijft bewaard, ook wie de reset deed. Aan: alle regels worden verwijderd en het logboek begint opnieuw met de reset." />
                   </span>
                 </label>
                 {presets?.length > 0 && (

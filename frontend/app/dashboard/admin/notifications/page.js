@@ -15,6 +15,7 @@ import { useAuth } from "../../../../components/AuthContext";
 import { api, errorText } from "../../../../lib/api";
 import { lvl } from "../../../../lib/perms";
 import { tx } from "../../../../lib/t";
+import InfoTip from "../../../../components/InfoTip";
 
 const Switch = ({ checked, onChange, disabled, label }) => (
   <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} /><span /></span>{label && <span>{label}</span>}</label>
@@ -119,7 +120,7 @@ function Kinds({ canEdit }) {
             const c = s.kinds[k.key];
             return (
               <tr key={k.key}>
-                <td><strong>{tx(k.label)}</strong><br /><small className="muted">{tx(k.desc)}</small></td>
+                <td><strong>{tx(k.label)}{k.desc && <InfoTip text={k.desc} />}</strong></td>
                 <td><small>{k.module}</small></td>
                 <td><Switch checked={c.enabled} disabled={!canEdit || k.key === "system"} onChange={(v) => set(k.key, { enabled: v })} /></td>
                 <td><Switch checked={c.show} disabled={!canEdit || !c.enabled} onChange={(v) => set(k.key, { show: v })} /></td>

@@ -8,6 +8,7 @@
 "use client";
 
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 import { useState } from "react";
 import { api, errorText } from "../lib/api";
 import { alertDialog, confirmDialog, promptDialog } from "../lib/dialog";
@@ -54,8 +55,7 @@ export default function ProfileFieldsAdmin({ prof, setProf, themes, builtinLabel
       <Tabs value={tab} onChange={setTab} tabs={[["theme", "Thema", <IconPalette key="t" />], ["builtin", "Standaardvelden", <IconSliders key="b" />], ["custom", "Eigen velden", <IconEdit key="c" />, fields.length]]} />
 
       {tab === "theme" && (<>
-      <h3>{tx("Thema")}</h3>
-      <p className="muted" style={{ margin: 0, fontSize: ".85rem" }}>{tx("Kies een startpunt voor je community. Daarna pas je alles hieronder aan, zonder programmeren.")}</p>
+      <h3>{tx("Thema")}<InfoTip text="Kies een startpunt voor je community. Daarna pas je alles hieronder aan, zonder programmeren." /></h3>
       <div className="popup-presets">
         {themes.map((t) => (
           <div key={t.key} className="card" style={{ borderColor: prof.theme === t.key ? "var(--blue)" : undefined, display: "flex", flexDirection: "column", gap: ".4rem" }}>
@@ -70,11 +70,10 @@ export default function ProfileFieldsAdmin({ prof, setProf, themes, builtinLabel
       </>)}
 
       {tab === "builtin" && (<>
-      <h3>{tx("Standaardvelden")}</h3>
+      <h3>{tx("Standaardvelden")}<InfoTip text="Uitgezet = het veld verdwijnt van het profielformulier, de profielpagina, de kaarten en de zoekfilters." /></h3>
       <div className="theme-grid">
         {Object.entries(builtinLabels).map(([k, l]) => <Sw key={k} label={l} disabled={!can} checked={prof.builtin?.[k] !== false} onChange={(v) => setProf({ builtin: { ...prof.builtin, [k]: v } })} />)}
       </div>
-      <small className="muted">{tx("Uitgezet = het veld verdwijnt van het profielformulier, de profielpagina, de kaarten en de zoekfilters.")}</small>
 
       </>)}
 

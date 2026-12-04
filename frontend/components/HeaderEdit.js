@@ -15,6 +15,7 @@ import { tx } from "../lib/t";
 import { IconEdit } from "./Icons";
 import { useSession } from "./Session";
 import Tabs from "./Tabs";
+import InfoTip from "./InfoTip";
 import { Preview, LAYOUT_DRAW, STYLE_DRAW, MENU_DRAW } from "./HeaderPreviews";
 import ColorInput, { tokenVar } from "./ColorInput";
 
@@ -145,12 +146,12 @@ export default function HeaderEdit() {
                 {(() => {
                   const fld = (k) => fields.find((x) => x.key === k);
                   const sel = (k, l) => { const f = fld(k); return f ? <label key={k}>{tx(l)}<select value={theme.values[k]} onChange={(e) => setLook(k, e.target.value)}>{f.choices.map((c) => <option key={c.value} value={c.value}>{tx(c.label)}</option>)}</select></label> : null; };
-                  const sw = (k, l, hint, on, off) => <label key={k} className="hed-sw"><span className="switch"><input type="checkbox" checked={(theme.values[k] || on) === on} onChange={(e) => setLook(k, e.target.checked ? on : off)} /><span /></span><span className="hed-swt"><strong>{tx(l)}</strong>{hint && <small className="muted">{tx(hint)}</small>}</span></label>;
+                  const sw = (k, l, hint, on, off) => <label key={k} className="hed-sw"><span className="switch"><input type="checkbox" checked={(theme.values[k] || on) === on} onChange={(e) => setLook(k, e.target.checked ? on : off)} /><span /></span><span className="hed-swt"><strong>{tx(l)}{hint && <InfoTip text={hint} />}</strong></span></label>;
                   const w = fld("header_width");
                   return (<>
                     <section className="hed-card">
                       <h4>{tx("Zichtbaarheid")}</h4>
-                      <label className="hed-sw"><span className="switch"><input type="checkbox" checked={(theme.values.page_header || "show") !== "hide"} onChange={(e) => setLook("page_header", e.target.checked ? "show" : "hide")} /><span /></span><span className="hed-swt"><strong>{tx("Header standaard tonen")}</strong><small className="muted">{tx("Een pagina kan dit zelf anders instellen (Pagina-instellingen).")}</small></span></label>
+                      <label className="hed-sw"><span className="switch"><input type="checkbox" checked={(theme.values.page_header || "show") !== "hide"} onChange={(e) => setLook("page_header", e.target.checked ? "show" : "hide")} /><span /></span><span className="hed-swt"><strong>{tx("Header standaard tonen")}<InfoTip text="Een pagina kan dit zelf anders instellen (Pagina-instellingen)." /></strong></span></label>
                       {fld("mode_switch") && sw("mode_switch", "Schakelaar licht/donker", "Laat bezoekers wisselen tussen een lichte en donkere weergave.", "show", "hide")}
                     </section>
                     <section className="hed-card">
@@ -182,7 +183,7 @@ export default function HeaderEdit() {
               return (
                 <div className="hed">
                   <section className="hed-card">
-                    <h4>{tx("Plakken bij scrollen")}</h4>
+                    <h4>{tx("Plakken bij scrollen")}<InfoTip text="Kies wanneer de header blijft staan: altijd, nooit, of nadat de bezoeker een deel van het scherm heeft gescrold." /></h4>
                     <div className="hed-field"><span className="hed-lbl">{tx("De header blijft bovenaan staan")}</span>
                       <div className="hed-cards" role="radiogroup" aria-label={tx("De header blijft bovenaan staan")}>
                         {[["yes", "Altijd", "De header blijft altijd bovenaan staan."], ["after", "Blijft staan na", "Scrolt eerst mee met de pagina en blijft daarna bovenaan staan."], ["start", "Verschijnt na", "Is eerst verborgen en schuift in beeld na het scrollen."], ["no", "Nooit", "De header scrolt weg met de pagina."]].map(([k, l, d]) => (
@@ -196,12 +197,10 @@ export default function HeaderEdit() {
                       <div className="hed-field"><span className="hed-lbl">{tx("Eenheid")}</span>
                         {SEG([["pct", tx("Procent (%)")], ["px", tx("Pixels (px)")]], unit, (k) => setLook("header_sticky_unit", k))}
                       </div>
-                      <div className="hed-field"><span className="hed-lbl">{tx(mode === "start" ? "Verschijnt na" : "Blijft staan na")}<b className="hed-val">{amount} {unit === "px" ? "px" : "%"}</b></span>
+                      <div className="hed-field"><span className="hed-lbl">{tx(mode === "start" ? "Verschijnt na" : "Blijft staan na")}<InfoTip raw text={mode === "start" ? tx("De header is eerst verborgen en verschijnt zodra de bezoeker zoveel heeft gescrold. Je kunt kiezen tussen Blijft staan na en Verschijnt na: er is er één actief.") : unit === "px" ? tx("Een aantal pixels: de header blijft staan zodra de bezoeker zoveel heeft gescrold.") : tx("Een percentage van de schermhoogte: bij 100% blijft de header staan als de bezoeker een heel scherm heeft gescrold.")} /><b className="hed-val">{amount} {unit === "px" ? "px" : "%"}</b></span>
                         <input type="range" min={af?.min ?? 0} max={af?.max ?? (unit === "px" ? 1500 : 200)} step={af?.step ?? (unit === "px" ? 10 : 5)} value={amount} onChange={(e) => setStickyAt(amountKey, Number(e.target.value))} aria-label={tx("Blijft staan na")} />
-                        <small className="muted">{mode === "start" ? tx("De header is eerst verborgen en verschijnt zodra de bezoeker zoveel heeft gescrold. Je kunt kiezen tussen Blijft staan na en Verschijnt na: er is er één actief.") : unit === "px" ? tx("Een aantal pixels: de header blijft staan zodra de bezoeker zoveel heeft gescrold.") : tx("Een percentage van de schermhoogte: bij 100% blijft de header staan als de bezoeker een heel scherm heeft gescrold.")}</small>
                       </div>
                     </>)}
-                    <small className="muted">{tx("Kies wanneer de header blijft staan: altijd, nooit, of nadat de bezoeker een deel van het scherm heeft gescrold.")}</small>
                   </section>
                   <section className="hed-card">
                     <h4>{tx("Start onder het menu")}</h4>
@@ -209,9 +208,8 @@ export default function HeaderEdit() {
                       const f = fields.find((x) => x.key === k); if (!f) return null;
                       const n = Number(theme.values[k] ?? 0);
                       return (
-                        <div className="hed-field" key={k}><span className="hed-lbl">{tx(l)}<b className="hed-val">{n} px</b></span>
+                        <div className="hed-field" key={k}><span className="hed-lbl">{tx(l)}<InfoTip text={d} /><b className="hed-val">{n} px</b></span>
                           <input type="range" min={f.min} max={f.max} step={f.step || 4} value={n} onChange={(e) => setStart(k, Number(e.target.value))} aria-label={tx(l)} />
-                          <small className="muted">{tx(d)}</small>
                         </div>
                       );
                     })}
@@ -244,9 +242,8 @@ export default function HeaderEdit() {
                       <div className="hed-field"><span className="hed-lbl">{tx("Eenheid")}</span>
                         <div className="hed-seg lg" role="group">{[["pct", tx("Procent (%)")], ["px", tx("Pixels (px)")]].map(([k, l]) => <button type="button" key={k} className={unit === k ? "on" : ""} aria-pressed={unit === k} onClick={() => setLook("header_side_unit", k)}>{l}</button>)}</div>
                       </div>
-                      <div className="hed-field"><span className="hed-lbl">{tx("Het zijmenu komt na")}<b className="hed-val">{amount} {unit === "px" ? "px" : "%"}</b></span>
+                      <div className="hed-field"><span className="hed-lbl">{tx("Het zijmenu komt na")}<InfoTip text="Zo ver moet de bezoeker scrollen voordat de header een zijmenu wordt. Met de pijl aan de rand open en sluit je het menu. In de bewerkmodus blijft de header staan." /><b className="hed-val">{amount} {unit === "px" ? "px" : "%"}</b></span>
                         <input type="range" min={af?.min ?? 0} max={af?.max ?? (unit === "px" ? 1500 : 200)} step={af?.step ?? (unit === "px" ? 10 : 5)} value={amount} onChange={(e) => setStickyAt(amountKey, Number(e.target.value), "hsideat")} aria-label={tx("Het zijmenu komt na")} />
-                        <small className="muted">{tx("Zo ver moet de bezoeker scrollen voordat de header een zijmenu wordt. Met de pijl aan de rand open en sluit je het menu. In de bewerkmodus blijft de header staan.")}</small>
                       </div>
                     </>)}
                   </section>
@@ -258,9 +255,8 @@ export default function HeaderEdit() {
                       const f = fields.find((x) => x.key === k); if (!f) return null;
                       const n = Number(theme.values[k] ?? f.default);
                       return (
-                        <div className="hed-field" key={k}><span className="hed-lbl">{tx(l)}<b className="hed-val">{n}{u === "px" ? " px" : "%"}</b></span>
+                        <div className="hed-field" key={k}><span className="hed-lbl">{tx(l)}<InfoTip text={d} /><b className="hed-val">{n}{u === "px" ? " px" : "%"}</b></span>
                           <input type="range" min={f.min} max={f.max} step={f.step || 5} value={n} onChange={(e) => setStart(k, Number(e.target.value))} aria-label={tx(l)} />
-                          <small className="muted">{tx(d)}</small>
                         </div>
                       );
                     })}
@@ -275,9 +271,8 @@ export default function HeaderEdit() {
                         const f = fields.find((x) => x.key === k); if (!f) return null;
                         const n = Number(theme.values[k] ?? f.default);
                         return (
-                          <div className="hed-field" key={k}><span className="hed-lbl">{tx(l)}<b className="hed-val">{n} {u}</b></span>
+                          <div className="hed-field" key={k}><span className="hed-lbl">{tx(l)}<InfoTip text={d} /><b className="hed-val">{n} {u}</b></span>
                             <input type="range" min={f.min} max={f.max} step={f.step || 1} value={n} onChange={(e) => setStart(k, Number(e.target.value))} aria-label={tx(l)} />
-                            <small className="muted">{tx(d)}</small>
                           </div>
                         );
                       })}
@@ -288,9 +283,8 @@ export default function HeaderEdit() {
                         const f = fields.find((x) => x.key === k); if (!f) return null;
                         const n = Number(theme.values[k] ?? f.default);
                         return (
-                          <div className="hed-field" key={k}><span className="hed-lbl">{tx(l)}<b className="hed-val">{n} {u}</b></span>
+                          <div className="hed-field" key={k}><span className="hed-lbl">{tx(l)}<InfoTip text={d} /><b className="hed-val">{n} {u}</b></span>
                             <input type="range" min={f.min} max={f.max} step={f.step || 1} value={n} onChange={(e) => setStart(k, Number(e.target.value))} aria-label={tx(l)} />
-                            <small className="muted">{tx(d)}</small>
                           </div>
                         );
                       })}
@@ -303,21 +297,19 @@ export default function HeaderEdit() {
                         const f = fields.find((x) => x.key === k); if (!f) return null;
                         const n = Number(theme.values[k] ?? f.default);
                         return (
-                          <div className="hed-field" key={k}><span className="hed-lbl">{tx(l)}<b className="hed-val">{n} {u}</b></span>
+                          <div className="hed-field" key={k}><span className="hed-lbl">{tx(l)}<InfoTip text={d} /><b className="hed-val">{n} {u}</b></span>
                             <input type="range" min={f.min} max={f.max} step={f.step || 1} value={n} onChange={(e) => setStart(k, Number(e.target.value))} aria-label={tx(l)} />
-                            <small className="muted">{tx(d)}</small>
                           </div>
                         );
                       })}
                       {fields.some((x) => x.key === "header_side_div") && (
-                        <label className="hed-sw"><span className="switch"><input type="checkbox" checked={(theme.values.header_side_div || "no") === "yes"} onChange={(e) => setLook("header_side_div", e.target.checked ? "yes" : "no")} /><span /></span><span className="hed-swt"><strong>{tx("Lijnen tussen de menu-items")}</strong><small>{tx("Een dunne lijn onder elk menu-item.")}</small></span></label>
+                        <label className="hed-sw"><span className="switch"><input type="checkbox" checked={(theme.values.header_side_div || "no") === "yes"} onChange={(e) => setLook("header_side_div", e.target.checked ? "yes" : "no")} /><span /></span><span className="hed-swt"><strong>{tx("Lijnen tussen de menu-items")}<InfoTip text="Een dunne lijn onder elk menu-item." /></strong></span></label>
                       )}
                     </section>
                     </>)}
                     {designTab === "color" && (<>
                     <section className="hed-card">
-                      <h4>{tx("Kleuren")}</h4>
-                      <small className="muted">{tx("Standaard volgt het zijmenu de kleuren van het thema. Kies per modus een kleur van het thema of een eigen kleur. Is voor donker niets gekozen, dan geldt de kleur van licht.")}</small>
+                      <h4>{tx("Kleuren")}<InfoTip text="Standaard volgt het zijmenu de kleuren van het thema. Kies per modus een kleur van het thema of een eigen kleur. Is voor donker niets gekozen, dan geldt de kleur van licht." /></h4>
                       <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 52px 52px", gap: ".4rem .6rem", alignItems: "center" }}>
                         <span />
                         <strong style={{ fontSize: ".72rem", textTransform: "uppercase", letterSpacing: ".04em", textAlign: "center", opacity: .7 }}>{tx("Licht")}</strong>
@@ -339,7 +331,7 @@ export default function HeaderEdit() {
                   <section className="hed-card">
                     <h4>{tx("Positie")}</h4>
                     {fields.some((x) => x.key === "header_side_anchor") && (
-                      <label className="hed-sw"><span className="switch"><input type="checkbox" checked={(theme.values.header_side_anchor || "browser") === "content"} onChange={(e) => setLook("header_side_anchor", e.target.checked ? "content" : "browser")} /><span /></span><span className="hed-swt"><strong>{tx("Menu bij de start van de inhoud")}</strong><small>{tx("Uit: het menu staat tegen de rand van de browser. Aan: het staat tegen het begin van de inhoud (de maximale breedte van de pagina).")}</small></span></label>
+                      <label className="hed-sw"><span className="switch"><input type="checkbox" checked={(theme.values.header_side_anchor || "browser") === "content"} onChange={(e) => setLook("header_side_anchor", e.target.checked ? "content" : "browser")} /><span /></span><span className="hed-swt"><strong>{tx("Menu bij de start van de inhoud")}<InfoTip text="Uit: het menu staat tegen de rand van de browser. Aan: het staat tegen het begin van de inhoud (de maximale breedte van de pagina)." /></strong></span></label>
                     )}
                     <div className="hed-field"><span className="hed-lbl">{tx("Waar staat het menu")}</span>
                       <div className="hed-seg lg" role="group" aria-label={tx("Waar staat het menu")}>{[["top", "Boven"], ["middle", "Midden"], ["bottom", "Onder"]].map(([k, l]) => <button type="button" key={k} className={(theme.values.header_side_v || "top") === k ? "on" : ""} aria-pressed={(theme.values.header_side_v || "top") === k} onClick={() => setLook("header_side_v", k)}>{tx(l)}</button>)}</div>
@@ -348,9 +340,8 @@ export default function HeaderEdit() {
                       const f = fields.find((x) => x.key === k); if (!f) return null;
                       const n = Number(theme.values[k] ?? f.default);
                       return (
-                        <div className="hed-field" key={k}><span className="hed-lbl">{tx(l)}<b className="hed-val">{n}%</b></span>
+                        <div className="hed-field" key={k}><span className="hed-lbl">{tx(l)}<InfoTip text={d} /><b className="hed-val">{n}%</b></span>
                           <input type="range" min={f.min} max={f.max} step={f.step || 1} value={n} onChange={(e) => setStart(k, Number(e.target.value))} aria-label={tx(l)} />
-                          <small className="muted">{tx(d)}</small>
                         </div>
                       );
                     })}
@@ -370,13 +361,12 @@ export default function HeaderEdit() {
               return (
                 <div className="hed">
                   <Tabs value={layTab} onChange={setLayTab} className="tabs-one-row" tabs={[["layout", "Indeling"], ["style", "Stijl"], ["menu", "Menu"], ["corners", "Hoeken"]]} />
-                  {layTab === "layout" && <section className="hed-card"><h4>{tx("Indeling van de header")}</h4><small className="muted">{tx("Kies hoe het logo, het menu en de knoppen in de header staan.")}</small>{pick("header_layout", LAYOUT_DRAW)}</section>}
+                  {layTab === "layout" && <section className="hed-card"><h4>{tx("Indeling van de header")}<InfoTip text="Kies hoe het logo, het menu en de knoppen in de header staan." /></h4>{pick("header_layout", LAYOUT_DRAW)}</section>}
                   {layTab === "style" && <section className="hed-card"><h4>{tx("Stijl van de header")}</h4>{pick("header_style", STYLE_DRAW)}</section>}
-                  {layTab === "menu" && <section className="hed-card"><h4>{tx("Opmaak van het menu")}</h4><small className="muted">{tx("Kies hoe de menu-items eruitzien.")}</small>{pick("menu_style", MENU_DRAW)}{sel("menu_case", "Letters van het menu")}</section>}
+                  {layTab === "menu" && <section className="hed-card"><h4>{tx("Opmaak van het menu")}<InfoTip text="Kies hoe de menu-items eruitzien." /></h4>{pick("menu_style", MENU_DRAW)}{sel("menu_case", "Letters van het menu")}</section>}
                   {layTab === "corners" && (
                   <section className="hed-card hed-corners">
-                    <h4>{tx("Hoeken")}</h4>
-                    <small className="muted">{tx("Maak de hoeken van de header rond. Kies welke hoeken de schuif aanpast: alle vier, alleen boven of onder, of één hoek.")}</small>
+                    <h4>{tx("Hoeken")}<InfoTip text="Maak de hoeken van de header rond. Kies welke hoeken de schuif aanpast: alle vier, alleen boven of onder, of één hoek." /></h4>
                     <div className="hed-seg" role="group" aria-label={tx("Hoeken")}>
                       {[[["tl", "tr", "br", "bl"], "Alle 4"], [["tl", "tr"], "Boven"], [["bl", "br"], "Onder"]].map(([l, t]) => <button type="button" key={t} className={same(l) ? "on" : ""} aria-pressed={same(l)} onClick={() => preset(l)}>{tx(t)}</button>)}
                     </div>

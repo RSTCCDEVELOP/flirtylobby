@@ -17,6 +17,7 @@ import EarningsView from "./EarningsView";
 import KitScope from "../lib/ui-kit/KitScope";
 import { IconCheck, IconPlus } from "./Icons";
 import { useAuth } from "./AuthContext";
+import InfoTip from "./InfoTip";
 
 const eur = (v) => new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" }).format(Number(v));
 const exVat = (incl, vat) => Number(incl || 0) / (1 + Number(vat || 0) / 100);  // the price ex VAT of a price incl. VAT
@@ -116,29 +117,27 @@ function ProducerMargins() {
       <p className="muted" style={{ margin: 0 }}>{tx("De standaard marges van de producent. Ze gelden voor alle tokens en API's, tenzij een API een eigen marge heeft (Admin → API keys → Kosten). Alleen een superadmin+ ziet en wijzigt dit.")}</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 24rem), 1fr))", gap: "1rem", alignItems: "stretch" }}>
       <section style={BLOCK}>
-        <h4 style={{ margin: 0 }}>{tx("Softwareprijs van de eindgebruiker")}</h4>
+        <h4 style={{ margin: 0 }}>{tx("Softwareprijs van de eindgebruiker")}<InfoTip text="De reseller koopt de software in voor dit aandeel van de prijs die de eindgebruiker betaalt; de rest is zijn korting." /></h4>
         <div style={{ display: "grid", gap: ".8rem" }}>
           {num("rst_share", tx("Aandeel van de producent in de eindgebruikersprijs (%)"), 100)}
           <label>{tx("Korting voor de reseller (%)")}<input value={(Math.round((100 - share) * 100) / 100).toLocaleString("nl-NL")} readOnly /></label>
         </div>
-        <small className="muted">{tx("De reseller koopt de software in voor dit aandeel van de prijs die de eindgebruiker betaalt; de rest is zijn korting.")}</small>
       </section>
       <section style={BLOCK}>
-        <h4 style={{ margin: 0 }}>{tx("Marge op tokens en API's (op de inkoopprijs)")}</h4>
+        <h4 style={{ margin: 0 }}>{tx("Marge op tokens en API's (op de inkoopprijs)")}<InfoTip text="Is de marge voor de reseller 0, dan is de marge voor het product de hele marge: dus hoger." /></h4>
         <div style={{ display: "grid", gap: ".8rem" }}>
           {num("token_margin", tx("Totale marge (%)"))}
           {num("reseller_margin", tx("Marge voor de reseller (%)"))}
         </div>
         <div className="card" style={{ display: "grid", gap: ".25rem" }}>
           <span>{tx("Marge voor het product")}: <strong>{product.toLocaleString("nl-NL")}%</strong> <small className="muted">({tx("totaal")} {tm.toLocaleString("nl-NL")}% − {tx("reseller")} {rm.toLocaleString("nl-NL")}%)</small></span>
-          <small className="muted">{tx("Is de marge voor de reseller 0, dan is de marge voor het product de hele marge: dus hoger.")}</small>
           <small className="muted">{tx("Als percentage van de verkoopprijs")}: {tx("totaal")} {onPrice(tm)}% · {tx("reseller")} {onPrice(rm)}% · {tx("product")} {onPrice(Math.max(product, 0))}%</small>
         </div>
       </section>
       </div>
       <section style={BLOCK}>
-        <h4 style={{ margin: 0 }}>{tx("Prijsvoorbeeld")}</h4>
-        <small className="muted">{tx("Het hele systeem gaat uit van de prijs die de eindgebruiker betaalt, inclusief btw. Vul zo'n prijs in: hieronder zie je wat er van over blijft voor de belasting, de reseller en de producent.")} {ref ? `${tx("Btw")}: ${ref.vat}%.` : ""}</small>
+        <h4 style={{ margin: 0 }}>{tx("Prijsvoorbeeld")}<InfoTip text="Het hele systeem gaat uit van de prijs die de eindgebruiker betaalt, inclusief btw. Vul zo'n prijs in: hieronder zie je wat er van over blijft voor de belasting, de reseller en de producent." /></h4>
+        {ref && <small className="muted">{`${tx("Btw")}: ${ref.vat}%.`}</small>}
         {ref && (() => {
           const v = ref.vat / 100;
           const row = (label, val, strong) => <tr key={label}><td>{label}</td><td style={{ textAlign: "right", fontWeight: strong ? 700 : 400 }}>{val}</td></tr>;
@@ -147,7 +146,7 @@ function ProducerMargins() {
           return (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(20rem, 1fr))", gap: "1rem", alignItems: "start" }}>
               <div className="card" style={{ display: "grid", gap: ".5rem" }}>
-                <strong>{tx("Software (licentie per maand)")}</strong>
+                <strong>{tx("Software (licentie per maand)")}<InfoTip text="Gerekend over de softwareprijs, zonder hosting." /></strong>
                 <label>{tx("Prijs voor de eindgebruiker, incl. btw (€)")}<input type="number" min="0" step="0.01" value={exSoft} onChange={(e) => setExSoft(e.target.value)} /></label>
                 <table className="e2e-table" style={{ width: "100%" }}><tbody>
                   {row(tx("Eindgebruiker betaalt (incl. btw)"), eur(P), true)}
@@ -156,10 +155,9 @@ function ProducerMargins() {
                   {row(`${tx("Aandeel producent")} (${share}%) — ${tx("inkoopprijs reseller")}`, eur(prod))}
                   {row(`${tx("Korting / marge reseller")} (${Math.round((100 - share) * 100) / 100}%)`, eur(resel))}
                 </tbody></table>
-                <small className="muted">{tx("Gerekend over de softwareprijs, zonder hosting.")}</small>
               </div>
               <div className="card" style={{ display: "grid", gap: ".5rem" }}>
-                <strong>{tx("1 miljoen tokens")}</strong>
+                <strong>{tx("1 miljoen tokens")}<InfoTip text="De inkoopprijs is wat de leverancier van de tokens of de API ons rekent." /></strong>
                 <label>{tx("Prijs voor de eindgebruiker, incl. btw (€)")}<input type="number" min="0" step="0.01" value={exTok} onChange={(e) => setExTok(e.target.value)} /></label>
                 <table className="e2e-table" style={{ width: "100%" }}><tbody>
                   {row(tx("Eindgebruiker betaalt (incl. btw)"), eur(T), true)}
@@ -170,7 +168,6 @@ function ProducerMargins() {
                   {row(`— ${tx("voor de reseller")} (${rm}%)`, eur(mres))}
                   {row(`— ${tx("voor het product")} (${product}%)`, eur(mprod))}
                 </tbody></table>
-                <small className="muted">{tx("De inkoopprijs is wat de leverancier van de tokens of de API ons rekent.")}</small>
               </div>
             </div>
           );
@@ -242,8 +239,7 @@ function StripeLink({ setError }) {
   return (
     <section className="e2e-stack" style={BOX}>
       <div>
-        <h3 style={{ margin: 0 }}>{tx("Stripe (API-koppeling)")}</h3>
-        <span className="e2e-hint">{tx("De licentiebetalingen lopen via de Stripe-koppeling bij Admin → API keys. De sleutels, de betaalmethoden en de omschrijving op het bankafschrift staan daar.")}</span>
+        <h3 style={{ margin: 0 }}>{tx("Stripe (API-koppeling)")}<InfoTip text="De licentiebetalingen lopen via de Stripe-koppeling bij Admin → API keys. De sleutels, de betaalmethoden en de omschrijving op het bankafschrift staan daar." /></h3>
       </div>
       {d.from_link ? (
         <>
@@ -323,7 +319,7 @@ export default function LicenseAdmin() {
         <div style={{ display: "grid", gap: "1rem", maxWidth: "46rem" }}>
           <section style={PANEL}>
             <div style={{ display: "flex", gap: ".8rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
-              <h4 style={{ margin: 0 }}>{tx("Reseller van deze website")}</h4>
+              <h4 style={{ margin: 0 }}>{tx("Reseller van deze website")}<InfoTip text="De resellers komen van de master site (easy2edit-server). Kies een andere reseller met de plusknop: zijn naam, e-mailadres en bestelmoment worden overgenomen." /></h4>
               {user?.is_superadmin_plus && <button type="button" className="btn primary" onClick={() => setPick({ q: "", list: null, error: "", busy: false })}><IconPlus /> {tx("Andere reseller kiezen")}</button>}
             </div>
             {lic.reseller?.name ? (
@@ -333,7 +329,6 @@ export default function LicenseAdmin() {
                 {lic.reseller.url && <a href={lic.reseller.url} target="_blank" rel="noreferrer" style={{ overflowWrap: "anywhere" }}>{lic.reseller.url}</a>}
               </div>
             ) : <p className="muted" style={{ margin: 0 }}>{tx("Er is nog geen reseller gekozen.")}</p>}
-            <small className="muted">{tx("De resellers komen van de master site (easy2edit-server). Kies een andere reseller met de plusknop: zijn naam, e-mailadres en bestelmoment worden overgenomen.")}</small>
           </section>
           <details>
             <summary className="muted" style={{ cursor: "pointer" }}>{tx("Gegevens zelf aanpassen")}</summary>
@@ -366,7 +361,7 @@ export default function LicenseAdmin() {
                 <small className="muted">{tx("Een verlenging kost nu {0} ({1}).", eur(lic.price ?? 0), lic.renew_months === 1 ? tx("per maand") : lic.renew_months === 3 ? tx("per kwartaal") : tx("per jaar"))} ({tx("excl. btw")} {eur(exVat(lic.price ?? 0, vat))}) {tx("De backup-limieten tellen mee: {0} backups in totaal.", lic.backup_slots ?? 0)} {tx("Btw")}: {vat}%.</small>
               </section>
               <section style={PANEL}>
-                <h4 style={{ margin: 0 }}>{tx("Instellingen")}</h4>
+                <h4 style={{ margin: 0 }}>{tx("Instellingen")}<InfoTip text="Alle prijzen zijn per maand en incl. btw: de basisprijs plus alles wat in gebruik is (modules, plugins, spelletjes en het aantal backups boven wat in de basisprijs zit). De betaalperiode bepaalt hoeveel maanden je in één keer betaalt. Met een prijs boven 0 kunnen beheerders de licentie zelf betalen (Admin → Licentie)." /></h4>
                 <label>{tx("Betaalperiode")}
                   <select value={lic.renew_months ?? 12} onChange={(e) => field("renew_months", e.target.value)}>
                     <option value={1}>{tx("Per maand")}</option><option value={3}>{tx("Per kwartaal")}</option><option value={12}>{tx("Per jaar")}</option>
@@ -375,7 +370,6 @@ export default function LicenseAdmin() {
                 <label>{tx("Backups in de basisprijs")}<input type="number" min="0" max="1000" value={lic.backup_included ?? 5} onChange={(e) => field("backup_included", e.target.value)} /></label>
                 <label>{tx("Prijs per extra backup per maand (incl. btw)")}<input type="number" min="0" step="0.01" value={lic.backup_slot_price ?? 0} onChange={(e) => field("backup_slot_price", e.target.value)} />
                   <small className="muted">{eur(exVat(lic.backup_slot_price ?? 0, vat))} {tx("excl. btw")}</small></label>
-                <small className="muted">{tx("Alle prijzen zijn per maand en incl. btw: de basisprijs plus alles wat in gebruik is (modules, plugins, spelletjes en het aantal backups boven wat in de basisprijs zit). De betaalperiode bepaalt hoeveel maanden je in één keer betaalt. Met een prijs boven 0 kunnen beheerders de licentie zelf betalen (Admin → Licentie).")}</small>
               </section>
             </div>
             <section style={PANEL}>
@@ -392,8 +386,7 @@ export default function LicenseAdmin() {
           <div className="e2e-stack" style={{ gap: "1.2rem" }}>
             <section className="e2e-stack" style={{ gap: "1rem", padding: "1.2rem 1.3rem", border: "1px solid var(--line)", borderRadius: "var(--radius, 12px)", background: "var(--card)" }}>
               <div>
-                <h3 style={{ margin: 0 }}>{tx("Betaalwijze van de gebruiker")}</h3>
-                <span className="e2e-hint">{tx("Hoe betaalt deze gebruiker de licentie? Er is er altijd precies één actief.")}</span>
+                <h3 style={{ margin: 0 }}>{tx("Betaalwijze van de gebruiker")}<InfoTip text="Hoe betaalt deze gebruiker de licentie? Er is er altijd precies één actief." /></h3>
               </div>
               <div className="e2e-grid" style={{ "--e2e-min": "220px", gap: ".8rem" }} role="radiogroup" aria-label={tx("Betaalwijze van de gebruiker")}>
                 {(lic.billing?.methods || []).map((m) => {
@@ -401,7 +394,7 @@ export default function LicenseAdmin() {
                   return (
                     <label key={m.key} style={{ display: "flex", gap: ".7rem", alignItems: "flex-start", padding: ".85rem 1rem", border: `1px solid ${on ? "var(--e2e-primary)" : "var(--line)"}`, borderRadius: "var(--radius, 10px)", background: on ? "var(--e2e-primary-soft, transparent)" : "transparent", cursor: "pointer" }}>
                       <input type="radio" name="lic-method" checked={on} onChange={() => setMethod(m.key)} style={{ flex: "0 0 auto", width: "1.05rem", height: "1.05rem", margin: ".2rem 0 0" }} />
-                      <span style={{ flex: 1, minWidth: 0 }}><strong>{tx(m.label)}</strong><br /><span className="e2e-hint">{tx(METHOD_HINT[m.key] || "")}</span></span>
+                      <span style={{ flex: 1, minWidth: 0 }}><strong>{tx(m.label)}<InfoTip text={METHOD_HINT[m.key] || ""} /></strong></span>
                       {on && <span className="e2e-badge e2e-badge--success">{tx("actief")}</span>}
                     </label>
                   );
@@ -427,8 +420,7 @@ export default function LicenseAdmin() {
             </section>
             <section className="e2e-stack" style={{ gap: ".8rem", padding: "1.2rem 1.3rem", border: "1px solid var(--line)", borderRadius: "var(--radius, 12px)", background: "var(--card)" }}>
               <div>
-                <h3 style={{ margin: 0 }}>{tx("Wat ziet de beheerder")}</h3>
-                <span className="e2e-hint">{tx("Welke manieren van betalen krijgt de beheerder te zien (Admin → Systeem → Licentie)?")}</span>
+                <h3 style={{ margin: 0 }}>{tx("Wat ziet de beheerder")}<InfoTip text="Welke manieren van betalen krijgt de beheerder te zien (Admin → Systeem → Licentie)?" /></h3>
               </div>
               <div className="e2e-row" style={{ gap: "1.4rem", flexWrap: "wrap" }}>
                 {(lic.billing?.methods || []).map((m) => {

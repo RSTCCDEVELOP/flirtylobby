@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 import { Busy } from "./PageLoader";
 import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 
 const Switch = ({ checked, onChange, disabled }) => (
   <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} /><span /></span></label>
@@ -49,7 +50,7 @@ export default function NotificationPrefs({ bare = false }) {
         <tbody>
           {d.kinds.map((k) => (
             <tr key={k.key}>
-              <td><strong>{tx(k.label)}</strong><br /><small className="muted">{tx(k.desc)}</small></td>
+              <td><strong>{tx(k.label)}<InfoTip text={k.desc} /></strong></td>
               <td><Switch checked={k.show} disabled={!k.user_can_hide} onChange={(v) => set(k.key, "show", v)} /></td>
               <td><Switch checked={k.email && d.email_on} disabled={!d.email_on} onChange={(v) => set(k.key, "email", v)} /></td>
             </tr>

@@ -19,6 +19,7 @@ import PdfButton from "./AiPdfButton";
 import { money, num, short } from "./AiCharts";
 
 import Loading from "./Loading";
+import InfoTip from "./InfoTip";
 const GROUP_NAME = { user: "Gebruiker", admin: "Admin" };
 
 // A block on the admin page: the AI use of the users and admins (not of the superadmins), the own credit with a button to top it up, and for a superadmin a button per user to put credit on.
@@ -96,8 +97,7 @@ export default function AdminAiBlock() {
       {adj && (
         <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) setAdj(null); }}>
           <div className="card modal form" role="dialog" aria-label={tx("Opwaarderen")} style={{ maxWidth: 420 }} onMouseDown={(e) => e.stopPropagation()}>
-            <h2 style={{ margin: 0 }}>{tx("Tegoed aanpassen")}: {adj.row.user}</h2>
-            <p className="muted" style={{ margin: 0 }}>{tx("Een negatief bedrag boekt tegoed af.")}</p>
+            <h2 style={{ margin: 0 }}>{tx("Tegoed aanpassen")}: {adj.row.user}<InfoTip text="Een negatief bedrag boekt tegoed af." /></h2>
             <label>{tx("Bedrag")} ({cur})<input type="number" step="0.5" value={adj.amount} onChange={(e) => setAdj({ ...adj, amount: e.target.value })} autoFocus /></label>
             <label>{tx("Omschrijving")}<input value={adj.note} maxLength={200} onChange={(e) => setAdj({ ...adj, note: e.target.value })} placeholder={tx("Bijvoorbeeld: cadeau of correctie")} /></label>
             <div className="row" style={{ justifyContent: "flex-end" }}>

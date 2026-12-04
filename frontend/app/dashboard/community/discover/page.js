@@ -22,6 +22,7 @@ import { useModules } from "../../../../components/Modules";
 import ModuleOff from "../../../../components/ModuleOff";
 import { api, errorText, mediaUrl } from "../../../../lib/api";
 import { GENDER_LABELS, useGenders } from "../../../../lib/genders";
+import InfoTip from "../../../../components/InfoTip";
 
 const TABS = [
   ["swipe", "Swipen"], ["suggested", "Voor jou"], ["search", "Zoeken"], ["matches", "Matches"], ["liked", "Ik vond leuk"],
@@ -108,8 +109,7 @@ export default function Discover() {
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
   return (
     <>
-      <h1>{tx(pageTitle || "Zoeken & matchen")}</h1>
-      <p className="muted">{tx("Vind andere leden, geef een hartje, en bij wederzijds hartje is het een match.")}</p>
+      <h1>{tx(pageTitle || "Zoeken & matchen")} <InfoTip text="Vind andere leden, geef een hartje, en bij wederzijds hartje is het een match." /></h1>
       {data?.locked && <div className="alert" style={{ marginBottom: "1rem" }}>{tx("Zoeken is alleen voor leden die zelf meedoen.")} <Link href="/dashboard/community/profile" style={{ textDecoration: "underline" }}>{tx("Doe mee via je profiel")}</Link>.</div>}
       {data && !data.locked && !data.participating && (
         <div className="alert" style={{ marginBottom: "1rem" }}>{tx("Je doet zelf nog niet mee.")} <Link href="/dashboard/community/profile" style={{ textDecoration: "underline" }}>{tx("Zet je profiel aan en kies \"Zoeken & matchen\"")}</Link> {tx("om gevonden te worden en leuk te kunnen vinden.")}</div>

@@ -13,6 +13,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { IconArchive, IconBolt, IconCheck, IconImage, IconPaperclip, IconTrash } from "../../../../components/Icons";
 import { api, apiUpload, downloadFile, errorText, mediaUrl } from "../../../../lib/api";
 import Tabs from "../../../../components/Tabs";
+import InfoTip from "../../../../components/InfoTip";
 import { confirmDialog } from "../../../../lib/dialog";
 import { tx } from "../../../../lib/t";
 import { SITE_KINDS } from "./aiPrompt";
@@ -212,15 +213,14 @@ export default function Wizard({ job, onJob, onGenerate, onReload, onApply, onIm
 
       <section className="dw-main">
         {promptOpen && <DesignPromptPopup b={b} catalog={catalog} onClose={() => setPromptOpen(false)} />}
-        <header className="dw-head"><span className="dw-kicker">{tx("Stap")} {step + 1} {tx("van")} {STEPS.length}</span><h2>{tx(META[step][0])}</h2><p>{tx(META[step][1])}</p></header>
+        <header className="dw-head"><span className="dw-kicker">{tx("Stap")} {step + 1} {tx("van")} {STEPS.length}</span><h2>{tx(META[step][0])}<InfoTip text={META[step][1]} /></h2></header>
         <div className="dw-body" ref={body}>
           {err && <div className="alert">{err}</div>}
 
           {step === 0 && (<>
             <QuickPrompt b={b} catalog={catalog} upd={upd} />
             <div className="dw-panel">
-              <h3>{tx("Doelstellingen uit een document")}</h3>
-              <p className="dw-hint">{tx("Heb je de doelstellingen van de website in een PDF- of Word-document? Plaats het hier: easy2edit leest het en vult de instellingen van de stappen voor je in. Jij controleert ze daarna.")}</p>
+              <h3>{tx("Doelstellingen uit een document")}<InfoTip text="Heb je de doelstellingen van de website in een PDF- of Word-document? Plaats het hier: easy2edit leest het en vult de instellingen van de stappen voor je in. Jij controleert ze daarna." /></h3>
               <div className="dw-drop" role="button" tabIndex={0} onClick={() => docRef.current.click()} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && docRef.current.click()} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); addDocs(e.dataTransfer.files); }}>
                 <IconPaperclip /> <b>{tx("Sleep een PDF- of Word-document hierheen of klik om te kiezen")}</b>
                 <small style={{ display: "block", marginTop: ".3rem" }}>{tx("PDF, Word (.docx) of tekst · maximaal 40 MB. Het document wordt bewaard bij dit ontwerp, zodat je het later nog kunt controleren.")}</small>
@@ -272,18 +272,16 @@ export default function Wizard({ job, onJob, onGenerate, onReload, onApply, onIm
                   {b.lang && !langList.some((l) => `${l.native} (${l.code})` === b.lang) && <option value={b.lang}>{b.lang}</option>}
                   {langList.map((l) => <option key={l.code} value={`${l.native} (${l.code})`}>{l.native} ({l.name}){l.default ? ` · ${tx("standaard")}` : ""}</option>)}
                 </select>) : <input value={b.lang || ""} maxLength={40} onChange={(e) => upd({ lang: e.target.value })} />}</Field>
-              <div><b style={{ fontSize: ".84rem" }}>{tx("Andere talen")}</b> <small className="muted">{(b.langs || []).length} {tx("gekozen")}</small>
-                <p className="dw-hint" style={{ margin: ".15rem 0 0" }}>{tx("De pagina's worden in de hoofdtaal gemaakt; het systeem vertaalt ze naar deze talen (bij het toepassen) en zet de taalkeuze in de header. Talen die uit staan, zet je aan bij Talen.")}</p>
+              <div><b style={{ fontSize: ".84rem" }}>{tx("Andere talen")}<InfoTip text="De pagina's worden in de hoofdtaal gemaakt; het systeem vertaalt ze naar deze talen (bij het toepassen) en zet de taalkeuze in de header. Talen die uit staan, zet je aan bij Talen." /></b> <small className="muted">{(b.langs || []).length} {tx("gekozen")}</small>
                 <div className="dw-chips">
                   {langList.filter((l) => l.code !== mainCode && (allLangs || l.enabled || (b.langs || []).includes(l.code))).map((l) => { const on = (b.langs || []).includes(l.code); return <button type="button" key={l.code} className={`dw-chip ${on ? "on" : ""}`} aria-pressed={on} title={l.enabled ? "" : tx("Staat uit in het systeem")} onClick={() => upd({ langs: on ? b.langs.filter((x) => x !== l.code) : [...(b.langs || []), l.code].slice(0, 15) })}>{on && <IconCheck />} {l.native}{l.enabled ? "" : " ·"}</button>; })}
                   {langList.length > 0 && <button type="button" className="dw-chip" onClick={() => setAllLangs(!allLangs)}>{allLangs ? tx("Minder talen") : tx("Alle talen tonen")}</button>}
                 </div>
               </div>
-              {(b.langs || []).length > 0 && <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={b.lang_switch !== false} onChange={(e) => upd({ lang_switch: e.target.checked })} /><span /></span><span>{tx("Taalkeuze (switch) in de header")} <small className="muted">{tx("De AI laat ruimte voor de schakelaar; het systeem plaatst hem.")}</small></span></label>}
+              {(b.langs || []).length > 0 && <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={b.lang_switch !== false} onChange={(e) => upd({ lang_switch: e.target.checked })} /><span /></span><span>{tx("Taalkeuze (switch) in de header")}<InfoTip text="De AI laat ruimte voor de schakelaar; het systeem plaatst hem." /></span></label>}
             </div>
             <div className="dw-panel">
-              <h3>{tx("Weergave")}</h3>
-              <p className="dw-hint">{tx("Licht, donker of allebei met de lichtdonker-schakelaar van het systeem. De donkere kleuren stel je in bij stap 3.")}</p>
+              <h3>{tx("Weergave")}<InfoTip text="Licht, donker of allebei met de lichtdonker-schakelaar van het systeem. De donkere kleuren stel je in bij stap 3." /></h3>
               <div className="dw-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}>
                 {MODES.map(([k, l, h]) => { const Ic = MODE_ICON[k]; return <button type="button" key={k} className={`dw-opt dw-mode ${cmode === k ? "on" : ""}`} aria-pressed={cmode === k} onClick={() => upd({ color_mode: k })}><Ic /><b>{tx(l)}</b><small>{tx(h)}</small></button>; })}
               </div>
@@ -314,8 +312,7 @@ export default function Wizard({ job, onJob, onGenerate, onReload, onApply, onIm
             </div>
             {compSets.length > 0 && (
               <div className="dw-panel">
-                <h3>{tx("Componenten")}</h3>
-                <p className="muted" style={{ margin: "0 0 .6rem" }}>{tx("De ontwerper gebruikt kant-en-klare easy2edit-objecten (hero, prijzen, agenda, kalender ...) uit de set die je kiest. Elk component heeft een easy2edit_tag.")}</p>
+                <h3>{tx("Componenten")}<InfoTip text="De ontwerper gebruikt kant-en-klare easy2edit-objecten (hero, prijzen, agenda, kalender ...) uit de set die je kiest. Elk component heeft een easy2edit_tag." /></h3>
                 <div className="dw-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))" }}>
                   {compSets.map((m) => {
                     const on = (b.component_set || "") === (m.default ? "" : m.key) || (!b.component_set && m.active);
@@ -363,8 +360,7 @@ export default function Wizard({ job, onJob, onGenerate, onReload, onApply, onIm
             </div>
             {cmode !== "light" && (
               <div className="dw-panel">
-                <h3>{tx("Kleuren van de donkere weergave")}</h3>
-                <p className="dw-hint">{tx("De hoofd- en tweede kleur blijven gelijk; de achtergrond, kaarten en tekst worden donker.")}</p>
+                <h3>{tx("Kleuren van de donkere weergave")}<InfoTip text="De hoofd- en tweede kleur blijven gelijk; de achtergrond, kaarten en tekst worden donker." /></h3>
                 <div className="dw-pal" style={{ height: 40 }}>{DARK_ROLES.map(([k]) => <div key={k} title={colors[k]} style={{ background: colors[k] }} />)}</div>
                 <div className="dw-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))" }}>{DARK_ROLES.map(([k, l]) => colorRow(k, l))}</div>
                 <div className="dw-tools">{ratio("Tekst op achtergrond (donker)", colors.dtext, colors.dbg)}{ratio("Tekst op kaart (donker)", colors.dtext, colors.dcard)}</div>
@@ -386,8 +382,7 @@ export default function Wizard({ job, onJob, onGenerate, onReload, onApply, onIm
 
           {step === 3 && (
             <div className="dw-panel">
-              <h3>{tx("Menu")} <span className="dw-count">{pages.filter((p, i) => i === 0 || !(b.pages_off || []).includes(p)).length} {tx("van")} {pages.length} {tx("pagina's worden gemaakt")}</span></h3>
-              <p className="dw-hint">{tx("Een pagina die niet is aangevinkt wordt niet gemaakt. De startpagina wordt altijd gemaakt.")}</p>
+              <h3>{tx("Menu")}<InfoTip text="Een pagina die niet is aangevinkt wordt niet gemaakt. De startpagina wordt altijd gemaakt." /> <span className="dw-count">{pages.filter((p, i) => i === 0 || !(b.pages_off || []).includes(p)).length} {tx("van")} {pages.length} {tx("pagina's worden gemaakt")}</span></h3>
               {improve && <p className="dw-hint">{tx("De pagina's komen uit het ZIP-bestand. Je kunt de namen in het menu aanpassen.")}</p>}
               <div style={{ display: "flex", gap: ".5rem", marginBottom: ".5rem" }}>
                 <button type="button" className="btn sm" onClick={() => upd({ pages_off: [] })}>{tx("Alles selecteren")}</button>

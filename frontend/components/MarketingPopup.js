@@ -16,6 +16,7 @@ import { IconBolt, IconX } from "./Icons";
 import MarketingMock, { HUE } from "./MarketingMock";
 
 import Loading from "./Loading";
+import InfoTip from "./InfoTip";
 const siteLang = () => { try { return localStorage.getItem("lang") || "nl"; } catch { return "nl"; } };
 
 // The marketing pop-up of a module: a short text, three advantages and an example with made-up data in the theme of the site. The flags switch the language;
@@ -81,7 +82,7 @@ export default function MarketingPopup({ module, lang: start, onClose }) {
             {c.usecase && <p className="mk-use">{c.usecase}</p>}
             {d.can_edit && (
               <section className="mk-ai">
-                <div className="mk-ai-top"><strong>✨ {tx("AI")}</strong><small className="muted">{tx("Alleen zichtbaar voor superadmins.")}</small></div>
+                <div className="mk-ai-top"><strong>✨ {tx("AI")}<InfoTip text="Alleen zichtbaar voor superadmins." /></strong></div>
                 <label>{tx("Wat moet er beter of anders? (optioneel)")}<input value={wish} onChange={(e) => setWish(e.target.value)} placeholder={tx("bijvoorbeeld korter en zakelijker")} /></label>
                 <div className="mk-ai-actions">
                   <button type="button" className="btn primary" disabled={!!busy} onClick={() => ask("improve")}>✨ {tx("Verbeter de pagina met AI")}</button>

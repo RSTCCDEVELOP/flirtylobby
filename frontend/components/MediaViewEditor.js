@@ -13,6 +13,7 @@ import { api, errorText, mediaUrl } from "../lib/api";
 import { tx } from "../lib/t";
 import Tabs from "./Tabs";
 import MediaView from "./MediaViews";
+import InfoTip from "./InfoTip";
 
 const TYPES = [["album", "Fotoboek"], ["carousel", "Beeldcarrousel"], ["wall", "Fotomuur"], ["slideshow", "Diavoorstelling"], ["coverflow", "Coverflow"], ["filmstrip", "Galerij met filmstrip"], ["mosaic", "Mozaïek"], ["stack", "Fotostapel"], ["book", "Bladerboek"],
   ["videogrid", "Videoraster"], ["playlist", "Videolijst met speler"], ["vcarousel", "Videocarrousel"]];
@@ -118,9 +119,8 @@ export default function MediaViewEditor({ view, onClose, onSaved }) {
         <h2 style={{ margin: 0 }}>{view ? tx("Media-onderdeel bewerken") : tx("Nieuw media-onderdeel")}</h2>
         <div className="grid2">
           <label>{tx("Naam")}<input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} maxLength={100} placeholder={tx("Bijvoorbeeld: Vakantiefoto's")} /></label>
-          <label>{tx("Soort")}<select value={f.type} disabled={!!view} onChange={(e) => pickType(e.target.value)}><optgroup label={tx("Foto's")}>{TYPES.filter(([k]) => !VIDEO.includes(k)).map(([k, l]) => <option key={k} value={k}>{tx(l)}</option>)}</optgroup><optgroup label={tx("Video's")}>{TYPES.filter(([k]) => VIDEO.includes(k)).map(([k, l]) => <option key={k} value={k}>{tx(l)}</option>)}</optgroup></select></label>
+          <label><span>{tx("Soort")}<InfoTip text={ABOUT[f.type]} /></span><select value={f.type} disabled={!!view} onChange={(e) => pickType(e.target.value)}><optgroup label={tx("Foto's")}>{TYPES.filter(([k]) => !VIDEO.includes(k)).map(([k, l]) => <option key={k} value={k}>{tx(l)}</option>)}</optgroup><optgroup label={tx("Video's")}>{TYPES.filter(([k]) => VIDEO.includes(k)).map(([k, l]) => <option key={k} value={k}>{tx(l)}</option>)}</optgroup></select></label>
         </div>
-        <small className="muted">{tx(ABOUT[f.type])}</small>
         <Tabs value={tab} onChange={setTab} tabs={[["src", "Welke foto's"], ["look", "Weergave"], ["fx", "Effecten"]]} />
         {tab === "src" && (
           <div className="stack" style={{ gap: ".7rem" }}>
@@ -142,7 +142,7 @@ export default function MediaViewEditor({ view, onClose, onSaved }) {
                 : <label key={k}>{tx(label)}<select value={f.settings[k]} onChange={(e) => set(k, e.target.value)}>{opt.map(([v, l]) => <option key={v} value={v}>{tx(l)}</option>)}</select></label>)}
           </div>
         )}
-        <div><strong style={{ fontSize: ".85rem" }}>{tx("Voorbeeld (live)")}</strong> <small className="muted">{tx("Wijzig iets en kijk hier meteen; beweeg de muis over een foto voor het effect.")}</small>
+        <div><strong style={{ fontSize: ".85rem" }}>{tx("Voorbeeld (live)")}<InfoTip text="Wijzig iets en kijk hier meteen; beweeg de muis over een foto voor het effect." /></strong>
           <div className="mve-preview"><MediaView type={f.type} settings={f.settings} items={items} /></div></div>
         {err && <div className="alert">{err}</div>}
         <div className="row"><button type="button" className="btn" onClick={onClose}>{tx("Annuleren")}</button><button type="button" className="btn primary" onClick={save} disabled={busy || !f.name.trim()}>{busy ? tx("Bezig…") : tx("Opslaan")}</button></div>

@@ -14,6 +14,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "../../../../components/AuthContext";
 import Collapsible, { CollapseAll } from "../../../../components/Collapsible";
 import { useModules } from "../../../../components/Modules";
+import InfoTip from "../../../../components/InfoTip";
 import Tabs from "../../../../components/Tabs";
 import { useSession } from "../../../../components/Session";
 import PagePreview from "../../../../components/PagePreview";
@@ -323,8 +324,7 @@ export default function PagesAdmin() {
     <>
       <div className="page-head">
         <div>
-          <h1>{tx("Pagina's")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{priv ? tx("Dashboardpagina's: alleen voor ingelogde leden, op /dashboard/<pagina>, met een eigen menu in de header van het dashboard.") : tx("Alle pagina's van de website en het menu in de header. Alleen wat aan staat wordt getoond.")}</p>
+          <h1>{tx("Pagina's")}<InfoTip text={priv ? tx("Dashboardpagina's: alleen voor ingelogde leden, op /dashboard/<pagina>, met een eigen menu in de header van het dashboard.") : tx("Alle pagina's van de website en het menu in de header. Alleen wat aan staat wordt getoond.")} raw /></h1>
         </div>
         <div className="row"><CollapseAll /></div>
       </div>
@@ -332,7 +332,7 @@ export default function PagesAdmin() {
       {msg && <div className={msg.ok ? "alert ok" : "alert"} style={{ marginBottom: "1rem" }}>{msg.text}</div>}
 
       {view && <PagePreview key={`${view.key}-${view.edit}`} pageKey={view.key} path={view.url} withTitle={view.withTitle} title={view.title} startEdit={view.edit} onClose={() => setView(null)} />}
-      <Collapsible id={`pages-overview-${scope}`} title={priv ? tx("Overzicht van de dashboardpagina's") : tx("Overzicht van de pagina's")}>
+      <Collapsible id={`pages-overview-${scope}`} title={<>{priv ? tx("Overzicht van de dashboardpagina's") : tx("Overzicht van de pagina's")}<InfoTip text="Een pagina waarvan de module uit staat (bijvoorbeeld Producten) verdwijnt vanzelf uit de website en het menu. De tekst van een eigen pagina bewerk je op de pagina zelf in de bewerkmodus." /></>}>
         <ViewBar view={tv} count={shown.length}
           after={L >= 3 && <button type="button" className="btn primary sm" onClick={() => { setModalTab("page"); setModal({ ...EMPTY }); }} title={tx("Nieuwe pagina")} aria-label={tx("Nieuwe pagina")}>{tx("+ Nieuwe pagina")}</button>}
           extra={<>
@@ -380,10 +380,9 @@ export default function PagesAdmin() {
             </tbody>
           </table>
         </TableView>
-        <small className="muted">{tx("Een pagina waarvan de module uit staat (bijvoorbeeld Producten) verdwijnt vanzelf uit de website en het menu. De tekst van een eigen pagina bewerk je op de pagina zelf in de bewerkmodus.")}</small>
       </Collapsible>
 
-      <Collapsible id={`pages-menu-${scope}`} title={priv ? tx("Dashboardmenu (header van het dashboard)") : tx("Menu-editor (header)")}>
+      <Collapsible id={`pages-menu-${scope}`} title={<>{priv ? tx("Dashboardmenu (header van het dashboard)") : tx("Menu-editor (header)")}<InfoTip text="Maak een dropdown door een pagina met de greep ⋮⋮ naar een menu-item te slepen, of met → onder het vorige item te zetten. Een dropdown kan één niveau diep. Een menu-item (alleen tekst) maak je met + Nieuw item." /></>}>
         {!priv && <Tabs value={menuTab} onChange={setMenuTab} tabs={[["menu", "Menu"], ["settings", "Instellingen"]]} />}
         {!priv && menuTab === "settings" && <MenuSettingsAdmin canEdit={L >= 3} />}
         {(priv || menuTab === "menu") && <>
@@ -449,7 +448,6 @@ export default function PagesAdmin() {
           </div>
         )}
         </>}
-        <small className="muted">{tx("Maak een dropdown door een pagina met de greep ⋮⋮ naar een menu-item te slepen, of met → onder het vorige item te zetten. Een dropdown kan één niveau diep. Een menu-item (alleen tekst) maak je met + Nieuw item.")}</small>
       </Collapsible>
 
       {settings && (
@@ -509,10 +507,9 @@ export default function PagesAdmin() {
             )}
             {modal.kind === "menu" && !modal.id && ai ? (
               <>
-                <label>{tx("Naam")}
+                <label>{tx("Naam")}<InfoTip text="Claude maakt de naam in alle talen, ook de talen die uit staan." />
                   <input value={modal.title?.[langs.default] || ""} maxLength={80} required onChange={(e) => setModal({ ...modal, title: { [langs.default]: e.target.value } })} />
                 </label>
-                <small className="muted">{tx("Claude maakt de naam in alle talen, ook de talen die uit staan.")}</small>
               </>
             ) : (
               <>

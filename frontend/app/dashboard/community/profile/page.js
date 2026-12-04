@@ -26,6 +26,7 @@ import { GENDER_LABELS, useGenders } from "../../../../lib/genders";
 import { useAutoSave } from "../../../../lib/autosave";
 import SaveStatus from "../../../../components/SaveStatus";
 import { AvailPicker, useAvailability } from "../../../../components/Availability";
+import InfoTip from "../../../../components/InfoTip";
 
 const CONTACTS = [["whatsapp", "WhatsApp", "+31 6 12345678"], ["phone", "Telefoon", "+31 6 12345678"], ["email", "E-mail", "naam@voorbeeld.nl"], ["telegram", "Telegram", "@gebruikersnaam"]];
 
@@ -117,10 +118,11 @@ export default function MyProfile() {
     setModeBusy(false);
   };
   const toggleLang = (l) => set("languages", p.languages.includes(l) ? p.languages.filter((x) => x !== l) : [...p.languages, l]);
-  const Sw = ({ k, label, hint }) => (
+  // hint = explanation (an i behind the label); status = a dynamic status line that stays visible
+  const Sw = ({ k, label, hint, status }) => (
     <label className="check sec-toggle">
       <span className="switch"><input type="checkbox" checked={p[k]} onChange={(e) => set(k, e.target.checked)} /><span /></span>
-      <span>{label}{hint && <small className="muted"> {hint}</small>}</span>
+      <span>{label}{hint && <> <InfoTip text={hint} raw /></>}{status && <small className="muted"> {status}</small>}</span>
     </label>
   );
 
@@ -137,8 +139,7 @@ export default function MyProfile() {
       )}
       <div className="page-head">
         <div>
-          <h1>{tx("Wijzig profiel")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Stel je profielpagina in en bepaal precies wie hem ziet en vindt.")}</p>
+          <h1>{tx("Wijzig profiel")} <InfoTip text="Stel je profielpagina in en bepaal precies wie hem ziet en vindt." /></h1>
         </div>
         <div className="row">
           {testFill?.available && <button type="button" className="btn" disabled={filling} onClick={fillTest} title={testFill.simulated ? tx("Gesimuleerd (sandbox)") : tx("Met Claude (sandbox)")}>{filling ? tx("Bezig…") : tx("Vul alles in met AI (test)")}</button>}
@@ -171,7 +172,7 @@ export default function MyProfile() {
       </ProfileBlock>
 
       {(p.profile_cfg?.fields || []).length > 0 && (
-        <ProfileBlock id="c-fields" icon={<IconSliders />} title={tx("Profielgegevens")} hint={tx("De velden die bij deze website horen.")}>
+        <ProfileBlock id="c-fields" icon={<IconSliders />} title={tx("Profielgegevens")} hint={`${tx("De velden die bij deze website horen.")} ${tx("Per veld bepaalt de beheerder wie het ziet: openbaar, ingelogde leden, alleen vrienden of niemand.")}`}>
           {fieldGroups.length > 1 && <Tabs value={fieldGroups.includes(gtab) ? gtab : fieldGroups[0]} onChange={setGtab} tabs={fieldGroups.map((g) => [g, g || "Algemeen"])} />}
           {fieldGroups.filter((g) => g === (fieldGroups.includes(gtab) ? gtab : fieldGroups[0])).map((g) => (
             <div key={g} className="theme-grid" style={{ paddingTop: ".5rem" }}>
@@ -182,7 +183,6 @@ export default function MyProfile() {
               ))}
             </div>
           ))}
-          <small className="muted">{tx("Per veld bepaalt de beheerder wie het ziet: openbaar, ingelogde leden, alleen vrienden of niemand.")}</small>
         </ProfileBlock>
       )}
 
@@ -195,11 +195,10 @@ export default function MyProfile() {
         {bi("aim") && <div className="theme-grid"><label>{tx("Ik zoek")}<select value={p.aim} onChange={(e) => set("aim", e.target.value)}>{AIMS.map(([v, l]) => <option key={v} value={v}>{tx(l)}</option>)}</select></label></div>}
         {bi("gender") && (
           <div>
-            <strong style={{ fontSize: ".85rem" }}>{tx("Ik zoek (geslacht)")}</strong>
+            <strong style={{ fontSize: ".85rem" }}>{tx("Ik zoek (geslacht)")} <InfoTip text="Niets aangevinkt = iedereen." /></strong>
             <div className="perm-list">
               {GENDERS.filter(([v]) => v).map(([v, l]) => <label className="check" key={v} style={{ fontWeight: 500 }}><input type="checkbox" checked={p.looking_for_genders.includes(v)} onChange={() => set("looking_for_genders", p.looking_for_genders.includes(v) ? p.looking_for_genders.filter((x) => x !== v) : [...p.looking_for_genders, v])} /> {tx(l)}</label>)}
             </div>
-            <small className="muted">{tx("Niets aangevinkt = iedereen.")}</small>
           </div>
         )}
         {bi("birth_date") && (
@@ -209,12 +208,12 @@ export default function MyProfile() {
           </div>
         )}
         {bi("birth_date") && <Sw k="show_age" label={tx("Mijn leeftijd tonen")} />}
-        {bi("city") && p.distance_enabled && <Sw k="show_distance" label={tx("Mijn afstand tot anderen tonen")} hint={p.location_found ? tx("Je plaats is gevonden: je kunt op afstand zoeken.") : p.city ? tx("Je plaats is niet gevonden; controleer de spelling en het land.") : tx("Vul je plaats in om op afstand te kunnen zoeken.")} />}
+        {bi("city") && p.distance_enabled && <Sw k="show_distance" label={tx("Mijn afstand tot anderen tonen")} status={p.location_found ? tx("Je plaats is gevonden: je kunt op afstand zoeken.") : p.city ? tx("Je plaats is niet gevonden; controleer de spelling en het land.") : tx("Vul je plaats in om op afstand te kunnen zoeken.")} />}
         {bi("city") && <Sw k="show_city" label={tx("Mijn plaats tonen")} />}
       </ProfileBlock>
       )}
 
-      <ProfileBlock id="c-design" icon={<IconPalette />} title={tx("Design")} hint={tx("Kies de kleuren van je profielpagina.")}>
+      <ProfileBlock id="c-design" icon={<IconPalette />} title={tx("Design")} hint={`${tx("Kies de kleuren van je profielpagina.")} ${tx("Een kleur geldt voor je profielpagina zoals anderen hem zien. Je kiest hem direct.")}`}>
         {["Gebruikelijk", "Kleuren van trots"].map((g) => (
           <div key={g} style={{ display: "flex", flexDirection: "column", gap: ".6rem" }}>
             <strong style={{ fontSize: ".8rem", textTransform: "uppercase", letterSpacing: ".04em" }} className="muted">{tx(g)}</strong>
@@ -236,10 +235,9 @@ export default function MyProfile() {
             <span style={{ color: "var(--blue)", fontWeight: 600 }}>{tx("Een link")}</span>
           </div>
         </div>
-        <small className="muted">{tx("Een kleur geldt voor je profielpagina zoals anderen hem zien. Je kiest hem direct.")}</small>
       </ProfileBlock>
 
-      <ProfileBlock id="c-photos" icon={<IconImage />} title={tx("Foto's ({0}/{1})", p.photos.length, p.max_photos)} hint={tx("Per foto bepaal je wie hem ziet.")}>
+      <ProfileBlock id="c-photos" icon={<IconImage />} title={tx("Foto's ({0}/{1})", p.photos.length, p.max_photos)} hint={<>{tx("Per foto bepaal je wie hem ziet.")} {tx("De eerste foto is je hoofdfoto. Maximaal")} {p.max_photos} {tx("foto's")}{p.private_photos ? tx(", waarvan {0} privé (wazig)", p.max_private_photos) : ""}{tx(". Per foto kies je wie hem ziet: openbaar, alleen ingelogde leden (portal), privé of onzichtbaar.")}{p.private_photos && tx(" Wazige foto's zien anderen pas scherp als je een verzoek accepteert of als jullie vrienden zijn (Vrienden & verzoeken).")}</>}>
         <div className="photo-admin">
           {p.photos.map((ph, i) => (
             <div className="photo-item" key={ph.id}>
@@ -259,10 +257,6 @@ export default function MyProfile() {
             <div style={{ fontWeight: 500, fontSize: ".85rem", display: "flex", flexDirection: "column", gap: ".3rem" }}>{tx("Nieuwe foto's zichtbaar voor")}<VisibilityPicker value={uploadVis} allowPrivate={p.private_photos} onChange={setUploadVis} /></div>
           </div>
         )}
-        <small className="muted" style={{ display: "block", marginTop: ".5rem" }}>
-          {tx("De eerste foto is je hoofdfoto. Maximaal")} {p.max_photos} {tx("foto's")}{p.private_photos ? tx(", waarvan {0} privé (wazig)", p.max_private_photos) : ""}{tx(". Per foto kies je wie hem ziet: openbaar, alleen ingelogde leden (portal), privé of onzichtbaar.")}
-          {p.private_photos && tx(" Wazige foto's zien anderen pas scherp als je een verzoek accepteert of als jullie vrienden zijn (Vrienden & verzoeken).")}
-        </small>
       </ProfileBlock>
 
       <ProfileBlock id="c-access" icon={<IconFriends />} title={tx("Toegang & talen")} hint={tx("Geselecteerde leden en de talen waarin je pagina zichtbaar is.")}>
@@ -302,9 +296,9 @@ export default function MyProfile() {
         <Sw k="accept_chat" label={tx("Chat")} hint={tx("Anderen kunnen je chatten.")} />
         <label className="check sec-toggle">
           <span className="switch"><input type="checkbox" checked={!!p.contact?.video} onChange={(e) => setContact("video", e.target.checked)} /><span /></span>
-          <span>{tx("Videochat")}<small className="muted"> {tx("Anderen kunnen je videobellen.")}</small></span>
+          <span>{tx("Videochat")} <InfoTip text="Anderen kunnen je videobellen." /></span>
         </label>
-        <strong style={{ fontSize: ".85rem" }}>{tx("Eigen contactgegevens tonen als knop op je profielpagina")}</strong>
+        <strong style={{ fontSize: ".85rem" }}>{tx("Eigen contactgegevens tonen als knop op je profielpagina")} <InfoTip text="Alleen ingelogde leden zien deze knoppen. Opslaan doe je met de knop bovenaan." /></strong>
         {CONTACTS.map(([k, label, ph]) => {
           const it = p.contact?.[k] || { on: false, value: "", friends: false };
           return (
@@ -318,7 +312,6 @@ export default function MyProfile() {
             </div>
           );
         })}
-        <small className="muted">{tx("Alleen ingelogde leden zien deze knoppen. Opslaan doe je met de knop bovenaan.")}</small>
       </ProfileBlock>
     </>
   );

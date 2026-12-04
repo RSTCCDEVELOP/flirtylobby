@@ -13,6 +13,7 @@ import { confirmDialog } from "../../../../lib/dialog";
 import { tx } from "../../../../lib/t";
 import Tabs from "../../../../components/Tabs";
 import { IconSearch } from "../../../../components/Icons";
+import InfoTip from "../../../../components/InfoTip";
 
 // the colour of an event: green = in or out, red = failed or a malfunction, blue = something was changed
 const toneOf = (e) => (e === "auth.login" || e === "auth.logout" ? "ok" : e === "auth.login_failed" || e === "system.error" ? "bad" : e === "system.reset" || e === "user.deleted" || e === "system.log_cleared" ? "warn" : "info");
@@ -61,8 +62,7 @@ export default function LogPage() {
   const days = (d) => (d === 0 ? tx("Onbeperkt") : d === 30 ? tx("1 maand") : d === 90 ? tx("3 maanden") : d === 180 ? tx("6 maanden") : d === 365 ? tx("1 jaar") : d === 730 ? tx("2 jaar") : tx("{0} dagen", d));
   return (
     <>
-      <h1>{tx("Logboek")}</h1>
-      <p className="muted">{tx("Wie logde in of uit en de belangrijke dingen die gebeuren. Je leest de regels van je eigen rang en lager: een admin leest geen regels van een superadmin.")}</p>
+      <h1>{tx("Logboek")}<InfoTip text="Wie logde in of uit en de belangrijke dingen die gebeuren. Je leest de regels van je eigen rang en lager: een admin leest geen regels van een superadmin." /></h1>
       <Tabs value={tab} onChange={setTab} tabs={[["lines", "Regels"], ["settings", "Instellingen"]]} />
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
       {tab === "lines" && (<>
@@ -115,15 +115,13 @@ export default function LogPage() {
         </div>
       </>)}
       {tab === "settings" && cfg && (<>
-        <h3 style={{ margin: ".25rem 0 0" }}>{tx("Bewaartermijn")}</h3>
-        <p className="muted" style={{ margin: ".15rem 0 .5rem", fontSize: ".85rem" }}>{tx("Regels die ouder zijn dan deze termijn worden vanzelf verwijderd. Onbeperkt bewaart alles.")}</p>
+        <h3 style={{ margin: ".25rem 0 .5rem" }}>{tx("Bewaartermijn")}<InfoTip text="Regels die ouder zijn dan deze termijn worden vanzelf verwijderd. Onbeperkt bewaart alles." /></h3>
         <div className="log-seg" role="group" aria-label={tx("Bewaartermijn")}>
           {cfg.choices.map((d) => <button type="button" key={d} className={cfg.retention_days === d ? "on" : ""} aria-pressed={cfg.retention_days === d} disabled={!cfg.can_edit || busy} onClick={() => keep(d)}>{days(d)}</button>)}
         </div>
         {!cfg.can_edit && <small className="muted">{tx("Alleen een superadmin kan de bewaartermijn wijzigen.")}</small>}
         <p className="muted" style={{ margin: ".6rem 0 0", fontSize: ".85rem" }}>{tx("Het logboek staat altijd aan. Fouten van de server staan er als \"Storing\" in (alleen voor superadmins) en worden ook bewaard in het bestand logs/easy2edit.log in de mappen van de website.")}</p>
-        <h3 style={{ margin: "1rem 0 0" }}>{tx("Wat wordt gelogd")}</h3>
-        <p className="muted" style={{ margin: ".15rem 0 0", fontSize: ".85rem" }}>{tx("Wat verplicht is, staat altijd aan: daarmee volg je een storing of een aanval en zie je wie wat deed. De rest kan een superadmin uitzetten.")}</p>
+        <h3 style={{ margin: "1rem 0 0" }}>{tx("Wat wordt gelogd")}<InfoTip text="Wat verplicht is, staat altijd aan: daarmee volg je een storing of een aanval en zie je wie wat deed. De rest kan een superadmin uitzetten." /></h3>
         <div className="lg-opts">
           {[...new Set((cfg.events || []).map((e) => e.category))].map((cat) => (
             <section key={cat} className="lg-opt-card">
@@ -139,8 +137,7 @@ export default function LogPage() {
           ))}
         </div>
         {cfg.can_edit && (<>
-          <h3 style={{ margin: ".25rem 0 0" }}>{tx("Logboek legen")}</h3>
-          <p className="muted" style={{ margin: ".15rem 0 .5rem", fontSize: ".85rem" }}>{tx("Alleen een superadmin mag het logboek leegmaken. Er blijft één regel over die zegt dat het is gedaan.")}</p>
+          <h3 style={{ margin: ".25rem 0 .5rem" }}>{tx("Logboek legen")}<InfoTip text="Alleen een superadmin mag het logboek leegmaken. Er blijft één regel over die zegt dat het is gedaan." /></h3>
           <div><button type="button" className="btn danger" disabled={busy} onClick={clear}>{tx("Logboek leegmaken")}</button></div>
         </>)}
       </>)}

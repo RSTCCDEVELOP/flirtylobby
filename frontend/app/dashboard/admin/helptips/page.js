@@ -14,6 +14,7 @@ import Tabs from "../../../../components/Tabs";
 import { api, errorText } from "../../../../lib/api";
 import { lvl } from "../../../../lib/perms";
 import { tx } from "../../../../lib/t";
+import InfoTip from "../../../../components/InfoTip";
 
 // The explanations of the help mode in edit mode (the "?" icon): change them per language; "Standaard" puts the original text back.
 export default function HelpTips() {
@@ -36,7 +37,7 @@ export default function HelpTips() {
   async function reset(key) { try { await api(`/help/tips/${key}/`, { method: "DELETE" }); setDraft({}); setOpen(""); await load(); } catch (e) { setMsg(errorText(e)); } }
   return (
     <>
-      <div className="page-head"><div><h1>{tx("Help-teksten")}</h1><p className="muted" style={{ margin: 0 }}>{tx("De uitleg die verschijnt als je in bewerkmodus het vraagteken aanzet en een icoon aanwijst. Wijzig de tekst per taal; Standaard zet de oorspronkelijke tekst terug.")}</p></div></div>
+      <div className="page-head"><div><h1>{tx("Help-teksten")}<InfoTip text="De uitleg die verschijnt als je in bewerkmodus het vraagteken aanzet en een icoon aanwijst. Wijzig de tekst per taal; Standaard zet de oorspronkelijke tekst terug." /></h1></div></div>
       {msg && <div className="alert" style={{ marginBottom: "1rem" }}>{msg}</div>}
       <div className="plugin-items">
         {HELP_ENTRIES.map((e) => {

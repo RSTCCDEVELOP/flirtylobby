@@ -13,11 +13,12 @@ import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
 import { resetEnergy } from "./EnergyBlocks";
 import Loading from "./Loading";
+import InfoTip from "./InfoTip";
 
 // One setting as a row: text left, switch right (professional settings layout; same look everywhere on this screen).
 const Row = ({ checked, onChange, label, hint }) => (
   <label className="en-row">
-    <span className="en-text"><strong>{label}</strong>{hint && <small className="muted">{hint}</small>}</span>
+    <span className="en-text"><strong>{label}{hint && <InfoTip text={hint} raw />}</strong></span>
     <span className="switch"><input type="checkbox" checked={!!checked} onChange={(e) => onChange(e.target.checked)} /><span /></span>
   </label>
 );
@@ -41,13 +42,11 @@ export default function EnergySettingsPanel({ showApi = false, onSaved }) {
     <div className="en-panel">
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
       <div className="card en-card">
-        <div><strong>{tx("Energie-label op de website")}</strong>
-          <p className="muted" style={{ margin: ".25rem 0 0" }}>{tx("Een klein energie-label naast “© easy2edit” onderaan de website. Een klik erop toont de inzichten van de website en de groene status.")}</p></div>
+        <div><strong>{tx("Energie-label op de website")}<InfoTip text="Een klein energie-label naast “© easy2edit” onderaan de website. Een klik erop toont de inzichten van de website en de groene status." /></strong></div>
         <Row checked={form.badge_on} onChange={(v) => save({ badge_on: v }, tx("Opgeslagen."))} label={tx("Energie-label tonen op de website")} hint={tx("Uit (standaard): bezoekers zien niets.")} />
         {form.badge_on && (
           <>
-            <div><strong>{tx("Wat laten zien in het venster")}</strong>
-              <p className="muted" style={{ margin: ".25rem 0 0" }}>{tx("De groene status staat er altijd. Kies wat daarnaast te zien is.")}</p></div>
+            <div><strong>{tx("Wat laten zien in het venster")}<InfoTip text="De groene status staat er altijd. Kies wat daarnaast te zien is." /></strong></div>
             <div className="en-grid">
               {[["rating", "Label (A+ t/m F)"], ["co2", "CO2 per paginabezoek"], ["size", "Gemiddeld paginagewicht"], ["energy", "Stroom per paginabezoek"], ["views", "Aantal paginabezoeken"], ["live", "Grafiek stroomgebruik (24 uur)"], ["compare", "Vergelijking met een gemiddelde webpagina"]].filter(([k]) => (form.badge_items || []).includes(k)).map(([k, l]) => (
                 <Row key={k} checked={(form.badge_show || []).includes(k)} onChange={(v) => save({ badge_show: v ? [...(form.badge_show || []), k] : (form.badge_show || []).filter((x) => x !== k) }, tx("Opgeslagen."))} label={tx(l)} />
@@ -57,14 +56,12 @@ export default function EnergySettingsPanel({ showApi = false, onSaved }) {
         )}
       </div>
       <form className="card form en-card" onSubmit={(e) => { e.preventDefault(); save({ kwh_per_gb: Number(form.kwh_per_gb), g_per_kwh: Number(form.g_per_kwh), retention_days: Number(form.retention_days), prune_old: !!form.prune_old, scan_paths: form.scan_paths, auto_scan: form.auto_scan, scan_every: form.scan_every, scan_hour: Number(form.scan_hour), scan_weekday: Number(form.scan_weekday), scan_sites: form.scan_sites }); }}>
-        <div><strong>{tx("Rekenmodel")}</strong>
-          <p className="muted" style={{ margin: ".25rem 0 0" }}>{tx("De uitstoot is een schatting: het paginagewicht (data) wordt omgerekend naar energie voor de hele keten (servers, netwerk en apparaat) en daarna naar CO2. Het model heet Sustainable Web Design.")}</p></div>
+        <div><strong>{tx("Rekenmodel")}<InfoTip text="De uitstoot is een schatting: het paginagewicht (data) wordt omgerekend naar energie voor de hele keten (servers, netwerk en apparaat) en daarna naar CO2. Het model heet Sustainable Web Design." /></strong></div>
         <div className="grid2">
           <label>{tx("Energie per GB data (kWh)")}<input type="number" step="0.01" min="0.05" max="5" value={form.kwh_per_gb} onChange={(e) => set("kwh_per_gb", e.target.value)} /><small className="muted">{tx("Standaard 0,81")}</small></label>
           <label>{tx("CO2 per kWh (gram)")}<input type="number" step="1" min="10" max="1500" value={form.g_per_kwh} onChange={(e) => set("g_per_kwh", e.target.value)} /><small className="muted">{tx("Standaard 442 (wereldgemiddelde). Gebruik de waarde van het land van je hosting voor een nauwkeuriger cijfer.")}</small></label>
         </div>
-        <div><strong>{tx("Automatisch meten")}</strong>
-          <p className="muted" style={{ margin: ".25rem 0 0" }}>{tx("De pagina's hieronder worden automatisch gemeten, zonder dat je op Meet nu klikt. Standaard één keer per dag, 's nachts.")}</p></div>
+        <div><strong>{tx("Automatisch meten")}<InfoTip text="De pagina's hieronder worden automatisch gemeten, zonder dat je op Meet nu klikt. Standaard één keer per dag, 's nachts." /></strong></div>
         <Row checked={form.auto_scan} onChange={(v) => set("auto_scan", v)} label={tx("Automatisch meten")} />
         {form.auto_scan && (
           <>
@@ -80,9 +77,9 @@ export default function EnergySettingsPanel({ showApi = false, onSaved }) {
         {st.last_run_at && <small className={st.last_status === "failed" ? "" : "muted"} style={st.last_status === "failed" ? { color: "var(--danger)" } : undefined}>{tx("Laatst gemeten")}: {when(st.last_run_at)}{st.last_status === "failed" ? ` · ${tx("mislukt")}: ${st.last_error}` : ""}{st.auto_scan && st.next_run ? ` · ${tx("volgende meting")}: ${when(st.next_run)}` : ""}</small>}
         {!st.last_run_at && st.auto_scan && <small className="muted">{tx("De eerste automatische meting volgt binnen een minuut nadat de server draait.")}</small>}
         <div><strong>{tx("Meten")}</strong></div>
-        <label>{tx("Pagina's voor \"Meet nu\"")}<textarea rows={4} value={form.scan_paths} onChange={(e) => set("scan_paths", e.target.value)} placeholder={"/\n/prijzen"} /><small className="muted">{tx("Eén pagina per regel, bijvoorbeeld /prijzen. Leeg is de startpagina.")}</small></label>
+        <label>{tx("Pagina's voor \"Meet nu\"")}<InfoTip text="Eén pagina per regel, bijvoorbeeld /prijzen. Leeg is de startpagina." /><textarea rows={4} value={form.scan_paths} onChange={(e) => set("scan_paths", e.target.value)} placeholder={"/\n/prijzen"} /></label>
         <Row checked={form.prune_old} onChange={(v) => set("prune_old", v)} label={tx("Oude metingen opruimen")} hint={form.prune_old ? tx("Metingen en scans die ouder zijn dan het aantal dagen hieronder worden verwijderd.") : tx("Uit: alle metingen blijven bewaard, voor de statistiek.")} />
-        {form.prune_old && <label>{tx("Metingen bewaren (dagen)")}<input type="number" min="30" max="1100" value={form.retention_days} onChange={(e) => set("retention_days", e.target.value)} style={{ maxWidth: 160 }} /><small className="muted">{tx("De cijfers van het live stroomgebruik (per 10 minuten) worden altijd na 3 dagen opgeruimd; de dagcijfers en scans niet, tenzij je dit aanzet.")}</small></label>}
+        {form.prune_old && <label>{tx("Metingen bewaren (dagen)")}<InfoTip text="De cijfers van het live stroomgebruik (per 10 minuten) worden altijd na 3 dagen opgeruimd; de dagcijfers en scans niet, tenzij je dit aanzet." /><input type="number" min="30" max="1100" value={form.retention_days} onChange={(e) => set("retention_days", e.target.value)} style={{ maxWidth: 160 }} /></label>}
         <div className="row" style={{ justifyContent: "flex-start" }}><button className="btn primary">{tx("Opslaan")}</button></div>
       </form>
 
@@ -97,7 +94,7 @@ export default function EnergySettingsPanel({ showApi = false, onSaved }) {
               <button type="button" className="btn sm" onClick={() => save({ new_key: true }, tx("Nieuwe sleutel gemaakt. Geef hem door aan de website die de cijfers ophaalt."))}>{st.api_key ? tx("Nieuwe sleutel") : tx("Sleutel maken")}</button>
               {st.api_key && <button type="button" className="btn sm danger" onClick={() => save({ api_key: "" }, tx("De sleutel is verwijderd: de API is weer open."))}>{tx("Sleutel verwijderen")}</button>}
             </div></div>
-          {st.api_url && <div><strong style={{ fontSize: ".9rem" }}>{tx("Adres van de API van deze website")}</strong> <small className="muted">{tx("Geef dit adres (en de sleutel) door aan de hoofdportal")}</small>
+          {st.api_url && <div><strong style={{ fontSize: ".9rem" }}>{tx("Adres van de API van deze website")}<InfoTip text="Geef dit adres (en de sleutel) door aan de hoofdportal" /></strong>
             <div style={{ display: "flex", gap: ".5rem", marginTop: ".35rem", flexWrap: "wrap" }}><code style={{ flex: 1, minWidth: 240, padding: ".5rem .7rem", background: "var(--bg)", border: "1px solid var(--line)", borderRadius: 8, overflowWrap: "anywhere" }}>{st.api_url}</code>
               <button type="button" className="btn sm" onClick={async () => { try { await navigator.clipboard.writeText(st.api_url); } catch { /* no clipboard */ } }}>{tx("Kopiëren")}</button></div></div>}
           <small className="muted">{tx("Voorbeeldcode staat bij Admin → Energie → API.")}</small>

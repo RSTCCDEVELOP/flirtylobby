@@ -15,6 +15,7 @@ import { IconBolt, IconCheck, IconSparkle } from "./Icons";
 import { fmtBytes, fmtG, Rating } from "./EnergyBlocks";
 import Loading from "./Loading";
 import { useAuth } from "./AuthContext";
+import InfoTip from "./InfoTip";
 
 // The text of every piece of advice: what it is, and for the ones that cannot be applied here: how to do it.
 const TEXT = {
@@ -176,7 +177,7 @@ export default function EnergyAdvice({ onChanged, onMeasure, measuring }) {
                 <label>{tx("Alleen afbeeldingen zwaarder dan (KB)")}<input type="number" min="100" max="5000" step="50" value={img.threshold_kb} onChange={(e) => setImg({ ...img, threshold_kb: Number(e.target.value) })} /></label>
                 <label>{tx("Langste zijde maximaal (px)")}<input type="number" min="800" max="4000" step="100" value={img.max_edge} onChange={(e) => setImg({ ...img, max_edge: Number(e.target.value) })} /></label>
                 <label>{tx("Kwaliteit")}: {img.quality}<input type="range" min="60" max="95" value={img.quality} onChange={(e) => setImg({ ...img, quality: Number(e.target.value) })} /></label>
-                <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={img.keep_originals} onChange={(e) => setImg({ ...img, keep_originals: e.target.checked })} /><span /></span><span>{tx("Originelen bewaren")} <small className="muted">{tx("zodat je ze kunt terugzetten")}</small></span></label>
+                <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={img.keep_originals} onChange={(e) => setImg({ ...img, keep_originals: e.target.checked })} /><span /></span><span>{tx("Originelen bewaren")}<InfoTip text="zodat je ze kunt terugzetten" /></span></label>
                 {i.library_saving > 0 && <small className="muted" style={{ gridColumn: "1 / -1" }}>{tx("In de hele bibliotheek scheelt dit ongeveer")} {fmtBytes(i.library_saving)} ({i.count} {tx("afbeeldingen")}).</small>}
               </div>
             )}

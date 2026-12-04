@@ -15,6 +15,7 @@ import EnergySettingsPanel from "./EnergySettings";
 import Tabs from "./Tabs";
 import { IconBolt, IconGlobe } from "./Icons";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 
 // Super admin → Green metingen: tab 1 is this website (the calculation model, the measuring and the API with the address and key to give to a main portal), tab 2 the other websites that are read and their combined figures.
 export default function EnergyGreen({ initial = "site" }) {
@@ -23,8 +24,7 @@ export default function EnergyGreen({ initial = "site" }) {
   useEffect(() => { if (q.get("tab") === "sites") setTab("sites"); }, [q]);
   return (
     <>
-      <div className="page-head"><div><h1>{tx("Green metingen")}</h1>
-        <p className="muted" style={{ margin: 0 }}>{tx("De energie en uitstoot van deze website, en het totaalbeeld van alle websites die je koppelt.")}</p></div>
+      <div className="page-head"><div><h1>{tx("Green metingen")}<InfoTip text="De energie en uitstoot van deze website, en het totaalbeeld van alle websites die je koppelt." /></h1></div>
         <span style={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}><Link className="btn" href="/dashboard/admin/energy">{tx("Metingen en advies")}</Link></span></div>
       <Tabs value={tab} onChange={setTab} tabs={[["site", "Deze site", <IconBolt key="a" />], ["sites", "Andere sites", <IconGlobe key="b" />]]} />
       <div style={{ marginTop: "1rem" }}>

@@ -30,6 +30,7 @@ const FIND_BOX = { gridColumn: "1 / -1", display: "grid", gap: ".7rem", padding:
 import CodeInput from "./CodeInput";
 import { setBlock, useSandboxFirst } from "../lib/firstRun";
 import Loading from "./Loading";
+import InfoTip from "./InfoTip";
 
 // The basic data (name, main address, address, contact person, e-mail and phone numbers) are required. Are they empty when an administrator logs in? Then this wizard opens.
 // Everybody who may administer can fill it in; only a superadmin may close it without filling it in (for this session).
@@ -390,8 +391,7 @@ export default function SetupWizard() {
   };
   const orderBox = d?.needs_license && !upd && (
     <div style={{ ...FIND_BOX, gridColumn: "1 / -1" }}>
-      <strong style={{ fontSize: ".9rem" }}>{tx("Ik heb een installatiecode")}</strong>
-      <small className="muted">{tx("Heb je van je reseller of van easy2edit een licentiesleutel en een installatiecode gekregen? Vul ze hier in: je gegevens, de installatie en de hosting worden ingevuld en je hoeft niet te betalen.")}</small>
+      <strong style={{ fontSize: ".9rem" }}>{tx("Ik heb een installatiecode")}<InfoTip text="Heb je van je reseller of van easy2edit een licentiesleutel en een installatiecode gekregen? Vul ze hier in: je gegevens, de installatie en de hosting worden ingevuld en je hoeft niet te betalen." /></strong>
       <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap", alignItems: "stretch" }}>
         <input className="e2e-input" style={{ flex: "2 1 220px", minWidth: 0, fontFamily: "ui-monospace, monospace" }} placeholder="XXXX-XXXX-XXXX-XXXX" aria-label={tx("Licentiesleutel")} value={ord.licence} onChange={(e) => setOrd((o) => ({ ...o, licence: e.target.value.toUpperCase() }))} autoComplete="off" />
         <input className="e2e-input" style={{ flex: "1 1 110px", minWidth: 0, fontFamily: "ui-monospace, monospace" }} placeholder="000-000" aria-label={tx("Installatiecode")} inputMode="numeric" value={ord.code} onChange={(e) => { const dg = e.target.value.replace(/\D/g, "").slice(0, 6); setOrd((o) => ({ ...o, code: dg.length > 3 ? `${dg.slice(0, 3)}-${dg.slice(3)}` : dg })); }} autoComplete="off" />
@@ -579,11 +579,10 @@ export default function SetupWizard() {
               </>}
               {step === "address" && <>
                 <div className="e2e-field">
-                  <label className="e2e-label" htmlFor="sw-company_name_ro"><span>{tx("Bedrijfsnaam")}</span></label>
+                  <label className="e2e-label" htmlFor="sw-company_name_ro"><span>{tx("Bedrijfsnaam")}<InfoTip text="De bedrijfsnaam verander je bij Website." /></span></label>
                   <div style={{ display: "flex", gap: ".5rem", alignItems: "stretch" }}>
                     <input id="sw-company_name_ro" className="e2e-input" value={form.company_name || ""} readOnly aria-readonly="true" tabIndex={-1} style={{ flex: 1, minWidth: 0, opacity: .8, cursor: "default", background: "color-mix(in srgb, var(--e2e-primary, var(--blue)) 5%, var(--e2e-bg, #fff))" }} />
                   </div>
-                  <span className="e2e-hint">{tx("De bedrijfsnaam verander je bij Website.")}</span>
                 </div>
                 <AddressFinder span="auto" onQuery={(q) => { const m = String(q).match(/(\d{4})\s?([A-Za-z]{2})(?:\s+(\d{1,5}\s?[A-Za-z]?))?/); if (m) lookupAddress({ postal_code: m[1] + m[2].toUpperCase(), house_number: (m[3] || "").replace(/\s/g, "") }); }} onPick={(r) => { setForm((f) => ({ ...f, street: r.street || f.street, house_number: r.house_number || "", postal_code: r.postal_code || f.postal_code, city: r.city || f.city, country: r.country || f.country })); setErrs((x) => ({ ...x, street: "", house_number: "", postal_code: "", city: "", country: "" })); lookupAddress(r); }} />
                 {kvkOk && <div style={FIND_BOX}>{kvkRow}</div>}
@@ -620,7 +619,7 @@ export default function SetupWizard() {
                   <p className="muted" style={{ margin: 0 }}>{tx("Laat je website bomen planten. Bezoekers, het energiegebruik en jouw eigen bijdrage planten samen bomen met Ecologi; easy2edit plant er zelf ook elke maand één voor je website. Bezoekers zien het resultaat in het energievenster onderaan de website.")}</p>
                   <div className="eco-panel" style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: ".9rem", borderColor: treesOn ? "var(--eco-green)" : undefined }}>
                     <Toggle id="sw-trees" on={treesOn} onChange={chooseTrees} label={tx("Bomen planten met easy2edit")} />
-                    <label htmlFor="sw-trees" style={{ flex: 1, minWidth: 0, display: "grid", gap: ".1rem", cursor: "pointer" }}><strong style={{ color: "var(--eco-deep)" }}>{tx("Bomen planten met easy2edit")}</strong><small className="muted">{tx("Begint in testmodus: er wordt niets gekocht totdat jij dat zelf aanzet.")}</small></label>
+                    <label htmlFor="sw-trees" style={{ flex: 1, minWidth: 0, display: "grid", gap: ".1rem", cursor: "pointer" }}><strong style={{ color: "var(--eco-deep)" }}>{tx("Bomen planten met easy2edit")}<InfoTip text="Begint in testmodus: er wordt niets gekocht totdat jij dat zelf aanzet." /></strong></label>
                     <span className="eco-ic" style={{ position: "static", flex: "none", background: "color-mix(in srgb, var(--eco-leaf) 40%, transparent)" }}><IconTree /></span>
                   </div>
                   {treesInfo && !treesInfo.error && (
@@ -653,7 +652,7 @@ export default function SetupWizard() {
                       <>
                         <label className="e2e-check" style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: ".7rem", padding: ".7rem .9rem", border: `1px solid ${on ? "var(--e2e-primary)" : "var(--e2e-line, rgba(0,0,0,.15))"}`, borderRadius: "var(--e2e-radius, 10px)", cursor: "pointer" }}>
                           <Toggle on={on} onChange={(v) => setAiAmount(v ? p.suggest : 0)} label={tx("Ik wil AI-tegoed kopen")} />
-                          <span style={{ flex: 1 }}><strong>{tx("Ik wil AI-tegoed kopen")}</strong><br /><small className="e2e-hint">{tx("Je betaalt het na het aanmaken van de licentie, op de betaalpagina. Je kunt dit later ook doen.")}</small></span>
+                          <span style={{ flex: 1 }}><strong>{tx("Ik wil AI-tegoed kopen")}<InfoTip text="Je betaalt het na het aanmaken van de licentie, op de betaalpagina. Je kunt dit later ook doen." /></strong></span>
                         </label>
                         {on && (
                           <div className="ai-slider" style={{ padding: ".2rem .4rem" }}>
@@ -818,12 +817,11 @@ export default function SetupWizard() {
                     </div>
                     {!upd && d.needs_license && (
                       <div className="e2e-field" data-easy2edit-tag="ui-form-fields">
-                        <label className="e2e-label" htmlFor="sw-contact_password"><span>{tx("Wachtwoord van de contactpersoon")}</span></label>
+                        <label className="e2e-label" htmlFor="sw-contact_password"><span>{tx("Wachtwoord van de contactpersoon")}<InfoTip text="De contactpersoon wordt als gebruiker met beheerrechten aangemaakt, in de groep Admins en gekoppeld aan het bedrijf. Dit wachtwoord staat in het overzicht en de PDF en wordt per e-mail naar hem gestuurd." /></span></label>
                         <div className="e2e-row" style={{ gap: ".5rem", flexWrap: "nowrap" }}>
                           <input id="sw-contact_password" className="e2e-input" style={{ fontFamily: "monospace", flex: 1 }} value={form.contact_password || ""} onChange={(e) => setForm((f) => ({ ...f, contact_password: e.target.value }))} autoComplete="off" spellCheck={false} />
                           <button type="button" className="e2e-btn e2e-btn--outline" onClick={() => api("/system/setup/password/").then((r) => setForm((f) => ({ ...f, contact_password: r.password }))).catch(() => {})} aria-label={tx("Nieuw wachtwoord")} title={tx("Nieuw wachtwoord")}>{tx("Vernieuwen")}</button>
                         </div>
-                        <span className="e2e-hint">{tx("De contactpersoon wordt als gebruiker met beheerrechten aangemaakt, in de groep Admins en gekoppeld aan het bedrijf. Dit wachtwoord staat in het overzicht en de PDF en wordt per e-mail naar hem gestuurd.")}</span>
                       </div>
                     )}
                     {form.pay_none_done === "1" && <div className="e2e-alert" role="alert" data-easy2edit-tag="ui-alerts"><span className="e2e-alert__icon">!</span><div>{tx("Niet betaald. De licentie loopt maar kort; daarna gaat je website in free mode.")}</div></div>}
@@ -918,13 +916,12 @@ export default function SetupWizard() {
                         </div></div>
                       </div>
                       <div className="e2e-field">
-                        <label className="e2e-label" htmlFor="sw-license_until"><span>{tx("Verlengdatum")} <span style={{ color: "var(--e2e-danger)" }} aria-hidden="true">*</span></span></label>
+                        <label className="e2e-label" htmlFor="sw-license_until"><span>{tx("Verlengdatum")} <span style={{ color: "var(--e2e-danger)" }} aria-hidden="true">*</span><InfoTip text="Standaard één jaar. De licentie wordt automatisch gemaakt met de gegevens die je hebt ingevuld." /></span></label>
                         <input id="sw-license_until" className={`e2e-input${errs.license_until ? " e2e-input--error" : ""}`} type="date" min={new Date(Date.now() + 864e5).toISOString().slice(0, 10)} value={form.license_until || ""} onChange={set("license_until")} aria-required="true" style={{ maxWidth: 240 }} />
                         {errs.license_until && <span className="e2e-error">{errs.license_until}</span>}
                         
                       </div>
                       </div>
-                      <span className="e2e-hint">{tx("Standaard één jaar. De licentie wordt automatisch gemaakt met de gegevens die je hebt ingevuld.")}</span>
                       </>
                     )}
                     <div className="e2e-table-wrap" data-easy2edit-tag="ui-data-table">

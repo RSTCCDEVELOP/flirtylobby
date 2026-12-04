@@ -17,6 +17,7 @@ import { componentListText } from "../lib/ui-kit/componentList";
 import { resetKit, useKit } from "../lib/ui-kit/kitDoc";
 
 import Loading from "./Loading";
+import InfoTip from "./InfoTip";
 const MODES = [["list", "Alleen de lijst (tags)", "Elke easy2edit_tag met wat het is. Klein, voor in een prompt."], ["html", "Lijst met HTML", "Ook de HTML van elk component, zodat een AI ze precies kan overnemen."], ["css", "Lijst, HTML en CSS", "Ook de CSS van de kit, zodat een AI de componenten in zijn voorbeeld kan tonen."]];
 
 
@@ -89,8 +90,7 @@ export default function ComponentsAdmin({ embedded = false }) {
   return (
     <div className="stack">
       {!embedded && (
-        <div className="page-head"><div><h1>{tx("Componenten")}</h1>
-        <p className="muted" style={{ margin: 0 }}>{tx("Kant-en-klare onderdelen in de kleuren van je thema. Voeg ze toe in de bewerkmodus (+ Toevoegen, Component uit de UI-kit). Elk component heeft een easy2edit_tag: daarmee herkennen exports, imports, ontwerpen en AI-prompts het.")}</p></div></div>
+        <div className="page-head"><div><h1>{tx("Componenten")}<InfoTip text="Kant-en-klare onderdelen in de kleuren van je thema. Voeg ze toe in de bewerkmodus (+ Toevoegen, Component uit de UI-kit). Elk component heeft een easy2edit_tag: daarmee herkennen exports, imports, ontwerpen en AI-prompts het." /></h1></div></div>
       )}
       <Tabs value={tab} onChange={setTab} tabs={[["lib", "Componenten"], ["sets", "Sets"], ["list", "Lijst voor een AI-prompt"]]} />
       {tab === "lib" && <div className="card"><ComponentLibrary key={libKey} /></div>}

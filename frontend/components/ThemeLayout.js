@@ -22,6 +22,7 @@ import WidgetLibrary from "./WidgetLibrary";
 import RichEditor from "./RichEditor";
 import { alertDialog, confirmDialog, promptDialog } from "../lib/dialog";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 
 // Examples of page layouts and popups on a phone, an iPad and a computer, drawn with the colours and shapes of the theme that is in use.
 // Under every popup a button shows the real popup.
@@ -171,7 +172,7 @@ function DefaultSwitch({ on, onChange, disabled, label, hint }) {
   return (
     <label className="default-switch" style={{ opacity: disabled ? .6 : 1 }}>
       <span className="switch"><input type="checkbox" checked={on} disabled={disabled} onChange={(e) => onChange(e.target.checked)} /><span /></span>
-      <span className="packlay-text"><strong>{label}</strong><small className="muted">{hint}</small></span>
+      <span className="packlay-text"><strong>{label}{hint && <InfoTip text={hint} raw />}</strong></span>
       <span className="packlay-state muted">{on ? tx("Aan") : tx("Uit")}</span>
     </label>
   );
@@ -214,23 +215,20 @@ export default function ThemeLayout({ draft = null }) { // draft: {logo}: only t
       {err && <div className="alert">{err}</div>}
       {!draft && look && sec === "style" && (
         <>
-          <h2 style={{ margin: ".5rem 0 0" }}>{tx("Tabbladen")}</h2>
-          <p className="muted" style={{ margin: 0 }}>{tx("De vorm van alle tabbladen van de website. Het werkt direct: kijk naar de tabbladen bovenaan deze pagina.")}</p>
+          <h2 style={{ margin: ".5rem 0 0" }}>{tx("Tabbladen")}<InfoTip text="De vorm van alle tabbladen van de website. Het werkt direct: kijk naar de tabbladen bovenaan deze pagina." /></h2>
           <div className="preset-grid">
             {look.tabs.map((c) => (
               <button key={c.value} type="button" disabled={L < 2} className={`preset ${look.values.tab_style === c.value ? "active" : ""}`} onClick={() => pick("tab_style", c.value)}><strong>{tx(c.label)}</strong></button>
             ))}
           </div>
-          <h2 style={{ margin: "1rem 0 0" }}>{tx("Vensters en popups: indeling")}</h2>
-          <p className="muted" style={{ margin: 0 }}>{tx("Het uiterlijk van alle popups, vensters en de tabbladen daarin. Dit uiterlijk wordt overal gebruikt (beheer, bewerken, meldingen).")}</p>
+          <h2 style={{ margin: "1rem 0 0" }}>{tx("Vensters en popups: indeling")}<InfoTip text="Het uiterlijk van alle popups, vensters en de tabbladen daarin. Dit uiterlijk wordt overal gebruikt (beheer, bewerken, meldingen)." /></h2>
           <PopupStyleGallery value={look.values.system_popup || "clean"} onChange={(v) => L >= 2 && pick("system_popup", v)} />
         </>
       )}
 
       {!draft && look && sec === "templates" && (
         <>
-          <h2 style={{ margin: "1rem 0 0" }}>{tx("Pagina-indeling van de website")}</h2>
-          <p className="muted" style={{ margin: 0 }}>{tx("Kies de indeling van header, menu, footer en blokken. De voorbeelden hieronder passen direct mee en de website volgt na het kiezen.")}</p>
+          <h2 style={{ margin: "1rem 0 0" }}>{tx("Pagina-indeling van de website")}<InfoTip text="Kies de indeling van header, menu, footer en blokken. De voorbeelden hieronder passen direct mee en de website volgt na het kiezen." /></h2>
           {[["Header", ["header_layout", "header_style", "header_sticky"]], ["Menu", ["menu_style", "menu_case"]], ["Header en footer op pagina's", ["page_header", "page_footer"]], ["Blokken en kaarten", ["block_style"]]].map(([title, keys]) => (
             <div key={title} className="stack-sm">
               <strong>{tx(title)}</strong>
@@ -270,8 +268,7 @@ export default function ThemeLayout({ draft = null }) { // draft: {logo}: only t
           </div>
           {(look.values.mode_switch || "show") === "hide" && (
             <div className="stack-sm" style={{ gap: ".4rem" }}>
-              <strong>{tx("Standaard weergave")}</strong>
-              <small className="muted">{tx("De schakelaar staat uit: de website, het dashboard en de inlog starten altijd in deze weergave.")}</small>
+              <strong>{tx("Standaard weergave")}<InfoTip text="De schakelaar staat uit: de website, het dashboard en de inlog starten altijd in deze weergave." /></strong>
               <div className="preset-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))" }}>
                 {[["light", "Licht"], ["dark", "Donker"], ["system", "Volgt het apparaat van de bezoeker"]].map(([v, l]) => <button key={v} type="button" disabled={L < 2} className={`preset opt ${(look.values.default_mode || "system") === v ? "active" : ""}`} onClick={() => pick("default_mode", v)}><strong style={{ fontSize: ".85rem" }}>{tx(l)}</strong></button>)}
               </div>
@@ -301,9 +298,8 @@ export default function ThemeLayout({ draft = null }) { // draft: {logo}: only t
 
       {!draft && look && sec === "footer" && (
         <>
-          <h2 style={{ margin: "1rem 0 0" }}>{tx("Footer van de website")}</h2>
+          <h2 style={{ margin: "1rem 0 0" }}>{tx("Footer van de website")}<InfoTip text="Kies de indeling van de footer: acht varianten, met of zonder logo en naam, sociale media en bedrijfsgegevens. De voorbeelden passen direct mee en de website volgt na het kiezen. De teksten en gegevens zelf stel je in bij Admin → Systeem → Basisgegevens → Voettekst en sociale media." /></h2>
           <DefaultSwitch on={(look.values.page_footer || "show") !== "hide"} disabled={L < 2} onChange={(v) => pick("page_footer", v ? "show" : "hide")} label={tx("Footer standaard tonen")} hint={tx("Voor alle pagina's van dit thema. Per pagina zet je hem aan of uit bij Pagina-instellingen → Pagina-opzet.")} />
-          <p className="muted" style={{ margin: 0 }}>{tx("Kies de indeling van de footer: acht varianten, met of zonder logo en naam, sociale media en bedrijfsgegevens. De voorbeelden passen direct mee en de website volgt na het kiezen. De teksten en gegevens zelf stel je in bij Admin → Systeem → Basisgegevens → Voettekst en sociale media.")}</p>
           {[["Indeling", ["footer_layout"]], ["Kleur", ["footer_tone"]], ["Logo en naam", ["footer_brand"]], ["Onderdelen", ["footer_social", "footer_meta"]], ["Ruimte", ["footer_size"]]].map(([title, keys]) => (
             <div key={title} className="stack-sm">
               <strong>{tx(title)}</strong>

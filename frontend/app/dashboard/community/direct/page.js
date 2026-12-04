@@ -19,6 +19,7 @@ import ModuleOff from "../../../../components/ModuleOff";
 import { DirectSlot, useDirectHost } from "../../../../components/DirectHost";
 import { api, errorText } from "../../../../lib/api";
 import { refreshMs } from "../../../../lib/refresh";
+import InfoTip from "../../../../components/InfoTip";
 
 // The guest asks to chat: accept (the chat opens) or decline
 function ChatRequest({ room, onAnswer }) {
@@ -134,7 +135,7 @@ export default function Direct() {
   return (
     <>
       <div className="page-head">
-        <h1>{tx("Directe verbinding")}</h1>
+        <h1>{tx("Directe verbinding")} <InfoTip text="Maak een link of QR-code en stuur die naar iemand. Zodra de ander de link opent, zie je hier dat jullie verbonden zijn en kun je rechtstreeks chatten, foto's delen en videobellen. De ander heeft geen account nodig." /></h1>
         <div className="row">
           <label className="inline-field">{tx("Chat openen als")}
             <select style={{ width: "auto" }} value={view} onChange={(e) => pickView(e.target.value)}><option value="popup">{tx("Popup")}</option><option value="page">{tx("Op de pagina")}</option></select>
@@ -143,7 +144,6 @@ export default function Direct() {
           {!(rooms || []).length && <button className="btn primary" onClick={create}>{tx("+ Nieuwe uitnodiging")}</button>}
         </div>
       </div>
-      <p className="muted" style={{ marginTop: 0 }}>{tx("Maak een link of QR-code en stuur die naar iemand. Zodra de ander de link opent, zie je hier dat jullie verbonden zijn en kun je rechtstreeks chatten, foto's delen en videobellen. De ander heeft geen account nodig.")}</p>
       {error && <div className="alert">{error}</div>}
       {rooms && !rooms.length && <div className="card"><p className="muted" style={{ margin: 0 }}>{tx("Je hebt nog geen open uitnodigingen.")}</p></div>}
       {(rooms || []).map((r) => <Invite key={r.token} room={r} open={open?.token === r.token} onOpen={() => toggle(r, "page")} onChat={() => toggle(r, view)} onClose={() => close(r)} onAnswer={(yes) => answer(r, yes)} onDisconnect={() => disconnect(r)} onRenew={() => renew(r)} />)}

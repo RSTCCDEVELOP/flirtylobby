@@ -15,6 +15,7 @@ import { TILES } from "../../../../lib/admin-tiles";
 import { loadAdminSetup, setAdminSetup, SETUP_DEFAULTS } from "../../../../lib/adminsetup";
 import { useAuth } from "../../../../components/AuthContext";
 import Tabs from "../../../../components/Tabs";
+import InfoTip from "../../../../components/InfoTip";
 import { Busy } from "../../../../components/PageLoader";
 import { IconGrid, IconHome, IconMenu, IconKey, IconPalette } from "../../../../components/Icons";
 
@@ -46,7 +47,7 @@ const BLOCKS = [
 function Switch({ checked, onChange, label, hint, disabled }) {
   return (
     <div className="as-row" style={{ opacity: disabled ? 0.65 : 1 }}>
-      <span><strong title={tx(label)}>{tx(label)}</strong>{hint && <small title={tx(hint)}>{tx(hint)}</small>}</span>
+      <span><strong title={tx(label)}>{tx(label)}{hint && <InfoTip text={hint} />}</strong></span>
       <label className="switch"><input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} aria-label={tx(label)} /><span /></label>
     </div>
   );
@@ -104,11 +105,10 @@ function LicenceTab() {
           ) : <p>{tx("Er is geen licentie ingesteld.")}</p>}
         </section>
         <section className="as-block">
-          <h3>{tx("easy2edit master")}</h3>
+          <h3>{tx("easy2edit master")}<InfoTip text="Een wijziging van het bedrijf of de persoon hieronder wordt ook op de master doorgevoerd: dezelfde persoon en hetzelfde bedrijf, met hetzelfde id." /></h3>
           <div className="as-status"><span className={`as-dot ${m.synced ? "ok" : "bad"}`} />{m.is_master ? tx("Deze website is de master.") : m.synced ? tx("Bedrijf en persoon zijn bekend op de master.") : m.connected ? tx("Bedrijf en persoon zijn nog niet naar de master gestuurd.") : tx("Nog niet verbonden met de master.")}</div>
           {m.last_ok_at && !m.is_master && <small className="muted">{tx("Laatste contact")}: {new Date(m.last_ok_at).toLocaleString()}</small>}
           {m.last_error && !m.synced && <small className="muted">{tx("Laatste fout")}: {m.last_error}</small>}
-          <p>{tx("Een wijziging van het bedrijf of de persoon hieronder wordt ook op de master doorgevoerd: dezelfde persoon en hetzelfde bedrijf, met hetzelfde id.")}</p>
           {edit && !m.is_master && <div className="as-bar"><button type="button" className="btn sm" disabled={busy} onClick={() => run({ resend: true })}>{tx("Opnieuw naar de master sturen")}</button></div>}
         </section>
       </div>
@@ -167,8 +167,7 @@ export default function AdminSetup() {
 
   return (
     <>
-      <h1>{tx("easy2edit admin setup")}</h1>
-      <p className="muted">{tx("De instellingen van de admin en de dashboards voor de hele website. Dit zijn de beginwaarden: iemand die zelf kiest (tegels of lijst, aantal per pagina, zijbalk) houdt zijn eigen keuze. Elke wijziging wordt meteen opgeslagen.")}</p>
+      <h1>{tx("easy2edit admin setup")}<InfoTip text="De instellingen van de admin en de dashboards voor de hele website. Dit zijn de beginwaarden: iemand die zelf kiest (tegels of lijst, aantal per pagina, zijbalk) houdt zijn eigen keuze. Elke wijziging wordt meteen opgeslagen." /></h1>
       {!can && !err && <div className="alert">{tx("Je kunt de instellingen bekijken, maar alleen een beheerder kan ze wijzigen.")}</div>}
       {err && <div className="alert">{err}</div>}
       {msg && <div className="alert ok" role="status">{msg}</div>}
@@ -184,8 +183,7 @@ export default function AdminSetup() {
             </div>
           </section>
           <section className="as-block">
-            <h3>{tx("Tegels tonen")}</h3>
-            <p>{tx("Zet een tegel uit om hem voor iedereen van het overzicht te halen. De pagina zelf blijft werken en de tegel blijft vindbaar via het zoekveld van het menu. De tegel easy2edit admin setup is er altijd.")}</p>
+            <h3>{tx("Tegels tonen")}<InfoTip text="Zet een tegel uit om hem voor iedereen van het overzicht te halen. De pagina zelf blijft werken en de tegel blijft vindbaar via het zoekveld van het menu. De tegel easy2edit admin setup is er altijd." /></h3>
             <div className="as-grid">
               {tiles.map((t) => <Switch key={t.href} checked={!hidden.has(t.href)} disabled={!can} onChange={(v) => toggleTile(t.href, v)} label={t.title} hint={t.big} />)}
             </div>
@@ -196,8 +194,7 @@ export default function AdminSetup() {
       {tab === "dashboards" && (
         <div className="as-wrap">
           <section className="as-block">
-            <h3>{tx("Blokken van het Admin-dashboard")}</h3>
-            <p>{tx("Welke blokken het Admin-dashboard onder de tegels toont. Een blok dat je uitzet, verdwijnt voor iedereen; wat iemand niet mag zien, staat er sowieso niet.")}</p>
+            <h3>{tx("Blokken van het Admin-dashboard")}<InfoTip text="Welke blokken het Admin-dashboard onder de tegels toont. Een blok dat je uitzet, verdwijnt voor iedereen; wat iemand niet mag zien, staat er sowieso niet." /></h3>
             <div className="as-grid">
               {BLOCKS.map(([k, label, hint]) => <Switch key={k} checked={s.blocks?.[k] !== false} disabled={!can} onChange={(v) => save({ blocks: { ...s.blocks, [k]: v } })} label={label} hint={hint} />)}
             </div>
@@ -208,12 +205,11 @@ export default function AdminSetup() {
       {tab === "menu" && (
         <div className="as-wrap">
           <section className="as-block">
-            <h3>{tx("Zijbalk")}</h3>
+            <h3>{tx("Zijbalk")}<InfoTip text="Wie de zijbalk zelf opent of sluit (de pijl), houdt die keuze." /></h3>
             <div className="as-segs">
             <Seg label="Zijbalk bij de eerste keer" value={s.sidebar} onChange={(v) => can && save({ sidebar: v })} rows={[["open", "Open"], ["collapsed", "Dicht"], ["remember", "Zoals de gebruiker het laatst deed"]]} />
             <Seg label="Breedte van de zijbalk" value={s.sidebar_width} onChange={(v) => can && save({ sidebar_width: v })} rows={[["narrow", "Smal"], ["normal", "Normaal"], ["wide", "Breed"]]} />
             </div>
-            <p>{tx("Wie de zijbalk zelf opent of sluit (de pijl), houdt die keuze.")}</p>
             <div className="as-grid"><Switch checked={s.menu_search !== false} disabled={!can} onChange={(v) => save({ menu_search: v })} label="Zoekveld in het menu" hint="Het veld bovenaan de zijbalk om snel een beheeronderdeel te vinden." /></div>
           </section>
         </div>
@@ -222,17 +218,14 @@ export default function AdminSetup() {
       {tab === "header" && (
         <div className="as-cols">
           <section className="as-block">
-            <h3>{tx("Header")}</h3>
+            <h3>{tx("Header")}<InfoTip text={<>{tx("Wat er in de header van het dashboard staat. Het bewerk-knopje en het gebruikersmenu blijven altijd staan.")} {tx("Bij een beperkte paginabreedte (tab Uiterlijk) is de header even breed als de pagina, met de zijbalk erbij.")}</>} raw /></h3>
             <div className="as-segs"><Seg label="Breedte van de header" value={s.header_width || "page"} onChange={(v) => can && save({ header_width: v })} rows={[["page", "Zoals de pagina"], ["full", "Hele scherm"]]} /><Seg label="Hoogte van de header" value={s.header_height || "normal"} onChange={(v) => can && save({ header_height: v })} rows={[["compact", "Compact"], ["normal", "Normaal"], ["large", "Ruim"]]} /></div>
-            <p>{tx("Bij een beperkte paginabreedte (tab Uiterlijk) is de header even breed als de pagina, met de zijbalk erbij.")}</p>
-            <p>{tx("Wat er in de header van het dashboard staat. Het bewerk-knopje en het gebruikersmenu blijven altijd staan.")}</p>
             <div className="as-grid">
               {HEADER_ITEMS.map(([k, label, hint]) => <Switch key={k} checked={s.header_items?.[k] !== false} disabled={!can} onChange={(v) => save({ header_items: { ...s.header_items, [k]: v } })} label={label} hint={hint} />)}
             </div>
           </section>
           <section className="as-block">
-            <h3>{tx("Footer")}</h3>
-            <p>{tx("De onderkant van het dashboard.")}</p>
+            <h3>{tx("Footer")}<InfoTip text="De onderkant van het dashboard." /></h3>
             <div className="as-segs"><Seg label="Breedte van de footer" value={s.footer_width || "page"} onChange={(v) => can && save({ footer_width: v })} rows={[["page", "Zoals de pagina"], ["full", "Hele scherm"]]} /></div>
             <div className="as-grid"><Switch checked={s.footer_credit !== false} disabled={!can} onChange={(v) => save({ footer_credit: v })} label="Powered by easy2edit" hint="Het balkje onderaan de pagina met de naam easy2edit (en het energielabel)." /></div>
           </section>
@@ -242,8 +235,7 @@ export default function AdminSetup() {
       {tab === "look" && (
         <div className="as-wrap">
           <section className="as-block">
-            <h3>{tx("Kies een stijl")}</h3>
-            <p>{tx("Een klik zet meerdere keuzes tegelijk. Daarna kun je alles nog los aanpassen.")}</p>
+            <h3>{tx("Kies een stijl")}<InfoTip text="Een klik zet meerdere keuzes tegelijk. Daarna kun je alles nog los aanpassen." /></h3>
             <div className="as-grid as-grid-s">
               {STYLES.map(([k, label, hint, vals]) => {
                 const on = Object.entries(vals).every(([a, b]) => s[a] === b);
@@ -257,12 +249,11 @@ export default function AdminSetup() {
           </section>
           <div className="as-cols">
             <section className="as-block">
-              <h3>{tx("Breedte en zijkanten")}</h3>
+              <h3>{tx("Breedte en zijkanten")}<InfoTip text={tx("\"Zoals de website\" gebruikt de breedte van de inhoud van de pagina's uit het thema. De zijkanten tonen alleen als de breedte beperkt is. De wijziging is meteen te zien en geldt voor iedereen.")} raw /></h3>
               <div className="as-segs">
                 <Seg label="Breedte van de inhoud" value={s.width} onChange={(v) => can && save({ width: v })} rows={[["full", "Hele scherm"], ["wide", "Breed"], ["normal", "Normaal"], ["site", "Zoals de website"]]} />
                 <Seg label="Kleur van de zijkanten" value={s.frame} onChange={(v) => can && save({ frame: v })} rows={[["dark", "Donkerder"], ["login", "Zoals het inlogscherm"], ["light", "Licht"], ["none", "Paginakleur"]]} />
               </div>
-              <p>{tx("\"Zoals de website\" gebruikt de breedte van de inhoud van de pagina's uit het thema. De zijkanten tonen alleen als de breedte beperkt is. De wijziging is meteen te zien en geldt voor iedereen.")}</p>
             </section>
             <section className="as-block">
               <h3>{tx("Ruimte en leesgemak")}</h3>

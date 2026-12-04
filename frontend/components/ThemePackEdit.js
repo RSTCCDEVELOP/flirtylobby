@@ -12,6 +12,7 @@ import { api, errorText } from "../lib/api";
 import { alertDialog, confirmDialog } from "../lib/dialog";
 import { useAuth } from "./AuthContext";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 import { IconGrid, IconImage, IconPalette, IconSettings } from "./Icons";
 const IconAi = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" /><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" /></svg>;
 import { useAutoSave } from "../lib/autosave";
@@ -152,19 +153,18 @@ export default function ThemePackEdit({ pack, onClose: closeNow, onChanged: chan
               {[["page_header", "Header", "De kopbalk met logo en menu"], ["page_footer", "Footer", "De voetbalk onderaan de pagina"]].map(([k, l, h]) => (
                 <label key={k} className="packlay-row">
                   <span className="switch"><input type="checkbox" checked={(vals[k] || "show") !== "hide"} onChange={(e) => setVals((x) => ({ ...x, [k]: e.target.checked ? "show" : "hide" }))} /><span /></span>
-                  <span className="packlay-text"><strong>{tx(l)}</strong><small className="muted">{tx(h)}</small></span>
+                  <span className="packlay-text"><strong>{tx(l)}<InfoTip text={h} /></strong></span>
                   <span className="packlay-state muted">{(vals[k] || "show") !== "hide" ? tx("Aan") : tx("Uit")}</span>
                 </label>
               ))}
             </div>
             <div className="packlay-card">
-              <strong>{tx("Weergave")}</strong>
+              <strong>{tx("Weergave")}<InfoTip text="Waarmee een bezoeker begint die zelf nog niets heeft gekozen. De zon- en maanknop blijft werken." /></strong>
               <div className="pb-seg">
                 {[["system", "Automatisch", "volgt het apparaat van de bezoeker"], ["light", "Licht", ""], ["dark", "Donker", ""]].map(([k, l, h]) => (
                   <button type="button" key={k} className={(vals.default_mode || "system") === k ? "on" : ""} title={tx(h)} onClick={() => setVals((x) => ({ ...x, default_mode: k }))}>{tx(l)}</button>
                 ))}
               </div>
-              <small className="muted">{tx("Waarmee een bezoeker begint die zelf nog niets heeft gekozen. De zon- en maanknop blijft werken.")}</small>
             </div>
             <small className="muted">{tx("Meer over header, menu, footer en blokken staat bij Instellingen → Pagina-indeling.")}</small>
           </div>
@@ -193,16 +193,14 @@ export default function ThemePackEdit({ pack, onClose: closeNow, onChanged: chan
 
         {tab === "ai" && (
           <div className="stack-sm">
-            <strong>{tx("Verbeter layout en kleuren met AI")}</strong>
+            <strong>{tx("Verbeter layout en kleuren met AI")}{ai && <InfoTip text="Schrijf wat er anders moet; Claude past de instellingen van dit thema aan (kleuren, vormen, popups en de pagina-indeling). Bekijk het resultaat bij Voorbeelden." />}</strong>
             {ai ? (
               <>
-                <p className="muted" style={{ margin: 0 }}>{tx("Schrijf wat er anders moet; Claude past de instellingen van dit thema aan (kleuren, vormen, popups en de pagina-indeling). Bekijk het resultaat bij Voorbeelden.")}</p>
                 <label>{tx("Wat moet er anders?")}
                   <textarea rows={3} value={ask} maxLength={800} disabled={aiBusy} onChange={(e) => setAsk(e.target.value)} placeholder={tx("Bijvoorbeeld: maak de kleuren warmer, de hoeken rond en de popups rustiger.")} />
                 </label>
-                <label>{tx("Link naar een pagina met kleuren om te gebruiken (optioneel)")}
+                <label>{tx("Link naar een pagina met kleuren om te gebruiken (optioneel)")}<InfoTip text="Claude leest de kleuren en lettertypen van die pagina en gebruikt ze voor dit thema, samen met wat je hierboven schrijft." />
                   <input type="url" value={refUrl} maxLength={500} disabled={aiBusy} onChange={(e) => setRefUrl(e.target.value)} placeholder="https://voorbeeld.nl" />
-                  <small className="muted">{tx("Claude leest de kleuren en lettertypen van die pagina en gebruikt ze voor dit thema, samen met wat je hierboven schrijft.")}</small>
                 </label>
                 <div className="row" style={{ justifyContent: "flex-start" }}>
                   {["Warmere kleuren", "Meer contrast", "Rondere vormen", "Strakker en zakelijker", "Rustiger popups", "Donkerder thema", "Andere header en footer"].map((x) => <button key={x} type="button" className="chip" disabled={aiBusy} onClick={() => setAsk(tx(x))}>{tx(x)}</button>)}
@@ -247,7 +245,7 @@ export default function ThemePackEdit({ pack, onClose: closeNow, onChanged: chan
                     <span style={{ width: 96, height: 64, display: "grid", placeItems: "center", background: "var(--bg)", borderRadius: 8, flex: "none" }}>
                       {f ? /* eslint-disable-next-line @next/next/no-img-element */ <img loading="lazy" decoding="async" src={f.url} alt="" style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }} /> : <small className="muted">{tx("Geen")}</small>}
                     </span>
-                    <span style={{ minWidth: 0 }}><strong>{tx(label)}</strong><br /><small className="muted">{tx(hint)}</small></span>
+                    <span style={{ minWidth: 0 }}><strong>{tx(label)}<InfoTip text={hint} /></strong></span>
                   </span>
                   <span className="col-actions" style={{ display: "grid", gridTemplateColumns: "96px 110px", gap: ".4rem", alignItems: "center", justifyItems: "stretch", flex: "none" }}>
                     <span style={{ display: "grid" }}><MediaField disabled={busy} onFiles={(fs) => run(() => upload(`${base}/slot/${slot}/`, fs[0]))} /></span>

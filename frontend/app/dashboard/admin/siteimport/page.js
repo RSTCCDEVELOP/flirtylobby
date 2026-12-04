@@ -17,6 +17,7 @@ import Collapsible from "../../../../components/Collapsible";
 
 import { AiCreatorHome, AiCreatorPopup } from "./AiCreator";
 import Tabs from "../../../../components/Tabs";
+import InfoTip from "../../../../components/InfoTip";
 import { createPortal } from "react-dom";
 import DesignFrame from "../../../../components/DesignFrame";
 import { useBusy } from "../../../../lib/busy";
@@ -93,7 +94,7 @@ function ApplyOptions({ opts, setOpts, needMode, canReplace, languages }) {
           <label key={k} className="check" style={{ display: "flex", gap: ".5rem", marginTop: ".3rem" }}><input type="radio" name="si-render" checked={(opts.render || "design") === k} onChange={() => set({ render: k })} /><span>{l} <small className="muted">{h}</small></span></label>
         ))}
       </div>
-      {blocks && <label>{tx("Opdracht voor easy2edit (om de pagina te verbeteren)")} <small className="muted">{tx("Optioneel. Bijvoorbeeld: maak de koppen groter, meer ruimte tussen de blokken, de knoppen in het midden.")}</small>
+      {blocks && <label>{tx("Opdracht voor easy2edit (om de pagina te verbeteren)")}<InfoTip text="Optioneel. Bijvoorbeeld: maak de koppen groter, meer ruimte tussen de blokken, de knoppen in het midden." />
         <textarea rows={3} value={opts.prompt} maxLength={1500} onChange={(e) => set({ prompt: e.target.value })} placeholder={tx("Wat moet easy2edit anders doen?")} />
       </label>}
       {blocks && needMode && (
@@ -195,8 +196,7 @@ function Detail({ imp, onChanged, onApply, busy }) {
         const set = (k, v) => setThm((o) => ({ ...o, [k]: v }));
         return (
           <div className="card" id={`si-map-${imp.id}`} style={{ borderColor: "var(--blue)" }}>
-            <strong>{imp.apply?.state === "done" ? tx("Opnieuw toepassen") : tx("Pagina's koppelen en toepassen")}</strong>
-            <p className="muted" style={{ margin: ".3rem 0 .8rem" }}>{tx("De originele html is bewaard: je kunt dit zo vaak herhalen, ook met een nieuwe opdracht voor easy2edit. Kies per tabblad wat er gebeurt en klik onderaan op Toepassen.")}</p>
+            <strong>{imp.apply?.state === "done" ? tx("Opnieuw toepassen") : tx("Pagina's koppelen en toepassen")}<InfoTip text="De originele html is bewaard: je kunt dit zo vaak herhalen, ook met een nieuwe opdracht voor easy2edit. Kies per tabblad wat er gebeurt en klik onderaan op Toepassen." /></strong>
             <Tabs value={atab} onChange={setAtab} tabs={tabsDef} />
             {atab === "pages" && (<div>
               <div className="card" style={{ marginBottom: ".8rem" }}>
@@ -213,11 +213,11 @@ function Detail({ imp, onChanged, onApply, busy }) {
             {atab === "links" && linkTab("links", tx("Links in de tekst van de pagina's. Koppel ze aan een pagina of onderdeel van je website; sleep een link op een onderdeel rechts, of andersom."))}
             {atab === "buttons" && linkTab("buttons", tx("Knoppen op de pagina's (zoals Start uw BV). Koppel ze aan een pagina of onderdeel van je website."))}
             {atab === "header" && (<div className="form">
-              <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={hdrOn} onChange={(e) => setHdrOn(e.target.checked)} /><span /></span><span>{tx("De header van het systeem aanpassen aan die van het bestand")} <small className="muted">{tx("Kleuren, hoogte en grotere knoppen. De links en knoppen van de header worden menu-items. Alleen bij Bewerkbaar; bij Exact heeft de pagina zijn eigen header.")}</small></span></label>
+              <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={hdrOn} onChange={(e) => setHdrOn(e.target.checked)} /><span /></span><span>{tx("De header van het systeem aanpassen aan die van het bestand")}<InfoTip text="Kleuren, hoogte en grotere knoppen. De links en knoppen van de header worden menu-items. Alleen bij Bewerkbaar; bij Exact heeft de pagina zijn eigen header." /></span></label>
               {linkTab("header", tx("Links en knoppen in de header van het bestand: kies waar ze naartoe gaan in je website."))}
             </div>)}
             {atab === "footer" && (<div className="form">
-              <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={footOn} onChange={(e) => setFootOn(e.target.checked)} /><span /></span><span>{tx("De footer van het systeem tonen onder de pagina's")} <small className="muted">{tx("Alleen bij Bewerkbaar.")}</small></span></label>
+              <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={footOn} onChange={(e) => setFootOn(e.target.checked)} /><span /></span><span>{tx("De footer van het systeem tonen onder de pagina's")}<InfoTip text="Alleen bij Bewerkbaar." /></span></label>
               {linkTab("footer", tx("Links in de footer van het bestand: kies waar ze naartoe gaan in je website."))}
             </div>)}
             {atab === "theme" && (<div className="form">
@@ -304,9 +304,8 @@ function Proposal({ imp, onDone, onCancel, onPreview }) {
   return (
     <div className="card si-proposal" id="si-proposal">
       <div className="si-head">
-        <div className="grow"><strong style={{ fontSize: "1.1rem" }}>{tx("Voorstel voor")} “{imp.name}”</strong><br /><small className="muted">{tx("Bron")}: {imp.source} · {tx("Bestanden in")} <code>{imp.folder}</code></small></div>
+        <div className="grow"><strong style={{ fontSize: "1.1rem" }}>{tx("Voorstel voor")} “{imp.name}”<InfoTip text="Controleer het voorstel. Er is nog niets aan je site veranderd: pas na je akkoord worden de pagina's en afbeeldingen aangemaakt." /></strong><br /><small className="muted">{tx("Bron")}: {imp.source} · {tx("Bestanden in")} <code>{imp.folder}</code></small></div>
       </div>
-      <p className="muted" style={{ margin: 0 }}>{tx("Controleer het voorstel. Er is nog niets aan je site veranderd: pas na je akkoord worden de pagina's en afbeeldingen aangemaakt.")}</p>
       {imp.notes?.some((n) => !String(n).startsWith("INFO: ")) && <div className="alert">{imp.notes.filter((n) => !String(n).startsWith("INFO: ")).join(" ")}</div>}
       {imp.notes?.some((n) => String(n).startsWith("INFO: ")) && <div className="alert ok">{imp.notes.filter((n) => String(n).startsWith("INFO: ")).map((n) => String(n).slice(6)).join(" ")}</div>}
       {pr.design && pr.pages.length > 0 && <p className="muted" style={{ margin: 0 }}>{tx("Koppel bij het tabblad Koppelen en verbeteren elke pagina aan een pagina van je website (bijvoorbeeld de startpagina), of laat hem een nieuwe pagina worden. Wat daar stond komt terug als je de import verwijdert.")}</p>}
@@ -317,7 +316,7 @@ function Proposal({ imp, onDone, onCancel, onPreview }) {
         <div className="form">
           <p className="muted" style={{ margin: 0 }}>{tx("easy2edit heeft uit de kleuren, lettertypen en vormen van het bestand een thema gemaakt.")} {pr.theme.description}</p>
           <div className="row" style={{ justifyContent: "flex-start", alignItems: "center" }}><strong>{pr.theme.name}</strong><Swatches colors={[pr.theme.values?.primary, pr.theme.values?.secondary, ...(pr.theme.palette || []).slice(0, 5)].filter((c, k, a) => c && a.indexOf(c) === k)} /></div>
-          <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={useTheme} onChange={(e) => setUseTheme(e.target.checked)} /><span /></span><span>{tx("Thema maken")} <small className="muted">{tx("Het thema komt in de themabibliotheek en kan hierna met één klik worden gebruikt.")}</small></span></label>
+          <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={useTheme} onChange={(e) => setUseTheme(e.target.checked)} /><span /></span><span>{tx("Thema maken")}<InfoTip text="Het thema komt in de themabibliotheek en kan hierna met één klik worden gebruikt." /></span></label>
         </div>
       )}
 
@@ -332,7 +331,7 @@ function Proposal({ imp, onDone, onCancel, onPreview }) {
       {tab === "profile" && (
         <div className="form">
           <p className="muted" style={{ margin: 0 }}>{tx("Voorstel voor het type profielen op je site")}: <strong>{tx(PROFILE_LABEL[pr.profile.key])}</strong>. {tx(pr.profile.reason)}</p>
-          <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={useProfile} onChange={(e) => setUseProfile(e.target.checked)} /><span /></span><span>{tx("Profieltype meenemen in dit thema")} <small className="muted">{tx("Zet de profielvelden van dit type aan wanneer je het thema gebruikt.")}</small></span></label>
+          <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={useProfile} onChange={(e) => setUseProfile(e.target.checked)} /><span /></span><span>{tx("Profieltype meenemen in dit thema")}<InfoTip text="Zet de profielvelden van dit type aan wanneer je het thema gebruikt." /></span></label>
           <div className="popup-presets">
             {imp.proposal.profile_options.map((k) => (
               <button key={k} type="button" disabled={!useProfile} className="card" onClick={() => setProfile(k)} style={{ textAlign: "left", borderColor: useProfile && profile === k ? "var(--blue)" : undefined }}>
@@ -384,7 +383,7 @@ function Proposal({ imp, onDone, onCancel, onPreview }) {
           onChange={(m) => setPages((l) => l.map((x) => ({ ...x, target: m[String(x.i)] || "" })))} freeLabel={tx("Nieuwe pagina maken")} />
         <ApplyOptions opts={opts} setOpts={setOpts} languages={pr.languages}
           needMode={pages.some((p) => p.include && p.target && ((pr.targets || []).find((t) => t.key === p.target) || {}).rows > 0)} canReplace={false} />
-        <label className="check sec-toggle" style={{ marginTop: "1rem" }}><span className="switch"><input type="checkbox" checked={direct} onChange={(e) => setDirect(e.target.checked)} /><span /></span><span>{tx("Direct na het importeren toepassen")} <small className="muted">{tx("easy2edit bouwt de pagina's dan meteen op met blokken die je kunt aanpassen. Uit: de pagina's staan eerst als ontwerp en je past ze later toe.")}</small></span></label>
+        <label className="check sec-toggle" style={{ marginTop: "1rem" }}><span className="switch"><input type="checkbox" checked={direct} onChange={(e) => setDirect(e.target.checked)} /><span /></span><span>{tx("Direct na het importeren toepassen")}<InfoTip text="easy2edit bouwt de pagina's dan meteen op met blokken die je kunt aanpassen. Uit: de pagina's staan eerst als ontwerp en je past ze later toe." /></span></label>
         </div>
       )}
 
@@ -689,8 +688,7 @@ export default function SiteImport() {
     <>
       <div className="page-head">
         <div>
-          <h1>{tx("Website ontwerpen")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Ontwerp je website in een gesprek met de AI. Een bestaande website, een ontwerp, een ZIP, een map of een voorbeeldadres neem je mee via de wizard. Niets verandert op je site totdat je het zelf aanzet, en alles is weer te verwijderen.")}</p>
+          <h1>{tx("Website ontwerpen")}<InfoTip text="Ontwerp je website in een gesprek met de AI. Een bestaande website, een ontwerp, een ZIP, een map of een voorbeeldadres neem je mee via de wizard. Niets verandert op je site totdat je het zelf aanzet, en alles is weer te verwijderen." /></h1>
         </div>
       </div>
       {msg && <div className={msg.ok ? "alert ok" : "alert"} style={{ marginBottom: "1rem" }}>{msg.text}</div>}
@@ -699,7 +697,7 @@ export default function SiteImport() {
         <Collapsible id="si-new" title={tx("AI chat build")} defaultOpen>
           {tab !== "ai" && <div style={{ display: "flex", flexDirection: "column", gap: ".6rem", marginBottom: ".4rem" }}>
             <div><button type="button" className="btn sm" onClick={() => setTab("ai")}>← {tx("Terug naar de AI chat build")}</button></div>
-            <label style={{ maxWidth: 420, marginBottom: ".75rem" }}>{tx("Naam van de import")} <small className="muted">{tx("ook de naam van de map met alle bestanden")}</small><input value={themeName} maxLength={120} onChange={(e) => setThemeName(e.target.value)} placeholder={tx("bv. Bakkerij De Zon")} /></label>
+            <label style={{ maxWidth: 420, marginBottom: ".75rem" }}>{tx("Naam van de import")}<InfoTip text="ook de naam van de map met alle bestanden" /><input value={themeName} maxLength={120} onChange={(e) => setThemeName(e.target.value)} placeholder={tx("bv. Bakkerij De Zon")} /></label>
           </div>}
           {tab === "url" && (
             <form className="row" style={{ flexWrap: "nowrap", alignItems: "end", marginTop: ".75rem" }} onSubmit={(e) => { e.preventDefault(); start({ kind: "url", url, name: themeName }); }}>

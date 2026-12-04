@@ -15,6 +15,7 @@ import Tabs from "./Tabs";
 import { useAuth } from "./AuthContext";
 import BackupLoadPopup from "./BackupLoadPopup";
 import SuggestPassword from "./SuggestPassword";
+import InfoTip from "./InfoTip";
 
 // Super admin: export all settings to one file (complete backup) and load such a file again.
 // The list of parts comes from the server, so new applications show up here by themselves and removed ones disappear.
@@ -116,7 +117,7 @@ export default function SettingsBackup() {
   const toggle = (list, setList, k) => setList(list.includes(k) ? list.filter((x) => x !== k) : [...list, k]);
   const Check = ({ s, list, setList }) => (
     <label key={s.key} className="check bk-item"><input type="checkbox" checked={list.includes(s.key)} onChange={() => toggle(list, setList, s.key)} />
-      <span><strong>{tx(s.label)}</strong>{s.sensitive && <span className="badge" style={{ marginLeft: ".4rem" }}>{tx("gevoelig")}</span>}<br /><small className="muted">{tx(s.description)}</small></span></label>
+      <span><strong>{tx(s.label)}{s.description && <InfoTip text={s.description} />}</strong>{s.sensitive && <span className="badge" style={{ marginLeft: ".4rem" }}>{tx("gevoelig")}</span>}</span></label>
   );
 
   return (
@@ -146,33 +147,31 @@ export default function SettingsBackup() {
                   <div className="stack-sm">
                   <label className="check sec-toggle">
                     <span className="switch"><input type="checkbox" checked={files} onChange={(e) => setFiles(e.target.checked)} /><span /></span>
-                    <span>{tx("Logo's, afbeeldingen en plugins meenemen")} <small className="muted">{tx("De bestanden zelf gaan in de back-up, zodat een nieuwe site er meteen hetzelfde uitziet. Het bestand wordt dan groter.")}</small></span>
+                    <span>{tx("Logo's, afbeeldingen en plugins meenemen")}<InfoTip text="De bestanden zelf gaan in de back-up, zodat een nieuwe site er meteen hetzelfde uitziet. Het bestand wordt dan groter." /></span>
                   </label>
                   <label className="check sec-toggle">
                     <span className="switch"><input type="checkbox" checked={secrets} onChange={(e) => setSecrets(e.target.checked)} /><span /></span>
-                    <span>{tx("API-sleutels meenemen")} <small className="muted">{tx("Alleen aanzetten voor een eigen, veilig bewaarde back-up: iedereen met het bestand kan de sleutels lezen.")}</small></span>
+                    <span>{tx("API-sleutels meenemen")}<InfoTip text="Alleen aanzetten voor een eigen, veilig bewaarde back-up: iedereen met het bestand kan de sleutels lezen." /></span>
                   </label>
                   </div>
                 )}
                 {cur.items.some((x) => x.key === "themepacks") && pick.includes("themepacks") && (
                   <div className="card" style={{ display: "grid", gap: ".4rem" }}>
                     <div className="row" style={{ justifyContent: "space-between" }}>
-                      <strong>{tx("Welke themapakketten")} ({themePick.length}/{themes.length})</strong>
+                      <strong>{tx("Welke themapakketten")} ({themePick.length}/{themes.length})<InfoTip text="RSTCC en Studio2 zitten altijd in het systeem en gaan niet mee. Ook of een pakket aan of uit staat gaat mee." /></strong>
                       <button type="button" className="btn sm" onClick={() => setThemePick(themePick.length === themes.length ? [] : themes.map((x) => x.key))}>{themePick.length === themes.length ? tx("Niets selecteren") : tx("Alles selecteren")}</button>
                     </div>
                     <div className="bk-cols">{themes.length ? themes.map((x) => (
                       <label key={x.key} className="check"><input type="checkbox" checked={themePick.includes(x.key)} onChange={() => toggle(themePick, setThemePick, x.key)} /><span>{x.name} <small className="muted">v{x.version}{x.enabled ? ` · ${tx("aan")}` : ` · ${tx("uit")}`}</small></span></label>
                     )) : <small className="muted">{tx("Er zijn geen themapakketten.")}</small>}</div>
-                    <small className="muted">{tx("RSTCC en Studio2 zitten altijd in het systeem en gaan niet mee. Ook of een pakket aan of uit staat gaat mee.")}</small>
                   </div>
                 )}
                 {cur.items.some((x) => x.key === "plugins") && pick.includes("plugins") && (
                   <div className="card" style={{ display: "grid", gap: ".4rem" }}>
-                    <strong>{tx("Welke plugins")}</strong>
+                    <strong>{tx("Welke plugins")}<InfoTip text="De plugin zelf (ondertekend) gaat mee als bij Overig de schakelaar Logo's, afbeeldingen en plugins meenemen aan staat. De gegevens die een plugin heeft opgeslagen, zoals advertenties, gaan niet mee." /></strong>
                     <div className="bk-cols">{plugins.length ? plugins.map((x) => (
                       <label key={x.name} className="check"><input type="checkbox" checked={plugPick.includes(x.name)} onChange={() => toggle(plugPick, setPlugPick, x.name)} /><span>{x.title} <small className="muted">{x.version}{x.enabled ? "" : ` · ${tx("uit")}`}</small></span></label>
                     )) : <small className="muted">{tx("Er zijn geen plugins geïnstalleerd.")}</small>}</div>
-                    <small className="muted">{tx("De plugin zelf (ondertekend) gaat mee als bij Overig de schakelaar Logo's, afbeeldingen en plugins meenemen aan staat. De gegevens die een plugin heeft opgeslagen, zoals advertenties, gaan niet mee.")}</small>
                   </div>
                 )}
               </>
@@ -180,12 +179,12 @@ export default function SettingsBackup() {
           })()}
           <label className="check sec-toggle">
             <span className="switch"><input type="checkbox" checked={zipPw} onChange={(e) => { setZipPw(e.target.checked); setPw(""); setPw2(""); }} /><span /></span>
-            <span>{tx("Zip beveiligen met een wachtwoord")} <small className="muted">{tx("De zip wordt versleuteld (AES-256). Bij het terugzetten wordt het wachtwoord gevraagd. Bewaar het goed: zonder wachtwoord is de back-up niet te openen.")}</small></span>
+            <span>{tx("Zip beveiligen met een wachtwoord")}<InfoTip text="De zip wordt versleuteld (AES-256). Bij het terugzetten wordt het wachtwoord gevraagd. Bewaar het goed: zonder wachtwoord is de back-up niet te openen." /></span>
           </label>
           {zipPw && (
             <label className="check sec-toggle">
               <span className="switch"><input type="checkbox" checked={useLogin} onChange={(e) => { setUseLogin(e.target.checked); setLoginPw(""); }} /><span /></span>
-              <span>{tx("Mijn inlogwachtwoord gebruiken")} <small className="muted">{tx("Het wachtwoord van de ingelogde gebruiker wordt het wachtwoord van de zip. Je vult het hier eenmalig in; het wordt gecontroleerd en niet bewaard.")}</small></span>
+              <span>{tx("Mijn inlogwachtwoord gebruiken")}<InfoTip text="Het wachtwoord van de ingelogde gebruiker wordt het wachtwoord van de zip. Je vult het hier eenmalig in; het wordt gecontroleerd en niet bewaard." /></span>
             </label>
           )}
           {zipPw && useLogin && (
@@ -207,7 +206,7 @@ export default function SettingsBackup() {
                 <label style={{ flex: 1, maxWidth: 260 }}>{tx("Herhaal wachtwoord")}<input type="password" value={pw2} onChange={(e) => setPw2(e.target.value)} autoComplete="new-password" /></label>
               </div>
               <SuggestPassword onPick={(p) => { setPw(p); setPw2(p); }} />
-              <label className="check"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /><span>{tx("Wachtwoord onthouden voor mijn account")} <small className="muted">{tx("Versleuteld bewaard op de server. Bij het terugzetten wordt het automatisch geprobeerd.")}</small></span></label>
+              <label className="check"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /><span>{tx("Wachtwoord onthouden voor mijn account")}<InfoTip text="Versleuteld bewaard op de server. Bij het terugzetten wordt het automatisch geprobeerd." /></span></label>
             </>
           )}
           <div className="row" style={{ justifyContent: "flex-start" }}>
@@ -227,7 +226,7 @@ export default function SettingsBackup() {
           </div>
           {pending && (
             <form className="row nw" style={{ justifyContent: "flex-start", flexWrap: "nowrap", alignItems: "end" }} onSubmit={(e) => { e.preventDefault(); open(pending, openPw); }}>
-              <label style={{ flex: 1, maxWidth: 320 }}>{tx("Wachtwoord van de zip")} <small className="muted">{tx("(of het inlogwachtwoord waarmee de zip is gemaakt)")}</small>
+              <label style={{ flex: 1, maxWidth: 320 }}>{tx("Wachtwoord van de zip")}<InfoTip text="(of het inlogwachtwoord waarmee de zip is gemaakt)" />
                 <input type="password" value={openPw} onChange={(e) => setOpenPw(e.target.value)} autoFocus autoComplete="off" />
               </label>
               <button className="btn primary" disabled={busy || !openPw}>{tx("Openen")}</button>

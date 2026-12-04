@@ -14,6 +14,7 @@ import { tx } from "../lib/t";
 import { IconBriefcase, IconCheck, IconGlobe, IconInfo, IconMail, IconRefresh, IconSearch, IconUsers } from "./Icons";
 import Tabs from "./Tabs";
 import KitScope from "../lib/ui-kit/KitScope";
+import InfoTip from "./InfoTip";
 
 const BOX = { border: "1px solid color-mix(in srgb, var(--blue, #2f7de1) 18%, transparent)", borderRadius: "var(--e2e-radius, 12px)", padding: ".9rem 1rem", display: "grid", gap: ".8rem", background: "color-mix(in srgb, var(--blue, #2f7de1) 6%, var(--card, #fff))" };
 const SOCIAL = { linkedin: "LinkedIn", facebook: "Facebook", instagram: "Instagram", x: "X", youtube: "YouTube", tiktok: "TikTok" };
@@ -201,9 +202,8 @@ export default function KvkSearch({ onFill, canEdit, asButton = false, initial =
   return (
     <KitScope tag="ui-card">
       <section style={BOX} data-help={tx("Zoek een Nederlands bedrijf in het Handelsregister van de KVK en vul alle gegevens in één keer in. Zoeken kost niets; de gegevens ophalen als je een bedrijf kiest kost de KVK een paar cent.")}>
-        <h4 style={{ margin: 0, fontSize: ".95rem", display: "flex", alignItems: "center", gap: ".45rem" }}><IconSearch />{tx("Zoeken in het Handelsregister (KVK)")}</h4>
+        <h4 style={{ margin: 0, fontSize: ".95rem", display: "flex", alignItems: "center", gap: ".45rem" }}><IconSearch />{tx("Zoeken in het Handelsregister (KVK)")}<InfoTip text="Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet." /></h4>
         {form}
-        <small className="muted">{tx("Zet een komma en een plaats achter de naam om alleen in die plaats te zoeken, bijvoorbeeld RST, Maarssen. Bij een website of e-mailadres wordt de website gelezen: telefoon, e-mail en btw-nummer worden dan ook ingevuld. Zoeken op een telefoonnummer kan niet.")}</small>
         {err && results === null && <div className="alert">{err}</div>}
       </section>
       {popup}

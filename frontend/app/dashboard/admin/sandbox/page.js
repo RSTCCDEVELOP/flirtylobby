@@ -15,6 +15,7 @@ import { useAuth } from "../../../../components/AuthContext";
 import Collapsible, { CollapseAll } from "../../../../components/Collapsible";
 import { api, errorText } from "../../../../lib/api";
 import { lvl } from "../../../../lib/perms";
+import InfoTip from "../../../../components/InfoTip";
 
 const SIM = [
   ["email", "E-mail", "Berichten (inlogcodes, testmail) worden niet verstuurd maar komen in het sandbox-postvak."],
@@ -70,8 +71,7 @@ export default function Sandbox() {
     <>
       <div className="page-head">
         <div>
-          <h1>{tx("Sandbox")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Testomgeving: externe diensten worden gesimuleerd, zodat je betalingen, e-mailverificaties en meer kunt uitproberen zonder dat echte API's worden aangeroepen.")}</p>
+          <h1>{tx("Sandbox")}<InfoTip text="Testomgeving: externe diensten worden gesimuleerd, zodat je betalingen, e-mailverificaties en meer kunt uitproberen zonder dat echte API's worden aangeroepen." /></h1>
         </div>
         <CollapseAll />
       </div>
@@ -89,23 +89,21 @@ export default function Sandbox() {
         </label>
         <label className="check sec-toggle">
           <span className="switch"><input type="checkbox" checked={s.button !== false} disabled={!edit} onChange={(e) => save({ button: e.target.checked })} /><span /></span>
-          <span>{tx("Sandbox-knop in de kop tonen")}
-            <small className="muted" style={{ display: "block" }}>{tx("Het label blijft in de kop staan, ook als de sandbox uit is (dan staat er LIVE), en is een knop om de sandbox aan en uit te zetten, zodat je ook live kunt testen. Alleen voor wie de sandbox mag beheren. Zet dit uit om de knop weg te halen.")}</small>
-          </span>
+          <span>{tx("Sandbox-knop in de kop tonen")}<InfoTip text="Het label blijft in de kop staan, ook als de sandbox uit is (dan staat er LIVE), en is een knop om de sandbox aan en uit te zetten, zodat je ook live kunt testen. Alleen voor wie de sandbox mag beheren. Zet dit uit om de knop weg te halen." /></span>
         </label>
-        <h3>{tx("Wat wordt gesimuleerd")}</h3>
+        <h3>{tx("Wat wordt gesimuleerd")}<InfoTip text="Niet gesimuleerd: het verplaatsen van bestanden naar S3 en het ophalen van Google Fonts. Die gebruiken nog de echte diensten." /></h3>
         <div className="bot-grid">
           {SIM.map(([k, label, hint]) => (
             <label key={k} className="check sec-toggle">
               <span className="switch"><input type="checkbox" checked={s.simulate[k]} disabled={!edit} onChange={(e) => save({ simulate: { [k]: e.target.checked } })} /><span /></span>
-              <span>{label}<small className="muted"> {hint}</small></span>
+              <span>{label}<InfoTip text={hint} /></span>
             </label>
           ))}
         </div>
         {s.simulate.payments && (
           <label className="check sec-toggle">
             <span className="switch"><input type="checkbox" checked={!!s.auto_pay} disabled={!edit} onChange={(e) => save({ auto_pay: e.target.checked })} /><span /></span>
-            <span><strong>{tx("Betalingen meteen als betaald afronden")}</strong><br /><small className="muted">{tx("Geen betaalpagina: elke betaling van de webshop, abonnementen of donaties lijkt direct gelukt, alsof de klant heeft betaald. Uit = je kiest zelf op de betaalpagina hoe de betaling afloopt.")}</small></span>
+            <span><strong>{tx("Betalingen meteen als betaald afronden")}<InfoTip text="Geen betaalpagina: elke betaling van de webshop, abonnementen of donaties lijkt direct gelukt, alsof de klant heeft betaald. Uit = je kiest zelf op de betaalpagina hoe de betaling afloopt." /></strong></span>
           </label>
         )}
         {s.simulate.payments && <div className="pay-targets">
@@ -114,20 +112,18 @@ export default function Sandbox() {
           <span className="muted">· {tx("Gesimuleerd als")} <strong>{pay.provider === "stripe" ? "Stripe" : "Mollie"}</strong></span>
         </div>}
         <div className="theme-grid">
-          <label>{tx("Vaste verificatiecode")} <small className="muted">{tx("leeg = willekeurig (zie postvak)")}</small>
+          <label>{tx("Vaste verificatiecode")}<InfoTip text="leeg = willekeurig (zie postvak)" />
             <input value={s.fixed_code} inputMode="numeric" maxLength={6} placeholder={tx("bv. 123456")} disabled={!edit} onChange={(e) => setS({ ...s, fixed_code: e.target.value })} onBlur={(e) => save({ fixed_code: e.target.value })} />
           </label>
-          <label>{tx("Land van alle bezoekers")} <small className="muted">{tx("bij gesimuleerde landcontrole")}</small>
+          <label>{tx("Land van alle bezoekers")}<InfoTip text="bij gesimuleerde landcontrole" />
             <select value={s.geo_country} disabled={!edit} onChange={(e) => save({ geo_country: e.target.value })}>
               {codes.map((c) => <option key={c} value={c}>{names[c]} ({c})</option>)}
             </select>
           </label>
         </div>
-        <p className="muted" style={{ margin: 0, fontSize: ".85rem" }}>{tx("Niet gesimuleerd: het verplaatsen van bestanden naar S3 en het ophalen van Google Fonts. Die gebruiken nog de echte diensten.")}</p>
       </Collapsible>
 
-      <Collapsible id="sandbox-codes" title={tx("Verificatiecodes en e-mail testen")}>
-        <p className="muted" style={{ margin: 0, fontSize: ".85rem" }}>{tx("Wat gebeurt er met codes en berichten (aanmelden, inloggen, e-mail en sms) zolang de sandbox aan staat?")}</p>
+      <Collapsible id="sandbox-codes" title={<>{tx("Verificatiecodes en e-mail testen")}<InfoTip text="Wat gebeurt er met codes en berichten (aanmelden, inloggen, e-mail en sms) zolang de sandbox aan staat?" /></>}>
         <div className="vis-options">{[
           ["screen", "Code in het scherm tonen", "Er wordt niets verstuurd. De code staat in het verificatiescherm met een knop Invullen, zodat je de flow snel test."],
           ["mailbox", "Naar het sandbox-postvak", "Niet echt verstuurd: e-mail en sms komen in het sandbox-postvak hieronder."],
@@ -137,26 +133,24 @@ export default function Sandbox() {
           return (
             <label key={k} className={`card vis ${cur === k ? "active" : ""}`}>
               <input type="radio" name="codes" disabled={!edit} checked={cur === k} onChange={() => save({ code_on_screen: k === "screen", simulate: { email: k !== "send", sms: k !== "send" } })} />
-              <span><strong>{tx(label)}</strong><small className="muted"> {tx(hint)}</small></span>
+              <span><strong>{tx(label)}<InfoTip text={hint} /></strong></span>
             </label>
           );
         })}</div>
         {!s.code_on_screen && !s.simulate.email && <div className="alert">{tx("Let op: e-mail en sms worden nu echt verstuurd, ook al staat de sandbox aan.")}</div>}
       </Collapsible>
 
-      <Collapsible id="sandbox-override" title={tx("Override (uitzonderingen op de regels)")}>
-        <p className="muted" style={{ margin: 0, fontSize: ".85rem" }}>{tx("Uitzonderingen op de beveiligingsregels, handig om te testen of voor vaste testaccounts.")}</p>
+      <Collapsible id="sandbox-override" title={<>{tx("Override (uitzonderingen op de regels)")}<InfoTip text="Uitzonderingen op de beveiligingsregels, handig om te testen of voor vaste testaccounts." /></>}>
         <label className="check sec-toggle">
           <span className="switch"><input type="checkbox" checked={s.override_on !== false} disabled={!edit} onChange={(e) => save({ override_on: e.target.checked })} /><span /></span>
-          <span><strong>{tx("Override gebruiken")}</strong><br /><small className="muted">{tx("Uit = de lijst hieronder telt niet mee: ook deze adressen doen de verificatie, ook als de sandbox aan staat.")}</small></span>
+          <span><strong>{tx("Override gebruiken")}<InfoTip text="Uit = de lijst hieronder telt niet mee: ook deze adressen doen de verificatie, ook als de sandbox aan staat." /></strong></span>
         </label>
-        <label>{tx("E-mailadressen zonder verificatie")}
+        <label>{tx("E-mailadressen zonder verificatie")}<InfoTip text="Deze adressen hoeven geen verificatie te doen, ook al wordt die gevraagd: niet bij aanmelden (geen e-mail- of sms-code), niet bij inloggen (geen 2-staps code, geen bevestiging van het e-mailadres) en de verplichte 2-staps-instelling wordt overgeslagen. Gescheiden door een komma." />
           <input value={mails} disabled={!edit} placeholder="test@voorbeeld.nl, demo@voorbeeld.nl" onChange={(e) => setMails(e.target.value)} onBlur={() => save({ override_emails: mails })} />
         </label>
-        <p className="muted" style={{ margin: 0, fontSize: ".82rem" }}>{tx("Deze adressen hoeven geen verificatie te doen, ook al wordt die gevraagd: niet bij aanmelden (geen e-mail- of sms-code), niet bij inloggen (geen 2-staps code, geen bevestiging van het e-mailadres) en de verplichte 2-staps-instelling wordt overgeslagen. Gescheiden door een komma.")}</p>
         <label className="check sec-toggle">
           <span className="switch"><input type="checkbox" checked={!!s.override_always} disabled={!edit} onChange={(e) => save({ override_always: e.target.checked })} /><span /></span>
-          <span><strong>{tx("Ook actief als de sandbox uit staat")}</strong><br /><small className="muted">{tx("Uit = de override werkt alleen zolang de sandbox aan staat. Aan = ook op de echte website; gebruik dit alleen voor adressen van jezelf.")}</small></span>
+          <span><strong>{tx("Ook actief als de sandbox uit staat")}<InfoTip text="Uit = de override werkt alleen zolang de sandbox aan staat. Aan = ook op de echte website; gebruik dit alleen voor adressen van jezelf." /></strong></span>
         </label>
         {s.override_always && mails.trim() && !s.enabled && <div className="alert">{tx("Let op: de override is nu actief op de echte website. Deze adressen kunnen zonder verificatie inloggen en zich aanmelden.")}</div>}
       </Collapsible>

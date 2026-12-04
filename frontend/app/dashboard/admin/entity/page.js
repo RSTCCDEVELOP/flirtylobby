@@ -14,6 +14,7 @@ import { Busy } from "../../../../components/PageLoader";
 import { api, errorText } from "../../../../lib/api";
 import { lvl } from "../../../../lib/perms";
 import { tx } from "../../../../lib/t";
+import InfoTip from "../../../../components/InfoTip";
 
 // The entities (module Entiteit) as a list like Users: the entity of the website itself (the first row) and the others that users, user groups and later orders (webshop, e-commerce) belong to.
 // A row opens its own screen to edit (edit/page.js); this page only lists, searches, adds and deletes.
@@ -28,8 +29,7 @@ export default function EntityPage() {
     <>
       <div className="page-head">
         <div>
-          <h1>{word}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Gegevens van de {0} achter deze website en van andere bedrijven en organisaties: naam, adres, contact en registratie. Kies een rij om te bewerken. Je kunt ze in elke tekst gebruiken als variabele, zoals {1}.", word.toLowerCase(), "{{organisatie.naam}}")}</p>
+          <h1>{word}<InfoTip text={tx("Gegevens van de {0} achter deze website en van andere bedrijven en organisaties: naam, adres, contact en registratie. Kies een rij om te bewerken. Je kunt ze in elke tekst gebruiken als variabele, zoals {1}.", word.toLowerCase(), "{{organisatie.naam}}")} raw /></h1>
         </div>
       </div>
       {!e.filled && <div className="alert" role="status" style={{ marginBottom: "1rem" }}>{tx("Er is nog geen {0} ingesteld. Vul de naam in en sla op: de creator en de teksten van de website gebruiken de gegevens.", word.toLowerCase())}</div>}

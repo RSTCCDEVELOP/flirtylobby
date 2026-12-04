@@ -9,6 +9,7 @@
 
 import { tx } from "../../../../lib/t";
 import { useCallback, useEffect, useRef, useState } from "react";
+import InfoTip from "../../../../components/InfoTip";
 import Collapsible from "../../../../components/Collapsible";
 import { useAuth } from "../../../../components/AuthContext";
 import { lvl } from "../../../../lib/perms";
@@ -121,8 +122,7 @@ export default function BackupsAdmin() {
   const canEdit = L >= 2, canManage = L >= 3;
   return (
     <>
-      <h1>{tx("Backup")}</h1>
-      <p className="muted">{tx("Een backup bevat je pagina's, menu's, teksten, afbeeldingen en video's, het gekozen thema en de instellingen van modules en plugins. De standaardgegevens van easy2edit zelf (standaardpagina's, ingebouwde thema's) zitten er niet in, tenzij je ze hebt aangepast; zo kan een backup de werking van de engine niet verstoren.")}</p>
+      <h1>{tx("Backup")}<InfoTip text="Een backup bevat je pagina's, menu's, teksten, afbeeldingen en video's, het gekozen thema en de instellingen van modules en plugins. De standaardgegevens van easy2edit zelf (standaardpagina's, ingebouwde thema's) zitten er niet in, tenzij je ze hebt aangepast; zo kan een backup de werking van de engine niet verstoren." /></h1>
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
 
       <Collapsible id="backup-now" title={tx("Nu een backup maken")}>
@@ -139,8 +139,7 @@ export default function BackupsAdmin() {
         {busy === "now" && <div className="imp-bar imp-wait" role="progressbar"><span /></div>}
       </Collapsible>
 
-      <Collapsible id="backup-jobs" title={tx("Automatische backups")}>
-        <p className="muted" style={{ margin: 0 }}>{tx("Kies per dag, per week en per maand of er een backup wordt gemaakt. Bij een nieuwe backup wordt de oudste boven het aantal dat je bewaart verwijderd.")}</p>
+      <Collapsible id="backup-jobs" title={<>{tx("Automatische backups")}<InfoTip text="Kies per dag, per week en per maand of er een backup wordt gemaakt. Bij een nieuwe backup wordt de oudste boven het aantal dat je bewaart verwijderd." /></>}>
         <div className="theme-grid" style={{ marginTop: ".6rem" }}>
           {d.jobs.map((j) => (
             <div key={j.frequency} className="card" style={{ display: "grid", gap: ".6rem", alignContent: "start" }}>
@@ -187,14 +186,13 @@ export default function BackupsAdmin() {
       {asTemplate && <BackupTemplate backup={asTemplate} onClose={() => setAsTemplate(null)} />}
 
       {d.superadmin && lim && (
-        <Collapsible id="backup-limits" title={tx("Limieten (superadmin)")}>
-          <p className="muted" style={{ margin: 0 }}>{tx("Hoeveel backups een beheerder per soort mag bewaren. Staat een beheerder hoger ingesteld, dan geldt deze limiet. Een lagere limiet verwijdert meteen de oudste backups.")}</p>
+        <Collapsible id="backup-limits" title={<>{tx("Limieten (superadmin)")}<InfoTip text="Hoeveel backups een beheerder per soort mag bewaren. Staat een beheerder hoger ingesteld, dan geldt deze limiet. Een lagere limiet verwijdert meteen de oudste backups." /></>}>
           <div className="theme-grid" style={{ marginTop: ".6rem" }}>
             {[["daily", "Per dag"], ["weekly", "Per week"], ["monthly", "Per maand"], ["manual", "Handmatig"]].map(([k, l]) => (
               <label key={k}>{tx(l)}<input type="number" min={1} max={365} value={lim[k]} onChange={(e) => setLim({ ...lim, [k]: Number(e.target.value) })} /></label>
             ))}
           </div>
-          <Sw checked={!!lim.include_secrets} onChange={(v) => setLim({ ...lim, include_secrets: v })} label={<span>{tx("API keys en andere geheimen in de backup opnemen")} <small className="muted">{tx("handig bij een complete herstart, maar het bestand moet dan goed bewaard worden")}</small></span>} />
+          <Sw checked={!!lim.include_secrets} onChange={(v) => setLim({ ...lim, include_secrets: v })} label={<span>{tx("API keys en andere geheimen in de backup opnemen")}<InfoTip text="handig bij een complete herstart, maar het bestand moet dan goed bewaard worden" /></span>} />
           <div className="row" style={{ justifyContent: "flex-start" }}><button type="button" className="btn primary" disabled={!!busy} onClick={saveLimits}>{tx("Opslaan")}</button></div>
         </Collapsible>
       )}

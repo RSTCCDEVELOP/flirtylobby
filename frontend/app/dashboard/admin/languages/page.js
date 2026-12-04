@@ -19,6 +19,7 @@ import TableView from "../../../../components/TableView";
 import { useView } from "../../../../lib/useView";
 import { api, apiBase, errorText, getToken } from "../../../../lib/api";
 import { alertDialog, confirmDialog } from "../../../../lib/dialog";
+import InfoTip from "../../../../components/InfoTip";
 
 export default function Languages() {
   const tv = useView("languages", "list");
@@ -77,8 +78,8 @@ export default function Languages() {
 
   return (
     <>
-      <h1>{tx("Talen")}</h1>
-      <p className="muted">{tx("Zet talen aan voor de website en kies de standaardtaal.")} {tx("{0} van {1} actief.", enabledCount, langs.length)}</p>
+      <h1>{tx("Talen")}<InfoTip text="Zet talen aan voor de website en kies de standaardtaal." /></h1>
+      <p className="muted">{tx("{0} van {1} actief.", enabledCount, langs.length)}</p>
       {error && <div className="alert">{error}</div>}
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
 
@@ -120,8 +121,7 @@ export default function Languages() {
       </Collapsible>
 
       {L >= 2 && (
-        <Collapsible id="languages-packages" title={tx("Taalpakketten")}>
-          <p className="muted" style={{ margin: 0 }}>{tx("Een taal is een pakket: een zipbestand met een map per taal, en daarin language.json met de naam en alle vertalingen van de interface. Importeer één taal of alle talen tegelijk; een bestaande taal wordt vervangen, een nieuwe taal komt uit.")}</p>
+        <Collapsible id="languages-packages" title={<>{tx("Taalpakketten")}<InfoTip text="Een taal is een pakket: een zipbestand met een map per taal, en daarin language.json met de naam en alle vertalingen van de interface. Importeer één taal of alle talen tegelijk; een bestaande taal wordt vervangen, een nieuwe taal komt uit." /></>}>
           <div className="row" style={{ marginTop: ".5rem" }}>
             <ResourceButtons kind="languages" onChanged={() => window.location.reload()} />
             <button type="button" className="btn" disabled={busy} onClick={() => fileIn.current?.click()}>{tx("Taal importeren (.zip)")}</button>
@@ -136,8 +136,7 @@ export default function Languages() {
         </Collapsible>
       )}
 
-      <Collapsible id="languages-switcher" title={tx("Taalkeuze in de header")}>
-        <p className="muted" style={{ margin: 0 }}>{tx("Kies hoe bezoekers van taal wisselen. De keuze verschijnt alleen als er meer dan één taal aan staat.")}</p>
+      <Collapsible id="languages-switcher" title={<>{tx("Taalkeuze in de header")}<InfoTip text="Kies hoe bezoekers van taal wisselen. De keuze verschijnt alleen als er meer dan één taal aan staat." /></>}>
         <div className="popup-presets">
           {[["dropdown", tx("Tekst (pulldown)"), tx("Een keuzelijst met de naam van de taal")], ["flags", tx("Vlaggetjes"), tx("Een rij kleine vlaggen, één per taal")]].map(([v, title, hint]) => (
             <button key={v} type="button" className="card" disabled={L < 2} onClick={() => chooseSwitcher(v)}

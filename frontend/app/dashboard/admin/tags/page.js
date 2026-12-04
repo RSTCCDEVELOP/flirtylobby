@@ -19,6 +19,7 @@ import { confirmDialog } from "../../../../lib/dialog";
 import { lvl } from "../../../../lib/perms";
 import KitScope from "../../../../lib/ui-kit/KitScope";
 import { tx } from "../../../../lib/t";
+import InfoTip from "../../../../components/InfoTip";
 
 // Tags (module Tags): a tag has a name, a colour and a scope; it can be put on any part of easy2edit. The scope decides where it may be used:
 // everywhere (global), only on the parts of chosen modules, or only on the parts of chosen plugins. The tags are put on things in their own screens (users, entities ...).
@@ -135,8 +136,7 @@ export default function TagsPage() {
     <KitScope tag="ui-tag">
       <div className="page-head">
         <div>
-          <h1>{tx("Tags")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Tags met een kleur voor alle onderdelen van easy2edit. Een tag geldt overal, voor één of meer modules of voor één of meer plugins. Je hangt ze aan gebruikers, entiteiten en meer in hun eigen scherm.")}</p>
+          <h1>{tx("Tags")}<InfoTip text="Tags met een kleur voor alle onderdelen van easy2edit. Een tag geldt overal, voor één of meer modules of voor één of meer plugins. Je hangt ze aan gebruikers, entiteiten en meer in hun eigen scherm." /></h1>
         </div>
       </div>
       {msg && <div className={msg.ok ? "alert ok" : "alert"} style={{ marginBottom: ".8rem" }}>{msg.text}</div>}

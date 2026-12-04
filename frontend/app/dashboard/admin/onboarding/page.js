@@ -13,6 +13,7 @@ import { money } from "../../../../lib/format";
 import { tx } from "../../../../lib/t";
 import Loading from "../../../../components/Loading";
 import { IconBolt, IconBriefcase, IconCheck, IconRefresh, IconRocket } from "../../../../components/Icons";
+import InfoTip from "../../../../components/InfoTip";
 
 const PERIODS = [[1, "per maand"], [3, "per kwartaal"], [12, "per jaar"]];
 const PANEL = { background: "color-mix(in srgb, var(--blue) 7%, var(--card))", border: "1px solid color-mix(in srgb, var(--blue) 16%, var(--line))", borderRadius: "calc(var(--radius) + 4px)", padding: "1.1rem 1.3rem" };
@@ -54,8 +55,7 @@ export default function OnboardingPage() {
     <div style={{ display: "grid", gap: "1rem" }}>
       <div style={{ ...PANEL, display: "flex", gap: "1rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
         <div style={{ minWidth: 0 }}>
-          <h1 style={{ margin: 0 }}>{tx("Onboarding")}</h1>
-          <p className="muted" style={{ margin: ".3rem 0 0", maxWidth: "46rem" }}>{tx("Start de onboarding opnieuw met de gegevens die er zijn. Zo kun je je licentie upgraden, de hosting wijzigen, of je naam en adres bijwerken. Wat verandert gaat ook naar de easy2edit server; je id en easy2edit id blijven hetzelfde.")}</p>
+          <h1 style={{ margin: 0 }}>{tx("Onboarding")}<InfoTip text="Start de onboarding opnieuw met de gegevens die er zijn. Zo kun je je licentie upgraden, de hosting wijzigen, of je naam en adres bijwerken. Wat verandert gaat ook naar de easy2edit server; je id en easy2edit id blijven hetzelfde." /></h1>
         </div>
         <button type="button" className="btn primary" onClick={() => open()}><IconRocket /> {tx("Onboarding starten")}</button>
       </div>
@@ -68,13 +68,11 @@ export default function OnboardingPage() {
         </div>
       ) : <div className="alert">{tx("Er is nog geen licentie. De onboarding maakt hem aan.")}</div>}
       <div className="cards" style={{ marginTop: 0 }}>
-        <Card icon={<IconBriefcase />} title={tx("Gegevens controleren en bijwerken")}>
-          <p className="muted" style={{ margin: 0 }}>{tx("Naam, adres en contactpersoon. Veranderingen gaan ook naar de easy2edit server.")}</p>
+        <Card icon={<IconBriefcase />} title={<>{tx("Gegevens controleren en bijwerken")}<InfoTip text="Naam, adres en contactpersoon. Veranderingen gaan ook naar de easy2edit server." /></>}>
           <div><button type="button" className="btn" onClick={() => open()}>{tx("Gegevens openen")}</button></div>
         </Card>
         {has && (
-          <Card icon={<IconBolt />} title={tx("Licentie upgraden")}>
-            <p className="muted" style={{ margin: 0 }}>{tx("Gebruik je meer modules of plugins dan waar je licentie op is berekend? Controleer de prijs en werk de licentie bij.")}</p>
+          <Card icon={<IconBolt />} title={<>{tx("Licentie upgraden")}<InfoTip text="Gebruik je meer modules of plugins dan waar je licentie op is berekend? Controleer de prijs en werk de licentie bij." /></>}>
             <div><button type="button" className="btn" disabled={busy === "price"} onClick={() => checkPrice()}>{busy === "price" ? tx("Bezig…") : tx("Prijs controleren")}</button></div>
           </Card>
         )}

@@ -15,6 +15,7 @@ import { api, errorText, mediaUrl } from "../../../../lib/api";
 import { lvl } from "../../../../lib/perms";
 import TagModal from "../../../../components/TagModal";
 import { IconImage, IconGrid } from "../../../../components/Icons";
+import InfoTip from "../../../../components/InfoTip";
 import Tabs from "../../../../components/Tabs";
 import MediaViewEditor from "../../../../components/MediaViewEditor";
 
@@ -84,8 +85,7 @@ function MediaObjects({ canEdit, canManage, setMsg }) {
       {make && (
         <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget && !busy) setMake(null); }}>
           <div className="card modal" role="dialog" aria-label={tx("Voorbeelden maken")}>
-            <h2 style={{ margin: 0 }}>{tx("Voorbeelden maken")}</h2>
-            <p className="muted" style={{ margin: 0 }}>{tx("Je krijgt een fotoboek, een beeldcarrousel, een fotomuur en een diavoorstelling. Hoeveel voorbeeldfoto's moeten er gemaakt worden? De foto's komen in je mediabibliotheek met de tag demo.")}</p>
+            <h2 style={{ margin: 0 }}>{tx("Voorbeelden maken")}<InfoTip text="Je krijgt een fotoboek, een beeldcarrousel, een fotomuur en een diavoorstelling. Hoeveel voorbeeldfoto's moeten er gemaakt worden? De foto's komen in je mediabibliotheek met de tag demo." /></h2>
             <label>{tx("Aantal voorbeeldfoto's")}
               <span className="row" style={{ gap: ".6rem" }}><input type="range" min={4} max={48} step={4} value={make.count} onChange={(e) => setMake({ count: Number(e.target.value) })} style={{ flex: 1 }} disabled={!!busy} /><strong>{make.count}</strong></span>
             </label>
@@ -98,11 +98,10 @@ function MediaObjects({ canEdit, canManage, setMsg }) {
       {ask && (
         <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) setAsk(null); }}>
           <div className="card modal" role="dialog" aria-label={tx("Wat wil je verwijderen?")}>
-            <h2 style={{ margin: 0 }}>{tx("Wat wil je verwijderen?")}</h2>
+            <h2 style={{ margin: 0 }}>{tx("Wat wil je verwijderen?")}<InfoTip text="Je eigen foto's en media-onderdelen blijven altijd staan: alleen wat de voorbeelden hebben gemaakt kan worden verwijderd." /></h2>
             {[["views", "Voorbeeld-onderdelen (fotoboek, carrousel ...)"], ["images", "Voorbeeldfoto's"]].map(([k, l]) => (
               <label key={k} className="check"><input type="checkbox" checked={!!ask.pick[k]} disabled={!ask.counts[k]} onChange={(e) => setAsk({ ...ask, pick: { ...ask.pick, [k]: e.target.checked } })} /> {tx(l)} <small className="muted">({ask.counts[k] || 0})</small></label>
             ))}
-            <small className="muted">{tx("Je eigen foto's en media-onderdelen blijven altijd staan: alleen wat de voorbeelden hebben gemaakt kan worden verwijderd.")}</small>
             <div className="row"><button className="btn" onClick={() => setAsk(null)}>{tx("Annuleren")}</button><button className="btn danger" onClick={doRemove} disabled={!Object.values(ask.pick).some(Boolean)}>{tx("Verwijderen")}</button></div>
           </div>
         </div>
@@ -199,8 +198,7 @@ export default function Media() {
       {over && <div className="media-drop-hint"><IconImage width={42} height={42} /><strong>{tx("Laat de bestanden los om te uploaden")}</strong></div>}
       <div className="page-head">
         <div>
-          <h1>{tx("Media")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{s3On ? tx("Alle afbeeldingen en video's. Elk bestand staat op één plek: lokaal of op S3.") : tx("Alle afbeeldingen en video's van de website.")}</p>
+          <h1>{tx("Media")}<InfoTip text={s3On ? tx("Alle afbeeldingen en video's. Elk bestand staat op één plek: lokaal of op S3.") : tx("Alle afbeeldingen en video's van de website.")} raw /></h1>
         </div>
         <div className="row">
           <input ref={input} type="file" accept="image/*,video/*" multiple hidden onChange={upload} />
@@ -260,7 +258,7 @@ export default function Media() {
       {data.can_user_data && (
         <label className="check sec-toggle" style={{ margin: ".5rem 0" }}>
           <span className="switch"><input type="checkbox" checked={userData} onChange={(e) => setUserData(e.target.checked)} /><span /></span>
-          <span>{tx("Gebruikersgegevens tonen")} <small className="muted">{tx("Foto's en bestanden van gebruikers (profielfoto's, chat) staan niet in de bibliotheek, tenzij je dit als superuser aanzet.")}</small></span>
+          <span>{tx("Gebruikersgegevens tonen")}<InfoTip text="Foto's en bestanden van gebruikers (profielfoto's, chat) staan niet in de bibliotheek, tenzij je dit als superuser aanzet." /></span>
         </label>
       )}
 

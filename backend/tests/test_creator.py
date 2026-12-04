@@ -219,3 +219,10 @@ def test_deleting_a_reseller_moves_its_orders_and_websites_or_removes_them(serve
     r = c.delete(f"/api/system/resellers/{keep.pk}/?people=1").json()
     assert r["removed_orders"] == 1 and r["persons"]["deleted"] == 1 and r["entities"]["deleted"] == 1
     assert not InstallOrder.objects.exists() and not User.objects.filter(pk=pid).exists() and not Entity.objects.filter(pk=eid).exists()
+
+
+def test_the_pdf_name_has_the_company_and_the_address():
+    from apps.core import creator
+
+    assert creator.pdf_name("171-297", {"company_name": "RST Coaching & Consultancy B.V.", "frontend_url": "https://www.rstcc.net/x"}) == "easy2edit-order-RST-Coaching-Consultancy-B.V-rstcc.net-171-297.pdf"
+    assert creator.pdf_name("171-297", {}) == "easy2edit-order-171-297.pdf"

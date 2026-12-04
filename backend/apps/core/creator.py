@@ -396,6 +396,18 @@ def mine(user):
     return out
 
 
+def pdf_name(code, data=None):
+    """The file name of the order PDF: easy2edit-order-<company>-<website address>-<code>.pdf (the parts that are known), safe for every system."""
+    import re as _re
+
+    d = data or {}
+    slug = lambda v, n: _re.sub(r"[^A-Za-z0-9.]+", "-", str(v or "")).strip("-.")[:n]  # noqa: E731
+    host = _re.sub(r"^[a-z]+://", "", str(d.get("frontend_url") or "").strip().lower()).split("/")[0]
+    host = host[4:] if host.startswith("www.") else host
+    parts = [p for p in (slug(d.get("company_name"), 40), slug(host, 60), slug(code, 20)) if p]
+    return "easy2edit-order-" + "-".join(parts) + ".pdf" if parts else "easy2edit-order.pdf"
+
+
 def brief(o):
     d = o.data or {}
     state = "expired" if o.status == "open" and o.expires_at and o.expires_at < timezone.now() else o.status

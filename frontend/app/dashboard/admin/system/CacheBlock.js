@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 import Collapsible from "../../../../components/Collapsible";
 import { api, errorText } from "../../../../lib/api";
 import { tx } from "../../../../lib/t";
+import InfoTip from "../../../../components/InfoTip";
 import Loading from "../../../../components/Loading";
 import { confirmDialog } from "../../../../lib/dialog";
 import { useAuth } from "../../../../components/AuthContext";
@@ -59,8 +60,7 @@ export default function CacheBlock({ form, setForm }) {
     <Collapsible id="sys-cache" title={tx("Cache")}>
       <div className="cache-cols">
         <section className="cache-card" style={{ display: "grid", gap: ".6rem", alignContent: "start" }}>
-          <h4 style={{ margin: 0 }}>{tx("Systeemcache")}</h4>
-          <p className="muted" style={{ margin: 0 }}>{tx("De instellingen en de openbare antwoorden die elke bezoeker vraagt worden even bewaard. Zo doet de website minder database-vragen: sneller en zuiniger. Een wijziging van een beheerder wist de cache meteen. Standaard aan, 5 minuten.")}</p>
+          <h4 style={{ margin: 0 }}>{tx("Systeemcache")}<InfoTip text="De instellingen en de openbare antwoorden die elke bezoeker vraagt worden even bewaard. Zo doet de website minder database-vragen: sneller en zuiniger. Een wijziging van een beheerder wist de cache meteen. Standaard aan, 5 minuten." /></h4>
           <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={on} onChange={(e) => setForm({ ...form, system_cache: e.target.checked })} /><span /></span><span>{tx("Systeemcache gebruiken")}</span></label>
           <label style={{ maxWidth: 280, opacity: on ? 1 : .5 }}>{tx("Bewaren gedurende")}
             <select value={SECONDS.includes(secs) ? secs : 60} disabled={!on} onChange={(e) => setForm({ ...form, system_cache_seconds: e.target.value })}>
@@ -80,7 +80,7 @@ export default function CacheBlock({ form, setForm }) {
                   <label key={k} className="check sec-toggle"><span><input type="radio" name="cache_backend" checked={backend === k} disabled={c.locked_by_env} onChange={() => setBackend(k)} /></span><span><strong>{tx(NAMES[k])}</strong><br /><small className="muted">{tx(WHY[k])}</small></span></label>
                 ))}
               </div>
-              {backend === "redis" && <label>{tx("Adres van Redis")}<input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="redis://localhost:6379/1" disabled={c.locked_by_env} /><small className="muted">{tx("Leeg laten: de Redis op deze server (redis://localhost:6379/1).")}</small></label>}
+              {backend === "redis" && <label>{tx("Adres van Redis")}<InfoTip text="Leeg laten: de Redis op deze server (redis://localhost:6379/1)." /><input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="redis://localhost:6379/1" disabled={c.locked_by_env} /></label>}
               {c.locked_by_env && <p className="muted" style={{ margin: 0 }}>{tx("Deze keuze staat vast in de omgeving van de server (CACHE_BACKEND).")}</p>}
               {c.fallback && <p style={{ margin: 0, color: "var(--danger, #dc2626)" }} role="alert">{tx("Redis antwoordt niet: de server gebruikt tijdelijk de database. Start Redis of kies een andere cache.")}</p>}
               {c.restart_needed && <p style={{ margin: 0, color: "var(--warn, #d97706)" }}>{tx("Opgeslagen. De nieuwe cache gaat in na een herstart van de server.")}</p>}

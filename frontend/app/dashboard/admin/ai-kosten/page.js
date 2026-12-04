@@ -16,6 +16,7 @@ import Tabs from "../../../../components/Tabs";
 import { BarList, Columns, Donut, GROUPS, Kpi, KpiGrid, Legend, Stacked, money, num, short } from "../../../../components/AiCharts";
 
 import Loading from "../../../../components/Loading";
+import InfoTip from "../../../../components/InfoTip";
 const PERIODS = [["day", "Laatste 24 uur"], ["week", "Laatste 7 dagen"], ["month", "Laatste 30 dagen"], ["quarter", "Laatste 90 dagen"], ["year", "Laatste jaar"]];
 const DAYS = ["ma", "di", "wo", "do", "vr", "za", "zo"];
 
@@ -26,8 +27,7 @@ export default function AiKosten() {
   const fail = (e) => setMsg({ ok: false, text: errorText(e) });
   return (
     <>
-      <h1>{tx("AI-kosten")}</h1>
-      <p className="muted">{tx("Wat de AI kost, live per verzoek, in overzichten en in statistieken. Alles in de valuta van de website en inclusief marge.")}</p>
+      <h1>{tx("AI-kosten")}<InfoTip text="Wat de AI kost, live per verzoek, in overzichten en in statistieken. Alles in de valuta van de website en inclusief marge." /></h1>
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
       <Tabs value={tab} onChange={setTab} tabs={[["live", "Live"], ["overview", "Overzicht"], ["stats", "Statistieken"]]} />
       <KitScope bridge className="stack">

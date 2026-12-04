@@ -13,6 +13,7 @@ import Tabs from "../../../../components/Tabs";
 import { useAuth } from "../../../../components/AuthContext";
 import { api, errorText } from "../../../../lib/api";
 import { tx } from "../../../../lib/t";
+import InfoTip from "../../../../components/InfoTip";
 
 // The designer LLM to read (superadmin+ only): the designs of the library with their layout, width, container, backgrounds, header and sections, the options with their allowed values, the components,
 // the questions that the designer asks and the texts that the designer is given. Nothing can be changed here: the library is made in the code (backend/apps/core/design_models).
@@ -68,8 +69,8 @@ export default function DesignerLlmPage() {
   const o = data.options;
   return (
     <>
-      <div className="page-head"><div><h1>{tx("Designer LLM")}</h1>
-        <p className="muted" style={{ margin: 0 }}>{tx("Alles wat de designer weet en kan, om terug te lezen. Alleen om te bekijken: de designs staan in de code.")} {data.counts.models} {tx("designs")}, {data.counts.buildable} {tx("te maken")}, {data.counts.components} {tx("componenten")}.</p></div></div>
+      <div className="page-head"><div><h1>{tx("Designer LLM")}<InfoTip text="Alles wat de designer weet en kan, om terug te lezen. Alleen om te bekijken: de designs staan in de code." /></h1>
+        <p className="muted" style={{ margin: 0 }}>{data.counts.models} {tx("designs")}, {data.counts.buildable} {tx("te maken")}, {data.counts.components} {tx("componenten")}.</p></div></div>
       <div className="card" style={{ padding: "1rem", display: "grid", gap: ".8rem" }}>
         <Tabs value={tab} onChange={setTab} tabs={[["designs", "Designs"], ["options", "Opties"], ["components", "Componenten"], ["ask", "Vragen"], ["texts", "Teksten voor de LLM"], ["knowledge", "Kennis"]]} />
         {(tab === "designs" || tab === "components") && <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Zoeken")} aria-label={tx("Zoeken")} data-help={tx("Zoekt in de naam, de sleutel, de beschrijving en de labels.")} style={{ maxWidth: 360 }} />}
@@ -87,8 +88,7 @@ export default function DesignerLlmPage() {
           {o.theme.map((t) => <Row key={t.key} k={t.key}>{t.label} · {tx("standaard")}: {String(t.default)}{t.choices?.length ? <> · <Chips items={t.choices} /></> : null}</Row>)}
         </div>}
         {tab === "options" && data.master && <div>
-          <h3 style={{ margin: "1rem 0 .3rem" }}>{tx("Parameters van de master prompt")}</h3>
-          <p className="muted">{tx("Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen).")}</p>
+          <h3 style={{ margin: "1rem 0 .3rem" }}>{tx("Parameters van de master prompt")}<InfoTip text="Wat de master prompt adviseert, en wat het in easy2edit werkelijk is (gecontroleerd, niet aangenomen)." /></h3>
           {data.master.parameters.map((x) => <Row key={x.name} k={x.name}><span className={`badge ${x.status === "full" ? "" : "warn"}`}>{x.status === "full" ? tx("Ja") : tx("Deels")}</span> {x.values} → {x.maps_to}</Row>)}
           <h3 style={{ margin: "1rem 0 .3rem" }}>{tx("Hero-concepten")}</h3>
           {data.master.heroes.map((x) => <Row key={x.id} k={x.id}>{x.name} · <span className={`badge ${x.status === "full" ? "" : x.status === "gap" ? "bad" : "warn"}`}>{x.status === "full" ? tx("Ja") : x.status === "gap" ? tx("Ontbreekt") : tx("Deels")}</span> <Chips items={x.components} /></Row>)}

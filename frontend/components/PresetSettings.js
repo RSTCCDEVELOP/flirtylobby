@@ -16,6 +16,7 @@ import PresetDesign from "./PresetDesign";
 import PresetPlugins from "./PresetPlugins";
 import Tabs from "./Tabs";
 import { PresetIcon } from "./Icons";
+import InfoTip from "./InfoTip";
 
 // The settings of one standard installation in a pop-up (tabs): who sees it and when it is offered, the AI of the installation (credit and the amounts of a top-up),
 // the modules, and the demo data. p = the installation as the list has it; the callbacks do the work in the list.
@@ -88,35 +89,34 @@ export default function PresetSettings({ p, manage, adminOnly, demo, onRelease, 
             {manage && (
               <label className="check sec-toggle">
                 <span className="switch"><input type="checkbox" checked={!!p.admin} onChange={(e) => onRelease(p, e.target.checked)} /><span /></span>
-                <span>{tx("Zichtbaar in de admin")}<small className="muted" style={{ display: "block" }}>{tx("Ook beheerders (admin) kunnen deze installatie instellen.")}</small></span>
+                <span>{tx("Zichtbaar in de admin")}<InfoTip text="Ook beheerders (admin) kunnen deze installatie instellen." /></span>
               </label>
             )}
             {manage && !adminOnly && (
               <label className="check sec-toggle" title={tx("Vink aan welke installaties worden aangeboden als er nog niets is geïnstalleerd. Er is er altijd minstens één.")}>
                 <span className="switch"><input type="checkbox" checked={!!p.default} onChange={(e) => onDefault(p, e.target.checked)} /><span /></span>
-                <span>{tx("Aanbieden bij eerste installatie")}<small className="muted" style={{ display: "block" }}>{tx("Wordt aangeboden als er nog niets is geïnstalleerd. Er is er altijd minstens één.")}</small></span>
+                <span>{tx("Aanbieden bij eerste installatie")}<InfoTip text="Wordt aangeboden als er nog niets is geïnstalleerd. Er is er altijd minstens één." /></span>
               </label>
             )}
             </div>
             {p.active && manage && <div><button type="button" className="btn danger" disabled={!!busy} onClick={() => { onClose(); onUnapply(p); }}>{tx("Installatie verwijderen")}</button></div>}
           </>)}
           {tab === "setup" && canSetup && (<>
-            <h3 style={{ margin: 0 }}>{tx("Opties")}</h3>
-            <p className="muted" style={{ margin: 0 }}>{tx("Wat het dashboard van deze installatie laat zien. Staat een optie aan, dan staat hij in het linker menu en als tegel.")}</p>
+            <h3 style={{ margin: 0 }}>{tx("Opties")}<InfoTip text="Wat het dashboard van deze installatie laat zien. Staat een optie aan, dan staat hij in het linker menu en als tegel." /></h3>
             {!su ? <p className="muted">{tx("Bezig…")}</p> : (<>
               <div className="pgs-cols">
               <label className="check sec-toggle">
                 <span className="switch"><input type="checkbox" checked={su.users} onChange={(e) => setSu({ ...su, users: e.target.checked })} /><span /></span>
-                <span>{tx("Users op het dashboard")}<small className="muted" style={{ display: "block" }}>{tx("Users en User groups staan in het linker menu en als tegel.")}</small></span>
+                <span>{tx("Users op het dashboard")}<InfoTip text="Users en User groups staan in het linker menu en als tegel." /></span>
               </label>
               <label className="check sec-toggle">
                 <span className="switch"><input type="checkbox" checked={su.entity} onChange={(e) => setSu({ ...su, entity: e.target.checked })} /><span /></span>
-                <span>{tx("Entiteit op het dashboard")}<small className="muted" style={{ display: "block" }}>{tx("Geef de entiteit een naam: die naam staat in het linker menu en op de tegel. Standaard: Bedrijf.")}</small></span>
+                <span>{tx("Entiteit op het dashboard")}<InfoTip text="Geef de entiteit een naam: die naam staat in het linker menu en op de tegel. Standaard: Bedrijf." /></span>
               </label>
               {ac && ac.summary && (
                 <label className="check sec-toggle">
                   <span className="switch"><input type="checkbox" checked={ac.auto} onChange={(e) => { setAc({ ...ac, auto: e.target.checked }); }} /><span /></span>
-                  <span>{tx("Rechten en groepen meenemen bij de installatie")}<small className="muted" style={{ display: "block" }}>{tx("Het profiel van rollen, groepen en demo-gebruikers van deze installatie wordt gemaakt zodra hij wordt ingesteld. Kies de stappen op het tabblad Gebruikers en rechten.")}</small></span>
+                  <span>{tx("Rechten en groepen meenemen bij de installatie")}<InfoTip text="Het profiel van rollen, groepen en demo-gebruikers van deze installatie wordt gemaakt zodra hij wordt ingesteld. Kies de stappen op het tabblad Gebruikers en rechten." /></span>
                 </label>
               )}
               </div>
@@ -137,7 +137,7 @@ export default function PresetSettings({ p, manage, adminOnly, demo, onRelease, 
             {!ac ? <p className="muted">{tx("Bezig…")}</p> : (<>
               <div className="pgs-cols"><label className="check sec-toggle pgs-main">
                 <span className="switch"><input type="checkbox" checked={ac.auto} onChange={(e) => setAc({ ...ac, auto: e.target.checked })} /><span /></span>
-                <span>{tx("Maken bij het instellen van deze installatie")}<small className="muted" style={{ display: "block" }}>{tx("Staat dit uit, dan kun je ze later zelf maken bij Admin → Users → Standaard setup.")}</small></span>
+                <span>{tx("Maken bij het instellen van deze installatie")}<InfoTip text="Staat dit uit, dan kun je ze later zelf maken bij Admin → Users → Standaard setup." /></span>
               </label></div>
               <div className="pgs-cols" style={{ opacity: ac.auto ? 1 : .55 }}>
                 {STEPS.map(([k, title, text, need]) => {
@@ -145,7 +145,7 @@ export default function PresetSettings({ p, manage, adminOnly, demo, onRelease, 
                   return (
                     <label key={k} className="check sec-toggle" style={off ? { opacity: .5 } : undefined}>
                       <span className="switch"><input type="checkbox" disabled={!ac.auto || off} checked={!off && !!ac.steps[k]} onChange={(e) => setAc({ ...ac, steps: { ...ac.steps, [k]: e.target.checked } })} /><span /></span>
-                      <span>{tx(title)}<small className="muted" style={{ display: "block" }}>{tx(text)}</small></span>
+                      <span>{tx(title)}<InfoTip text={text} /></span>
                     </label>
                   );
                 })}
@@ -164,7 +164,7 @@ export default function PresetSettings({ p, manage, adminOnly, demo, onRelease, 
             <p className="muted" style={{ margin: 0 }}>{tx("De AI van deze installatie. Deze instellingen worden gezet zodra de installatie wordt ingesteld. De AI-koppeling zelf (API key) staat bij API keys; het gebruik en de prijzen staan bij Super admin → AI.")}</p>
             <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={ai.on} onChange={(e) => setAi({ ...ai, on: e.target.checked, credit_required: e.target.checked && ai.credit_required })} /><span /></span><span>{tx("AI hoort bij deze installatie")}</span></label>
             <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={ai.credit_required} disabled={!ai.on} onChange={(e) => setAi({ ...ai, credit_required: e.target.checked })} /><span /></span>
-              <span>{tx("Iedereen moet AI-tegoed kopen (ook admins en superadmins)")}<small className="muted" style={{ display: "block" }}>{tx("Zonder tegoed kan niemand AI gebruiken: ook een superadmin en superadmin+ kopen eerst tegoed. Het gebruik wordt van het tegoed afgeschreven.")}</small></span></label>
+              <span>{tx("Iedereen moet AI-tegoed kopen (ook admins en superadmins)")}<InfoTip text="Zonder tegoed kan niemand AI gebruiken: ook een superadmin en superadmin+ kopen eerst tegoed. Het gebruik wordt van het tegoed afgeschreven." /></span></label>
             <div className="grid2" style={{ opacity: ai.on ? 1 : 0.5 }}>
               <label>{tx("Kleinste bedrag om op te waarderen")}<input type="number" min="0" step="0.5" value={ai.topup_min} disabled={!ai.on} onChange={num("topup_min")} /></label>
               <label>{tx("Grootste bedrag om op te waarderen")}<input type="number" min="0" step="0.5" value={ai.topup_max} disabled={!ai.on} onChange={num("topup_max")} /></label>

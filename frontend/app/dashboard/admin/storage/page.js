@@ -15,6 +15,7 @@ import { confirmDialog } from "../../../../lib/dialog";
 import { useAutoSave } from "../../../../lib/autosave";
 import SaveStatus from "../../../../components/SaveStatus";
 import Loading from "../../../../components/Loading";
+import InfoTip from "../../../../components/InfoTip";
 
 const HINT = {
   users: "Foto's, chatbestanden en alles wat leden uploaden. Per lid een eigen submap, zodat alles van één lid bij elkaar staat en bij verwijderen in één keer weg is.",
@@ -50,16 +51,14 @@ export default function StoragePage() {
   const label = { users: "Gebruikers", site: "Website", other: "Overig" };
   return (
     <>
-      <div className="page-head"><h1>{tx("Mappenstructuur")}</h1></div>
-      <p className="muted">{tx("Bepaal per onderdeel in welke map bestanden komen, of ze lokaal of op S3 staan en of ze versleuteld worden.")}</p>
+      <div className="page-head"><h1>{tx("Mappenstructuur")}<InfoTip text="Bepaal per onderdeel in welke map bestanden komen, of ze lokaal of op S3 staan en of ze versleuteld worden." /></h1></div>
       {msg && <div className={msg.ok ? "alert ok" : "alert"} style={{ marginBottom: "1rem" }}>{msg.text}</div>}
       <div className="st-areas">
         {s.areas.map((a) => {
           const f = form[a.key] || {};
           return (
             <div className="card st-area" key={a.key}>
-              <h3><IconFolder /> {tx(label[a.key])} <span className="st-stats">{a.files} {tx("bestanden")} · {a.encrypted} {tx("versleuteld")} · {a.s3} S3</span></h3>
-              <p className="muted" style={{ margin: 0, fontSize: ".85rem" }}>{tx(HINT[a.key])}</p>
+              <h3><IconFolder /> {tx(label[a.key])}{HINT[a.key] && <InfoTip text={HINT[a.key]} />} <span className="st-stats">{a.files} {tx("bestanden")} · {a.encrypted} {tx("versleuteld")} · {a.s3} S3</span></h3>
               <div className="st-row">
                 <label>{tx("Map")}<input value={f.folder ?? ""} onChange={(e) => set(a.key, { folder: e.target.value })} placeholder={a.key === "users" ? "users" : tx("(hoofdmap)")} /></label>
                 <label>{tx("Opslag")}

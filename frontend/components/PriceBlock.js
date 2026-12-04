@@ -8,6 +8,7 @@
 "use client";
 
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 
 const eur = (v) => new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" }).format(Number(v));
 
@@ -35,7 +36,7 @@ export default function PriceBlock({ price, period = "", onPeriod = null, purcha
       </div>
       {purchase && price.periods[0]?.purchase !== undefined && (
         <div className="pr-buy">
-          <div className="pr-buy-head"><strong>{tx("Inkoop")}</strong><small className="muted">{tx("{0}% van de software is voor RST (gebruik van easy2edit); hosting wordt ingekocht bij DigitalOcean of de eigen server", price.periods[0].rst_share)}</small></div>
+          <div className="pr-buy-head"><strong>{tx("Inkoop")}<InfoTip raw text={tx("{0}% van de software is voor RST (gebruik van easy2edit); hosting wordt ingekocht bij DigitalOcean of de eigen server", price.periods[0].rst_share)} /></strong></div>
           <div className="pr-buy-grid">
             {price.periods.map((p) => (
               <div key={p.key}>

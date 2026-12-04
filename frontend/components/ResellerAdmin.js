@@ -86,7 +86,7 @@ export default function ResellerAdmin() {
     <KitScope tag="ui-form-fields">
       <div className="e2e-stack" style={{ gap: "1rem" }}>
         <div className="e2e-row" style={{ gap: ".7rem", alignItems: "center", flexWrap: "wrap" }}>
-          <div style={{ flex: 1, minWidth: 200 }}><strong style={{ fontSize: "1.05rem" }}>{tx("Resellers")}</strong><br /><span className="e2e-hint">{tx("Wie easy2edit verkoopt. Bezoekers vinden ze op de pagina /resellers van de easy2edit-site; de gegevens komen via de API.")} {tx("De standaard reseller wordt altijd genomen als er geen reseller gekozen is.")}</span></div>
+          <div style={{ flex: 1, minWidth: 200 }}><strong style={{ fontSize: "1.05rem" }}>{tx("Resellers")}<InfoTip raw text={<>{tx("Wie easy2edit verkoopt. Bezoekers vinden ze op de pagina /resellers van de easy2edit-site; de gegevens komen via de API.")} {tx("De standaard reseller wordt altijd genomen als er geen reseller gekozen is.")}</>} /></strong></div>
           <input className="e2e-input" style={{ maxWidth: 240 }} value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Zoeken")} aria-label={tx("Zoeken")} />
           <button type="button" className="e2e-btn" onClick={() => setEdit({ ...EMPTY })}>{tx("Reseller toevoegen")}</button>
         </div>
@@ -155,7 +155,7 @@ function DeleteReseller({ r, links, onClose }) {
             {!move && links.orders > 0 && (
               <label className="e2e-switch" style={{ display: "inline-flex", flexDirection: "row", alignItems: "flex-start", gap: ".5rem" }}>
                 <input type="checkbox" checked={people} onChange={(e) => setPeople(e.target.checked)} />
-                <span><strong>{tx("Ook de bedrijven en gekoppelde gebruikers van deze orders verwijderen")}</strong><br /><span className="e2e-hint">{people ? tx("Alleen wat nergens anders bij hoort wordt verwijderd.") : tx("Uit: de bedrijven blijven bewaard, de gebruikers worden op inactief gezet en kunnen niet meer inloggen.")}</span></span>
+                <span><strong>{tx("Ook de bedrijven en gekoppelde gebruikers van deze orders verwijderen")}<InfoTip raw text={people ? tx("Alleen wat nergens anders bij hoort wordt verwijderd.") : tx("Uit: de bedrijven blijven bewaard, de gebruikers worden op inactief gezet en kunnen niet meer inloggen.")} /></strong></span>
               </label>
             )}
             {err && <span className="e2e-error">{err}</span>}
@@ -279,7 +279,7 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
   };
   // the standard is not stored (empty): it follows the price list
   const share = r.rst_share === "" || r.rst_share == null ? Number(defShare) : Number(String(r.rst_share).replace(",", ".")) || 0;
-  const lines = (label, v, k) => <div className="e2e-field" key={k}><label className="e2e-label" htmlFor={`rs-${k}`}><span>{tx(label.replace(/ \*$/, ""))}{/ \*$/.test(label) && <span style={{ color: "var(--e2e-danger)" }}> *</span>}</span></label>{v}</div>;
+  const lines = (label, v, k, hint) => <div className="e2e-field" key={k}><label className="e2e-label" htmlFor={`rs-${k}`}><span>{tx(label.replace(/ \*$/, ""))}{/ \*$/.test(label) && <span style={{ color: "var(--e2e-danger)" }}> *</span>}{hint && <InfoTip text={hint} />}</span></label>{v}</div>;
   const inp = (k, label, extra = {}) => lines(label, <input id={`rs-${k}`} className="e2e-input" value={r[k] || ""} onChange={(e) => set(k, e.target.value)} {...extra} />, k);
   const mineSites = sites.filter((s) => !s.reseller || s.reseller === r.id);
   const picked = new Set((r.sites || []).map((s) => s.id));
@@ -290,7 +290,7 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
           <div className="sw-wrap">
             <div style={{ padding: "1.3rem 1.6rem 0", borderBottom: "1px solid var(--e2e-line, var(--line, rgba(0,0,0,.12)))", display: "grid", gap: "1rem", flex: "0 0 auto" }}>
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "1rem" }}>
-                <div><h2 style={{ margin: 0 }}>{saved ? r.name : tx("Nieuwe reseller")}</h2><span className="e2e-hint">{tx("Een reseller is compleet met contactpersonen, websites en de marge voor easy2edit.")}</span></div>
+                <div><h2 style={{ margin: 0 }}>{saved ? r.name : tx("Nieuwe reseller")}<InfoTip text="Een reseller is compleet met contactpersonen, websites en de marge voor easy2edit." /></h2></div>
                 <button type="button" className="e2e-btn e2e-btn--ghost e2e-btn--sm" aria-label={tx("Sluiten")} onClick={onClose}><IconX width={16} height={16} /></button>
               </div>
               <div className="e2e-tabs gs-tabs" data-easy2edit-tag="ui-tabs"><div className="e2e-tabs__list" role="tablist">
@@ -400,8 +400,7 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
                       </div>
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: ".8rem 1.4rem", alignItems: "start" }}>
                       <div className="e2e-stack" style={{ gap: ".3rem", minWidth: 0 }}>
-                      <label className="e2e-switch" style={{ display: "inline-flex", flexDirection: "row", alignItems: "center", gap: ".5rem" }}><input type="checkbox" disabled={busy || work?.state === "busy"} checked={!!loginOf(p)} onChange={(e) => toggleLogin(p, e.target.checked)} /> {tx("Ook een login maken")}</label>
-                      <span className="e2e-hint">{loginOf(p) ? tx("Deze persoon heeft een login (zie Logins). Zet je de schakelaar uit, dan wordt de login verwijderd.") : tx("Zet je de schakelaar aan, dan wordt direct een login gemaakt met dit e-mailadres (rechten Admin, code per e-mail) en het wachtwoord gemaild. Rechten en websites pas je aan bij Logins.")}</span>
+                      <label className="e2e-switch" style={{ display: "inline-flex", flexDirection: "row", alignItems: "center", gap: ".5rem" }}><input type="checkbox" disabled={busy || work?.state === "busy"} checked={!!loginOf(p)} onChange={(e) => toggleLogin(p, e.target.checked)} /> {tx("Ook een login maken")}<InfoTip raw text={loginOf(p) ? tx("Deze persoon heeft een login (zie Logins). Zet je de schakelaar uit, dan wordt de login verwijderd.") : tx("Zet je de schakelaar aan, dan wordt direct een login gemaakt met dit e-mailadres (rechten Admin, code per e-mail) en het wachtwoord gemaild. Rechten en websites pas je aan bij Logins.")} /></label>
                       </div>
                       <label className="e2e-switch" style={{ display: "inline-flex", flexDirection: "row", alignItems: "center", gap: ".5rem" }}><input type="checkbox" checked={p.same_address !== false} onChange={(e) => setPeople(people.map((x, i) => (i === n ? { ...x, same_address: e.target.checked, address: e.target.checked || Object.values(x.address || {}).some(Boolean) ? x.address : { ...(r.address || {}) } } : x)))} /> {tx("Zelfde adres als het hoofdadres")}</label>
                       </div>
@@ -421,13 +420,13 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
                 <div style={COLS}>
                   <section className="e2e-stack" style={PANEL}>
                   <p style={{ margin: 0 }}>{tx("Voor elke reseller leg je vast welk deel van de softwareprijs naar RST gaat voor het gebruik van easy2edit. De rest is de marge van de reseller. Zie ook het prijssysteem (Super admin → Prijzen).")}</p>
-                  <div className="e2e-field" style={{ maxWidth: 360 }}><label className="e2e-label" htmlFor="rs-share"><span>{tx("Aandeel RST (%)")}</span></label>
+                  <div className="e2e-field" style={{ maxWidth: 360 }}><label className="e2e-label" htmlFor="rs-share"><span>{tx("Aandeel RST (%)")}<InfoTip raw text={tx("De standaard uit de prijslijst is {0}%. Een ander percentage geldt alleen voor deze reseller.", Number(defShare))} /></span></label>
                     <div className="e2e-row" style={{ gap: ".6rem", alignItems: "center", flexWrap: "wrap" }}>
                       <input id="rs-share" className={`e2e-input${errs.rst_share ? " e2e-input--error" : ""}`} style={{ maxWidth: 120 }} inputMode="decimal" value={r.rst_share === "" || r.rst_share == null ? String(Number(defShare)) : r.rst_share} onChange={(e) => set("rst_share", e.target.value)} />
                       <ShareBadge own={share} def={defShare} />
                       {share !== Number(defShare) && <button type="button" className="e2e-btn e2e-btn--ghost e2e-btn--sm" onClick={() => set("rst_share", "")}>{tx("Standaard herstellen")}</button>}
                     </div>
-                    <span className="e2e-hint">{tx("De standaard uit de prijslijst is {0}%. Een ander percentage geldt alleen voor deze reseller.", Number(defShare))}</span>{errs.rst_share && <span className="e2e-error">{tx(errs.rst_share)}</span>}</div>
+                    {errs.rst_share && <span className="e2e-error">{tx(errs.rst_share)}</span>}</div>
                   </section>
                   <section className="e2e-stack" style={PANEL}>
                   <strong style={{ fontSize: "1.02rem" }}>{tx("Voorbeeld")}</strong>
@@ -454,7 +453,7 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
                   </section>
                   <section className="e2e-stack" style={PANEL}>
                     <div className="e2e-row" style={{ justifyContent: "space-between", alignItems: "center", gap: ".8rem" }}>
-                      <div><strong style={{ fontSize: "1.02rem" }}>{tx("easy2edit-websites van klanten")}</strong><br /><span className="e2e-hint">{tx("De logins van deze reseller worden aangemaakt in de websites die je hier koppelt.")}</span></div>
+                      <div><strong style={{ fontSize: "1.02rem" }}>{tx("easy2edit-websites van klanten")}<InfoTip text="De logins van deze reseller worden aangemaakt in de websites die je hier koppelt." /></strong></div>
                       {!pickSite && <button type="button" className="e2e-btn e2e-btn--sm" onClick={() => { if (!saved) { setError(tx("Bewaar de reseller eerst.")); return; } setPickSite(true); setSiteQ(""); }}>+ {tx("Website koppelen")}</button>}
                     </div>
                     {pickSite && (
@@ -512,7 +511,7 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
                   )}
                   <div className="e2e-stack" style={{ gap: ".8rem" }}>
                     <div className="e2e-row" style={{ justifyContent: "space-between", alignItems: "center", gap: "1rem" }}>
-                      <div style={{ minWidth: 0 }}><strong style={{ fontSize: "1.02rem" }}>{tx("Logins")}</strong><br /><span className="e2e-hint">{tx("Met een login kan de reseller inloggen op de easy2edit van de klant. De logins worden via de API doorgegeven aan de websites van de klanten (zie Websites).")}</span></div>
+                      <div style={{ minWidth: 0 }}><strong style={{ fontSize: "1.02rem" }}>{tx("Logins")}<InfoTip text="Met een login kan de reseller inloggen op de easy2edit van de klant. De logins worden via de API doorgegeven aan de websites van de klanten (zie Websites)." /></strong></div>
                       {!adding && <button type="button" className="e2e-btn e2e-btn--sm" style={{ flex: "0 0 auto" }} onClick={() => { setAdding(true); setOpenL(null); }}>+ {tx("Login toevoegen")}</button>}
                     </div>
                     {adding && <LoginTile isNew l={{ email: "", name: "", function: "", phone: "", mobile: "", access: "admin", otp: "email", all_sites: true, site_ids: [], host: true, active: true }} sites={r.sites || []} lines={lines} onSave={async (body) => { if (await addLogin(body)) setAdding(false); }} onRemove={() => setAdding(false)} />}
@@ -626,7 +625,7 @@ function LoginTile({ l, isNew = false, sites, lines, onSave, onRemove }) {
             </div>
           </div>
           <div className="e2e-stack" style={{ gap: ".9rem", minWidth: 0 }}>
-            {lines("Codecontrole bij inloggen (OTP)", <><select className="e2e-input" value={d.otp} onChange={(e) => set("otp", e.target.value)}><option value="email">{tx("Code per e-mail")}</option>{(smsReady || d.otp === "sms") && <option value="sms">{tx("Code per sms")}</option>}<option value="">{tx("Geen codecontrole")}</option></select><span className="e2e-hint">{tx("De code wordt gevraagd bij elke login. Dit werkt als de tweestapsverificatie van de website aan staat.")}</span></>, "l-o")}
+            {lines("Codecontrole bij inloggen (OTP)", <><select className="e2e-input" value={d.otp} onChange={(e) => set("otp", e.target.value)}><option value="email">{tx("Code per e-mail")}</option>{(smsReady || d.otp === "sms") && <option value="sms">{tx("Code per sms")}</option>}<option value="">{tx("Geen codecontrole")}</option></select></>, "l-o", "De code wordt gevraagd bij elke login. Dit werkt als de tweestapsverificatie van de website aan staat.")}
             <div className="e2e-stack" style={{ gap: ".4rem" }}>
               <strong>{tx("Waar mag deze persoon inloggen?")}</strong>
               <label className="e2e-switch" style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: ".5rem" }}><input type="checkbox" checked={!!d.host} onChange={(e) => set("host", e.target.checked)} /> {tx("Op de easy2edit-site zelf (met dezelfde rechten)")}</label>

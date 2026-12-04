@@ -15,6 +15,7 @@ import { IconBolt, IconBriefcase, IconChart, IconCheck, IconGlobe, IconInfo, Ico
 import EcologiTree from "./EcologiTree";
 import { Kpi, KpiGrid } from "./AiCharts";
 import Loading from "./Loading";
+import InfoTip from "./InfoTip";
 import Tabs from "./Tabs";
 import { api, errorText } from "../lib/api";
 import { confirmDialog } from "../lib/dialog";
@@ -87,7 +88,7 @@ function PluginSwitch({ on, busy, onChange }) {
     <div className="card" style={{ padding: ".8rem 1rem" }}>
       <label className="check sec-toggle">
         <span className="switch"><input type="checkbox" checked={on} disabled={busy} onChange={(e) => onChange(e.target.checked)} /><span /></span>
-        <span>{tx("Statistieken verzamelen")}<small className="muted" style={{ display: "block" }}>{on ? tx("Bezoeken en bots worden geteld door de statistieken-plugin.") : tx("Zet de plugin aan om bezoekers, bots en pagina's te meten. Er is geen geschiedenis: de cijfers beginnen vanaf het aanzetten.")}</small></span>
+        <span>{tx("Statistieken verzamelen")}<InfoTip raw text={on ? tx("Bezoeken en bots worden geteld door de statistieken-plugin.") : tx("Zet de plugin aan om bezoekers, bots en pagina's te meten. Er is geen geschiedenis: de cijfers beginnen vanaf het aanzetten.")} /></span>
       </label>
     </div>
   );
@@ -398,7 +399,7 @@ export function SiteOnline({ site, onChanged }) {
               <span style={{ display: "flex", alignItems: "center", gap: ".6rem" }}>
                 <span className="st-ico" style={{ width: "2.2rem", height: "2.2rem" }}><IconGlobe /></span>
                 <span style={{ display: "grid" }}>
-                  <strong>{st.online ? tx("Website online") : tx("Website offline")}</strong>
+                  <strong>{st.online ? tx("Website online") : tx("Website offline")}<InfoTip raw text={st.online ? tx("Bezoekers kunnen de website gebruiken. Zet de schakelaar uit om de onderhoudspagina te tonen.") : tx("Bezoekers zien de onderhoudspagina. Beheerders kunnen nog inloggen. Zet de schakelaar aan om weer online te gaan.")} /></strong>
                   <small className="muted">{st.site_name} · {st.version} · {st.build}</small>
                 </span>
               </span>
@@ -407,7 +408,6 @@ export function SiteOnline({ site, onChanged }) {
                 <span />
               </label>
             </div>
-            <small className="muted">{st.online ? tx("Bezoekers kunnen de website gebruiken. Zet de schakelaar uit om de onderhoudspagina te tonen.") : tx("Bezoekers zien de onderhoudspagina. Beheerders kunnen nog inloggen. Zet de schakelaar aan om weer online te gaan.")}</small>
           </div>
           <label>{tx("Bericht voor bezoekers (optioneel)")}
             <textarea rows={2} maxLength={500} value={msg} onChange={(e) => setMsg(e.target.value)} placeholder={tx("Wordt getoond op de onderhoudspagina als de website offline gaat.")} />
@@ -459,7 +459,7 @@ export function SiteMaintenance({ site }) {
         <div className="card" style={{ display: "grid", gap: ".7rem" }}>
           <label className="check sec-toggle">
             <span className="switch"><input type="checkbox" checked={offline} disabled={busy || running} onChange={(e) => setOffline(e.target.checked)} /><span /></span>
-            <span>{tx("Website offline zetten tijdens het updaten")}<small className="muted" style={{ display: "block" }}>{tx("Bezoekers zien dan de onderhoudspagina. Na de update gaat de website weer online.")}</small></span>
+            <span>{tx("Website offline zetten tijdens het updaten")}<InfoTip text="Bezoekers zien dan de onderhoudspagina. Na de update gaat de website weer online." /></span>
           </label>
           <div className="row" style={{ justifyContent: "flex-start", gap: ".6rem", alignItems: "center" }}>
             <button type="button" className="btn primary" disabled={busy || running} onClick={start}><IconRefresh /> {running ? tx("Bezig met bijwerken…") : tx("Updaten")}</button>

@@ -10,6 +10,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 import KitScope from "../lib/ui-kit/KitScope";
 import { useAuth } from "./AuthContext";
 import { answerWelcome, useSandboxFirst } from "../lib/firstRun";
@@ -50,7 +51,7 @@ export default function WelcomeFirstAsk() {
   const pickMode = (m) => { setMode(m); document.documentElement.dataset.theme = m; try { localStorage.setItem("theme", m); } catch {} window.dispatchEvent(new CustomEvent("themechange", { detail: m })); };
   const card = (on) => ({ position: "relative", display: "grid", gap: ".6rem", justifyItems: "center", padding: "1rem .8rem", borderRadius: 16, border: `2px solid ${on ? "var(--e2e-primary)" : "var(--e2e-border)"}`, background: on ? "color-mix(in srgb, var(--e2e-primary) 10%, var(--e2e-surface))" : "var(--e2e-surface)", color: "var(--e2e-text)", cursor: "pointer", font: "inherit", fontWeight: 600, boxShadow: on ? "0 6px 20px color-mix(in srgb, var(--e2e-primary) 25%, transparent)" : "none", transition: "all .15s" });
   const badge = (on) => on ? <span aria-hidden="true" style={{ position: "absolute", top: 8, right: 8, width: 22, height: 22, borderRadius: "50%", display: "grid", placeItems: "center", background: "var(--e2e-primary)", color: "var(--e2e-on-primary, #fff)" }}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span> : null;
-  const Sect = ({ n, title, children }) => <section style={{ display: "grid", gap: ".6rem" }}><h3 style={{ margin: 0, fontSize: ".78rem", letterSpacing: ".08em", textTransform: "uppercase", color: "var(--e2e-muted)" }}>{n}. {title}</h3>{children}</section>;
+  const Sect = ({ n, title, hint, children }) => <section style={{ display: "grid", gap: ".6rem" }}><h3 style={{ margin: 0, fontSize: ".78rem", letterSpacing: ".08em", textTransform: "uppercase", color: "var(--e2e-muted)" }}>{n}. {title}{hint && <InfoTip text={hint} />}</h3>{children}</section>;
   return createPortal(
     <div className="overlay" role="dialog" aria-modal="true" aria-label="Welcome" style={{ zIndex: 100000 }}>
       <KitScope>
@@ -81,7 +82,7 @@ export default function WelcomeFirstAsk() {
                 </button>)}
               </div>
             </Sect>
-            <Sect n={3} title={tx("Lettergrootte")}>
+            <Sect n={3} title={tx("Lettergrootte")} hint="Dit geldt voor de hele website: iedereen ziet deze grootte. Je past het later aan met de knop Aa.">
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: ".6rem" }}>
                 {SIZES.map(([n, l]) => <button type="button" key={n} aria-pressed={px === n} onClick={() => pickSize(n)} style={{ ...card(px === n), padding: ".8rem .4rem", gap: ".3rem" }}>
                   {badge(px === n)}
@@ -90,7 +91,6 @@ export default function WelcomeFirstAsk() {
                   <span style={{ fontSize: ".8rem" }}>{tx(l)} · {n}px</span>
                 </button>)}
               </div>
-              <p className="e2e-hint" style={{ margin: 0 }}>{tx("Dit geldt voor de hele website: iedereen ziet deze grootte. Je past het later aan met de knop Aa.")}</p>
             </Sect>
           </div>
           <footer style={{ padding: "0 1.6rem 1.5rem", display: "flex", justifyContent: "flex-end" }}>

@@ -18,6 +18,7 @@ import { LOADER_STYLES, LoaderArt, LoaderTest } from "./PageLoader";
 import Collapsible, { CollapseAll } from "./Collapsible";
 import MediaPicker from "./MediaPicker";
 import SaveStatus from "./SaveStatus";
+import InfoTip from "./InfoTip";
 
 // Page loaders: lazy load, the look of the loader (in the style of the theme) and a test button. Saved by itself, with the theme.
 const NAMES = { tree: "Groene boom (standaard)", ring: "Ring", dots: "Stippen", bar: "Voortgangsbalk", pulse: "Pulserende bol", orbit: "Baantjes", squares: "Blokjes", wave: "Golf", skeleton: "Pagina-schets", logo: "Logo", image: "Eigen afbeelding" };
@@ -40,7 +41,7 @@ function FxTiles({ value, onChange, options, disabled }) {
 }
 
 const Sw = ({ label, hint, checked, onChange, disabled }) => (
-  <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} /><span /></span><span>{label}{hint && <small className="muted"> {hint}</small>}</span></label>
+  <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} /><span /></span><span>{label}{hint && <InfoTip text={hint} raw />}</span></label>
 );
 
 export default function LoaderAdmin({ canEdit = true }) {
@@ -122,18 +123,16 @@ export default function LoaderAdmin({ canEdit = true }) {
         </div>
         </div>
       </Collapsible>
-      <Collapsible id="loader-transition" title={tx("Pagina-overgang")} defaultOpen={false}>
+      <Collapsible id="loader-transition" title={<>{tx("Pagina-overgang")}<InfoTip text="Het effect als je naar een andere pagina gaat: de nieuwe pagina verschijnt op die manier." /></>} defaultOpen={false}>
         <div className="form">
-        <p className="muted" style={{ margin: 0 }}>{tx("Het effect als je naar een andere pagina gaat: de nieuwe pagina verschijnt op die manier.")}</p>
         <Sw label={tx("Pagina-overgang gebruiken")} checked={(vals.page_transition || "none") !== "none"} disabled={!canEdit} onChange={(v) => set({ page_transition: v ? "fade" : "none" })} />
         {(vals.page_transition || "none") !== "none" && <FxTiles value={vals.page_transition} onChange={(v) => set({ page_transition: v })} options={TRANS.filter(([k]) => k !== "none")} disabled={!canEdit} />}
         {(vals.page_transition || "none") !== "none" && <label style={{ maxWidth: 360 }}>{tx("Duur")} <small className="muted">{vals.page_transition_ms ?? 350} ms</small><input type="range" min={100} max={1000} step={50} disabled={!canEdit} value={vals.page_transition_ms ?? 350} onChange={(e) => set({ page_transition_ms: Number(e.target.value) })} /></label>}
         </div>
       </Collapsible>
 
-      <Collapsible id="loader-scroll" title={tx("Scrolleffecten")} defaultOpen={false}>
+      <Collapsible id="loader-scroll" title={<>{tx("Scrolleffecten")}<InfoTip text="Onderdelen van een pagina verschijnen als ze in beeld komen. Voor mensen die minder beweging willen (instelling van hun apparaat) staat dit automatisch uit." /></>} defaultOpen={false}>
         <div className="form">
-        <p className="muted" style={{ margin: 0 }}>{tx("Onderdelen van een pagina verschijnen als ze in beeld komen. Voor mensen die minder beweging willen (instelling van hun apparaat) staat dit automatisch uit.")}</p>
         <FxTiles value={vals.scroll_reveal || "none"} onChange={(v) => set({ scroll_reveal: v })} options={REVEAL} disabled={!canEdit} />
         {(vals.scroll_reveal || "none") !== "none" && <label style={{ maxWidth: 360 }}>{tx("Duur")} <small className="muted">{vals.scroll_reveal_ms ?? 600} ms</small><input type="range" min={200} max={1500} step={50} disabled={!canEdit} value={vals.scroll_reveal_ms ?? 600} onChange={(e) => set({ scroll_reveal_ms: Number(e.target.value) })} /></label>}
         <Sw label={tx("Parallax")} hint={tx("Achtergrondafbeeldingen en -video's bewegen trager mee dan de pagina.")} checked={vals.scroll_parallax === "yes"} disabled={!canEdit} onChange={(v) => set({ scroll_parallax: v ? "yes" : "no" })} />

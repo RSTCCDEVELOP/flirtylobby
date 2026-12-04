@@ -13,6 +13,7 @@ import { useRouter } from "next/navigation";
 import { api, errorText, setToken } from "../lib/api";
 import { homeAfterLogin } from "../lib/levelHome";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 import CodeInput from "./CodeInput";
 
 // An installation that is still empty (no users at all): a button starts the onboarding as a reseller of easy2edit. The master site (easy2edit) looks up the reseller by e-mail address
@@ -81,8 +82,7 @@ export default function ResellerOnboarding() {
           </>)}
           {step === "email" && (
             <form className="form" onSubmit={send}>
-              <p className="muted" style={{ marginTop: 0 }}>{tx("Vul het e-mailadres in waarmee je bij easy2edit als reseller bekend bent. Je krijgt een code om je te verifiëren.")}</p>
-              <label>{tx("E-mailadres")}<input type="text" inputMode="email" value={email} onChange={(e) => typeEmail(e.target.value)} required autoFocus autoComplete="email" /></label>
+              <label>{tx("E-mailadres")}<InfoTip text="Vul het e-mailadres in waarmee je bij easy2edit als reseller bekend bent. Je krijgt een code om je te verifiëren." /><input type="text" inputMode="email" value={email} onChange={(e) => typeEmail(e.target.value)} required autoFocus autoComplete="email" /></label>
               {err && <div className="alert">{err}</div>}
               <div className="row"><button type="button" className="btn" onClick={close}>{tx("Annuleren")}</button><button className="btn primary" disabled={busy || !email.trim()}>{busy ? tx("Bezig…") : tx("Code sturen")}</button></div>
             </form>
@@ -91,8 +91,7 @@ export default function ResellerOnboarding() {
             <form className="form" onSubmit={verify}>
               <p className="muted" style={{ marginTop: 0 }}>{tx("Er is een code gestuurd naar")} <strong>{ch?.hint}</strong>.</p>
               {ch?.sandbox_code && <div className="alert ok" style={{ display: "flex", gap: ".6rem", alignItems: "center", flexWrap: "wrap" }}>{tx("Ontwikkelcomputer: je code is")} <strong style={{ letterSpacing: ".15em" }}>{ch.sandbox_code}</strong><button type="button" className="btn sm" onClick={() => setCode(ch.sandbox_code)}>{tx("Invullen")}</button></div>}
-              <div className="code-field"><span>{tx("Code")}</span><CodeInput value={code} onChange={setCode} autoFocus invalid={!!err} kind="owner" onResend={() => send()} /></div>
-              <p className="muted" style={{ margin: 0 }}>{tx("Na de code log je in met het wachtwoord van je reseller-login bij easy2edit. Heb je daar nog geen login, dan maakt easy2edit er een en mailt het wachtwoord naar je. Verandert je wachtwoord daar, dan verandert het hier mee.")}</p>
+              <div className="code-field"><span>{tx("Code")}<InfoTip text="Na de code log je in met het wachtwoord van je reseller-login bij easy2edit. Heb je daar nog geen login, dan maakt easy2edit er een en mailt het wachtwoord naar je. Verandert je wachtwoord daar, dan verandert het hier mee." /></span><CodeInput value={code} onChange={setCode} autoFocus invalid={!!err} kind="owner" onResend={() => send()} /></div>
               {err && <div className="alert">{err}</div>}
               <div className="row"><button type="button" className="btn" onClick={() => { setStep("email"); setErr(""); }}>{tx("Terug")}</button><button className="btn primary" disabled={busy || code.length < 6}>{busy ? tx("Bezig…") : tx("Aanmelden en beginnen")}</button></div>
             </form>

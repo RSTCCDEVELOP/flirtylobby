@@ -12,6 +12,7 @@ import { Busy } from "../../../../components/PageLoader";
 import Tabs from "../../../../components/Tabs";
 import { api, errorText } from "../../../../lib/api";
 import { tx } from "../../../../lib/t";
+import InfoTip from "../../../../components/InfoTip";
 
 // The component requests (superadmin+): components that a design needs and the component set does not have. A request is judged here (nieuw > beoordeling > goedgekeurd / afgewezen > gebouwd);
 // it is never put in a site directly: it is built in the code with the building instruction. When it is built, the designs that wait for it are checked again.
@@ -35,8 +36,7 @@ export default function ComponentRequestsPage() {
   const label = Object.fromEntries(data.statussen);
   return (
     <>
-      <div className="page-head"><div><h1>{tx("Componentverzoeken")}</h1>
-        <p className="muted" style={{ margin: 0 }}>{tx("Componenten die een ontwerp nodig heeft en de component set niet heeft. Hetzelfde verzoek van meer ontwerpen en websites is één regel. Een verzoek gaat nooit direct in een site: eerst beoordelen, dan bouwen met de bouwinstructie.")}</p></div></div>
+      <div className="page-head"><div><h1>{tx("Componentverzoeken")}<InfoTip text="Componenten die een ontwerp nodig heeft en de component set niet heeft. Hetzelfde verzoek van meer ontwerpen en websites is één regel. Een verzoek gaat nooit direct in een site: eerst beoordelen, dan bouwen met de bouwinstructie." /></h1></div></div>
       <div className="card" style={{ padding: "1rem", display: "grid", gap: ".8rem" }}>
         <div className="row" style={{ gap: ".4rem", flexWrap: "wrap" }}>
           {[["", "Alles"], ...data.statussen].map(([k, l]) => <button type="button" key={k} className={`btn sm${filter === k ? " primary" : ""}`} aria-pressed={filter === k} onClick={() => setFilter(k)}>{tx(l)}</button>)}

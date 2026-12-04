@@ -13,6 +13,7 @@ import { useCallback, useEffect, useState } from "react";
 import PhoneInput from "../../../../components/PhoneInput";
 import { useAuth } from "../../../../components/AuthContext";
 import Collapsible, { CollapseAll } from "../../../../components/Collapsible";
+import InfoTip from "../../../../components/InfoTip";
 import MediaPicker from "../../../../components/MediaPicker";
 import { api, errorText, mediaUrl } from "../../../../lib/api";
 import { lvl } from "../../../../lib/perms";
@@ -23,10 +24,11 @@ const DOT = { ok: "ok", warn: "warn", fail: "fail", info: "none" };
 const origin = () => (typeof window === "undefined" ? "" : window.location.origin);
 const getText = async (path) => { try { return await (await fetch(mediaUrl(`${path}?base=${encodeURIComponent(origin())}`), { cache: "no-store" })).text(); } catch { return ""; } };
 
-const Switch = ({ label, checked, onChange, hint, disabled }) => (
+// hint = an explanation (an "i" behind the label); note = data that stays visible (e.g. the bot token)
+const Switch = ({ label, checked, onChange, hint, note, disabled }) => (
   <label className="check sec-toggle">
     <span className="switch"><input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} /><span /></span>
-    <span>{label}{hint && <small className="muted"> {hint}</small>}</span>
+    <span>{label}{hint && <InfoTip text={hint} raw />}{note && <small className="muted"> {note}</small>}</span>
   </label>
 );
 
@@ -111,8 +113,7 @@ export default function Seo() {
     <>
       <div className="page-head">
         <div>
-          <h1>SEO</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Hoe zoekmachines, bots en AI-agents je site vinden, lezen en tonen. Pagina's per taal, robots.txt, sitemap, llms.txt en structured data.")}</p>
+          <h1>SEO<InfoTip text="Hoe zoekmachines, bots en AI-agents je site vinden, lezen en tonen. Pagina's per taal, robots.txt, sitemap, llms.txt en structured data." /></h1>
         </div>
         <div className="row">
           <CollapseAll />
@@ -202,13 +203,12 @@ export default function Seo() {
         </div>
       </Collapsible>
 
-      <Collapsible id="seo-bots" title={tx("Bots, crawlers en AI-agents (robots.txt)")}>
-        <p className="muted" style={{ marginTop: 0 }}>{tx("Bepaal per bot of die je site mag lezen. Let op: robots.txt is een verzoek; nette bots houden zich eraan. AI-training staat standaard uit.")}</p>
+      <Collapsible id="seo-bots" title={<>{tx("Bots, crawlers en AI-agents (robots.txt)")}<InfoTip text="Bepaal per bot of die je site mag lezen. Let op: robots.txt is een verzoek; nette bots houden zich eraan. AI-training staat standaard uit." /></>}>
         {meta.bots.map((g) => (
           <div key={g.group}>
             <h3>{g.label}</h3>
             <div className="bot-grid">
-              {g.bots.map((b) => <Switch key={b.key} label={b.label} hint={b.token} checked={data.bots[b.key]} onChange={(v) => bots(b.key, v)} disabled={L < 2} />)}
+              {g.bots.map((b) => <Switch key={b.key} label={b.label} note={b.token} checked={data.bots[b.key]} onChange={(v) => bots(b.key, v)} disabled={L < 2} />)}
             </div>
           </div>
         ))}
@@ -242,8 +242,7 @@ export default function Seo() {
         <pre className="preview">{previews.sitemap}</pre>
       </Collapsible>
 
-      <Collapsible id="seo-llms" title={tx("AI-agents (llms.txt)")}>
-        <p className="muted" style={{ marginTop: 0 }}>{tx("Een korte beschrijving van je site in gewone tekst, bedoeld voor AI-assistenten.")}</p>
+      <Collapsible id="seo-llms" title={<>{tx("AI-agents (llms.txt)")}<InfoTip text="Een korte beschrijving van je site in gewone tekst, bedoeld voor AI-assistenten." /></>}>
         <Switch label={tx("llms.txt aanbieden")} checked={data.llms.enabled} onChange={(v) => llms("enabled", v)} />
         <Switch label={tx("Pagina's met titel en omschrijving opnemen")} checked={data.llms.include_pages} onChange={(v) => llms("include_pages", v)} />
         <label>{tx("Samenvatting")} <small className="muted">{tx("leeg = standaard omschrijving")}</small>

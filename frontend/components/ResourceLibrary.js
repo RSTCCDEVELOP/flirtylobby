@@ -17,6 +17,7 @@ import { sourceError } from "../lib/sourceNotice";
 import { tx } from "../lib/t";
 
 import Loading from "./Loading";
+import InfoTip from "./InfoTip";
 import { matches } from "../lib/useView";
 import WidgetLibrary from "./WidgetLibrary";
 // where an installed part is changed: the theme in Theme, a plugin in its own page, a language in Languages
@@ -83,8 +84,7 @@ export function ThemeGallery({ onChanged, canManage = false }) {
       {mk && (
         <div className="overlay" onClick={() => !mk.busy && setMk(null)}>
           <div className="card modal" style={{ width: "min(560px, 94vw)" }} onClick={(e) => e.stopPropagation()}>
-            <h2 style={{ margin: 0 }}>{tx("Thema maken met AI")}</h2>
-            <p className="muted" style={{ margin: 0 }}>{tx("Beschrijf de sfeer, de branche of de kleuren. Claude maakt er een thema van (kleuren in licht en donker, lettertype, hoeken, header en footer) en zet het in de bibliotheek.")}</p>
+            <h2 style={{ margin: 0 }}>{tx("Thema maken met AI")}<InfoTip text="Beschrijf de sfeer, de branche of de kleuren. Claude maakt er een thema van (kleuren in licht en donker, lettertype, hoeken, header en footer) en zet het in de bibliotheek." /></h2>
             <textarea rows={5} maxLength={1500} autoFocus value={mk.prompt} disabled={mk.busy} onChange={(e) => setMk({ ...mk, prompt: e.target.value })} placeholder={tx("Bijvoorbeeld: een warm en rustig thema voor een bloemenwinkel, zachte roze en groene tinten, met een elegant serif-lettertype")} />
             <label>{tx("Voor welke stand")}<select value={mk.mode} disabled={mk.busy} onChange={(e) => setMk({ ...mk, mode: e.target.value })}><option value="">{tx("Licht en donker")}</option><option value="light">{tx("Alleen licht")}</option><option value="dark">{tx("Alleen donker")}</option></select></label>
             {mk.err && <div className="alert">{mk.err}</div>}
@@ -206,8 +206,7 @@ export function ResourceButtons({ kind, onChanged }) {
       {open && (
         <div className="overlay" onClick={() => setOpen(false)}>
           <div className="card modal wide res-modal" style={{ width: "min(1180px, 94vw)", maxWidth: "94vw" }} onClick={(e) => e.stopPropagation()}>
-            <div className="row between"><h2 style={{ margin: 0 }}>{tx("Toevoegen uit de bibliotheek")}</h2><button type="button" className="btn sm" onClick={() => setOpen(false)}>{tx("Sluiten")}</button></div>
-            <p className="muted" style={{ margin: 0 }}>{tx("Dit komt uit de map resource van het product: je hoeft geen bestand te uploaden. Alleen de nieuwste versie staat erin.")}</p>
+            <div className="row between"><h2 style={{ margin: 0 }}>{tx("Toevoegen uit de bibliotheek")}<InfoTip text="Dit komt uit de map resource van het product: je hoeft geen bestand te uploaden. Alleen de nieuwste versie staat erin." /></h2><button type="button" className="btn sm" onClick={() => setOpen(false)}>{tx("Sluiten")}</button></div>
             <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Zoeken…")} />
             <div className="row" style={{ justifyContent: "flex-start", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
               <button type="button" className="btn sm" disabled={!!busy} onClick={() => { const all = shown.filter(pickable).map((r) => r.name); setSel((cur) => (all.length && all.every((n) => cur.has(n)) ? new Set() : new Set(all))); }}>

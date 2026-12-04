@@ -13,6 +13,7 @@ import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
 import { MENU_ICONS } from "./MenuIcons";
 import Tabs from "./Tabs";
+import InfoTip from "./InfoTip";
 
 const AUD = { all: "Iedereen", members: "Ingelogd", guests: "Bezoekers" };  // who sees the item in the menu
 const KIND = { content: "Pagina", link: "Link", menu: "Menu-item" };
@@ -169,10 +170,9 @@ export default function MenuEditorPopup({ onClose }) {
   return createPortal(
     <div className="overlay" onClick={onClose}>
       <div className="card modal form mnu-modal" onClick={(e) => e.stopPropagation()}>
-        <h2>{tx("Menu")}</h2>
+        <h2>{tx("Menu")}{tab === "menu" && <InfoTip text="Sleep de items om de volgorde te wijzigen. Laat een item op het midden van een ander item vallen: het wordt een sub van dat item. Sleep een sub naar de linkerrand van zijn rij om hem weer een hoofditem te maken. Met de schakelaar zet je een item aan of uit." />}</h2>
         <Tabs tabs={[["menu", "Menu"], ["add", "Item toevoegen"]]} value={tab} onChange={setTab} />
         {tab === "menu" && (!tree ? <p className="muted">{tx("Laden…")}</p> : <>
-          <p className="muted mnu-hint">{tx("Sleep de items om de volgorde te wijzigen. Laat een item op het midden van een ander item vallen: het wordt een sub van dat item. Sleep een sub naar de linkerrand van zijn rij om hem weer een hoofditem te maken. Met de schakelaar zet je een item aan of uit.")}</p>
           <div className="mnu-list">
             {tree.map((r) => (
               <div key={r.p.id} className="mnu-group">
@@ -202,14 +202,13 @@ export default function MenuEditorPopup({ onClose }) {
         </>)}
         {tab === "add" && (
           <form className="form" onSubmit={create}>
-            <label>{tx("Soort")}
+            <label><span>{tx("Soort")}{nw.kind === "menu" && <InfoTip text="Een menu-item heeft alleen een naam en klapt open: het staat pas in de header als er minstens één item onder staat (sleep een item erop in het menu)." />}</span>
               <select value={nw.kind} onChange={(e) => setNw({ ...nw, kind: e.target.value })}>
                 <option value="link">{tx("Link naar een adres")}</option>
                 <option value="menu">{tx("Menu-item (alleen tekst, voor een dropdown)")}</option>
               </select>
             </label>
             <label>{tx("Naam")}<input value={nw.title} maxLength={80} onChange={(e) => setNw({ ...nw, title: e.target.value })} /></label>
-            {nw.kind === "menu" && <p className="muted">{tx("Een menu-item heeft alleen een naam en klapt open: het staat pas in de header als er minstens één item onder staat (sleep een item erop in het menu).")}</p>}
             {nw.kind === "link" && <label>{tx("Link")}<input value={nw.url} onChange={(e) => setNw({ ...nw, url: e.target.value })} placeholder="https://… of /pad" /></label>}
             <div className="row"><button className="btn primary" disabled={busy}>{tx("Toevoegen aan het menu")}</button></div>
           </form>

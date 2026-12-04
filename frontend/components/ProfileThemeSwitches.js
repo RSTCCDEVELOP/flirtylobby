@@ -13,6 +13,7 @@ import { api, errorText } from "../lib/api";
 import { alertDialog, confirmDialog, promptDialog } from "../lib/dialog";
 import { FIELD_TYPES, FIELD_VISIBILITY } from "./ProfileFields";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 import Tabs from "./Tabs";
 
 const BUILTIN = [["headline", "Kopregel"], ["bio", "Over mij"], ["gender", "Geslacht"], ["birth_date", "Leeftijd / geboortedatum"], ["city", "Plaats en land"], ["interests", "Interesses (tags)"], ["aim", "Wat zoek ik"]];
@@ -226,8 +227,7 @@ export default function ProfileThemeSwitches() {
       {aiAsk && (
         <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget && !aiAsk.busy) setAiAsk(null); }}>
           <div className="card modal" role="dialog" aria-modal="true" style={{ maxWidth: 620, display: "grid", gap: ".8rem" }}>
-            <h3 style={{ margin: 0 }}>{tx("Thema maken met AI")}</h3>
-            <p className="muted" style={{ margin: 0 }}>{tx("Beschrijf hoe het profielthema eruit moet zien: voor wie het is, welke gegevens je wilt vragen en welke sfeer of layout. De AI maakt het thema; je kunt het daarna nog aanpassen voordat je het opslaat.")}</p>
+            <h3 style={{ margin: 0 }}>{tx("Thema maken met AI")}<InfoTip text="Beschrijf hoe het profielthema eruit moet zien: voor wie het is, welke gegevens je wilt vragen en welke sfeer of layout. De AI maakt het thema; je kunt het daarna nog aanpassen voordat je het opslaat." /></h3>
             <textarea rows={6} autoFocus value={aiAsk.text} disabled={aiAsk.busy} onChange={(e) => setAiAsk({ ...aiAsk, text: e.target.value })} placeholder={tx("Bijvoorbeeld: een thema voor een wandelclub met niveau, afstand, tempo, favoriete routes en of je auto hebt voor carpoolen. Met tegels bovenaan.")} />
             {aiAsk.err && <div className="alert">{aiAsk.err}</div>}
             <div className="row" style={{ justifyContent: "flex-end" }}>

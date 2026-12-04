@@ -119,7 +119,7 @@ export function BriefStep({ step, brief, setBrief, onSet }) {
   const set = (k, v) => setBrief((cur) => ({ ...cur, [k]: v }));
   return (
     <div className="stack-sm" style={{ gap: ".9rem" }}>
-      {step.intro && <p className="muted" style={{ margin: 0 }}>{tx(step.intro)}</p>}
+      {/* the intro of the step is an i behind the step title (AiCreator) */}}
       {step.special === "kit" && <KitStep brief={brief} setBrief={setBrief} onSet={onSet} />}
       {step.q.filter((q) => q.t !== "hidden").map((q) => {
         const v = brief[q.k];

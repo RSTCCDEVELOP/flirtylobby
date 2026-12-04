@@ -11,6 +11,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 import { useSession } from "./Session";
 import TbSlot from "./TbSlot";
 import Loading from "./Loading";
@@ -104,8 +105,7 @@ export default function SavePresetButton() {
               </>
             ) : (
               <>
-                <h2 style={{ marginTop: 0 }}>{tx("Opslaan als standaardpagina")}</h2>
-                <p className="muted" style={{ marginTop: 0 }}>{tx("De blokken en teksten van deze pagina worden bewaard bij de gekozen installatie. Stel je die installatie later in, dan komt de pagina zo terug.")}</p>
+                <h2 style={{ marginTop: 0 }}>{tx("Opslaan als standaardpagina")}<InfoTip text="De blokken en teksten van deze pagina worden bewaard bij de gekozen installatie. Stel je die installatie later in, dan komt de pagina zo terug." /></h2>
                 {!state && busy && <p className="muted">{<Loading compact />}</p>}
                 {err && <div className="alert">{err}</div>}
                 {state && (

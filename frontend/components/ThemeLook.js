@@ -10,6 +10,7 @@
 import ColorInput from "./ColorInput";
 import { Busy } from "./PageLoader";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 import { confirmDialog } from "../lib/dialog";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Collapsible, { CollapseAll } from "./Collapsible";
@@ -81,8 +82,7 @@ export function Field({ f, value, onChange }) {
       <label className="check sec-toggle theme-field" style={{ gridColumn: "1 / -1", flexDirection: "row", alignItems: "flex-start", gap: ".8rem", padding: ".8rem 1rem", border: "1px solid var(--line)", borderRadius: "var(--radius, 12px)", background: "var(--card)", cursor: "pointer" }}>
         <span className="switch" style={{ flex: "0 0 auto", marginTop: 2 }}><input type="checkbox" checked={value === "yes"} onChange={(e) => onChange(e.target.checked ? "yes" : "no")} /><span /></span>
         <span style={{ display: "grid", gap: ".2rem" }}>
-          <strong>{tx(f.label)} <span className={`badge ${value === "yes" ? "ok" : ""}`} style={{ marginLeft: ".3rem" }}>{value === "yes" ? tx("Aan") : tx("Uit")}</span></strong>
-          {f.hint && <small className="muted" style={{ fontWeight: 400 }}>{tx(f.hint)}</small>}
+          <strong>{tx(f.label)}{f.hint && <InfoTip text={f.hint} />} <span className={`badge ${value === "yes" ? "ok" : ""}`} style={{ marginLeft: ".3rem" }}>{value === "yes" ? tx("Aan") : tx("Uit")}</span></strong>
         </span>
       </label>
     );
@@ -241,13 +241,12 @@ export default function ThemeLook() {
       </div>
       {msg && <div className={msg.ok ? "alert ok" : "alert"} style={{ marginBottom: "1rem" }}>{msg.text}</div>}
 
-      <Collapsible id="theme-devices" title={tx("Weergave per apparaat")} className="theme-group">
-        <p className="muted" style={{ margin: ".25rem 0 1rem" }}>{tx("Op welke apparaten is de site beschikbaar? Minimaal één moet actief zijn. Een bezoeker op een uitgezet apparaat ziet een melding. Staat")} <strong>{tx("App op mobiel")}</strong> {tx("aan, dan is de site te installeren op het beginscherm; staat Mobiel dan uit, dan krijgt een telefoon in de browser de vraag de app te installeren.")}</p>
+      <Collapsible id="theme-devices" title={<>{tx("Weergave per apparaat")}<InfoTip raw text={<>{tx("Op welke apparaten is de site beschikbaar? Minimaal één moet actief zijn. Een bezoeker op een uitgezet apparaat ziet een melding. Staat")} <strong>{tx("App op mobiel")}</strong> {tx("aan, dan is de site te installeren op het beginscherm; staat Mobiel dan uit, dan krijgt een telefoon in de browser de vraag de app te installeren.")}</>} /></>} className="theme-group">
         <div className="vis-options">
           {DEVICES.map(([k, label, hint]) => (
             <label key={k} className="check sec-toggle">
               <span className="switch"><input type="checkbox" checked={values[k] === "yes"} onChange={(e) => toggleDevice(k, e.target.checked)} /><span /></span>
-              <span><strong>{label}</strong><small className="muted"> {hint}</small></span>
+              <span><strong>{label}<InfoTip text={hint} /></strong></span>
             </label>
           ))}
         </div>
@@ -272,16 +271,14 @@ export default function ThemeLook() {
       </Collapsible>
 
       {schema.filter((g) => g.key === "defaults").map((g) => (
-        <Collapsible key={g.key} id="theme-defaults" title={g.label} className="theme-group">
-          <p className="muted" style={{ margin: ".25rem 0 1rem" }}>{tx("Gedrag van de interface. Wordt niet veranderd door een ander thema te kiezen.")}</p>
+        <Collapsible key={g.key} id="theme-defaults" title={<>{g.label}<InfoTip text="Gedrag van de interface. Wordt niet veranderd door een ander thema te kiezen." /></>} className="theme-group">
           <div className="theme-grid">
             {g.fields.filter((f) => f.key !== "system_popup").map((f) => <Field key={f.key} f={f} value={values[f.key]} onChange={(v) => change(f.key, v)} />)}
           </div>
         </Collapsible>
       ))}
 
-      <Collapsible id="theme-popups" title={tx("Popup-versies en test")} className="theme-group">
-        <p className="muted" style={{ margin: ".25rem 0 1rem" }}>{tx("Kies een versie voor de standaardpopups (leeftijd, gokken, cookies). Daarna kun je alles fijn afstellen onder \"Popups\". Met de testknoppen zie je meteen het resultaat, ook voordat je opslaat.")}</p>
+      <Collapsible id="theme-popups" title={<>{tx("Popup-versies en test")}<InfoTip text="Kies een versie voor de standaardpopups (leeftijd, gokken, cookies). Daarna kun je alles fijn afstellen onder &quot;Popups&quot;. Met de testknoppen zie je meteen het resultaat, ook voordat je opslaat." /></>} className="theme-group">
         <div className="popup-presets">
           {POPUP_VERSIONS.map((p) => {
             const active = Object.keys(p.v).every((k) => values[k] === p.v[k]);

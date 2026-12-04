@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
 import { IconCard, IconEye, IconEyeOff, IconLock, IconPlus, IconStar, IconTrash } from "./Icons";
+import InfoTip from "./InfoTip";
 
 // The tab Betaalgegevens of a company and of a user: several ways to pay (bank account, direct debit, PayPal, other), kept encrypted by the server and shown masked.
 // For a user there is also the switch "pays through a company / pays privately" (like the choice at an order).
@@ -71,7 +72,7 @@ export default function PaymentDetails({ base, canEdit, forUser = false }) {
 
       {forUser && (
         <section style={SECTION}>
-          <strong style={{ fontSize: ".9rem" }}>{tx("Wie betaalt?")}</strong>
+          <strong style={{ fontSize: ".9rem" }}>{tx("Wie betaalt?")}{companies.length ? <InfoTip text="Zo bepaalt het systeem bij een bestelling of factuur wie de rekening krijgt: het bedrijf of de gebruiker zelf." /> : null}</strong>
           <label className="check sec-toggle">
             <span className="switch"><input type="checkbox" checked={payer.on} disabled={!canEdit || (!companies.length && !payer.on)} onChange={(e) => setPayer((p) => ({ on: e.target.checked, entity: e.target.checked && !p.entity && companies.length === 1 ? String(companies[0].id) : p.entity }))} /><span /></span>
             <span>{payer.on ? tx("Betaalt via het bedrijf") : tx("Betaalt zelf (privé)")}</span>
@@ -85,13 +86,13 @@ export default function PaymentDetails({ base, canEdit, forUser = false }) {
               </select>
             </div>
           )}
-          <span className="muted" style={{ fontSize: ".8rem" }}>{companies.length ? tx("Zo bepaalt het systeem bij een bestelling of factuur wie de rekening krijgt: het bedrijf of de gebruiker zelf.") : tx("Koppel eerst een bedrijf aan deze gebruiker (tab Rechten, Entiteiten) om via een bedrijf te kunnen betalen.")}</span>
+          {!companies.length && <span className="muted" style={{ fontSize: ".8rem" }}>{tx("Koppel eerst een bedrijf aan deze gebruiker (tab Rechten, Entiteiten) om via een bedrijf te kunnen betalen.")}</span>}
         </section>
       )}
 
       {d.account && (d.account_manage || d.account.on) && (
         <section style={SECTION}>
-          <strong style={{ fontSize: ".9rem" }}>{tx("Betalen op rekening")}</strong>
+          <strong style={{ fontSize: ".9rem" }}>{tx("Betalen op rekening")}<InfoTip text="Alleen een superadmin zet dit aan en stelt het maximum in. Alleen een superadmin+ kan op rekening bestellen zonder maximum." /></strong>
           <label className="check sec-toggle">
             <span className="switch"><input type="checkbox" checked={acc.on} disabled={!canEdit || !d.account_manage} onChange={(e) => setAcc((a) => ({ ...a, on: e.target.checked }))} /><span /></span>
             <span>{acc.on ? tx("Mag AI-tegoed op rekening kopen (de factuur volgt later)") : tx("Betaalt direct, niet op rekening")}</span>
@@ -104,7 +105,6 @@ export default function PaymentDetails({ base, canEdit, forUser = false }) {
           )}
           <span className="muted" style={{ fontSize: ".85rem" }}>{tx("Nu openstaand")}: <strong>€ {Number(d.account.open || 0).toFixed(2)}</strong>{d.account.limit > 0 ? ` ${tx("van maximaal")} € ${Number(d.account.limit).toFixed(2)}` : ""}</span>
           {d.account_manage && d.account.open > 0 && <div><button type="button" className="btn sm" disabled={busy} onClick={settle}>{tx("Als betaald markeren")}</button></div>}
-          <span className="muted" style={{ fontSize: ".8rem" }}>{tx("Alleen een superadmin zet dit aan en stelt het maximum in. Alleen een superadmin+ kan op rekening bestellen zonder maximum.")}</span>
         </section>
       )}
 

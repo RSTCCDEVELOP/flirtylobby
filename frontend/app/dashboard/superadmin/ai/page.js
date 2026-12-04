@@ -15,6 +15,7 @@ import PdfButton from "../../../../components/AiPdfButton";
 import { BarList, Columns, Donut, Kpi, KpiGrid, GROUP_COLOR, GROUPS, Legend, Stacked, money, moneyTok, num, short } from "../../../../components/AiCharts";
 
 import Loading from "../../../../components/Loading";
+import InfoTip from "../../../../components/InfoTip";
 const PROVIDERS = [["anthropic", "Claude"], ["openai", "OpenAI"], ["gemini", "Gemini"]];
 const PERIODS = [["day", "Laatste 24 uur"], ["week", "Laatste 7 dagen"], ["month", "Laatste 30 dagen"], ["quarter", "Laatste 90 dagen"], ["year", "Laatste jaar"]];
 const GROUP_NAME = { user: "Gebruiker", admin: "Admin", super: "Superadmin", system: "Systeem", site: "Website" };
@@ -92,8 +93,7 @@ export default function AiDashboard() {
   const t = d?.totals;
   return (
     <>
-      <h1>{tx("AI")}</h1>
-      <p className="muted">{tx("Alle AI-aanroepen van het systeem: wie, waar, hoeveel en wat het kost. De module staat altijd aan zodra er een AI-koppeling is.")}</p>
+      <h1>{tx("AI")} <InfoTip text="Alle AI-aanroepen van het systeem: wie, waar, hoeveel en wat het kost. De module staat altijd aan zodra er een AI-koppeling is." /></h1>
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
       <Tabs value={tab} onChange={setTab} tabs={[["overview", "Overzicht"], ["where", "Waar"], ["users", "Gebruikers"], ["costs", "Kosten"], ["credit", "Tegoed"], ["blocks", "Blokken"], ["settings", "Instellingen"]]} />
       {!d && !msg && <p className="muted"><Loading /></p>}
@@ -169,11 +169,11 @@ export default function AiDashboard() {
       {tab === "credit" && cr && (<div className="ai-wrap">
         <div className="card form ai-settings">
           <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={cr.users_may_use !== false} onChange={(e) => crSave({ users_may_use: e.target.checked })} /><span /></span>
-            <span>{tx("Gebruikers (geen admins) mogen AI gebruiken")}<small className="muted" style={{ display: "block" }}>{tx("Uit: er wordt niets naar de AI gestuurd voor gebruikers, ook niet met tegoed. Admins en superadmins houden AI.")}</small></span></label>
+            <span>{tx("Gebruikers (geen admins) mogen AI gebruiken")} <InfoTip text="Uit: er wordt niets naar de AI gestuurd voor gebruikers, ook niet met tegoed. Admins en superadmins houden AI." /></span></label>
           <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={cr.credit_required} onChange={(e) => crSave({ credit_required: e.target.checked })} /><span /></span>
-            <span>{tx("Gebruikers en admins moeten AI-tegoed kopen om AI te kunnen gebruiken")}<small className="muted" style={{ display: "block" }}>{tx("Aan: zonder tegoed wordt er niets naar de AI gestuurd en krijgt de gebruiker een voorstel om tegoed te kopen. Superadmins en het systeem hebben geen tegoed nodig. Alleen jij beheert dit.")}</small></span></label>
+            <span>{tx("Gebruikers en admins moeten AI-tegoed kopen om AI te kunnen gebruiken")} <InfoTip text="Aan: zonder tegoed wordt er niets naar de AI gestuurd en krijgt de gebruiker een voorstel om tegoed te kopen. Superadmins en het systeem hebben geen tegoed nodig. Alleen jij beheert dit." /></span></label>
           <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={!!cr.superadmin_bypass} onChange={(e) => crSave({ superadmin_bypass: e.target.checked })} /><span /></span>
-            <span>{tx("Superadmins (en hoger) mogen het AI-tegoed omzeilen")}<small className="muted" style={{ display: "block" }}>{tx("Aan: wie als superadmin is ingelogd kan AI gebruiken zonder tegoed te kopen, ook als tegoed verplicht is. Het gebruik wordt wel geregistreerd.")}</small></span></label>
+            <span>{tx("Superadmins (en hoger) mogen het AI-tegoed omzeilen")} <InfoTip text="Aan: wie als superadmin is ingelogd kan AI gebruiken zonder tegoed te kopen, ook als tegoed verplicht is. Het gebruik wordt wel geregistreerd." /></span></label>
           <div className="grid2">
             {[["topup_min", "Kleinste bedrag"], ["topup_max", "Grootste bedrag"], ["topup_step", "Stap van de schuifbalk"]].map(([k, l]) => (
               <label key={k}>{tx(l)} ({cr.currency})<input type="number" min="0" step="0.5" defaultValue={cr[k]} onBlur={(e) => { if (Number(e.target.value) !== cr[k]) crSave({ [k]: e.target.value }); }} /></label>))}
@@ -215,7 +215,7 @@ export default function AiDashboard() {
         <div className="ai-blocklist">{blocks.map((b) => (
           <label key={b.key} className="check sec-toggle ai-blockrow">
             <span className="switch"><input type="checkbox" checked={b.on} onChange={(e) => flip(b, e.target.checked)} /><span /></span>
-            <span><strong>{tx(b.label)}</strong><small className="muted" style={{ display: "block" }}>{tx(b.desc)}</small></span>
+            <span><strong>{tx(b.label)}</strong> <InfoTip text={b.desc} /></span>
           </label>))}</div>
       </div>)}
       {tab === "settings" && st && (<div className="card form ai-settings">
@@ -223,14 +223,13 @@ export default function AiDashboard() {
         {ptab === "general" && (<>
           <p className="muted" style={{ margin: 0 }}>{tx("Wat een miljoen tokens kost en welke marge je er bovenop zet. De marge geldt apart voor tokens die naar de AI gaan (in) en tokens die terugkomen (uit). Het wordt per aanroep vastgelegd, dus een wijziging telt alleen voor nieuwe aanroepen.")}</p>
           <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={!!st.bill_internal} onChange={(e) => setSt({ ...st, bill_internal: e.target.checked })} /><span /></span>
-            <span>{tx("Kosten van superadmins en het systeem ook ten laste van de klant")}<small className="muted" style={{ display: "block" }}>{st.bill_internal ? `${tx("Aan: deze kosten worden geboekt op de groep")} "${st.site_name}" ${tx("(met de marge van de reseller) en zijn als PDF uit te draaien.")}` : tx("Uit: deze kosten zijn voor de reseller of superadmin zelf, zonder marge, en worden niet in rekening gebracht.")}</small></span></label>
+            <span>{tx("Kosten van superadmins en het systeem ook ten laste van de klant")} <InfoTip raw text={st.bill_internal ? `${tx("Aan: deze kosten worden geboekt op de groep")} "${st.site_name}" ${tx("(met de marge van de reseller) en zijn als PDF uit te draaien.")}` : tx("Uit: deze kosten zijn voor de reseller of superadmin zelf, zonder marge, en worden niet in rekening gebracht.")} /></span></label>
           <strong>{tx("Marge per groep (in procenten)")}</strong>
           <div className="ai-margins">
             {[["user", "Gebruikers"], ["admin", "Admins"], ["super", "Reseller / superadmin"]].map(([g, l]) => (
-              <div key={g} className="ai-margin"><strong>{tx(l)}</strong>
+              <div key={g} className="ai-margin"><strong>{tx(l)}{g === "super" && <> <InfoTip text="Geldt ook voor het gebruik van superadmins en het systeem, als dat ten laste van de klant komt." /></>}</strong>
                 <label>{tx("Tokens in")} (%)<input type="number" step="0.5" min="-100" value={st.margins?.[g]?.in ?? 0} onChange={(e) => setSt({ ...st, margins: { ...st.margins, [g]: { ...st.margins?.[g], in: e.target.value } } })} /></label>
                 <label>{tx("Tokens uit")} (%)<input type="number" step="0.5" min="-100" value={st.margins?.[g]?.out ?? 0} onChange={(e) => setSt({ ...st, margins: { ...st.margins, [g]: { ...st.margins?.[g], out: e.target.value } } })} /></label>
-                {g === "super" && <small className="muted">{tx("Geldt ook voor het gebruik van superadmins en het systeem, als dat ten laste van de klant komt.")}</small>}
               </div>))}
           </div>
           <div className="grid2">

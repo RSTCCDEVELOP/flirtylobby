@@ -10,6 +10,7 @@
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import Tabs from "../../../../components/Tabs";
+import InfoTip from "../../../../components/InfoTip";
 import { api, errorText } from "../../../../lib/api";
 import { tx } from "../../../../lib/t";
 
@@ -96,10 +97,9 @@ export default function PartsPicker({ job, catalog, onClose, onSaved }) {
     <div className="overlay" role="dialog" aria-modal="true" aria-label={tx("Systeemonderdelen toevoegen")} onClick={() => !busy && onClose()}>
       <div className="card modal form int-modal inv-modal" onClick={(e) => e.stopPropagation()} data-easy2edit-tag="ui-parts-picker">
         <div className="row between" style={{ flex: "0 0 auto" }}>
-          <h2 style={{ margin: 0 }}>{tx("Systeemonderdelen toevoegen")}</h2>
+          <h2 style={{ margin: 0 }}>{tx("Systeemonderdelen toevoegen")}<InfoTip text="Kies onderdelen die in je website moeten zitten. De ontwerper neemt ze mee in de vragen en in het ontwerp, een widget wordt geïnstalleerd en wat de ontwerper vergeet wordt toch toegevoegd." /></h2>
           <button type="button" className="btn sm" disabled={busy} onClick={onClose} aria-label={tx("Sluiten")}>×</button>
         </div>
-        <p className="muted" style={{ margin: 0 }}>{tx("Kies onderdelen die in je website moeten zitten. De ontwerper neemt ze mee in de vragen en in het ontwerp, een widget wordt geïnstalleerd en wat de ontwerper vergeet wordt toch toegevoegd.")}</p>
         <Tabs className="tabs-one-row" value={tab} onChange={setTab} tabs={[["components", "Componenten", null, n.components || null], ["objects", "Objecten", null, n.objects || null], ["widgets", "Widgets", null, n.widgets || null], ["modules", "Modules"], ["plugins", "Plugins", null, n.plugins || null]]} />
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Zoeken…")} aria-label={tx("Zoeken…")} style={{ flex: "0 0 auto" }} />
         <div className="inv-body">

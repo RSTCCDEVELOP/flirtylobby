@@ -16,6 +16,7 @@ import { useSession } from "./Session";
 import Tabs from "./Tabs";
 
 import Loading from "./Loading";
+import InfoTip from "./InfoTip";
 const LOOK = [["footer_layout", "Indeling"], ["footer_width", "Breedte van de footer"], ["footer_tone", "Kleur"], ["footer_brand", "Logo en naam"], ["footer_social", "Sociale media"], ["footer_meta", "Bedrijfsgegevens"], ["footer_size", "Ruimte"]];
 const SOCIAL = [["facebook", "Facebook"], ["instagram", "Instagram"], ["x", "X"], ["linkedin", "LinkedIn"], ["youtube", "YouTube"], ["tiktok", "TikTok"]];
 
@@ -78,12 +79,12 @@ export default function FooterEdit() {
                 {(() => {
                   const fld = (k) => fields.find((x) => x.key === k);
                   const sel = (k, l) => { const f = fld(k); return f ? <label key={k}>{tx(l)}<select value={theme.values[k]} onChange={(e) => setLook(k, e.target.value)}>{f.choices.map((c) => <option key={c.value} value={c.value}>{tx(c.label)}</option>)}</select></label> : null; };
-                  const sw = (k, l, hint, on, off) => <label key={k} className="hed-sw"><span className="switch"><input type="checkbox" checked={(theme.values[k] || on) === on} onChange={(e) => setLook(k, e.target.checked ? on : off)} /><span /></span><span className="hed-swt"><strong>{tx(l)}</strong>{hint && <small className="muted">{tx(hint)}</small>}</span></label>;
+                  const sw = (k, l, hint, on, off) => <label key={k} className="hed-sw"><span className="switch"><input type="checkbox" checked={(theme.values[k] || on) === on} onChange={(e) => setLook(k, e.target.checked ? on : off)} /><span /></span><span className="hed-swt"><strong>{tx(l)}{hint && <InfoTip text={hint} />}</strong></span></label>;
                   const w = fld("footer_width");
                   return (<>
                     <section className="hed-card">
                       <h4>{tx("Zichtbaarheid")}</h4>
-                      <label className="hed-sw"><span className="switch"><input type="checkbox" checked={(theme.values.page_footer || "show") !== "hide"} onChange={(e) => setLook("page_footer", e.target.checked ? "show" : "hide")} /><span /></span><span className="hed-swt"><strong>{tx("Footer standaard tonen")}</strong><small className="muted">{tx("Een pagina kan dit zelf anders instellen (Pagina-instellingen).")}</small></span></label>
+                      <label className="hed-sw"><span className="switch"><input type="checkbox" checked={(theme.values.page_footer || "show") !== "hide"} onChange={(e) => setLook("page_footer", e.target.checked ? "show" : "hide")} /><span /></span><span className="hed-swt"><strong>{tx("Footer standaard tonen")}<InfoTip text="Een pagina kan dit zelf anders instellen (Pagina-instellingen)." /></strong></span></label>
                       {fld("footer_social") && sw("footer_social", "Sociale media", "De links naar je sociale media in de footer.", "show", "hide")}
                       {fld("footer_meta") && sw("footer_meta", "Bedrijfsgegevens", "Naam, adres en contactgegevens van het bedrijf.", "show", "hide")}
                     </section>

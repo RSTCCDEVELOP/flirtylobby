@@ -33,6 +33,7 @@ import { useAutoSave } from "../../../lib/autosave";
 import SaveStatus from "../../../components/SaveStatus";
 import PasskeysProfile from "../../../components/PasskeysProfile";
 import SuggestPassword from "../../../components/SuggestPassword";
+import InfoTip from "../../../components/InfoTip";
 
 export default function Profile() {
   const notifyOn = useModule("notifications");
@@ -130,8 +131,7 @@ export default function Profile() {
       <ProfileBlock id="p-contact" icon={<IconPin />} title={tx("Contact & adres")} hint={tx("Telefoon en woonplaats.")}>
         <div className="grid2" style={{ alignItems: "start", rowGap: "1rem" }}>
           <label>{tx("Telefoon")}<PhoneInput value={form.phone || ""} onChange={(v) => setForm((f) => ({ ...f, phone: v }))} /></label>
-          <label>{tx("Mobiel")}<PhoneInput value={form.mobile || ""} onChange={(v) => setForm((f) => ({ ...f, mobile: v }))} /></label>
-          <small className="muted" style={{ gridColumn: "1 / -1", marginTop: "-.5rem" }}>{tx("Mobiel")}: {tx("Hierheen gaan codes per sms (tweestapsverificatie en bevestigingen).")}</small>
+          <label>{tx("Mobiel")} <InfoTip text="Hierheen gaan codes per sms (tweestapsverificatie en bevestigingen)." /><PhoneInput value={form.mobile || ""} onChange={(v) => setForm((f) => ({ ...f, mobile: v }))} /></label>
           <label style={{ gridColumn: "1 / -1" }}>{tx("Adres")}<input value={form.address} onChange={set("address")} maxLength={200} placeholder={tx("Straat en huisnummer")} autoComplete="street-address" /></label>
           <label>{tx("Postcode")}
             <span style={{ display: "flex", gap: ".5rem", alignItems: "stretch", flexWrap: "wrap" }}>

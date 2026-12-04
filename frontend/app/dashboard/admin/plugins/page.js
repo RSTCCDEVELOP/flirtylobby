@@ -21,6 +21,7 @@ import { useAutoSave } from "../../../../lib/autosave";
 import { PluginConfig, PluginTabs, PluginWarnings, SECTION_LABEL } from "../../../../components/PluginParts";
 import { confirmDialog } from "../../../../lib/dialog";
 import { tx } from "../../../../lib/t";
+import InfoTip from "../../../../components/InfoTip";
 
 export default function PluginsPage() {
   const { user } = useAuth();
@@ -84,8 +85,7 @@ export default function PluginsPage() {
     <>
       <div className="page-head">
         <div>
-          <h1>{tx("Plugins")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Losse programma's die je los van het systeem uploadt en die er wel mee samenwerken: eigen pagina's, routes, instellingen en reacties op gebeurtenissen.")}</p>
+          <h1>{tx("Plugins")}<InfoTip text="Losse programma's die je los van het systeem uploadt en die er wel mee samenwerken: eigen pagina's, routes, instellingen en reacties op gebeurtenissen." /></h1>
         </div>
       </div>
       {msg && <div className={msg.ok ? "alert ok" : "alert"} style={{ marginBottom: "1rem" }}>{msg.text}</div>}

@@ -17,6 +17,7 @@ import Collapsible, { CollapseAll } from "./Collapsible";
 import MediaField from "./MediaField";
 import { lvl } from "../lib/perms";
 import { api, errorText, mediaUrl } from "../lib/api";
+import InfoTip from "./InfoTip";
 
 function AssetCard({ slot, info, url, onChange, onError, L }) {
   const input = useRef(null);
@@ -41,8 +42,7 @@ function AssetCard({ slot, info, url, onChange, onError, L }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {url ? <img loading="lazy" decoding="async" src={mediaUrl(url)} alt={info.label} /> : <span className="muted">{tx("Geen afbeelding")}</span>}
       </div>
-      <strong>{info.label}</strong>
-      <small className="muted">{info.hint}</small>
+      <strong>{info.label}{info.hint && <InfoTip text={info.hint} raw />}</strong>
       {L >= 2 && <MediaField onFiles={upload} busy={busy} />}
       {url && L >= 3 && <div className="row" style={{ justifyContent: "flex-start" }}><button className="btn sm danger" onClick={remove}>{tx("Verwijder")}</button></div>}
     </div>
@@ -111,8 +111,7 @@ export default function BrandingAdmin() {
         </div>
       </Collapsible>
 
-      <Collapsible id="brand-photos" title={tx("Foto's voor de onderhoudspagina (homepage)")}>
-        <p className="muted" style={{ marginTop: 0 }}>{tx("Optioneel. Deze foto's verschijnen onder de tekst op de homepage zolang de site in aanbouw is. Maximaal 12 foto's van 5 MB.")}</p>
+      <Collapsible id="brand-photos" title={<>{tx("Foto's voor de onderhoudspagina (homepage)")}<InfoTip text="Optioneel. Deze foto's verschijnen onder de tekst op de homepage zolang de site in aanbouw is. Maximaal 12 foto's van 5 MB." /></>}>
         <div className="photo-admin">
           {photos.map((p, i) => (
             <div className="photo-item" key={p.id}>

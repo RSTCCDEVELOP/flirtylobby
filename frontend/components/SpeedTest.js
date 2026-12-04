@@ -17,6 +17,7 @@ import { tx } from "../lib/t";
 import { lvl } from "../lib/perms";
 import { useSession } from "./Session";
 import LineChart from "./LineChart";
+import InfoTip from "./InfoTip";
 
 const GREEN = "#2f7d5b", SUN = "#d98f2b", SEA = "#3b82a0", PLUM = "#8a5a9e";
 const METRIC = [  // key, name, unit, decimals
@@ -96,7 +97,7 @@ export function SpeedTestDock() {
           ? <button type="button" className="btn primary" onClick={() => speed.stop()}>{tx("Stoppen")}</button>
           : <button type="button" className="btn primary" onClick={() => speed.start()}>{S.samples.length ? tx("Opnieuw starten") : tx("Starten")}</button>}
         <div style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: ".5rem", fontWeight: 600 }}>
-          <span>{tx("Duur")}</span>
+          <span>{tx("Duur")}{(S.limit === 0 || S.limit > 120) && <InfoTip raw text={tx("Een lange test meet minder vaak ({0} s) en wordt tussendoor bewaard. Hij stopt als je op Stoppen drukt of uitlogt.", (SPEED_DURATIONS.find((d) => d[0] === S.limit) || [0, 10])[1])} />}</span>
           <select value={S.limit} disabled={S.running} onChange={(e) => speed.set({ limit: Number(e.target.value) })} aria-label={tx("Duur")} style={{ width: "auto" }}>{SPEED_DURATIONS.map(([d]) => <option key={d} value={d}>{durLabel(d)}</option>)}</select>
         </div>
         <label style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: ".6rem", fontWeight: 600, cursor: "pointer", marginLeft: "auto" }}>
@@ -106,7 +107,6 @@ export function SpeedTestDock() {
         {S.record && <input value={S.label} disabled={S.running} onChange={(e) => speed.set({ label: e.target.value })} maxLength={120} placeholder={tx("Naam van de opname (leeg = sessie datum - tijd)")} aria-label={tx("Naam van de opname")} style={{ flex: "1 1 100%", minWidth: 0 }} />}
         <div style={{ flex: "1 1 100%", height: 6, borderRadius: 99, background: "color-mix(in srgb, var(--eco-leaf, #7cc59a) 25%, transparent)", overflow: "hidden" }} aria-hidden="true"><div style={{ width: `${pct}%`, height: "100%", background: "var(--eco-green, #2f7d5b)", transition: "width .3s" }} /></div>
       </div>
-      {(S.limit === 0 || S.limit > 120) && <small className="muted">{tx("Een lange test meet minder vaak ({0} s) en wordt tussendoor bewaard. Hij stopt als je op Stoppen drukt of uitlogt.", (SPEED_DURATIONS.find((d) => d[0] === S.limit) || [0, 10])[1])}</small>}
       {S.msg && <div className={S.msg.ok ? "alert ok" : "alert"} role="status">{S.msg.text}</div>}
       <div className="eco-tiles" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))" }}>
         {METRIC.map(([k, name, unit, d], i) => (

@@ -10,6 +10,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 import Loading from "./Loading";
 
 // Fields of the theme (Thema → Layout) in the page panel of the editor: a choice, a width or a switch. A change is saved at once and shows at once on the page.
@@ -55,7 +56,7 @@ export default function ThemeFields({ fields, hint = "" }) {
                 {[["full", "Hele breedte (100%)"], ["content", "Maximale breedte"]].map(([val, l]) => <button type="button" key={val} className={(full ? "full" : "content") === val ? "on" : ""} onClick={() => set(k, val)}>{tx(l)}</button>)}
               </span>
               {!full && cw && (
-                <label className="tf-max">{tx("Maximale breedte")} <small className="muted">{tx("(dezelfde voor de pagina's, het menu en de footer)")}</small>
+                <label className="tf-max">{tx("Maximale breedte")}<InfoTip text="(dezelfde voor de pagina's, het menu en de footer)" />
                   <span className="tf-num"><input type="number" min={cw.min} max={cw.max} step={cw.step || 20} value={theme.values.content_w ?? cw.default} onChange={(e) => e.target.value !== "" && set("content_w", Number(e.target.value))} /><span className="muted">px</span></span>
                 </label>
               )}

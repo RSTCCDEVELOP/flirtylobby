@@ -11,6 +11,7 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { downloadFile } from "../lib/api";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 
 // The button PDF: a summary, or with "Gedetailleerd" a complete list of every call with tokens in and out and the costs.
 export default function PdfButton({ query, name, onError, compact = false, who = "", base = "/admin/ai/report/" }) {
@@ -25,8 +26,7 @@ export default function PdfButton({ query, name, onError, compact = false, who =
   };
   const body = (<>
     {who && <strong>{who}</strong>}
-    <label className="check"><span className="switch"><input type="checkbox" checked={detail} onChange={(e) => setDetail(e.target.checked)} /><span /></span><span>{tx("Gedetailleerd")}</span></label>
-    <small className="muted">{detail ? tx("Een complete lijst van alle aanroepen: tokens in en uit, duur en kosten.") : tx("Een overzicht met totalen per onderdeel en model.")}</small>
+    <label className="check"><span className="switch"><input type="checkbox" checked={detail} onChange={(e) => setDetail(e.target.checked)} /><span /></span><span>{tx("Gedetailleerd")}<InfoTip raw text={detail ? tx("Een complete lijst van alle aanroepen: tokens in en uit, duur en kosten.") : tx("Een overzicht met totalen per onderdeel en model.")} /></span></label>
     <button type="button" className="btn primary" disabled={busy} onClick={go}>{busy ? tx("PDF maken…") : tx("Download PDF")}</button>
   </>);
   return (

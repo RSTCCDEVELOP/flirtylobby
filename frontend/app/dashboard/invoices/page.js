@@ -13,6 +13,7 @@ import { tx } from "../../../lib/t";
 import { money } from "../../../components/AiCharts";
 import Tabs from "../../../components/Tabs";
 import EarningsView from "../../../components/EarningsView";
+import InfoTip from "../../../components/InfoTip";
 
 // The invoices of the easy2edit server (the master): a customer sees his own, a reseller those of the websites he sells, a superadmin+ all of them (and records that one is paid).
 const STATUS = { open: "Open", paid: "Betaald", void: "Vervallen" };
@@ -37,8 +38,7 @@ export default function InvoicesPage() {
   const total = rows.filter((i) => i.status === "open").reduce((a, i) => a + i.incl, 0);
   return (
     <div className="stack">
-      <h1 style={{ margin: 0 }}>{tx("Facturen")}</h1>
-      <p className="muted" style={{ margin: 0 }}>{d.role === "superadmin" ? tx("Alle facturen van easy2edit.") : d.role === "reseller" ? tx("De facturen van de websites van jouw klanten.") : tx("Jouw facturen van easy2edit: AI-tegoed, licentie, hosting en meer.")}</p>
+      <h1 style={{ margin: 0 }}>{tx("Facturen")} <InfoTip text={d.role === "superadmin" ? "Alle facturen van easy2edit." : d.role === "reseller" ? "De facturen van de websites van jouw klanten." : "Jouw facturen van easy2edit: AI-tegoed, licentie, hosting en meer."} /></h1>
       {err && <div className="alert">{err}</div>}
       {earn && <Tabs value={tab} onChange={setTab} tabs={[["invoices", "Facturen"], ["earnings", "Verdiensten"]]} />}
       {earn && tab === "earnings" && <EarningsView data={earn} />}

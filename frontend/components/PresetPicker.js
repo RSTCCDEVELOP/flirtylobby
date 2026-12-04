@@ -21,6 +21,7 @@ import { sampleUrl } from "./PresetDesign";
 import PresetSettings from "./PresetSettings";
 import AiFillAsk from "./AiFillAsk";
 import InstallationsBase from "./InstallationsBase";
+import InfoTip from "./InfoTip";
 
 // Standard installations: a kind of business with its modules, plugins and community theme. One click switches everything (Super admin).
 export function usePresets(adminOnly = false) {  // adminOnly: only the ones the superadmin released for the admin (also for a superadmin)
@@ -170,27 +171,26 @@ export default function PresetPicker({ manage = false, adminOnly = false, demo =
             {(
               <label className="check sec-toggle">
                 <span className="switch"><input type="checkbox" checked={ask.design !== false} onChange={(e) => setAsk({ ...ask, design: e.target.checked })} /><span /></span>
-                <span>{tx("De pagina's van deze installatie aanmaken (pagina-design)")} <small className="muted">{tx("De startpagina en de andere pagina's van de installatie worden aangemaakt, precies zo en met hun afbeeldingen. Zet uit om je eigen pagina's te laten zoals ze zijn.")}</small></span>
+                <span>{tx("De pagina's van deze installatie aanmaken (pagina-design)")}<InfoTip text="De startpagina en de andere pagina's van de installatie worden aangemaakt, precies zo en met hun afbeeldingen. Zet uit om je eigen pagina's te laten zoals ze zijn." /></span>
               </label>
             )}
-            <label>{tx("Kleurenthema")}
+            <label><span>{tx("Kleurenthema")}<InfoTip text="Kies met welke kleuren, lettertypen en vormen de website wordt ingesteld." /></span>
               <select value={ask.themeChoice || "standard"} onChange={(e) => setAsk({ ...ask, themeChoice: e.target.value })}>
                 <option value="standard">{ask.p.theme_pack ? `${tx("Het thema van deze installatie")}: ${ask.p.theme_pack.name}` : tx("Het standaard thema van deze installatie")}</option>
                 {(ask.packs || []).length > 0 && <optgroup label={tx("Een ander kleurenthema")}>{ask.packs.map((t) => <option key={t.key} value={t.key}>{t.name}</option>)}</optgroup>}
                 <option value="keep">{tx("Mijn huidige kleuren behouden")}</option>
               </select>
-              <small className="muted">{tx("Kies met welke kleuren, lettertypen en vormen de website wordt ingesteld.")}</small>
             </label>
             {ask.p.access?.available && (
               <label className="check sec-toggle">
                 <span className="switch"><input type="checkbox" checked={ask.access === true} onChange={(e) => setAsk({ ...ask, access: e.target.checked })} /><span /></span>
-                <span>{tx("Rollen, groepen en rechten meemaken")} <small className="muted">{tx("Een gebruiksklaar profiel van rollen, user groups met toegang tot modules en demo-gebruikers voor deze installatie. Er wordt alleen iets toegevoegd: wat al bestaat blijft zoals het is.")} {ask.p.access.groups} {tx("groepen")} · {ask.p.access.roles} {tx("rollen")} · {ask.p.access.people} {tx("gebruikers")}</small></span>
+                <span>{tx("Rollen, groepen en rechten meemaken")}<InfoTip text="Een gebruiksklaar profiel van rollen, user groups met toegang tot modules en demo-gebruikers voor deze installatie. Er wordt alleen iets toegevoegd: wat al bestaat blijft zoals het is." /> <small className="muted">{ask.p.access.groups} {tx("groepen")} · {ask.p.access.roles} {tx("rollen")} · {ask.p.access.people} {tx("gebruikers")}</small></span>
               </label>
             )}
             {demo && (
               <label className="check sec-toggle">
                 <span className="switch"><input type="checkbox" checked={ask.demo} onChange={(e) => setAsk({ ...ask, demo: e.target.checked })} /><span /></span>
-                <span>{tx("Demo-gegevens direct installeren")} <small className="muted">{tx("Voorbeeldplaatjes, gebruikers, inhoud, systeemobjecten en bestellingen om alles te testen. Wat al aanwezig is, wordt niet dubbel gemaakt.")}{!ask.needs && <> {tx("De demo-gegevens van deze installatie zijn al aanwezig: je kunt hier nog een andere demowinkel toevoegen.")}</>}</small></span>
+                <span>{tx("Demo-gegevens direct installeren")}<InfoTip text="Voorbeeldplaatjes, gebruikers, inhoud, systeemobjecten en bestellingen om alles te testen. Wat al aanwezig is, wordt niet dubbel gemaakt." />{!ask.needs && <> <small className="muted">{tx("De demo-gegevens van deze installatie zijn al aanwezig: je kunt hier nog een andere demowinkel toevoegen.")}</small></>}</span>
               </label>
             )}
             {demo && ask.demo && (ask.p.plugins || []).some((x) => x.name === "webshop") && (

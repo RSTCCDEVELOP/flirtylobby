@@ -30,6 +30,7 @@ import TermsAdmin from "../../../components/TermsAdmin";
 import SystemReset from "../../../components/SystemReset";
 import StandardAdmin from "../../../components/StandardAdmin";
 import TileSearch from "../../../components/TileSearch";
+import InfoTip from "../../../components/InfoTip";
 
 export default function SuperAdminHome() {
   const { user } = useAuth();
@@ -38,8 +39,7 @@ export default function SuperAdminHome() {
   const deny = (e) => { if (!plus) { e.preventDefault(); alertDialog(tx("Dit onderdeel is alleen voor een superadmin+.")); } };
   return (
     <>
-      <h1>{tx("Super admin")}</h1>
-      <p className="muted">{tx("Alles op één plek, inclusief het aan- en uitzetten van modules en wie ze mag gebruiken.")}</p>
+      <h1>{tx("Super admin")} <InfoTip text="Alles op één plek, inclusief het aan- en uitzetten van modules en wie ze mag gebruiken." /></h1>
       <TileSearch />
       <Collapsible id="super-system" title={tx("Systeem")}>
         <div className="cards" style={{ marginTop: 0 }}>

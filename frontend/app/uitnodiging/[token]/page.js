@@ -22,6 +22,7 @@ import { GENDER_LABELS, useGenders } from "../../../lib/genders";
 import { checkedBirthMonth } from "../../../lib/age-check";
 import { tx } from "../../../lib/t";
 import SuggestPassword from "../../../components/SuggestPassword";
+import InfoTip from "../../../components/InfoTip";
 
 const Switch = ({ checked, onChange, disabled }) => (
   <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} /><span /></span></label>
@@ -156,9 +157,8 @@ export default function Invite() {
 
   return (
     <Shell onSubmit={(e) => { e.preventDefault(); router.push("/dashboard"); }}>
-      <h1>{tx("Meldingen")}</h1>
+      <h1>{tx("Meldingen")} <InfoTip text="Kies welke meldingen je wilt zien en wanneer je een e-mail wilt. Je kunt dit later altijd aanpassen." /></h1>
       {steps()}
-      <p className="muted">{tx("Kies welke meldingen je wilt zien en wanneer je een e-mail wilt. Je kunt dit later altijd aanpassen.")}</p>
       <NotificationPrefs bare />
       {error && <div className="alert">{error}</div>}
       <button className="btn primary">{tx("Naar het dashboard")}</button>

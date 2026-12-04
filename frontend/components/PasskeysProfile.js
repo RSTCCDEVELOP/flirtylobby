@@ -12,6 +12,7 @@ import { api, errorText } from "../lib/api";
 import { confirmDialog } from "../lib/dialog";
 import { tx } from "../lib/t";
 import { addPasskey, onIpAddress, passkeysSupported } from "../lib/webauthn";
+import InfoTip from "./InfoTip";
 
 // In the profile: the passkeys of this person (add one from this device, remove one).
 export default function PasskeysProfile() {
@@ -33,8 +34,7 @@ export default function PasskeysProfile() {
   };
   return (
     <div className="form" style={{ marginTop: ".8rem" }}>
-      <strong style={{ fontSize: ".9rem" }}>{tx("Passkeys")}</strong>
-      <p className="muted" style={{ margin: ".2rem 0 .5rem", fontSize: ".85rem" }}>{tx("Log in zonder wachtwoord met je vingerafdruk, gezicht of pincode.")}</p>
+      <strong style={{ fontSize: ".9rem" }}>{tx("Passkeys")}<InfoTip text="Log in zonder wachtwoord met je vingerafdruk, gezicht of pincode." /></strong>
       {list.map((p) => (
         <div key={p.id} className="row between" style={{ gap: ".5rem" }}>
           <span>🔑 {p.name} <small className="muted">{p.last_used_at ? `${tx("laatst gebruikt")} ${new Date(p.last_used_at).toLocaleDateString()}` : tx("nog niet gebruikt")}</small></span>

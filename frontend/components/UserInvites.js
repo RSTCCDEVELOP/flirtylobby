@@ -11,6 +11,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api, errorText } from "../lib/api";
 import { confirmDialog } from "../lib/dialog";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 import Collapsible from "./Collapsible";
 import AccessList from "./AccessList";
 import { IconKey, IconShield, IconStar, IconUser } from "./Icons";
@@ -20,7 +21,7 @@ const VALID = [[1, "1 uur"], [24, "1 dag"], [72, "3 dagen"], [168, "7 dagen"], [
 const STATUS = { open: ["ok", "Open"], accepted: ["ok", "Geaccepteerd"], expired: ["off", "Verlopen"] };
 const EMPTY = { first_name: "", last_name: "", email: "", access: "user", require_terms: true, terms_url: "", require_email_verify: true, roles: [], groups: [], grants: {}, valid_hours: 168 };
 const Switch = ({ checked, onChange, label, hint }) => (
-  <label className="check sec-toggle int-opt"><span className="switch"><input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} /><span /></span><span>{label}{hint && <small className="muted" style={{ display: "block" }}>{hint}</small>}</span></label>
+  <label className="check sec-toggle int-opt"><span className="switch"><input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} /><span /></span><span>{label}{hint && <InfoTip text={hint} raw />}</span></label>
 );
 // The levels of a person: never more than your own level (the server checks it again).
 const ACCESS = [
@@ -101,8 +102,7 @@ export default function UserInvites({ roles, groups }) {
                 <label>{tx("Voornaam")}<input value={modal.first_name} onChange={(e) => setModal({ ...modal, first_name: e.target.value })} required /></label>
                 <label>{tx("Achternaam")}<input value={modal.last_name} onChange={(e) => setModal({ ...modal, last_name: e.target.value })} required /></label>
               </div>
-              <label>{tx("E-mailadres")}<input type="email" value={modal.email} onChange={(e) => setModal({ ...modal, email: e.target.value })} required /></label>
-              <p className="int-note" style={{ margin: 0 }}>{tx("De gebruiker krijgt een e-mail met een link om een wachtwoord te kiezen. Het niveau en de rechten stel je in op de volgende tabbladen.")}</p>
+              <label>{tx("E-mailadres")}<InfoTip text="De gebruiker krijgt een e-mail met een link om een wachtwoord te kiezen. Het niveau en de rechten stel je in op de volgende tabbladen." /><input type="email" value={modal.email} onChange={(e) => setModal({ ...modal, email: e.target.value })} required /></label>
             </>)}
             {sec("security", "Voorwaarden en verificatie", <>
               <Switch checked={modal.require_terms} onChange={(v) => setModal({ ...modal, require_terms: v })} label={tx("Voorwaarden accepteren verplicht")} />
@@ -111,7 +111,7 @@ export default function UserInvites({ roles, groups }) {
             </>)}
             {sec("rights", "Rollen en rechten", <>
               <section className="inv-block">
-                <h4>{tx("Niveau")}</h4>
+                <h4>{tx("Niveau")}<InfoTip text="Je kunt nooit meer rechten geven dan jouw eigen niveau." /></h4>
                 <div className="inv-levels" role="radiogroup" aria-label={tx("Niveau")}>
                   {ACCESS.map(([k, label, hint, icon], idx) => {
                     const blocked = idx > (data.max_access || 0), on = modal.access === k;
@@ -122,7 +122,6 @@ export default function UserInvites({ roles, groups }) {
                     );
                   })}
                 </div>
-                <small className="muted">{tx("Je kunt nooit meer rechten geven dan jouw eigen niveau.")}</small>
               </section>
               <div className="inv-cols">
                 <section className="inv-block">

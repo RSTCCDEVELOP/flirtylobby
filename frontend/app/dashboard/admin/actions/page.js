@@ -11,6 +11,7 @@ import { Busy } from "../../../../components/PageLoader";
 import { tx } from "../../../../lib/t";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "../../../../components/AuthContext";
+import InfoTip from "../../../../components/InfoTip";
 import Tabs from "../../../../components/Tabs";
 import Paged from "../../../../components/Paged";
 import ViewBar from "../../../../components/ViewBar";
@@ -72,8 +73,7 @@ function LinkLists({ modal, setModal, o }) {
   );
   return (
     <div className="act-links">
-      <strong style={{ fontSize: ".85rem" }}>{tx("Gekoppeld aan")}</strong>
-      <small className="muted" style={{ display: "block" }}>{tx("Sleep een donatie of abonnement naar de lijst rechts: dan geeft dat dit onderdeel aan wie het neemt. Sleep terug om te ontkoppelen.")}</small>
+      <strong style={{ fontSize: ".85rem" }}>{tx("Gekoppeld aan")}<InfoTip text="Sleep een donatie of abonnement naar de lijst rechts: dan geeft dat dit onderdeel aan wie het neemt. Sleep terug om te ontkoppelen." /></strong>
       <div className="link-lists">
         {box(tx("Beschikbaar"), all.filter((x) => !linked.has(x.id)), "free", tx("Alles is gekoppeld."))}
         {box(tx("Gekoppeld"), all.filter((x) => linked.has(x.id)), "linked", tx("Sleep hier iets naartoe."))}
@@ -104,7 +104,7 @@ function ValidTab({ modal, setModal, o }) {
         <label>{tx("Hoe vaak te gebruiken")} <small className="muted">{tx("(0 = zo vaak als hij wil)")}</small><input type="number" min={0} value={r.uses ?? 0} onChange={(e) => set({ uses: e.target.value })} /></label>
         <label>{tx("Vanaf bedrag")}<input type="number" min={0} step="0.01" value={r.min_amount ?? 0} onChange={(e) => set({ min_amount: e.target.value })} /></label>
       </div>
-      <label className="check sec-toggle"><input type="checkbox" checked={!!r.session_only} onChange={(e) => set({ session_only: e.target.checked })} /><span><strong>{tx("Alleen deze sessie")}</strong><br /><small className="muted">{tx("Geldt alleen zolang de donateur ingelogd blijft; na uitloggen is de actie voorbij.")}</small></span></label>
+      <label className="check sec-toggle"><input type="checkbox" checked={!!r.session_only} onChange={(e) => set({ session_only: e.target.checked })} /><span><strong>{tx("Alleen deze sessie")}<InfoTip text="Geldt alleen zolang de donateur ingelogd blijft; na uitloggen is de actie voorbij." /></strong></span></label>
       <details>
         <summary className="muted" style={{ cursor: "pointer", fontSize: ".85rem" }}>{tx("Vaste data (optioneel)")}</summary>
         <div className="form-grid" style={{ marginTop: ".5rem" }}>
@@ -185,8 +185,7 @@ export default function Actions() {
     <>
       <div className="page-head">
         <div>
-          <h1>{tx("Actions")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Alles in het systeem waar voor betaald of gedoneerd kan worden. Zet een onderdeel op afgeschermd en kies de voorwaarden: een abonnement, een donatie, hoe lang iemand lid is, een rol … Een onderdeel kan meerdere voorwaarden hebben, zodat je het zowel met een abonnement als met een donatie kunt krijgen.")}</p>
+          <h1>{tx("Actions")}<InfoTip text="Alles in het systeem waar voor betaald of gedoneerd kan worden. Zet een onderdeel op afgeschermd en kies de voorwaarden: een abonnement, een donatie, hoe lang iemand lid is, een rol … Een onderdeel kan meerdere voorwaarden hebben, zodat je het zowel met een abonnement als met een donatie kunt krijgen." /></h1>
         </div>
         {L >= 3 && <button className="btn primary" onClick={() => setAdd({ kind: "content", ref: "", name: "", description: "" })}>{tx("+ Eigen onderdeel")}</button>}
       </div>
@@ -250,7 +249,7 @@ export default function Actions() {
               <>
             <label className="check sec-toggle">
               <input type="checkbox" checked={modal.gated} onChange={(e) => setModal({ ...modal, gated: e.target.checked, ...(e.target.checked && o.campaigns?.length === 1 && !(modal.donations || []).length ? { donations: [o.campaigns[0].id] } : {}) })} />
-              <span><strong>{tx("Afschermen")}</strong><br /><small className="muted">{tx("Uit = iedereen kan dit gebruiken. Aan = alleen wie aan de voorwaarden voldoet.")}</small></span>
+              <span><strong>{tx("Afschermen")}<InfoTip text="Uit = iedereen kan dit gebruiken. Aan = alleen wie aan de voorwaarden voldoet." /></strong></span>
             </label>
             {modal.gated && (
               <>
@@ -269,7 +268,7 @@ export default function Actions() {
                 {modal.pair && (
                   <label className="check sec-toggle">
                     <input type="checkbox" checked={!!modal.share} onChange={(e) => setModal({ ...modal, share: e.target.checked })} />
-                    <span><strong>{tx("Ook voor de ander met wie hij verbonden is")}</strong><br /><small className="muted">{tx("Heeft het lid dit recht, dan mag ook de ander (de persoon met wie hij chat of verbonden is) het gebruiken in dat gesprek. Uit = alleen het lid zelf.")}</small></span>
+                    <span><strong>{tx("Ook voor de ander met wie hij verbonden is")}<InfoTip text="Heeft het lid dit recht, dan mag ook de ander (de persoon met wie hij chat of verbonden is) het gebruiken in dat gesprek. Uit = alleen het lid zelf." /></strong></span>
                   </label>
                 )}
                 <div className="act-sum">{summary(modal, o)}{modal.pair && modal.share ? ` · ${tx("geldt ook voor de ander")}` : ""}</div>

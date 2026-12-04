@@ -16,6 +16,7 @@ import { api, errorText } from "../../../../lib/api";
 import { lvl } from "../../../../lib/perms";
 import { tx } from "../../../../lib/t";
 import KitScope from "../../../../lib/ui-kit/KitScope";
+import InfoTip from "../../../../components/InfoTip";
 
 // Admin -> Systeem -> Updates: the check that runs after every new build of easy2edit (copy of the content, database, plugins, themes, widgets, languages, pages, API links),
 // but now whenever the administrator wants it. The same steps and the same progress window as after an update (components/SystemUpdatePrompt.js). Nothing of the content is removed.
@@ -37,8 +38,7 @@ export default function UpdatesPage() {
     <KitScope tag="ui-stat-row">
       <div className="page-head">
         <div>
-          <h1>{tx("Updates")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Controleer je website en werk hem bij, zoals na een nieuwe versie van easy2edit: de database, de plugins, de thema's, de widgets, de talen en de pagina's.")}</p>
+          <h1>{tx("Updates")}<InfoTip text="Controleer je website en werk hem bij, zoals na een nieuwe versie van easy2edit: de database, de plugins, de thema's, de widgets, de talen en de pagina's." /></h1>
         </div>
       </div>
       {popup}
@@ -53,7 +53,7 @@ export default function UpdatesPage() {
         <button type="button" className="btn primary" disabled={running} data-help={tx("Controleert je website en werkt hem bij, net als na een nieuwe versie van easy2edit. Je ziet elke stap met een voortgangsbalk. Er wordt niets van je pagina's, ontwerpen en teksten overschreven.")} onClick={() => start(info.steps)}><IconRefresh /> {tx("Nu controleren en bijwerken")}</button>
       </div>
       <div className="card" data-easy2edit-tag="ui-record-list" style={{ padding: "1rem 1.2rem" }}>
-        <h2 style={{ margin: "0 0 .6rem", fontSize: "1rem" }}>{tx("Wat wordt gecontroleerd")}</h2>
+        <h2 style={{ margin: "0 0 .6rem", fontSize: "1rem" }}>{tx("Wat wordt gecontroleerd")}<InfoTip text="Je pagina's, ontwerpen en teksten worden eerst bewaard in de sitemap en blijven staan: er wordt niets overschreven." /></h2>
         <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: ".15rem" }}>
           {(info.steps || []).map((s) => (
             <li key={s.key} style={{ display: "flex", alignItems: "center", gap: ".7rem", padding: ".55rem .2rem", borderTop: "1px solid var(--line, #e2e8f0)" }}>
@@ -62,7 +62,6 @@ export default function UpdatesPage() {
             </li>
           ))}
         </ul>
-        <p className="muted" style={{ margin: ".8rem 0 0" }}>{tx("Je pagina's, ontwerpen en teksten worden eerst bewaard in de sitemap en blijven staan: er wordt niets overschreven.")}</p>
       </div>
     </KitScope>
   );

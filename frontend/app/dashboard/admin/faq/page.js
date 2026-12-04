@@ -21,6 +21,7 @@ import { api, errorText } from "../../../../lib/api";
 import { confirmDialog } from "../../../../lib/dialog";
 import { lvl } from "../../../../lib/perms";
 import { tx } from "../../../../lib/t";
+import InfoTip from "../../../../components/InfoTip";
 
 // The website owner's own FAQ (page /faq): question and answer per language, in the order they are shown.
 const Sw = ({ checked, onChange, disabled, label }) => (
@@ -78,8 +79,7 @@ function WebsiteFaq() {
     <>
       <div className="page-head">
         <div>
-          <h1>{tx("FAQ")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Je eigen veelgestelde vragen voor bezoekers, op de pagina /faq. Zet de pagina in het menu bij Pagina's. De uitleg van easy2edit zelf staat apart bij Help in het dashboard.")}</p>
+          <h1>{tx("FAQ")}<InfoTip text="Je eigen veelgestelde vragen voor bezoekers, op de pagina /faq. Zet de pagina in het menu bij Pagina's. De uitleg van easy2edit zelf staat apart bij Help in het dashboard." /></h1>
         </div>
         {L >= 2 && <button className="btn primary" onClick={() => setModal({ question: {}, answer: {}, category: {} })}>{tx("+ Nieuwe vraag")}</button>}
       </div>
@@ -138,7 +138,7 @@ function AdminHelp() {
 }
 
 const SwHint = ({ checked, onChange, disabled, label, hint }) => (
-  <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} /><span /></span><span>{label}{hint && <small className="muted"> {hint}</small>}</span></label>
+  <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} /><span /></span><span>{label}{hint && <InfoTip text={hint} raw />}</span></label>
 );
 
 // Where the FAQ can be seen: the link in the left menus, the icon in the header, the page itself (public or private)

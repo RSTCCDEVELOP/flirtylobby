@@ -13,6 +13,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { IconBolt, IconCamera, IconCheck, IconChat, IconEdit, IconGrid, IconImage, IconRefresh, IconMenu, IconPalette, IconPlus, IconSearch, IconSend, IconTrash, IconVideo } from "../../../../components/Icons";
 import Tabs from "../../../../components/Tabs";
+import InfoTip from "../../../../components/InfoTip";
 import { api, apiBase, apiUpload, errorText, getToken, mediaUrl } from "../../../../lib/api";
 import { useBusy } from "../../../../lib/busy";
 import { confirmDialog, promptDialog } from "../../../../lib/dialog";
@@ -103,12 +104,11 @@ function ConvertPromptPopup({ onClose, designs = [] }) {
                 ))}
               </div>
               <div className="row between" style={{ alignItems: "baseline" }}>
-                <h3 style={{ margin: 0 }}>{tx("Stap")} {step + 1} {tx("van")} {BRIEF_STEPS.length + 1}: {tx(step < BRIEF_STEPS.length ? BRIEF_STEPS[step].title : "Ontwerpbestanden")}</h3>
+                <h3 style={{ margin: 0 }}>{tx("Stap")} {step + 1} {tx("van")} {BRIEF_STEPS.length + 1}: {tx(step < BRIEF_STEPS.length ? BRIEF_STEPS[step].title : "Ontwerpbestanden")}{step < BRIEF_STEPS.length ? (BRIEF_STEPS[step].intro && <InfoTip text={BRIEF_STEPS[step].intro} />) : <InfoTip text="Kies de bestanden van je HTML-ontwerp. Ze komen in de prompt, samen met de kleuren, lettertypen, hoeken, breedtes en meta-gegevens die de importer uit het ontwerp leest. Zo heeft de AI alles wat nodig is." />}</h3>
                 <small className="muted">{briefFilled(brief)} {tx("antwoorden in de prompt")}</small>
               </div>
               {step < BRIEF_STEPS.length ? <BriefStep step={BRIEF_STEPS[step]} brief={brief} setBrief={setBrief} onSet={setSetKey} /> : (
                 <>
-              <p className="muted" style={{ margin: 0 }}>{tx("Kies de bestanden van je HTML-ontwerp. Ze komen in de prompt, samen met de kleuren, lettertypen, hoeken, breedtes en meta-gegevens die de importer uit het ontwerp leest. Zo heeft de AI alles wat nodig is.")}</p>
                   <div className="row" style={{ justifyContent: "flex-start", alignItems: "center", gap: ".5rem", flexWrap: "wrap" }}>
                     <label className="btn primary" style={{ cursor: "pointer" }}>{tx("Bestanden kiezen")}<input type="file" multiple accept=".html,.htm,.css,.svg" onChange={pick} style={{ display: "none" }} /></label>
                     <label className="btn" style={{ cursor: "pointer" }}>{tx("Map kiezen")}<input type="file" webkitdirectory="" multiple onChange={pick} style={{ display: "none" }} /></label>
@@ -135,13 +135,12 @@ function ConvertPromptPopup({ onClose, designs = [] }) {
           )}
           {tab === "prompt" && (
             <div className="form">
-              <label>{tx("Componenten van easy2edit meesturen (easy2edit_tag)")}
+              <label>{tx("Componenten van easy2edit meesturen (easy2edit_tag)")}<InfoTip text="De AI gebruikt dan kant-en-klare componenten; de import herkent ze aan hun easy2edit_tag en tekent ze in de kleuren van je thema." />
                 <select value={compMode} onChange={(e) => setCompMode(e.target.value)}>
                   <option value="none">{tx("Niet meesturen")}</option><option value="list">{tx("Alleen de lijst met tags")}</option><option value="html">{tx("Lijst met HTML")}</option><option value="css">{tx("Lijst, HTML en CSS")}</option>
                 </select>
                 {sets.length > 1 && <select value={setKey} onChange={(e) => setSetKey(e.target.value)} aria-label={tx("Componentenset")}><option value="">{tx("Set in gebruik")}</option>{sets.map((m) => <option key={m.key} value={m.key}>{m.name}</option>)}</select>}
-                <small className="muted">{tx("De AI gebruikt dan kant-en-klare componenten; de import herkent ze aan hun easy2edit_tag en tekent ze in de kleuren van je thema.")}</small>
-              </label>
+                              </label>
               <div style={{ display: "flex", gap: ".4rem", flexWrap: "wrap" }}><span className="badge">{tx("Systeemobjecten")}: {(catalog?.objects || []).length}</span>{chips.map(([l, n]) => <span key={l} className="badge">{l}: {n}</span>)}</div>
               <textarea id="si-cprompt" readOnly rows={16} value={text} onFocus={(e) => e.target.select()} style={{ fontFamily: "ui-monospace, Menlo, monospace", fontSize: ".82rem" }} />
               <div className="row" style={{ justifyContent: "flex-start", alignItems: "center" }}>
@@ -374,7 +373,7 @@ function CheckReport({ rep, checking, onRecheck, job, onDesign, onLocate }) {
       {groups.map(([k, l, h]) => {
         const list = all.filter((m) => m.ernst === k);
         return list.length > 0 && (
-          <div key={k}><strong>{tx(l)}</strong> <small className="muted">{tx(h)}</small>
+          <div key={k}><strong>{tx(l)}{h && <InfoTip text={h} />}</strong>
             <ul style={{ margin: ".3rem 0 0", paddingLeft: "1.1rem", display: "grid", gap: ".3rem" }}>
               {list.map((m, i) => <li key={i}><span>{m.melding}</span> <small className="muted">{m.file} {m.pad}{m.component ? ` · ${m.component}` : ""}</small>{onLocate && /^\/(inhoud|header|footer)/.test(m.pad || "") && <> <button type="button" className="btn sm" onClick={() => onLocate(m.file, m.pad)} title={tx("Toon deze plek in het voorbeeld")}>{tx("Toon in voorbeeld")}</button></>}{m.suggestie && <small className="muted" style={{ display: "block" }}>{m.suggestie}</small>}</li>)}
             </ul>
@@ -382,7 +381,7 @@ function CheckReport({ rep, checking, onRecheck, job, onDesign, onLocate }) {
         );
       })}
       {missing.length > 0 && (
-        <div><strong>{tx("Ontbrekende componenten")}</strong> <small className="muted">{tx("Hier staat een placeholder: kies een bestaand component of vraag het component aan.")}</small>
+        <div><strong>{tx("Ontbrekende componenten")}<InfoTip text="Hier staat een placeholder: kies een bestaand component of vraag het component aan." /></strong>
           <ul style={{ margin: ".3rem 0 0", paddingLeft: "1.1rem", display: "grid", gap: ".3rem" }}>
             {missing.map((m, i) => {
               const near = m.dichtstbijzijnde_bestaande || [], ready = (job?.brief?.component_klaar || {})[m.voorgesteld_type], asked = (job?.brief?.aangevraagd || {})[m.voorgesteld_type], sel = pick[m.voorgesteld_type] || near[0] || "";
@@ -430,7 +429,7 @@ function CreatePopup({ job, onClose, onCreate, onReview, onDesign, onLocate }) {
   const photos = (job.brief?.photos || []).length;
   const PART = { media: "Mediabibliotheek met voorbeeldplaatjes", heroes: "Banners voor de startpagina", users: "Demo-gebruikers met profiel", plans: "Abonnementen", money: "Donatie-acties", faq: "Veelgestelde vragen", pages: "Voorbeeldpagina's", views: "Media-systeemobjecten" };
   const partLabel = (p) => (p.part.startsWith("plugin:") ? `${tx("Plugin")}: ${p.part.slice(7)}` : tx(PART[p.part] || p.part));
-  const sw = (k, l, h) => <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={!!o[k]} onChange={(e) => setO({ ...o, [k]: e.target.checked })} /><span /></span><span>{tx(l)} <small className="muted">{tx(h)}</small></span></label>;
+  const sw = (k, l, h) => <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={!!o[k]} onChange={(e) => setO({ ...o, [k]: e.target.checked })} /><span /></span><span>{tx(l)}{h && <InfoTip text={h} />}</span></label>;
   return createPortal(
     <div className="pb-objback" style={{ zIndex: 1300 }} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <style>{DW_CSS}</style>
@@ -462,8 +461,7 @@ function CreatePopup({ job, onClose, onCreate, onReview, onDesign, onLocate }) {
           )}
           {step === "photos" && (
             <div className="form" style={{ display: "grid", gap: ".8rem" }}>
-              <p className="muted" style={{ margin: 0 }}><b>{tx("Stap 2 van 3")}</b> · {tx("Foto's van de demo-gegevens")}</p>
-              <p style={{ margin: 0 }}>{tx("De demo-gegevens hebben getekende voorbeeldplaatjes. Vervang ze door echte, rechtenvrije foto's van het web (Pexels of Unsplash), passend bij de naam van het artikel of het plaatje.")}</p>
+              <p className="muted" style={{ margin: 0 }}><b>{tx("Stap 2 van 3")}</b> · {tx("Foto's van de demo-gegevens")}<InfoTip text="De demo-gegevens hebben getekende voorbeeldplaatjes. Vervang ze door echte, rechtenvrije foto's van het web (Pexels of Unsplash), passend bij de naam van het artikel of het plaatje." /></p>
               {dp && !dp.ready && <div className="alert">{tx(dp.hint || "Koppel Pexels of Unsplash bij Admin → API keys (een gratis sleutel) om vrije foto's te kunnen zoeken.")}</div>}
               {dp && (dp.kinds || []).filter((k) => k.will_exist).map((k) => (
                 <label key={k.kind} className="check sec-toggle"><span className="switch"><input type="checkbox" disabled={!dp.ready} checked={!!o.demoPhotos?.[k.kind] && dp.ready} onChange={(e) => setO({ ...o, demoPhotos: { ...(o.demoPhotos || {}), [k.kind]: e.target.checked } })} /><span /></span>
@@ -489,7 +487,7 @@ function CreatePopup({ job, onClose, onCreate, onReview, onDesign, onLocate }) {
               {installs && installs.length > 0 && (
                 <div className="card" style={{ padding: ".7rem .9rem", display: "grid", gap: ".5rem", background: "color-mix(in srgb, var(--eco-leaf, #7cc59a) 12%, transparent)" }}>
                   <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={!!o.installation} onChange={(e) => setO({ ...o, installation: e.target.checked ? (job.brief?.installation || installs.find((x) => x.active)?.key || installs[0].key) : "" })} /><span /></span>
-                    <span>{tx("De standaard installatie uitvoeren")} <small className="muted" style={{ display: "block" }}>{tx("Zet de modules en plugins van de installatie aan en maakt de demo-gegevens. Pagina's met inhoud worden niet overschreven.")}</small></span></label>
+                    <span>{tx("De standaard installatie uitvoeren")}<InfoTip text="Zet de modules en plugins van de installatie aan en maakt de demo-gegevens. Pagina's met inhoud worden niet overschreven." /></span></label>
                   {o.installation && <select value={o.installation} onChange={(e) => setO({ ...o, installation: e.target.value })} aria-label={tx("Standaard installatie")}>{installs.map((x) => <option key={x.key} value={x.key}>{x.name}{x.key === job.brief?.installation ? ` · ${tx("gekozen in de vragen")}` : ""}</option>)}</select>}
                 </div>
               )}

@@ -15,6 +15,7 @@ import { useAuth } from "./AuthContext";
 import { IconLock, IconRefresh } from "./Icons";
 import Loading from "./Loading";
 import CodeInput from "./CodeInput";
+import InfoTip from "./InfoTip";
 
 const STATE = { ok: ["Actueel", "ok"], update: ["Verandert", "warn"], missing: ["Nieuw", "warn"], local: ["Alleen hier", ""] };
 
@@ -80,14 +81,12 @@ export default function ApiLinksUpdate({ onChanged }) {
         <div className="overlay" onClick={() => !busy && setOpen(false)}>
           <div className="card modal" role="dialog" aria-label={tx("API-koppelingen bijwerken")} style={{ width: "min(720px, 96vw)", display: "grid", gap: ".9rem", maxHeight: "90vh", overflow: "auto" }} onClick={(e) => e.stopPropagation()}>
             <div className="row" style={{ justifyContent: "space-between", alignItems: "center" }}>
-              <h2 style={{ margin: 0 }}>{tx("API-koppelingen bijwerken")}</h2>
+              <h2 style={{ margin: 0 }}>{tx("API-koppelingen bijwerken")}<InfoTip text="De koppelingen die de easy2edit-server voor elke website meegeeft (superadmin+). Hier zie je welke zijn veranderd op de server. Sleutels en instellingen worden versleuteld overgenomen; ze worden hier nooit getoond." /></h2>
               <button type="button" className="btn sm" onClick={() => !busy && setOpen(false)} aria-label={tx("Sluiten")}>×</button>
             </div>
-            <p className="muted" style={{ margin: 0 }}>{tx("De koppelingen die de easy2edit-server voor elke website meegeeft (superadmin+). Hier zie je welke zijn veranderd op de server. Sleutels en instellingen worden versleuteld overgenomen; ze worden hier nooit getoond.")}</p>
             {gate && (
               <div className="eco-panel" style={{ gap: ".7rem" }}>
-                <strong>{tx("Eerst bevestigen dat jij het bent")}</strong>
-                <small className="muted">{tx("Voordat je de sleutels bij de easy2edit-server controleert of bijwerkt, sturen we een code naar jou als superadmin: per e-mail of per SMS.")}</small>
+                <strong>{tx("Eerst bevestigen dat jij het bent")}<InfoTip text="Voordat je de sleutels bij de easy2edit-server controleert of bijwerkt, sturen we een code naar jou als superadmin: per e-mail of per SMS." /></strong>
                 <div className="row" style={{ gap: ".5rem", flexWrap: "wrap" }}>
                   <button type="button" className={`btn sm${method === "email" ? " primary" : ""}`} disabled={!gate.methods?.email || busy} onClick={() => setMethod("email")}>{tx("E-mail")}{gate.methods?.email_hint ? ` · ${gate.methods.email_hint}` : ""}</button>
                   <button type="button" className={`btn sm${method === "sms" ? " primary" : ""}`} disabled={!gate.methods?.sms || busy} onClick={() => setMethod("sms")} title={gate.methods?.sms ? "" : tx("SMS is niet beschikbaar (geen geteste SMS-koppeling of geen mobiel nummer).")}>{tx("SMS")}{gate.methods?.sms_hint ? ` · ${gate.methods.sms_hint}` : ""}</button>
@@ -120,8 +119,7 @@ export default function ApiLinksUpdate({ onChanged }) {
               </div>
             )}
             <div className="eco-panel" style={{ gap: ".5rem", display: gate ? "none" : undefined }}>
-              <strong>{tx("Installatiebestand (versleuteld)")}</strong>
-              <small className="muted">{tx("De koppelingen met hun sleutels gaan versleuteld mee met de installatie. Hier maak je dat bestand (op deze installatie) of pak je het uit (op de bestemming). Het wachtwoord wordt nergens bewaard; zet het op de server als EASY2EDIT_LINKS_PASSPHRASE.")}</small>
+              <strong>{tx("Installatiebestand (versleuteld)")}<InfoTip text="De koppelingen met hun sleutels gaan versleuteld mee met de installatie. Hier maak je dat bestand (op deze installatie) of pak je het uit (op de bestemming). Het wachtwoord wordt nergens bewaard; zet het op de server als EASY2EDIT_LINKS_PASSPHRASE." /></strong>
               <div className="row" style={{ gap: ".5rem", flexWrap: "wrap", alignItems: "center" }}>
                 <input type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder={tx("Wachtwoord van het bestand (minstens 12 tekens)")} style={{ flex: "1 1 260px" }} />
                 <button type="button" className="btn" disabled={busy || pw.length < 12} onClick={seal}>{tx("Installatiebestand maken")}</button>

@@ -33,6 +33,7 @@ import { api, errorText, mediaUrl } from "../../../../lib/api";
 import { GENDER_LABELS, useGenders } from "../../../../lib/genders";
 import { lvl } from "../../../../lib/perms";
 import SuggestPassword from "../../../../components/SuggestPassword";
+import InfoTip from "../../../../components/InfoTip";
 
 const EMPTY = { twofa_required: false, user_groups: [], entity_ids: [], color: "", email: "", password: "", first_name: "", last_name: "", function: "", short: "", description: "", phone: "", mobile: "", address: "", postal_code: "", city: "", country: "", link: "", link_external: false, show_public: false, verification: "open", roles: [], is_staff: false, file: null };
 const initials = (u) => (u.first_name?.[0] || u.email?.[0] || "?").toUpperCase();
@@ -191,8 +192,7 @@ export default function Users() {
       {fk && (
         <div className="overlay" onClick={() => !fk.busy && setFk(null)}>
           <form className="card modal form" onClick={(e) => e.stopPropagation()} onSubmit={makeFakes}>
-            <h2>✨ {tx("Nep-gebruikers maken met AI")}</h2>
-            <p className="muted" style={{ margin: 0, fontSize: ".88rem" }}>{tx("Claude verzint personen met voor- en achternaam en vult het profiel in volgens de profielvelden van de community-instellingen")}{fake?.fields?.length ? ` (${fake.fields.slice(0, 6).join(", ")}${fake.fields.length > 6 ? ", …" : ""})` : ""}. {tx("Als foto's krijgen ze getekende avatars in de kleur van hun geslacht. Een echt portret kan AI hier niet maken.")}</p>
+            <h2>✨ {tx("Nep-gebruikers maken met AI")}<InfoTip raw text={<>{tx("Claude verzint personen met voor- en achternaam en vult het profiel in volgens de profielvelden van de community-instellingen")}{fake?.fields?.length ? ` (${fake.fields.slice(0, 6).join(", ")}${fake.fields.length > 6 ? ", …" : ""})` : ""}. {tx("Als foto's krijgen ze getekende avatars in de kleur van hun geslacht. Een echt portret kan AI hier niet maken.")}</>} /></h2>
             <div className="form-grid">
               <label>{tx("Aantal (1–10)")}<input type="number" min={1} max={10} value={fk.count} onChange={(e) => setFk({ ...fk, count: e.target.value })} /></label>
               <label>{tx("Geslacht")}<select value={fk.gender} onChange={(e) => setFk({ ...fk, gender: e.target.value })}><option value="">{tx("Gemengd")}</option>{genders.map((g) => <option key={g} value={g}>{tx(GENDER_LABELS[g])}</option>)}</select></label>
@@ -269,8 +269,7 @@ export default function Users() {
             {tab === "contact" && (
             <div className="grid2" style={{ alignItems: "start", rowGap: "1rem" }}>
               <label>{tx("Telefoon")}<PhoneInput value={modal.phone || ""} onChange={(v) => setModal((m) => ({ ...m, phone: v }))} /></label>
-              <label>{tx("Mobiel")}<PhoneInput value={modal.mobile || ""} onChange={(v) => setModal((m) => ({ ...m, mobile: v }))} /></label>
-              <small className="muted" style={{ gridColumn: "1 / -1", marginTop: "-.5rem" }}>{tx("Mobiel")}: {tx("Hierheen gaan codes per sms (tweestapsverificatie en bevestigingen).")}</small>
+              <label>{tx("Mobiel")}<InfoTip text="Hierheen gaan codes per sms (tweestapsverificatie en bevestigingen)." /><PhoneInput value={modal.mobile || ""} onChange={(v) => setModal((m) => ({ ...m, mobile: v }))} /></label>
               <label style={{ gridColumn: "1 / -1" }}>{tx("Adres")}<input value={modal.address || ""} onChange={set("address")} maxLength={200} placeholder={tx("Straat en huisnummer")} /></label>
               <label>{tx("Postcode")}
                 <span style={{ display: "flex", gap: ".5rem", alignItems: "stretch", flexWrap: "wrap" }}>
@@ -308,10 +307,10 @@ export default function Users() {
               const sec = { border: "1px solid color-mix(in srgb, var(--e2e-primary, var(--blue)) 16%, var(--e2e-border, #e5e0d8))", background: "color-mix(in srgb, var(--e2e-primary, var(--blue)) 5%, transparent)", borderRadius: "var(--e2e-radius, 10px)", padding: ".8rem .9rem", display: "grid", gap: ".6rem", alignContent: "start" };
               const grid = { display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: ".5rem" };  // the cards of one block under each other, full width
               const item = (on) => ({ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".7rem", padding: ".55rem .7rem", borderRadius: "var(--e2e-radius, 10px)", border: `1px solid ${on ? "var(--e2e-primary, #e8803f)" : "var(--e2e-border, #e5e0d8)"}`, background: on ? "color-mix(in srgb, var(--e2e-primary, #e8803f) 8%, transparent)" : "transparent", cursor: "pointer", minWidth: 0 });
-              const Card = ({ on, onChange, title, sub, disabled, hint }) => (
+              const Card = ({ on, onChange, title, sub, info, disabled, hint }) => (  // sub = data shown under the title; info = explanation behind an i
                 <label className="check sec-toggle" style={item(on)} title={hint}>
                   <span style={{ display: "grid", minWidth: 0, gap: ".1rem" }}>
-                    <span style={{ fontWeight: 600, fontSize: ".85rem", overflowWrap: "anywhere" }}>{title}</span>
+                    <span style={{ fontWeight: 600, fontSize: ".85rem", overflowWrap: "anywhere" }}>{title}{info ? <InfoTip text={info} raw /> : null}</span>
                     {sub ? <small className="muted" style={{ overflowWrap: "anywhere" }}>{sub}</small> : null}
                   </span>
                   <span className="switch" style={{ flex: "0 0 auto" }}><input type="checkbox" checked={!!on} onChange={onChange} disabled={disabled} /><span /></span>
@@ -347,9 +346,9 @@ export default function Users() {
                 <div style={sec}>
                   <strong style={{ fontSize: ".85rem" }}>{tx("Beheerrechten")}</strong>
                   <div style={grid}>
-                    {me.is_superadmin_plus && <Card on={modal.is_superadmin_plus} onChange={(e) => setModal({ ...modal, is_superadmin_plus: e.target.checked, ...(e.target.checked ? { is_staff: true } : {}) })} disabled={modal.id === me.id} title="Superadmin+" sub={tx("Ziet en beheert ook de easy2edit-modules")} />}
-                    {me.is_staff && <Card on={modal.is_staff} onChange={set("is_staff")} disabled={modal.id === me.id} title="Superadmin" sub={tx("Alle rechten, beheert ook admins en superadmins")} />}
-                    <Card on={modal.twofa_required} onChange={set("twofa_required")} disabled={L < 2} title={tx("Tweestapsverificatie verplicht")} sub={tx("Instellen direct na de eerste keer inloggen")} hint={tx("Staat tweestapsverificatie bij Admin → Beveiliging uit, dan kan niemand het instellen.")} />
+                    {me.is_superadmin_plus && <Card on={modal.is_superadmin_plus} onChange={(e) => setModal({ ...modal, is_superadmin_plus: e.target.checked, ...(e.target.checked ? { is_staff: true } : {}) })} disabled={modal.id === me.id} title="Superadmin+" info={tx("Ziet en beheert ook de easy2edit-modules")} />}
+                    {me.is_staff && <Card on={modal.is_staff} onChange={set("is_staff")} disabled={modal.id === me.id} title="Superadmin" info={tx("Alle rechten, beheert ook admins en superadmins")} />}
+                    <Card on={modal.twofa_required} onChange={set("twofa_required")} disabled={L < 2} title={tx("Tweestapsverificatie verplicht")} info={tx("Instellen direct na de eerste keer inloggen")} hint={tx("Staat tweestapsverificatie bij Admin → Beveiliging uit, dan kan niemand het instellen.")} />
                   </div>
                 </div>
                 </div>

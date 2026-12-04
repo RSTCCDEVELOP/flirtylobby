@@ -15,6 +15,7 @@ import { useAuth } from "../../../../components/AuthContext";
 import Collapsible, { CollapseAll } from "../../../../components/Collapsible";
 import { api, errorText } from "../../../../lib/api";
 import { lvl } from "../../../../lib/perms";
+import InfoTip from "../../../../components/InfoTip";
 
 const PURPOSES = [["all", "Alles"], ["security", "Beveiliging (inlogcodes)"], ["notifications", "Meldingen"], ["contact", "Contact en support"], ["marketing", "Marketing"]];
 const purposeLabel = Object.fromEntries(PURPOSES);
@@ -65,8 +66,7 @@ export default function Communication() {
     <>
       <div className="page-head">
         <div>
-          <h1>{tx("Communicatie")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("De e-mailadressen en nummers die het systeem mag gebruiken. Per soort is één adres de standaard; met een doel kun je een adres voor bepaalde berichten reserveren (bijvoorbeeld inlogcodes).")}</p>
+          <h1>{tx("Communicatie")}<InfoTip text="De e-mailadressen en nummers die het systeem mag gebruiken. Per soort is één adres de standaard; met een doel kun je een adres voor bepaalde berichten reserveren (bijvoorbeeld inlogcodes)." /></h1>
         </div>
         <CollapseAll />
       </div>
@@ -75,8 +75,7 @@ export default function Communication() {
       {SECTIONS.map((s) => {
         const list = items.filter((a) => a.kind === s.kind);
         return (
-          <Collapsible key={s.kind} id={`comm-${s.kind}`} title={`${s.title} (${list.length})`}>
-            <p className="muted" style={{ marginTop: 0 }}>{s.hint}</p>
+          <Collapsible key={s.kind} id={`comm-${s.kind}`} title={<>{`${s.title} (${list.length})`}<InfoTip text={s.hint} /></>}>
             <div className="int-list">
               {list.map((a) => (
                 <div className="card int-item" key={a.id}>

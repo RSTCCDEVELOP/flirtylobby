@@ -9,13 +9,13 @@
 
 import { tx } from "../../../../lib/t";
 import SettingsBackup from "../../../../components/SettingsBackup";
+import InfoTip from "../../../../components/InfoTip";
 
 // Admin > System > Settings backup: export all settings to one file and load such a file again. Always available (it does not depend on a module).
 export default function SettingsBackupPage() {
   return (
     <div>
-      <h1>{tx("Instellingen back-up")}</h1>
-      <p className="muted">{tx("Bewaar alle instellingen in één bestand en laad dat bestand later weer in.")}</p>
+      <h1>{tx("Instellingen back-up")}<InfoTip text="Bewaar alle instellingen in één bestand en laad dat bestand later weer in." /></h1>
       <SettingsBackup />
     </div>
   );

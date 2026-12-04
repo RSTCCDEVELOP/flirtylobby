@@ -25,6 +25,7 @@ import TopBlock from "./TopBlock";
 import { ICON_PATHS } from "./TopbarIcons";
 import { translateName } from "../lib/translate-name";
 import { alertDialog, confirmDialog } from "../lib/dialog";
+import InfoTip from "./InfoTip";
 
 const AUDIENCE = { all: "Iedereen", members: "Alleen ingelogde users", guests: "Alleen bezoekers (niet ingelogd)" };
 const BG_MAX = 8;  // up to 8 pictures or videos behind a page
@@ -239,8 +240,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
               <small className="muted">{tx("Adres")}: <code>{page.path}</code></small>
               {ai && (page.kind === "content" || page.kind === "system") && (
                 <div className="card" style={{ display: "grid", gap: ".4rem" }}>
-                  <strong style={{ fontSize: ".85rem" }}>{tx("Alle talen")}</strong>
-                  <small className="muted">{tx("Maak alle teksten van deze pagina, de naam en de SEO-titel en -omschrijving in alle talen met Claude, of werk ze bij.")}</small>
+                  <strong style={{ fontSize: ".85rem" }}>{tx("Alle talen")}<InfoTip text="Maak alle teksten van deze pagina, de naam en de SEO-titel en -omschrijving in alle talen met Claude, of werk ze bij." /></strong>
                   <div><button type="button" className="btn primary sm" disabled={busy} onClick={translateEverything}>{tx("Teksten en SEO in alle talen maken of bijwerken")}</button></div>
                   {allProg && (
                     <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={allProg.total} aria-valuenow={allProg.done}>
@@ -258,22 +258,19 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
             <>
               <p className="muted" style={{ margin: 0 }}>{tx("De opzet van alleen deze pagina: een eigen thema en de ruimte boven de header en onder de footer. De header en de footer volgen het thema van deze pagina. Zonder eigen thema volgt de pagina het thema van de website.")}</p>
               <div className="pgs-card" style={{ display: "flex", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
-                <span style={{ flex: "1 1 12rem" }}>{tx("Thema van deze pagina")}: <strong>{setup.theme ? setup.theme : tx("Zoals de website")}</strong></span>
+                <span style={{ flex: "1 1 12rem" }}>{tx("Thema van deze pagina")}<InfoTip text="Het thema van de pagina bepaalt de kleuren, lettertypen en vormen, ook van de header en de footer." />: <strong>{setup.theme ? setup.theme : tx("Zoals de website")}</strong></span>
                 <button type="button" className="btn primary" onClick={() => window.dispatchEvent(new Event("pb-open-theme"))}>{tx("Thema wijzigen")}</button>
               </div>
               <section className="pgs-card">
                 <label className="pgs-slide">
-                  <span className="pgs-slide-top"><span>{tx("Ruimte boven de header")}</span><strong>{setup.header_space || 0} px</strong></span>
+                  <span className="pgs-slide-top"><span>{tx("Ruimte boven de header")}<InfoTip text="De ruimte van de bovenkant van de pagina tot de header (het menu)." /></span><strong>{setup.header_space || 0} px</strong></span>
                   <input type="range" min={0} max={200} step={4} value={setup.header_space || 0} onChange={(e) => setSetup({ ...setup, header_space: Number(e.target.value) })} />
-                  <small className="muted">{tx("De ruimte van de bovenkant van de pagina tot de header (het menu).")}</small>
                 </label>
                 <label className="pgs-slide">
-                  <span className="pgs-slide-top"><span>{tx("Ruimte onder de footer")}</span><strong>{setup.footer_space || 0} px</strong></span>
+                  <span className="pgs-slide-top"><span>{tx("Ruimte onder de footer")}<InfoTip text="De ruimte onder de footer, aan de onderkant van de pagina." /></span><strong>{setup.footer_space || 0} px</strong></span>
                   <input type="range" min={0} max={200} step={4} value={setup.footer_space || 0} onChange={(e) => setSetup({ ...setup, footer_space: Number(e.target.value) })} />
-                  <small className="muted">{tx("De ruimte onder de footer, aan de onderkant van de pagina.")}</small>
                 </label>
               </section>
-              <small className="muted">{tx("Het thema van de pagina bepaalt de kleuren, lettertypen en vormen, ook van de header en de footer.")}</small>
             </>
           )}
           {tab === "design" && dTab === "content" && canSetup && (() => {
@@ -281,16 +278,14 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
             const setC = (patch) => setSetup((x) => ({ ...x, content: { width: "header", ...(x.content || {}), ...patch } }));
             const slide = (key, label, max, step, unit, hint) => (
               <label className="pgs-slide">
-                <span className="pgs-slide-top"><span>{label}</span><strong>{unit === "%" ? Math.round((c[key] || 0) * 100) : c[key] || 0} {unit}</strong></span>
+                <span className="pgs-slide-top"><span>{label}{hint && <InfoTip text={hint} raw />}</span><strong>{unit === "%" ? Math.round((c[key] || 0) * 100) : c[key] || 0} {unit}</strong></span>
                 <input type="range" min={0} max={max} step={step} value={c[key] || 0} onChange={(e) => setC({ [key]: Number(e.target.value) })} />
-                {hint && <small className="muted">{hint}</small>}
               </label>
             );
             return (
               <>
-                <p className="muted" style={{ margin: 0 }}>{tx("Het contentblok is één achtergrond achter alle blokken van deze pagina: een kleur, een afbeelding of allebei. Kies hoe breed het is; zonder kleur en afbeelding is er geen contentblok.")}</p>
                 <section className="pgs-card">
-                  <strong>{tx("Contentblok")}</strong>
+                  <strong>{tx("Contentblok")}<InfoTip text="Het contentblok is één achtergrond achter alle blokken van deze pagina: een kleur, een afbeelding of allebei. Kies hoe breed het is; zonder kleur en afbeelding is er geen contentblok." /></strong>
                   <label>{tx("Breedte")}
                     <select value={c.width || "header"} onChange={(e) => setC({ width: e.target.value })}>
                       <option value="header">{tx("Zoals de header")}</option>
@@ -395,12 +390,12 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
               </div>
               <label className="check sec-toggle">
                 <span className="switch"><input type="checkbox" checked={mo.cta} onChange={(e) => setMo({ ...mo, cta: e.target.checked })} /><span /></span>
-                <span>{tx("Opvallend tonen als knop")} <small className="muted">{tx("bijvoorbeeld Aanmelden of Winkel")}</small></span>
+                <span>{tx("Opvallend tonen als knop")}<InfoTip text="bijvoorbeeld Aanmelden of Winkel" /></span>
               </label>
               {page.kind === "menu" && (
                 <label className="check sec-toggle">
                   <span className="switch"><input type="checkbox" checked={mo.label_link} onChange={(e) => setMo({ ...mo, label_link: e.target.checked })} /><span /></span>
-                  <span>{tx("De naam opent ook de overzichtspagina van dit item")} <small className="muted">{tx("anders is het alleen tekst met een submenu")}</small></span>
+                  <span>{tx("De naam opent ook de overzichtspagina van dit item")}<InfoTip text="anders is het alleen tekst met een submenu" /></span>
                 </label>
               )}
             </>
@@ -515,11 +510,10 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
                       const setR = (next) => setItems((a) => { a[selCell] = { ...a[selCell], r: Object.fromEntries(Object.entries(next).filter(([, v]) => v > 0)) }; return a; });
                       return (
                         <div className="pgs-corners" role="group" aria-label={tx("Afgeronde hoeken van deze afbeelding")}>
-                          <strong style={{ fontSize: ".9rem" }}>{tx("Afgeronde hoeken van vak")} {selCell + 1}</strong>
+                          <strong style={{ fontSize: ".9rem" }}>{tx("Afgeronde hoeken van vak")} {selCell + 1}<InfoTip text="Kies de hoek of hoeken die rond moeten zijn. De ronding geldt voor de gekozen hoeken van deze afbeelding." /></strong>
                           <div className="pgs-cgrid">{CORNER_NAMES.map(([k, l]) => <button type="button" key={k} className={`btn${r[k] ? " on" : ""}`} aria-pressed={!!r[k]} onClick={() => setR({ ...r, [k]: r[k] ? 0 : size })}>{tx(l)}</button>)}</div>
                           <label className="pgs-slide"><span className="pgs-slide-top"><span>{tx("Ronding")}</span><strong>{Math.max(0, ...Object.values(r), 0)} px</strong></span>
                             <input type="range" min={0} max={80} step={2} value={Math.max(0, ...Object.values(r), 0)} onChange={(e) => { const v = Number(e.target.value); setR(Object.fromEntries(Object.keys(r).filter((k) => r[k]).map((k) => [k, v]))); }} /></label>
-                          <small className="muted">{tx("Kies de hoek of hoeken die rond moeten zijn. De ronding geldt voor de gekozen hoeken van deze afbeelding.")}</small>
                         </div>); })() : <small className="muted">{tx("Klik op een afbeelding in het voorbeeld om de hoeken af te ronden.")}</small>}
                     {shown === 4 && <label className="check sec-toggle" data-help={tx("Zet de 4 vakken aan de zijkanten van de pagina: twee links en twee rechts. De inhoud van de pagina staat in het midden, voor de achtergrond.")}><span className="switch"><input type="checkbox" checked={bg.layout === "sides"} onChange={(e) => setBg((x) => ({ ...x, layout: e.target.checked ? "sides" : "" }))} /><span /></span><span>{tx("Aan de zijkanten (links en rechts van de inhoud)")}</span></label>}
                     <div className="row" style={{ justifyContent: "flex-start", flexWrap: "wrap", alignItems: "center", gap: ".5rem" }}>
@@ -532,7 +526,7 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
                 {bgTab === "layout" && (
                   <div className="pgs-pane">
                     <div className="pgs-cells" role="radiogroup" aria-label={tx("Indeling van de vakken")} data-help={tx("In hoeveel vakken de achtergrond wordt verdeeld. Een vak zonder afbeelding of video blijft leeg.")}>
-                      <span style={{ fontWeight: 600 }}>{tx("Indeling in vakken")}</span>
+                      <span style={{ fontWeight: 600 }}>{tx("Indeling in vakken")}<InfoTip text="Een vak dat over is blijft leeg: er wordt niets herhaald." /></span>
                       <div className="pgs-cellopts">
                         {[[0, 1, 1], ...BG_CELLS].map(([c, cols, rows]) => {
                           const disabled = c === 0 ? slots > 1 : c < slots, on = grid === c;
@@ -544,7 +538,6 @@ export default function PageSettingsModal({ ai, page, languages, defaultLang, on
                           );
                         })}
                       </div>
-                      <small className="muted">{tx("Een vak dat over is blijft leeg: er wordt niets herhaald.")}</small>
                     </div>
                   </div>
                 )}

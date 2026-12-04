@@ -10,6 +10,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 import PriceBlock from "./PriceBlock";
 import VerifyEmail from "./VerifyEmail";
 import { PresetIcon } from "./Icons";
@@ -71,7 +72,7 @@ function Calc() {
         {visible.map((q) => (
           <label key={q.key} className={`wz-q${answers[q.key] ? " on" : ""}`}>
             <span className="switch"><input type="checkbox" checked={!!answers[q.key]} onChange={(e) => setAnswers({ ...answers, [q.key]: e.target.checked })} /><span /></span>
-            <span className="wz-text"><strong>{tx(q.label)}</strong>{q.help && <small className="muted">{tx(q.help)}</small>}</span>
+            <span className="wz-text"><strong>{tx(q.label)}{q.help && <InfoTip text={q.help} />}</strong></span>
           </label>
         ))}
       </div>

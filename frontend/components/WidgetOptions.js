@@ -10,6 +10,7 @@
 import { useEffect, useState } from "react";
 import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 import Tabs from "./Tabs";
 import ColorInput from "./ColorInput";
 
@@ -78,11 +79,10 @@ export default function WidgetOptions({ slug }) {
     <div style={{ display: "flex", flexDirection: "column", minHeight: 0 }} onMouseDown={(e) => e.stopPropagation()}>
       <div style={{ margin: ".6rem", padding: ".8rem .9rem", border: "1px solid var(--line)", borderRadius: 14, background: "color-mix(in srgb, var(--blue) 6%, var(--card, #fff))", display: "grid", gap: ".5rem" }}>
         <div style={{ display: "flex", alignItems: "center", gap: ".5rem", flexWrap: "wrap" }}>
-          <strong style={{ fontSize: "1rem" }}>{tx(w.name)}</strong>
+          <strong style={{ fontSize: "1rem" }}>{tx(w.name)}{w.description && <InfoTip text={w.description} />}</strong>
           {w.category && <span className="wl-chip">{tx(w.category)}</span>}
           {w.subcategory && <span className="wl-chip sub">{tx(w.subcategory)}</span>}
         </div>
-        <small className="muted">{tx(w.description)}</small>
       </div>
       {!w.options.length ? <p className="muted" style={{ margin: ".6rem" }}>{tx("Dit widget heeft geen opties.")}</p> : (
         <>

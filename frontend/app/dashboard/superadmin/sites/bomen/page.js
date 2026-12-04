@@ -16,6 +16,7 @@ import { SiteView } from "../../../../../components/SiteDetails";
 import { useAuth } from "../../../../../components/AuthContext";
 import { api, errorText } from "../../../../../lib/api";
 import { tx } from "../../../../../lib/t";
+import InfoTip from "../../../../../components/InfoTip";
 
 const eur = (v) => { try { return new Intl.NumberFormat(undefined, { style: "currency", currency: "EUR" }).format(v || 0); } catch { return `€ ${v}`; } };
 const num = (v) => Number(v || 0).toLocaleString();
@@ -33,8 +34,8 @@ export default function SiteTreesOverview() {
   const t = d?.totals;
   return (
     <div className="eco">
-      <h1>{tx("Bomen planten: alle websites")}</h1>
-      <p className="muted" style={{ marginTop: 0 }}>{tx("Per bedrijf en per website: wat aan staat, hoeveel bomen er zijn geplant en wat het kost en gaat kosten. Een website komt hier zodra de onboarding is afgerond of bomen planten wordt aangezet.")} <Link href="/dashboard/superadmin/sites">{tx("Site manager")}</Link></p>
+      <h1>{tx("Bomen planten: alle websites")} <InfoTip text="Per bedrijf en per website: wat aan staat, hoeveel bomen er zijn geplant en wat het kost en gaat kosten. Een website komt hier zodra de onboarding is afgerond of bomen planten wordt aangezet." /></h1>
+      <p className="muted" style={{ marginTop: 0 }}><Link href="/dashboard/superadmin/sites">{tx("Site manager")}</Link></p>
       {err && <div className="alert" role="alert">{err}</div>}
       {!d && !err ? <Loading compact /> : d && (
         <div style={{ display: "grid", gap: "1rem" }}>

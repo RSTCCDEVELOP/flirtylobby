@@ -15,6 +15,7 @@ import { api, errorText } from "../lib/api";
 import { useAutoSave } from "../lib/autosave";
 import { useAuth } from "./AuthContext";
 import SaveStatus from "./SaveStatus";
+import InfoTip from "./InfoTip";
 
 const FORMATS = [["html", "HTML", "Mooie opmaak met logo, kleuren en knoppen"], ["text", "Platte tekst", "Alleen tekst, zonder opmaak"]];
 const DESIGNS = [["theme", "Volgens het thema", "Kleuren, lettertype en logo uit Vormgeving"], ["custom", "Eigen instellingen", "Zelf kleuren, lettertype en afronding kiezen"]];
@@ -119,8 +120,7 @@ export default function EmailLayoutAdmin({ canEdit, onMessage }) {
               </button>
             ))}
           </div>
-          <h3>{tx("Verificatiemails")}</h3>
-          <p className="muted" style={{ margin: 0, fontSize: ".85rem" }}>{tx("Zo staat de code in de mail bij aanmelden en inloggen. De mail is altijd licht, met het logo en de kleuren van de website.")}</p>
+          <h3>{tx("Verificatiemails")}<InfoTip text="Zo staat de code in de mail bij aanmelden en inloggen. De mail is altijd licht, met het logo en de kleuren van de website." /></h3>
           <Choice options={CODE_STYLES} value={cfg.code_style} disabled={!canEdit} onChange={(v) => { set({ code_style: v }); setKind("code"); }} />
           <h3>{tx("Vormgeving")}</h3>
           <Choice options={DESIGNS} value={cfg.design} disabled={!canEdit} onChange={(v) => set({ design: v })} />
@@ -153,7 +153,7 @@ export default function EmailLayoutAdmin({ canEdit, onMessage }) {
           </div>
           <label className="check sec-toggle" style={{ marginTop: "1.25rem" }}>
             <span className="switch"><input type="checkbox" checked={cfg.show_logo} disabled={!canEdit} onChange={(e) => set({ show_logo: e.target.checked })} /><span /></span>
-            <span>{tx("Logo bovenaan tonen")} <small className="muted">{tx("Zonder logo staat de naam van de website bovenaan.")}</small></span>
+            <span>{tx("Logo bovenaan tonen")}<InfoTip text="Zonder logo staat de naam van de website bovenaan." /></span>
           </label>
         </>
       )}

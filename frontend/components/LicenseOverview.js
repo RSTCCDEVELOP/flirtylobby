@@ -12,6 +12,7 @@ import { Busy } from "./PageLoader";
 import { api, errorText } from "../lib/api";
 import { money } from "../lib/format";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 
 const PERIOD = { 1: "maand", 3: "kwartaal", 12: "jaar" };
 const METHOD_HINT = {
@@ -79,7 +80,7 @@ export default function LicenseOverview() {
           {b.methods.map((m) => (
             <label key={m.key} className="check" style={{ alignItems: "flex-start", opacity: m.offered ? 1 : 0.5 }}>
               <input type="radio" name="method" disabled={!m.offered || !!busy} checked={b.method === m.key} onChange={() => run("method", () => api("/system/license/method/", { method: "PUT", body: { method: m.key } }))} />
-              <span><strong>{tx(m.label)}</strong>{!m.offered && <> <small className="muted">({tx("niet beschikbaar")})</small></>}<br /><small className="muted">{tx(METHOD_HINT[m.key])}</small></span>
+              <span><strong>{tx(m.label)}</strong><InfoTip text={METHOD_HINT[m.key]} />{!m.offered && <> <small className="muted">({tx("niet beschikbaar")})</small></>}</span>
             </label>
           ))}
           {b.method === "online" && (

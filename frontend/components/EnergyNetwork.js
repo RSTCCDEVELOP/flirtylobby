@@ -16,6 +16,7 @@ import { api, errorText } from "../lib/api";
 import { confirmDialog } from "../lib/dialog";
 import { tx } from "../lib/t";
 import Loading from "./Loading";
+import InfoTip from "./InfoTip";
 
 const Code = ({ children }) => <pre style={{ margin: 0, padding: ".8rem 1rem", background: "var(--bg)", border: "1px solid var(--line)", borderRadius: 10, overflowX: "auto", fontSize: ".8rem", lineHeight: 1.5 }}><code>{children}</code></pre>;
 
@@ -52,7 +53,7 @@ function SitePopup({ site, onClose, onSaved }) {
             <form className="form" onSubmit={submit} style={{ display: "grid", gap: ".9rem" }}>
               {err && <div className="alert">{err}</div>}
               <label>{tx("Naam")}<input required autoFocus value={f.name} maxLength={120} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="Voorbeeld Mode" /></label>
-              <label>{tx("Adres van de API")}<input required value={f.url} onChange={(e) => setF({ ...f, url: e.target.value })} placeholder="https://localhost:8000/api/energy/public/" /><small className="muted">{tx("Het adres van de website of van de API mag ook.")}</small></label>
+              <label>{tx("Adres van de API")}<InfoTip text="Het adres van de website of van de API mag ook." /><input required value={f.url} onChange={(e) => setF({ ...f, url: e.target.value })} placeholder="https://localhost:8000/api/energy/public/" /></label>
               <label>{tx("Sleutel")} <small className="muted">{site?.api_key ? tx("leeg laten = niet wijzigen") : tx("optioneel")}</small><input value={f.api_key} onChange={(e) => setF({ ...f, api_key: e.target.value })} autoComplete="off" placeholder={tx("de sleutel van die website")} /></label>
               <div className="row" style={{ justifyContent: "flex-end" }}>
                 <button type="button" className="btn" onClick={onClose}>{tx("Annuleren")}</button>
@@ -133,7 +134,7 @@ export default function EnergyNetworkPanel() {
 
       <div className="card" style={{ display: "grid", gap: ".9rem" }}>
         <strong>{tx("Totaalbeeld tonen en publiceren")}</strong>
-        <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={d.settings.network_public} onChange={(e) => publish({ network_public: e.target.checked })} /><span /></span><span>{tx("Het totaalbeeld publiceren")} <small className="muted">{tx("Dan kan het totaalbeeld als systeemobject (Admin → Energie → Weergaven → Alle websites samen) op een pagina worden gezet en via de API worden opgevraagd. Alleen namen, adressen en cijfers; geen sleutels of foutmeldingen.")}</small></span></label>
+        <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={d.settings.network_public} onChange={(e) => publish({ network_public: e.target.checked })} /><span /></span><span>{tx("Het totaalbeeld publiceren")}<InfoTip text="Dan kan het totaalbeeld als systeemobject (Admin → Energie → Weergaven → Alle websites samen) op een pagina worden gezet en via de API worden opgevraagd. Alleen namen, adressen en cijfers; geen sleutels of foutmeldingen." /></span></label>
         <label>{tx("Titel")}<input defaultValue={d.settings.network_title} maxLength={120} onBlur={(e) => e.target.value !== d.settings.network_title && publish({ network_title: e.target.value })} placeholder={tx("Alle websites samen")} /></label>
         <div><strong style={{ fontSize: ".9rem" }}>{tx("Adres van het totaalbeeld")}</strong>
           <div style={{ display: "flex", gap: ".5rem", marginTop: ".35rem", flexWrap: "wrap" }}><code style={{ flex: 1, minWidth: 240, padding: ".5rem .7rem", background: "var(--bg)", border: "1px solid var(--line)", borderRadius: 8, overflowWrap: "anywhere" }}>{d.endpoint}</code><Copy text={d.endpoint} /></div></div>

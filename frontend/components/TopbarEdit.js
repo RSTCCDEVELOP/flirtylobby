@@ -8,6 +8,7 @@
 "use client";
 
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { api, errorText } from "../lib/api";
@@ -65,8 +66,7 @@ export default function TopbarEdit() {
           <Tabs value={tab} onChange={setTab} className="tabs-one-row" tabs={[["general", "Algemeen"], ["size", "Afmetingen"], ["look", "Iconen en kleuren"], ["lines", "Layout"]]} />
           {tab === "general" && (
             <section className="hed-card">
-              <h4>{tx("Topbalk")}</h4>
-              <small className="muted">{tx("Een balk boven de header met maximaal drie korte teksten, bijvoorbeeld gratis verzending of de bedenktijd. De teksten pas je aan op de pagina zelf (klik erop), per taal. De balk scrolt niet weg: hij blijft bovenaan staan.")}</small>
+              <h4>{tx("Topbalk")}<InfoTip text="Een balk boven de header met maximaal drie korte teksten, bijvoorbeeld gratis verzending of de bedenktijd. De teksten pas je aan op de pagina zelf (klik erop), per taal. De balk scrolt niet weg: hij blijft bovenaan staan." /></h4>
               <label className="hed-sw"><span className="switch"><input type="checkbox" checked={on} onChange={(e) => set("topbar", e.target.checked ? "show" : "hide")} /><span /></span><span className="hed-sw-t"><b>{tx("Topbalk tonen")}</b></span></label>
               {fld("topbar_pos") && <div className="hed-field"><span className="hed-lbl">{tx("Positie van de topbalk")}</span>
                 <div className="hed-seg" role="group" aria-label={tx("Positie van de topbalk")}>{fld("topbar_pos").choices.map((c) => <button type="button" key={c.value} className={(theme.values.topbar_pos || "top") === c.value ? "on" : ""} aria-pressed={(theme.values.topbar_pos || "top") === c.value} onClick={() => set("topbar_pos", c.value)}>{tx(c.label)}</button>)}</div></div>}
@@ -84,8 +84,7 @@ export default function TopbarEdit() {
           )}
           {tab === "lines" && (
             <section className="hed-card">
-              <h4>{tx("Lijnen")}</h4>
-              <small className="muted">{tx("Een lijn boven en/of onder de topbalk. Dikte 0 = geen lijn.")}</small>
+              <h4>{tx("Lijnen")}<InfoTip text="Een lijn boven en/of onder de topbalk. Dikte 0 = geen lijn." /></h4>
               {[["topbar_line_top", "Lijn boven"], ["topbar_line_bottom", "Lijn onder"]].map(([k, l]) => fld(k) && <div className="hed-field" key={k}><span className="hed-lbl">{tx(l)}<b className="hed-val">{Number(theme.values[k]) || 0} px</b></span>
                 <input type="range" min={fld(k).min} max={fld(k).max} step={1} value={Number(theme.values[k]) || 0} onChange={(e) => set(k, Number(e.target.value), 400)} /></div>)}
               <label>{tx("Kleur van de lijnen")}<ColorInput value={theme.values.topbar_line_c || ""} tokens allowNone onValue={(x) => set("topbar_line_c", x)} style={{ width: 44, height: 34 }} /></label>

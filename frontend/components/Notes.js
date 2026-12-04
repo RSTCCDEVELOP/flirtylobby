@@ -13,6 +13,7 @@ import { confirmDialog } from "../lib/dialog";
 import { tx } from "../lib/t";
 import { plainToHtml, toDisplay } from "./RichEditor";
 import SmallEditor from "./SmallEditor";
+import InfoTip from "./InfoTip";
 
 const ACCEPT = "image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.odp,.txt,.csv,.rtf,.md";
 const size = (n) => (n >= 2 ** 20 ? `${(n / 2 ** 20).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
@@ -101,7 +102,7 @@ function NoteForm({ kind, targetId, note, onSaved, onCancel }) {
       </div>
       <label className="check sec-toggle" style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: ".7rem", fontWeight: 500 }}>
         <span className="switch"><input type="checkbox" checked={f.visible} onChange={(e) => setF({ ...f, visible: e.target.checked })} /><span /></span>
-        <span><strong>{kind === "user" ? tx("Zichtbaar voor de gebruiker") : tx("Zichtbaar voor de mensen van dit bedrijf")}</strong><br /><small className="muted">{f.visible ? (kind === "user" ? tx("De gebruiker leest deze notitie bij Mijn profiel → Notities.") : tx("De gekoppelde gebruikers lezen deze notitie bij Mijn profiel → Notities.")) : tx("Uit: de notitie is alleen voor intern gebruik.")}</small></span>
+        <span><strong>{kind === "user" ? tx("Zichtbaar voor de gebruiker") : tx("Zichtbaar voor de mensen van dit bedrijf")}<InfoTip raw text={f.visible ? (kind === "user" ? tx("De gebruiker leest deze notitie bij Mijn profiel → Notities.") : tx("De gekoppelde gebruikers lezen deze notitie bij Mijn profiel → Notities.")) : tx("Uit: de notitie is alleen voor intern gebruik.")} /></strong></span>
       </label>
       {err && <div className="alert">{err}</div>}
       {busy && files.length > 0 && <small className="muted">{tx("Uploaden")}… {pct}%</small>}

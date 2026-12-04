@@ -11,6 +11,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { api, apiBase, errorText } from "../lib/api";
 import { tx } from "../lib/t";
 import Tabs from "./Tabs";
+import InfoTip from "./InfoTip";
 
 // The tab Design of a standard installation, in two parts: 1. Settings: choose the pages of this website that belong to the installation (kept with ALL their texts and pictures,
 // exactly like this when the installation is set). 2. Samples: a picture of the whole page of every chosen page: made when the page is switched on, removed when it is switched off.
@@ -86,22 +87,20 @@ export default function PresetDesign({ preset }) {
       </div>
       {chosen.some((p) => p.missing?.length) && <div className="alert">{tx("Van sommige pagina's staan afbeeldingen niet (meer) op deze website; die kunnen niet met de installatie mee. Zet ze eerst terug (bijvoorbeeld door de website opnieuw te importeren) en zet de pagina uit en weer aan.")}</div>}
       <section className="pdz-theme">
-        <h4>{tx("Kleurenthema van de installatie")}</h4>
+        <h4>{tx("Kleurenthema van de installatie")}<InfoTip text="Het thema (kleuren, lettertypen, vormen, logo's en foto's van de startpagina) wordt bij elke wijziging van de pagina's vanzelf bijgewerkt. Bij het instellen van de installatie wordt gevraagd of dit thema of een ander kleurenthema wordt gebruikt." /></h4>
         {data.theme ? (
           <div className="pdz-theme-row">
             <span className="pdz-sw" aria-hidden="true">{Object.values(data.theme.colors).map((c, i) => <i key={i} style={{ background: c }} />)}</span>
             <span><strong>{data.theme.name}</strong><small className="muted" style={{ display: "block" }}>{(data.theme.fonts || []).join(" · ")}</small></span>
           </div>
         ) : <p className="muted" style={{ margin: 0 }}>{tx("Er is nog geen thema opgeslagen: de installatie brengt de kleuren van de website niet mee.")}</p>}
-        <p className="muted" style={{ margin: ".25rem 0 .5rem", fontSize: ".82rem" }}>{tx("Het thema (kleuren, lettertypen, vormen, logo's en foto's van de startpagina) wordt bij elke wijziging van de pagina's vanzelf bijgewerkt. Bij het instellen van de installatie wordt gevraagd of dit thema of een ander kleurenthema wordt gebruikt.")}</p>
         <div className="row" style={{ justifyContent: "flex-start", gap: ".5rem" }}>
           <button type="button" className="btn sm primary" disabled={busy} onClick={() => themeAct("capture")}>{data.theme ? tx("Thema opnieuw vastleggen") : tx("Thema van deze website opslaan")}</button>
           {data.theme && <button type="button" className="btn sm" disabled={busy} onClick={() => themeAct("remove")}>{tx("Thema verwijderen")}</button>}
         </div>
       </section>
       <section className="pdz-theme">
-        <h4>{tx("Widgets van de installatie")}</h4>
-        <p className="muted" style={{ margin: 0, fontSize: ".82rem" }}>{tx("Voeg met + de widgets toe die bij het instellen en bij het bijwerken van de site worden geïnstalleerd en actief gezet. De keuze blijft staan; wijzigingen van de pagina's passen hem niet aan.")}</p>
+        <h4>{tx("Widgets van de installatie")}<InfoTip text="Voeg met + de widgets toe die bij het instellen en bij het bijwerken van de site worden geïnstalleerd en actief gezet. De keuze blijft staan; wijzigingen van de pagina's passen hem niet aan." /></h4>
         <div className="pdz-widgets">
           {(data.widgets || []).map((k) => {
             const w = (data.widget_library || []).find((x) => x.key === k) || { key: k, name: k, category: "" };

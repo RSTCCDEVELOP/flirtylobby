@@ -14,6 +14,7 @@ import { useAuth } from "../../../../components/AuthContext";
 import { lvl } from "../../../../lib/perms";
 import Collapsible from "../../../../components/Collapsible";
 import { api, errorText } from "../../../../lib/api";
+import InfoTip from "../../../../components/InfoTip";
 
 const EMPTY = { name: "", description: "", permissions: [] };
 
@@ -56,8 +57,7 @@ export default function Roles() {
     <>
       <div className="page-head">
         <div>
-          <h1>{tx("Rollen")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Bepaal wat gebruikers mogen. Een gebruiker kan meerdere rollen hebben. Een superadmin heeft altijd alle rechten, een Admin ook maar ziet en wijzigt geen superadmins. Een rol zonder rechten geeft alleen een eigen dashboard en profiel.")}</p>
+          <h1>{tx("Rollen")}<InfoTip text="Bepaal wat gebruikers mogen. Een gebruiker kan meerdere rollen hebben. Een superadmin heeft altijd alle rechten, een Admin ook maar ziet en wijzigt geen superadmins. Een rol zonder rechten geeft alleen een eigen dashboard en profiel." /></h1>
         </div>
         {L >= 3 && <button className="btn primary" onClick={() => setModal({ ...EMPTY })}>{tx("+ Nieuwe rol")}</button>}
       </div>

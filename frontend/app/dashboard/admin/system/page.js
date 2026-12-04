@@ -10,6 +10,7 @@
 import { Busy } from "../../../../components/PageLoader";
 import { tx } from "../../../../lib/t";
 import { useEffect, useState } from "react";
+import InfoTip from "../../../../components/InfoTip";
 import Collapsible from "../../../../components/Collapsible";
 import { api, errorText } from "../../../../lib/api";
 import { useAutoSave } from "../../../../lib/autosave";
@@ -84,32 +85,29 @@ export default function SystemPage() {
 
   return (
     <>
-      <div className="page-head"><h1>{tx("Basisgegevens")}</h1><button type="button" className="btn" onClick={() => window.dispatchEvent(new Event("open-setup-wizard"))}>{tx("Wizard openen")}</button></div>
-      <p className="muted">{tx("De basis van deze installatie: naam, adressen en contactgegevens, plus alles wat nodig is om de website live te zetten.")}</p>
+      <div className="page-head"><h1>{tx("Basisgegevens")}<InfoTip text="De basis van deze installatie: naam, adressen en contactgegevens, plus alles wat nodig is om de website live te zetten." /></h1><button type="button" className="btn" onClick={() => window.dispatchEvent(new Event("open-setup-wizard"))}>{tx("Wizard openen")}</button></div>
       {msg && <div className={msg.ok ? "alert ok" : "alert"} style={{ marginBottom: "1rem" }}>{msg.text}</div>}
 
       <form onSubmit={save}>
         <Collapsible id="sys-site" title={tx("Website")} defaultOpen>
           <div className="grid2">
-            <label>{tx("Naam van de website")} *<input value={form.site_name} onChange={set("site_name")} maxLength={80} placeholder="Studio2" /></label>
+            <label>{tx("Naam van de website")} *<InfoTip text={tx("De naam van de website staat in de header, de titel van het browsertabblad, e-mails, de app-naam en de 2-staps-app. Het tabblad toont op de startpagina de tabbladtitel (leeg = de naam van de website); andere pagina's tonen \"paginatitel | naam van de website\". De titel per pagina stel je in bij SEO of bij de pagina-instellingen.")} raw /><input value={form.site_name} onChange={set("site_name")} maxLength={80} placeholder="Studio2" /></label>
             <label>{tx("Slogan")}<input value={form.tagline} onChange={set("tagline")} maxLength={120} /></label>
             <label>{tx("Titel van het browsertabblad (startpagina)")}<input value={form.tab_title || ""} onChange={set("tab_title")} maxLength={120} placeholder={form.site_name || "Studio2"} /></label>
             <label>{tx("Omgeving")}
               <select value={form.environment} onChange={set("environment")}>{d.environments.map((e) => <option key={e} value={e}>{tx(ENV_NAME[e])}</option>)}</select>
             </label>
-            <label>{tx("Valuta")}
+            <label>{tx("Valuta")}<InfoTip text="De valuta van prijzen, de shop, donaties en abonnementen. Standaard euro." />
               <select value={form.currency || "EUR"} onChange={set("currency")}>{(d.currencies || ["EUR"]).map((c) => <option key={c} value={c}>{c}{CURRENCY_NAME[c] ? ` – ${CURRENCY_NAME[c]}` : ""}</option>)}</select>
-              <small className="muted">{tx("De valuta van prijzen, de shop, donaties en abonnementen. Standaard euro.")}</small>
             </label>
             <label>{tx("Tijdzone")}
               <input list="tz-list" value={form.timezone} onChange={set("timezone")} placeholder="Europe/Amsterdam" />
               <datalist id="tz-list">{TIMEZONES.map((z) => <option key={z} value={z} />)}</datalist>
             </label>
           </div>
-          <p className="muted" style={{ margin: ".4rem 0", fontSize: ".82rem" }}>{tx("De naam van de website staat in de header, de titel van het browsertabblad, e-mails, de app-naam en de 2-staps-app. Het tabblad toont op de startpagina de tabbladtitel (leeg = de naam van de website); andere pagina's tonen \"paginatitel | naam van de website\". De titel per pagina stel je in bij SEO of bij de pagina-instellingen.")}</p>
           <label className="check sec-toggle">
             <input type="checkbox" checked={!!form.maintenance} onChange={set("maintenance")} />
-            <span><strong>{tx("Onderhoudsmodus")}</strong><br /><small className="muted">{tx("Bezoekers zien alleen een onderhoudspagina, zonder menu's. Inloggen via /login kan alleen voor superadmins en beheerders.")}</small></span>
+            <span><strong>{tx("Onderhoudsmodus")}<InfoTip text="Bezoekers zien alleen een onderhoudspagina, zonder menu's. Inloggen via /login kan alleen voor superadmins en beheerders." /></strong></span>
           </label>
           {form.maintenance && (
             <>
@@ -128,8 +126,7 @@ export default function SystemPage() {
             </>
           )}
         </Collapsible>
-        <Collapsible id="sys-urls" title={tx("Adressen")} defaultOpen>
-          <p className="muted" style={{ marginTop: 0, fontSize: ".85rem" }}>{tx("Zonder pad en zonder slash erachter. Het website-adres mag de API gebruiken zonder dat je de server-instellingen aanpast.")}</p>
+        <Collapsible id="sys-urls" title={<>{tx("Adressen")}<InfoTip text="Zonder pad en zonder slash erachter. Het website-adres mag de API gebruiken zonder dat je de server-instellingen aanpast." /></>} defaultOpen>
           <div className="grid2">
             <label>{tx("Website-adres (frontend)")}<input value={form.frontend_url} onChange={set("frontend_url")} placeholder="https://www.voorbeeld.nl" /></label>
             <label>{tx("API-adres (backend)")}<input value={form.backend_url} onChange={set("backend_url")} placeholder="https://api.voorbeeld.nl" /></label>
@@ -137,7 +134,7 @@ export default function SystemPage() {
           <label>{tx("Andere domeinnamen van de website (komma's)")}<input value={form.aliases} onChange={set("aliases")} placeholder="voorbeeld.nl, www.voorbeeld.com" /></label>
           <label className="check sec-toggle">
             <input type="checkbox" checked={!!form.redirect_aliases} onChange={set("redirect_aliases")} />
-            <span><strong>{tx("Andere domeinen doorsturen naar het hoofdadres")}</strong><br /><small className="muted">{tx("Bezoekers van een ander domein komen automatisch op het website-adres hierboven (met dezelfde pagina). Zorg dat die domeinen naar dezelfde server wijzen.")}</small></span>
+            <span><strong>{tx("Andere domeinen doorsturen naar het hoofdadres")}<InfoTip text="Bezoekers van een ander domein komen automatisch op het website-adres hierboven (met dezelfde pagina). Zorg dat die domeinen naar dezelfde server wijzen." /></strong></span>
           </label>
           <label>{tx("Extra adressen die de API mogen gebruiken (komma's)")}<input value={form.extra_origins} onChange={set("extra_origins")} placeholder="https://voorbeeld.nl, https://app.voorbeeld.nl" /></label>
           <p className="muted" style={{ margin: ".4rem 0 0", fontSize: ".8rem" }}>{tx("Je bekijkt dit nu via")} <strong>{d.request_origin}</strong></p>
@@ -177,8 +174,7 @@ export default function SystemPage() {
             const idx = never ? IDLE_ORDER.length - 1 : (IDLE_ORDER.findIndex((m) => m && m >= cur) === -1 ? IDLE_ORDER.length - 2 : IDLE_ORDER.findIndex((m) => m && m >= cur));
             return (
               <div style={{ display: "grid", gap: ".9rem" }}>
-                <p className="muted" style={{ margin: 0 }}>{tx("Hoe lang iemand ingelogd mag blijven zonder iets te doen. Daarna wordt hij uitgelogd, of eerst gevraagd of hij wil blijven. Standaard 5 minuten.")}</p>
-                <label>{tx("Uitloggen na")}: <strong>{never ? tx("Nooit uitloggen") : idleLabel(IDLE_ORDER[idx])}</strong>
+                <label>{tx("Uitloggen na")}<InfoTip text="Hoe lang iemand ingelogd mag blijven zonder iets te doen. Daarna wordt hij uitgelogd, of eerst gevraagd of hij wil blijven. Standaard 5 minuten." />: <strong>{never ? tx("Nooit uitloggen") : idleLabel(IDLE_ORDER[idx])}</strong>
                   <input type="range" min={0} max={IDLE_ORDER.length - 1} step={1} value={idx} onChange={(e) => setForm({ ...form, idle_minutes: String(IDLE_ORDER[Number(e.target.value)]) })} aria-label={tx("Uitloggen na")} style={{ width: "100%" }} />
                   <span style={{ display: "flex", justifyContent: "space-between" }}><small className="muted">{idleLabel(IDLE_ORDER[0])}</small><small className="muted">{tx("Nooit")}</small></span>
                 </label>
@@ -202,7 +198,7 @@ export default function SystemPage() {
         <div className="profile-save"><SaveStatus auto={auto} /></div>
       </form>
 
-      <Collapsible id="sys-checks" title={`${tx("Controle van de installatie")}${bad ? ` · ${bad} ${tx("fout")}` : ""}${warn ? ` · ${warn} ${tx("let op")}` : ""}`} defaultOpen>
+      <Collapsible id="sys-checks" title={<>{`${tx("Controle van de installatie")}${bad ? ` · ${bad} ${tx("fout")}` : ""}${warn ? ` · ${warn} ${tx("let op")}` : ""}`}<InfoTip text="Deze server-instellingen staan in de omgeving (.env of Coolify) en worden hier alleen gecontroleerd." /></>} defaultOpen>
         <div className="sys-checks">
           {checks.map((c) => (
             <div className="sys-check" key={c.key}>
@@ -215,11 +211,9 @@ export default function SystemPage() {
             </div>
           ))}
         </div>
-        <p className="muted" style={{ fontSize: ".8rem", marginBottom: 0 }}>{tx("Deze server-instellingen staan in de omgeving (.env of Coolify) en worden hier alleen gecontroleerd.")}</p>
       </Collapsible>
 
-      <Collapsible id="sys-env" title={tx("Instellingen voor de deployment")}>
-        <p className="muted" style={{ marginTop: 0, fontSize: ".85rem" }}>{tx("Op basis van de adressen hierboven. Vul de waarden tussen < > zelf in en plak ze in .env of bij de omgevingsvariabelen van Coolify.")}</p>
+      <Collapsible id="sys-env" title={<>{tx("Instellingen voor de deployment")}<InfoTip text="Op basis van de adressen hierboven. Vul de waarden tussen < > zelf in en plak ze in .env of bij de omgevingsvariabelen van Coolify." /></>}>
         <Env title={tx("Backend")} text={d.env.backend} />
         <Env title={tx("Frontend")} text={d.env.frontend} />
       </Collapsible>

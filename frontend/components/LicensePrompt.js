@@ -17,6 +17,7 @@ import { useModules } from "./Modules";
 import { useSession } from "./Session";
 import { setLicenseOpen, useSandboxFirst } from "../lib/firstRun";
 import { PHASE_NOW, PHASE_NEXT } from "../lib/licencePhase";
+import InfoTip from "./InfoTip";
 
 // Every time an administrator logs in and the website has no licence: ask to arrange it now (the payment page, or contact the reseller).
 const keyOf = () => `licprompt:${(localStorage.getItem("token") || "").slice(-10)}`;
@@ -67,8 +68,7 @@ export default function LicensePrompt({ site }) {
     return (
       <div className="overlay" onClick={dismiss}>
         <div className="card modal" role="dialog" aria-label={tx("Licentie controleren")} onClick={(e) => e.stopPropagation()} style={{ display: "grid", gap: ".8rem", maxWidth: 500 }}>
-          <h2 style={{ margin: 0 }}>{tx("Licentie controleren")}</h2>
-          <p className="muted" style={{ margin: 0 }}>{tx("Dit is de licentie van deze website. Controleer de gegevens; er verandert niets als je niets wijzigt.")}</p>
+          <h2 style={{ margin: 0 }}>{tx("Licentie controleren")}<InfoTip text="Dit is de licentie van deze website. Controleer de gegevens; er verandert niets als je niets wijzigt." /></h2>
           <dl style={{ margin: 0, display: "grid", gridTemplateColumns: "auto 1fr", gap: ".3rem 1rem" }}>
             {[[tx("Nummer"), lic.number], [tx("Klant"), lic.client], [tx("Hoofd-URL"), lic.main_url], [tx("Geldig tot"), fmt(lic.valid_until)], [tx("Prijs per maand"), lic.monthly ? `€ ${Number(lic.monthly).toFixed(2).replace(".", ",")}` : ""]].filter((x) => x[1]).map(([k, v]) => (<span key={k} style={{ display: "contents" }}><dt className="muted">{k}</dt><dd style={{ margin: 0, fontWeight: 600 }}>{v}</dd></span>))}
           </dl>

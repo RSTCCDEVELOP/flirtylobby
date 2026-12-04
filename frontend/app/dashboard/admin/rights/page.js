@@ -14,6 +14,7 @@ import Tabs from "../../../../components/Tabs";
 import { api, errorText } from "../../../../lib/api";
 import { tx } from "../../../../lib/t";
 import KitScope from "../../../../lib/ui-kit/KitScope";
+import InfoTip from "../../../../components/InfoTip";
 
 // Rights (standard, always on): who may view, edit and delete what. Users and groups of users, for every module, every page and the records of plugins.
 // The rights of a module are stored as the access of that module (view = use, edit = edit, delete = manage); a page has lists of its own, and so has every record of a plugin (see backend/apps/accounts/rights.py).
@@ -27,8 +28,7 @@ export default function RightsPage() {
   if (!ov) return msg ? <div className="alert">{msg.text}</div> : <Busy page />;
   return (
     <KitScope bridge>
-      <div className="page-head"><div><h1>{tx("Rechten")}</h1>
-        <p className="muted" style={{ margin: 0 }}>{tx("Wie mag wat: gebruikers en groepen krijgen rechten om te bekijken, te bewerken en te verwijderen. Voor alle modules, voor elke pagina en voor de records van plugins.")}</p></div></div>
+      <div className="page-head"><div><h1>{tx("Rechten")}<InfoTip text="Wie mag wat: gebruikers en groepen krijgen rechten om te bekijken, te bewerken en te verwijderen. Voor alle modules, voor elke pagina en voor de records van plugins." /></h1></div></div>
       {msg && <div className={msg.ok ? "alert ok" : "alert"} role="status">{msg.text}</div>}
       <div className="card" style={{ padding: "1rem", display: "grid", gap: ".9rem" }}>
         <Tabs value={tab} onChange={(t) => { setTab(t); setMsg(null); }} tabs={[["modules", "Modules"], ["pages", "Pagina's"], ["plugins", "Plugins"]]} />

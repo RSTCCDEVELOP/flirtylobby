@@ -10,6 +10,7 @@
 import { useState } from "react";
 import { api, errorText } from "../lib/api";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 import { useAuth } from "./AuthContext";
 import TwoFactorProfile from "./TwoFactorProfile";
 import { IconLock, IconShield } from "./Icons";
@@ -43,8 +44,7 @@ export default function TwoFactorGate() {
           <div role="group" aria-label={tx("Overslaan")} style={{ display: "flex", alignItems: "center", gap: ".8rem", flexWrap: "wrap", padding: ".7rem .9rem", borderRadius: "var(--e2e-radius, 10px)", border: line, background: "color-mix(in srgb, var(--e2e-primary, #e8803f) 5%, transparent)" }}>
             <span style={{ ...badge, width: 34, height: 34, borderRadius: 9 }} aria-hidden="true"><IconLock /></span>
             <span style={{ flex: "1 1 260px", display: "grid", gap: ".1rem", minWidth: 0 }}>
-              <strong style={{ fontSize: ".85rem" }}>{tx("Overslaan als superadmin")}</strong>
-              <small className="muted">{tx("Als superadmin kun je dit voor deze login overslaan. Bij de volgende login vraagt het systeem er weer om.")}</small>
+              <strong style={{ fontSize: ".85rem" }}>{tx("Overslaan als superadmin")}<InfoTip text="Als superadmin kun je dit voor deze login overslaan. Bij de volgende login vraagt het systeem er weer om." /></strong>
             </span>
             <button type="button" className="btn" disabled={busy} onClick={bypass} title={tx("Twee-staps verificatie nu overslaan")}>{tx("Bypass")}</button>
           </div>

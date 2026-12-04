@@ -20,6 +20,7 @@ import ViewBar from "../../../../components/ViewBar";
 import { useView } from "../../../../lib/useView";
 import { api, errorText } from "../../../../lib/api";
 import { tileWords } from "../../../../lib/admin-tiles";
+import InfoTip from "../../../../components/InfoTip";
 
 const GROUPS = ["Content", "Community", "Webshop", "Subscription", "Beveiliging", "Systeem", "Kern"];
 const LEVELS = [
@@ -59,8 +60,7 @@ function AccessModal({ module, onClose, onChange }) {
   return (
     <div className="overlay" onClick={onClose}>
       <div className="card modal form" onClick={(e) => e.stopPropagation()}>
-        <h2>{tx("Toegang tot \"")}{module.label}"</h2>
-        <p className="muted" style={{ margin: 0 }}>{tx("Kies rollen, user groups of users en wat ze mogen. Superadmins hebben altijd alles. Een hoger niveau omvat de lagere. Rechten uit rollen tellen ook mee.")}</p>
+        <h2>{tx("Toegang tot \"")}{module.label}" <InfoTip text="Kies rollen, user groups of users en wat ze mogen. Superadmins hebben altijd alles. Een hoger niveau omvat de lagere. Rechten uit rollen tellen ook mee." /></h2>
         <ul className="level-help">{LEVELS.map(([v, n, d]) => <li key={v}><strong>{v}. {n}</strong> <span className="muted">{d}</span></li>)}</ul>
 
         <div className="table-wrap" style={{ border: "1px solid var(--line)", borderRadius: "var(--btn-radius)" }}>
@@ -192,8 +192,8 @@ export default function ModulesPage() {
     <>
       <div className="page-head">
         <div>
-          <h1>{tx("Modules")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("Zet onderdelen aan of uit en bepaal met het poppetje wie ze mag gebruiken, bewerken of beheren. Een module die uit staat is nergens meer actief; je data blijft bewaard.")} {tx("{0} van {1} aan.", on, mods.length)}</p>
+          <h1>{tx("Modules")} <InfoTip text="Zet onderdelen aan of uit en bepaal met het poppetje wie ze mag gebruiken, bewerken of beheren. Een module die uit staat is nergens meer actief; je data blijft bewaard." /></h1>
+          <p className="muted" style={{ margin: 0 }}>{tx("{0} van {1} aan.", on, mods.length)}</p>
         </div>
         <CollapseAll />
       </div>
@@ -205,8 +205,7 @@ export default function ModulesPage() {
         </div>
       )}
       {pk.length > 0 && (
-        <Collapsible id="modules-packages" title={tx("Pakketten (los van het kern-CMS)")}>
-          <p className="muted" style={{ margin: 0 }}>{tx("Het kern-CMS is het product. Deze onderdelen passen niet bij elke doelgroep en verkoop je als apart pakket met een eigen prijs in de licentie. Een pakket aan- of uitzetten zet al zijn modules aan of uit.")}</p>
+        <Collapsible id="modules-packages" title={<>{tx("Pakketten (los van het kern-CMS)")} <InfoTip text="Het kern-CMS is het product. Deze onderdelen passen niet bij elke doelgroep en verkoop je als apart pakket met een eigen prijs in de licentie. Een pakket aan- of uitzetten zet al zijn modules aan of uit." /></>}>
           <div className="module-grid" style={{ marginTop: ".6rem" }}>
             {pk.map((p) => {
               const onCount = p.modules.filter((m) => m.enabled).length, all = onCount === p.modules.length;

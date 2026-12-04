@@ -15,6 +15,7 @@ import { useAutoSave } from "../lib/autosave";
 import { tx } from "../lib/t";
 import SaveStatus from "./SaveStatus";
 import Tabs from "./Tabs";
+import InfoTip from "./InfoTip";
 import MenuPreview from "./MenuPreview";
 import { DEFAULT_MENU } from "./SiteMenu";
 
@@ -85,7 +86,7 @@ function Tiles({ value, onChange, options, disabled, render }) {
 const Sw = ({ label, hint, checked, onChange, disabled }) => (
   <label className="check sec-toggle">
     <span className="switch"><input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} /><span /></span>
-    <span>{label}{hint && <small className="muted"> {hint}</small>}</span>
+    <span>{label}{hint && <InfoTip text={hint} raw />}</span>
   </label>
 );
 
@@ -94,13 +95,11 @@ const Sw = ({ label, hint, checked, onChange, disabled }) => (
 export function HamburgerCard({ cfg, set, canEdit = true, items = [], plain = false }) {
   return (
   <div className={plain ? "form" : "card form"}>
-    <strong>{tx("Hamburger-menu")}</strong>
-    <small className="muted">{tx("Voor een menubalk: wanneer wordt de balk een hamburger-menu, en hoe ziet dat eruit. (Wil je het hamburger-menu op een apparaat altijd, kies dan bij dat apparaat hierboven bij Vorm van het menu: Hamburger-menu.)")}</small>
-    <label>{tx("Wanneer wordt de menubalk een hamburger-menu?")}
+    <strong>{tx("Hamburger-menu")}<InfoTip text="Voor een menubalk: wanneer wordt de balk een hamburger-menu, en hoe ziet dat eruit. (Wil je het hamburger-menu op een apparaat altijd, kies dan bij dat apparaat hierboven bij Vorm van het menu: Hamburger-menu.)" /></strong>
+    <label><span>{tx("Wanneer wordt de menubalk een hamburger-menu?")}<InfoTip text={HB_WHEN.find(([k]) => k === (cfg.hb_when || "fit"))?.[2] || ""} /></span>
       <select disabled={!canEdit} value={cfg.hb_when || "fit"} onChange={(e) => set({ hb_when: e.target.value })}>
         {HB_WHEN.map(([k, l]) => <option key={k} value={k}>{tx(l)}</option>)}
       </select>
-      <small className="muted">{tx(HB_WHEN.find(([k]) => k === (cfg.hb_when || "fit"))?.[2] || "")}</small>
     </label>
     {cfg.hb_when === "width" && (
       <label>{tx("Onder deze schermbreedte (px)")}
@@ -116,9 +115,8 @@ export function HamburgerCard({ cfg, set, canEdit = true, items = [], plain = fa
     <div><strong className="opt-title">{tx("Wat de menubalk dan wordt")}</strong>
       <Tiles value={cfg.hb_form || "hamburger"} onChange={(v) => set({ hb_form: v })} options={FORMS.filter(([k]) => ["hamburger", "drawer-left", "drawer-right", "fullscreen"].includes(k))} disabled={!canEdit} render={(k) => <Mini kind={k} />} />
     </div>
-    <label>{tx("Grootte van het hamburger-icoon (px)")}
+    <label><span>{tx("Grootte van het hamburger-icoon (px)")}<InfoTip text="Leeg = normaal (16 tot 48)" /></span>
       <input type="number" min={0} max={48} placeholder={tx("Normaal")} disabled={!canEdit} value={cfg.hb_icon || ""} onChange={(e) => set({ hb_icon: e.target.value === "" ? 0 : Number(e.target.value) })} />
-      <small className="muted">{tx("Leeg = normaal (16 tot 48)")}</small>
     </label>
     <Sw label={tx("Het woord Menu naast het icoon")} checked={!!cfg.hb_label} disabled={!canEdit} onChange={(v) => set({ hb_label: v })} />
   </div>
@@ -144,32 +142,27 @@ export default function MenuSettingsAdmin({ canEdit = true }) {
       <div className="menu-dev-grid">
         {DEVICES.map(([dev, name, hint]) => (
           <div key={dev} className="card menu-dev">
-            <strong>{tx(name)}</strong><small className="muted">{tx(hint)}{dev !== "desktop" ? ` · ≤ ${cfg.breakpoints[dev]} px` : ""}</small>
+            <strong>{tx(name)}<InfoTip text={hint} /></strong>{dev !== "desktop" && <small className="muted">{`≤ ${cfg.breakpoints[dev]} px`}</small>}
             <Tabs value={tabs[dev] || "example"} onChange={(v) => setTabs({ ...tabs, [dev]: v })} tabs={[["example", "Voorbeeld"], ["settings", "Instellingen"]]} />
             {(tabs[dev] || "example") === "example" && <MenuPreview items={items} cfg={cfg} device={dev} />}
             {(tabs[dev] || "example") === "settings" && (<>
-            <div><strong className="opt-title">{tx("Vorm van het menu")}</strong>
+            <div><strong className="opt-title">{tx("Vorm van het menu")}<InfoTip text={FORMS.find(([k]) => k === cfg.forms[dev])?.[2] || ""} /></strong>
               <Tiles value={cfg.forms[dev]} onChange={(v) => setDev("forms", dev, v)} options={FORMS} disabled={!canEdit} render={(k) => <Mini kind={k} />} />
-              <small className="muted">{tx(FORMS.find(([k]) => k === cfg.forms[dev])?.[2] || "")}</small>
             </div>
-            <div><strong className="opt-title">{tx("Submenu")}</strong>
+            <div><strong className="opt-title">{tx("Submenu")}<InfoTip text={SUBS.find(([k]) => k === cfg.sub[dev])?.[2] || ""} /></strong>
               <Tiles value={cfg.sub[dev]} onChange={(v) => setDev("sub", dev, v)} options={SUBS} disabled={!canEdit} render={(k) => <Mini kind={k} />} />
-              <small className="muted">{tx(SUBS.find(([k]) => k === cfg.sub[dev])?.[2] || "")}</small>
             </div>
             <label>{tx("Submenu opent")}
               <select disabled={!canEdit} value={cfg.open_on[dev]} onChange={(e) => setDev("open_on", dev, e.target.value)}>{OPEN.map(([k, l]) => <option key={k} value={k}>{tx(l)}</option>)}</select>
             </label>
-            <label>{tx("Hoogte van de header (px)")}
+            <label><span>{tx("Hoogte van de header (px)")}<InfoTip text="Leeg = zoals het thema (40 tot 160)" /></span>
               <input type="number" min={0} max={160} placeholder={tx("Thema")} disabled={!canEdit} value={cfg.height?.[dev] || ""} onChange={(e) => setCfg({ ...cfg, height: { ...(cfg.height || {}), [dev]: e.target.value === "" ? 0 : Number(e.target.value) } })} />
-              <small className="muted">{tx("Leeg = zoals het thema (40 tot 160)")}</small>
             </label>
-            <label>{tx("Positie van het menu in de header")}
+            <label><span>{tx("Positie van het menu in de header")}<InfoTip text="Links, midden of rechts in de header (bij een menubalk)" /></span>
               <select disabled={!canEdit} value={cfg.align[dev]} onChange={(e) => setDev("align", dev, e.target.value)}>{ALIGN.map(([k, l]) => <option key={k} value={k}>{tx(l)}</option>)}</select>
-              <small className="muted">{tx("Links, midden of rechts in de header (bij een menubalk)")}</small>
             </label>
-            <label>{tx("Positie van het hamburger-icoon")}
+            <label><span>{tx("Positie van het hamburger-icoon")}{bars(cfg.forms[dev]) && <InfoTip text="Alleen bij hamburger, zijpaneel of volledig scherm" />}</span>
               <select disabled={!canEdit || bars(cfg.forms[dev])} value={cfg.toggle_pos?.[dev] || "left"} onChange={(e) => setDev("toggle_pos", dev, e.target.value)}>{ALIGN.map(([k, l]) => <option key={k} value={k}>{tx(l)}</option>)}</select>
-              {bars(cfg.forms[dev]) && <small className="muted">{tx("Alleen bij hamburger, zijpaneel of volledig scherm")}</small>}
             </label>
             </>)}
           </div>
@@ -184,9 +177,8 @@ export default function MenuSettingsAdmin({ canEdit = true }) {
         <div><strong className="opt-title">{tx("Grootte")}</strong>
           <Tiles value={cfg.size} onChange={(v) => set({ size: v })} options={SIZES} disabled={!canEdit} render={(k) => <span className={`opt-aa z-${k}`}>Aa</span>} />
         </div>
-        <label>{tx("Lettergrootte van de items (rem)")}
+        <label><span>{tx("Lettergrootte van de items (rem)")}<InfoTip text="Leeg = zoals de grootte hierboven (0,7 tot 1,8; 1 is de normale tekst)" /></span>
           <input type="number" min={0} max={1.8} step={0.05} placeholder={tx("Zoals de grootte")} disabled={!canEdit} value={cfg.font_size || ""} onChange={(e) => set({ font_size: e.target.value === "" ? 0 : Number(e.target.value) })} />
-          <small className="muted">{tx("Leeg = zoals de grootte hierboven (0,7 tot 1,8; 1 is de normale tekst)")}</small>
         </label>
         <Sw label={tx("Hoofdletters")} checked={cfg.uppercase} disabled={!canEdit} onChange={(v) => set({ uppercase: v })} />
         <Sw label={tx("Pijltje bij items met een submenu")} checked={cfg.arrows} disabled={!canEdit} onChange={(v) => set({ arrows: v })} />
@@ -213,9 +205,8 @@ export default function MenuSettingsAdmin({ canEdit = true }) {
             <input type="range" min={0} max={30} step={1} disabled={!canEdit} value={cfg.blur ?? 10} onChange={(e) => set({ blur: Number(e.target.value) })} />
           </label>
         </div>
-        <div><strong className="opt-title">{tx("Na het scrollen")}</strong>
+        <div><strong className="opt-title">{tx("Na het scrollen")}<InfoTip text={FLOATS.find(([k]) => k === cfg.float)?.[2] || ""} /></strong>
           <Tiles value={cfg.float} onChange={(v) => set({ float: v })} options={FLOATS} disabled={!canEdit} render={(k) => <Mini kind={k} />} />
-          <small className="muted">{tx(FLOATS.find(([k]) => k === cfg.float)?.[2] || "")}</small>
         </div>
         {cfg.float !== "none" && (
           <label style={{ maxWidth: 260 }}>{tx("Na hoeveel pixels scrollen")}

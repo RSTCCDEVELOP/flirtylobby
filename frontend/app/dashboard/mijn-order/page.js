@@ -11,6 +11,8 @@ import { useEffect, useState } from "react";
 import { Busy } from "../../../components/PageLoader";
 import { api, downloadFile, errorText } from "../../../lib/api";
 import { getLanguage, tx } from "../../../lib/t";
+import InfoTip from "../../../components/InfoTip";
+import { orderPdfName } from "../../../lib/orderpdf";
 
 const nlDate = (v) => (v ? String(v).slice(0, 10).split("-").reverse().join("-") : "");
 const STATUS = { open: "Klaar om te installeren", used: "Geïnstalleerd", expired: "Code verlopen" };
@@ -21,12 +23,11 @@ export default function MyOrder() {
   const [msg, setMsg] = useState("");
   useEffect(() => { api("/easy2edit/creator/mine/").then((r) => setOrders(r?.orders || [])).catch((e) => { setOrders([]); setMsg(errorText(e)); }); }, []);
   if (!orders) return <Busy page />;
-  const pdf = (o) => downloadFile(`/easy2edit/creator/${o.id}/pdf/?lang=${getLanguage()}`, `easy2edit-order-${o.code}.pdf`).catch((e) => setMsg(errorText(e)));
+  const pdf = (o) => downloadFile(`/easy2edit/creator/${o.id}/pdf/?lang=${getLanguage()}`, orderPdfName(o.code, o.company_name, o.frontend_url)).catch((e) => setMsg(errorText(e)));
   return (
     <div style={{ display: "grid", gap: "1rem" }}>
       <div>
-        <h1 style={{ marginBottom: ".2rem" }}>{tx("Mijn easy2edit-order")}</h1>
-        <p className="muted" style={{ margin: 0 }}>{tx("Volg hier de bestelling en de implementatie van je easy2edit-website.")}</p>
+        <h1 style={{ marginBottom: ".2rem" }}>{tx("Mijn easy2edit-order")} <InfoTip text="Volg hier de bestelling en de implementatie van je easy2edit-website." /></h1>
       </div>
       {msg && <div className="alert">{msg}</div>}
       {!orders.length && <div className="card"><p className="muted" style={{ margin: 0 }}>{tx("Je hebt geen lopende order.")}</p></div>}

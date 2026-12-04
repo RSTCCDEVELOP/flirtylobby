@@ -9,6 +9,7 @@
 
 import { useState } from "react";
 import { tx } from "../lib/t";
+import InfoTip from "./InfoTip";
 
 const eur = (v) => new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" }).format(Number(v || 0));
 const PANEL = { display: "grid", gap: ".8rem", alignContent: "start", padding: "1rem 1.1rem", borderRadius: 14, border: "1px solid color-mix(in srgb, var(--blue, #2f7de1) 14%, transparent)", background: "color-mix(in srgb, var(--blue, #2f7de1) 5%, var(--card, #fff))", minWidth: 0 };
@@ -25,7 +26,7 @@ export default function EarningsView({ data }) {
   const exv = (v) => Number(v || 0) / (1 + vat / 100);
   const table = (title, rows, hint, both) => (
     <section style={PANEL}>
-      <h4 style={{ margin: 0 }}>{title}</h4>
+      <h4 style={{ margin: 0 }}>{title}{hint && <InfoTip text={hint} raw />}</h4>
       <div style={{ overflowX: "auto" }}>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: ".9rem" }}>
           <thead><tr style={{ borderBottom: "1px solid var(--line, rgba(0,0,0,.12))" }}><th style={{ ...TH, textAlign: "left" }} />{COLS.map(([k, l]) => <th key={k} style={TH}>{l}</th>)}</tr></thead>
@@ -39,7 +40,6 @@ export default function EarningsView({ data }) {
           </tbody>
         </table>
       </div>
-      {hint && <small className="muted">{hint}</small>}
     </section>
   );
   const t = data.totals;

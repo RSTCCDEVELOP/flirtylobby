@@ -10,6 +10,7 @@
 import { useEffect, useState } from "react";
 import { api, errorText } from "../../../../lib/api";
 import { tx } from "../../../../lib/t";
+import InfoTip from "../../../../components/InfoTip";
 
 // How often the pages ask the server for news. Two settings of the site: the general refresh rate, and the call signals (/api/chat/signals/).
 export default function RefreshSettings() {
@@ -30,14 +31,11 @@ export default function RefreshSettings() {
   };
   return (
     <>
-      <h1>{tx("Vernieuwen")}</h1>
-      <p className="muted">{tx("Hoe vaak de pagina's bij de server vragen of er nieuws is. Korter is actueler, maar belast de server meer.")}</p>
+      <h1>{tx("Vernieuwen")} <InfoTip text="Hoe vaak de pagina's bij de server vragen of er nieuws is. Korter is actueler, maar belast de server meer." /></h1>
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
       <form className="card stack" style={{ maxWidth: 560, gap: "1rem" }} onSubmit={save}>
-        <label>{tx("Vernieuwsnelheid (seconden)")}<input type="number" min="0" max="600" value={form.refresh_seconds} onChange={set("refresh_seconds")} /></label>
-        <small className="muted">{tx("Berichten, meldingen, verzoeken en de lijsten van chat en directe verbinding. 0 = elk onderdeel op zijn eigen tempo; anders minimaal 2 seconden. Meldingen zelf komen via een WebSocket binnen.")}</small>
-        <label>{tx("Oproepsignalen (seconden)")}<input type="number" min="0" max="30" value={form.signal_seconds} onChange={set("signal_seconds")} /></label>
-        <small className="muted">{tx("Hoe vaak de browser vraagt of iemand belt of chat start (/api/chat/signals/). 0 = elke 1,5 seconde. Een hogere waarde (1 tot 30) geeft minder verzoeken, maar een oproep komt later binnen.")}</small>
+        <label>{tx("Vernieuwsnelheid (seconden)")} <InfoTip text="Berichten, meldingen, verzoeken en de lijsten van chat en directe verbinding. 0 = elk onderdeel op zijn eigen tempo; anders minimaal 2 seconden. Meldingen zelf komen via een WebSocket binnen." /><input type="number" min="0" max="600" value={form.refresh_seconds} onChange={set("refresh_seconds")} /></label>
+        <label>{tx("Oproepsignalen (seconden)")} <InfoTip text="Hoe vaak de browser vraagt of iemand belt of chat start (/api/chat/signals/). 0 = elke 1,5 seconde. Een hogere waarde (1 tot 30) geeft minder verzoeken, maar een oproep komt later binnen." /><input type="number" min="0" max="30" value={form.signal_seconds} onChange={set("signal_seconds")} /></label>
         <div><button className="btn primary" disabled={busy}>{busy ? tx("Bezig…") : tx("Opslaan")}</button></div>
       </form>
     </>

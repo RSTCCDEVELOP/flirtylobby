@@ -45,6 +45,7 @@ import { IconEdit, IconLock, IconTrash, IconUnlock } from "./Icons";
 import { linkProps } from "../lib/linkopen";
 import { createPortal } from "react-dom";
 import SiteBack from "./SiteBack";
+import InfoTip from "./InfoTip";
 
 const uid = () => Math.random().toString(16).slice(2, 10).padEnd(8, "0");
 const newCell = () => ({ id: uid(), width: "auto", halign: "left", valign: "top", items: [] });
@@ -817,8 +818,8 @@ export default function PageBlocks({ pageKey, title = "" }) {
 <span className="muted">{tx("Breedte van de kolom")}:</span><span style={{ display: "flex", alignItems: "center", gap: ".5rem" }}><input type="range" min={600} max={1800} step={10} value={w} aria-label={tx("Breedte van de kolom")} style={{ flex: 1, minWidth: 0 }} onChange={(e) => { const v = Number(e.target.value); change((x) => { x.col_width = v; return x; }); }} /><strong style={{ whiteSpace: "nowrap", fontSize: ".8rem" }}>{w} px</strong>{colWidth ? <button type="button" className="btn" style={{ padding: ".2rem .5rem", fontSize: ".75rem" }} title={tx("Terug naar de breedte van de website")} onClick={() => change((x) => { delete x.col_width; return x; })}>{tx("Standaard")}</button> : null}</span></>; })()}
 </div></section>
           <section className="pb-pgsec"><h4>{tx("Header en footer")}</h4>
-            <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={!layout.header_off} onChange={(e) => change((x) => { if (e.target.checked) delete x.header_off; else x.header_off = true; return x; })} /><span /></span><span>{tx("Header tonen")} <small className="muted">{tx("Het menu bovenaan de pagina.")}</small></span></label>
-            <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={!layout.footer_off} onChange={(e) => change((x) => { if (e.target.checked) delete x.footer_off; else x.footer_off = true; return x; })} /><span /></span><span>{tx("Footer tonen")} <small className="muted">{tx("De voet onderaan de pagina.")}</small></span></label>
+            <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={!layout.header_off} onChange={(e) => change((x) => { if (e.target.checked) delete x.header_off; else x.header_off = true; return x; })} /><span /></span><span>{tx("Header tonen")}<InfoTip text="Het menu bovenaan de pagina." /></span></label>
+            <label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={!layout.footer_off} onChange={(e) => change((x) => { if (e.target.checked) delete x.footer_off; else x.footer_off = true; return x; })} /><span /></span><span>{tx("Footer tonen")}<InfoTip text="De voet onderaan de pagina." /></span></label>
           </section>
           <section className="pb-pgsec"><h4>{tx("Lijsten")}</h4><div className="pb-listopts"><span className="muted">{tx("Items zoals spelletjes en producten")}:</span>
           <span className="pb-seg">{[["grid", "Raster"], ["rows", "Rijen"]].map(([k, l]) => <button type="button" key={k} className={listView === k ? "on" : ""} onClick={() => change((x) => { x.list = { view: k, center: !!x.list?.center }; return x; })}>{tx(l)}</button>)}</span>
@@ -835,7 +836,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
           </section>
           </>}
           {pgTab === "banner" && <>
-          <section className="pb-pgsec"><h4>{tx("Banner")}</h4><label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={!layout.hero_off} disabled={NO_HERO.includes(pageKey)} onChange={(e) => change((l) => { if (e.target.checked) delete l.hero_off; else l.hero_off = true; return l; })} /><span /></span><span>{tx("Hero tonen")} <small className="muted">{tx("De banner met de titel bovenaan de pagina.")}</small></span></label></section>
+          <section className="pb-pgsec"><h4>{tx("Banner")}</h4><label className="check sec-toggle"><span className="switch"><input type="checkbox" checked={!layout.hero_off} disabled={NO_HERO.includes(pageKey)} onChange={(e) => change((l) => { if (e.target.checked) delete l.hero_off; else l.hero_off = true; return l; })} /><span /></span><span>{tx("Hero tonen")}<InfoTip text="De banner met de titel bovenaan de pagina." /></span></label></section>
           <section className="pb-pgsec"><h4>{tx("Opmaak")}</h4><LayoutPresets pageKey={pageKey} current={layout.preset || (layout.auto ? "auto" : "")} standard={!!layout.auto || ["community", "search", "payment", "members", "products", "product", "cart", "checkout", "subscriptions", "donations", "games"].includes(pageKey)} onApplied={(d) => setLayout(d)} /></section>
           {["product", "products"].includes(pageKey) && ( // the layout of the webshop for this page: the same options as Webshop > Layout, here at the page
             <div className="pb-shoplayout"><strong>{pageKey === "product" ? tx("Webshop: productpagina") : tx("Webshop: productoverzicht")}</strong>
@@ -1076,8 +1077,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
               {panelTab[r.id] === "motion" && <BlockMotion r={r} setRow={setRow} />}
               {panelTab[r.id] === "bg" && (
                 <div className="pb-panelbody">
-              <div className="pb-stylerow"><span>{tx("Achtergrondkleur")}</span><ColorPick value={r.style?.bg || ""} onChange={(v) => setRow(r.id, { style: { ...(r.style || {}), bg: v, bg_a: r.style?.bg_a ?? 100 }, bg_off: v ? false : r.bg_off })} />
-                <small className="muted">{tx("Een kleur van het thema of een eigen kleur.")}</small></div>
+              <div className="pb-stylerow"><span>{tx("Achtergrondkleur")}<InfoTip text="Een kleur van het thema of een eigen kleur." /></span><ColorPick value={r.style?.bg || ""} onChange={(v) => setRow(r.id, { style: { ...(r.style || {}), bg: v, bg_a: r.style?.bg_a ?? 100 }, bg_off: v ? false : r.bg_off })} /></div>
               <BgControls bg={r.bg} onChange={(bg) => setRow(r.id, (bg?.url || bg?.media) ? { bg, bg_off: false } : { bg: {}, bg_off: true, style: { ...(r.style || {}), bg: "", bg2: "" } })} />
                   <small className="muted">{tx("Een afbeelding of video achter dit blok, met de donkerte erover.")}</small>
                   {!r.bg_off || r.bg?.url || r.style?.bg ? <button type="button" className="btn sm danger" style={{ justifySelf: "start" }} onClick={() => setRow(r.id, { bg: {}, bg_off: true, style: { ...(r.style || {}), bg: "", bg2: "" } })}>{tx("Achtergrond leegmaken")}</button>

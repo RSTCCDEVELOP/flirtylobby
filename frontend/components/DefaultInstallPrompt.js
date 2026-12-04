@@ -19,6 +19,7 @@ import Tabs from "./Tabs";
 import { setBlock, useSandboxFirst } from "../lib/firstRun";
 import AiFillAsk from "./AiFillAsk";
 import RunPopup from "./RunPopup";
+import InfoTip from "./InfoTip";
 
 // Superadmin, after logging in: nothing is installed yet? Then ask to install the default standard installation (marked at Standaard installaties).
 // "Later" keeps it quiet for this session; it comes back at the next login until an installation is set.
@@ -115,7 +116,7 @@ export default function DefaultInstallPrompt() {
               )) : ask.presets[0].desc && <p className="muted" style={{ margin: 0 }}>{tx(ask.presets[0].desc)}</p>}
               <label className="check sec-toggle">
                 <span className="switch"><input type="checkbox" checked={demo} onChange={(e) => setDemo(e.target.checked)} /><span /></span>
-                <span>{tx("Demo-gegevens direct installeren")} <small className="muted">{tx("Voorbeeldplaatjes, gebruikers, inhoud, systeemobjecten en bestellingen om alles te testen. Wat al aanwezig is, wordt niet dubbel gemaakt.")}</small></span>
+                <span>{tx("Demo-gegevens direct installeren")}<InfoTip text="Voorbeeldplaatjes, gebruikers, inhoud, systeemobjecten en bestellingen om alles te testen. Wat al aanwezig is, wordt niet dubbel gemaakt." /></span>
               </label>
               <small className="muted">{tx("De huidige startpagina wordt vervangen door de startpagina van deze installatie (niet gecombineerd). Verwijder je de installatie, dan komt je oude startpagina terug.")}</small>
               <small className="muted">{tx("Een andere installatie kiezen kan bij Super admin → Standaard installaties.")}</small>

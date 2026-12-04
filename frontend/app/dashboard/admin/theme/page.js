@@ -22,6 +22,7 @@ import ThemeLook from "../../../../components/ThemeLook";
 import ThemePacksAdmin from "../../../../components/ThemePacksAdmin";
 import { lvl } from "../../../../lib/perms";
 import { tx } from "../../../../lib/t";
+import InfoTip from "../../../../components/InfoTip";
 
 // One place for the whole look of the website: the themes (packages), the fine settings (colours, fonts, popups, buttons, screens),
 // the logos and pictures, and the layout of the e-mails.
@@ -48,8 +49,7 @@ function ThemeAdmin() {
     <>
       <div className="page-head">
         <div>
-          <h1>{tx("Thema")}</h1>
-          <p className="muted" style={{ margin: 0 }}>{tx("De hele uitstraling van de website op één plek: thema's, kleuren en vormen, popups en knoppen, logo's en afbeeldingen en de opmaak van e-mails.")}</p>
+          <h1>{tx("Thema")}<InfoTip text="De hele uitstraling van de website op één plek: thema's, kleuren en vormen, popups en knoppen, logo's en afbeeldingen en de opmaak van e-mails." /></h1>
         </div>
       </div>
       <Tabs value={tab} onChange={go} tabs={tabs} />
