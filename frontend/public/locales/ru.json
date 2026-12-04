@@ -10344,5 +10344,9 @@
   "Een reseller die niet actief is kan niet de standaard zijn.": "Неактивный реселлер не может быть стандартным.",
   "Nieuwe implementatie": "Новое внедрение",
   "Op de easy2edit-site zelf (met dezelfde rechten)": "На самом сайте easy2edit (с теми же правами)",
-  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin: роль Admin и все права суперадмина на сайте клиента."
+  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin: роль Admin и все права суперадмина на сайте клиента.",
+  "Bewerkmodus van de website": "Режим редактирования сайта",
+  "Wie de pagina's van de website mag bewerken.": "Кто может редактировать страницы сайта.",
+  "Bewerkmodus alleen voor een superadmin+": "Режим редактирования только для superadmin+",
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "Вкл.: редактировать сайт может только superadmin+. Для остальных кнопки редактирования не видны, и никто другой не может изменить страницу. Выкл.: действуют обычные права (Режим редактирования)."
 }

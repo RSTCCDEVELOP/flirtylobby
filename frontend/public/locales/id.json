@@ -10344,5 +10344,9 @@
   "Een reseller die niet actief is kan niet de standaard zijn.": "Reseller yang tidak aktif tidak bisa menjadi default.",
   "Nieuwe implementatie": "Implementasi baru",
   "Op de easy2edit-site zelf (met dezelfde rechten)": "Di situs easy2edit itu sendiri (dengan hak yang sama)",
-  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin: peran Admin dan semua hak superadmin di situs web pelanggan."
+  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin: peran Admin dan semua hak superadmin di situs web pelanggan.",
+  "Bewerkmodus van de website": "Mode edit situs web",
+  "Wie de pagina's van de website mag bewerken.": "Siapa yang boleh mengedit halaman situs web.",
+  "Bewerkmodus alleen voor een superadmin+": "Mode edit hanya untuk superadmin+",
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "Aktif: hanya superadmin+ yang dapat mengedit situs web. Bagi orang lain tombol edit tidak terlihat dan tidak ada orang lain yang dapat mengubah halaman. Nonaktif: hak biasa (Mode edit) berlaku."
 }

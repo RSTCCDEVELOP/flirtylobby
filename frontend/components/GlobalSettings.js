@@ -298,6 +298,9 @@ export default function GlobalSettings() {
                       <div className="e2e-alert" role="status" data-easy2edit-tag="ui-alerts"><span className="e2e-alert__icon">i</span><div>{tx("Bron nu")}: <strong>{form.source_mode === "easy2edit" ? tx("easy2edit-server ({0})", (form.api_url || "").replace(/^https?:\/\//, "")) : tx("Lokaal (de map resource van deze installatie)")}</strong></div></div>
                       {test && <div className="e2e-alert" role="status" data-easy2edit-tag="ui-alerts"><span className="e2e-alert__icon">{test.ok ? <IconCheck width={14} height={14} /> : "!"}</span><div>{test.text}</div></div>}
                         </Sec>
+                        <Sec title="Bewerkmodus van de website" hint="Wie de pagina's van de website mag bewerken.">
+                        <Sw checked={form.edit_plus_only === "1"} onChange={(v) => setForm((f) => ({ ...f, edit_plus_only: v ? "1" : "0" }))} title="Bewerkmodus alleen voor een superadmin+" hint="Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden." />
+                        </Sec>
                         {ecoOn && (
                         <Sec title="Bomen planten" hint="De standaard voor alle websites en nieuwe installaties.">
                           <div className="gs-e2e">

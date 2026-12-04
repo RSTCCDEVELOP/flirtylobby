@@ -33,6 +33,7 @@ DEFAULTS = {
     "reseller_street": "Ambachtsweg", "reseller_house_number": "46", "reseller_postal_code": "3542 DH", "reseller_city": "Utrecht", "reseller_country": "Nederland", "reseller_website": "https://www.studio2.nl",
     # per tab of Standaard en globale instellingen: "1" = do not overwrite on THIS installation: the settings are carried with new installations, but an update (or the website list of the easy2edit server) leaves this tab alone unless it is forced
     "keep_server": "0", "keep_settings": "0", "keep_licence": "0", "keep_mails": "0", "keep_reseller": "0", "keep_twofa": "0",
+    "edit_plus_only": "0",  # "1" = only a superadmin+ may use the edit mode of the website: nobody else sees the edit buttons or may change a page (see accounts/access.levels)
     "energy_badge": "0",  # the energy label at the bottom of the website ("1" = on): a click shows the insights and the green status (module Energie)
     "energy_badge_show": "rating,co2,size,views",  # what its window shows: rating, co2, size, energy, views, live, compare
     # tree planting (module easy2edit: bomen planten): the standard for every website and new installation; "1" = on. e2e = trees per month that easy2edit plants, cap = the monthly maximum of the automatic settlement
@@ -60,6 +61,15 @@ def get():
     out.update(_trees_live())
     out.update(_energy_badge_live())  # the label is kept in the settings of the module Energie: that is what this installation really does
     return out
+
+
+def edit_plus_only():
+    """True when only a superadmin+ may use the edit mode of the website (Standaard en globale instellingen -> Instellingen). Never raises."""
+    try:
+        stored = (SystemSettings.objects.filter(pk=1).values_list("data", flat=True).first() or {}).get(KEY) or {}
+        return str((stored or {}).get("edit_plus_only") or "0") == "1"
+    except Exception:  # noqa: BLE001
+        return False
 
 
 def _trees_live():
@@ -166,7 +176,7 @@ def clean(incoming):
             if len(items) > 5:
                 errors[k] = f"{LABELS[k]}: maximaal 5 e-mailadressen."
             v = ", ".join(dict.fromkeys(items))
-        elif k == "energy_badge":
+        elif k in ("energy_badge", "edit_plus_only"):
             v = "1" if str(incoming[k]).strip().lower() in ("1", "true", "on", "yes") else "0"
         elif k == "energy_badge_show":
             from apps.energy.service import BADGE_ITEMS

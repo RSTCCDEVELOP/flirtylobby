@@ -10344,5 +10344,9 @@
   "Een reseller die niet actief is kan niet de standaard zijn.": "निष्क्रिय रीसेलर डिफ़ॉल्ट नहीं हो सकता।",
   "Nieuwe implementatie": "नया कार्यान्वयन",
   "Op de easy2edit-site zelf (met dezelfde rechten)": "easy2edit साइट पर ही (समान अधिकारों के साथ)",
-  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin: Admin भूमिका और ग्राहक की वेबसाइट में सुपरएडमिन के सभी अधिकार।"
+  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin: Admin भूमिका और ग्राहक की वेबसाइट में सुपरएडमिन के सभी अधिकार।",
+  "Bewerkmodus van de website": "वेबसाइट का संपादन मोड",
+  "Wie de pagina's van de website mag bewerken.": "वेबसाइट के पेज कौन संपादित कर सकता है।",
+  "Bewerkmodus alleen voor een superadmin+": "संपादन मोड केवल superadmin+ के लिए",
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "चालू: केवल superadmin+ वेबसाइट संपादित कर सकता है। बाकी सभी के लिए संपादन बटन दिखाई नहीं देते और कोई और पेज नहीं बदल सकता। बंद: सामान्य अधिकार (संपादन मोड) लागू होते हैं।"
 }

@@ -10344,5 +10344,9 @@
   "Een reseller die niet actief is kan niet de standaard zijn.": "Etkin olmayan bir bayi varsayılan olamaz.",
   "Nieuwe implementatie": "Yeni uygulama",
   "Op de easy2edit-site zelf (met dezelfde rechten)": "easy2edit sitesinin kendisinde (aynı yetkilerle)",
-  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin: Admin rolü ve müşterinin web sitesinde bir süper yöneticinin tüm yetkileri."
+  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin: Admin rolü ve müşterinin web sitesinde bir süper yöneticinin tüm yetkileri.",
+  "Bewerkmodus van de website": "Web sitesinin düzenleme modu",
+  "Wie de pagina's van de website mag bewerken.": "Web sitesinin sayfalarını kimin düzenleyebileceği.",
+  "Bewerkmodus alleen voor een superadmin+": "Düzenleme modu yalnızca superadmin+ için",
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "Açık: web sitesini yalnızca bir superadmin+ düzenleyebilir. Diğer herkes için düzenleme düğmeleri görünmez ve başka kimse sayfa değiştiremez. Kapalı: normal yetkiler (Düzenleme modu) geçerlidir."
 }

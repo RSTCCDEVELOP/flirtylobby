@@ -10344,5 +10344,9 @@
   "Een reseller die niet actief is kan niet de standaard zijn.": "Un rivenditore non attivo non può essere quello predefinito.",
   "Nieuwe implementatie": "Nuova implementazione",
   "Op de easy2edit-site zelf (met dezelfde rechten)": "Sul sito easy2edit stesso (con gli stessi permessi)",
-  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin: il ruolo Admin e tutti i permessi di un superadmin nel sito del cliente."
+  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin: il ruolo Admin e tutti i permessi di un superadmin nel sito del cliente.",
+  "Bewerkmodus van de website": "Modalità di modifica del sito",
+  "Wie de pagina's van de website mag bewerken.": "Chi può modificare le pagine del sito.",
+  "Bewerkmodus alleen voor een superadmin+": "Modalità di modifica solo per un superadmin+",
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "Attivo: solo un superadmin+ può modificare il sito. Per tutti gli altri i pulsanti di modifica non sono visibili e nessun altro può cambiare una pagina. Disattivo: valgono i permessi normali (Modalità di modifica)."
 }

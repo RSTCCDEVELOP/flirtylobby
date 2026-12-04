@@ -10344,5 +10344,9 @@
   "Een reseller die niet actief is kan niet de standaard zijn.": "لا يمكن أن يكون الموزع غير النشط هو الافتراضي.",
   "Nieuwe implementatie": "تنفيذ جديد",
   "Op de easy2edit-site zelf (met dezelfde rechten)": "على موقع easy2edit نفسه (بالصلاحيات نفسها)",
-  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin: دور Admin وجميع صلاحيات المسؤول الأعلى في موقع العميل."
+  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin: دور Admin وجميع صلاحيات المسؤول الأعلى في موقع العميل.",
+  "Bewerkmodus van de website": "وضع التحرير للموقع",
+  "Wie de pagina's van de website mag bewerken.": "من يُسمح له بتحرير صفحات الموقع.",
+  "Bewerkmodus alleen voor een superadmin+": "وضع التحرير لـ superadmin+ فقط",
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "تشغيل: يمكن لـ superadmin+ فقط تحرير الموقع. لا تظهر أزرار التحرير لأي شخص آخر ولا يمكن لأحد غيره تغيير صفحة. إيقاف: تُطبَّق الصلاحيات العادية (وضع التحرير)."
 }

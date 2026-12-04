@@ -47,6 +47,11 @@ def levels(user):
     if not (user.is_staff and getattr(user, "is_superadmin_plus", False)):  # the easy2edit modules ("Alleen superadmin+") are for a superadmin+ only: nobody else has a level there
         for k in modules.owner_only_keys():
             out.pop(k, None)
+    if "edit_mode" in out and not (user.is_staff and getattr(user, "is_superadmin_plus", False)):
+        from apps.core import global_settings
+
+        if global_settings.edit_plus_only():  # the edit mode of the website is for a superadmin+ only: nobody else sees the edit buttons or may change a page
+            out.pop("edit_mode", None)
     if "log" not in out and any(v >= 2 for v in out.values()):  # the log (Logboek) is for admins too (anybody who may edit something): they read the lines of their own rank and lower
         out["log"] = 1
     user._levels = out

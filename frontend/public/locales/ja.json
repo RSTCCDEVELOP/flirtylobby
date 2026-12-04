@@ -10344,5 +10344,9 @@
   "Een reseller die niet actief is kan niet de standaard zijn.": "有効でないリセラーは標準にできません。",
   "Nieuwe implementatie": "新しい導入",
   "Op de easy2edit-site zelf (met dezelfde rechten)": "easy2edit サイト自体（同じ権限で）",
-  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin：Admin ロールと、顧客のウェブサイトでのスーパー管理者のすべての権限。"
+  "Superadmin: de rol Admin en alle rechten van een superadmin in de website van de klant.": "Superadmin：Admin ロールと、顧客のウェブサイトでのスーパー管理者のすべての権限。",
+  "Bewerkmodus van de website": "ウェブサイトの編集モード",
+  "Wie de pagina's van de website mag bewerken.": "ウェブサイトのページを編集できる人。",
+  "Bewerkmodus alleen voor een superadmin+": "編集モードは superadmin+ のみ",
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "オン：superadmin+ のみがウェブサイトを編集できます。他の人には編集ボタンが表示されず、ページを変更できません。オフ：通常の権限（編集モード）が適用されます。"
 }
