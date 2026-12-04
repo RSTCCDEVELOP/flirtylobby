@@ -10369,5 +10369,8 @@
   "Zoek foto op internet": "Search photo on the internet",
   "Zoek logo op de website": "Search logo on the website",
   "De reseller is nog niet opgeslagen. Nu opslaan en daarna de login maken?": "The reseller has not been saved yet. Save now and then make the login?",
-  "Opslaan en login maken": "Save and make login"
+  "Opslaan en login maken": "Save and make login",
+  "Rechten in de websites van de klanten": "Rights in the customers' websites",
+  "Superadmin+: een superadmin die ook de easy2edit-modules (Alleen superadmin+) ziet en beheert.": "Superadmin+: a superadmin who also sees and manages the easy2edit modules (Superadmin+ only).",
+  "Kies user, admin, superadmin of superadmin+.": "Choose user, admin, superadmin or superadmin+."
 }

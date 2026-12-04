@@ -10335,5 +10335,8 @@
   "Zoek foto op internet": "İnternette fotoğraf ara",
   "Zoek logo op de website": "Web sitesinde logo ara",
   "De reseller is nog niet opgeslagen. Nu opslaan en daarna de login maken?": "Bayi henüz kaydedilmedi. Şimdi kaydedip ardından giriş oluşturulsun mu?",
-  "Opslaan en login maken": "Kaydet ve giriş oluştur"
+  "Opslaan en login maken": "Kaydet ve giriş oluştur",
+  "Rechten in de websites van de klanten": "Müşteri web sitelerindeki yetkiler",
+  "Superadmin+: een superadmin die ook de easy2edit-modules (Alleen superadmin+) ziet en beheert.": "Superadmin+: easy2edit modüllerini (Yalnızca superadmin+) de gören ve yöneten bir süper yönetici.",
+  "Kies user, admin, superadmin of superadmin+.": "user, admin, superadmin veya superadmin+ seçin."
 }

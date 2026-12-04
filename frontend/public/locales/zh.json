@@ -10335,5 +10335,8 @@
   "Zoek foto op internet": "在互联网上搜索照片",
   "Zoek logo op de website": "在网站上搜索标志",
   "De reseller is nog niet opgeslagen. Nu opslaan en daarna de login maken?": "经销商尚未保存。现在保存，然后创建登录？",
-  "Opslaan en login maken": "保存并创建登录"
+  "Opslaan en login maken": "保存并创建登录",
+  "Rechten in de websites van de klanten": "在客户网站中的权限",
+  "Superadmin+: een superadmin die ook de easy2edit-modules (Alleen superadmin+) ziet en beheert.": "Superadmin+：还能查看和管理 easy2edit 模块（仅限 Superadmin+）的超级管理员。",
+  "Kies user, admin, superadmin of superadmin+.": "请选择 user、admin、superadmin 或 superadmin+。"
 }

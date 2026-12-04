@@ -25,8 +25,8 @@ import SmallEditor from "./SmallEditor";
 const ROLES = [["sales", "Sales"], ["financial", "Financieel"], ["support", "Support"], ["other", "Overig"]];
 const ADDR = [["street", "Straat"], ["house_number", "Huisnummer"], ["postal_code", "Postcode"], ["city", "Plaats"], ["country", "Land"]];
 const TABS = [["data", "Bedrijf"], ["address", "Adres"], ["info", "Informatie"], ["contact", "Contactpersonen"], ["margin", "Marge"], ["sites", "Websites"], ["logins", "Logins"]];
-const ACCESS = [["user", "User"], ["admin", "Admin"], ["superadmin", "Superadmin"]];
-const ACCESS_HINT = { user: "Gewone gebruiker, zonder extra rechten.", admin: "Beheerder: kan de website beheren (rol Admin).", superadmin: "Superadmin: alle rechten van een superadmin in de website van de klant." };
+const ACCESS = [["user", "User"], ["admin", "Admin"], ["superadmin", "Superadmin"], ["superplus", "Superadmin+"]];
+const ACCESS_HINT = { user: "Gewone gebruiker, zonder extra rechten.", admin: "Beheerder: kan de website beheren (rol Admin).", superadmin: "Superadmin: alle rechten van een superadmin in de website van de klant.", superplus: "Superadmin+: een superadmin die ook de easy2edit-modules (Alleen superadmin+) ziet en beheert." };
 const EMPTY = { name: "", logo: "", active: true, website: "", websites: [], info: "", address: {}, kvk: "", vat_id: "", contacts: {}, rst_share: "", notes: "" };
 // how the share of a reseller compares to the standard of the price list: {kind: higher|lower|same, diff}
 const compare = (own, def) => { const d = Math.round((Number(own) - Number(def)) * 100) / 100; return { kind: d > 0 ? "higher" : d < 0 ? "lower" : "same", diff: Math.abs(d) }; };
@@ -563,6 +563,7 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
 // One login as a tile (also the new one): all data, the rights in the websites, the code check (OTP) at login and where the person may log in.
 function LoginTile({ l, isNew = false, sites, lines, onSave, onRemove }) {
   const [d, setD] = useState(() => { const [f, ...rest] = String(l.name || "").trim().split(/\s+/); return { ...l, first_name: f || "", last_name: rest.join(" "), password: "", send: true }; });
+  const [ltab, setLtab] = useState("info");  // the form of a login in two tabs: Info (the person) and Rechten (the rights and where to log in)
   const [smsReady, setSmsReady] = useState(false);  // SMS is only offered when an SMS link is on, tested online and has credit
   useEffect(() => { api("/system/sms-ready/").then((r) => setSmsReady(!!r.sms)).catch(() => {}); }, []);
   const set = (k, v) => setD((x) => ({ ...x, [k]: v }));
@@ -575,28 +576,56 @@ function LoginTile({ l, isNew = false, sites, lines, onSave, onRemove }) {
         {isNew ? <strong>{tx("Login toevoegen")}</strong> : <strong style={{ overflowWrap: "anywhere" }}>{l.email}</strong>}
         <button type="button" className="e2e-btn e2e-btn--ghost e2e-btn--sm" aria-label={tx(isNew ? "Annuleren" : "Sluiten")} title={tx(isNew ? "Annuleren" : "Sluiten")} onClick={onRemove}><IconX width={14} height={14} /></button>
       </div>
-      <div className="e2e-grid" style={{ "--e2e-min": "210px" }}>
-        {isNew && lines("E-mail", <input type="email" className="e2e-input" value={d.email} onChange={(e) => set("email", e.target.value)} />, "l-e")}
-        {lines("Voornaam *", <input className="e2e-input" value={d.first_name || ""} maxLength={60} onChange={(e) => set("first_name", e.target.value)} />, "l-fn")}
-        {lines("Achternaam *", <input className="e2e-input" value={d.last_name || ""} maxLength={60} onChange={(e) => set("last_name", e.target.value)} />, "l-ln")}
-        {lines("Functie", <input className="e2e-input" value={d.function || ""} onChange={(e) => set("function", e.target.value)} />, "l-f")}
-        {lines("Telefoon", <PhoneInput value={d.phone || ""} onChange={(v) => set("phone", v)} />, "l-p")}
-        {lines("Mobiel", <PhoneInput value={d.mobile || ""} onChange={(v) => set("mobile", v)} />, "l-m")}
-        {lines("Rechten", <><select className="e2e-input" value={d.access} onChange={(e) => set("access", e.target.value)}>{ACCESS.map(([k, label]) => <option key={k} value={k}>{tx(label)}</option>)}</select><span className="e2e-hint">{tx(ACCESS_HINT[d.access])}</span></>, "l-a")}
-        {lines("Codecontrole bij inloggen (OTP)", <><select className="e2e-input" value={d.otp} onChange={(e) => set("otp", e.target.value)}><option value="email">{tx("Code per e-mail")}</option>{(smsReady || d.otp === "sms") && <option value="sms">{tx("Code per sms")}</option>}<option value="">{tx("Geen codecontrole")}</option></select><span className="e2e-hint">{tx("De code wordt gevraagd bij elke login. Dit werkt als de tweestapsverificatie van de website aan staat.")}</span></>, "l-o")}
-      </div>
-      <div className="e2e-stack" style={{ gap: ".4rem" }}>
-        <strong>{tx("Waar mag deze persoon inloggen?")}</strong>
-        <label className="e2e-switch" style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: ".5rem" }}><input type="checkbox" checked={!!d.host} onChange={(e) => set("host", e.target.checked)} /> {tx("Op de easy2edit-site zelf (zonder extra rechten)")}</label>
-        <label className="e2e-switch" style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: ".5rem" }}><input type="checkbox" checked={!!d.all_sites} onChange={(e) => set("all_sites", e.target.checked)} /> {tx("Op alle websites van de reseller")}</label>
-        {!d.all_sites && (sites.length === 0 ? <span className="e2e-hint">{tx("Er zijn nog geen websites aan deze reseller gekoppeld.")}</span> : sites.map((s) => (
-          <label key={s.id} className="e2e-switch" style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: ".5rem", marginLeft: "1.2rem" }}><input type="checkbox" checked={picked.has(s.id)} onChange={(e) => set("site_ids", e.target.checked ? [...picked, s.id] : [...picked].filter((x) => x !== s.id))} /> {s.name || s.url}</label>
-        )))}
-      </div>
-      {isNew && (
-        <div className="e2e-stack" style={{ gap: ".5rem" }}>
-          {lines("Wachtwoord (leeg = laten maken)", <input className="e2e-input" autoComplete="new-password" value={d.password} onChange={(e) => set("password", e.target.value)} />, "l-w")}
-          <label className="e2e-switch" style={{ display: "inline-flex", flexDirection: "row", alignItems: "center", gap: ".5rem" }}><input type="checkbox" checked={d.send} onChange={(e) => set("send", e.target.checked)} /> {tx("Stuur een e-mail met het wachtwoord")}</label>
+      <div className="e2e-tabs gs-tabs" data-easy2edit-tag="ui-tabs"><div className="e2e-tabs__list" role="tablist">
+        {[["info", "Info"], ["rights", "Rechten"]].map(([k, label]) => <button key={k} type="button" role="tab" className="e2e-tabs__tab" aria-selected={ltab === k} onClick={() => setLtab(k)}>{tx(label)}</button>)}
+      </div></div>
+      {ltab === "info" && (
+        <div className="e2e-stack" style={{ gap: ".8rem" }}>
+          <div className="e2e-grid" style={{ "--e2e-min": "200px" }}>
+            {isNew && lines("E-mail", <input type="email" className="e2e-input" value={d.email} onChange={(e) => set("email", e.target.value)} />, "l-e")}
+            {lines("Voornaam *", <input className="e2e-input" value={d.first_name || ""} maxLength={60} onChange={(e) => set("first_name", e.target.value)} />, "l-fn")}
+            {lines("Achternaam *", <input className="e2e-input" value={d.last_name || ""} maxLength={60} onChange={(e) => set("last_name", e.target.value)} />, "l-ln")}
+            {lines("Functie", <input className="e2e-input" value={d.function || ""} onChange={(e) => set("function", e.target.value)} />, "l-f")}
+            {lines("Telefoon", <PhoneInput value={d.phone || ""} onChange={(v) => set("phone", v)} />, "l-p")}
+            {lines("Mobiel", <PhoneInput value={d.mobile || ""} onChange={(v) => set("mobile", v)} />, "l-m")}
+          </div>
+          {isNew && (
+            <div className="e2e-grid" style={{ "--e2e-min": "260px", alignItems: "end" }}>
+              {lines("Wachtwoord (leeg = laten maken)", <input className="e2e-input" autoComplete="new-password" value={d.password} onChange={(e) => set("password", e.target.value)} />, "l-w")}
+              <label className="e2e-switch" style={{ display: "inline-flex", flexDirection: "row", alignItems: "center", gap: ".5rem", paddingBottom: ".5rem" }}><input type="checkbox" checked={d.send} onChange={(e) => set("send", e.target.checked)} /> {tx("Stuur een e-mail met het wachtwoord")}</label>
+            </div>
+          )}
+        </div>
+      )}
+      {ltab === "rights" && (
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: "1rem 1.4rem", alignItems: "start" }}>
+          <div className="e2e-stack" style={{ gap: ".5rem", minWidth: 0 }}>
+            <strong>{tx("Rechten in de websites van de klanten")}</strong>
+            <div role="radiogroup" aria-label={tx("Rechten")} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: ".6rem" }}>
+              {ACCESS.map(([k, label]) => {
+                const on = d.access === k;
+                return (
+                  <button key={k} type="button" role="radio" aria-checked={on} onClick={() => set("access", k)}
+                    style={{ textAlign: "left", display: "flex", flexDirection: "column", gap: ".25rem", padding: ".65rem .8rem", borderRadius: "var(--e2e-radius, 10px)", cursor: "pointer", color: "inherit", font: "inherit",
+                      border: `${on ? 2 : 1}px solid ${on ? "var(--blue)" : "var(--e2e-line, var(--line, rgba(0,0,0,.12)))"}`, background: on ? "color-mix(in srgb, var(--blue) 9%, var(--card, #fff))" : "var(--card, #fff)" }}>
+                    <strong style={{ color: on ? "var(--blue)" : "inherit" }}>{tx(label)}</strong>
+                    <span className="e2e-hint" style={{ fontSize: ".78rem", lineHeight: 1.35 }}>{tx(ACCESS_HINT[k])}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <div className="e2e-stack" style={{ gap: ".9rem", minWidth: 0 }}>
+            {lines("Codecontrole bij inloggen (OTP)", <><select className="e2e-input" value={d.otp} onChange={(e) => set("otp", e.target.value)}><option value="email">{tx("Code per e-mail")}</option>{(smsReady || d.otp === "sms") && <option value="sms">{tx("Code per sms")}</option>}<option value="">{tx("Geen codecontrole")}</option></select><span className="e2e-hint">{tx("De code wordt gevraagd bij elke login. Dit werkt als de tweestapsverificatie van de website aan staat.")}</span></>, "l-o")}
+            <div className="e2e-stack" style={{ gap: ".4rem" }}>
+              <strong>{tx("Waar mag deze persoon inloggen?")}</strong>
+              <label className="e2e-switch" style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: ".5rem" }}><input type="checkbox" checked={!!d.host} onChange={(e) => set("host", e.target.checked)} /> {tx("Op de easy2edit-site zelf (zonder extra rechten)")}</label>
+              <label className="e2e-switch" style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: ".5rem" }}><input type="checkbox" checked={!!d.all_sites} onChange={(e) => set("all_sites", e.target.checked)} /> {tx("Op alle websites van de reseller")}</label>
+              {!d.all_sites && (sites.length === 0 ? <span className="e2e-hint">{tx("Er zijn nog geen websites aan deze reseller gekoppeld.")}</span> : sites.map((s) => (
+                <label key={s.id} className="e2e-switch" style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: ".5rem", marginLeft: "1.2rem" }}><input type="checkbox" checked={picked.has(s.id)} onChange={(e) => set("site_ids", e.target.checked ? [...picked, s.id] : [...picked].filter((x) => x !== s.id))} /> {s.name || s.url}</label>
+              )))}
+            </div>
+          </div>
         </div>
       )}
       <div className="e2e-row" style={{ gap: ".5rem", flexWrap: "wrap", alignItems: "center" }}>

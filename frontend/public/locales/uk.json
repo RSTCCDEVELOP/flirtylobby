@@ -10335,5 +10335,8 @@
   "Zoek foto op internet": "Шукати фото в інтернеті",
   "Zoek logo op de website": "Шукати логотип на сайті",
   "De reseller is nog niet opgeslagen. Nu opslaan en daarna de login maken?": "Реселера ще не збережено. Зберегти зараз, а потім створити логін?",
-  "Opslaan en login maken": "Зберегти та створити логін"
+  "Opslaan en login maken": "Зберегти та створити логін",
+  "Rechten in de websites van de klanten": "Права на сайтах клієнтів",
+  "Superadmin+: een superadmin die ook de easy2edit-modules (Alleen superadmin+) ziet en beheert.": "Superadmin+: суперадмін, який також бачить модулі easy2edit (лише Superadmin+) і керує ними.",
+  "Kies user, admin, superadmin of superadmin+.": "Виберіть user, admin, superadmin або superadmin+."
 }

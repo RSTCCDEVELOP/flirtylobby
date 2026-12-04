@@ -131,7 +131,7 @@ class ResellerLogin(models.Model):
     email = models.EmailField()
     name = models.CharField(max_length=120, blank=True)
     password_hash = models.CharField(max_length=200, blank=True)  # the Django hash: the password itself is never kept
-    access = models.CharField(max_length=10, default="admin")  # the rights in the website of the customer: user | admin | superadmin
+    access = models.CharField(max_length=10, default="admin")  # the rights in the website of the customer: user | admin | superadmin | superplus (superadmin+)
     function = models.CharField(max_length=100, blank=True)
     phone = models.CharField(max_length=30, blank=True)
     mobile = models.CharField(max_length=30, blank=True)  # also the number for the code by SMS

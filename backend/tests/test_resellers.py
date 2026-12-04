@@ -112,11 +112,15 @@ def test_accounts_for_website_and_apply(plus):
     data["accounts"][0]["access"] = "superadmin"  # the rights change: a superadmin has no Admin role but is staff
     resellers.apply_accounts(data)
     u.refresh_from_db()
-    assert u.is_staff and not u.roles.filter(slug="admin").exists()
+    assert u.is_staff and not u.roles.filter(slug="admin").exists() and not u.is_superadmin_plus
+    data["accounts"][0]["access"] = "superplus"  # superadmin+: a superadmin who also has the easy2edit modules
+    resellers.apply_accounts(data)
+    u.refresh_from_db()
+    assert u.is_staff and u.is_superadmin_plus
     data["accounts"][0]["access"] = "user"
     resellers.apply_accounts(data)
     u.refresh_from_db()
-    assert not u.is_staff and not u.roles.exists()  # a user: no extra rights
+    assert not u.is_staff and not u.is_superadmin_plus and not u.roles.exists()  # a user: no extra rights
     resellers.apply_accounts({"accounts": [], "reseller": None})  # no logins any more: the user goes
     assert not get_user_model().objects.filter(username="piet@studiotest.nl").exists()
     assert EasySite.objects.get(pk=site.pk).reseller_id == rid

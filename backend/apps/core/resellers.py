@@ -26,7 +26,7 @@ ROLES = ("sales", "financial", "support", "other")  # the kinds of contact perso
 ADDRESS = ("street", "house_number", "postal_code", "city", "country")
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$")
 URL_RE = re.compile(r"^https?://[^\s]{3,290}$")
-ACCESS = ("user", "admin", "superadmin")  # the rights of a login in the website of the customer
+ACCESS = ("user", "admin", "superadmin", "superplus")  # the rights of a login in the website of the customer (superplus = superadmin+)
 MARKER = "Reseller"  # the function of a user that was made from a reseller login
 
 
@@ -444,7 +444,7 @@ def login_fields(d):
                 err[k] = bad
     if "access" in d:
         if d["access"] not in ACCESS:
-            err["access"] = "Kies user, admin of superadmin."
+            err["access"] = "Kies user, admin, superadmin of superadmin+."
         out["access"] = d["access"]
     if "otp" in d:
         if d["otp"] not in OTP:
@@ -589,7 +589,9 @@ def apply_accounts(data):
         otp = a.get("otp") if a.get("otp") in ("email", "sms") and (a.get("otp") == "email" or u.mobile) else ""
         u.otp_active, u.twofa_method = bool(otp), otp  # the code check at every login (needs the two-step verification of the website to be on)
         access = a.get("access") if a.get("access") in ACCESS else "admin"
-        u.is_staff = access == "superadmin"  # superadmin: the rights of a superadmin; admin: the Admin role; user: a normal user without extra rights
+        u.is_staff = access in ("superadmin", "superplus")  # superadmin: the rights of a superadmin; admin: the Admin role; user: a normal user without extra rights
+        if hasattr(u, "is_superadmin_plus"):
+            u.is_superadmin_plus = access == "superplus"  # superadmin+: also the easy2edit modules ("Alleen superadmin+")
         if str(a.get("password_hash") or "").startswith(("pbkdf2_", "argon2", "bcrypt", "scrypt")):
             u.password = a["password_hash"]
         u.save()

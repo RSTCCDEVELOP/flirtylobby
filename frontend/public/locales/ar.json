@@ -10335,5 +10335,8 @@
   "Zoek foto op internet": "ابحث عن صورة على الإنترنت",
   "Zoek logo op de website": "ابحث عن الشعار في الموقع",
   "De reseller is nog niet opgeslagen. Nu opslaan en daarna de login maken?": "لم يتم حفظ الموزع بعد. هل تريد الحفظ الآن ثم إنشاء تسجيل الدخول؟",
-  "Opslaan en login maken": "حفظ وإنشاء تسجيل الدخول"
+  "Opslaan en login maken": "حفظ وإنشاء تسجيل الدخول",
+  "Rechten in de websites van de klanten": "الصلاحيات في مواقع العملاء",
+  "Superadmin+: een superadmin die ook de easy2edit-modules (Alleen superadmin+) ziet en beheert.": "Superadmin+: مسؤول أعلى يرى أيضًا وحدات easy2edit (Superadmin+ فقط) ويديرها.",
+  "Kies user, admin, superadmin of superadmin+.": "اختر user أو admin أو superadmin أو superadmin+."
 }
