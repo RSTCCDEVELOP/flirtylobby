@@ -115,8 +115,8 @@ function Chat({ o, staff, topic, busy, onMailUpdate }) {
             {u.moved && <div style={{ justifySelf: "center" }}><span className="badge">{tx("Fase")}: {label(u.stage)}</span></div>}
             {(u.text || (u.files || []).length) ? (
               <div style={{ maxWidth: "min(78%, 560px)", display: "grid", gap: ".4rem", padding: ".55rem .75rem", borderRadius: mine ? "14px 14px 4px 14px" : "14px 14px 14px 4px",
-                background: mine ? "color-mix(in srgb, var(--blue) 16%, var(--card))" : "var(--card)", border: "1px solid var(--border)", boxShadow: "0 1px 2px rgba(0,0,0,.05)" }}>
-                <small className="muted" style={{ fontWeight: 600 }}>{u.by || (team ? tx("Team") : tx("Klant"))}{team ? "" : ` · ${tx("klant")}`}</small>
+                background: mine ? "color-mix(in srgb, #22c55e 20%, var(--card))" : "var(--card)", border: `1px solid ${mine ? "color-mix(in srgb, #22c55e 45%, var(--line))" : "var(--line)"}`, boxShadow: "0 1px 2px rgba(0,0,0,.06)" }}>
+                <small style={{ fontWeight: 700, color: mine ? "color-mix(in srgb, #15803d 85%, var(--text))" : "var(--blue)" }}>{u.by || (team ? tx("Team") : tx("Klant"))}{team ? "" : ` · ${tx("klant")}`}</small>
                 {u.text && <div style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{u.text}</div>}
                 {!!(u.files || []).length && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: ".4rem" }}>{u.files.map((f) => <TalkFile key={f.id} orderId={o.id} f={f} />)}</div>}
                 <div style={{ display: "flex", gap: ".5rem", justifyContent: "flex-end", alignItems: "center" }}>
