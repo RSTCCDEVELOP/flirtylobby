@@ -114,7 +114,7 @@ def _tell_reseller(order, remark):
             + ("" if order.entity_id or d.get("customer_type") == "private" else "Let op: dit bedrijf bestond al. De offerte is (nog) niet aan het bedrijf gekoppeld; controleer en koppel het zelf.\n")
             + f"Contactpersoon: {who} <{d.get('contact_email') or '-'}>, {d.get('mobile') or d.get('phone') or '-'}\n"
             + (f"\nOpmerking:\n{remark}\n" if remark else "")
-            + f"\nDe offerte staat in de creator onder Offertes: {creator.site_url()}/dashboard/superadmin/creator\n")
+            + f"\nDe offerte staat in easy2edit implementaties onder Projecten: {creator.site_url()}/dashboard/superadmin/creator\n")
     try:
         sending.send_email(to, f"Offerteaanvraag via de website: {d.get('site_name') or ''}", body, reply_to=d.get("contact_email") or None)
     except Exception:  # noqa: BLE001 - the quote is there; the note is a courtesy

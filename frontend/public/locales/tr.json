@@ -10619,5 +10619,22 @@
   "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Not edildi: fatura bayinin kendi muhasebesinden gelir.",
   "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "{0} siparişi silinsin mi? Kod ve anahtar artık çalışmaz. Siparişin tüm dosyaları (mesajlar ve tasarımlar) ve henüz ödenmemiş faturalar da silinir.",
   "Opgeruimd: {0} bestanden, {1} facturen.": "Temizlendi: {0} dosya, {1} fatura.",
-  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} ödenmiş fatura muhasebe için saklandı."
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} ödenmiş fatura muhasebe için saklandı.",
+  "easy2edit implementaties": "easy2edit uygulamaları",
+  "Lopend": "Devam eden",
+  "Naam, bedrijf, e-mail, adres of code": "Ad, şirket, e-posta, adres veya kod",
+  "Alle fases": "Tüm aşamalar",
+  "Mijn projecten": "Projelerim",
+  "Niemand gekoppeld": "Kimse bağlı değil",
+  "Alle resellers": "Tüm bayiler",
+  "Mensen koppelen": "Kişileri bağla",
+  "Mensen koppelen aan {0}": "Kişileri {0} ile bağla",
+  "Deze reseller heeft nog geen logins.": "Bu bayinin henüz girişi yok.",
+  "Team easy2edit": "easy2edit ekibi",
+  "{0} van {1} projecten": "{1} projeden {0}",
+  "Geen projecten met deze filters.": "Bu filtrelerle proje yok.",
+  "Nog geen projecten. Maak er een met Nieuwe order.": "Henüz proje yok. Yeni sipariş ile bir tane oluştur.",
+  "De gekoppelde mensen zijn opgeslagen.": "Bağlı kişiler kaydedildi.",
+  "Alle projecten": "Tüm projeler",
+  "{0} mensen": "{0} kişi"
 }

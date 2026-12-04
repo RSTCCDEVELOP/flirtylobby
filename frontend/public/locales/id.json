@@ -10619,5 +10619,22 @@
   "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Dicatat: faktur berasal dari administrasi reseller sendiri.",
   "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "Hapus pesanan {0}? Kode dan kunci tidak akan berfungsi lagi. Semua file pesanan (pesan dan desain) dan faktur yang belum dibayar juga dihapus.",
   "Opgeruimd: {0} bestanden, {1} facturen.": "Dibersihkan: {0} file, {1} faktur.",
-  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} faktur yang sudah dibayar disimpan untuk pembukuan."
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} faktur yang sudah dibayar disimpan untuk pembukuan.",
+  "easy2edit implementaties": "Implementasi easy2edit",
+  "Lopend": "Berjalan",
+  "Naam, bedrijf, e-mail, adres of code": "Nama, perusahaan, e-mail, alamat atau kode",
+  "Alle fases": "Semua tahap",
+  "Mijn projecten": "Proyek saya",
+  "Niemand gekoppeld": "Tidak ada yang terhubung",
+  "Alle resellers": "Semua reseller",
+  "Mensen koppelen": "Hubungkan orang",
+  "Mensen koppelen aan {0}": "Hubungkan orang ke {0}",
+  "Deze reseller heeft nog geen logins.": "Reseller ini belum punya login.",
+  "Team easy2edit": "Tim easy2edit",
+  "{0} van {1} projecten": "{0} dari {1} proyek",
+  "Geen projecten met deze filters.": "Tidak ada proyek dengan filter ini.",
+  "Nog geen projecten. Maak er een met Nieuwe order.": "Belum ada proyek. Buat dengan Pesanan baru.",
+  "De gekoppelde mensen zijn opgeslagen.": "Orang yang terhubung telah disimpan.",
+  "Alle projecten": "Semua proyek",
+  "{0} mensen": "{0} orang"
 }

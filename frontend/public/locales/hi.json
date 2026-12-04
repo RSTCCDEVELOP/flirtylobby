@@ -10619,5 +10619,22 @@
   "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "नोट किया गया: चालान रीसेलर के अपने प्रशासन से आता है।",
   "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "{0} का ऑर्डर हटाएं? कोड और कुंजी फिर काम नहीं करेंगे। ऑर्डर की सभी फ़ाइलें (संदेश और डिज़ाइन) और अभी तक न चुकाए गए चालान भी हटा दिए जाते हैं।",
   "Opgeruimd: {0} bestanden, {1} facturen.": "साफ़ किया गया: {0} फ़ाइलें, {1} चालान।",
-  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} भुगतान किए गए चालान लेखा के लिए रखे गए हैं।"
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} भुगतान किए गए चालान लेखा के लिए रखे गए हैं।",
+  "easy2edit implementaties": "easy2edit कार्यान्वयन",
+  "Lopend": "जारी",
+  "Naam, bedrijf, e-mail, adres of code": "नाम, कंपनी, ई-मेल, पता या कोड",
+  "Alle fases": "सभी चरण",
+  "Mijn projecten": "मेरे प्रोजेक्ट",
+  "Niemand gekoppeld": "कोई नहीं जुड़ा",
+  "Alle resellers": "सभी रीसेलर",
+  "Mensen koppelen": "लोग जोड़ें",
+  "Mensen koppelen aan {0}": "{0} से लोग जोड़ें",
+  "Deze reseller heeft nog geen logins.": "इस रीसेलर के अभी कोई लॉगिन नहीं हैं।",
+  "Team easy2edit": "easy2edit टीम",
+  "{0} van {1} projecten": "{1} में से {0} प्रोजेक्ट",
+  "Geen projecten met deze filters.": "इन फ़िल्टर के साथ कोई प्रोजेक्ट नहीं।",
+  "Nog geen projecten. Maak er een met Nieuwe order.": "अभी कोई प्रोजेक्ट नहीं। नया ऑर्डर से बनाएं।",
+  "De gekoppelde mensen zijn opgeslagen.": "जुड़े लोग सहेजे गए।",
+  "Alle projecten": "सभी प्रोजेक्ट",
+  "{0} mensen": "{0} लोग"
 }

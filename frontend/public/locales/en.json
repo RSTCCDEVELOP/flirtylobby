@@ -10653,5 +10653,22 @@
   "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Noted: the invoice comes from the reseller's own administration.",
   "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "Delete the order of {0}? The code and the key will stop working. All files of the order (messages and designs) and the invoices that are not paid yet are deleted too.",
   "Opgeruimd: {0} bestanden, {1} facturen.": "Cleaned up: {0} files, {1} invoices.",
-  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} paid invoices are kept for the accounts."
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} paid invoices are kept for the accounts.",
+  "easy2edit implementaties": "easy2edit implementations",
+  "Lopend": "Running",
+  "Naam, bedrijf, e-mail, adres of code": "Name, company, e-mail, address or code",
+  "Alle fases": "All stages",
+  "Mijn projecten": "My projects",
+  "Niemand gekoppeld": "Nobody linked",
+  "Alle resellers": "All resellers",
+  "Mensen koppelen": "Link people",
+  "Mensen koppelen aan {0}": "Link people to {0}",
+  "Deze reseller heeft nog geen logins.": "This reseller has no logins yet.",
+  "Team easy2edit": "easy2edit team",
+  "{0} van {1} projecten": "{0} of {1} projects",
+  "Geen projecten met deze filters.": "No projects with these filters.",
+  "Nog geen projecten. Maak er een met Nieuwe order.": "No projects yet. Make one with New order.",
+  "De gekoppelde mensen zijn opgeslagen.": "The linked people are saved.",
+  "Alle projecten": "All projects",
+  "{0} mensen": "{0} people"
 }

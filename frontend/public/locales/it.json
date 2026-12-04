@@ -10619,5 +10619,22 @@
   "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Annotato: la fattura arriva dall'amministrazione del rivenditore.",
   "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "Eliminare l'ordine di {0}? Il codice e la chiave non funzioneranno più. Vengono eliminati anche tutti i file dell'ordine (messaggi e design) e le fatture non ancora pagate.",
   "Opgeruimd: {0} bestanden, {1} facturen.": "Ripulito: {0} file, {1} fatture.",
-  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} fatture pagate sono conservate per la contabilità."
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} fatture pagate sono conservate per la contabilità.",
+  "easy2edit implementaties": "Implementazioni easy2edit",
+  "Lopend": "In corso",
+  "Naam, bedrijf, e-mail, adres of code": "Nome, azienda, e-mail, indirizzo o codice",
+  "Alle fases": "Tutte le fasi",
+  "Mijn projecten": "I miei progetti",
+  "Niemand gekoppeld": "Nessuno collegato",
+  "Alle resellers": "Tutti i rivenditori",
+  "Mensen koppelen": "Collega persone",
+  "Mensen koppelen aan {0}": "Collega persone a {0}",
+  "Deze reseller heeft nog geen logins.": "Questo rivenditore non ha ancora accessi.",
+  "Team easy2edit": "Team easy2edit",
+  "{0} van {1} projecten": "{0} di {1} progetti",
+  "Geen projecten met deze filters.": "Nessun progetto con questi filtri.",
+  "Nog geen projecten. Maak er een met Nieuwe order.": "Ancora nessun progetto. Creane uno con Nuovo ordine.",
+  "De gekoppelde mensen zijn opgeslagen.": "Le persone collegate sono salvate.",
+  "Alle projecten": "Tutti i progetti",
+  "{0} mensen": "{0} persone"
 }

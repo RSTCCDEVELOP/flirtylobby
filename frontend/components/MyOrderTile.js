@@ -32,7 +32,7 @@ function Work({ work }) {
           <strong>{tx("Lopende opdrachten")} ({work.length})</strong>
           <small className="muted">{waiting ? tx("{0} wachten op een antwoord van je", waiting) : tx("Opdrachten die nog niet zijn opgeleverd")}</small>
         </span>
-        <Link href="/dashboard/superadmin/creator" className="btn sm">{tx("Alle orders")}</Link>
+        <Link href="/dashboard/superadmin/creator" className="btn sm">{tx("Alle projecten")}</Link>
       </div>
       <div style={{ display: "grid", gap: ".35rem" }}>
         {work.slice(0, 6).map((w) => (

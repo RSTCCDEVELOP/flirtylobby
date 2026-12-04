@@ -663,3 +663,35 @@ def test_removing_an_order_cleans_up_its_files_and_invoices(server, monkeypatch,
     res = client(plus).delete(f"/api/easy2edit/creator/{o.pk}/").json()
     assert res["files"] == 1 and res["invoices"] == 1 and res["invoices_kept"] == 1
     assert not InstallOrder.objects.exists() and not list(creator.msg_dir().glob(f"{o.pk}-*")) and list(Invoice.objects.values_list("bill_name", flat=True)) == ["Studio2"]
+
+
+def test_people_of_the_reseller_are_linked_to_a_project(server):
+    from apps.core.models import ResellerLogin
+
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    r = Reseller.objects.create(name="Studio2", email="info@studio2.nl")
+    other = Reseller.objects.create(name="Ander", email="info@ander.nl")
+    ResellerLogin.objects.create(reseller=r, email="jan@studio2.nl", name="Jan")
+    ResellerLogin.objects.create(reseller=other, email="kees@ander.nl", name="Kees")
+    assert client(plus).post("/api/easy2edit/creator/", form(reseller_id=r.pk, send_mail=False), format="json").status_code == 201
+    o = InstallOrder.objects.get()
+    conf = client(plus).get("/api/easy2edit/creator/").json()
+    assert conf["orders"][0]["team"] == ["plus@x.nl"] and {"jan@studio2.nl", "kees@ander.nl", "plus@x.nl"} <= {p["email"] for p in conf["people"]}
+    res = client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "team", "team": ["jan@studio2.nl", "kees@ander.nl", "x@y.nl"]}, format="json").json()
+    assert res["team"] == ["jan@studio2.nl"]  # only people of the reseller of this order (or the staff)
+
+
+def test_a_reseller_sees_only_his_own_projects(server):
+    from apps.core.models import ResellerLogin
+
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    mine, other = Reseller.objects.create(name="Studio2", email="info@studio2.nl"), Reseller.objects.create(name="Ander", email="info@ander.nl")
+    ResellerLogin.objects.create(reseller=mine, email="jan@studio2.nl", name="Jan")
+    ResellerLogin.objects.create(reseller=other, email="kees@ander.nl", name="Kees")
+    for r in (mine, other):
+        assert client(plus).post("/api/easy2edit/creator/", form(reseller_id=r.pk, send_mail=False, site_name=r.name), format="json").status_code == 201
+    jan = User.objects.create(username="jan", email="jan@studio2.nl")
+    conf = client(jan).get("/api/easy2edit/creator/").json()
+    assert [o["reseller"] for o in conf["orders"]] == ["Studio2"] and {p["email"] for p in conf["people"]} == {"jan@studio2.nl"}
+    theirs = InstallOrder.objects.get(reseller=other)
+    assert client(jan).get(f"/api/easy2edit/creator/{theirs.pk}/").status_code == 404

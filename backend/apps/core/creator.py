@@ -1198,15 +1198,67 @@ def brief(o):
             "renew_months": d.get("renew_months"), "license_until": d.get("license_until", ""), "reseller": o.reseller.name if o.reseller else "", "entity_id": o.entity_id, "person_id": o.person_id,
             "site": {"id": o.site.pk, "name": o.site.name, "url": o.site.url} if o.site else None, "created_at": o.created_at.isoformat(timespec="minutes"),
             "expires_at": o.expires_at.date().isoformat() if o.expires_at else "", "used_at": o.used_at.isoformat(timespec="minutes") if o.used_at else "", "mailed_to": o.mailed_to,
-            "stage": stage_of(o), "updates": list(reversed([{**u, "id": u.get("id") or f"i{n}", "from": u.get("from") or ("customer" if u.get("text") == "De offerte is akkoord gegeven." else "team")} for n, u in enumerate(d.get("updates") or [])])), "stages": [{"key": k, "label": v} for k, v in STAGES if k != "offerte" or o.status == "quote" or d.get("accepted_at")], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}, "tasks": d.get("tasks") or {}, "task_ask": d.get("task_ask") or {}, "task_answers": d.get("task_answers") or {}, "stage_tasks": STAGE_TASKS, "completed_at": d.get("completed_at", ""), "invoice_sent": invoice_sent(o), "invoice": d.get("invoice") or {}}
+            "stage": stage_of(o), "updates": list(reversed([{**u, "id": u.get("id") or f"i{n}", "from": u.get("from") or ("customer" if u.get("text") == "De offerte is akkoord gegeven." else "team")} for n, u in enumerate(d.get("updates") or [])])), "stages": [{"key": k, "label": v} for k, v in STAGES if k != "offerte" or o.status == "quote" or d.get("accepted_at")], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}, "tasks": d.get("tasks") or {}, "task_ask": d.get("task_ask") or {}, "task_answers": d.get("task_answers") or {}, "stage_tasks": STAGE_TASKS, "completed_at": d.get("completed_at", ""), "invoice_sent": invoice_sent(o), "invoice": d.get("invoice") or {}, "team": team_of(o)}
 
 
 def orders_for(user):
-    qs = InstallOrder.objects.select_related("reseller", "site").all()
-    if not getattr(user, "is_superadmin_plus", False):  # a superadmin or a reseller sees the orders of his own reseller (and those he made himself)
-        r = fixed_reseller(user)
-        qs = qs.filter(reseller=r) | qs.filter(created_by=user) if r else qs.filter(created_by=user)
+    qs = InstallOrder.objects.select_related("reseller", "site", "created_by").all()
+    if not getattr(user, "is_superadmin_plus", False):  # a reseller sees only the projects of his own reseller; a superadmin those of his reseller (else the standard one) and his own
+        own = reseller_of(user)
+        if own:
+            qs = qs.filter(reseller=own)
+        else:
+            r = fixed_reseller(user)
+            qs = qs.filter(reseller=r) | qs.filter(created_by=user) if r else qs.filter(created_by=user)
     return list(qs.order_by("-created_at")[:200])
+
+
+def team_people(user, order=None):
+    """Who can be linked to a project (the team that works on it): the active logins of the reseller (of this order, or the resellers this person sees) and, for a
+    superadmin, the staff of this server. -> [{email, name, reseller}] (the e-mail address is the key)."""
+    from django.contrib.auth import get_user_model
+
+    from .models import ResellerLogin
+
+    plus = getattr(user, "is_superadmin_plus", False)
+    qs = ResellerLogin.objects.filter(active=True, reseller__active=True).select_related("reseller")
+    if order is not None:
+        qs = qs.filter(reseller=order.reseller) if order.reseller_id else qs.none()
+    elif not plus:
+        r = fixed_reseller(user)
+        qs = qs.filter(reseller=r) if r else qs.none()
+    out = {x.email.lower(): {"email": x.email.lower(), "name": x.name or x.email, "reseller": x.reseller.name} for x in qs}
+    if plus:  # the staff of easy2edit: only a superadmin+ links them (a reseller sees only his own people)
+        for u in get_user_model().objects.filter(is_active=True, is_staff=True).exclude(email=""):
+            out.setdefault(u.email.lower(), {"email": u.email.lower(), "name": (u.get_full_name() or u.email), "reseller": ""})
+    me = str(getattr(user, "email", "") or "").lower()
+    if me and me not in out and may_use(user):
+        out[me] = {"email": me, "name": (user.get_full_name() or me), "reseller": ""}
+    return sorted(out.values(), key=lambda x: x["name"].lower())
+
+
+def team_of(o):
+    """The people linked to the project (e-mail addresses); by default who made it."""
+    d = o.data or {}
+    if "team" in d:
+        return list(d.get("team") or [])
+    m = str(getattr(o.created_by, "email", "") or "").lower()
+    return [m] if m else []
+
+
+def set_team(order, user, emails):
+    """Link these people to the project: only people of the team of the order (its reseller, the staff) count."""
+    ok = {x["email"] for x in team_people(user, order)}
+    want = []
+    for e in emails if isinstance(emails, list) else []:
+        e = str(e or "").strip().lower()
+        if e in ok and e not in want:
+            want.append(e)
+    d = dict(order.data or {})
+    d["team"] = want[:50]
+    order.data = d
+    order.save(update_fields=["data"])
+    return order
 
 
 def work_for(user):

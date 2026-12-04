@@ -10619,5 +10619,22 @@
   "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Отмечено: счёт выставляется из собственной бухгалтерии реселлера.",
   "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "Удалить заказ {0}? Код и ключ перестанут работать. Все файлы заказа (сообщения и дизайны) и неоплаченные счета тоже будут удалены.",
   "Opgeruimd: {0} bestanden, {1} facturen.": "Очищено: файлов {0}, счетов {1}.",
-  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "Оплаченные счета ({0}) сохранены для бухгалтерии."
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "Оплаченные счета ({0}) сохранены для бухгалтерии.",
+  "easy2edit implementaties": "Внедрения easy2edit",
+  "Lopend": "В работе",
+  "Naam, bedrijf, e-mail, adres of code": "Имя, компания, e-mail, адрес или код",
+  "Alle fases": "Все этапы",
+  "Mijn projecten": "Мои проекты",
+  "Niemand gekoppeld": "Никто не привязан",
+  "Alle resellers": "Все реселлеры",
+  "Mensen koppelen": "Привязать людей",
+  "Mensen koppelen aan {0}": "Привязать людей к {0}",
+  "Deze reseller heeft nog geen logins.": "У этого реселлера ещё нет логинов.",
+  "Team easy2edit": "Команда easy2edit",
+  "{0} van {1} projecten": "{0} из {1} проектов",
+  "Geen projecten met deze filters.": "Нет проектов с этими фильтрами.",
+  "Nog geen projecten. Maak er een met Nieuwe order.": "Проектов пока нет. Создайте через «Новый заказ».",
+  "De gekoppelde mensen zijn opgeslagen.": "Привязанные люди сохранены.",
+  "Alle projecten": "Все проекты",
+  "{0} mensen": "{0} чел."
 }

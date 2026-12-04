@@ -10619,5 +10619,22 @@
   "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Зазначено: рахунок надходить із власної бухгалтерії реселера.",
   "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "Видалити замовлення {0}? Код і ключ перестануть працювати. Усі файли замовлення (повідомлення та дизайни) і неоплачені рахунки теж буде видалено.",
   "Opgeruimd: {0} bestanden, {1} facturen.": "Очищено: файлів {0}, рахунків {1}.",
-  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "Оплачені рахунки ({0}) збережено для бухгалтерії."
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "Оплачені рахунки ({0}) збережено для бухгалтерії.",
+  "easy2edit implementaties": "Впровадження easy2edit",
+  "Lopend": "У роботі",
+  "Naam, bedrijf, e-mail, adres of code": "Ім'я, компанія, e-mail, адреса або код",
+  "Alle fases": "Усі етапи",
+  "Mijn projecten": "Мої проєкти",
+  "Niemand gekoppeld": "Ніхто не прив'язаний",
+  "Alle resellers": "Усі реселери",
+  "Mensen koppelen": "Прив'язати людей",
+  "Mensen koppelen aan {0}": "Прив'язати людей до {0}",
+  "Deze reseller heeft nog geen logins.": "У цього реселера ще немає логінів.",
+  "Team easy2edit": "Команда easy2edit",
+  "{0} van {1} projecten": "{0} з {1} проєктів",
+  "Geen projecten met deze filters.": "Немає проєктів із цими фільтрами.",
+  "Nog geen projecten. Maak er een met Nieuwe order.": "Проєктів ще немає. Створіть через «Нове замовлення».",
+  "De gekoppelde mensen zijn opgeslagen.": "Прив'язаних людей збережено.",
+  "Alle projecten": "Усі проєкти",
+  "{0} mensen": "{0} осіб"
 }

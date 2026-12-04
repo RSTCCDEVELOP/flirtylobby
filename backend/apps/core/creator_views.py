@@ -43,7 +43,8 @@ def creator_index(request):
     if refusal:
         return refusal
     if request.method == "GET":
-        return Response({**creator.options(request.user), "orders": [creator.brief(o) for o in creator.orders_for(request.user)]})
+        return Response({**creator.options(request.user), "orders": [creator.brief(o) for o in creator.orders_for(request.user)], "people": creator.team_people(request.user),
+                         "me": str(request.user.email or "").lower()})
     try:
         order = creator.create(request.data, request.user)
     except creator.CreatorError as e:
@@ -333,6 +334,9 @@ def creator_order(request, pk):
         if action == "invoice":  # the invoice: easy2edit invoices, an own invoice (a file uploaded for the messages) or later; easy2edit/upload tick the task off
             creator.send_invoice(order, request.user, request.data.get("files") if isinstance(request.data.get("files"), list) else [], request.data.get("text"), str(request.data.get("mode") or "upload"), own=request.data.get("own") in (True, "true", "1"))
             return Response(creator.brief(order))
+        if action == "team":  # the people (of the reseller, the staff) linked to the project
+            creator.set_team(order, request.user, request.data.get("team"))
+            return Response({**creator.brief(order), "people": creator.team_people(request.user, order)})
         if action == "complete":  # the project is finished: it goes to the list of finished orders
             creator.complete(order, request.user)
             return Response(creator.brief(order))

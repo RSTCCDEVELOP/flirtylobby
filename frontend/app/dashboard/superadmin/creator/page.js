@@ -14,6 +14,7 @@ import Tabs from "../../../../components/Tabs";
 import { IconBriefcase, IconUser, IconEdit, IconGrid, IconLink, IconPlus, IconUpload, IconImage, IconRefresh, IconSearch, IconTrash, IconHistory, PresetIcon } from "../../../../components/Icons";
 import DesignThumb from "../../../../components/DesignThumb";
 import OrderView from "../../../../components/OrderView";
+import { EMPTY_FILTER, ProjectFilters, StageProgress, TeamDialog, TeamLine, countStatus, filterProjects } from "../../../../components/CreatorProjects";
 import { api, apiBase, apiUpload, downloadFile, mediaUrl, errorText } from "../../../../lib/api";
 import { confirmDialog } from "../../../../lib/dialog";
 import { getLanguage, tx } from "../../../../lib/t";
@@ -39,25 +40,33 @@ const QUOTE = (o) => o.status === "quote";
 const nlDate = (v) => (v ? String(v).slice(0, 10).split("-").reverse().join("-") : "");
 
 // One order in the lists: code and key, the actions (PDF, mail, new code, cancel, remove) and the status updates of the implementation (seen by the customer on his dashboard).
-function OrderCard({ o, act, busy, onEdit, onOpen }) {
+function OrderCard({ o, act, busy, onEdit, onOpen, people = [], onTeam = null }) {
   const [open, setOpen] = useState(false);
   const [up, setUp] = useState({ stage: o.stage, text: "", notify: true });
   const stageLabel = (k) => tx(o.stages?.find((x) => x.key === k)?.label || k);
   return (
-    <div className="pgs-card" style={{ display: "grid", gap: ".6rem" }}>
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: ".4rem 1rem", alignItems: "start" }}>
-        <div style={{ display: "grid", gap: ".15rem", minWidth: 0 }}>
-          <strong>{o.company_name || o.contact || o.contact_email}</strong>
-          <small className="muted">{o.site_name}{o.frontend_url ? <> · <a href={/^https?:\/\//i.test(o.frontend_url) ? o.frontend_url : `https://${o.frontend_url}`} target="_blank" rel="noopener noreferrer">{o.frontend_url.replace(/^https?:\/\//i, "").replace(/\/$/, "")}</a></> : null}</small>
-          {!QUOTE(o) && <small style={{ fontFamily: "ui-monospace, monospace", whiteSpace: "nowrap" }}>{tx("Code")} {o.code} · {tx("Licentie")} {o.licence}{OPEN(o) && o.expires_at ? ` · ${tx("Geldig tot")} ${nlDate(o.expires_at)}` : ""}</small>}
+    <div className="pgs-card" style={{ display: "grid", gap: ".75rem", padding: "1rem 1.1rem" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: ".8rem 1.2rem", alignItems: "center" }}>
+        <div style={{ display: "flex", gap: ".75rem", alignItems: "center", minWidth: 0, gridColumn: "span 2" }}>
+          <span aria-hidden="true" style={{ flex: "0 0 auto", width: 42, height: 42, borderRadius: 10, display: "grid", placeItems: "center", fontWeight: 700, color: "var(--blue)", background: "color-mix(in srgb, var(--blue) 14%, var(--card))" }}>
+            {String(o.company_name || o.site_name || o.contact_email || "?").trim().slice(0, 1).toUpperCase()}
+          </span>
+          <div style={{ display: "grid", gap: ".1rem", minWidth: 0 }}>
+            <strong style={{ fontSize: "1rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{o.company_name || o.contact || o.contact_email}</strong>
+            <small className="muted" style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{o.site_name}{o.frontend_url ? <> · <a href={/^https?:\/\//i.test(o.frontend_url) ? o.frontend_url : `https://${o.frontend_url}`} target="_blank" rel="noopener noreferrer">{o.frontend_url.replace(/^https?:\/\//i, "").replace(/\/$/, "")}</a></> : null}</small>
+            <small className="muted" style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              {[o.reseller, !QUOTE(o) && o.code ? `${tx("Code")} ${o.code}` : "", OPEN(o) && o.expires_at ? `${tx("Geldig tot")} ${nlDate(o.expires_at)}` : "", nlDate(o.created_at)].filter(Boolean).join(" · ")}
+            </small>
+          </div>
         </div>
-        <span className="row" style={{ gap: ".35rem", flexWrap: "nowrap" }}>
-          {stageLabel(o.stage) !== tx(STATUS[o.status] || o.status) && <span className="badge">{stageLabel(o.stage)}</span>}
-          <span className={`badge${o.status === "used" ? " ok" : ""}`} style={{ whiteSpace: "nowrap" }}>{tx(STATUS[o.status] || o.status)}</span>
-        </span>
+        <StageProgress o={o} label={stageLabel(o.stage)} />
+        <TeamLine o={o} people={people} onEdit={onTeam} />
+        <div style={{ display: "flex", gap: ".4rem", alignItems: "center", justifyContent: "flex-end", flexWrap: "wrap" }}>
+          {o.completed_at ? <span className="badge ok">{tx("Project afgerond")}</span> : <span className={`badge${o.status === "used" ? " ok" : ""}`} style={{ whiteSpace: "nowrap" }}>{tx(STATUS[o.status] || o.status)}</span>}
+          {!QUOTE(o) && <button type="button" className="btn sm primary" onClick={onOpen}>{tx("Openen")}</button>}
+        </div>
       </div>
-      <div className="row" style={{ gap: ".35rem", justifyContent: "flex-start" }}>
-        {!QUOTE(o) && <button type="button" className="btn sm primary" onClick={onOpen}>{tx("Openen")}</button>}
+      <div className="row" style={{ gap: ".35rem", justifyContent: "flex-start", borderTop: "1px solid var(--border)", paddingTop: ".65rem" }}>
         <button type="button" className="btn sm" onClick={() => act(o, "pdf")}>{tx("PDF")}</button>
         {QUOTE(o) && <button type="button" className="btn sm" disabled={busy} onClick={onEdit}>{tx("Aanpassen")}</button>}
         {QUOTE(o) && <button type="button" className="btn sm" disabled={busy} onClick={() => act(o, "mail")}>{tx("Offerte mailen")}</button>}
@@ -67,7 +76,7 @@ function OrderCard({ o, act, busy, onEdit, onOpen }) {
         {OPEN(o) && <button type="button" className="btn sm" disabled={busy} onClick={() => act(o, "renew")}>{tx("Code en sleutel vernieuwen en mailen")}</button>}
         <button type="button" className={`btn sm${open ? " primary" : ""}`} onClick={() => setOpen(!open)}>{tx("Status")}{o.updates?.length ? ` (${o.updates.length})` : ""}</button>
         {o.status === "open" && <button type="button" className="btn sm" disabled={busy} onClick={() => act(o, "cancel")}>{tx("Intrekken")}</button>}
-        <button type="button" className="btn sm danger" disabled={busy} onClick={() => act(o, "remove")}>{tx("Verwijderen")}</button>
+        <button type="button" className="btn sm danger" style={{ marginLeft: "auto" }} disabled={busy} onClick={() => act(o, "remove")}>{tx("Verwijderen")}</button>
       </div>
       {open && (
         <div style={{ display: "grid", gap: ".6rem", borderTop: "1px solid var(--border)", paddingTop: ".6rem" }}>
@@ -101,7 +110,11 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
   const customer = !!quoteId;
   const steps = customer ? STEPS.filter(([k]) => k !== "reseller") : STEPS;
   const [conf, setConf] = useState(null);
-  const [tab, setTab] = useState("new");
+  const [tab, setTab] = useState("projects");  // the creator starts with the list of projects
+  const [filter, setFilterRaw] = useState(EMPTY_FILTER);
+  const setFilter = (v) => { setFilterRaw(v); try { sessionStorage.setItem("creator-filter", JSON.stringify(v)); } catch {} };
+  useEffect(() => { try { const v = JSON.parse(sessionStorage.getItem("creator-filter") || "null"); if (v) setFilterRaw({ ...EMPTY_FILTER, ...v }); } catch {} }, []);
+  const [teamOf, setTeamOf] = useState(null);  // the project whose people are being linked
   const [editQuote, setEditQuote] = useState(null);  // the creator changes a quote (the wizard of the quote)
   const [view, setView] = useState(null);  // an order opened as the customer sees it: to follow it and to talk with the customer
   const openOrder = async (id) => { try { setView(await api(`/easy2edit/creator/${id}/?lang=${getLanguage()}`)); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } };
@@ -299,15 +312,15 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
         <h1 style={{ margin: 0 }}>{tx("Offerte aanpassen")}</h1>
         <button type="button" className="btn" onClick={() => { setEditQuote(null); load(); }}>{tx("Terug naar de offertes")}</button>
       </div>
-      <Creator quoteId={editQuote} onAccepted={(r) => { setEditQuote(null); setTab("open"); load(); setMsg({ ok: true, text: r.mailed ? tx("De offerte is akkoord gegeven: code {0} is gemaild naar {1}.", r.order.code, r.mailed) : tx("De offerte is akkoord gegeven: code {0}.", r.order.code) }); }} />
+      <Creator quoteId={editQuote} onAccepted={(r) => { setEditQuote(null); setTab("projects"); setFilter({ ...EMPTY_FILTER, status: "open" }); load(); setMsg({ ok: true, text: r.mailed ? tx("De offerte is akkoord gegeven: code {0} is gemaild naar {1}.", r.order.code, r.mailed) : tx("De offerte is akkoord gegeven: code {0}.", r.order.code) }); }} />
     </div>
   );
   return (
     <div style={{ display: "grid", gap: "1rem" }}>
       {!customer && <div>
-        <h1 style={{ marginBottom: ".2rem" }}>{tx("easy2edit creator")} <InfoTip text="Maak een nieuwe easy2edit-website zoals bij de onboarding, maar zonder betaling. Je krijgt een installatiecode (000-000) en een licentiesleutel: daarmee installeert de klant de website. De klant, de gebruiker en de koppeling met de reseller worden meteen gemaakt." /></h1>
+        <h1 style={{ marginBottom: ".2rem" }}>{tx("easy2edit implementaties")} <InfoTip text="Maak een nieuwe easy2edit-website zoals bij de onboarding, maar zonder betaling. Je krijgt een installatiecode (000-000) en een licentiesleutel: daarmee installeert de klant de website. De klant, de gebruiker en de koppeling met de reseller worden meteen gemaakt." /></h1>
       </div>}
-      {!customer && <Tabs className="tabs-one-row" value={tab} onChange={setTab} tabs={[["new", tx("Nieuwe order")], ["quotes", `${tx("Offertes")} (${conf.orders.filter(QUOTE).length})`], ["open", `${tx("Openstaand")} (${conf.orders.filter(OPEN).length})`], ["orders", `${tx("Orders")} (${conf.orders.filter((o) => !QUOTE(o) && !o.completed_at).length})`], ["done", `${tx("Afgeronde projecten")} (${conf.orders.filter((o) => o.completed_at).length})`]]} />}
+      {!customer && <Tabs className="tabs-one-row" value={tab} onChange={setTab} tabs={[["projects", `${tx("Projecten")} (${countStatus(conf.orders, "active")})`], ["new", tx("Nieuwe order")]]} />}
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
 
       {tab === "new" && done && (
@@ -329,7 +342,7 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
             {done.mailed && <small>{tx("Gemaild naar {0}.", done.mailed)}</small>}
           </div>
           )}
-          <div className="row" style={{ gap: ".5rem" }}><button type="button" className="btn" onClick={() => orderAct(done.order, "pdf")}>{tx("PDF om te printen")}</button><button type="button" className="btn primary" onClick={again}>{tx("Nog een order maken")}</button><button type="button" className="btn" onClick={() => { setTab(done.order.kind === "quote" ? "quotes" : "orders"); }}>{done.order.kind === "quote" ? tx("Naar de offertes") : tx("Naar de orders")}</button></div>
+          <div className="row" style={{ gap: ".5rem" }}><button type="button" className="btn" onClick={() => orderAct(done.order, "pdf")}>{tx("PDF om te printen")}</button><button type="button" className="btn primary" onClick={again}>{tx("Nog een order maken")}</button><button type="button" className="btn" onClick={() => { setTab("projects"); setFilter({ ...EMPTY_FILTER, status: done.order.kind === "quote" ? "quote" : "active" }); }}>{done.order.kind === "quote" ? tx("Naar de offertes") : tx("Naar de orders")}</button></div>
         </section>
       )}
 
@@ -489,13 +502,20 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
         </section>
       )}
 
-      {(tab === "open" || tab === "orders" || tab === "quotes" || tab === "done") && (() => {
-        const list = tab === "quotes" ? conf.orders.filter(QUOTE) : tab === "open" ? conf.orders.filter(OPEN) : tab === "done" ? conf.orders.filter((o) => o.completed_at) : conf.orders.filter((o) => !QUOTE(o) && !o.completed_at);
+      {tab === "projects" && (() => {
+        const stages = [];
+        conf.orders.forEach((o) => (o.stages || []).forEach((x) => { if (!stages.some((y) => y.key === x.key)) stages.push(x); }));
+        const list = filterProjects(conf.orders, filter, conf.me || "");
         return (
         <section className="card" style={{ display: "grid", gap: ".6rem" }}>
-          {tab === "open" && <p className="muted" style={{ margin: 0 }}>{tx("Orders waarvan de code nog niet is gebruikt. Mail de code opnieuw, maak een nieuwe code en sleutel, of verwijder de order.")}</p>}
-          {!list.length && <p className="muted">{tab === "quotes" ? tx("Geen offertes.") : tab === "open" ? tx("Geen openstaande orders.") : tab === "done" ? tx("Nog geen afgeronde projecten.") : tx("Nog geen orders.")}</p>}
-          {list.map((o) => <OrderCard key={`${o.id}-${o.code}-${o.updates?.length || 0}`} o={o} act={orderAct} busy={acting} onEdit={() => setEditQuote(o.id)} onOpen={() => openOrder(o.id)} />)}
+          <ProjectFilters f={filter} onChange={setFilter} orders={conf.orders} people={conf.people || []} stages={stages} />
+          <small className="muted">{tx("{0} van {1} projecten", list.length, conf.orders.length)}</small>
+          {!list.length && <p className="muted">{conf.orders.length ? tx("Geen projecten met deze filters.") : tx("Nog geen projecten. Maak er een met Nieuwe order.")}</p>}
+          {list.map((o) => <OrderCard key={`${o.id}-${o.code}-${o.updates?.length || 0}-${(o.team || []).join()}`} o={o} act={orderAct} busy={acting} people={conf.people || []} onTeam={() => setTeamOf(o)} onEdit={() => setEditQuote(o.id)} onOpen={() => openOrder(o.id)} />)}
+          {teamOf && <TeamDialog o={teamOf} people={conf.people || []} busy={acting} onClose={() => setTeamOf(null)} onSave={async (team) => {
+            try { await api(`/easy2edit/creator/${teamOf.id}/`, { method: "POST", body: { action: "team", team } }); await load(); setMsg({ ok: true, text: tx("De gekoppelde mensen zijn opgeslagen.") }); return true; }
+            catch (e) { setMsg({ ok: false, text: errorText(e) }); return false; }
+          }} />}
         </section>
         );
       })()}

@@ -10619,5 +10619,22 @@
   "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Notiert: die Rechnung kommt aus der eigenen Buchhaltung des Resellers.",
   "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "Die Bestellung von {0} löschen? Code und Schlüssel funktionieren dann nicht mehr. Alle Dateien der Bestellung (Nachrichten und Designs) und die noch nicht bezahlten Rechnungen werden ebenfalls gelöscht.",
   "Opgeruimd: {0} bestanden, {1} facturen.": "Aufgeräumt: {0} Dateien, {1} Rechnungen.",
-  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} bezahlte Rechnungen werden für die Buchhaltung aufbewahrt."
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} bezahlte Rechnungen werden für die Buchhaltung aufbewahrt.",
+  "easy2edit implementaties": "easy2edit Implementierungen",
+  "Lopend": "Laufend",
+  "Naam, bedrijf, e-mail, adres of code": "Name, Firma, E-Mail, Adresse oder Code",
+  "Alle fases": "Alle Phasen",
+  "Mijn projecten": "Meine Projekte",
+  "Niemand gekoppeld": "Niemand verknüpft",
+  "Alle resellers": "Alle Reseller",
+  "Mensen koppelen": "Personen verknüpfen",
+  "Mensen koppelen aan {0}": "Personen mit {0} verknüpfen",
+  "Deze reseller heeft nog geen logins.": "Dieser Reseller hat noch keine Logins.",
+  "Team easy2edit": "easy2edit-Team",
+  "{0} van {1} projecten": "{0} von {1} Projekten",
+  "Geen projecten met deze filters.": "Keine Projekte mit diesen Filtern.",
+  "Nog geen projecten. Maak er een met Nieuwe order.": "Noch keine Projekte. Erstelle eines mit Neue Bestellung.",
+  "De gekoppelde mensen zijn opgeslagen.": "Die verknüpften Personen sind gespeichert.",
+  "Alle projecten": "Alle Projekte",
+  "{0} mensen": "{0} Personen"
 }

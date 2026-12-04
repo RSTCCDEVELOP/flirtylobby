@@ -10619,5 +10619,22 @@
   "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "تم التسجيل: الفاتورة تأتي من محاسبة الموزّع الخاصة.",
   "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "حذف طلب {0}؟ لن يعمل الرمز والمفتاح بعد ذلك. تُحذف أيضًا جميع ملفات الطلب (الرسائل والتصاميم) والفواتير غير المدفوعة.",
   "Opgeruimd: {0} bestanden, {1} facturen.": "تم التنظيف: {0} ملفات، {1} فواتير.",
-  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "تم الاحتفاظ بـ {0} فواتير مدفوعة للمحاسبة."
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "تم الاحتفاظ بـ {0} فواتير مدفوعة للمحاسبة.",
+  "easy2edit implementaties": "تطبيقات easy2edit",
+  "Lopend": "قيد التنفيذ",
+  "Naam, bedrijf, e-mail, adres of code": "الاسم أو الشركة أو البريد أو العنوان أو الرمز",
+  "Alle fases": "كل المراحل",
+  "Mijn projecten": "مشاريعي",
+  "Niemand gekoppeld": "لا أحد مرتبط",
+  "Alle resellers": "كل الموزّعين",
+  "Mensen koppelen": "ربط أشخاص",
+  "Mensen koppelen aan {0}": "ربط أشخاص بـ {0}",
+  "Deze reseller heeft nog geen logins.": "لا توجد لدى هذا الموزّع حسابات بعد.",
+  "Team easy2edit": "فريق easy2edit",
+  "{0} van {1} projecten": "{0} من {1} مشاريع",
+  "Geen projecten met deze filters.": "لا توجد مشاريع بهذه الفلاتر.",
+  "Nog geen projecten. Maak er een met Nieuwe order.": "لا توجد مشاريع بعد. أنشئ واحدًا عبر طلب جديد.",
+  "De gekoppelde mensen zijn opgeslagen.": "تم حفظ الأشخاص المرتبطين.",
+  "Alle projecten": "كل المشاريع",
+  "{0} mensen": "{0} أشخاص"
 }

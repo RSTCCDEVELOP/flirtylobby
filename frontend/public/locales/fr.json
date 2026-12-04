@@ -10619,5 +10619,22 @@
   "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Noté : la facture vient de la comptabilité du revendeur.",
   "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "Supprimer la commande de {0} ? Le code et la clé ne fonctionneront plus. Tous les fichiers de la commande (messages et designs) et les factures non payées sont aussi supprimés.",
   "Opgeruimd: {0} bestanden, {1} facturen.": "Nettoyé : {0} fichiers, {1} factures.",
-  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} factures payées sont conservées pour la comptabilité."
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} factures payées sont conservées pour la comptabilité.",
+  "easy2edit implementaties": "Implémentations easy2edit",
+  "Lopend": "En cours",
+  "Naam, bedrijf, e-mail, adres of code": "Nom, entreprise, e-mail, adresse ou code",
+  "Alle fases": "Toutes les phases",
+  "Mijn projecten": "Mes projets",
+  "Niemand gekoppeld": "Personne de lié",
+  "Alle resellers": "Tous les revendeurs",
+  "Mensen koppelen": "Lier des personnes",
+  "Mensen koppelen aan {0}": "Lier des personnes à {0}",
+  "Deze reseller heeft nog geen logins.": "Ce revendeur n'a pas encore de comptes.",
+  "Team easy2edit": "Équipe easy2edit",
+  "{0} van {1} projecten": "{0} sur {1} projets",
+  "Geen projecten met deze filters.": "Aucun projet avec ces filtres.",
+  "Nog geen projecten. Maak er een met Nieuwe order.": "Pas encore de projets. Crées-en un avec Nouvelle commande.",
+  "De gekoppelde mensen zijn opgeslagen.": "Les personnes liées sont enregistrées.",
+  "Alle projecten": "Tous les projets",
+  "{0} mensen": "{0} personnes"
 }

@@ -10619,5 +10619,22 @@
   "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "記録しました：請求書はリセラー自身の会計から発行されます。",
   "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "{0} の注文を削除しますか？コードとキーは使えなくなります。注文のすべてのファイル（メッセージとデザイン）と未払いの請求書も削除されます。",
   "Opgeruimd: {0} bestanden, {1} facturen.": "削除済み：ファイル {0} 件、請求書 {1} 件。",
-  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "支払い済みの請求書 {0} 件は会計のために保持されます。"
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "支払い済みの請求書 {0} 件は会計のために保持されます。",
+  "easy2edit implementaties": "easy2edit 導入",
+  "Lopend": "作業中",
+  "Naam, bedrijf, e-mail, adres of code": "名前、会社、メール、アドレスまたはコード",
+  "Alle fases": "すべてのフェーズ",
+  "Mijn projecten": "自分のプロジェクト",
+  "Niemand gekoppeld": "担当者なし",
+  "Alle resellers": "すべてのリセラー",
+  "Mensen koppelen": "担当者を割り当て",
+  "Mensen koppelen aan {0}": "{0} に担当者を割り当て",
+  "Deze reseller heeft nog geen logins.": "このリセラーにはまだログインがありません。",
+  "Team easy2edit": "easy2edit チーム",
+  "{0} van {1} projecten": "{1} 件中 {0} 件のプロジェクト",
+  "Geen projecten met deze filters.": "このフィルターに該当するプロジェクトはありません。",
+  "Nog geen projecten. Maak er een met Nieuwe order.": "まだプロジェクトがありません。新規注文から作成してください。",
+  "De gekoppelde mensen zijn opgeslagen.": "担当者を保存しました。",
+  "Alle projecten": "すべてのプロジェクト",
+  "{0} mensen": "{0} 人"
 }

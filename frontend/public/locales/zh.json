@@ -10619,5 +10619,22 @@
   "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "已记录：发票来自经销商自己的财务系统。",
   "De order van {0} verwijderen? De code en de sleutel werken dan niet meer. Alle bestanden van de order (berichten en designs) en de facturen die nog niet betaald zijn worden ook verwijderd.": "删除 {0} 的订单？代码和密钥将失效。订单的所有文件（消息和设计）以及尚未支付的发票也会被删除。",
   "Opgeruimd: {0} bestanden, {1} facturen.": "已清理：{0} 个文件，{1} 张发票。",
-  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} 张已支付的发票已保留用于记账。"
+  "{0} betaalde facturen zijn bewaard voor de boekhouding.": "{0} 张已支付的发票已保留用于记账。",
+  "easy2edit implementaties": "easy2edit 实施",
+  "Lopend": "执行中",
+  "Naam, bedrijf, e-mail, adres of code": "名称、公司、邮箱、地址或代码",
+  "Alle fases": "所有阶段",
+  "Mijn projecten": "我的项目",
+  "Niemand gekoppeld": "无人关联",
+  "Alle resellers": "所有经销商",
+  "Mensen koppelen": "关联人员",
+  "Mensen koppelen aan {0}": "将人员关联到 {0}",
+  "Deze reseller heeft nog geen logins.": "该经销商还没有登录账号。",
+  "Team easy2edit": "easy2edit 团队",
+  "{0} van {1} projecten": "{1} 个项目中的 {0} 个",
+  "Geen projecten met deze filters.": "没有符合这些筛选条件的项目。",
+  "Nog geen projecten. Maak er een met Nieuwe order.": "还没有项目。用“新订单”创建一个。",
+  "De gekoppelde mensen zijn opgeslagen.": "关联人员已保存。",
+  "Alle projecten": "所有项目",
+  "{0} mensen": "{0} 人"
 }
