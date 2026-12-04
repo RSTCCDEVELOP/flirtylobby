@@ -370,7 +370,7 @@ function CheckReport({ rep, checking, onRecheck, job, onDesign, onLocate, onFix 
   return (
     <div style={{ display: "grid", gap: ".8rem" }}>
       <div className={rep.fouten ? "alert" : "alert ok"} style={{ display: "flex", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}><span style={{ flex: 1 }}>{rep.fouten ? `${rep.fouten} ${tx("fouten")} · ${rep.waarschuwingen} ${tx("waarschuwingen")}` : `${tx("Geen fouten")} · ${rep.waarschuwingen || 0} ${tx("waarschuwingen")}`}</span>
-        {rep.fouten > 0 && onFix && <button type="button" className="btn sm primary" disabled={checking} onClick={() => { const errs = all.filter((m) => m.ernst === "fout"); const pages = [...new Set(errs.map((m) => m.file))]; onFix("Herstel deze fouten van de controle, zonder de rest van het ontwerp te veranderen (vul lege teksten en knoppen in met passende inhoud, of laat een leeg onderdeel weg):\n" + errs.map((m) => `- ${m.file} ${m.pad}${m.component ? ` (${m.component})` : ""}: ${m.melding}`).join("\n"), pages.length === 1 ? pages[0] : ""); }} title={tx("De ontwerper past alleen de plekken met fouten aan; daarna wordt opnieuw gecontroleerd.")}>{tx("Fouten herstellen")}</button>}
+        {rep.fouten > 0 && onFix && <button type="button" className="btn sm primary" disabled={checking} onClick={onFix} title={tx("De ontwerper past alleen de plekken met fouten aan; daarna wordt opnieuw gecontroleerd.")}>{tx("Fouten herstellen")}</button>}
       </div>
       {groups.map(([k, l, h]) => {
         const list = all.filter((m) => m.ernst === k);
@@ -420,6 +420,11 @@ function CreatePopup({ job, onClose, onCreate, onReview, onDesign, onLocate, onF
   const recheck = useCallback(() => { setChecking(true); api(`/sitecreator/${job.id}/controle/`).then(setRep).catch(() => {}).finally(() => setChecking(false)); }, [job.id]);
   useEffect(() => { recheck(); }, [recheck]);
   const blocked = (rep?.fouten || 0) > 0;
+  const fixErrors = () => {  // the errors of the check go to the designer, who changes only those places
+    const errs = (rep?.paginas || []).flatMap((p) => (p.meldingen || []).filter((m) => m.ernst === "fout").map((m) => ({ ...m, file: p.file })));
+    const pages = [...new Set(errs.map((m) => m.file))];
+    onFix && onFix("Herstel deze fouten van de controle, zonder de rest van het ontwerp te veranderen (vul lege teksten en knoppen in met passende inhoud, of laat een leeg onderdeel weg):\n" + errs.map((m) => `- ${m.file} ${m.pad}${m.component ? ` (${m.component})` : ""}: ${m.melding}`).join("\n"), pages.length === 1 ? pages[0] : "");
+  };
   const own = !job.brief?.theme; // an own style: a theme is made of it (named after the website)
   const [o, setO] = useState({ render: "blocks", theme: true, useTheme: true, modules: true, translate: (job.brief?.langs || []).length > 0, installation: job.brief?.installation || "" });
   const [installs, setInstalls] = useState(null);  // the standard installations (null = not loaded, [] = not allowed for this person)
@@ -497,11 +502,12 @@ function CreatePopup({ job, onClose, onCreate, onReview, onDesign, onLocate, onF
               {(job.brief?.langs || []).length > 0 && sw("translate", "Ook vertalen", "Naar de andere talen van het ontwerp")}
               <div className="row" style={{ justifyContent: "space-between", flexWrap: "wrap" }}>
                 <button type="button" className="btn" onClick={onReview}>{tx("Eerst controleren")}</button>
+                {blocked && onFix && <button type="button" className="btn danger" style={{ marginLeft: "auto" }} disabled={checking} onClick={fixErrors} title={tx("De ontwerper past alleen de plekken met fouten aan; daarna wordt opnieuw gecontroleerd.")}>{tx("Fouten herstellen")} ({rep.fouten})</button>}
                 <button type="button" className="btn primary" disabled={!(job.brief?.name || "").trim() || blocked} onClick={() => onCreate(o)} title={blocked ? tx("Er zijn fouten in het ontwerp: zie het tabblad Controle") : !(job.brief?.name || "").trim() ? tx("De naam van de website is verplicht") : undefined}><IconCheck /> {tx("Alles aanmaken")}</button>
               </div>
             </div>
           )}
-          {step === "main" && tab === "check" && <CheckReport rep={rep} checking={checking} onRecheck={recheck} job={job} onLocate={onLocate} onFix={onFix} onDesign={(d) => { onDesign && onDesign(d); recheck(); }} />}
+          {step === "main" && tab === "check" && <CheckReport rep={rep} checking={checking} onRecheck={recheck} job={job} onLocate={onLocate} onFix={onFix ? fixErrors : null} onDesign={(d) => { onDesign && onDesign(d); recheck(); }} />}
           {step === "main" && tab === "what" && (
             <div className="muted" style={{ display: "grid", gap: ".6rem" }}>
               <p style={{ margin: 0 }}>{`${n} ${tx("pagina's")} · ${photos} ${tx("foto's")}`}</p>
