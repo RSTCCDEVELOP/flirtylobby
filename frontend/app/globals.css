@@ -2668,7 +2668,7 @@ html[data-ft="dark"] .site-footer .foot-brand .foot-name, html[data-ft="brand"] 
 .pb-aligngroup .pb-seg button { padding: .35rem .7rem; font-size: .85rem; }
 .pb-aligngroup .pb-seg button.on { background: var(--blue); color: #fff; }
 .pb-padgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .5rem 1.4rem; }
-.pb-padslider { display: grid !important; grid-template-columns: 4.2rem 1fr 4.4rem; align-items: center; gap: .6rem; }
+.pb-padslider, .pb-rowbar label.pb-padslider { display: grid !important; grid-template-columns: 4.6rem minmax(0, 1fr) 3.6rem; flex-direction: unset !important; align-items: center; gap: .6rem; }
 .pb-padslider input[type=range] { width: 100%; accent-color: var(--blue); }
 .pb-padslider small { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
@@ -2703,7 +2703,7 @@ html[data-ft="dark"] .site-footer .foot-brand .foot-name, html[data-ft="brand"] 
 /* the space between blocks: the grid gap of the page is --pbg; "Tegen het vorige blok" takes it away, a number of pixels replaces it */
 .pb { --pbg: 1.2rem; } .pb[data-pad="none"] { --pbg: 0px; } .pb[data-pad="sm"] { --pbg: .6rem; } .pb[data-pad="lg"] { --pbg: 2.4rem; } .pb[data-pad="xl"] { --pbg: 4.5rem; }
 .pb-rowwrap[data-prev] { margin-top: calc(-1 * var(--pbg, 1.2rem)); }
-.pb-padslider.wide { grid-column: 1 / -1; }
+.pb-padslider.wide, .pb-rowbar label.pb-padslider.wide { grid-column: 1 / -1; grid-template-columns: 8rem minmax(0, 1fr) 3.6rem; }
 
 /* row settings: no dimming backdrop and docked at the side, so changes (gap, padding...) are visible live */
 .pb-popback { background: transparent; pointer-events: none; place-items: center end; }
