@@ -13,12 +13,13 @@ import logging
 import urllib.error
 import urllib.request
 
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
 from . import creator, sitemanager
+from .models import InstallOrder
 
 logger = logging.getLogger(__name__)
 ORDER_KEY = "install_order"  # in SystemSettings.data of the new installation: the order it was set up with (licence, code, reseller): no payment is needed then
@@ -64,10 +65,67 @@ def creator_lookup(request):
     return Response(creator.lookup(str(request.query_params.get("url") or "")[:300]))
 
 
+def _pdf_response(pdf, code):
+    resp = HttpResponse(pdf, content_type="application/pdf")
+    resp["Content-Disposition"] = f'attachment; filename="easy2edit-order-{code}.pdf"'
+    return resp
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def creator_reserve(request):
+    """The installation code and licence key of the next order (shown in the overview before the order is made)."""
+    refusal = _guard(request)
+    if refusal:
+        return refusal
+    return Response(creator.reserve(request.user))
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def creator_preview_pdf(request):
+    """The PDF of an order that is not made yet: POST the fields of the form (+ lang); with the reserved code and key."""
+    from . import creator_pdf
+
+    refusal = _guard(request)
+    if refusal:
+        return refusal
+    data, reseller, _errors = creator.clean(request.data, request.user)
+    res = creator.reserve(request.user)
+    pdf = creator_pdf.build({**data, "note": ""}, res["code"], res["licence"], res["expires_at"], str(request.data.get("lang") or "nl")[:2], creator.names_for(data, reseller))
+    return _pdf_response(pdf, res["code"])
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def creator_mine(request):
+    """The orders of the person who is logged in (the customer): stage, status updates, code and key. Empty when this is not the easy2edit server."""
+    if not sitemanager.server_enabled():
+        return Response({"orders": []})
+    return Response({"orders": creator.mine(request.user)})
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def creator_pdf(request, pk):
+    """The PDF of an order: for whoever manages it, or for the customer himself."""
+    if not sitemanager.server_enabled():
+        raise Http404
+    lang = str(request.query_params.get("lang") or "nl")[:2]
+    order = next((o for o in creator.orders_for(request.user) if o.pk == pk), None) if creator.may_use(request.user) else None
+    if not order:
+        mine = {o["id"] for o in creator.mine(request.user)}
+        order = InstallOrder.objects.select_related("reseller").filter(pk=pk).first() if pk in mine else None
+    if not order:
+        return Response({"detail": "Deze order bestaat niet."}, status=404)
+    return _pdf_response(creator.pdf(order, lang), order.code)
+
+
 @api_view(["POST", "DELETE"])
 @permission_classes([IsAuthenticated])
 def creator_order(request, pk):
-    """POST {mail_to}: send the code (again). DELETE: cancel an open order."""
+    """POST {action: mail (default) | renew | cancel | update, mail_to, stage, text, notify}: send the code (again), a new code and key (and mail them),
+    cancel an open order, or a status update of the implementation. DELETE ?people=1|0: remove the order; people=1 also the contact person and the company, else the person is made inactive."""
     refusal = _guard(request)
     if refusal:
         return refusal
@@ -75,12 +133,22 @@ def creator_order(request, pk):
     if not order:
         return Response({"detail": "Deze order bestaat niet."}, status=404)
     if request.method == "DELETE":
-        if order.status != "open":
-            return Response({"detail": "Alleen een open order kan worden ingetrokken."}, status=400)
-        order.status = "cancelled"
-        order.save(update_fields=["status"])
-        return Response(creator.brief(order))
+        return Response(creator.remove(order, people=str(request.query_params.get("people") or "") in ("1", "true", "yes")))
+    action = str(request.data.get("action") or "mail")
     try:
+        if action == "cancel":
+            if order.status != "open":
+                return Response({"detail": "Alleen een open order kan worden ingetrokken."}, status=400)
+            order.status = "cancelled"
+            order.save(update_fields=["status"])
+            return Response(creator.brief(order))
+        if action == "update":
+            creator.add_update(order, request.user, str(request.data.get("stage") or ""), request.data.get("text"), request.data.get("notify") in (True, "true", "1", "yes"))
+            return Response(creator.brief(order))
+        if action == "renew":
+            creator.renew(order)
+            if request.data.get("send_mail") in (False, "false", "0", "no"):
+                return Response(creator.brief(order))
         sent = creator.mail(order, request.data.get("mail_to"))
     except creator.CreatorError as e:
         return Response({"detail": str(e)}, status=400)

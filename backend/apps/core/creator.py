@@ -265,9 +265,135 @@ def create(raw, user):
     with transaction.atomic():
         entity = _customer(data)
         person = _person(data, entity)
-        order = InstallOrder.objects.create(code=_new_code(), licence=_new_licence(), data=data, reseller=reseller, entity=entity, person=person, created_by=user,
-                                            expires_at=timezone.now() + timedelta(days=DAYS_VALID))
+        res = take_reserved(user)
+        order = InstallOrder.objects.create(code=res["code"] if res else _new_code(), licence=res["licence"] if res else _new_licence(), data={**data, "stage": "besteld", "updates": []},
+                                            reseller=reseller, entity=entity, person=person, created_by=user, expires_at=timezone.now() + timedelta(days=DAYS_VALID))
     return order
+
+
+# ── the code and key shown in the overview before the order is made ─────────
+def _reserve_key(user):
+    return f"creator:reserve:{user.pk}"
+
+
+def reserve(user):
+    """The installation code and licence key the next order of this person gets (shown in the overview and in the PDF before the order is made). Kept 2 hours."""
+    r = cache.get(_reserve_key(user))
+    if not r or InstallOrder.objects.filter(code=r["code"]).exists() or InstallOrder.objects.filter(licence=r["licence"]).exists():
+        r = {"code": _new_code(), "licence": _new_licence()}
+    cache.set(_reserve_key(user), r, 7200)
+    return {**r, "expires_at": (timezone.now() + timedelta(days=DAYS_VALID)).date().isoformat()}
+
+
+def take_reserved(user):
+    r = cache.get(_reserve_key(user))
+    cache.delete(_reserve_key(user))
+    if r and not InstallOrder.objects.filter(code=r["code"]).exists() and not InstallOrder.objects.filter(licence=r["licence"]).exists():
+        return r
+    return None
+
+
+# ── the implementation: stage and status updates ───────────────────────────
+STAGES = (("besteld", "Besteld"), ("in_behandeling", "In behandeling"), ("installatie", "Installatie"), ("inrichting", "Inrichting"), ("opgeleverd", "Opgeleverd"))
+STAGE_KEYS = [k for k, _ in STAGES]
+
+
+def stage_of(o):
+    st = (o.data or {}).get("stage")
+    if st in STAGE_KEYS:
+        return st
+    return "installatie" if o.status == "used" else "besteld"
+
+
+def add_update(order, user, stage="", text="", notify=False):
+    """A status update of the implementation (seen by the customer): a new stage and/or a message. notify: also by e-mail to the contact person."""
+    stage = stage if stage in STAGE_KEYS else stage_of(order)
+    text = re.sub(r"[ \t]+", " ", str(text or "")).strip()[:2000]
+    if stage == stage_of(order) and not text:
+        raise CreatorError("Kies een nieuwe fase of schrijf een bericht.")
+    d = dict(order.data or {})
+    by = (f"{getattr(user, 'first_name', '')} {getattr(user, 'last_name', '')}".strip() or getattr(user, "username", "")) if user else ""
+    d["updates"] = [*(d.get("updates") or []), {"at": timezone.now().isoformat(timespec="minutes"), "by": by[:80], "stage": stage, "text": text}][-100:]
+    d["stage"] = stage
+    order.data = d
+    order.save(update_fields=["data"])
+    if notify:
+        from apps.communication import sending
+
+        to = str(d.get("contact_email") or "")
+        if "@" in to:
+            name = dict(STAGES)[stage]
+            body = (f"Beste {d.get('contact_first_name') or ''},\n\nEr is nieuws over je easy2edit-website {d.get('site_name') or ''}.\n\nFase: {name}\n" + (f"\n{text}\n" if text else "")
+                    + "\nJe kunt de status altijd volgen op je dashboard (tegel 'Mijn easy2edit-order').\n")
+            sending.send_email(to, f"Status van je easy2edit-website: {name}", body, force_real=True)
+    return order
+
+
+# ── open orders: new code and key, remove ───────────────────────────────────
+def renew(order):
+    """A new installation code and licence key (the old ones stop working) and a new period of validity."""
+    if order.status == "used":
+        raise CreatorError("Deze order is al gebruikt: de code kan niet meer worden vernieuwd.")
+    order.code, order.licence, order.status = _new_code(), _new_licence(), "open"
+    order.expires_at = timezone.now() + timedelta(days=DAYS_VALID)
+    order.save(update_fields=["code", "licence", "status", "expires_at"])
+    return order
+
+
+def remove(order, people=False):
+    """Remove the order. people=True: also the contact person (user) and the company, when nothing else uses them;
+    else the contact person is set to inactive, so he can no longer log in. -> {removed, person, entity}: what happened to them."""
+    person, entity = order.person, order.entity
+    out = {"removed": True, "person": "", "entity": ""}
+    with transaction.atomic():
+        order.delete()
+        if person:
+            busy = person.is_staff or getattr(person, "is_superadmin_plus", False) or InstallOrder.objects.filter(person=person).exists()
+            if people and not busy:
+                person.delete()
+                out["person"] = "deleted"
+            elif not busy:
+                person.is_active = False
+                person.save(update_fields=["is_active"])
+                out["person"] = "inactive"
+            else:
+                out["person"] = "kept"
+        if entity:
+            busy = entity.is_own or InstallOrder.objects.filter(entity=entity).exists() or entity.users.filter(is_active=True).exists()
+            if people and not busy:
+                entity.delete()
+                out["entity"] = "deleted"
+            else:
+                out["entity"] = "kept"
+    return out
+
+
+def names_for(data, reseller=None):
+    """The readable names of the choices of an order (for the PDF)."""
+    from . import license_price, presets
+
+    p = presets.BY_KEY.get(str(data.get("preset") or "")) or {}
+    h = next((o for o in license_price.hosting_options() if o["key"] == data.get("hosting")), None)
+    return {"preset": p.get("name", ""), "hosting": h["label"] if h else "", "reseller": reseller.name if reseller else ""}
+
+
+def pdf(order, lang="nl"):
+    from . import creator_pdf
+
+    return creator_pdf.build(order.data or {}, order.code, order.licence, order.expires_at.date().isoformat() if order.expires_at else "", lang, names_for(order.data or {}, order.reseller))
+
+
+# ── the customer himself ────────────────────────────────────────────────────
+def mine(user):
+    """The orders of the person who is logged in (as contact person or as a user of the company): status and updates, for his dashboard."""
+    from django.db.models import Q
+
+    qs = InstallOrder.objects.select_related("site", "reseller").filter(Q(person=user) | Q(entity__users=user)).exclude(status="cancelled").distinct().order_by("-created_at")[:20]
+    out = []
+    for o in qs:
+        b = brief(o)
+        out.append({k: b[k] for k in ("id", "code", "licence", "status", "site_name", "company_name", "frontend_url", "preset", "hosting", "renew_months", "license_until", "site", "created_at", "expires_at", "used_at", "stage", "updates", "stages", "reseller")})
+    return out
 
 
 def brief(o):
@@ -277,7 +403,8 @@ def brief(o):
             "contact": f'{d.get("contact_first_name", "")} {d.get("contact_last_name", "")}'.strip(), "contact_email": d.get("contact_email", ""), "preset": d.get("preset", ""), "hosting": d.get("hosting", ""),
             "renew_months": d.get("renew_months"), "license_until": d.get("license_until", ""), "reseller": o.reseller.name if o.reseller else "", "entity_id": o.entity_id, "person_id": o.person_id,
             "site": {"id": o.site.pk, "name": o.site.name, "url": o.site.url} if o.site else None, "created_at": o.created_at.isoformat(timespec="minutes"),
-            "expires_at": o.expires_at.date().isoformat() if o.expires_at else "", "used_at": o.used_at.isoformat(timespec="minutes") if o.used_at else "", "mailed_to": o.mailed_to}
+            "expires_at": o.expires_at.date().isoformat() if o.expires_at else "", "used_at": o.used_at.isoformat(timespec="minutes") if o.used_at else "", "mailed_to": o.mailed_to,
+            "stage": stage_of(o), "updates": list(reversed(d.get("updates") or [])), "stages": [{"key": k, "label": v} for k, v in STAGES], "note": d.get("note", "")}
 
 
 def orders_for(user):
@@ -296,11 +423,15 @@ def mail(order, to=None):
     if "@" not in to:
         raise CreatorError("Geef een geldig e-mailadres.")
     d = order.data or {}
+    from . import system
+
+    site = system.origin(system.get()["frontend_url"]).rstrip("/")
     body = (f"Beste {d.get('contact_first_name') or ''},\n\n"
             f"Je nieuwe easy2edit-website {d.get('site_name') or ''} staat klaar om te installeren.\n\n"
             f"Licentiesleutel: {order.licence}\n\n"
             f"Vul bij de eerste stap van de installatie de licentiesleutel en deze installatiecode in:\n\n{order.code}\n\n"
-            f"Daarna staan je gegevens, de installatie en de hosting al klaar en hoef je niet te betalen. De code is geldig tot {order.expires_at.date().strftime('%d-%m-%Y') if order.expires_at else ''}.\n")
+            f"Daarna staan je gegevens, de installatie en de hosting al klaar en hoef je niet te betalen. De code is geldig tot {order.expires_at.date().strftime('%d-%m-%Y') if order.expires_at else ''}.\n"
+            + (f"\nDe status van je order en de implementatie volg je op {site}/login met dit e-mailadres (tegel 'Mijn easy2edit-order'). Heb je nog geen wachtwoord? Kies dan 'Wachtwoord vergeten'.\n" if site else ""))
     sending.send_email(to, "Je installatiecode voor easy2edit", body, code=order.code, force_real=True)
     order.mailed_to = to[:160]
     order.save(update_fields=["mailed_to"])

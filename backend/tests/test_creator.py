@@ -113,7 +113,7 @@ def test_a_cancelled_order_is_refused(server):
     c = client(plus)
     c.post("/api/easy2edit/creator/", form(), format="json")
     o = InstallOrder.objects.get()
-    assert c.delete(f"/api/easy2edit/creator/{o.pk}/").json()["status"] == "cancelled"
+    assert c.post(f"/api/easy2edit/creator/{o.pk}/", {"action": "cancel"}, format="json").json()["status"] == "cancelled"
     with pytest.raises(creator.CreatorError):
         creator.redeem(o.licence, o.code)
 
@@ -147,3 +147,54 @@ def test_lookup_uses_the_site_manager_when_the_website_does_not_answer(server, m
     r = client(plus).get("/api/easy2edit/creator/lookup/", {"url": "https://bakkerijjansen.nl"}).json()
     assert r["found"] and r["warning"] == "Keur deze website eerst goed."
     assert r["fill"]["preset"] == presets.PRESETS[0]["key"] and r["fill"]["renew_months"] == 3 and "hosting" not in r["fill"]
+
+
+def test_the_overview_shows_the_code_and_key_that_the_order_then_gets_and_the_pdf_is_made(server):
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    c = client(plus)
+    res = c.post("/api/easy2edit/creator/reserve/").json()
+    assert c.post("/api/easy2edit/creator/reserve/").json()["code"] == res["code"]  # (the same until the order is made)
+    pdf = c.post("/api/easy2edit/creator/pdf/", form(lang="nl"), format="json")
+    assert pdf.status_code == 200 and pdf["Content-Type"] == "application/pdf" and pdf.content[:4] == b"%PDF"
+    c.post("/api/easy2edit/creator/", form(), format="json")
+    o = InstallOrder.objects.get()
+    assert (o.code, o.licence) == (res["code"], res["licence"])
+    assert c.get(f"/api/easy2edit/creator/{o.pk}/pdf/").content[:4] == b"%PDF"
+
+
+def test_renew_gives_a_new_code_and_key_and_status_updates_reach_the_customer(server, monkeypatch):
+    from apps.communication import sending
+
+    sent = []
+    monkeypatch.setattr(sending, "send_email", lambda to, subject, body, **k: sent.append((to, subject)))
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    c = client(plus)
+    c.post("/api/easy2edit/creator/", form(), format="json")
+    o = InstallOrder.objects.get()
+    old = (o.code, o.licence)
+    r = c.post(f"/api/easy2edit/creator/{o.pk}/", {"action": "renew"}, format="json")
+    assert r.status_code == 200 and (r.json()["code"], r.json()["licence"]) != old and sent[-1][0] == "piet@bakkerijjansen.nl"
+    r = c.post(f"/api/easy2edit/creator/{o.pk}/", {"action": "update", "stage": "inrichting", "text": "De teksten staan erin.", "notify": True}, format="json")
+    assert r.json()["stage"] == "inrichting" and r.json()["updates"][0]["text"] == "De teksten staan erin." and "Inrichting" in sent[-1][1]
+    assert c.post(f"/api/easy2edit/creator/{o.pk}/", {"action": "update", "stage": "inrichting"}, format="json").status_code == 400  # (nothing new)
+    me = client(o.person).get("/api/easy2edit/creator/mine/").json()["orders"]
+    assert me[0]["stage"] == "inrichting" and me[0]["code"] == r.json()["code"] and "note" not in me[0]
+    assert client(o.person).get(f"/api/easy2edit/creator/{o.pk}/pdf/").content[:4] == b"%PDF"
+    other = User.objects.create(username="other", email="o@x.nl")
+    assert client(other).get(f"/api/easy2edit/creator/{o.pk}/pdf/").status_code == 404
+
+
+def test_remove_without_the_people_makes_the_person_inactive_and_with_them_removes_them(server):
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    c = client(plus)
+    c.post("/api/easy2edit/creator/", form(), format="json")
+    o = InstallOrder.objects.get()
+    pid, eid = o.person_id, o.entity_id
+    assert c.delete(f"/api/easy2edit/creator/{o.pk}/?people=0").json() == {"removed": True, "person": "inactive", "entity": "kept"}
+    assert not User.objects.get(pk=pid).is_active and Entity.objects.filter(pk=eid).exists() and not InstallOrder.objects.exists()
+    c.post("/api/easy2edit/creator/", form(contact_email="kees@bakkerijjansen.nl"), format="json")
+    o = InstallOrder.objects.get()
+    pid2 = o.person_id
+    User.objects.filter(pk=pid).delete()  # (the inactive person of the first order is gone, so the company is free)
+    assert c.delete(f"/api/easy2edit/creator/{o.pk}/?people=1").json() == {"removed": True, "person": "deleted", "entity": "deleted"}
+    assert not User.objects.filter(pk=pid2).exists() and not Entity.objects.filter(pk=eid).exists()

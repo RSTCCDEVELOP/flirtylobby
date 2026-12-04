@@ -12,8 +12,9 @@ import KvkSearch from "../../../../components/KvkSearch";
 import PhoneInput from "../../../../components/PhoneInput";
 import Tabs from "../../../../components/Tabs";
 import { IconSearch, PresetIcon } from "../../../../components/Icons";
-import { api, errorText } from "../../../../lib/api";
-import { tx } from "../../../../lib/t";
+import { api, downloadFile, downloadPost, errorText } from "../../../../lib/api";
+import { confirmDialog } from "../../../../lib/dialog";
+import { getLanguage, tx } from "../../../../lib/t";
 
 const EMPTY = { site_name: "", company_name: "", frontend_url: "", kvk: "", vat_id: "", street: "", house_number: "", postal_code: "", city: "", country: "Nederland",
   contact_first_name: "", contact_last_name: "", contact_email: "", mobile: "", phone: "", preset: "", hosting: "", renew_months: 12, license_until: "", reseller_id: "", note: "", send_mail: true };
@@ -27,6 +28,57 @@ const STEPS = [
   ["overview", "Overzicht", []],
 ];
 const STATUS = { open: "Open", used: "Gebruikt", cancelled: "Ingetrokken", expired: "Verlopen" };
+const OPEN = (o) => o.status === "open" || o.status === "expired";
+const nlDate = (v) => (v ? String(v).slice(0, 10).split("-").reverse().join("-") : "");
+
+// One order in the lists: code and key, the actions (PDF, mail, new code, cancel, remove) and the status updates of the implementation (seen by the customer on his dashboard).
+function OrderCard({ o, act, busy }) {
+  const [open, setOpen] = useState(false);
+  const [up, setUp] = useState({ stage: o.stage, text: "", notify: true });
+  const stageLabel = (k) => tx(o.stages?.find((x) => x.key === k)?.label || k);
+  return (
+    <div className="pgs-card" style={{ display: "grid", gap: ".6rem" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: ".4rem 1rem", alignItems: "start" }}>
+        <div style={{ display: "grid", gap: ".15rem", minWidth: 0 }}>
+          <strong>{o.site_name} <span className="muted" style={{ fontWeight: 400 }}>· {o.company_name}</span></strong>
+          <small className="muted">{o.contact} · {o.contact_email} · {o.reseller || tx("Geen reseller")}{o.site ? ` · ${tx("Geïnstalleerd")}: ${o.site.url || o.site.name}` : ""}</small>
+          <small style={{ fontFamily: "ui-monospace, monospace", whiteSpace: "nowrap" }}>{tx("Code")} {o.code} · {tx("Licentie")} {o.licence}{OPEN(o) && o.expires_at ? ` · ${tx("Geldig tot")} ${nlDate(o.expires_at)}` : ""}</small>
+        </div>
+        <span className="row" style={{ gap: ".35rem", flexWrap: "nowrap" }}>
+          <span className="badge">{stageLabel(o.stage)}</span>
+          <span className={`badge${o.status === "used" ? " ok" : ""}`} style={{ whiteSpace: "nowrap" }}>{tx(STATUS[o.status] || o.status)}</span>
+        </span>
+      </div>
+      <div className="row" style={{ gap: ".35rem", justifyContent: "flex-start" }}>
+        <button type="button" className="btn sm" onClick={() => act(o, "pdf")}>{tx("PDF")}</button>
+        {OPEN(o) && <button type="button" className="btn sm" disabled={busy} onClick={() => act(o, "mail")}>{tx("Opnieuw mailen")}</button>}
+        {OPEN(o) && <button type="button" className="btn sm" disabled={busy} onClick={() => act(o, "renew")}>{tx("Code en sleutel vernieuwen en mailen")}</button>}
+        <button type="button" className={`btn sm${open ? " primary" : ""}`} onClick={() => setOpen(!open)}>{tx("Status")}{o.updates?.length ? ` (${o.updates.length})` : ""}</button>
+        {o.status === "open" && <button type="button" className="btn sm" disabled={busy} onClick={() => act(o, "cancel")}>{tx("Intrekken")}</button>}
+        <button type="button" className="btn sm danger" disabled={busy} onClick={() => act(o, "remove")}>{tx("Verwijderen")}</button>
+      </div>
+      {open && (
+        <div style={{ display: "grid", gap: ".6rem", borderTop: "1px solid var(--border)", paddingTop: ".6rem" }}>
+          <div className="form-grid">
+            <label>{tx("Fase van de implementatie")}<select value={up.stage} onChange={(e) => setUp({ ...up, stage: e.target.value })}>{(o.stages || []).map((x) => <option key={x.key} value={x.key}>{tx(x.label)}</option>)}</select></label>
+            <label className="check sec-toggle" style={{ alignItems: "center", alignSelf: "end" }}>
+              <span className="switch"><input type="checkbox" checked={up.notify} onChange={(e) => setUp({ ...up, notify: e.target.checked })} /><span /></span>
+              <span>{tx("Ook mailen naar de klant")}</span>
+            </label>
+          </div>
+          <label>{tx("Bericht voor de klant")}<textarea rows={2} value={up.text} onChange={(e) => setUp({ ...up, text: e.target.value })} /></label>
+          <div className="row" style={{ justifyContent: "flex-end" }}><button type="button" className="btn primary sm" disabled={busy} onClick={async () => { if (await act(o, "update", up)) setUp({ ...up, text: "" }); }}>{tx("Status bijwerken")}</button></div>
+          {(o.updates || []).length > 0 && (
+            <ol style={{ margin: 0, paddingLeft: "1.1rem", display: "grid", gap: ".35rem" }}>
+              {o.updates.map((u, i) => <li key={i}><small className="muted">{nlDate(u.at)} {String(u.at).slice(11, 16)} · {u.by} · </small><strong>{stageLabel(u.stage)}</strong>{u.text ? <div style={{ whiteSpace: "pre-wrap" }}>{u.text}</div> : null}</li>)}
+            </ol>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 const oneYear = () => { const d = new Date(); d.setFullYear(d.getFullYear() + 1); return d.toISOString().slice(0, 10); };
 
 // The easy2edit creator: a new easy2edit website with the steps of the onboarding, without paying. It makes an order with an installation code (000-000) and a licence key,
@@ -105,6 +157,9 @@ export default function Creator() {
     else if (web) setRead({ busy: false, msg: { ok: false, text: tx("De website bestaat, maar er zijn geen nieuwe gegevens op gevonden.") } });
     else setRead({ busy: false, msg: { ok: false, text: why || tx("Deze website is niet bereikbaar.") } });
   }
+  const [reserved, setReserved] = useState(null);  // the code and key this order gets (shown in the overview)
+  useEffect(() => { if (STEPS[step][0] === "overview" && tab === "new") api("/easy2edit/creator/reserve/", { method: "POST" }).then(setReserved).catch(() => setReserved(null)); }, [step, tab]);
+  const previewPdf = async () => { setMsg(null); try { await downloadPost("/easy2edit/creator/pdf/", { ...f, lang: getLanguage() }, `easy2edit-order-${reserved?.code || ""}.pdf`); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } };
   const next = async () => {
     const m = missing(step); if (m.length) { setErrs(Object.fromEntries(m.map((k) => [k, "Dit veld is verplicht."]))); return; }
     if (STEPS[step][0] === "site") { setBusy(true); await lookupSite(); setBusy(false); }
@@ -132,13 +187,31 @@ export default function Creator() {
   };
   const again = () => { setDone(null); setStep(0); setF({ ...EMPTY, license_until: oneYear(), preset: conf?.presets?.[0]?.key || "", hosting: conf?.hosting?.[0]?.key || "", reseller_id: conf?.reseller_default || "" }); setErrs({}); setMsg(null); };
   const copy = (t) => navigator.clipboard?.writeText(t);
-  const orderAct = async (o, how) => {
+  const [acting, setActing] = useState(false);
+  const orderAct = async (o, how, extra = {}) => {
     setMsg(null);
+    if (how === "pdf") { try { await downloadFile(`/easy2edit/creator/${o.id}/pdf/?lang=${getLanguage()}`, `easy2edit-order-${o.code}.pdf`); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } return true; }
+    if (how === "renew" && !(await confirmDialog(tx("Een nieuwe installatiecode en licentiesleutel maken voor {0}? De oude werken dan niet meer. De nieuwe worden gemaild naar {1}.", o.site_name, o.contact_email), { okLabel: tx("Vernieuwen en mailen") }))) return false;
+    if (how === "cancel" && !(await confirmDialog(tx("De order van {0} intrekken? De code werkt dan niet meer.", o.site_name), { okLabel: tx("Intrekken"), danger: true }))) return false;
+    let people = null;
+    if (how === "remove") {
+      if (!(await confirmDialog(tx("De order van {0} verwijderen? De code en de sleutel werken dan niet meer.", o.site_name), { okLabel: tx("Verwijderen"), danger: true }))) return false;
+      people = await confirmDialog(tx("Ook de gebruiker ({0}) en het bedrijf ({1}) verwijderen? Kies Nee om ze te bewaren: de gebruiker wordt dan op inactief gezet en kan niet meer inloggen.", o.contact_email, o.company_name), { okLabel: tx("Ja, verwijderen"), cancelLabel: tx("Nee, op inactief"), danger: true });
+    }
+    setActing(true);
     try {
-      if (how === "cancel") await api(`/easy2edit/creator/${o.id}/`, { method: "DELETE" });
-      else { const r = await api(`/easy2edit/creator/${o.id}/`, { method: "POST", body: { mail_to: o.contact_email } }); setMsg({ ok: true, text: tx("De code is gemaild naar {0}.", r.mailed) }); }
+      if (how === "remove") {
+        const r = await api(`/easy2edit/creator/${o.id}/?people=${people ? 1 : 0}`, { method: "DELETE" });
+        const who = { deleted: tx("verwijderd"), inactive: tx("op inactief gezet"), kept: tx("bewaard (ook in gebruik bij iets anders)") };
+        setMsg({ ok: true, text: tx("De order is verwijderd. Gebruiker: {0}. Bedrijf: {1}.", who[r.person] || "-", who[r.entity] || "-") });
+      } else {
+        const body = how === "update" ? { action: "update", ...extra } : { action: how, mail_to: o.contact_email };
+        const r = await api(`/easy2edit/creator/${o.id}/`, { method: "POST", body });
+        setMsg({ ok: true, text: how === "update" ? tx("De status is bijgewerkt.") : how === "cancel" ? tx("De order is ingetrokken.") : how === "renew" ? tx("Nieuwe code {0} gemaild naar {1}.", r.code, r.mailed) : tx("De code is gemaild naar {0}.", r.mailed) });
+      }
       load();
-    } catch (e) { setMsg({ ok: false, text: errorText(e) }); }
+      return true;
+    } catch (e) { setMsg({ ok: false, text: errorText(e) }); load(); return false; } finally { setActing(false); }
   };
   if (!conf) return <div className="card">{msg ? <div className="alert">{msg.text}</div> : tx("Laden…")}</div>;
   const presetName = (k) => conf.presets.find((p) => p.key === k)?.name || k;
@@ -151,7 +224,7 @@ export default function Creator() {
         <h1 style={{ marginBottom: ".2rem" }}>{tx("easy2edit creator")}</h1>
         <p className="muted" style={{ margin: 0 }}>{tx("Maak een nieuwe easy2edit-website zoals bij de onboarding, maar zonder betaling. Je krijgt een installatiecode (000-000) en een licentiesleutel: daarmee installeert de klant de website. De klant, de gebruiker en de koppeling met de reseller worden meteen gemaakt.")}</p>
       </div>
-      <Tabs className="tabs-one-row" value={tab} onChange={setTab} tabs={[["new", tx("Nieuwe order")], ["orders", `${tx("Orders")} (${conf.orders.length})`]]} />
+      <Tabs className="tabs-one-row" value={tab} onChange={setTab} tabs={[["new", tx("Nieuwe order")], ["open", `${tx("Openstaand")} (${conf.orders.filter(OPEN).length})`], ["orders", `${tx("Orders")} (${conf.orders.length})`]]} />
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
 
       {tab === "new" && done && (
@@ -165,7 +238,7 @@ export default function Creator() {
             <small className="muted">{tx("Geldig tot {0}. De klant vult de licentiesleutel en de installatiecode in bij de eerste stap van de installatie.", done.order.expires_at)}</small>
             {done.mailed && <small>{tx("Gemaild naar {0}.", done.mailed)}</small>}
           </div>
-          <div className="row" style={{ gap: ".5rem" }}><button type="button" className="btn primary" onClick={again}>{tx("Nog een order maken")}</button><button type="button" className="btn" onClick={() => { setTab("orders"); }}>{tx("Naar de orders")}</button></div>
+          <div className="row" style={{ gap: ".5rem" }}><button type="button" className="btn" onClick={() => orderAct(done.order, "pdf")}>{tx("PDF om te printen")}</button><button type="button" className="btn primary" onClick={again}>{tx("Nog een order maken")}</button><button type="button" className="btn" onClick={() => { setTab("orders"); }}>{tx("Naar de orders")}</button></div>
         </section>
       )}
 
@@ -236,6 +309,12 @@ export default function Creator() {
           ) : <p className="muted">{conf.reseller ? tx("Deze website komt bij jouw reseller: {0}.", conf.reseller.name) : tx("Deze website komt bij de standaard reseller.")}</p>)}
           {STEPS[step][0] === "overview" && (
             <div style={{ display: "grid", gap: ".8rem" }}>
+              <div className="pgs-card" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".8rem 2rem", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
+                <div><small className="muted">{tx("Licentiesleutel")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.25rem", fontWeight: 700, letterSpacing: ".06em", whiteSpace: "nowrap" }}>{reserved?.licence || "…"}</div></div>
+                <div><small className="muted">{tx("Installatiecode")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.6rem", fontWeight: 700, letterSpacing: ".12em", whiteSpace: "nowrap" }}>{reserved?.code || "…"}</div></div>
+                <small className="muted" style={{ flex: "1 1 200px" }}>{reserved ? tx("Deze code en sleutel krijgt de order als je hem maakt. Geldig tot {0}.", nlDate(reserved.expires_at)) : ""}</small>
+                <button type="button" className="btn" disabled={!reserved} onClick={previewPdf}>{tx("PDF om te printen")}</button>
+              </div>
               <div className="pgs-card" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: ".6rem 1.2rem" }}>
                 {[["Website", `${f.site_name} · ${f.frontend_url}`], ["Bedrijf", `${f.company_name}${f.kvk ? ` · KVK ${f.kvk}` : ""}`], ["Adres", `${f.street} ${f.house_number}, ${f.postal_code} ${f.city}, ${f.country}`],
                   ["Contactpersoon", `${f.contact_first_name} ${f.contact_last_name} · ${f.contact_email}`], ["Standaard installatie", presetName(f.preset)], ["Hosting", hostName(f.hosting)],
@@ -259,23 +338,11 @@ export default function Creator() {
         </section>
       )}
 
-      {tab === "orders" && (
+      {(tab === "open" || tab === "orders") && (
         <section className="card" style={{ display: "grid", gap: ".6rem" }}>
-          {!conf.orders.length && <p className="muted">{tx("Nog geen orders.")}</p>}
-          {conf.orders.map((o) => (
-            <div key={o.id} className="res-item" style={{ gridTemplateColumns: "minmax(0,1fr) auto auto", columnGap: "1rem", alignItems: "center" }}>
-              <div className="res-main">
-                <strong>{o.site_name} <span className="muted" style={{ fontWeight: 400 }}>· {o.company_name}</span></strong>
-                <small className="muted">{o.contact} · {o.contact_email} · {o.reseller || tx("Geen reseller")}{o.site ? ` · ${tx("Geïnstalleerd")}: ${o.site.url || o.site.name}` : ""}</small>
-                <small style={{ fontFamily: "ui-monospace, monospace", whiteSpace: "nowrap" }}>{o.code} · {o.licence}</small>
-              </div>
-              <span className={`badge${o.status === "used" ? " ok" : ""}`} style={{ whiteSpace: "nowrap" }}>{tx(STATUS[o.status] || o.status)}</span>
-              <span className="row" style={{ gap: ".35rem", flexWrap: "nowrap" }}>
-                {o.status === "open" && <button type="button" className="btn sm" onClick={() => orderAct(o, "mail")}>{tx("Opnieuw mailen")}</button>}
-                {o.status === "open" && <button type="button" className="btn sm danger" onClick={() => orderAct(o, "cancel")}>{tx("Intrekken")}</button>}
-              </span>
-            </div>
-          ))}
+          {tab === "open" && <p className="muted" style={{ margin: 0 }}>{tx("Orders waarvan de code nog niet is gebruikt. Mail de code opnieuw, maak een nieuwe code en sleutel, of verwijder de order.")}</p>}
+          {!(tab === "open" ? conf.orders.filter(OPEN) : conf.orders).length && <p className="muted">{tab === "open" ? tx("Geen openstaande orders.") : tx("Nog geen orders.")}</p>}
+          {(tab === "open" ? conf.orders.filter(OPEN) : conf.orders).map((o) => <OrderCard key={`${o.id}-${o.code}-${o.updates?.length || 0}`} o={o} act={orderAct} busy={acting} />)}
         </section>
       )}
     </div>

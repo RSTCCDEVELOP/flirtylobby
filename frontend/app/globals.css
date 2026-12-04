@@ -5740,3 +5740,10 @@ html[data-box="boxed"] .site-header, html[data-box="boxed"] .site-footer { max-w
 .lay-page.footonly { position: static; height: auto; min-height: 0; justify-content: center; padding: 0; background: var(--bg); }
 .lay-page.footonly .lay-foot { zoom: 1.6; margin: 0; border-top: 0; padding-top: .7rem; padding-bottom: .7rem; }
 .lay-page.footonly[data-mfl="bar"] .lay-foot { padding-bottom: .4rem; }
+
+/* the tile of a customer of the easy2edit creator on his dashboard: the status of his order */
+.dash-order-tile { display: flex; align-items: center; gap: .85rem; padding: .8rem 1rem; margin-bottom: 1rem; border: 1px solid color-mix(in srgb, var(--blue) 45%, var(--line)); border-radius: 14px; background: linear-gradient(135deg, color-mix(in srgb, var(--blue) 10%, var(--card)), var(--card)); box-shadow: var(--shadow); color: inherit; text-decoration: none; }
+.dash-order-tile:hover { border-color: var(--blue); }
+.dash-order-tile .dot-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--blue); color: #fff; flex: none; }
+.dash-order-tile .dot-bar { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--blue) 15%, var(--card)); overflow: hidden; max-width: 360px; }
+.dash-order-tile .dot-bar i { display: block; height: 100%; background: var(--blue); border-radius: 3px; }

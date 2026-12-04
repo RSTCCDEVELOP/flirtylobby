@@ -21,6 +21,7 @@ import { useModules } from "../../components/Modules";
 import DashboardSearch from "../../components/DashboardSearch";
 import DashboardShortcuts from "../../components/DashboardShortcuts";
 import DashboardLibrary from "../../components/DashboardLibrary";
+import MyOrderTile from "../../components/MyOrderTile";
 import { byId, defaultLayout, themeLayout, WIDGETS } from "../../components/Widgets";
 import KitScope from "../../lib/ui-kit/KitScope";
 import { api, errorText } from "../../lib/api";
@@ -151,6 +152,7 @@ export default function DashboardHome() {
         </div>
       </div>
       <DashboardShortcuts />
+      {!editing && <MyOrderTile />}
       {msg && <div className={msg.ok ? "alert ok" : "alert"} style={{ marginBottom: "1rem" }}>{msg.text}</div>}
 
       {editing && <DashboardLibrary theme={state.theme} ctx={ctx} onDashIds={layout.map((l) => l.id)} onAdd={add} onLayout={applyLayout} />}
