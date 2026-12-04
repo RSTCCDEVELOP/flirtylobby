@@ -10348,5 +10348,13 @@
   "Bewerkmodus van de website": "ウェブサイトの編集モード",
   "Wie de pagina's van de website mag bewerken.": "ウェブサイトのページを編集できる人。",
   "Bewerkmodus alleen voor een superadmin+": "編集モードは superadmin+ のみ",
-  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "オン：superadmin+ のみがウェブサイトを編集できます。他の人には編集ボタンが表示されず、ページを変更できません。オフ：通常の権限（編集モード）が適用されます。"
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "オン：superadmin+ のみがウェブサイトを編集できます。他の人には編集ボタンが表示されず、ページを変更できません。オフ：通常の権限（編集モード）が適用されます。",
+  "Geldt voor deze adressen": "これらのアドレスに適用",
+  "Adres toevoegen": "アドレスを追加",
+  "Een * is precies één deel van het adres: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, maar niet voor demo.easy2edit.com. Gebruik *.easy2edit.com voor alle subdomeinen. www. telt niet mee. Leeg: easy2edit.*.": "* はアドレスのちょうど 1 つの部分です：easy2edit.* は easy2edit.com と easy2edit.nl に適用されますが、demo.easy2edit.com には適用されません。すべてのサブドメインには *.easy2edit.com を使います。www. は数えません。空：easy2edit.*。",
+  "Deze installatie": "このインストール",
+  "geldt hier (via {0})": "ここで適用（{0} による）",
+  "geldt hier niet": "ここでは適用されません",
+  "Volgens de opgeslagen instellingen.": "保存された設定による。",
+  "Een adres is niet geldig. Gebruik bijvoorbeeld easy2edit.* of *.voorbeeld.nl.": "無効なアドレスがあります。例：easy2edit.* または *.example.jp。"
 }

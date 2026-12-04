@@ -1339,7 +1339,12 @@ def global_settings_view(request):
         if errors:
             return Response({"detail": " ".join(errors.values()), "errors": errors}, status=status.HTTP_400_BAD_REQUEST)
         global_settings.save(values)
-    return Response({"values": global_settings.get(), "defaults": global_settings.DEFAULTS, "labels": global_settings.LABELS})
+    from . import system
+
+    here = system.get().get("frontend_url") or ""  # the address of this installation: does the switch "edit mode for a superadmin+ only" hold here?
+    pats = [p for p in str(global_settings.get().get("edit_plus_urls") or "").split(", ") if p]
+    return Response({"values": global_settings.get(), "defaults": global_settings.DEFAULTS, "labels": global_settings.LABELS,
+                     "here": {"url": here, "edit_plus_match": next((p for p in pats if global_settings.url_matches(here, p)), "")}})
 
 
 @api_view(["GET", "POST"])

@@ -34,6 +34,7 @@ DEFAULTS = {
     # per tab of Standaard en globale instellingen: "1" = do not overwrite on THIS installation: the settings are carried with new installations, but an update (or the website list of the easy2edit server) leaves this tab alone unless it is forced
     "keep_server": "0", "keep_settings": "0", "keep_licence": "0", "keep_mails": "0", "keep_reseller": "0", "keep_twofa": "0",
     "edit_plus_only": "0",  # "1" = only a superadmin+ may use the edit mode of the website: nobody else sees the edit buttons or may change a page (see accounts/access.levels)
+    "edit_plus_urls": "easy2edit.*",  # ... but only on the installations whose address matches one of these patterns (this setting goes with every installation); see url_matches
     "energy_badge": "0",  # the energy label at the bottom of the website ("1" = on): a click shows the insights and the green status (module Energie)
     "energy_badge_show": "rating,co2,size,views",  # what its window shows: rating, co2, size, energy, views, live, compare
     # tree planting (module easy2edit: bomen planten): the standard for every website and new installation; "1" = on. e2e = trees per month that easy2edit plants, cap = the monthly maximum of the automatic settlement
@@ -63,11 +64,41 @@ def get():
     return out
 
 
-def edit_plus_only():
-    """True when only a superadmin+ may use the edit mode of the website (Standaard en globale instellingen -> Instellingen). Never raises."""
+PATTERN_RE = re.compile(r"^(\*|[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)(\.(\*|[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?))*$")
+
+
+def url_pattern(value):
+    """An address as typed (https://www.easy2edit.com/x, easy2edit.*, *.voorbeeld.nl) -> the pattern (easy2edit.com, easy2edit.*), or "" when it is not valid."""
+    v = str(value or "").strip().lower()
+    v = re.sub(r"^[a-z]+://", "", v).split("/")[0].split(":")[0] if v else ""
+    v = v[4:] if v.startswith("www.") else v
+    return v if v and PATTERN_RE.match(v) and v != "*" else ""
+
+
+def url_matches(url, pattern):
+    """Does the address of an installation match the pattern? The parts between the dots are compared one by one: * is exactly ONE part, and www. does not count.
+    So easy2edit.* matches easy2edit.com, www.easy2edit.com and easy2edit.nl, but NOT demo.easy2edit.com (that has one part more); *.easy2edit.com matches every
+    subdomain of easy2edit.com (demo.easy2edit.com), but not easy2edit.com itself."""
+    host, pat = url_pattern(url), url_pattern(pattern)
+    if not host or not pat or "*" in host:
+        return False
+    h, p = host.split("."), pat.split(".")
+    return len(h) == len(p) and all(b == "*" or a == b for a, b in zip(h, p))
+
+
+def edit_plus_only(url=None):
+    """True when only a superadmin+ may use the edit mode of the website (Standaard en globale instellingen -> Instellingen): the switch is on AND the address of this
+    installation (Systeem -> Basisgegevens: the address of the website) matches one of the addresses where it holds. Never raises."""
     try:
         stored = (SystemSettings.objects.filter(pk=1).values_list("data", flat=True).first() or {}).get(KEY) or {}
-        return str((stored or {}).get("edit_plus_only") or "0") == "1"
+        if str((stored or {}).get("edit_plus_only") or "0") != "1":
+            return False
+        if url is None:
+            from . import system
+
+            url = system.get().get("frontend_url") or ""
+        patterns = re.split(r"[,;\s]+", str((stored or {}).get("edit_plus_urls") or DEFAULTS["edit_plus_urls"]))
+        return any(url_matches(url, p) for p in patterns if p)
     except Exception:  # noqa: BLE001
         return False
 
@@ -175,6 +206,15 @@ def clean(incoming):
                 errors[k] = f"{LABELS[k]}: {bad[0]} is geen geldig e-mailadres."
             if len(items) > 5:
                 errors[k] = f"{LABELS[k]}: maximaal 5 e-mailadressen."
+            v = ", ".join(dict.fromkeys(items))
+        elif k == "edit_plus_urls":
+            raw = incoming[k] if isinstance(incoming[k], list) else re.split(r"[,;\s]+", str(incoming[k] or ""))
+            items = [p for p in (url_pattern(x) for x in raw) if p]
+            bad = [str(x).strip() for x in raw if str(x).strip() and not url_pattern(x)]
+            if bad:
+                errors[k] = "Een adres is niet geldig. Gebruik bijvoorbeeld easy2edit.* of *.voorbeeld.nl."
+            if len(items) > 20:
+                errors[k] = "Maximaal 20 adressen."
             v = ", ".join(dict.fromkeys(items))
         elif k in ("energy_badge", "edit_plus_only"):
             v = "1" if str(incoming[k]).strip().lower() in ("1", "true", "on", "yes") else "0"

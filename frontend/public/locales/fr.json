@@ -10348,5 +10348,13 @@
   "Bewerkmodus van de website": "Mode d'édition du site",
   "Wie de pagina's van de website mag bewerken.": "Qui peut modifier les pages du site.",
   "Bewerkmodus alleen voor een superadmin+": "Mode d'édition réservé à un superadmin+",
-  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "Activé : seul un superadmin+ peut modifier le site. Pour tous les autres, les boutons d'édition ne sont pas visibles et personne d'autre ne peut modifier une page. Désactivé : les droits normaux (Mode d'édition) s'appliquent."
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "Activé : seul un superadmin+ peut modifier le site. Pour tous les autres, les boutons d'édition ne sont pas visibles et personne d'autre ne peut modifier une page. Désactivé : les droits normaux (Mode d'édition) s'appliquent.",
+  "Geldt voor deze adressen": "S'applique à ces adresses",
+  "Adres toevoegen": "Ajouter une adresse",
+  "Een * is precies één deel van het adres: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, maar niet voor demo.easy2edit.com. Gebruik *.easy2edit.com voor alle subdomeinen. www. telt niet mee. Leeg: easy2edit.*.": "Un * correspond à exactement une partie de l'adresse : easy2edit.* s'applique à easy2edit.com et easy2edit.nl, mais pas à demo.easy2edit.com. Utilisez *.easy2edit.com pour tous les sous-domaines. www. ne compte pas. Vide : easy2edit.*.",
+  "Deze installatie": "Cette installation",
+  "geldt hier (via {0})": "s'applique ici (via {0})",
+  "geldt hier niet": "ne s'applique pas ici",
+  "Volgens de opgeslagen instellingen.": "Selon les paramètres enregistrés.",
+  "Een adres is niet geldig. Gebruik bijvoorbeeld easy2edit.* of *.voorbeeld.nl.": "Une adresse n'est pas valide. Utilisez par exemple easy2edit.* ou *.exemple.fr."
 }

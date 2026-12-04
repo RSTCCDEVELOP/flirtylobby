@@ -10348,5 +10348,13 @@
   "Bewerkmodus van de website": "Web sitesinin düzenleme modu",
   "Wie de pagina's van de website mag bewerken.": "Web sitesinin sayfalarını kimin düzenleyebileceği.",
   "Bewerkmodus alleen voor een superadmin+": "Düzenleme modu yalnızca superadmin+ için",
-  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "Açık: web sitesini yalnızca bir superadmin+ düzenleyebilir. Diğer herkes için düzenleme düğmeleri görünmez ve başka kimse sayfa değiştiremez. Kapalı: normal yetkiler (Düzenleme modu) geçerlidir."
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "Açık: web sitesini yalnızca bir superadmin+ düzenleyebilir. Diğer herkes için düzenleme düğmeleri görünmez ve başka kimse sayfa değiştiremez. Kapalı: normal yetkiler (Düzenleme modu) geçerlidir.",
+  "Geldt voor deze adressen": "Bu adreslere uygulanır",
+  "Adres toevoegen": "Adres ekle",
+  "Een * is precies één deel van het adres: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, maar niet voor demo.easy2edit.com. Gebruik *.easy2edit.com voor alle subdomeinen. www. telt niet mee. Leeg: easy2edit.*.": "* adresin tam olarak bir parçasıdır: easy2edit.* easy2edit.com ve easy2edit.nl için geçerlidir, demo.easy2edit.com için değil. Tüm alt alan adları için *.easy2edit.com kullanın. www. sayılmaz. Boş: easy2edit.*.",
+  "Deze installatie": "Bu kurulum",
+  "geldt hier (via {0})": "burada geçerli ({0} ile)",
+  "geldt hier niet": "burada geçerli değil",
+  "Volgens de opgeslagen instellingen.": "Kaydedilmiş ayarlara göre.",
+  "Een adres is niet geldig. Gebruik bijvoorbeeld easy2edit.* of *.voorbeeld.nl.": "Bir adres geçerli değil. Örneğin easy2edit.* veya *.ornek.com kullanın."
 }

@@ -10348,5 +10348,13 @@
   "Bewerkmodus van de website": "वेबसाइट का संपादन मोड",
   "Wie de pagina's van de website mag bewerken.": "वेबसाइट के पेज कौन संपादित कर सकता है।",
   "Bewerkmodus alleen voor een superadmin+": "संपादन मोड केवल superadmin+ के लिए",
-  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "चालू: केवल superadmin+ वेबसाइट संपादित कर सकता है। बाकी सभी के लिए संपादन बटन दिखाई नहीं देते और कोई और पेज नहीं बदल सकता। बंद: सामान्य अधिकार (संपादन मोड) लागू होते हैं।"
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "चालू: केवल superadmin+ वेबसाइट संपादित कर सकता है। बाकी सभी के लिए संपादन बटन दिखाई नहीं देते और कोई और पेज नहीं बदल सकता। बंद: सामान्य अधिकार (संपादन मोड) लागू होते हैं।",
+  "Geldt voor deze adressen": "इन पतों पर लागू",
+  "Adres toevoegen": "पता जोड़ें",
+  "Een * is precies één deel van het adres: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, maar niet voor demo.easy2edit.com. Gebruik *.easy2edit.com voor alle subdomeinen. www. telt niet mee. Leeg: easy2edit.*.": "* पते का ठीक एक भाग है: easy2edit.* easy2edit.com और easy2edit.nl पर लागू होता है, demo.easy2edit.com पर नहीं। सभी सबडोमेन के लिए *.easy2edit.com उपयोग करें। www. नहीं गिना जाता। खाली: easy2edit.*.",
+  "Deze installatie": "यह इंस्टॉलेशन",
+  "geldt hier (via {0})": "यहाँ लागू (द्वारा {0})",
+  "geldt hier niet": "यहाँ लागू नहीं",
+  "Volgens de opgeslagen instellingen.": "सहेजी गई सेटिंग्स के अनुसार।",
+  "Een adres is niet geldig. Gebruik bijvoorbeeld easy2edit.* of *.voorbeeld.nl.": "एक पता मान्य नहीं है। उदाहरण: easy2edit.* या *.example.com।"
 }

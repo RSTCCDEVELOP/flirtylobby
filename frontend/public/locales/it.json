@@ -10348,5 +10348,13 @@
   "Bewerkmodus van de website": "Modalità di modifica del sito",
   "Wie de pagina's van de website mag bewerken.": "Chi può modificare le pagine del sito.",
   "Bewerkmodus alleen voor een superadmin+": "Modalità di modifica solo per un superadmin+",
-  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "Attivo: solo un superadmin+ può modificare il sito. Per tutti gli altri i pulsanti di modifica non sono visibili e nessun altro può cambiare una pagina. Disattivo: valgono i permessi normali (Modalità di modifica)."
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "Attivo: solo un superadmin+ può modificare il sito. Per tutti gli altri i pulsanti di modifica non sono visibili e nessun altro può cambiare una pagina. Disattivo: valgono i permessi normali (Modalità di modifica).",
+  "Geldt voor deze adressen": "Vale per questi indirizzi",
+  "Adres toevoegen": "Aggiungi indirizzo",
+  "Een * is precies één deel van het adres: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, maar niet voor demo.easy2edit.com. Gebruik *.easy2edit.com voor alle subdomeinen. www. telt niet mee. Leeg: easy2edit.*.": "Un * è esattamente una parte dell'indirizzo: easy2edit.* vale per easy2edit.com e easy2edit.nl, ma non per demo.easy2edit.com. Usa *.easy2edit.com per tutti i sottodomini. www. non conta. Vuoto: easy2edit.*.",
+  "Deze installatie": "Questa installazione",
+  "geldt hier (via {0})": "vale qui (tramite {0})",
+  "geldt hier niet": "non vale qui",
+  "Volgens de opgeslagen instellingen.": "Secondo le impostazioni salvate.",
+  "Een adres is niet geldig. Gebruik bijvoorbeeld easy2edit.* of *.voorbeeld.nl.": "Un indirizzo non è valido. Usa per esempio easy2edit.* o *.esempio.it."
 }

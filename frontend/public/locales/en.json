@@ -10382,5 +10382,13 @@
   "Bewerkmodus van de website": "Edit mode of the website",
   "Wie de pagina's van de website mag bewerken.": "Who may edit the pages of the website.",
   "Bewerkmodus alleen voor een superadmin+": "Edit mode for a superadmin+ only",
-  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "On: only a superadmin+ can edit the website. For everyone else the edit buttons are not visible and nobody else can change a page. Off: the normal rights (Edit mode) apply."
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "On: only a superadmin+ can edit the website. For everyone else the edit buttons are not visible and nobody else can change a page. Off: the normal rights (Edit mode) apply.",
+  "Geldt voor deze adressen": "Applies to these addresses",
+  "Adres toevoegen": "Add address",
+  "Een * is precies één deel van het adres: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, maar niet voor demo.easy2edit.com. Gebruik *.easy2edit.com voor alle subdomeinen. www. telt niet mee. Leeg: easy2edit.*.": "A * is exactly one part of the address: easy2edit.* applies to easy2edit.com and easy2edit.nl, but not to demo.easy2edit.com. Use *.easy2edit.com for all subdomains. www. does not count. Empty: easy2edit.*.",
+  "Deze installatie": "This installation",
+  "geldt hier (via {0})": "applies here (via {0})",
+  "geldt hier niet": "does not apply here",
+  "Volgens de opgeslagen instellingen.": "According to the saved settings.",
+  "Een adres is niet geldig. Gebruik bijvoorbeeld easy2edit.* of *.voorbeeld.nl.": "An address is not valid. Use for example easy2edit.* or *.example.com."
 }

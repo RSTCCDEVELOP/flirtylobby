@@ -10348,5 +10348,13 @@
   "Bewerkmodus van de website": "Mode edit situs web",
   "Wie de pagina's van de website mag bewerken.": "Siapa yang boleh mengedit halaman situs web.",
   "Bewerkmodus alleen voor een superadmin+": "Mode edit hanya untuk superadmin+",
-  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "Aktif: hanya superadmin+ yang dapat mengedit situs web. Bagi orang lain tombol edit tidak terlihat dan tidak ada orang lain yang dapat mengubah halaman. Nonaktif: hak biasa (Mode edit) berlaku."
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "Aktif: hanya superadmin+ yang dapat mengedit situs web. Bagi orang lain tombol edit tidak terlihat dan tidak ada orang lain yang dapat mengubah halaman. Nonaktif: hak biasa (Mode edit) berlaku.",
+  "Geldt voor deze adressen": "Berlaku untuk alamat ini",
+  "Adres toevoegen": "Tambah alamat",
+  "Een * is precies één deel van het adres: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, maar niet voor demo.easy2edit.com. Gebruik *.easy2edit.com voor alle subdomeinen. www. telt niet mee. Leeg: easy2edit.*.": "Tanda * adalah tepat satu bagian alamat: easy2edit.* berlaku untuk easy2edit.com dan easy2edit.nl, tetapi tidak untuk demo.easy2edit.com. Gunakan *.easy2edit.com untuk semua subdomain. www. tidak dihitung. Kosong: easy2edit.*.",
+  "Deze installatie": "Instalasi ini",
+  "geldt hier (via {0})": "berlaku di sini (melalui {0})",
+  "geldt hier niet": "tidak berlaku di sini",
+  "Volgens de opgeslagen instellingen.": "Menurut pengaturan yang disimpan.",
+  "Een adres is niet geldig. Gebruik bijvoorbeeld easy2edit.* of *.voorbeeld.nl.": "Ada alamat yang tidak valid. Gunakan misalnya easy2edit.* atau *.contoh.id."
 }

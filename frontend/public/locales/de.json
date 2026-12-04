@@ -10348,5 +10348,13 @@
   "Bewerkmodus van de website": "Bearbeitungsmodus der Website",
   "Wie de pagina's van de website mag bewerken.": "Wer die Seiten der Website bearbeiten darf.",
   "Bewerkmodus alleen voor een superadmin+": "Bearbeitungsmodus nur für einen Superadmin+",
-  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "An: Nur ein Superadmin+ kann die Website bearbeiten. Für alle anderen sind die Bearbeiten-Schaltflächen nicht sichtbar und niemand sonst kann eine Seite ändern. Aus: Es gelten die normalen Rechte (Bearbeitungsmodus)."
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "An: Nur ein Superadmin+ kann die Website bearbeiten. Für alle anderen sind die Bearbeiten-Schaltflächen nicht sichtbar und niemand sonst kann eine Seite ändern. Aus: Es gelten die normalen Rechte (Bearbeitungsmodus).",
+  "Geldt voor deze adressen": "Gilt für diese Adressen",
+  "Adres toevoegen": "Adresse hinzufügen",
+  "Een * is precies één deel van het adres: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, maar niet voor demo.easy2edit.com. Gebruik *.easy2edit.com voor alle subdomeinen. www. telt niet mee. Leeg: easy2edit.*.": "Ein * ist genau ein Teil der Adresse: easy2edit.* gilt für easy2edit.com und easy2edit.nl, aber nicht für demo.easy2edit.com. Verwenden Sie *.easy2edit.com für alle Subdomains. www. zählt nicht. Leer: easy2edit.*.",
+  "Deze installatie": "Diese Installation",
+  "geldt hier (via {0})": "gilt hier (über {0})",
+  "geldt hier niet": "gilt hier nicht",
+  "Volgens de opgeslagen instellingen.": "Gemäß den gespeicherten Einstellungen.",
+  "Een adres is niet geldig. Gebruik bijvoorbeeld easy2edit.* of *.voorbeeld.nl.": "Eine Adresse ist ungültig. Verwenden Sie z. B. easy2edit.* oder *.voorbeeld.nl."
 }

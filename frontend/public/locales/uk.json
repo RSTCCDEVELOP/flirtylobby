@@ -10348,5 +10348,13 @@
   "Bewerkmodus van de website": "Режим редагування сайту",
   "Wie de pagina's van de website mag bewerken.": "Хто може редагувати сторінки сайту.",
   "Bewerkmodus alleen voor een superadmin+": "Режим редагування лише для superadmin+",
-  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "Увімк.: редагувати сайт може лише superadmin+. Для всіх інших кнопки редагування не видно, і ніхто інший не може змінити сторінку. Вимк.: діють звичайні права (Режим редагування)."
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "Увімк.: редагувати сайт може лише superadmin+. Для всіх інших кнопки редагування не видно, і ніхто інший не може змінити сторінку. Вимк.: діють звичайні права (Режим редагування).",
+  "Geldt voor deze adressen": "Діє для цих адрес",
+  "Adres toevoegen": "Додати адресу",
+  "Een * is precies één deel van het adres: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, maar niet voor demo.easy2edit.com. Gebruik *.easy2edit.com voor alle subdomeinen. www. telt niet mee. Leeg: easy2edit.*.": "* — це рівно одна частина адреси: easy2edit.* діє для easy2edit.com і easy2edit.nl, але не для demo.easy2edit.com. Використовуйте *.easy2edit.com для всіх піддоменів. www. не враховується. Порожньо: easy2edit.*.",
+  "Deze installatie": "Ця інсталяція",
+  "geldt hier (via {0})": "діє тут (через {0})",
+  "geldt hier niet": "тут не діє",
+  "Volgens de opgeslagen instellingen.": "За збереженими налаштуваннями.",
+  "Een adres is niet geldig. Gebruik bijvoorbeeld easy2edit.* of *.voorbeeld.nl.": "Одна з адрес недійсна. Використовуйте, наприклад, easy2edit.* або *.example.com."
 }

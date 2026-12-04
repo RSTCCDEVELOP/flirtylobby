@@ -10348,5 +10348,13 @@
   "Bewerkmodus van de website": "وضع التحرير للموقع",
   "Wie de pagina's van de website mag bewerken.": "من يُسمح له بتحرير صفحات الموقع.",
   "Bewerkmodus alleen voor een superadmin+": "وضع التحرير لـ superadmin+ فقط",
-  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "تشغيل: يمكن لـ superadmin+ فقط تحرير الموقع. لا تظهر أزرار التحرير لأي شخص آخر ولا يمكن لأحد غيره تغيير صفحة. إيقاف: تُطبَّق الصلاحيات العادية (وضع التحرير)."
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "تشغيل: يمكن لـ superadmin+ فقط تحرير الموقع. لا تظهر أزرار التحرير لأي شخص آخر ولا يمكن لأحد غيره تغيير صفحة. إيقاف: تُطبَّق الصلاحيات العادية (وضع التحرير).",
+  "Geldt voor deze adressen": "تنطبق على هذه العناوين",
+  "Adres toevoegen": "إضافة عنوان",
+  "Een * is precies één deel van het adres: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, maar niet voor demo.easy2edit.com. Gebruik *.easy2edit.com voor alle subdomeinen. www. telt niet mee. Leeg: easy2edit.*.": "علامة * هي جزء واحد بالضبط من العنوان: easy2edit.* تنطبق على easy2edit.com وeasy2edit.nl، لكن ليس على demo.easy2edit.com. استخدم *.easy2edit.com لكل النطاقات الفرعية. لا يُحتسب www. فارغ: easy2edit.*.",
+  "Deze installatie": "هذا التثبيت",
+  "geldt hier (via {0})": "تنطبق هنا (عبر {0})",
+  "geldt hier niet": "لا تنطبق هنا",
+  "Volgens de opgeslagen instellingen.": "وفق الإعدادات المحفوظة.",
+  "Een adres is niet geldig. Gebruik bijvoorbeeld easy2edit.* of *.voorbeeld.nl.": "أحد العناوين غير صالح. استخدم مثلًا easy2edit.* أو *.voorbeeld.nl."
 }

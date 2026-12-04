@@ -10348,5 +10348,13 @@
   "Bewerkmodus van de website": "Режим редактирования сайта",
   "Wie de pagina's van de website mag bewerken.": "Кто может редактировать страницы сайта.",
   "Bewerkmodus alleen voor een superadmin+": "Режим редактирования только для superadmin+",
-  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "Вкл.: редактировать сайт может только superadmin+. Для остальных кнопки редактирования не видны, и никто другой не может изменить страницу. Выкл.: действуют обычные права (Режим редактирования)."
+  "Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden.": "Вкл.: редактировать сайт может только superadmin+. Для остальных кнопки редактирования не видны, и никто другой не может изменить страницу. Выкл.: действуют обычные права (Режим редактирования).",
+  "Geldt voor deze adressen": "Действует для этих адресов",
+  "Adres toevoegen": "Добавить адрес",
+  "Een * is precies één deel van het adres: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, maar niet voor demo.easy2edit.com. Gebruik *.easy2edit.com voor alle subdomeinen. www. telt niet mee. Leeg: easy2edit.*.": "* — это ровно одна часть адреса: easy2edit.* действует для easy2edit.com и easy2edit.nl, но не для demo.easy2edit.com. Используйте *.easy2edit.com для всех поддоменов. www. не учитывается. Пусто: easy2edit.*.",
+  "Deze installatie": "Эта установка",
+  "geldt hier (via {0})": "действует здесь (через {0})",
+  "geldt hier niet": "здесь не действует",
+  "Volgens de opgeslagen instellingen.": "По сохранённым настройкам.",
+  "Een adres is niet geldig. Gebruik bijvoorbeeld easy2edit.* of *.voorbeeld.nl.": "Один из адресов недопустим. Используйте, например, easy2edit.* или *.example.com."
 }
