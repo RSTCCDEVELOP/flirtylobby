@@ -10483,5 +10483,17 @@
   "Bericht van de klant": "ग्राहक का संदेश",
   "Je bericht is verstuurd naar je reseller.": "आपका संदेश रीसेलर को भेजा गया।",
   "Order van de klant": "ग्राहक का ऑर्डर",
-  "Terug naar de orders": "ऑर्डर पर वापस"
+  "Terug naar de orders": "ऑर्डर पर वापस",
+  "Afbeeldingen, video's of PDF's toevoegen (of sleep ze hierheen)": "चित्र, वीडियो या PDF जोड़ें (या उन्हें यहाँ खींचें)",
+  "Afspelen": "चलाएँ",
+  "Bijlage": "अनुलग्नक",
+  "De berichten van deze fase": "इस चरण के संदेश",
+  "De update is gemaild naar {0}.": "अपडेट {0} को ईमेल किया गया।",
+  "Deze update mailen naar de klant": "यह अपडेट ग्राहक को ईमेल करें",
+  "Fase van de order": "ऑर्डर का चरण",
+  "Gemaild": "ईमेल किया गया",
+  "Mailen": "ईमेल करें",
+  "Naar fase {0} en versturen": "चरण {0} पर जाएँ और भेजें",
+  "Nog geen berichten in de fase {0}.": "चरण {0} में अभी कोई संदेश नहीं है।",
+  "fase": "चरण"
 }

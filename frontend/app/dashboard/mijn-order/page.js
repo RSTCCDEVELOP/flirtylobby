@@ -43,9 +43,9 @@ export default function MyOrder() {
       <Creator quoteId={edit} onAccepted={accepted} />
     </div>
   );
-  const message = async (o, text) => {  // the customer writes to his reseller
+  const message = async (o, m) => {  // the customer writes to his reseller ({topic, text, files})
     setBusy(true); setMsg(""); setOk("");
-    try { await api(`/easy2edit/creator/mine/${o.id}/message/`, { method: "POST", body: { text } }); setOk(tx("Je bericht is verstuurd naar je reseller.")); load(); return true; }
+    try { await api(`/easy2edit/creator/mine/${o.id}/message/`, { method: "POST", body: m }); setOk(tx("Je bericht is verstuurd naar je reseller.")); load(); return true; }
     catch (e) { setMsg(errorText(e)); return false; } finally { setBusy(false); }
   };
   const pdf = (o) => downloadFile(`/easy2edit/creator/${o.id}/pdf/?lang=${getLanguage()}`, orderPdfName(o.code, o.company_name, o.frontend_url)).catch((e) => setMsg(errorText(e)));
@@ -83,7 +83,7 @@ export default function MyOrder() {
             </div>
           </section>
         );
-        return <OrderView key={o.id} o={o} busy={busy} onMessage={(t) => message(o, t)} actions={<button type="button" className="btn" onClick={() => pdf(o)}>{tx("PDF om te printen")}</button>} />;
+        return <OrderView key={o.id} o={o} busy={busy} onMessage={(m) => message(o, m)} actions={<button type="button" className="btn" onClick={() => pdf(o)}>{tx("PDF om te printen")}</button>} />;
       })}
     </div>
   );

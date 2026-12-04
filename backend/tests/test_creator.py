@@ -472,3 +472,44 @@ def test_the_reseller_opens_the_order_as_the_customer_sees_it_and_they_write_to_
     stranger = User.objects.create(username="s", email="s@x.nl")
     assert client(stranger).post(f"/api/easy2edit/creator/mine/{o.pk}/message/", {"text": "hoi"}, format="json").status_code == 404
     assert client(o.person).get(f"/api/easy2edit/creator/{o.pk}/").status_code in (403, 404)
+
+
+def test_messages_per_stage_with_files_and_mailing_one_update(server, monkeypatch, tmp_path, settings):
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    from apps.communication import sending
+
+    settings.SITE_DIR = tmp_path
+    mails = []
+    monkeypatch.setattr(sending, "send_email", lambda to, subject, body, **kw: mails.append((to, subject, body)))
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    r = Reseller.objects.create(name="Studio2", email="info@studio2.nl")
+    assert client(plus).post("/api/easy2edit/creator/", form(reseller_id=r.pk, send_mail=False), format="json").status_code == 201
+    o = InstallOrder.objects.get()
+    up = client(plus).post(f"/api/easy2edit/creator/{o.pk}/talk/files/", {"file": SimpleUploadedFile("film.mp4", b"\x00" * 100, content_type="video/mp4")}, format="multipart")
+    assert up.status_code == 201, up.content
+    f = up.json()
+    assert f["type"] == "video/mp4"
+    assert client(plus).post(f"/api/easy2edit/creator/{o.pk}/talk/files/", {"file": SimpleUploadedFile("x.exe", b"MZ")}, format="multipart").status_code == 400
+    # a message of the team about the stage Installatie, with the video, not mailed; then mailed with the button
+    mails.clear()
+    assert client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "update", "text": "Zo ziet het eruit.", "files": [f, {"id": "f" * 24}], "notify": False, "topic": "installatie"}, format="json").status_code == 200
+    o.refresh_from_db()
+    u = o.data["updates"][-1]
+    assert not mails and u["stage"] == "installatie" and [x["id"] for x in u["files"]] == [f["id"]] and o.data["stage"] == "besteld"
+    m = client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "mail_update", "update": u["id"]}, format="json")
+    assert m.status_code == 200 and mails[-1][0] == "piet@bakkerijjansen.nl" and "film.mp4" in mails[-1][2]
+    # the customer sees and plays the file, and answers in that stage with his own file; a stranger gets nothing
+    c = client(o.person)
+    assert c.get(f"/api/easy2edit/creator/{o.pk}/talk/files/{f['id']}/").status_code == 200
+    stranger = User.objects.create(username="s", email="s@x.nl")
+    assert client(stranger).get(f"/api/easy2edit/creator/{o.pk}/talk/files/{f['id']}/").status_code == 404
+    assert client(stranger).post(f"/api/easy2edit/creator/{o.pk}/talk/files/", {"file": SimpleUploadedFile("a.png", b"x")}, format="multipart").status_code == 404
+    g = c.post(f"/api/easy2edit/creator/{o.pk}/talk/files/", {"file": SimpleUploadedFile("foto.png", b"\\x89PNG", content_type="image/png")}, format="multipart").json()
+    assert c.post(f"/api/easy2edit/creator/mine/{o.pk}/message/", {"text": "", "files": [g], "topic": "installatie"}, format="json").status_code == 200
+    o.refresh_from_db()
+    assert o.data["updates"][-1]["from"] == "customer" and o.data["updates"][-1]["stage"] == "installatie" and "foto.png" in mails[-1][2]
+    # moving the order to another stage puts the message in that stage
+    assert client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "update", "stage": "inrichting", "text": "Door naar inrichting.", "topic": "installatie"}, format="json").status_code == 200
+    o.refresh_from_db()
+    assert o.data["stage"] == "inrichting" and o.data["updates"][-1]["stage"] == "inrichting" and o.data["updates"][-1]["moved"]

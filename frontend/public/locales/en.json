@@ -10517,5 +10517,17 @@
   "Bericht van de klant": "Message from the customer",
   "Je bericht is verstuurd naar je reseller.": "Your message was sent to your reseller.",
   "Order van de klant": "Customer order",
-  "Terug naar de orders": "Back to the orders"
+  "Terug naar de orders": "Back to the orders",
+  "Afbeeldingen, video's of PDF's toevoegen (of sleep ze hierheen)": "Add pictures, videos or PDFs (or drag them here)",
+  "Afspelen": "Play",
+  "Bijlage": "Attachment",
+  "De berichten van deze fase": "The messages of this stage",
+  "De update is gemaild naar {0}.": "The update was emailed to {0}.",
+  "Deze update mailen naar de klant": "Email this update to the customer",
+  "Fase van de order": "Stage of the order",
+  "Gemaild": "Emailed",
+  "Mailen": "Email",
+  "Naar fase {0} en versturen": "To stage {0} and send",
+  "Nog geen berichten in de fase {0}.": "No messages in the stage {0} yet.",
+  "fase": "stage"
 }

@@ -209,10 +209,46 @@ def creator_mine_message(request, pk):
     if not order or not creator.customer_of(order, request.user):
         return Response({"detail": "Deze order bestaat niet."}, status=404)
     try:
-        creator.customer_message(order, request.user, request.data.get("text"))
+        creator.customer_message(order, request.user, request.data.get("text"), files=request.data.get("files") if isinstance(request.data.get("files"), list) else None, topic=str(request.data.get("topic") or ""))
     except creator.CreatorError as e:
         return Response({"detail": str(e)}, status=400)
     return Response({"ok": True})
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+@parser_classes([MultiPartParser])
+def creator_talk_upload(request, pk):
+    """A picture, video or PDF for a message of this order, by its team (reseller, superadmin) or its customer: POST file -> {id, name, size, type, thumb}."""
+    if not sitemanager.server_enabled():
+        raise Http404
+    order, _team = creator.order_for_talk(pk, request.user)
+    if not order:
+        return Response({"detail": "Deze order bestaat niet."}, status=404)
+    upload = request.FILES.get("file")
+    if not upload:
+        return Response({"detail": "Kies een bestand."}, status=400)
+    try:
+        return Response(creator.message_upload(order, upload), status=201)
+    except creator.CreatorError as e:
+        return Response({"detail": str(e)}, status=400)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def creator_talk_file(request, pk, fid):
+    """A file of a message of this order (?thumb=1: the small picture), for its team and its customer."""
+    if not sitemanager.server_enabled():
+        raise Http404
+    order, _team = creator.order_for_talk(pk, request.user)
+    found = creator.message_file(order, fid, thumb=str(request.query_params.get("thumb") or "") in ("1", "true")) if order else None
+    if not found:
+        return Response({"detail": "Niet gevonden."}, status=404)
+    path, ctype, name = found
+    resp = FileResponse(open(path, "rb"), content_type=ctype)
+    resp["Content-Disposition"] = f'inline; filename="{name.replace(chr(34), "")}"'
+    resp["Cache-Control"] = "private, max-age=3600"
+    return resp
 
 
 @api_view(["GET"])
@@ -271,8 +307,11 @@ def creator_order(request, pk):
         elif order.status == "quote" and action == "mail":
             return Response({**creator.brief(order), "mailed": creator.mail_quote(order, request.data.get("mail_to"))})
         if action == "update":
-            creator.add_update(order, request.user, str(request.data.get("stage") or ""), request.data.get("text"), request.data.get("notify") in (True, "true", "1", "yes"))
+            creator.add_update(order, request.user, str(request.data.get("stage") or ""), request.data.get("text"), request.data.get("notify") in (True, "true", "1", "yes"),
+                               files=request.data.get("files") if isinstance(request.data.get("files"), list) else None, topic=str(request.data.get("topic") or ""))
             return Response(creator.brief(order))
+        if action == "mail_update":  # one update (a message of the team) to the customer by e-mail
+            return Response({**creator.brief(order), "mailed": creator.mail_update(order, str(request.data.get("update") or ""))})
         if action == "renew":
             creator.renew(order)
             if request.data.get("send_mail") in (False, "false", "0", "no"):

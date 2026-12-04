@@ -10483,5 +10483,17 @@
   "Bericht van de klant": "Müşteriden mesaj",
   "Je bericht is verstuurd naar je reseller.": "Mesajın bayine gönderildi.",
   "Order van de klant": "Müşteri siparişi",
-  "Terug naar de orders": "Siparişlere dön"
+  "Terug naar de orders": "Siparişlere dön",
+  "Afbeeldingen, video's of PDF's toevoegen (of sleep ze hierheen)": "Resim, video veya PDF ekle (veya buraya sürükle)",
+  "Afspelen": "Oynat",
+  "Bijlage": "Ek",
+  "De berichten van deze fase": "Bu aşamanın mesajları",
+  "De update is gemaild naar {0}.": "Güncelleme {0} adresine gönderildi.",
+  "Deze update mailen naar de klant": "Bu güncellemeyi müşteriye e-postayla gönder",
+  "Fase van de order": "Siparişin aşaması",
+  "Gemaild": "Gönderildi",
+  "Mailen": "E-posta gönder",
+  "Naar fase {0} en versturen": "{0} aşamasına geç ve gönder",
+  "Nog geen berichten in de fase {0}.": "{0} aşamasında henüz mesaj yok.",
+  "fase": "aşama"
 }

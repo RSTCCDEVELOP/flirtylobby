@@ -7,82 +7,203 @@
 
 "use client";
 
-// One easy2edit order as its customer sees it (Mijn easy2edit-order): the stages, the key and the code, how it works, the design files and the updates.
-// The same view is used by the reseller and the superadmin who open the order in the creator (staff): they also set the stage and write to the customer.
-// The customer writes to his reseller in the same place. onUpdate({stage, text, notify}) / onMessage(text) -> a promise of true when done.
-import { useState } from "react";
-import { downloadFile } from "../lib/api";
+// One easy2edit order as its customer sees it (Mijn easy2edit-order), in two tabs: Info (the key and the code, how it works, the design files)
+// and Updates: per stage a conversation in a chat layout (the other side left, your own messages right) with pictures, videos and PDFs.
+// The reseller and the superadmin who open the order in the creator (staff) use the same view: they also move the order to another stage
+// and mail an update to the customer. The customer answers in the same place.
+// onUpdate({stage, topic, text, notify, files}) / onMessage({topic, text, files}) / onMailUpdate(id) -> a promise of true when done.
+import { useEffect, useRef, useState } from "react";
+import { apiBase, apiUpload, downloadFile, errorText, getToken } from "../lib/api";
 import { tx } from "../lib/t";
 import DesignThumb from "./DesignThumb";
+import { IconMail, IconPaperclip, IconSend, IconVideo, IconX } from "./Icons";
+import Tabs from "./Tabs";
 
 export const nlDate = (v) => (v ? String(v).slice(0, 10).split("-").reverse().join("-") : "");
 export const STATUS = { quote: "Offerte", open: "Klaar om te installeren", used: "Geïnstalleerd", expired: "Code verlopen", cancelled: "Ingetrokken" };
+const ACCEPT = "image/jpeg,image/png,image/webp,image/gif,application/pdf,video/mp4,video/quicktime,video/webm,.m4v";
 
-export default function OrderView({ o, staff = false, busy = false, onUpdate, onMessage, actions = null }) {
+export default function OrderView({ o, staff = false, busy = false, onUpdate, onMessage, onMailUpdate, actions = null }) {
   const st = o.stages || [];
+  const [tab, setTab] = useState("info");
+  const [topic, setTopic] = useState(o.stage);  // the stage whose conversation is shown (and that a new message is about)
+  const ups = o.updates || [];
+  const count = (k) => ups.filter((u) => u.stage === k).length;
   const at = Math.max(0, st.findIndex((x) => x.key === o.stage));
-  const [stage, setStage] = useState(o.stage);
-  const [text, setText] = useState("");
-  const [notify, setNotify] = useState(true);
-  const send = async () => {
-    const done = staff ? await onUpdate?.({ stage, text, notify }) : await onMessage?.(text);
-    if (done) setText("");
-  };
-  const chosen = Math.max(0, st.findIndex((x) => x.key === stage));
   return (
     <section className="card" style={{ display: "grid", gap: "1rem" }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap", alignItems: "center" }}>
         <div><h2 style={{ margin: 0 }}>{o.site_name}</h2><small className="muted">{[o.company_name, o.frontend_url].filter(Boolean).join(" · ")}</small></div>
         <span className={`badge${o.status === "used" ? " ok" : ""}`}>{tx(STATUS[o.status] || o.status)}</span>
       </div>
-      <ol className="wz-steps">{st.map((x, i) => {
-        const idx = staff ? chosen : at;
-        return <li key={x.key} className={i === idx ? "on" : i < idx ? "done" : ""}><button type="button" disabled={!staff} title={staff ? tx("Zet de order in deze fase") : undefined} onClick={() => setStage(x.key)}><span className="wz-n">{i < idx ? "✓" : i + 1}</span><span>{tx(x.label)}</span></button></li>;
-      })}</ol>
-      <WithDesign o={o}>
-        {o.status !== "used" && o.code && (
-          <div className="pgs-card" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".8rem 2rem", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
-            <div><small className="muted">{tx("Licentiesleutel")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.2rem", fontWeight: 700, whiteSpace: "nowrap" }}>{o.licence}</div></div>
-            <div><small className="muted">{tx("Installatiecode")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.5rem", fontWeight: 700, letterSpacing: ".1em", whiteSpace: "nowrap" }}>{o.code}</div></div>
-            <small className="muted" style={{ flex: "1 1 200px" }}>{tx("Vul deze bij de eerste stap van de installatie in. Geldig tot {0}.", nlDate(o.expires_at))}</small>
+      <Tabs tabs={[["info", "Info"], ["updates", "Updates", null, ups.length || null]]} value={tab} onChange={setTab} />
+      {tab === "info" && <>
+        <ol className="wz-steps">{st.map((x, i) => <li key={x.key} className={i === at ? "on" : i < at ? "done" : ""}><button type="button" disabled><span className="wz-n">{i < at ? "✓" : i + 1}</span><span>{tx(x.label)}</span></button></li>)}</ol>
+        <WithDesign o={o}>
+          {o.status !== "used" && o.code && (
+            <div className="pgs-card" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".8rem 2rem", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
+              <div><small className="muted">{tx("Licentiesleutel")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.2rem", fontWeight: 700, whiteSpace: "nowrap" }}>{o.licence}</div></div>
+              <div><small className="muted">{tx("Installatiecode")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.5rem", fontWeight: 700, letterSpacing: ".1em", whiteSpace: "nowrap" }}>{o.code}</div></div>
+              <small className="muted" style={{ flex: "1 1 200px" }}>{tx("Vul deze bij de eerste stap van de installatie in. Geldig tot {0}.", nlDate(o.expires_at))}</small>
+            </div>
+          )}
+          {!!(o.how || []).length && o.status !== "used" && (
+            <div className="pgs-card" style={{ display: "grid", gap: ".4rem" }}>
+              <strong>{tx("Hoe werkt het")}</strong>
+              <ul style={{ margin: 0, paddingLeft: "1.1rem", display: "grid", gap: ".3rem" }}>{o.how.map((x, i) => <li key={i}>{x}</li>)}</ul>
+            </div>
+          )}
+        </WithDesign>
+        {actions && <div className="row" style={{ justifyContent: "flex-start", gap: ".5rem" }}>{actions}</div>}
+      </>}
+      {tab === "updates" && <>
+        <ol className="wz-steps">{st.map((x, i) => {
+          const n = count(x.key);
+          return <li key={x.key} className={x.key === topic ? "on" : i < at ? "done" : ""}><button type="button" title={tx("De berichten van deze fase")} onClick={() => setTopic(x.key)}>
+            <span className="wz-n">{i < at && x.key !== topic ? "✓" : i + 1}</span><span>{tx(x.label)}{n ? ` (${n})` : ""}</span></button></li>;
+        })}</ol>
+        <Chat o={o} staff={staff} topic={topic} busy={busy} onMailUpdate={onMailUpdate} />
+        {(staff ? onUpdate : onMessage) && <Composer o={o} staff={staff} busy={busy} topic={topic} onUpdate={onUpdate} onMessage={onMessage} onMoved={setTopic} />}
+      </>}
+    </section>
+  );
+}
+
+// The conversation of one stage: the other side on the left, your own messages on the right; a change of stage as a line in the middle.
+function Chat({ o, staff, topic, busy, onMailUpdate }) {
+  const st = o.stages || [];
+  const label = (k) => tx(st.find((x) => x.key === k)?.label || k);
+  const list = [...(o.updates || [])].filter((u) => u.stage === topic).reverse();  // oldest first, as in a chat
+  const end = useRef(null);
+  useEffect(() => { end.current?.scrollIntoView({ block: "nearest" }); }, [topic, list.length]);
+  return (
+    <div style={{ display: "grid", gap: ".55rem", padding: "1rem", borderRadius: 14, background: "color-mix(in srgb, var(--blue) 4%, var(--bg, #f4f6f8))", minHeight: 160, maxHeight: 560, overflowY: "auto" }}>
+      {!list.length && <p className="muted" style={{ margin: "auto", textAlign: "center" }}>{tx("Nog geen berichten in de fase {0}.", label(topic))}</p>}
+      {list.map((u) => {
+        const team = u.from !== "customer";
+        const mine = staff ? team : !team;
+        return (
+          <div key={u.id} style={{ display: "grid", gap: ".35rem", justifyItems: mine ? "end" : "start" }}>
+            {u.moved && <div style={{ justifySelf: "center" }}><span className="badge">{tx("Fase")}: {label(u.stage)}</span></div>}
+            {(u.text || (u.files || []).length) ? (
+              <div style={{ maxWidth: "min(78%, 560px)", display: "grid", gap: ".4rem", padding: ".55rem .75rem", borderRadius: mine ? "14px 14px 4px 14px" : "14px 14px 14px 4px",
+                background: mine ? "color-mix(in srgb, var(--blue) 16%, var(--card))" : "var(--card)", border: "1px solid var(--border)", boxShadow: "0 1px 2px rgba(0,0,0,.05)" }}>
+                <small className="muted" style={{ fontWeight: 600 }}>{u.by || (team ? tx("Team") : tx("Klant"))}{team ? "" : ` · ${tx("klant")}`}</small>
+                {u.text && <div style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{u.text}</div>}
+                {!!(u.files || []).length && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: ".4rem" }}>{u.files.map((f) => <TalkFile key={f.id} orderId={o.id} f={f} />)}</div>}
+                <div style={{ display: "flex", gap: ".5rem", justifyContent: "flex-end", alignItems: "center" }}>
+                  {staff && team && onMailUpdate && (
+                    <button type="button" className="btn sm" disabled={busy} title={tx("Deze update mailen naar de klant")} onClick={() => onMailUpdate(u.id)} style={{ display: "inline-flex", alignItems: "center", gap: ".3rem" }}>
+                      <IconMail width={14} height={14} /> {u.mailed ? tx("Opnieuw mailen") : tx("Mailen")}</button>
+                  )}
+                  {u.mailed && <small className="muted">{tx("Gemaild")}</small>}
+                  <small className="muted">{nlDate(u.at)} {String(u.at).slice(11, 16)}</small>
+                </div>
+              </div>
+            ) : !u.moved ? null : <small className="muted" style={{ justifySelf: "center" }}>{nlDate(u.at)} {String(u.at).slice(11, 16)}{u.by ? ` · ${u.by}` : ""}</small>}
           </div>
-        )}
-        {!!(o.how || []).length && o.status !== "used" && (
-          <div className="pgs-card" style={{ display: "grid", gap: ".4rem" }}>
-            <strong>{tx("Hoe werkt het")}</strong>
-            <ul style={{ margin: 0, paddingLeft: "1.1rem", display: "grid", gap: ".3rem" }}>{o.how.map((x, i) => <li key={i}>{x}</li>)}</ul>
-          </div>
-        )}
-      </WithDesign>
-      {actions && <div className="row" style={{ justifyContent: "flex-start", gap: ".5rem" }}>{actions}</div>}
-      {(staff ? onUpdate : onMessage) && (
-        <div className="pgs-card" style={{ display: "grid", gap: ".6rem", background: "color-mix(in srgb, var(--blue) 5%, var(--card))" }}>
-          <strong>{staff ? tx("Bericht aan de klant") : tx("Bericht aan je reseller")}</strong>
-          <textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder={staff ? tx("Bijvoorbeeld: het design is klaar, kijk je even mee?") : tx("Een vraag of een wijziging? Schrijf het hier.")} />
-          <div style={{ display: "flex", gap: ".8rem 1.2rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
-            {staff ? (
-              <label className="check sec-toggle" style={{ alignItems: "center" }}>
-                <span className="switch"><input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} /><span /></span>
-                <span>{tx("Ook mailen naar de klant")}</span>
-              </label>
-            ) : <small className="muted">{tx("Je reseller krijgt je bericht per e-mail.")}</small>}
-            <button type="button" className="btn primary" disabled={busy || (!text.trim() && (!staff || stage === o.stage))} onClick={send}>
-              {busy ? tx("Bezig…") : staff ? (stage !== o.stage ? tx("Fase en bericht opslaan") : tx("Bericht versturen")) : tx("Bericht versturen")}</button>
-          </div>
+        );
+      })}
+      <div ref={end} />
+    </div>
+  );
+}
+
+// Write a message about this stage, with pictures, videos and PDFs (choose, drop, or paste with Ctrl+V). Staff: also move the order to the chosen stage and mail it.
+function Composer({ o, staff, busy, topic, onUpdate, onMessage, onMoved }) {
+  const [text, setText] = useState("");
+  const [stage, setStage] = useState(o.stage);  // staff: the stage the order is in (another one moves it)
+  useEffect(() => { setStage(o.stage); }, [o.stage]);
+  const [files, setFiles] = useState([]);
+  const [up, setUp] = useState(null);  // {name, pct} while a file is uploading
+  const [err, setErr] = useState("");
+  const [notify, setNotify] = useState(true);
+  const [over, setOver] = useState(false);
+  const pick = useRef(null);
+  const st = o.stages || [];
+  const label = (k) => tx(st.find((x) => x.key === k)?.label || k);
+  const add = async (list) => {
+    setErr("");
+    for (const file of Array.from(list || []).slice(0, Math.max(0, 10 - files.length))) {
+      setUp({ name: file.name, pct: 0 });
+      try {
+        const form = new FormData(); form.append("file", file);
+        const r = await apiUpload(`/easy2edit/creator/${o.id}/talk/files/`, form, (pct) => setUp({ name: file.name, pct }));
+        setFiles((x) => [...x, r]);
+      } catch (e) { setErr(errorText(e)); }
+    }
+    setUp(null);
+  };
+  const moving = staff && stage !== o.stage;
+  const send = async () => {
+    const done = staff ? await onUpdate?.({ stage, topic: moving ? stage : topic, text, notify, files }) : await onMessage?.({ topic, text, files });
+    if (done) { setText(""); setFiles([]); if (moving) onMoved?.(stage); }
+  };
+  return (
+    <div onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
+      style={{ display: "grid", gap: ".6rem", padding: ".8rem", borderRadius: 14, border: `2px dashed ${over ? "var(--blue)" : "transparent"}`, background: "color-mix(in srgb, var(--blue) 5%, var(--card))" }}>
+      <strong>{staff ? tx("Bericht aan de klant") : tx("Bericht aan je reseller")} <small className="muted" style={{ fontWeight: 400 }}>· {tx("fase")} {label(moving ? stage : topic)}</small></strong>
+      <textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder={staff ? tx("Bijvoorbeeld: het design is klaar, kijk je even mee?") : tx("Een vraag of een wijziging? Schrijf het hier.")}
+        onPaste={(e) => { if (e.clipboardData?.files?.length) { e.preventDefault(); add(e.clipboardData.files); } }} />
+      {(!!files.length || up) && (
+        <div style={{ display: "flex", gap: ".4rem", flexWrap: "wrap" }}>
+          {files.map((f) => (
+            <span key={f.id} className="badge" style={{ display: "inline-flex", alignItems: "center", gap: ".3rem" }}>{f.type.startsWith("video/") ? <IconVideo width={12} height={12} /> : null}{f.name}
+              <button type="button" aria-label={tx("Verwijderen")} title={tx("Verwijderen")} onClick={() => setFiles((x) => x.filter((y) => y.id !== f.id))} style={{ background: "none", border: 0, padding: 0, cursor: "pointer", color: "inherit", display: "inline-flex" }}><IconX width={12} height={12} /></button></span>
+          ))}
+          {up && <span className="badge">{up.name} · {up.pct}%</span>}
         </div>
       )}
-      <div style={{ display: "grid", gap: ".5rem" }}>
-        <h3 style={{ margin: 0 }}>{tx("Updates")}</h3>
-        {!(o.updates || []).length && <p className="muted" style={{ margin: 0 }}>{tx("Nog geen updates. Je krijgt bericht zodra er nieuws is.")}</p>}
-        {(o.updates || []).map((u, i) => (
-          <div key={i} className="pgs-card" style={{ display: "grid", gap: ".2rem", ...(u.from === "customer" ? { background: "color-mix(in srgb, var(--ok, #1a7f37) 7%, var(--card))" } : {}) }}>
-            <small className="muted">{nlDate(u.at)} {String(u.at).slice(11, 16)}{u.by ? ` · ${u.by}` : ""}{u.from === "customer" ? ` · ${tx("klant")}` : ""}</small>
-            {u.from === "customer" ? <strong>{tx("Bericht van de klant")}</strong> : <strong>{tx(st.find((x) => x.key === u.stage)?.label || u.stage)}</strong>}
-            {u.text && <div style={{ whiteSpace: "pre-wrap" }}>{u.text}</div>}
-          </div>
-        ))}
+      {err && <small className="err">{err}</small>}
+      <div style={{ display: "flex", gap: ".8rem 1.2rem", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+        <span style={{ display: "flex", gap: ".8rem", alignItems: "center", flexWrap: "wrap" }}>
+          <input ref={pick} type="file" multiple accept={ACCEPT} hidden onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
+          <button type="button" className="btn" disabled={!!up || files.length >= 10} onClick={() => pick.current?.click()} title={tx("Afbeeldingen, video's of PDF's toevoegen (of sleep ze hierheen)")} style={{ display: "inline-flex", alignItems: "center", gap: ".35rem" }}><IconPaperclip width={15} height={15} /> {tx("Bijlage")}</button>
+          {staff ? <>
+            <label style={{ display: "inline-flex", alignItems: "center", gap: ".4rem" }}><small className="muted">{tx("Fase van de order")}</small>
+              <select value={stage} onChange={(e) => setStage(e.target.value)} style={{ width: "auto" }}>{st.map((x) => <option key={x.key} value={x.key}>{tx(x.label)}</option>)}</select></label>
+            <label className="check sec-toggle" style={{ alignItems: "center" }}>
+              <span className="switch"><input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} /><span /></span>
+              <span>{tx("Ook mailen naar de klant")}</span>
+            </label>
+          </> : <small className="muted">{tx("Je reseller krijgt je bericht per e-mail.")}</small>}
+        </span>
+        <button type="button" className="btn primary" disabled={busy || !!up || (!text.trim() && !files.length && !moving)} onClick={send} style={{ display: "inline-flex", alignItems: "center", gap: ".35rem" }}>
+          <IconSend width={15} height={15} /> {busy ? tx("Bezig…") : moving ? tx("Naar fase {0} en versturen", label(stage)) : tx("Versturen")}</button>
       </div>
-    </section>
+    </div>
+  );
+}
+
+// A file in a message: a picture or the first page of a PDF as a preview, a video that plays here; fetched with the login (the files are private).
+function TalkFile({ orderId, f }) {
+  const [src, setSrc] = useState("");
+  const [video, setVideo] = useState("");
+  const [loading, setLoading] = useState(false);
+  const isVideo = String(f.type).startsWith("video/");
+  const isPdf = String(f.type).includes("pdf");
+  const url = (thumb) => `${apiBase()}/api/easy2edit/creator/${orderId}/talk/files/${f.id}/${thumb ? "?thumb=1" : ""}`;
+  const blob = (u) => { const token = getToken(); return fetch(u, { headers: token ? { Authorization: `Token ${token}` } : {} }).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status))))); };
+  useEffect(() => {
+    if (isVideo || (isPdf && !f.thumb)) return undefined;
+    let made = "", gone = false;
+    blob(url(true)).then((b) => { if (gone) return; made = URL.createObjectURL(b); setSrc(made); }).catch(() => {});
+    return () => { gone = true; if (made) URL.revokeObjectURL(made); };
+  }, [f.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => { if (video) URL.revokeObjectURL(video); }, [video]);
+  const play = async () => { setLoading(true); try { setVideo(URL.createObjectURL(await blob(url(false)))); } catch { /* the name stays */ } setLoading(false); };
+  const open = () => downloadFile(`/easy2edit/creator/${orderId}/talk/files/${f.id}/`, f.name).catch(() => {});
+  if (isVideo && video) return <video src={video} controls autoPlay style={{ width: "100%", borderRadius: 10, background: "#000", gridColumn: "1 / -1" }} />;
+  return (
+    <button type="button" title={f.name} onClick={isVideo ? play : open} style={{ display: "grid", gap: ".2rem", padding: 0, border: "1px solid var(--border)", borderRadius: 10, overflow: "hidden", background: "var(--card)", cursor: "pointer", textAlign: "left" }}>
+      <span style={{ display: "grid", placeItems: "center", aspectRatio: "4 / 3", background: "color-mix(in srgb, var(--blue) 6%, var(--card))", color: "var(--blue)", position: "relative" }}>
+        {src ? <img src={src} alt="" style={{ width: "100%", height: "100%", objectFit: isPdf ? "contain" : "cover", objectPosition: "top", background: "#fff" }} />
+          : isVideo ? <span style={{ display: "grid", placeItems: "center", gap: ".2rem" }}><IconVideo width={26} height={26} /><small>{loading ? tx("Laden…") : tx("Afspelen")}</small></span>
+          : <strong>{isPdf ? "PDF" : "…"}</strong>}
+        {isPdf && src && <span className="e2e-badge" style={{ position: "absolute", right: 5, bottom: 5, background: "var(--blue)", color: "#fff", borderColor: "var(--blue)", fontSize: ".65rem" }}>PDF</span>}
+      </span>
+      <small className="muted" style={{ padding: "0 .45rem .35rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{f.name}</small>
+    </button>
   );
 }
 

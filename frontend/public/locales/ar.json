@@ -10483,5 +10483,17 @@
   "Bericht van de klant": "رسالة من العميل",
   "Je bericht is verstuurd naar je reseller.": "تم إرسال رسالتك إلى الموزّع.",
   "Order van de klant": "طلب العميل",
-  "Terug naar de orders": "العودة إلى الطلبات"
+  "Terug naar de orders": "العودة إلى الطلبات",
+  "Afbeeldingen, video's of PDF's toevoegen (of sleep ze hierheen)": "أضف صورًا أو مقاطع فيديو أو ملفات PDF (أو اسحبها إلى هنا)",
+  "Afspelen": "تشغيل",
+  "Bijlage": "مرفق",
+  "De berichten van deze fase": "رسائل هذه المرحلة",
+  "De update is gemaild naar {0}.": "تم إرسال التحديث إلى {0}.",
+  "Deze update mailen naar de klant": "أرسل هذا التحديث إلى العميل",
+  "Fase van de order": "مرحلة الطلب",
+  "Gemaild": "تم الإرسال",
+  "Mailen": "إرسال",
+  "Naar fase {0} en versturen": "الانتقال إلى المرحلة {0} والإرسال",
+  "Nog geen berichten in de fase {0}.": "لا توجد رسائل في المرحلة {0} بعد.",
+  "fase": "مرحلة"
 }

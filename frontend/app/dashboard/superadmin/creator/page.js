@@ -254,9 +254,9 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
         const who = { deleted: tx("verwijderd"), inactive: tx("op inactief gezet"), kept: tx("bewaard (ook in gebruik bij iets anders)") };
         setMsg({ ok: true, text: tx("De order is verwijderd. Gebruiker: {0}. Bedrijf: {1}.", who[r.person] || "-", who[r.entity] || "-") });
       } else {
-        const body = how === "update" ? { action: "update", ...extra } : { action: how, mail_to: o.contact_email };
+        const body = how === "update" || how === "mail_update" ? { action: how, ...extra } : { action: how, mail_to: o.contact_email };
         const r = await api(`/easy2edit/creator/${o.id}/`, { method: "POST", body });
-        setMsg({ ok: true, text: how === "login" ? tx("De login is gemaild naar {0}.", r.mailed) : how === "accept" ? tx("De offerte is omgezet naar een order: code {0} is gemaild naar {1}.", r.code, r.mailed) : how === "mail" && o.status === "quote" ? tx("De offerte is gemaild naar {0}.", r.mailed) : how === "update" ? tx("De status is bijgewerkt.") : how === "cancel" ? tx("De order is ingetrokken.") : how === "renew" ? tx("Nieuwe code {0} gemaild naar {1}.", r.code, r.mailed) : tx("De code is gemaild naar {0}.", r.mailed) });
+        setMsg({ ok: true, text: how === "mail_update" ? tx("De update is gemaild naar {0}.", r.mailed) : how === "login" ? tx("De login is gemaild naar {0}.", r.mailed) : how === "accept" ? tx("De offerte is omgezet naar een order: code {0} is gemaild naar {1}.", r.code, r.mailed) : how === "mail" && o.status === "quote" ? tx("De offerte is gemaild naar {0}.", r.mailed) : how === "update" ? tx("De status is bijgewerkt.") : how === "cancel" ? tx("De order is ingetrokken.") : how === "renew" ? tx("Nieuwe code {0} gemaild naar {1}.", r.code, r.mailed) : tx("De code is gemaild naar {0}.", r.mailed) });
       }
       load();
       return true;
@@ -274,8 +274,9 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
         <button type="button" className="btn" onClick={() => { setView(null); load(); }}>{tx("Terug naar de orders")}</button>
       </div>
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
-      <OrderView key={`${view.id}-${view.updates?.length || 0}-${view.stage}`} o={view} staff busy={acting}
+      <OrderView key={view.id} o={view} staff busy={acting}
         onUpdate={async (up) => { const done = await orderAct(view, "update", up); if (done) await openOrder(view.id); return done; }}
+        onMailUpdate={async (id) => { const done = await orderAct(view, "mail_update", { update: id }); if (done) await openOrder(view.id); return done; }}
         actions={<>
           <button type="button" className="btn" onClick={() => orderAct(view, "pdf")}>{tx("PDF om te printen")}</button>
           <button type="button" className="btn" disabled={acting} onClick={() => orderAct(view, "login")}>{tx("Login mailen")}</button>

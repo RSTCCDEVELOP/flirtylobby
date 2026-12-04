@@ -10483,5 +10483,17 @@
   "Bericht van de klant": "Mensagem do cliente",
   "Je bericht is verstuurd naar je reseller.": "A sua mensagem foi enviada ao seu revendedor.",
   "Order van de klant": "Encomenda do cliente",
-  "Terug naar de orders": "Voltar às encomendas"
+  "Terug naar de orders": "Voltar às encomendas",
+  "Afbeeldingen, video's of PDF's toevoegen (of sleep ze hierheen)": "Adicionar imagens, vídeos ou PDFs (ou arraste-os para aqui)",
+  "Afspelen": "Reproduzir",
+  "Bijlage": "Anexo",
+  "De berichten van deze fase": "As mensagens desta fase",
+  "De update is gemaild naar {0}.": "A atualização foi enviada para {0}.",
+  "Deze update mailen naar de klant": "Enviar esta atualização ao cliente",
+  "Fase van de order": "Fase da encomenda",
+  "Gemaild": "Enviado",
+  "Mailen": "Enviar",
+  "Naar fase {0} en versturen": "Para a fase {0} e enviar",
+  "Nog geen berichten in de fase {0}.": "Ainda não há mensagens na fase {0}.",
+  "fase": "fase"
 }

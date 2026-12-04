@@ -137,6 +137,8 @@ urlpatterns = [
     path("easy2edit/creator/pdf/", creator_views.creator_preview_pdf),
     path("easy2edit/creator/mine/", creator_views.creator_mine),
     path("easy2edit/creator/mine/<int:pk>/message/", creator_views.creator_mine_message),
+    path("easy2edit/creator/<int:pk>/talk/files/", creator_views.creator_talk_upload),
+    path("easy2edit/creator/<int:pk>/talk/files/<str:fid>/", creator_views.creator_talk_file),
     path("easy2edit/creator/quote/<int:pk>/", creator_views.creator_quote),
     path("easy2edit/creator/design/", creator_views.creator_design_upload),
     path("easy2edit/creator/design/<str:fid>/", creator_views.creator_design_file),

@@ -10483,5 +10483,17 @@
   "Bericht van de klant": "客户的消息",
   "Je bericht is verstuurd naar je reseller.": "你的消息已发送给经销商。",
   "Order van de klant": "客户订单",
-  "Terug naar de orders": "返回订单"
+  "Terug naar de orders": "返回订单",
+  "Afbeeldingen, video's of PDF's toevoegen (of sleep ze hierheen)": "添加图片、视频或 PDF(或拖到这里)",
+  "Afspelen": "播放",
+  "Bijlage": "附件",
+  "De berichten van deze fase": "此阶段的消息",
+  "De update is gemaild naar {0}.": "更新已通过邮件发送至 {0}。",
+  "Deze update mailen naar de klant": "将此更新邮件发送给客户",
+  "Fase van de order": "订单阶段",
+  "Gemaild": "已发送邮件",
+  "Mailen": "发送邮件",
+  "Naar fase {0} en versturen": "进入阶段 {0} 并发送",
+  "Nog geen berichten in de fase {0}.": "阶段 {0} 中还没有消息。",
+  "fase": "阶段"
 }

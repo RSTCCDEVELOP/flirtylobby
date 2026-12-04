@@ -10483,5 +10483,17 @@
   "Bericht van de klant": "Повідомлення від клієнта",
   "Je bericht is verstuurd naar je reseller.": "Ваше повідомлення надіслано реселеру.",
   "Order van de klant": "Замовлення клієнта",
-  "Terug naar de orders": "Назад до замовлень"
+  "Terug naar de orders": "Назад до замовлень",
+  "Afbeeldingen, video's of PDF's toevoegen (of sleep ze hierheen)": "Додати зображення, відео або PDF (або перетягніть їх сюди)",
+  "Afspelen": "Відтворити",
+  "Bijlage": "Вкладення",
+  "De berichten van deze fase": "Повідомлення цього етапу",
+  "De update is gemaild naar {0}.": "Оновлення надіслано на {0}.",
+  "Deze update mailen naar de klant": "Надіслати це оновлення клієнту",
+  "Fase van de order": "Етап замовлення",
+  "Gemaild": "Надіслано",
+  "Mailen": "Надіслати",
+  "Naar fase {0} en versturen": "Перейти до етапу {0} і надіслати",
+  "Nog geen berichten in de fase {0}.": "Ще немає повідомлень на етапі {0}.",
+  "fase": "етап"
 }

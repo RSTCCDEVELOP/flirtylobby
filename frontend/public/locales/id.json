@@ -10483,5 +10483,17 @@
   "Bericht van de klant": "Pesan dari pelanggan",
   "Je bericht is verstuurd naar je reseller.": "Pesan Anda telah dikirim ke reseller.",
   "Order van de klant": "Pesanan pelanggan",
-  "Terug naar de orders": "Kembali ke pesanan"
+  "Terug naar de orders": "Kembali ke pesanan",
+  "Afbeeldingen, video's of PDF's toevoegen (of sleep ze hierheen)": "Tambahkan gambar, video, atau PDF (atau seret ke sini)",
+  "Afspelen": "Putar",
+  "Bijlage": "Lampiran",
+  "De berichten van deze fase": "Pesan dari tahap ini",
+  "De update is gemaild naar {0}.": "Pembaruan telah dikirim ke {0}.",
+  "Deze update mailen naar de klant": "Kirim pembaruan ini ke pelanggan",
+  "Fase van de order": "Tahap pesanan",
+  "Gemaild": "Terkirim",
+  "Mailen": "Kirim email",
+  "Naar fase {0} en versturen": "Ke tahap {0} dan kirim",
+  "Nog geen berichten in de fase {0}.": "Belum ada pesan di tahap {0}.",
+  "fase": "tahap"
 }

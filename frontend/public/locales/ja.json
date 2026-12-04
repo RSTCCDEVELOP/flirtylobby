@@ -10483,5 +10483,17 @@
   "Bericht van de klant": "顧客からのメッセージ",
   "Je bericht is verstuurd naar je reseller.": "メッセージをリセラーに送信しました。",
   "Order van de klant": "顧客の注文",
-  "Terug naar de orders": "注文一覧へ戻る"
+  "Terug naar de orders": "注文一覧へ戻る",
+  "Afbeeldingen, video's of PDF's toevoegen (of sleep ze hierheen)": "画像、動画、PDFを追加(またはここにドラッグ)",
+  "Afspelen": "再生",
+  "Bijlage": "添付ファイル",
+  "De berichten van deze fase": "このフェーズのメッセージ",
+  "De update is gemaild naar {0}.": "更新を{0}にメールしました。",
+  "Deze update mailen naar de klant": "この更新を顧客にメールする",
+  "Fase van de order": "注文のフェーズ",
+  "Gemaild": "メール送信済み",
+  "Mailen": "メール送信",
+  "Naar fase {0} en versturen": "フェーズ{0}に進めて送信",
+  "Nog geen berichten in de fase {0}.": "フェーズ{0}にはまだメッセージがありません。",
+  "fase": "フェーズ"
 }

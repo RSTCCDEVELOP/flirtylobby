@@ -220,6 +220,81 @@ def design_file(fid, user):
     return path, DESIGN_EXT[path.suffix.lower()], name or path.name
 
 
+# ── files with the messages of an order (pictures, videos, PDFs), per stage; private, only through the API ──
+MSG_EXT = {**DESIGN_EXT, ".mp4": "video/mp4", ".mov": "video/quicktime", ".webm": "video/webm", ".m4v": "video/mp4"}
+MSG_MAX = 100 * 1024 * 1024  # bytes per file (a video)
+MSG_FILES = 10  # files per message
+
+
+def msg_dir():
+    from django.conf import settings
+
+    d = Path(getattr(settings, "SITE_DIR", settings.BASE_DIR)) / "private" / "creator_messages"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def _msg_path(order, fid):
+    if not re.fullmatch(r"[0-9a-f]{24}", str(fid or "")):
+        return None
+    return next((f for f in msg_dir().glob(f"{order.pk}-{fid}.*") if f.suffix.lower() in MSG_EXT), None)
+
+
+def message_upload(order, upload):
+    """A picture, video or PDF for a message of this order. -> {id, name, size, type, thumb}. Raises CreatorError."""
+    name = Path(str(getattr(upload, "name", "") or "file")).name[:120]
+    ext = Path(name).suffix.lower()
+    if ext not in MSG_EXT:
+        raise CreatorError("Kies een afbeelding (jpg, png, webp, gif), een video (mp4, mov, webm) of een PDF.")
+    if getattr(upload, "size", 0) > MSG_MAX:
+        raise CreatorError("Het bestand is te groot (maximaal 100 MB).")
+    fid = secrets.token_hex(12)
+    path = msg_dir() / f"{order.pk}-{fid}{ext}"
+    with open(path, "wb") as out:
+        for chunk in upload.chunks():
+            out.write(chunk)
+    thumb = ext == ".pdf" and _pdf_thumb(path, fid)
+    return {"id": fid, "name": name, "size": upload.size, "type": MSG_EXT[ext], "thumb": bool(thumb) if ext == ".pdf" else MSG_EXT[ext].startswith("image/")}
+
+
+def _msg_files(order, raw):
+    """The files sent with a message: only files that were uploaded for this order."""
+    out = []
+    for x in (raw or [])[:MSG_FILES]:
+        fid = str((x or {}).get("id") or "") if isinstance(x, dict) else ""
+        path = _msg_path(order, fid)
+        if path:
+            out.append({"id": fid, "name": str(x.get("name") or path.name)[:120], "size": path.stat().st_size, "type": MSG_EXT[path.suffix.lower()], "thumb": bool(x.get("thumb"))})
+    return out
+
+
+def message_file(order, fid, thumb=False):
+    """(path, content type, name) of a file of a message of this order (thumb: the small picture of a PDF, or the picture itself); else None."""
+    path = _msg_path(order, fid)
+    if not path:
+        return None
+    ctype = MSG_EXT[path.suffix.lower()]
+    name = next((f.get("name") for u in (order.data or {}).get("updates") or [] for f in u.get("files") or [] if f.get("id") == fid), None) or path.name
+    if thumb and ctype == "application/pdf":
+        t = _thumb_path(fid)
+        if not t.exists() and not _pdf_thumb(path, fid):
+            return None
+        return t, "image/jpeg", name
+    return path, ctype, name
+
+
+def order_for_talk(pk, user):
+    """The order and whether the user is on the team side (its reseller or the superadmin), for the messages; (None, False) for a stranger."""
+    if may_use(user):
+        o = next((x for x in orders_for(user) if x.pk == pk), None)
+        if o:
+            return o, True
+    o = InstallOrder.objects.filter(pk=pk).exclude(status="cancelled").first()
+    if o and customer_of(o, user):
+        return o, False
+    return None, False
+
+
 DESIGN_SITES = 5  # websites the customer likes (custom made)
 SITE_RE = re.compile(r"^(https?://)?([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?(/\S*)?$", re.I)
 
@@ -745,38 +820,65 @@ def stage_of(o):
     return "installatie" if o.status == "used" else "besteld"
 
 
-def add_update(order, user, stage="", text="", notify=False):
-    """A status update of the implementation (seen by the customer): a new stage and/or a message. notify: also by e-mail to the contact person."""
+def add_update(order, user, stage="", text="", notify=False, files=None, topic=""):
+    """A status update of the implementation (seen by the customer): a new stage and/or a message, with pictures, videos or PDFs.
+    topic: the stage the message is about (the tab it is written in); a new stage moves the order. notify: also by e-mail to the contact person."""
     stage = stage if stage in STAGE_KEYS else stage_of(order)
     text = re.sub(r"[ \t]+", " ", str(text or "")).strip()[:2000]
-    if stage == stage_of(order) and not text:
+    files = _msg_files(order, files)
+    if stage == stage_of(order) and not text and not files:
         raise CreatorError("Kies een nieuwe fase of schrijf een bericht.")
     d = dict(order.data or {})
     by = (f"{getattr(user, 'first_name', '')} {getattr(user, 'last_name', '')}".strip() or getattr(user, "username", "")) if user else ""
-    d["updates"] = [*(d.get("updates") or []), {"at": timezone.now().isoformat(timespec="minutes"), "by": by[:80], "stage": stage, "text": text, "from": "team"}][-100:]
+    moved = stage != stage_of(order)
+    about = stage if moved or topic not in STAGE_KEYS else topic
+    u = {"id": secrets.token_hex(6), "at": timezone.now().isoformat(timespec="minutes"), "by": by[:80], "stage": about, "text": text, "from": "team", "files": files, **({"moved": True} if moved else {})}
+    d["updates"] = [*(d.get("updates") or []), u][-200:]
     d["stage"] = stage
     order.data = d
     order.save(update_fields=["data"])
     if notify:
-        from apps.communication import sending
-
-        to = str(d.get("contact_email") or "")
-        if "@" in to:
-            name = dict(STAGES)[stage]
-            body = (f"Beste {d.get('contact_first_name') or ''},\n\nEr is nieuws over je easy2edit-website {d.get('site_name') or ''}.\n\nFase: {name}\n" + (f"\n{text}\n" if text else "")
-                    + "\nJe kunt de status altijd volgen op je dashboard (tegel 'Mijn easy2edit-order').\n")
-            sending.send_email(to, f"Status van je easy2edit-website: {name}", body, force_real=True)
+        mail_update(order, u["id"])
     return order
 
 
-def customer_message(order, user, text):
-    """The customer writes to his reseller (on his dashboard): the message is added to the updates and mailed to the reseller."""
+def mail_update(order, uid):
+    """Mail one update (a message of the team, with the names of its files) to the customer. -> the address. Raises CreatorError."""
+    from apps.communication import sending
+
+    d = order.data or {}
+    ups = d.get("updates") or []
+    idx = int(uid[1:]) if re.fullmatch(r"i\d+", str(uid or "")) else None  # an older update without its own id: its place in the list
+    u = next((x for n, x in enumerate(ups) if x.get("id") == uid or (idx == n and not x.get("id"))), None)
+    if not u:
+        raise CreatorError("Deze update bestaat niet (meer).")
+    to = str(d.get("contact_email") or "")
+    if "@" not in to:
+        raise CreatorError("Deze order heeft geen geldig e-mailadres.")
+    name = dict(STAGES).get(u.get("stage"), u.get("stage") or "")
+    site = site_url()
+    files = u.get("files") or []
+    body = (f"Beste {d.get('contact_first_name') or ''},\n\nEr is nieuws over je easy2edit-website {d.get('site_name') or ''}.\n\nFase: {name}\n" + (f"\n{u.get('text')}\n" if u.get("text") else "")
+            + (("\nBijlagen (bekijk ze op je dashboard):\n" + "".join(f"- {f.get('name')}\n" for f in files)) if files else "")
+            + (f"\nBekijk alles en reageer op je dashboard: {site}/dashboard/ (tegel 'Mijn easy2edit-order').\n" if site else "\nJe kunt de status altijd volgen op je dashboard (tegel 'Mijn easy2edit-order').\n"))
+    sending.send_email(to, f"Status van je easy2edit-website: {name}", body, force_real=True, reply_to=reseller_address(order) or None)
+    d = dict(d)
+    d["updates"] = [{**x, "mailed": timezone.now().isoformat(timespec="minutes")} if x is u else x for x in ups]
+    order.data = d
+    order.save(update_fields=["data"])
+    return to
+
+
+def customer_message(order, user, text, files=None, topic=""):
+    """The customer writes to his reseller (on his dashboard), about a stage (topic), with pictures, videos or PDFs: kept with the updates and mailed to the reseller."""
     text = re.sub(r"[ \t]+", " ", str(text or "")).strip()[:2000]
-    if not text:
+    files = _msg_files(order, files)
+    if not text and not files:
         raise CreatorError("Schrijf een bericht.")
     d = dict(order.data or {})
     by = (f"{getattr(user, 'first_name', '')} {getattr(user, 'last_name', '')}".strip() or getattr(user, "email", "")) if user else ""
-    d["updates"] = [*(d.get("updates") or []), {"at": timezone.now().isoformat(timespec="minutes"), "by": by[:80], "stage": stage_of(order), "text": text, "from": "customer"}][-100:]
+    about = topic if topic in STAGE_KEYS else stage_of(order)
+    d["updates"] = [*(d.get("updates") or []), {"id": secrets.token_hex(6), "at": timezone.now().isoformat(timespec="minutes"), "by": by[:80], "stage": about, "text": text, "from": "customer", "files": files}][-200:]
     order.data = d
     order.save(update_fields=["data"])
     to = reseller_address(order)
@@ -785,6 +887,7 @@ def customer_message(order, user, text):
 
         site = site_url()
         body = (f"{by} stuurt een bericht over de easy2edit-website {d.get('site_name') or ''}" + (f" ({d.get('company_name')})" if d.get("company_name") else "") + f":\n\n{text}\n"
+                + ("".join(f"- bijlage: {f['name']}\n" for f in files))
                 + (f"\nAntwoorden of de status bijwerken: {site}/dashboard/superadmin/creator (de order openen).\n" if site else ""))
         try:
             sending.send_email(to, f"Bericht van de klant: {d.get('site_name') or ''}"[:150], body, force_real=True, reply_to=d.get("contact_email") or None)
@@ -821,6 +924,9 @@ def remove(order, people=False):
         if path:
             path.unlink(missing_ok=True)
             _thumb_path(x.get("id")).unlink(missing_ok=True)
+    for f in msg_dir().glob(f"{order.pk}-*"):  # the files of the messages too
+        _thumb_path(f.stem.split("-", 1)[-1]).unlink(missing_ok=True)
+        f.unlink(missing_ok=True)
     with transaction.atomic():
         order.delete()
         if person:
@@ -925,7 +1031,7 @@ def brief(o):
             "renew_months": d.get("renew_months"), "license_until": d.get("license_until", ""), "reseller": o.reseller.name if o.reseller else "", "entity_id": o.entity_id, "person_id": o.person_id,
             "site": {"id": o.site.pk, "name": o.site.name, "url": o.site.url} if o.site else None, "created_at": o.created_at.isoformat(timespec="minutes"),
             "expires_at": o.expires_at.date().isoformat() if o.expires_at else "", "used_at": o.used_at.isoformat(timespec="minutes") if o.used_at else "", "mailed_to": o.mailed_to,
-            "stage": stage_of(o), "updates": list(reversed(d.get("updates") or [])), "stages": [{"key": k, "label": v} for k, v in STAGES if k != "offerte" or o.status == "quote" or d.get("accepted_at")], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}}
+            "stage": stage_of(o), "updates": list(reversed([{**u, "id": u.get("id") or f"i{n}"} for n, u in enumerate(d.get("updates") or [])])), "stages": [{"key": k, "label": v} for k, v in STAGES if k != "offerte" or o.status == "quote" or d.get("accepted_at")], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}}
 
 
 def orders_for(user):
