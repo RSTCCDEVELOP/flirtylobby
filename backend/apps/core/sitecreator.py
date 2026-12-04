@@ -2140,6 +2140,8 @@ def _site_plan(pk, job, pages):
               "The first section of the start page is a hero; every page ends with a call to action or contact section. Do NOT include the navbar and footer (they are added to every page, ONCE: one header at the top and one footer at the bottom; a ui-footer or ui-navbar section would show a second one). "
               "Besides a single component a section can be a BAND with COLUMNS (a full-width row of the page editor with 1-4 columns side by side, each column holding one component): "
               '{"layout": "band", "id": "x", "bg": "none" (always, unless the brief says COLOURED BANDS) | "soft" (a tinted band: ONLY when the brief asks for coloured bands), "cols": "1"|"2"|"3"|"4"|"2-1"|"1-2"|"3-1"|"1-3"|"1-2-1" (width ratios of the columns; "1-2-1" = three columns with a wide one in the middle), "valign": "top"|"center", "screen": false|true (true = a full-screen-height band, for a hero), "cells": [{"tag": "ui-...", "goal": "...", "also": [{"tag": "ui-...", "goal": "..."}]}, ...one cell per column; "also" (at most 3) puts more components under the first one in the SAME column, for example a hero, a USP bar and a product carousel together in the middle column]}. '
+              'A cell can also be a GRID INSIDE THE COLUMN: {"layout": "band", "cols": "2"|"3"|"4", "cells": [{"tag": "ui-...", "goal": "..."}, ...]} (one level deep, never a grid in that grid), for a group of components side by side within one column, for example two stat or feature components next to each other under a text in the left column. '
+              'A band may also get "width": "default" or 50|60|70|80|90 (a share of the page) or "720px" (a fixed width) for a block that is narrower than the page, with "balign": "left"|"center"|"right" (where it stands) and "v": "top"|"center"|"bottom" (where its content sits). '
               "MISSING COMPONENTS: use only components of the catalogue below. When a part of the design can not be made with ANY of them, do NOT invent a component and do NOT improvise with loose html: give {\"missing\": {\"voorgesteld_type\": \"prijstabel\", \"naam\": \"Prijstabel\", \"doel\": \"what it must do\", \"voorbeeldinhoud\": {\"...\": \"the content from the design\"}}, \"id\": \"x\"} as the section; the system puts a placeholder there. "
               "HEADINGS: a section whose component has no heading of its own (cards, features, steps, stats, gallery, testimonials, team, pricing, timeline, FAQ, files) gets \"title\" (max 60 characters, a real heading, not the component name), optionally \"eyebrow\" (max 3 words) and \"intro\" (one sentence), on the section or on the band; the system puts it above the section. Heroes, split text+picture, contact and call-to-action sections and sections that already tell their own story get none. Never give two neighbouring sections the same title. "
               "PHOTOS: when the customer chose many photos (see the list above) the pictures must not be the same one twice: give every picture place a different photo, and show the rest in a media object (slider, mosaic ...). Never put two large pictures directly under each other. "
@@ -2229,11 +2231,19 @@ def _site_plan(pk, job, pages):
             if not isinstance(s, dict) or s.get("tag") in ("ui-navbar", "ui-footer"):  # the header and the footer are added once by the system: never a section (a second footer)
                 continue
             if s.get("layout") == "band":  # a band with columns: 1-4 cells, each one component
-                cells = [{"tag": c.get("tag"), "goal": str(c.get("goal") or "")[:300], "also": [{"tag": a.get("tag"), "goal": str(a.get("goal") or "")[:300]} for a in (c.get("also") or [])[:3] if isinstance(a, dict) and a.get("tag") in tags]} for c in (s.get("cells") or [])[:4] if isinstance(c, dict) and c.get("tag") in tags]
+                cells = []
+                for c in (s.get("cells") or [])[:4]:
+                    if isinstance(c, dict) and c.get("layout") == "band":  # a grid inside the column (one level deep): components side by side within this column
+                        sub = [{"tag": x.get("tag"), "goal": str(x.get("goal") or "")[:300]} for x in (c.get("cells") or [])[:4] if isinstance(x, dict) and x.get("tag") in tags]
+                        if sub:
+                            cells.append({"layout": "band", "cols": str(len(sub)), "cells": sub, "tag": None, "goal": str(c.get("goal") or "")[:300], "also": []})
+                    elif isinstance(c, dict) and c.get("tag") in tags:
+                        cells.append({"tag": c.get("tag"), "goal": str(c.get("goal") or "")[:300], "also": [{"tag": a.get("tag"), "goal": str(a.get("goal") or "")[:300]} for a in (c.get("also") or [])[:3] if isinstance(a, dict) and a.get("tag") in tags]})
                 if cells:
                     cols = str(s.get("cols") or len(cells))
                     cols = cols if cols in LAYOUT_COLS and (cols.isdigit() and int(cols) == len(cells) or "-" in cols and len(cells) == len(cols.split("-"))) else str(len(cells))
-                    secs.append({"layout": "band", **_heading_of(s), "id": clean_id(s.get("id")), "bg": "soft" if (s.get("bg") == "soft" and (b.get("colour_bands") or model)) else "none", "cols": cols, "valign": "center" if s.get("valign") == "center" else "top", "screen": bool(s.get("screen")), "cells": cells, "goal": str(s.get("goal") or "")[:200], "menu": str(s.get("menu") or "")[:30]})
+                    secs.append({"layout": "band", **_heading_of(s), "id": clean_id(s.get("id")), "bg": "soft" if (s.get("bg") == "soft" and (b.get("colour_bands") or model)) else "none", "cols": cols, "valign": "center" if s.get("valign") == "center" else "top", "screen": bool(s.get("screen")), "cells": cells, "goal": str(s.get("goal") or "")[:200], "menu": str(s.get("menu") or "")[:30],
+                                 **({"width": str(s["width"])} if re.fullmatch(r"(50|60|70|80|90|[1-9][0-9]{2,3}px)", str(s.get("width") or "")) else {}), **({"balign": s["balign"]} if s.get("balign") in ("left", "center", "right") else {}), **({"v": s["v"]} if s.get("v") in ("top", "center", "bottom") else {})})
             elif isinstance(s.get("missing"), dict) and str(s["missing"].get("voorgesteld_type") or "").strip() and str(s["missing"].get("doel") or "").strip():
                 mi = s["missing"]
                 secs.append({"tag": None, "missing": {"voorgesteld_type": clean_id(mi.get("voorgesteld_type")) or "onbekend", "naam": str(mi.get("naam") or mi.get("voorgesteld_type"))[:60], "doel": str(mi.get("doel"))[:300],
@@ -2432,11 +2442,23 @@ def _placeholder_html(spec):
 
 
 def _band_html(s, cells):
-    """A band (a full-width row of the page editor) with columns; every column holds one component. The css for it is the layout vocabulary of the system."""
+    """A band (a full-width row of the page editor) with columns; every column holds one component (or a grid of components). The css for it is the layout vocabulary of the system.
+    A narrower band: its container gets the width (a share of the page or px) and its place (left, centre, right); "v" places the content up and down."""
     cls = "band" + (" band--soft" if s.get("bg") == "soft" else "") + (" band--screen" if s.get("screen") else "")
-    cols = f"cols cols-{s.get('cols') or len(cells)}" + (" cols--center" if s.get("valign") == "center" else "")
+    cols = f"cols cols-{s.get('cols') or len(cells)}" + (" cols--center" if s.get("valign") == "center" or s.get("v") == "center" else "")
     body = "\n".join(f'<div class="col">\n{h}\n</div>' for h in cells)
-    return f'<section class="{cls}">\n<div class="container">\n<div class="{cols}">\n{body}\n</div>\n</div>\n</section>'
+    w, al = str(s.get("width") or ""), s.get("balign") or "center"
+    style = ""
+    if w and w != "default":
+        style = f' style="max-width: {w if w.endswith("px") else w + "%"}; margin-left: {"0" if al == "left" else "auto"}; margin-right: {"0" if al == "right" else "auto"}"'
+    data = (f' data-width="{w}"' if w and w != "default" else "") + (f' data-balign="{al}"' if s.get("balign") else "") + (f' data-v="{s["v"]}"' if s.get("v") else "")  # read by the importer (the editor: Blokbreedte and its alignment)
+    return f'<section class="{cls}"{data}>\n<div class="container"{style}>\n<div class="{cols}">\n{body}\n</div>\n</div>\n</section>'
+
+
+def _grid_html(c, parts):
+    """A grid inside a column (one level deep): the components side by side within that column; the editor makes it a grid part of the column."""
+    body = "\n".join(f'<div class="col">\n{h}\n</div>' for h in parts)
+    return f'<div class="cols cols-{len(parts)}">\n{body}\n</div>'
 
 
 def _side_slots(brief):
@@ -2693,7 +2715,8 @@ def _generate_sections(pk, job):
         for n, s in enumerate(pg["sections"]):
             label = f"{pg['title']}: sectie {n + 1} van {len(pg['sections'])}"
             if s.get("layout") == "band":
-                cells = ["\n".join([one(pg, n, s, c["tag"], c["goal"] or s.get("goal", ""), f"{label} (kolom {k + 1} van {len(s['cells'])})")] + [one(pg, n, s, a["tag"], a["goal"] or s.get("goal", ""), f"{label} (kolom {k + 1} van {len(s['cells'])}, onderdeel {j + 2})") for j, a in enumerate(c.get("also") or [])]) for k, c in enumerate(s["cells"])]
+                cells = [(_grid_html(c, [one(pg, n, s, x["tag"], x["goal"] or c.get("goal") or s.get("goal", ""), f"{label} (kolom {k + 1} van {len(s['cells'])}, vak {j + 1})") for j, x in enumerate(c["cells"])]) if c.get("layout") == "band" else
+                          "\n".join([one(pg, n, s, c["tag"], c["goal"] or s.get("goal", ""), f"{label} (kolom {k + 1} van {len(s['cells'])})")] + [one(pg, n, s, a["tag"], a["goal"] or s.get("goal", ""), f"{label} (kolom {k + 1} van {len(s['cells'])}, onderdeel {j + 2})") for j, a in enumerate(c.get("also") or [])])) for k, c in enumerate(s["cells"])]
                 secs.append((s.get("id") or "", _with_heading(s, _band_html(s, cells))))
             elif s.get("missing"):
                 step(label)

@@ -27,7 +27,10 @@ customer's input, and so that a design that was handed over (for example a PDF) 
 
   SECTION = {"tag": "ui-...", "id": "x", "goal": "what it says", "title": "", "eyebrow": "", "intro": "", "options": {...}}      one component of the component set
           | {"sysobject": "slug", "id": "x", "options": {...}}                                                                a live part (shop, media, widget)
-          | {"layout": "band", "id": "x", "cols": "1|2|3|4|2-1|1-2|3-1|1-3|1-2-1", "bg": "none|soft", "valign": "top|center", "screen": false, "cells": [{"tag"|"sysobject": ..., "also": [more components in the same column, at most 3]}, ...]}
+          | {"layout": "band", "id": "x", "cols": "1|2|3|4|2-1|1-2|3-1|1-3|1-2-1", "bg": "none|soft", "valign": "top|center", "screen": false, "cells": [{"tag"|"sysobject": ..., "also": [more components in the same column, at most 3]}, ...],
+             "width": "default|50|60|70|80|90|720px" (a band narrower than the page: a share or a fixed width in px), "balign": "left|center|right" (its place), "v": "top|center|bottom" (its content up and down)}
+             a cell of a band can itself be a GRID INSIDE THE COLUMN: {"layout": "band", "cols": "2|3|4", "cells": [...]} (one level deep, never a grid in that grid)
+          a sysobject section can say in "options": "w": "80%|640px", "align": "left|center|right", "pad": px (the width, place and inner space of the live block)
           | {"missing": {"naam": "...", "doel": "...", "voorbeeldinhoud": {...}}}                                          a part for which no component exists (a component request)
 
 `check(model)` returns what is valid and what is missing (`needs`): a tag that is not in the component set, a column ratio, an option or a theme value that the system does not know. The creator
@@ -41,7 +44,7 @@ VERSION = 1
 COLS = ("1", "2", "3", "4", "2-1", "1-2", "3-1", "1-3", "1-2-1")  # the column ratios that a band of the creator knows
 MENU_ICONS = ("home", "hanger", "layers", "grid", "book", "heart", "user", "search", "bag", "star", "tag", "gift", "info", "mail", "calendar", "leaf")  # the icons of a menu item (frontend/components/MenuIcons.js)
 CHROME_TAGS = ("ui-navbar", "ui-footer")  # the header and the footer: made once by the system for every page, never a section of a page
-SUPPORTED_OPTIONS = {"layout", "style", "size", "ratio", "hover", "button", "show_sizes", "show_heart", "show_flag", "show_price", "show_summary", "show_stock", "filter_panel", "only", "autoplay"}  # settings of the shop object
+SUPPORTED_OPTIONS = {"layout", "style", "size", "ratio", "hover", "button", "show_sizes", "show_heart", "show_flag", "show_price", "show_summary", "show_stock", "filter_panel", "only", "autoplay", "w", "align", "pad"}  # settings of the shop object
 
 
 OPTION_VALUES = {"layout": ("grid", "rows", "carousel", "finder"), "style": ("card", "flat", "outline", "editorial"), "size": ("sm", "md", "lg"), "ratio": ("1/1", "4/3", "16/9", "3/4"), "hover": ("lift", "second", "plane", "none")}  # the choices of the shop object (webshop plugin, DESIGN_CHOICES)
@@ -118,9 +121,18 @@ def check(model, set_key=None):
                 m = s["missing"]
                 needs.append(_need("component", here, str(m.get("naam") or m.get("voorgesteld_type") or "?"), str(m.get("doel") or "")))
             elif s.get("layout") == "band":
-                if depth >= 1:
-                    needs.append(_need("columns", here, "a band inside a column", "a column of a band holds ONE component; several parts stacked in one column (a card with a hero, a bar and a carousel) need a container component"))
-                if s.get("cols") not in COLS:
+                if depth >= 2:  # a grid inside a column is a grid part of the editor (one level deep); a grid in that grid does not exist
+                    needs.append(_need("columns", here, "a grid inside a grid", "a grid inside a column is one level deep: put the parts side by side in that grid, or use a component"))
+                elif depth == 1 and str(s.get("cols")) not in ("2", "3", "4"):
+                    needs.append(_need("columns", here, f"column ratio {s.get('cols')!r} of a grid inside a column", "a grid inside a column knows: 2, 3, 4"))
+                w = str(s.get("width") or "default")
+                if not re.fullmatch(r"(default|50|60|70|80|90|100|[1-9][0-9]{2,3}px)", w):
+                    errors[f"{here} width"] = 'Use "default", a share 50-100 or a width in px ("720px").'
+                if s.get("balign") not in (None, "left", "center", "right"):
+                    errors[f"{here} balign"] = "Use left, center or right."
+                if s.get("v") not in (None, "top", "center", "bottom"):
+                    errors[f"{here} v"] = "Use top, center or bottom."
+                if depth == 0 and s.get("cols") not in COLS:
                     needs.append(_need("columns", here, f"column ratio {s.get('cols')!r}", "a band knows: " + ", ".join(COLS)))
             elif s.get("tag") in CHROME_TAGS:
                 errors[here] = f'{s["tag"]} is not a section: the system adds ONE header and ONE footer to every page (a second footer would show twice). Describe them with the theme (header_*, footer_*) and the menu.'
@@ -580,6 +592,9 @@ GENERATION_PARAMETERS = [  # the parameters that the master prompt advises, and 
     ("card_style", "free text (borderless ...)", "theme block_style (card, flat, outline, elevated); a card per component keeps its own style", "partial"),
     ("image_composition", "free text (layered ...)", "the components (collage, tiles, gallery); focal point per image: build prompt 03", "partial"),
     ("language", "en | nl | ...", "brief.lang and the languages of the site", "full"),
+    ("nested_grid", "a grid of components inside one column", "a cell of a band is itself a band (cols 2-4), one level deep: the grid part of the page editor", "full"),
+    ("block_width", "default | 50-100 % | px, left/centre/right, top/centre/bottom", "band width, balign and v: Block width in the Afmetingen tab of a block", "full"),
+    ("live_block_size", "width, inner space and place of a live block", "options w, align, pad of a sysobject section: the panel of a system object", "full"),
 ]
 
 
@@ -607,7 +622,9 @@ def master_prompt_short():
             "headings are in the language of the website; serif or italic display headings with plain sans-serif text are a font pair (serif-sans). "
             "EDITOR TOOLS: read a design as the page editor builds it: one panel behind all the sections is the content block (width as the header, the column or the page; a theme colour or own colour; round corners; inner space); "
             "the width of the content column is measured (600-1800 px); promises with icons directly under the header are the top block (first section, ui-usp-bar); a strip above the header is the top bar; "
-            "a section without a background in the design stays without one; the header and the footer follow the theme.")
+            "a section without a background in the design stays without one; the header and the footer follow the theme; "
+            "a group of components side by side inside one column (feature boxes under the hero text, tiles next to a text) is a GRID INSIDE THE COLUMN (a cell that is a band with cols 2-4, one level deep); "
+            "a band can be narrower than the page (Block width: 50-100 % or px) and stand left, centred or right with its content at the top, middle or bottom; a live block (system object) has its own width, inner space and place.")
 
 
 def hero_concept_of(model):

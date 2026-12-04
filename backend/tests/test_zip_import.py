@@ -296,3 +296,40 @@ def test_a_section_in_the_design_vocabulary_becomes_exact_rows():
     assert rows[1]["cells"][1]["items"][-1]["type"] == "button"
     # something outside the vocabulary: the AI builds the section
     assert DR.rows_for(find(parse_html('<main><section class="band-light"><div class="container"><table><tr><td>x</td></tr></table></div></section></main>'), "section")[0], C.parse_rules(css), {}) is None
+
+
+@pytest.mark.django_db
+def test_a_grid_inside_a_column_and_a_narrow_band_of_the_creator_become_a_grid_part_and_the_block_width():
+    """The creator writes a band with a grid of components inside one column and a narrower block (data-width): the importer keeps both."""
+    from siteimport_lib import cssfacts as C
+    from siteimport_lib import designrows as DR
+
+    from apps.core import sitecreator as SC
+    from apps.core.webtoolkit import find, parse_html
+
+    css = """.container{max-width:1100px;margin:0 auto}.cols{display:grid;gap:1.5rem}.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}h2{font-size:2rem}h3{font-size:1.2rem}p{margin:0 0 1rem}
+    .obj{max-width:640px;margin-left:auto;margin-right:auto;padding:24px 0}"""
+    inner = SC._grid_html({}, ["<h3>Een</h3><p>A</p>", "<h3>Twee</h3><p>B</p>"])
+    html = "<main>" + SC._band_html({"cols": "2", "width": "720px", "balign": "left", "v": "center"}, ["<h2>Welkom</h2><p>Tekst</p>", inner]).replace("<section", '<section id="x"') + "</main>"
+    sec = find(parse_html(html), "section")[0]
+    rows = DR.rows_for(sec, C.parse_rules(css), {})
+    assert rows and rows[0]["width"] == "720px" and rows[0]["balign"] == "left" and rows[0]["v"] == "center"
+    grid = rows[0]["cells"][1]["items"][0]
+    assert grid["type"] == "grid" and [len(r["cells"]) for r in grid["rows"]] == [2]
+    assert [i["type"] for i in grid["rows"][0]["cells"][0]["items"]] == ["heading", "text"]
+    sec2 = find(parse_html('<main><section id="y"><div class="container"><h2>Bestellen</h2><div class="obj"><div data-sysobject="easy2edit-orderform"></div></div></div></section></main>'), "section")[0]
+    obj = [i for r in DR.rows_for(sec2, C.parse_rules(css), {}) for c in r["cells"] for i in c["items"] if i["type"] == "sysobject"][0]
+    assert obj["w"] == "640px" and obj["align"] == "center" and obj["pad"] == {"t": 24, "b": 24}
+
+
+@pytest.mark.django_db
+def test_the_designer_allows_a_grid_inside_a_column_but_not_a_grid_inside_that_grid():
+    from apps.core import designmodel as D
+
+    band = lambda cells, **k: {"layout": "band", "cols": str(len(cells)), "cells": cells, **k}  # noqa: E731
+    one = {"model": D.MODEL, "pages": [{"file": "index.html", "sections": [band([{"tag": "ui-hero-split"}, band([{"tag": "ui-hero-split"}, {"tag": "ui-hero-split"}])], width="720px", balign="left", v="center")]}]}
+    r = D.check(one)
+    assert not r["errors"] and not [n for n in r["needs"] if n["kind"] == "columns"]
+    two = {"model": D.MODEL, "pages": [{"file": "index.html", "sections": [band([band([band([{"tag": "ui-hero-split"}, {"tag": "ui-hero-split"}]), {"tag": "ui-hero-split"}])])]}]}
+    assert any(n["what"] == "a grid inside a grid" for n in D.check(two)["needs"])
+    assert D.check({"model": D.MODEL, "pages": [{"file": "a.html", "sections": [band([{"tag": "ui-hero-split"}], width="wide")]}]})["errors"]

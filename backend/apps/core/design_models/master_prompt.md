@@ -598,6 +598,10 @@ The designer reads every design of the customer as the page editor of easy2edit 
 - **Top block** (Page pulldown → Top block): two to four short promises with small icons directly under the header; built as the first section (ui-usp-bar). A strip above the header is the top bar of the layout, never a section.
 - **Block backgrounds** (block → Background): a background colour (theme colour or own colour), a picture or video with a shade, or no background at all. A section without a background in the design stays without one; only a visibly coloured or tinted section gets a tinted band.
 - **Page theme** (Theme menu): the colours, fonts and shapes are the theme; the header and the footer follow it. An own theme is a copy that is kept with the website.
+- **Grid inside a column** (Elements → Grid, dropped into a column or a hero): a group of components side by side WITHIN one column of a band (two or three feature boxes under the text of a hero, a 2x2 grid of tiles next to a text). One level deep: never a grid inside that grid. In the model a cell of a band is then itself `{"layout": "band", "cols": "2|3|4", "cells": [...]}`.
+- **Ready-made grids** (Elements → Grid): columns, multi-row grids and examples (text and picture, three cards, four features, a photo gallery 3x2, a call to action); a design may use any of these structures.
+- **Block width** (block → Afmetingen → Block width): a band can be narrower than the page as a share (50–100 %) or a fixed width in px, placed left, centred or right, with its content at the top, in the middle or at the bottom. In the model: `"width": "720px"|"80"`, `"balign"`, `"v"` on the band.
+- **Live block size** (pencil of a system object): every system object (shop, order form, media slider, plugin part) has its look (standard, card, banner, compact), a width (auto, % or px), inner space, space above and below, and its place left, centre or right. In the model: `"options"` of the sysobject section can say `"w"`, `"align"`, `"pad"`.
 
 ## 20. Final instruction
 
