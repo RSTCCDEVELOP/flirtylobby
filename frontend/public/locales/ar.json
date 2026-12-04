@@ -10649,5 +10649,9 @@
   "Schermafbeelding live website": "لقطة شاشة للموقع المباشر",
   "Een schermafbeelding van de live website wordt gemaakt…": "يتم إنشاء لقطة شاشة للموقع المباشر…",
   "De schermafbeelding van de live website staat nu bij Design.": "لقطة شاشة الموقع المباشر موجودة الآن ضمن التصميم.",
-  "Het designbeeld is bijgewerkt.": "تم تحديث صورة التصميم."
+  "Het designbeeld is bijgewerkt.": "تم تحديث صورة التصميم.",
+  "Postiz (social media plannen en publiceren)": "Postiz (تخطيط ونشر وسائل التواصل الاجتماعي)",
+  "API-sleutel (Postiz → Settings → Developers → Public API)": "مفتاح API (Postiz → Settings → Developers → Public API)",
+  "Adres van je eigen Postiz-server (leeg = postiz.com)": "عنوان خادم Postiz الخاص بك (فارغ = postiz.com)",
+  "Het adres van de Postiz-server begint met https://": "يبدأ عنوان خادم Postiz بـ https://"
 }

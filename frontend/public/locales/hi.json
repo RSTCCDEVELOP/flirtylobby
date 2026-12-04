@@ -10649,5 +10649,9 @@
   "Schermafbeelding live website": "लाइव वेबसाइट का स्क्रीनशॉट",
   "Een schermafbeelding van de live website wordt gemaakt…": "लाइव वेबसाइट का स्क्रीनशॉट बनाया जा रहा है…",
   "De schermafbeelding van de live website staat nu bij Design.": "लाइव वेबसाइट का स्क्रीनशॉट अब डिज़ाइन में है।",
-  "Het designbeeld is bijgewerkt.": "डिज़ाइन चित्र अपडेट हो गया।"
+  "Het designbeeld is bijgewerkt.": "डिज़ाइन चित्र अपडेट हो गया।",
+  "Postiz (social media plannen en publiceren)": "Postiz (सोशल मीडिया योजना और प्रकाशन)",
+  "API-sleutel (Postiz → Settings → Developers → Public API)": "API कुंजी (Postiz → Settings → Developers → Public API)",
+  "Adres van je eigen Postiz-server (leeg = postiz.com)": "आपके अपने Postiz सर्वर का पता (खाली = postiz.com)",
+  "Het adres van de Postiz-server begint met https://": "Postiz सर्वर का पता https:// से शुरू होता है"
 }

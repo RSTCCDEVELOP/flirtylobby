@@ -10649,5 +10649,9 @@
   "Schermafbeelding live website": "Captura de la web en vivo",
   "Een schermafbeelding van de live website wordt gemaakt…": "Se está haciendo una captura de la web en vivo…",
   "De schermafbeelding van de live website staat nu bij Design.": "La captura de la web en vivo está ahora en Diseño.",
-  "Het designbeeld is bijgewerkt.": "La imagen de diseño se ha actualizado."
+  "Het designbeeld is bijgewerkt.": "La imagen de diseño se ha actualizado.",
+  "Postiz (social media plannen en publiceren)": "Postiz (planificar y publicar en redes sociales)",
+  "API-sleutel (Postiz → Settings → Developers → Public API)": "Clave API (Postiz → Settings → Developers → Public API)",
+  "Adres van je eigen Postiz-server (leeg = postiz.com)": "Dirección de tu propio servidor Postiz (vacío = postiz.com)",
+  "Het adres van de Postiz-server begint met https://": "La dirección del servidor Postiz empieza por https://"
 }

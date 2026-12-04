@@ -10649,5 +10649,9 @@
   "Schermafbeelding live website": "在线网站截图",
   "Een schermafbeelding van de live website wordt gemaakt…": "正在生成在线网站截图…",
   "De schermafbeelding van de live website staat nu bij Design.": "在线网站截图现已放入“设计”。",
-  "Het designbeeld is bijgewerkt.": "设计图片已更新。"
+  "Het designbeeld is bijgewerkt.": "设计图片已更新。",
+  "Postiz (social media plannen en publiceren)": "Postiz（社交媒体规划与发布）",
+  "API-sleutel (Postiz → Settings → Developers → Public API)": "API 密钥（Postiz → Settings → Developers → Public API）",
+  "Adres van je eigen Postiz-server (leeg = postiz.com)": "你自己的 Postiz 服务器地址（留空 = postiz.com）",
+  "Het adres van de Postiz-server begint met https://": "Postiz 服务器地址以 https:// 开头"
 }

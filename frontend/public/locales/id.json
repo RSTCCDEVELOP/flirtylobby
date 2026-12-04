@@ -10649,5 +10649,9 @@
   "Schermafbeelding live website": "Tangkapan layar situs live",
   "Een schermafbeelding van de live website wordt gemaakt…": "Tangkapan layar situs live sedang dibuat…",
   "De schermafbeelding van de live website staat nu bij Design.": "Tangkapan layar situs live sekarang ada di Desain.",
-  "Het designbeeld is bijgewerkt.": "Gambar desain telah diperbarui."
+  "Het designbeeld is bijgewerkt.": "Gambar desain telah diperbarui.",
+  "Postiz (social media plannen en publiceren)": "Postiz (rencanakan dan terbitkan media sosial)",
+  "API-sleutel (Postiz → Settings → Developers → Public API)": "Kunci API (Postiz → Settings → Developers → Public API)",
+  "Adres van je eigen Postiz-server (leeg = postiz.com)": "Alamat server Postiz milikmu (kosong = postiz.com)",
+  "Het adres van de Postiz-server begint met https://": "Alamat server Postiz diawali dengan https://"
 }

@@ -41,6 +41,22 @@ def test_pexels(c):
     return _http_get("https://api.pexels.com/v1/search?query=nature&per_page=1", {"Authorization": c["api_key"]})
 
 
+def postiz_base(c):
+    """The public API of Postiz: the cloud (api.postiz.com) or a self-hosted server (its root address + /api/public/v1)."""
+    root = str(c.get("base_url") or "").strip().rstrip("/")
+    if not root:
+        return "https://api.postiz.com/public/v1"
+    return root if "/public/v1" in root else root + "/api/public/v1"
+
+
+def test_postiz(c):
+    """Postiz (social media planning): list the connected channels with the key as it is (no Bearer)."""
+    root = str(c.get("base_url") or "").strip()
+    if root and not root.startswith(("https://", "http://")):
+        return False, "Het adres van de Postiz-server begint met https://"
+    return _http_get(postiz_base(c) + "/integrations", {"Authorization": str(c.get("api_key") or "").strip()})
+
+
 def test_unsplash(c):
     return _http_get("https://api.unsplash.com/search/photos?query=nature&per_page=1", {"Authorization": "Client-ID " + str(c["api_key"])})
 
@@ -310,6 +326,9 @@ PROVIDERS = {
     "brevo": {"label": "Brevo (nieuwsbrief)", "test": test_brevo, "fields": [f("api_key", "API-sleutel (Brevo → SMTP en API → API keys)", secret=True), f("list_id", "Lijst-ID (nummer van de lijst in Brevo)", required=False)]},
     "mailerlite": {"label": "MailerLite (nieuwsbrief)", "test": test_mailerlite, "fields": [f("api_key", "API-sleutel (MailerLite → Integrations → API)", secret=True), f("list_id", "Groep-ID (optioneel)", required=False)]},
     "pexels": {"label": "Pexels (gratis foto's en video's)", "test": test_pexels, "fields": [f("api_key", "API-sleutel (gratis aan te vragen op pexels.com/api)", secret=True)]},
+    "postiz": {"label": "Postiz (social media plannen en publiceren)", "test": test_postiz, "fields": [
+        f("api_key", "API-sleutel (Postiz → Settings → Developers → Public API)", secret=True),
+        f("base_url", "Adres van je eigen Postiz-server (leeg = postiz.com)", required=False)]},
     "unsplash": {"label": "Unsplash (gratis foto's, geen video's)", "test": test_unsplash, "fields": [f("api_key", "Access Key (gratis aan te vragen op unsplash.com/developers)", secret=True)]},
     "ecologi": {"label": "Ecologi (bomen planten)", "test": test_ecologi, "fields": [
         f("api_key", "API-sleutel (Ecologi → Integrations → API keys)", secret=True),
@@ -359,7 +378,7 @@ PROVIDERS = {
 KEY_URLS = {  # where a key is asked for, changed or bought (opens in another tab); a system without a page of its own has none
     "anthropic": "https://console.anthropic.com/settings/keys", "gemini": "https://aistudio.google.com/apikey", "openai": "https://platform.openai.com/api-keys", "elevenlabs": "https://elevenlabs.io/app/settings/api-keys",
     "s3": "https://console.aws.amazon.com/iam/home#/security_credentials", "mailchimp": "https://admin.mailchimp.com/account/api/", "brevo": "https://app.brevo.com/settings/keys/api", "mailerlite": "https://dashboard.mailerlite.com/integrations/api",
-    "pexels": "https://www.pexels.com/api/new/", "unsplash": "https://unsplash.com/oauth/applications", "ecologi": "https://ecologi.com/", "kvk": "https://developers.kvk.nl/", "stripe": "https://dashboard.stripe.com/apikeys",
+    "pexels": "https://www.pexels.com/api/new/", "unsplash": "https://unsplash.com/oauth/applications", "ecologi": "https://ecologi.com/", "postiz": "https://platform.postiz.com/settings", "kvk": "https://developers.kvk.nl/", "stripe": "https://dashboard.stripe.com/apikeys",
     "mollie": "https://my.mollie.com/dashboard/developers/api-keys", "postmark": "https://account.postmarkapp.com/servers", "bird": "https://app.bird.com/", "spryng": "https://portal.spryngsms.com/", "seven": "https://app.seven.io/settings/api",
     "google_login": "https://console.cloud.google.com/apis/credentials", "apple_login": "https://developer.apple.com/account/resources/identifiers/list/serviceId",
 }

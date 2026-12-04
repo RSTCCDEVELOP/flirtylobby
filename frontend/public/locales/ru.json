@@ -10649,5 +10649,9 @@
   "Schermafbeelding live website": "Скриншот живого сайта",
   "Een schermafbeelding van de live website wordt gemaakt…": "Создаётся скриншот живого сайта…",
   "De schermafbeelding van de live website staat nu bij Design.": "Скриншот живого сайта теперь в разделе «Дизайн».",
-  "Het designbeeld is bijgewerkt.": "Изображение дизайна обновлено."
+  "Het designbeeld is bijgewerkt.": "Изображение дизайна обновлено.",
+  "Postiz (social media plannen en publiceren)": "Postiz (планирование и публикация в соцсетях)",
+  "API-sleutel (Postiz → Settings → Developers → Public API)": "API-ключ (Postiz → Settings → Developers → Public API)",
+  "Adres van je eigen Postiz-server (leeg = postiz.com)": "Адрес вашего сервера Postiz (пусто = postiz.com)",
+  "Het adres van de Postiz-server begint met https://": "Адрес сервера Postiz начинается с https://"
 }

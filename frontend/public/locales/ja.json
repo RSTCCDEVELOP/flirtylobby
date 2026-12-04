@@ -10649,5 +10649,9 @@
   "Schermafbeelding live website": "公開サイトのスクリーンショット",
   "Een schermafbeelding van de live website wordt gemaakt…": "公開サイトのスクリーンショットを作成中…",
   "De schermafbeelding van de live website staat nu bij Design.": "公開サイトのスクリーンショットがデザインに追加されました。",
-  "Het designbeeld is bijgewerkt.": "デザイン画像を更新しました。"
+  "Het designbeeld is bijgewerkt.": "デザイン画像を更新しました。",
+  "Postiz (social media plannen en publiceren)": "Postiz（ソーシャルメディアの計画と公開）",
+  "API-sleutel (Postiz → Settings → Developers → Public API)": "APIキー（Postiz → Settings → Developers → Public API）",
+  "Adres van je eigen Postiz-server (leeg = postiz.com)": "独自の Postiz サーバーのアドレス（空欄 = postiz.com）",
+  "Het adres van de Postiz-server begint met https://": "Postiz サーバーのアドレスは https:// で始まります"
 }

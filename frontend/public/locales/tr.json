@@ -10649,5 +10649,9 @@
   "Schermafbeelding live website": "Canlı web sitesinin ekran görüntüsü",
   "Een schermafbeelding van de live website wordt gemaakt…": "Canlı web sitesinin ekran görüntüsü alınıyor…",
   "De schermafbeelding van de live website staat nu bij Design.": "Canlı web sitesinin ekran görüntüsü artık Tasarım'da.",
-  "Het designbeeld is bijgewerkt.": "Tasarım görseli güncellendi."
+  "Het designbeeld is bijgewerkt.": "Tasarım görseli güncellendi.",
+  "Postiz (social media plannen en publiceren)": "Postiz (sosyal medya planlama ve yayınlama)",
+  "API-sleutel (Postiz → Settings → Developers → Public API)": "API anahtarı (Postiz → Settings → Developers → Public API)",
+  "Adres van je eigen Postiz-server (leeg = postiz.com)": "Kendi Postiz sunucunun adresi (boş = postiz.com)",
+  "Het adres van de Postiz-server begint met https://": "Postiz sunucusunun adresi https:// ile başlar"
 }
