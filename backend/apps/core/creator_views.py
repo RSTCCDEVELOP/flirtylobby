@@ -120,9 +120,13 @@ def creator_quote(request, pk):
         return Response({"detail": "Deze offerte bestaat niet (meer)."}, status=404)
     if request.method == "GET":
         return Response(creator.quote_options(order))
+    by_customer = not creator.may_use(request.user)  # the customer himself: his reseller hears what he changed or that he approved
+    old = dict(order.data or {})
     try:
         if request.method == "PUT":
             creator.update_quote(order, request.data, request.user)
+            if by_customer:
+                _tell_reseller(order, old)
             return Response(creator.quote_options(order))
         if str(request.data.get("action") or "") != "accept":
             return Response({"detail": "Onbekende actie."}, status=400)
@@ -136,7 +140,16 @@ def creator_quote(request, pk):
         mailed = creator.mail(order)
     except Exception as e:  # noqa: BLE001 - the order is made; only the e-mail failed
         mail_error = str(e)[:300] or "De e-mail kon niet worden verstuurd."
+    if by_customer:
+        _tell_reseller(order, old, accepted=True)
     return Response({"order": creator.brief(order), "mailed": mailed, "mail_error": mail_error})
+
+
+def _tell_reseller(order, old, accepted=False):
+    try:
+        creator.mail_reseller(order, old, accepted=accepted)
+    except Exception:  # noqa: BLE001 - the change is saved; only the message to the reseller failed
+        logger.exception("Creator: the reseller of quote %s could not be told", order.pk)
 
 
 @api_view(["GET"])

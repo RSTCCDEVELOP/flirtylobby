@@ -565,6 +565,56 @@ def accept(order, user):
     return order
 
 
+LABELS = {"customer_type": "Soort klant", "site_name": "Naam van de website", "company_name": "Bedrijfsnaam", "frontend_url": "Adres van de website", "kvk": "KVK-nummer", "vat_id": "Btw-nummer",
+          "street": "Straat", "house_number": "Huisnummer", "postal_code": "Postcode", "city": "Plaats", "country": "Land", "contact_first_name": "Voornaam", "contact_last_name": "Achternaam",
+          "contact_email": "E-mail", "mobile": "Mobiel", "phone": "Telefoon", "preset": "Standaard installatie", "hosting": "Hosting", "renew_months": "Betalen per (maanden)", "license_until": "Licentie geldig tot"}
+
+
+def changes(old, new):
+    """What the customer changed in his quote: [(label, before, after)]."""
+    out = [(lbl, str(old.get(k) or "-"), str(new.get(k) or "-")) for k, lbl in LABELS.items() if str(old.get(k) or "") != str(new.get(k) or "")]
+    a, b = design_label(old.get("design")), design_label(new.get("design"))
+    if a != b or (old.get("design") or {}).get("text", "") != (new.get("design") or {}).get("text", "") or (old.get("design") or {}).get("sites") != (new.get("design") or {}).get("sites"):
+        out.append(("Design", a or "-", b or "-"))
+    return out
+
+
+def reseller_address(order):
+    """Where a message for the reseller of this order goes: its sales contact, else its general address, else who made the order."""
+    from .resellers import first_of, people_of
+
+    r = order.reseller
+    if r:
+        m = str(first_of(people_of(r.contacts), "sales").get("email") or "").strip() or (r.email or "").strip()
+        if "@" in m:
+            return m
+    m = getattr(order.created_by, "email", "") or ""
+    return m if "@" in m else ""
+
+
+def mail_reseller(order, old=None, accepted=False):
+    """Tell the reseller that the customer changed his quote (what changed) or approved it. -> the address, or "" (nothing to tell / nobody to tell)."""
+    from apps.communication import sending
+
+    from . import system
+
+    to = reseller_address(order)
+    d = order.data or {}
+    diff = changes(old or {}, d) if old is not None else []
+    if not to or (not accepted and not diff):
+        return ""
+    site = system.origin(system.get()["frontend_url"]).rstrip("/")
+    who = f"{d.get('contact_first_name', '')} {d.get('contact_last_name', '')}".strip() or d.get("contact_email", "")
+    what = f"{d.get('site_name') or ''}" + (f" ({d.get('company_name')})" if d.get("company_name") else "")
+    body = (f"{who} heeft " + ("de offerte akkoord gegeven" if accepted else "de offerte aangepast") + f" voor de easy2edit-website {what}.\n\n"
+            + ("Gewijzigd:\n" + "".join(f"- {l}: {a} → {b}\n" for l, a, b in diff) + "\n" if diff else "")
+            + (f"De order heeft nu installatiecode {order.code}; de klant heeft de code en de licentiesleutel per e-mail gekregen.\n" if accepted and order.code else "")
+            + (f"\nBekijk de offerte op {site}/dashboard/superadmin/creator.\n" if site else ""))
+    subject = ("Offerte akkoord: " if accepted else "Offerte aangepast door de klant: ") + (d.get("site_name") or "")
+    sending.send_email(to, subject[:150], body, force_real=True)
+    return to
+
+
 def login_text(order, site, to=""):
     """How the customer logs in: a new account gets a link to choose a password (and is logged in), an account with a password logs in as usual."""
     from apps.accounts import activation

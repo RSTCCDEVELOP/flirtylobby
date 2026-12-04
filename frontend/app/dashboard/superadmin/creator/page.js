@@ -112,6 +112,7 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
     setConf(c);
     const q = c.quote?.data || {};
     setF({ ...EMPTY, ...q, kind: "quote", send_mail: false, design: { ...EMPTY.design, files: [], sites: [], ...(q.design || {}) } });
+    setStep(steps.length - 1);  // the quote is filled in already: it opens on the overview, every step can be opened
   }) : api("/easy2edit/creator/").then((c) => { setConf(c); setF((x) => ({ ...x, preset: x.preset || c.presets?.[0]?.key || "", hosting: x.hosting || c.hosting?.[0]?.key || "", reseller_id: x.reseller_id || c.reseller_default || "" })); })).catch((e) => setMsg({ ok: false, text: errorText(e) }));
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const set = (k) => (e) => { const v = e?.target ? (e.target.type === "checkbox" ? e.target.checked : e.target.value) : e; setF((x) => ({ ...x, [k]: v })); setErrs((x) => ({ ...x, [k]: "" })); };
@@ -299,7 +300,7 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
 
       {tab === "new" && !done && (
         <section className="card" style={{ display: "grid", gap: "1rem" }}>
-          <ol className="wz-steps">{steps.map(([k, l], i) => <li key={k} className={step === i ? "on" : step > i ? "done" : ""}><button type="button" disabled={i > step} onClick={() => setStep(i)}><span className="wz-n">{step > i ? "✓" : i + 1}</span><span>{tx(l)}</span></button></li>)}</ol>
+          <ol className="wz-steps">{steps.map(([k, l], i) => <li key={k} className={step === i ? "on" : step > i ? "done" : ""}><button type="button" disabled={!customer && i > step} onClick={() => setStep(i)}><span className="wz-n">{step > i ? "✓" : i + 1}</span><span>{tx(l)}</span></button></li>)}</ol>
           {steps[step][0] === "site" && <>
             <div role="radiogroup" aria-label={tx("Soort klant")} className="preset-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))" }}>
               {[["company", "Bedrijf", "Een bedrijf of organisatie, met bedrijfsnaam en KVK-nummer.", IconBriefcase], ["private", "Privépersoon", "Een particulier: geen bedrijfsgegevens.", IconUser]].map(([k, l, desc, I]) => (

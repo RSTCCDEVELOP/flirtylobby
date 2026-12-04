@@ -383,3 +383,26 @@ def test_a_private_person_has_no_company_and_without_an_account_nothing_is_made(
     q = InstallOrder.objects.get(pk=res.json()["order"]["id"])
     assert q.person is None and q.entity is None and User.objects.count() == users and not Entity.objects.filter(name="Bakkerij Jansen BV").exists()
     assert "reseller" in mails[-1] and "account-activeren" not in mails[-1]
+
+
+def test_the_reseller_hears_what_the_customer_changed_and_that_he_approved(server, monkeypatch):
+    from apps.communication import sending
+
+    mails = []
+    monkeypatch.setattr(sending, "send_email", lambda to, subject, body, **kw: mails.append((to, subject, body)))
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    r = Reseller.objects.create(name="Studio2", email="info@studio2.nl", contacts=[{"role": "sales", "name": "Sam", "email": "sales@studio2.nl"}])
+    assert client(plus).post("/api/easy2edit/creator/", form(kind="quote", reseller_id=r.pk, send_mail=False), format="json").status_code == 201
+    o = InstallOrder.objects.get()
+    c = client(o.person)
+    data = c.get(f"/api/easy2edit/creator/quote/{o.pk}/").json()["quote"]["data"]
+    mails.clear()
+    assert c.put(f"/api/easy2edit/creator/quote/{o.pk}/", {**data, "city": "Amersfoort"}, format="json").status_code == 200
+    assert mails and mails[-1][0] == "sales@studio2.nl" and "Plaats: Utrecht → Amersfoort" in mails[-1][2]
+    n = len(mails)
+    assert c.put(f"/api/easy2edit/creator/quote/{o.pk}/", {**data, "city": "Amersfoort"}, format="json").status_code == 200
+    assert len(mails) == n  # nothing changed: no message
+    assert client(plus).put(f"/api/easy2edit/creator/quote/{o.pk}/", {**data, "city": "Zeist"}, format="json").status_code == 200
+    assert len(mails) == n  # the creator himself changed it: no message
+    assert c.post(f"/api/easy2edit/creator/quote/{o.pk}/", {"action": "accept"}, format="json").status_code == 200
+    assert mails[-1][0] == "sales@studio2.nl" and "akkoord" in mails[-1][1]
