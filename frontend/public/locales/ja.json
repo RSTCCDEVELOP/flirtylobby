@@ -10687,5 +10687,8 @@
   "Rij toevoegen": "行を追加",
   "Ruimte tussen de vakken": "セル間の余白",
   "Deze rij met de onderdelen erin verwijderen?": "この行と中のパーツを削除しますか？",
-  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "この列内のグリッド: 独自の列を持つ行。パーツをセルにドラッグするか、セルをクリックして要素から追加します。"
+  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "この列内のグリッド: 独自の列を持つ行。パーツをセルにドラッグするか、セルをクリックして要素から追加します。",
+  "Blokbreedte": "ブロックの幅",
+  "Van boven naar beneden": "上から下へ",
+  "Een vaste breedte in pixels": "ピクセル単位の固定幅"
 }

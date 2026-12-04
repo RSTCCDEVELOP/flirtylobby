@@ -10687,5 +10687,8 @@
   "Rij toevoegen": "Aggiungi riga",
   "Ruimte tussen de vakken": "Spazio tra le caselle",
   "Deze rij met de onderdelen erin verwijderen?": "Eliminare questa riga con gli elementi?",
-  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "Una griglia in questa colonna: righe con colonne proprie. Trascina gli elementi nelle caselle o clicca una casella e aggiungi da Elementi."
+  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "Una griglia in questa colonna: righe con colonne proprie. Trascina gli elementi nelle caselle o clicca una casella e aggiungi da Elementi.",
+  "Blokbreedte": "Larghezza del blocco",
+  "Van boven naar beneden": "Dall'alto in basso",
+  "Een vaste breedte in pixels": "Una larghezza fissa in pixel"
 }

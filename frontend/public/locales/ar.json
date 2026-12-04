@@ -10687,5 +10687,8 @@
   "Rij toevoegen": "إضافة صف",
   "Ruimte tussen de vakken": "المسافة بين الخانات",
   "Deze rij met de onderdelen erin verwijderen?": "حذف هذا الصف مع الأجزاء التي فيه؟",
-  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "شبكة في هذا العمود: صفوف بأعمدة خاصة. اسحب الأجزاء إلى الخانات أو انقر خانة وأضف عبر العناصر."
+  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "شبكة في هذا العمود: صفوف بأعمدة خاصة. اسحب الأجزاء إلى الخانات أو انقر خانة وأضف عبر العناصر.",
+  "Blokbreedte": "عرض الكتلة",
+  "Van boven naar beneden": "من الأعلى إلى الأسفل",
+  "Een vaste breedte in pixels": "عرض ثابت بالبكسل"
 }

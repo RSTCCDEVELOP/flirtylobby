@@ -10687,5 +10687,8 @@
   "Rij toevoegen": "पंक्ति जोड़ें",
   "Ruimte tussen de vakken": "खानों के बीच की जगह",
   "Deze rij met de onderdelen erin verwijderen?": "इस पंक्ति को इसके हिस्सों सहित हटाएँ?",
-  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "इस कॉलम में एक ग्रिड: अपने कॉलम वाली पंक्तियाँ। हिस्सों को खानों में खींचें, या किसी खाने पर क्लिक करके तत्वों से जोड़ें।"
+  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "इस कॉलम में एक ग्रिड: अपने कॉलम वाली पंक्तियाँ। हिस्सों को खानों में खींचें, या किसी खाने पर क्लिक करके तत्वों से जोड़ें।",
+  "Blokbreedte": "ब्लॉक की चौड़ाई",
+  "Van boven naar beneden": "ऊपर से नीचे",
+  "Een vaste breedte in pixels": "पिक्सेल में निश्चित चौड़ाई"
 }

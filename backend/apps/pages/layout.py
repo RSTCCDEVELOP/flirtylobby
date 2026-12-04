@@ -474,6 +474,11 @@ def _row_extra(r):
     anchor = re.sub(r"[^a-z0-9-]+", "-", str(r.get("anchor") or "").lower()).strip("-")[:40]
     if anchor:
         out["anchor"] = anchor  # the block can be opened with page-address#anchor
+    try:  # a fixed width of the block in pixels (Afmetingen > Blokbreedte > Pixels); it goes before the width in %
+        if r.get("wpx") not in (None, "", 0) and not r.get("screen"):
+            out["wpx"] = min(max(int(float(r["wpx"])), 120), 4000)
+    except (TypeError, ValueError):
+        pass
     if r.get("balign") in ("left", "center", "right"):
         out["balign"] = r["balign"]  # where the block stands on the page when it is narrower than the page (centre is the default)
     if r.get("glow") is False:

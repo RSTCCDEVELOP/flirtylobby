@@ -10687,5 +10687,8 @@
   "Rij toevoegen": "Додати ряд",
   "Ruimte tussen de vakken": "Відстань між клітинками",
   "Deze rij met de onderdelen erin verwijderen?": "Видалити цей ряд разом з елементами?",
-  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "Сітка в цій колонці: ряди з власними колонками. Перетягніть елементи в клітинки або виберіть клітинку й додайте через Елементи."
+  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "Сітка в цій колонці: ряди з власними колонками. Перетягніть елементи в клітинки або виберіть клітинку й додайте через Елементи.",
+  "Blokbreedte": "Ширина блоку",
+  "Van boven naar beneden": "Згори донизу",
+  "Een vaste breedte in pixels": "Фіксована ширина в пікселях"
 }

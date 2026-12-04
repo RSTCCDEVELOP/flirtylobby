@@ -10687,5 +10687,8 @@
   "Rij toevoegen": "Tambah baris",
   "Ruimte tussen de vakken": "Jarak antar kotak",
   "Deze rij met de onderdelen erin verwijderen?": "Hapus baris ini beserta isinya?",
-  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "Grid di kolom ini: baris dengan kolomnya sendiri. Seret bagian ke kotak, atau klik kotak lalu tambahkan lewat Elemen."
+  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "Grid di kolom ini: baris dengan kolomnya sendiri. Seret bagian ke kotak, atau klik kotak lalu tambahkan lewat Elemen.",
+  "Blokbreedte": "Lebar blok",
+  "Van boven naar beneden": "Dari atas ke bawah",
+  "Een vaste breedte in pixels": "Lebar tetap dalam piksel"
 }

@@ -10687,5 +10687,8 @@
   "Rij toevoegen": "Satır ekle",
   "Ruimte tussen de vakken": "Hücreler arası boşluk",
   "Deze rij met de onderdelen erin verwijderen?": "Bu satır içindekilerle birlikte silinsin mi?",
-  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "Bu sütunda bir ızgara: kendi sütunları olan satırlar. Parçaları hücrelere sürükle veya bir hücreye tıklayıp Öğeler'den ekle."
+  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "Bu sütunda bir ızgara: kendi sütunları olan satırlar. Parçaları hücrelere sürükle veya bir hücreye tıklayıp Öğeler'den ekle.",
+  "Blokbreedte": "Blok genişliği",
+  "Van boven naar beneden": "Yukarıdan aşağı",
+  "Een vaste breedte in pixels": "Piksel cinsinden sabit genişlik"
 }
