@@ -10690,5 +10690,7 @@
   "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "Una cuadrícula en esta columna: filas con sus propias columnas. Arrastra elementos a las casillas o haz clic en una casilla y añade desde Elementos.",
   "Blokbreedte": "Ancho del bloque",
   "Van boven naar beneden": "De arriba abajo",
-  "Een vaste breedte in pixels": "Un ancho fijo en píxeles"
+  "Een vaste breedte in pixels": "Un ancho fijo en píxeles",
+  "Fouten herstellen": "Corregir errores",
+  "De ontwerper past alleen de plekken met fouten aan; daarna wordt opnieuw gecontroleerd.": "El diseñador solo cambia los lugares con errores; después se vuelve a comprobar."
 }

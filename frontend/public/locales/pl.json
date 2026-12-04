@@ -10690,5 +10690,7 @@
   "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "Siatka w tej kolumnie: wiersze z własnymi kolumnami. Przeciągnij elementy do pól lub kliknij pole i dodaj przez Elementy.",
   "Blokbreedte": "Szerokość bloku",
   "Van boven naar beneden": "Od góry do dołu",
-  "Een vaste breedte in pixels": "Stała szerokość w pikselach"
+  "Een vaste breedte in pixels": "Stała szerokość w pikselach",
+  "Fouten herstellen": "Napraw błędy",
+  "De ontwerper past alleen de plekken met fouten aan; daarna wordt opnieuw gecontroleerd.": "Projektant zmienia tylko miejsca z błędami; potem wszystko jest sprawdzane ponownie."
 }

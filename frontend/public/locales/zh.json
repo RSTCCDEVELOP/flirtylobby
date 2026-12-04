@@ -10690,5 +10690,7 @@
   "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "此列中的网格：带自己列的行。把部件拖到格子里，或点击格子后通过元素添加。",
   "Blokbreedte": "区块宽度",
   "Van boven naar beneden": "从上到下",
-  "Een vaste breedte in pixels": "以像素为单位的固定宽度"
+  "Een vaste breedte in pixels": "以像素为单位的固定宽度",
+  "Fouten herstellen": "修复错误",
+  "De ontwerper past alleen de plekken met fouten aan; daarna wordt opnieuw gecontroleerd.": "设计师只修改有错误的地方；然后重新检查所有内容。"
 }

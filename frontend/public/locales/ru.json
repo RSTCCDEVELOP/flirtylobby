@@ -10690,5 +10690,7 @@
   "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "Сетка в этой колонке: ряды со своими колонками. Перетащите элементы в ячейки или выберите ячейку и добавьте через Элементы.",
   "Blokbreedte": "Ширина блока",
   "Van boven naar beneden": "Сверху вниз",
-  "Een vaste breedte in pixels": "Фиксированная ширина в пикселях"
+  "Een vaste breedte in pixels": "Фиксированная ширина в пикселях",
+  "Fouten herstellen": "Исправить ошибки",
+  "De ontwerper past alleen de plekken met fouten aan; daarna wordt opnieuw gecontroleerd.": "Дизайнер меняет только места с ошибками; затем всё проверяется заново."
 }

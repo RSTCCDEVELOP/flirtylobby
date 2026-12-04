@@ -357,7 +357,7 @@ function ImprovePopup({ onClose, onStart, busy }) {
 }
 
 // The check of a design: the report of the validator (the same one the import uses) grouped by severity; errors block the import, warnings do not. Missing components get their own block.
-function CheckReport({ rep, checking, onRecheck, job, onDesign, onLocate }) {
+function CheckReport({ rep, checking, onRecheck, job, onDesign, onLocate, onFix }) {
   const [pick, setPick] = useState({});
   const [busy, setBusy] = useState("");
   const [msg, setMsg] = useState(null);
@@ -369,7 +369,9 @@ function CheckReport({ rep, checking, onRecheck, job, onDesign, onLocate }) {
   const groups = [["fout", "Fouten", "Deze blokkeren het aanmaken"], ["waarschuwing", "Waarschuwingen", "Het aanmaken kan doorgaan"], ["info", "Info", ""]];
   return (
     <div style={{ display: "grid", gap: ".8rem" }}>
-      <div className={rep.fouten ? "alert" : "alert ok"}>{rep.fouten ? `${rep.fouten} ${tx("fouten")} · ${rep.waarschuwingen} ${tx("waarschuwingen")}` : `${tx("Geen fouten")} · ${rep.waarschuwingen || 0} ${tx("waarschuwingen")}`}</div>
+      <div className={rep.fouten ? "alert" : "alert ok"} style={{ display: "flex", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}><span style={{ flex: 1 }}>{rep.fouten ? `${rep.fouten} ${tx("fouten")} · ${rep.waarschuwingen} ${tx("waarschuwingen")}` : `${tx("Geen fouten")} · ${rep.waarschuwingen || 0} ${tx("waarschuwingen")}`}</span>
+        {rep.fouten > 0 && onFix && <button type="button" className="btn sm primary" disabled={checking} onClick={() => { const errs = all.filter((m) => m.ernst === "fout"); const pages = [...new Set(errs.map((m) => m.file))]; onFix("Herstel deze fouten van de controle, zonder de rest van het ontwerp te veranderen (vul lege teksten en knoppen in met passende inhoud, of laat een leeg onderdeel weg):\n" + errs.map((m) => `- ${m.file} ${m.pad}${m.component ? ` (${m.component})` : ""}: ${m.melding}`).join("\n"), pages.length === 1 ? pages[0] : ""); }} title={tx("De ontwerper past alleen de plekken met fouten aan; daarna wordt opnieuw gecontroleerd.")}>{tx("Fouten herstellen")}</button>}
+      </div>
       {groups.map(([k, l, h]) => {
         const list = all.filter((m) => m.ernst === k);
         return list.length > 0 && (
@@ -411,7 +413,7 @@ function CheckReport({ rep, checking, onRecheck, job, onDesign, onLocate }) {
 }
 
 // Alles aanmaken: when the design is good, the pages are made and filled at once. Choices: how, and which parts.
-function CreatePopup({ job, onClose, onCreate, onReview, onDesign, onLocate }) {
+function CreatePopup({ job, onClose, onCreate, onReview, onDesign, onLocate, onFix }) {
   const [tab, setTab] = useState("choices");
   const [rep, setRep] = useState(job.brief?.controle || null); // the check of the design in the page format (easy2edit-pagina@1): errors block "Alles aanmaken", warnings do not
   const [checking, setChecking] = useState(false);
@@ -499,7 +501,7 @@ function CreatePopup({ job, onClose, onCreate, onReview, onDesign, onLocate }) {
               </div>
             </div>
           )}
-          {step === "main" && tab === "check" && <CheckReport rep={rep} checking={checking} onRecheck={recheck} job={job} onLocate={onLocate} onDesign={(d) => { onDesign && onDesign(d); recheck(); }} />}
+          {step === "main" && tab === "check" && <CheckReport rep={rep} checking={checking} onRecheck={recheck} job={job} onLocate={onLocate} onFix={onFix} onDesign={(d) => { onDesign && onDesign(d); recheck(); }} />}
           {step === "main" && tab === "what" && (
             <div className="muted" style={{ display: "grid", gap: ".6rem" }}>
               <p style={{ margin: 0 }}>{`${n} ${tx("pagina's")} · ${photos} ${tx("foto's")}`}</p>
@@ -1751,7 +1753,7 @@ export function AiCreatorPopup({ jobId, onClose, onImport, onApply }) {
           <button type="button" className="pb-panelx" onClick={requestClose} aria-label={tx("Sluiten")}>×</button></div>
         {redoOpen && <RedoPopup busy={!!busy} onClose={() => setRedoOpen(false)} onNew={redesign} onImprove={improveNow} onFocus={() => { setRedoOpen(false); setImproveOpen(true); }} />}
         {improveOpen && <ImprovePopup onClose={() => setImproveOpen(false)} onStart={improve} busy={busy === "improve"} />}
-        {createOpen && job && <CreatePopup job={job} onDesign={merge} onLocate={locate} onClose={() => setCreateOpen(false)} onReview={() => { setCreateOpen(false); onImport(job); }} onCreate={(o) => { setCreateOpen(false); onApply(job, { ...o, off: job.modules_off_effective || job.brief?.modules_off || [] }); }} />}
+        {createOpen && job && <CreatePopup job={job} onDesign={merge} onLocate={locate} onFix={async (text, page) => { setCreateOpen(false); setErr(""); try { merge(await api(`/sitecreator/${jobId}/revise/`, { method: "POST", body: { text, page, images: [], lang: getLanguage() } })); } catch (x) { setErr(errorText(x)); } }} onClose={() => setCreateOpen(false)} onReview={() => { setCreateOpen(false); onImport(job); }} onCreate={(o) => { setCreateOpen(false); onApply(job, { ...o, off: job.modules_off_effective || job.brief?.modules_off || [] }); }} />}
         {!job && <p className="muted" style={{ padding: "1rem" }}>{err || <Loading />}</p>}
         {wizard && <Wizard key={job.id + (again ? "a" : "")} job={job} onJob={merge} onReload={() => reload(true)} onApply={onApply ? (o) => onApply(job, o) : undefined} onImprove={() => setImproveOpen(true)} onWorkspace={ready && job.status !== "draft" ? () => setAgain(false) : undefined} onGenerate={(j) => { setAgain(false); merge(j); }} />}
         {job && !wizard && (

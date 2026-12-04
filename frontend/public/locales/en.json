@@ -10724,5 +10724,7 @@
   "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "A grid in this column: rows with their own columns. Drag parts into the cells, or click a cell and add through Elements.",
   "Blokbreedte": "Block width",
   "Van boven naar beneden": "Top to bottom",
-  "Een vaste breedte in pixels": "A fixed width in pixels"
+  "Een vaste breedte in pixels": "A fixed width in pixels",
+  "Fouten herstellen": "Fix errors",
+  "De ontwerper past alleen de plekken met fouten aan; daarna wordt opnieuw gecontroleerd.": "The designer only changes the places with errors; then everything is checked again."
 }

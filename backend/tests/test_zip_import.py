@@ -384,3 +384,17 @@ def test_frame_margin_space_above_column():
     css = sc.frame_css(b)
     assert "padding-top: 20px" in css and "border-radius: 14px 14px 0 0" in css and ".pagebg-sides { padding: 20px" in css
     assert sc.theme_values(b).get("box_margin") == 20
+
+
+def test_extract_after_a_longer_list_reads_the_right_element():
+    """A list with more items than the template (4 cards instead of 3) moves the element after it: its props are still read (no empty eyebrow/heading errors)."""
+    from apps.core import pageformat as pf
+
+    comp = {"easy2edit_tag": "x-cards", "html": '<div class="g"><article class="c"><h3>A</h3><p>a</p></article><article class="c"><h3>B</h3><p>b</p></article>'
+            '<aside class="s"><span class="e">Eyebrow</span><h3>Kop</h3><p>Tekst</p></aside></div>'}
+    html = ('<div class="g">' + "".join(f'<article class="c"><h3>T{n}</h3><p>t{n}</p></article>' for n in range(4))
+            + '<aside class="s"><span class="e">Nieuw binnen</span><h3>Elke week</h3><p>Ontdek</p></aside></div>')
+    props = pf.extract(comp, html)
+    assert len(props["kaarten"]) == 4
+    vals = [v for k, v in props.items() if k != "kaarten"]
+    assert "Nieuw binnen" in vals and "Elke week" in vals and "Ontdek" in vals

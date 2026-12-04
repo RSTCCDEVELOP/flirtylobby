@@ -10690,5 +10690,7 @@
   "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "この列内のグリッド: 独自の列を持つ行。パーツをセルにドラッグするか、セルをクリックして要素から追加します。",
   "Blokbreedte": "ブロックの幅",
   "Van boven naar beneden": "上から下へ",
-  "Een vaste breedte in pixels": "ピクセル単位の固定幅"
+  "Een vaste breedte in pixels": "ピクセル単位の固定幅",
+  "Fouten herstellen": "エラーを修正",
+  "De ontwerper past alleen de plekken met fouten aan; daarna wordt opnieuw gecontroleerd.": "デザイナーはエラーのある箇所だけを変更し、その後もう一度チェックします。"
 }

@@ -254,10 +254,21 @@ def _at(root, path):
 
 def _extract(el, slots):
     props = {}
+    shifts = []  # (path of the parent, index of the list, extra items): a list with more (or fewer) items than the template moves the elements after it
+
+    def moved(path):
+        path = list(path)
+        for pp, at, d in shifts:
+            n = len(pp)
+            if len(path) > n and tuple(path[:n]) == pp and path[n] > at:
+                path[n] += d
+        return tuple(path)
+
     for s in slots:
         if s.kind == "lijst":
-            parent = _at(el, s.path[:-1]) if s.path else el
-            start = s.path[-1] if s.path else 0
+            path = moved(s.path)
+            parent = _at(el, path[:-1]) if path else el
+            start = path[-1] if path else 0
             if parent is None:
                 props[s.name] = []
                 continue
@@ -269,8 +280,10 @@ def _extract(el, slots):
                     break
                 items.append(_extract(k, s.item[n_ % len(s.item)]))
             props[s.name] = items
+            if s.start is not None and s.end is not None and len(items) != s.end - s.start:
+                shifts.append((tuple(path[:-1]), start, len(items) - (s.end - s.start)))
             continue
-        n = _at(el, s.path)
+        n = _at(el, moved(s.path))
         if n is None:
             props[s.name] = {"label": "", "href": ""} if s.kind == "link" else {"src": "", "alt": ""} if s.kind == "afbeelding" else ""
         elif s.kind == "text":

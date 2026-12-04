@@ -10690,5 +10690,7 @@
   "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "इस कॉलम में एक ग्रिड: अपने कॉलम वाली पंक्तियाँ। हिस्सों को खानों में खींचें, या किसी खाने पर क्लिक करके तत्वों से जोड़ें।",
   "Blokbreedte": "ब्लॉक की चौड़ाई",
   "Van boven naar beneden": "ऊपर से नीचे",
-  "Een vaste breedte in pixels": "पिक्सेल में निश्चित चौड़ाई"
+  "Een vaste breedte in pixels": "पिक्सेल में निश्चित चौड़ाई",
+  "Fouten herstellen": "त्रुटियाँ ठीक करें",
+  "De ontwerper past alleen de plekken met fouten aan; daarna wordt opnieuw gecontroleerd.": "डिज़ाइनर केवल त्रुटियों वाली जगहें बदलता है; फिर सब कुछ दोबारा जाँचा जाता है।"
 }

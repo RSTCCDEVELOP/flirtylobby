@@ -10690,5 +10690,7 @@
   "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "Une grille dans cette colonne : des rangées avec leurs propres colonnes. Fais glisser des éléments dans les cases, ou clique sur une case et ajoute via Éléments.",
   "Blokbreedte": "Largeur du bloc",
   "Van boven naar beneden": "De haut en bas",
-  "Een vaste breedte in pixels": "Une largeur fixe en pixels"
+  "Een vaste breedte in pixels": "Une largeur fixe en pixels",
+  "Fouten herstellen": "Corriger les erreurs",
+  "De ontwerper past alleen de plekken met fouten aan; daarna wordt opnieuw gecontroleerd.": "Le concepteur ne modifie que les endroits avec des erreurs ; ensuite tout est vérifié à nouveau."
 }
