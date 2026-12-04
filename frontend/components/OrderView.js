@@ -159,10 +159,10 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
 // The standard tasks of a stage as blocks. The team ticks them off with a click, and switches "Vrijgeven aan de klant" on for a task the customer must fill in:
 // the customer then sees its question and answers it in the block (it is ticked off and sent to the reseller as a message). Otherwise the customer only looks.
 function StageTasks({ o, staff, topic, busy, onTask, onAnswer, onInvoice }) {
-  const list = (o.stage_tasks || {})[topic] || [];
+  const ask = (o.task_ask || {})[topic] || [];
+  const list = ((o.stage_tasks || {})[topic] || []).filter((t) => staff || !t.hidden || ask.includes(t.key));  // a hidden task (the address, the SSL certificate) the customer sees only when the team asks him
   if (!list.length) return null;
   const done = (o.tasks || {})[topic] || [];
-  const ask = (o.task_ask || {})[topic] || [];
   const answers = (o.task_answers || {})[topic] || {};
   const ready = list.filter((t) => done.includes(t.key)).length;
   return (

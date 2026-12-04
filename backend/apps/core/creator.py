@@ -831,8 +831,8 @@ STAGE_TASKS = {
         {"key": "huisstijl", "label": "Huisstijl", "question": "Heb je een huisstijl (kleuren, lettertype) die we moeten gebruiken?"},
     ],
     "installatie": [
-        {"key": "dns", "label": "Adres wijst naar de server", "question": "Je adres wijst nog niet naar de server. Kun je dit laten aanpassen, of geef je ons toegang?"},
-        {"key": "ssl", "label": "SSL-certificaat", "question": ""},
+        {"key": "dns", "label": "Adres wijst naar de server", "question": "Je adres wijst nog niet naar de server. Kun je dit laten aanpassen, of geef je ons toegang?", "hidden": True},  # hidden: the customer sees it only when the team asks him
+        {"key": "ssl", "label": "SSL-certificaat", "question": "Het SSL-certificaat staat klaar. Opent je website met https:// en het slotje?", "hidden": True},
         {"key": "installatie", "label": "Installatie uitgevoerd", "question": ""},
     ],
     "inrichting": [
