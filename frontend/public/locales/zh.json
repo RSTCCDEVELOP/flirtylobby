@@ -10333,5 +10333,7 @@
   "Vul de naam in om een foto op internet te zoeken.": "填写姓名以在互联网上搜索照片。",
   "Wordt getoond op de openbare pagina Resellers. Sleep een afbeelding in het vak, kies er een uit de mediabibliotheek, of zoek het logo op de website van de reseller.": "显示在公开的经销商页面上。将图片拖到框中、从媒体库中选择，或在经销商网站上搜索标志。",
   "Zoek foto op internet": "在互联网上搜索照片",
-  "Zoek logo op de website": "在网站上搜索标志"
+  "Zoek logo op de website": "在网站上搜索标志",
+  "De reseller is nog niet opgeslagen. Nu opslaan en daarna de login maken?": "经销商尚未保存。现在保存，然后创建登录？",
+  "Opslaan en login maken": "保存并创建登录"
 }

@@ -187,13 +187,27 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
   const toggleLogin = async (p, on) => {
     setError(""); setShownPw(null); setNote("");
     const fail = (text) => setWork({ state: "error", title: on ? tx("Login maken") : tx("Login verwijderen"), text });
-    if (!saved) { fail(tx("Bewaar de reseller eerst.")); return; }
+    if (!saved && !on) return;
     if (on) {
       if (!String(p.email || "").trim()) { fail(tx("Een login heeft een e-mailadres nodig.")); return; }
       if (!String(p.first_name || "").trim() || !String(p.last_name || "").trim()) { fail(tx("Vul de voornaam en de achternaam in.")); return; }
+      let rid = r.id;
+      if (!saved) {  // a new reseller: ask to save it first, then the login is made
+        if (!(await confirmDialog(tx("De reseller is nog niet opgeslagen. Nu opslaan en daarna de login maken?"), { okLabel: tx("Opslaan en login maken"), cancelLabel: tx("Annuleren") }))) return;
+        const sv = await save();
+        if (!sv?.id) return;
+        rid = sv.id;
+        const had = (sv.logins || []).find((l) => l.email.toLowerCase() === p.email.trim().toLowerCase());
+        if (had) {  // saving made the login already
+          const nl = (sv.new_logins || []).find((l) => l.email.toLowerCase() === had.email.toLowerCase());
+          if (nl) rememberPw(had.id, had.email, nl.password, nl.sent);
+          setWork({ state: "done", title: tx("Login gemaakt"), text: nl?.sent ? tx("Het wachtwoord is per e-mail verstuurd.") : had.email, login: nl?.password ? { email: had.email, password: nl.password } : null });
+          return;
+        }
+      }
       setWork({ state: "busy", title: tx("Login maken"), text: tx("De login wordt gemaakt en het wachtwoord gemaild…") });
       try {
-        const x = await api(`/system/resellers/${r.id}/logins/`, { method: "POST", body: { email: p.email.trim(), name: `${p.first_name.trim()} ${p.last_name.trim()}`, function: p.function, phone: p.phone, mobile: p.mobile, access: "admin", otp: "email", all_sites: true, host: true, send: true } });
+        const x = await api(`/system/resellers/${rid}/logins/`, { method: "POST", body: { email: p.email.trim(), name: `${p.first_name.trim()} ${p.last_name.trim()}`, function: p.function, phone: p.phone, mobile: p.mobile, access: "admin", otp: "email", all_sites: true, host: true, send: true } });
         setR((v) => ({ ...v, logins: [...(v.logins || []), x.login] }));
         rememberPw(x.login.id, x.login.email, x.password, x.sent);
         setWork({ state: "done", title: tx("Login gemaakt"), text: x.sent ? tx("Het wachtwoord is per e-mail verstuurd.") : tx("Het wachtwoord is niet per e-mail verstuurd: geef het zelf door."), login: { email: x.login.email, password: x.password } });
@@ -233,9 +247,10 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
   const save = async () => {
     setBusy(true); setError(""); setErrs({}); setNote("");
     const body = { name: r.name, logo: r.logo || "", active: r.active, website: r.website, email: r.email, phone: r.phone, websites: r.websites, info: r.info, address: r.address, kvk: r.kvk, vat_id: r.vat_id, contacts: r.contacts, rst_share: Number(String(r.rst_share ?? "").replace(",", ".")) === Number(defShare) ? "" : (r.rst_share ?? ""), notes: r.notes };
-    try { const x = saved ? await api(`/system/resellers/${r.id}/`, { method: "PUT", body }) : await api("/system/resellers/", { method: "POST", body }); setR(x); setNote(tx("Opgeslagen.")); if (x.new_logins?.length) { const l = x.new_logins[0]; rememberPw(null, l.email, l.password, l.sent); setTab("logins"); } }
+    try { const x = saved ? await api(`/system/resellers/${r.id}/`, { method: "PUT", body }) : await api("/system/resellers/", { method: "POST", body }); setR(x); setNote(tx("Opgeslagen.")); if (x.new_logins?.length) { const l = x.new_logins[0]; rememberPw(null, l.email, l.password, l.sent); setTab("logins"); } setBusy(false); return x; }
     catch (e) { const er = e?.data?.errors || {}; setErrs(er); setError(Object.keys(er).length ? Object.values(er).map((m) => tx(m)).join(" ") : errorText(e)); if (er.name) setTab("data"); else if (Object.keys(er).some((k) => k.startsWith("contact_"))) setTab("contact"); else if (er.rst_share) setTab("margin"); }
     setBusy(false);
+    return null;
   };
   const setSites = async (ids) => { try { setR(await api(`/system/resellers/${r.id}/sites/`, { method: "PUT", body: { site_ids: ids } })); } catch (e) { setError(errorText(e)); } };
   const addLogin = async (body) => {  // -> true when it worked
