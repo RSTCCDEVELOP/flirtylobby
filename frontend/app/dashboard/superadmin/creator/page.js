@@ -99,7 +99,7 @@ export default function Creator() {
     <label className={errs[k] ? "invalid" : ""}>{tx(label)}<input value={f[k] || ""} onChange={set(k)} {...props} />{errs[k] && <small className="err">{tx(errs[k])}</small>}</label>
   );
   const fillFromKvk = (k) => { const v = (x) => String(x || "").trim(); setF((o) => ({ ...o, company_name: v(k.company_name) || o.company_name, kvk: v(k.registration_no) || o.kvk, street: v(k.street) || o.street, house_number: v(k.house_number) || o.house_number,
-    postal_code: v(k.postal_code) || o.postal_code, city: v(k.city) || o.city, country: v(k.country) || o.country, phone: o.phone || v(k.phone), contact_email: o.contact_email || v(k.email),
+    postal_code: v(k.postal_code) || o.postal_code, city: v(k.city) || o.city, country: v(k.country) || o.country, phone: o.phone || v(k.phone), contact_email: o.contact_email || v(k.email), vat_id: o.vat_id || v(k.vat_no),
     frontend_url: o.frontend_url || v(k.website).replace(/^https?:\/\//i, "").replace(/\/+$/, ""), site_name: o.site_name || v(k.company_name) })); };
   // The Contact step: look for the company on the internet (its website: e-mail, phone, VAT number) and fill in what is found and still empty; else a message.
   const [web, setWeb] = useState({ busy: false, msg: null });

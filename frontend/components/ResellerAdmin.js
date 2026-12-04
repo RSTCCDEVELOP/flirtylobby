@@ -14,6 +14,7 @@ import { confirmDialog } from "../lib/dialog";
 import { tx } from "../lib/t";
 import KitScope from "../lib/ui-kit/KitScope";
 import { IconCheck, IconEdit, IconTrash, IconX } from "./Icons";
+import KvkSearch from "./KvkSearch";
 import Loading from "./Loading";
 import PhoneInput from "./PhoneInput";
 import SmallEditor from "./SmallEditor";
@@ -148,6 +149,13 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
       setWork({ state: "done", title: tx("Login verwijderd"), text: l.email });
     } catch (e) { fail(errorText(e)); }
   };
+  // Search KVK (as in the easy2edit creator): the name, the KVK number and the address come from the Handelsregister; website, e-mail, phone and VAT number are filled in when empty
+  const fillFromKvk = (k) => {
+    const v = (x) => String(x || "").trim();
+    setR((o) => ({ ...o, name: v(k.company_name) || o.name, kvk: v(k.registration_no) || o.kvk, vat_id: o.vat_id || v(k.vat_no),
+      address: { ...(o.address || {}), ...Object.fromEntries(["street", "house_number", "postal_code", "city", "country"].filter((x) => v(k[x])).map((x) => [x, v(k[x])])) },
+      website: o.website || (v(k.website) ? (/^https?:\/\//i.test(v(k.website)) ? v(k.website) : `https://${v(k.website)}`) : ""), email: o.email || v(k.email), phone: o.phone || v(k.phone) }));
+  };
   const addPerson = () => { const np = { id: `n${Date.now()}`, role: ["sales", "financial", "support"].find((k) => !people.some((p) => p.role === k)) || "other", first_name: "", last_name: "", function: "", email: "", phone: "", mobile: "", same_address: true, address: {} }; setPeople([...people, np]); setOpenP(np.id); };
   const save = async () => {
     setBusy(true); setError(""); setErrs({}); setNote("");
@@ -201,6 +209,10 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
               {tab === "data" && (
                 <div className="e2e-stack" style={{ gap: "1.6rem" }}>
                   <Section title="Bedrijf" hint="De naam waaronder de reseller bekend is en of hij op de pagina Resellers getoond wordt.">
+                    <div style={{ display: "flex", alignItems: "center", gap: ".8rem", flexWrap: "wrap", padding: ".6rem .8rem", marginBottom: ".8rem", borderRadius: 10, background: "color-mix(in srgb, var(--blue) 6%, transparent)" }}>
+                      <KvkSearch canEdit asButton noPersons initial={r.name} onFill={fillFromKvk} />
+                      <span className="e2e-hint" style={{ flex: "1 1 240px" }}>{tx("Zoek het bedrijf in het Handelsregister (KVK): de naam, het KVK-nummer en het adres worden ingevuld.")}</span>
+                    </div>
                     <div className="e2e-grid" style={{ "--e2e-min": "230px" }}>
                   <div className="e2e-field" style={{ gridColumn: "1 / -1" }}><label className="e2e-label" htmlFor="rs-name"><span>{tx("Naam van de reseller")} <span style={{ color: "var(--e2e-danger)" }}>*</span></span></label>
                     <input id="rs-name" className={`e2e-input${errs.name ? " e2e-input--error" : ""}`} value={r.name} onChange={(e) => set("name", e.target.value)} />{errs.name && <span className="e2e-error">{tx(errs.name)}</span>}</div>
