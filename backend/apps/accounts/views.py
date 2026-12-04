@@ -184,7 +184,9 @@ def login_verify(request):
     if not user:
         return Response({"detail": "Inlogsessie verlopen, log opnieuw in."}, status=status.HTTP_400_BAD_REQUEST)
     use_app = user.twofa_method == "app" and not email_verify
-    if not (twofa.check_app_code if use_app else twofa.check_code)(user, request.data.get("code", "")):
+    from . import devcode  # 000-000 on a local development installation only (DEBUG + local address); never live
+
+    if not (devcode.ok(request, request.data.get("code", "")) or (twofa.check_app_code if use_app else twofa.check_code)(user, request.data.get("code", ""))):
         logger.warning("Failed 2FA code for %s", user.email)
         return Response({"detail": "Onjuiste of verlopen code."}, status=status.HTTP_400_BAD_REQUEST)
     if email_verify or user.twofa_method == "email":  # a code that arrived by e-mail proves the address

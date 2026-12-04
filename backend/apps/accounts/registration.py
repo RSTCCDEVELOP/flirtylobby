@@ -317,7 +317,9 @@ def verify(request):
     max_attempts = security.get()["twofa"]["max_attempts"]
     if p.decoy or not p.code_hash or not p.code_expires or p.code_expires < timezone.now() or p.attempts >= max_attempts:
         return wrong
-    if not hmac.compare_digest(p.code_hash, _hash(p, str(request.data.get("code") or "").strip())):
+    from . import devcode  # 000-000 on a local development installation only (DEBUG + local address); never live
+
+    if not devcode.ok(request, request.data.get("code")) and not hmac.compare_digest(p.code_hash, _hash(p, str(request.data.get("code") or "").strip())):
         p.attempts += 1
         p.save(update_fields=["attempts"])
         return wrong
