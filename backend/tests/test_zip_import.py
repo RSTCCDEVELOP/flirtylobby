@@ -340,7 +340,7 @@ def test_frame_of_customer_design_makes_boxed_site():
     from apps.core import sitecreator as sc
 
     fr = sc.frame_of({"width": 1100, "page_bg": "#5A0F1E", "photos": "sides", "radius": 24, "shadow": "soft"})
-    assert fr == {"width": 1100, "page_bg": "#5a0f1e", "photos": "sides", "radius": 24, "shadow": "soft"}
+    assert fr == {"width": 1100, "page_bg": "#5a0f1e", "photos": "sides", "radius": 24, "shadow": "soft", "margin": 16}
     assert sc.frame_of({"photos": "sides"}) == {}
     b = {"name": "Test", "frame": fr}
     assert sc.max_width_of(b) == 1100
@@ -373,3 +373,14 @@ def test_frame_from_material_brief():
     b = sc.clean_brief({"frame": {"width": 960, "page_bg": "#692323", "photos": "sides", "radius": 14, "shadow": "soft"}, "header_wide": True}, {"name": "X", "header_wide": True, "footer_wide": True})
     assert b["frame"]["photos"] == "sides" and b["header_wide"] is False and b["footer_wide"] is False
     assert "body > header { max-width: 960px" in sc.layout_css(b)
+
+
+def test_frame_margin_space_above_column():
+    """The space above the boxed column (the page background above the header) is read and applied, also to the live theme (box_margin)."""
+    from apps.core import sitecreator as sc
+
+    b = {"name": "X", "frame": sc.frame_of({"width": 960, "page_bg": "#692323", "photos": "sides", "radius": 14, "shadow": "soft", "margin": 20})}
+    assert b["frame"]["margin"] == 20 and sc.frame_of({"width": 960})["margin"] == 16
+    css = sc.frame_css(b)
+    assert "padding-top: 20px" in css and "border-radius: 14px 14px 0 0" in css and ".pagebg-sides { padding: 20px" in css
+    assert sc.theme_values(b).get("box_margin") == 20
