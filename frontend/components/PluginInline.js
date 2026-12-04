@@ -62,6 +62,16 @@ export function scopeCss(text) {
 }
 const absUrls = (css, base) => css.replace(/url\(\s*(['"]?)([^)'"]+)\1\s*\)/g, (m, q, u) => (/^(data:|https?:|\/\/|#|blob:)/i.test(u.trim()) ? m : `url("${new URL(u.trim(), base).href}")`));
 
+// What window.system is after an inline plugin page is gone: a MutationObserver, timer or listener that the page left behind (on the document) still finds a system,
+// that does nothing (no "Can't find variable: system" on the next page). Its promises never settle, so no late callback of the old page runs.
+const NEVER = () => new Promise(() => {});
+const INERT_SYSTEM = Object.freeze({
+  inert: true, ready: NEVER(), api: NEVER, upload: NEVER, confirm: NEVER, pickMedia: NEVER, editHtml: NEVER, aiCredit: NEVER, consent: NEVER,
+  t: (s, ...a) => String(s ?? "").replace(/\{(\d+)\}/g, (m, i) => (a[i] !== undefined ? String(a[i]) : m)),
+  store: Object.freeze({ get: NEVER, set: NEVER, remove: NEVER }),
+  go() {}, resize() {}, bleed() {}, loaded() {}, openAdmin() {}, portal: () => document.createElement("div"),
+});
+
 // ── The page of a plugin inside the dashboard itself (no frame): opt-in with "inline": true in plugin.json, only for first-party, signed plugins.
 // The markup goes into one container, the css is limited to it, the scripts run as normal global scripts with window.system as the host's own SDK.
 export default function PluginInline({ name, file = "", title, route = null, bare = false, onWrite = null, keep = false }) {
@@ -191,7 +201,7 @@ export default function PluginInline({ name, file = "", title, route = null, bar
         added.forEach((k) => {  // a var of a classic script cannot be deleted: it is emptied (or put back to what it was)
           try { if (before.has(k)) window[k] = before.get(k); else if (!delete window[k]) window[k] = undefined; } catch { try { window[k] = undefined; } catch {} }
         });
-        if (window.system === system) { if (prevSystem === undefined) delete window.system; else window.system = prevSystem; }
+        if (window.system === system) window.system = prevSystem === undefined ? INERT_SYSTEM : prevSystem;  // (a listener or observer the page left behind still finds a system that does nothing)
       });
       if (failed) console.error(failed);
       release();
