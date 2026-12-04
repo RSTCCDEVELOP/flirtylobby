@@ -63,12 +63,6 @@
    "name": "KVK Handelsregister (Nederlandse bedrijven zoeken)",
    "superadmin_only": true,
    "always_on": true
-  },
-  {
-   "slug": "seven",
-   "provider": "seven",
-   "name": "seven.io (sms)",
-   "superadmin_only": true
   }
  ]
 }
