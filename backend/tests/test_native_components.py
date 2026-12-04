@@ -376,3 +376,26 @@ def test_a_system_object_becomes_an_object_part_with_its_width_and_space():
     it = importer._rows_from_ai(rows, ctx)[0]["cells"][0]["items"][0]
     assert it["type"] == "object" and it["ref"] == "easy2edit-orderform"
     assert it["style"] == {"align": "center", "mt": 1.0, "w": "80%", "pad": {"t": 20, "b": 20}}
+
+
+@pytest.mark.django_db
+def test_overwritten_page_is_made_completely_empty_and_comes_back():
+    """Alles aanmaken over an existing page: the page is first made COMPLETELY empty (blocks, own theme, content block, page background, top block, design);
+    the backup puts it all back when the import is removed."""
+    from types import SimpleNamespace
+
+    from apps.pages.models import Page, PageLayout
+    from siteimport_lib import importer
+
+    pg = Page.objects.create(key="wipe-test", kind="content", title={"nl": "Test"}, setup={"theme": "own", "content": {"width": "header", "bg": "ok"}},
+                             background={"type": "image", "media": 1}, topblock={"kind": "x"}, design="<p>old</p>")
+    PageLayout.objects.create(key="wipe-test", data={"rows": [{"id": "r1", "cells": []}]})
+    backups = []
+    fresh = importer._wipe_page(SimpleNamespace(tag="import:999", id=999), pg, backups)
+    assert fresh.setup == {} and fresh.background == {} and fresh.topblock == {} and fresh.design == ""
+    assert not PageLayout.objects.filter(key="wipe-test").exists()
+    assert backups[0]["setup"]["content"]["bg"] == "ok" and backups[0]["background"]["media"] == 1
+    importer._restore_backup(backups, "wipe-test")
+    pg.refresh_from_db()
+    assert pg.setup["theme"] == "own" and pg.topblock == {"kind": "x"} and pg.design == "<p>old</p>"
+    assert PageLayout.objects.filter(key="wipe-test").exists()
