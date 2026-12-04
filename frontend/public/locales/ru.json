@@ -10636,5 +10636,10 @@
   "Nog geen projecten. Maak er een met Nieuwe order.": "Проектов пока нет. Создайте через «Новый заказ».",
   "De gekoppelde mensen zijn opgeslagen.": "Привязанные люди сохранены.",
   "Alle projecten": "Все проекты",
-  "{0} mensen": "{0} чел."
+  "{0} mensen": "{0} чел.",
+  "Op mijn dashboard tonen": "Показывать на моей панели",
+  "De order van je dashboard halen? Je vindt hem terug onder Mijn bestellingen, en op de orderpagina zet je hem weer terug.": "Убрать заказ с панели? Он останется в разделе «Мои заказы», а на странице заказа его можно вернуть.",
+  "Van dashboard halen": "Убрать с панели",
+  "Implementatie": "Внедрение",
+  "Geen bestellingen met dit filter.": "Нет заказов с этим фильтром."
 }

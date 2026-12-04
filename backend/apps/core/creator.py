@@ -1174,7 +1174,7 @@ def mine(user, lang="nl"):
     out = []
     for o in qs:
         b = {**brief(o), **labels_for(o)}
-        out.append({"how": how_lines(o.data or {}, names_for(o.data or {}, o.reseller), lang if lang in HOW else "en"), **{k: b[k] for k in ("id", "kind", "design", "code", "licence", "status", "site_name", "company_name", "frontend_url", "preset", "hosting", "preset_label", "hosting_label", "contact", "contact_email", "tasks", "task_ask", "task_answers", "stage_tasks", "completed_at", "invoice_sent", "renew_months", "license_until", "site", "created_at", "expires_at", "used_at", "stage", "updates", "stages", "reseller")}})
+        out.append({"how": how_lines(o.data or {}, names_for(o.data or {}, o.reseller), lang if lang in HOW else "en"), "on_dashboard": user.pk not in ((o.data or {}).get("off_dashboard") or []), **{k: b[k] for k in ("id", "kind", "design", "code", "licence", "status", "site_name", "company_name", "frontend_url", "preset", "hosting", "preset_label", "hosting_label", "contact", "contact_email", "tasks", "task_ask", "task_answers", "stage_tasks", "completed_at", "invoice_sent", "renew_months", "license_until", "site", "created_at", "expires_at", "used_at", "stage", "updates", "stages", "reseller")}})
     return out
 
 
@@ -1211,6 +1211,31 @@ def orders_for(user):
             r = fixed_reseller(user)
             qs = qs.filter(reseller=r) | qs.filter(created_by=user) if r else qs.filter(created_by=user)
     return list(qs.order_by("-created_at")[:200])
+
+
+def set_dashboard(order, user, show):
+    """The customer removes the tile of his order from his dashboard (or puts it back); the order stays under Mijn bestellingen."""
+    d = dict(order.data or {})
+    off = [x for x in (d.get("off_dashboard") or []) if x != user.pk]
+    d["off_dashboard"] = off if show else [*off, user.pk]
+    order.data = d
+    order.save(update_fields=["data"])
+    return order
+
+
+def my_implementations(user):
+    """The implementations (creator orders) of this person, as rows of Mijn bestellingen. Only on a main site (the easy2edit server)."""
+    from . import sitemanager
+
+    if not sitemanager.server_enabled() or not getattr(user, "is_authenticated", False):
+        return []
+    out = []
+    for o in mine(user):
+        st = {x["key"]: x["label"] for x in o.get("stages") or []}
+        label = "Offerte" if o["kind"] == "quote" else "Project afgerond" if o.get("completed_at") else st.get(o.get("stage"), o.get("stage") or "")
+        out.append({"number": o.get("site_name") or o.get("frontend_url") or f"#{o['id']}", "kind": "implementation", "status": "quote" if o["kind"] == "quote" else "done" if o.get("completed_at") else (o.get("stage") or ""), "status_label": label,
+                    "created_at": o.get("created_at"), "total": None, "currency": "EUR", "go": "/dashboard/mijn-order", "on_dashboard": o.get("on_dashboard", True), "id": o["id"]})
+    return out
 
 
 def team_people(user, order=None):

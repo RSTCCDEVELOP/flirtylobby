@@ -10,15 +10,23 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api } from "../lib/api";
+import { confirmDialog } from "../lib/dialog";
 import { tx } from "../lib/t";
-import { IconRocket } from "./Icons";
+import { IconRocket, IconX } from "./Icons";
 
 // The tile on the dashboard of a customer of the easy2edit creator: the status of his order / the implementation of his website. Only when he has one (on the easy2edit server).
 export default function MyOrderTile() {
   const [orders, setOrders] = useState([]);
   const [work, setWork] = useState([]);  // the team (a reseller or a superadmin): the orders that are not delivered yet
   useEffect(() => { api("/easy2edit/creator/mine/").then((r) => { setOrders(r?.orders || []); setWork(r?.work || []); }).catch(() => setOrders([])); }, []);
-  return <>{!!orders.length && <Own orders={orders} />}{!!work.length && <Work work={work} />}</>;
+  const shown = orders.filter((o) => o.on_dashboard !== false);  // the customer can take the tile off his dashboard: the order stays under Mijn bestellingen
+  const hide = async () => {
+    if (!(await confirmDialog(tx("De order van je dashboard halen? Je vindt hem terug onder Mijn bestellingen, en op de orderpagina zet je hem weer terug."), { okLabel: tx("Van dashboard halen") }))) return;
+    const ids = shown.map((o) => o.id);
+    setOrders((x) => x.map((o) => (ids.includes(o.id) ? { ...o, on_dashboard: false } : o)));
+    await Promise.all(ids.map((id) => api(`/easy2edit/creator/mine/${id}/dashboard/`, { method: "POST", body: { show: false } }).catch(() => {})));
+  };
+  return <>{!!shown.length && <Own orders={shown} onHide={hide} />}{!!work.length && <Work work={work} />}</>;
 }
 
 // The orders that the team still works on, until they are delivered: the newest message first; a mark where the customer waits for an answer.
@@ -50,7 +58,7 @@ function Work({ work }) {
 }
 
 // The customer: his own order (the first one), with the stage it is in.
-function Own({ orders }) {
+function Own({ orders, onHide }) {
   const o = orders[0];
   const st = o.stages || [];
   const at = Math.max(0, st.findIndex((x) => x.key === o.stage));
@@ -64,6 +72,7 @@ function Own({ orders }) {
         <span className="dot-bar" aria-hidden="true"><i style={{ width: `${((at + 1) / Math.max(1, st.length)) * 100}%` }} /></span>
       </span>
       <span className="btn sm primary">{o.kind === "quote" ? tx("Offerte bekijken") : tx("Bekijken")}</span>
+      <button type="button" className="icon-btn" title={tx("Van dashboard halen")} aria-label={tx("Van dashboard halen")} onClick={(e) => { e.preventDefault(); e.stopPropagation(); onHide(); }}><IconX width={16} height={16} /></button>
     </Link>
   );
 }

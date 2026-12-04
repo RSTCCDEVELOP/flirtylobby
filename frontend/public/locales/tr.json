@@ -10636,5 +10636,10 @@
   "Nog geen projecten. Maak er een met Nieuwe order.": "Henüz proje yok. Yeni sipariş ile bir tane oluştur.",
   "De gekoppelde mensen zijn opgeslagen.": "Bağlı kişiler kaydedildi.",
   "Alle projecten": "Tüm projeler",
-  "{0} mensen": "{0} kişi"
+  "{0} mensen": "{0} kişi",
+  "Op mijn dashboard tonen": "Panelimde göster",
+  "De order van je dashboard halen? Je vindt hem terug onder Mijn bestellingen, en op de orderpagina zet je hem weer terug.": "Sipariş panelinden kaldırılsın mı? Siparişlerim altında bulursun, sipariş sayfasından geri ekleyebilirsin.",
+  "Van dashboard halen": "Panelden kaldır",
+  "Implementatie": "Uygulama",
+  "Geen bestellingen met dit filter.": "Bu filtreyle sipariş yok."
 }

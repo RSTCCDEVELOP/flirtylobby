@@ -54,6 +54,16 @@ export default function MyOrder() {
     try { await api(`/easy2edit/creator/mine/${o.id}/task/`, { method: "POST", body: { stage, key } }); setOk(tx("Je akkoord is doorgegeven aan je reseller.")); await poll(); return true; }
     catch (e) { setMsg(errorText(e)); return false; } finally { setBusy(false); }
   };
+  const dashboard = async (o, show) => {  // the tile of the order on the dashboard: off (the order stays under Mijn bestellingen) or back on
+    setOrders((x) => x.map((y) => (y.id === o.id ? { ...y, on_dashboard: show } : y)));
+    try { await api(`/easy2edit/creator/mine/${o.id}/dashboard/`, { method: "POST", body: { show } }); } catch (e) { setMsg(errorText(e)); load(); }
+  };
+  const onDash = (o) => (
+    <label className="check" style={{ display: "inline-flex", alignItems: "center", gap: ".45rem", margin: 0, fontWeight: 500 }}>
+      <span className="switch"><input type="checkbox" checked={o.on_dashboard !== false} onChange={(e) => dashboard(o, e.target.checked)} /><span /></span>
+      <span>{tx("Op mijn dashboard tonen")}</span>
+    </label>
+  );
   const pdf = (o) => downloadFile(`/easy2edit/creator/${o.id}/pdf/?lang=${getLanguage()}`, orderPdfName(o.code, o.company_name, o.frontend_url)).catch((e) => setMsg(errorText(e)));
   return (
     <div style={{ display: "grid", gap: "1rem" }}>
@@ -89,7 +99,7 @@ export default function MyOrder() {
             </div>
           </section>
         );
-        return <OrderView key={o.id} o={o} busy={busy} onPoll={o.id === orders.find((x) => x.kind !== "quote")?.id ? poll : undefined} onMessage={(m) => message(o, m)} onAnswer={(stage, key) => answer_(o, stage, key)} actions={<button type="button" className="btn" onClick={() => pdf(o)}>{tx("PDF om te printen")}</button>} />;
+        return <OrderView key={o.id} o={o} busy={busy} onPoll={o.id === orders.find((x) => x.kind !== "quote")?.id ? poll : undefined} onMessage={(m) => message(o, m)} onAnswer={(stage, key) => answer_(o, stage, key)} actions={<>{onDash(o)}<button type="button" className="btn" onClick={() => pdf(o)}>{tx("PDF om te printen")}</button></>} />;
       })}
     </div>
   );

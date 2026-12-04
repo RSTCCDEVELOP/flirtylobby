@@ -235,6 +235,19 @@ def creator_mine_task(request, pk):
 
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
+def creator_mine_dashboard(request, pk):
+    """The customer removes the tile of his order from his dashboard ({show: false}) or puts it back ({show: true})."""
+    if not sitemanager.server_enabled():
+        raise Http404
+    order = InstallOrder.objects.filter(pk=pk).exclude(status="cancelled").first()
+    if not order or not creator.customer_of(order, request.user):
+        return Response({"detail": "Deze order bestaat niet."}, status=404)
+    creator.set_dashboard(order, request.user, request.data.get("show") in (True, "true", "1"))
+    return Response({"ok": True})
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
 @parser_classes([MultiPartParser])
 def creator_talk_upload(request, pk):
     """A picture, video or PDF for a message of this order, by its team (reseller, superadmin) or its customer: POST file -> {id, name, size, type, thumb}."""

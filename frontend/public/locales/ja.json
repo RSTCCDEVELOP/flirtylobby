@@ -10636,5 +10636,10 @@
   "Nog geen projecten. Maak er een met Nieuwe order.": "まだプロジェクトがありません。新規注文から作成してください。",
   "De gekoppelde mensen zijn opgeslagen.": "担当者を保存しました。",
   "Alle projecten": "すべてのプロジェクト",
-  "{0} mensen": "{0} 人"
+  "{0} mensen": "{0} 人",
+  "Op mijn dashboard tonen": "ダッシュボードに表示",
+  "De order van je dashboard halen? Je vindt hem terug onder Mijn bestellingen, en op de orderpagina zet je hem weer terug.": "ダッシュボードから注文を外しますか？「注文履歴」に残り、注文ページから戻せます。",
+  "Van dashboard halen": "ダッシュボードから外す",
+  "Implementatie": "導入",
+  "Geen bestellingen met dit filter.": "このフィルターに該当する注文はありません。"
 }

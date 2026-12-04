@@ -10636,5 +10636,10 @@
   "Nog geen projecten. Maak er een met Nieuwe order.": "Ancora nessun progetto. Creane uno con Nuovo ordine.",
   "De gekoppelde mensen zijn opgeslagen.": "Le persone collegate sono salvate.",
   "Alle projecten": "Tutti i progetti",
-  "{0} mensen": "{0} persone"
+  "{0} mensen": "{0} persone",
+  "Op mijn dashboard tonen": "Mostra nella mia dashboard",
+  "De order van je dashboard halen? Je vindt hem terug onder Mijn bestellingen, en op de orderpagina zet je hem weer terug.": "Togliere l'ordine dalla dashboard? Lo trovi in I miei ordini e dalla pagina dell'ordine puoi rimetterlo.",
+  "Van dashboard halen": "Togli dalla dashboard",
+  "Implementatie": "Implementazione",
+  "Geen bestellingen met dit filter.": "Nessun ordine con questo filtro."
 }

@@ -10636,5 +10636,10 @@
   "Nog geen projecten. Maak er een met Nieuwe order.": "Belum ada proyek. Buat dengan Pesanan baru.",
   "De gekoppelde mensen zijn opgeslagen.": "Orang yang terhubung telah disimpan.",
   "Alle projecten": "Semua proyek",
-  "{0} mensen": "{0} orang"
+  "{0} mensen": "{0} orang",
+  "Op mijn dashboard tonen": "Tampilkan di dasbor saya",
+  "De order van je dashboard halen? Je vindt hem terug onder Mijn bestellingen, en op de orderpagina zet je hem weer terug.": "Hapus pesanan dari dasbormu? Kamu tetap menemukannya di Pesanan saya, dan di halaman pesanan kamu bisa mengembalikannya.",
+  "Van dashboard halen": "Hapus dari dasbor",
+  "Implementatie": "Implementasi",
+  "Geen bestellingen met dit filter.": "Tidak ada pesanan dengan filter ini."
 }

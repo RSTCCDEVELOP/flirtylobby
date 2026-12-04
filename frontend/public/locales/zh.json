@@ -10636,5 +10636,10 @@
   "Nog geen projecten. Maak er een met Nieuwe order.": "还没有项目。用“新订单”创建一个。",
   "De gekoppelde mensen zijn opgeslagen.": "关联人员已保存。",
   "Alle projecten": "所有项目",
-  "{0} mensen": "{0} 人"
+  "{0} mensen": "{0} 人",
+  "Op mijn dashboard tonen": "在我的仪表板上显示",
+  "De order van je dashboard halen? Je vindt hem terug onder Mijn bestellingen, en op de orderpagina zet je hem weer terug.": "从仪表板移除该订单？你仍可在“我的订单”中找到它，并可在订单页面重新显示。",
+  "Van dashboard halen": "从仪表板移除",
+  "Implementatie": "实施",
+  "Geen bestellingen met dit filter.": "没有符合此筛选条件的订单。"
 }

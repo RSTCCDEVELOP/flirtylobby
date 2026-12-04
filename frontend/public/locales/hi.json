@@ -10636,5 +10636,10 @@
   "Nog geen projecten. Maak er een met Nieuwe order.": "अभी कोई प्रोजेक्ट नहीं। नया ऑर्डर से बनाएं।",
   "De gekoppelde mensen zijn opgeslagen.": "जुड़े लोग सहेजे गए।",
   "Alle projecten": "सभी प्रोजेक्ट",
-  "{0} mensen": "{0} लोग"
+  "{0} mensen": "{0} लोग",
+  "Op mijn dashboard tonen": "मेरे डैशबोर्ड पर दिखाएं",
+  "De order van je dashboard halen? Je vindt hem terug onder Mijn bestellingen, en op de orderpagina zet je hem weer terug.": "ऑर्डर को डैशबोर्ड से हटाएं? यह मेरे ऑर्डर में मिलेगा, और ऑर्डर पेज से आप इसे वापस ला सकते हैं।",
+  "Van dashboard halen": "डैशबोर्ड से हटाएं",
+  "Implementatie": "कार्यान्वयन",
+  "Geen bestellingen met dit filter.": "इस फ़िल्टर के साथ कोई ऑर्डर नहीं।"
 }

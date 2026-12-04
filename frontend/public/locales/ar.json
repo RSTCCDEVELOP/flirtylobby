@@ -10636,5 +10636,10 @@
   "Nog geen projecten. Maak er een met Nieuwe order.": "لا توجد مشاريع بعد. أنشئ واحدًا عبر طلب جديد.",
   "De gekoppelde mensen zijn opgeslagen.": "تم حفظ الأشخاص المرتبطين.",
   "Alle projecten": "كل المشاريع",
-  "{0} mensen": "{0} أشخاص"
+  "{0} mensen": "{0} أشخاص",
+  "Op mijn dashboard tonen": "عرض في لوحتي",
+  "De order van je dashboard halen? Je vindt hem terug onder Mijn bestellingen, en op de orderpagina zet je hem weer terug.": "إزالة الطلب من لوحتك؟ ستجده ضمن طلباتي، ويمكنك إعادته من صفحة الطلب.",
+  "Van dashboard halen": "إزالة من اللوحة",
+  "Implementatie": "تنفيذ",
+  "Geen bestellingen met dit filter.": "لا توجد طلبات بهذا الفلتر."
 }
