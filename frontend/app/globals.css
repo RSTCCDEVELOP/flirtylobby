@@ -5765,3 +5765,8 @@ html[data-box="boxed"] .site-header, html[data-box="boxed"] .site-footer { max-w
 .infotip-pop--right::before { left: -5.5px; top: 11px; border-right: 0; border-top: 0; }
 .infotip-pop--left::before { right: -5.5px; top: 11px; border-left: 0; border-bottom: 0; }
 .infotip-pop--below::before { display: none; }
+
+/* KVK search: a result row is clickable as a whole */
+.kvk-hit { transition: border-color .15s, background .15s; }
+.kvk-hit:hover, .kvk-hit:focus-visible { border-color: var(--blue, #2f7de1) !important; background: color-mix(in srgb, var(--blue, #2f7de1) 11%, var(--card, #fff)) !important; outline: none; }
+.kvk-hit:hover .e2e-btn { background: var(--blue, #2f7de1) !important; color: #fff !important; }

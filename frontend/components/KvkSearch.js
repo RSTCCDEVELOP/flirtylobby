@@ -23,6 +23,11 @@ const KIND = { bedrijf: "Bedrijf", organisatie: "Organisatie", vereniging: "Vere
 // The KVK Handelsregister in the entity screen. It only shows when the KVK link (Admin > API keys) is on and this person may use it: search on name, KVK number or postcode with house number,
 // look at the data, and fill the whole screen with one click. When the KVK names contact persons they can be made users and linked at once (done when the entity is saved).
 // asButton: only a "KVK" button; the search field is in the popup (the licence wizard). initial: the text that the search field starts with. noPersons: no tab to make users of the contact persons.
+// the buttons of the popup: all the same height and width; Kiezen in its own colour (outlined), Annuleren as a quiet secondary button
+const BTN = { minHeight: 38, minWidth: 110, justifyContent: "center", display: "inline-flex", alignItems: "center", gap: ".4rem", whiteSpace: "nowrap" };
+const PICK = { background: "var(--card, #fff)", color: "var(--blue, #2f7de1)", border: "1.5px solid var(--blue, #2f7de1)", fontWeight: 600 };
+const SECOND = { background: "transparent", color: "var(--text, inherit)", border: "1px solid var(--line, rgba(0,0,0,.18))" };
+
 export default function KvkSearch({ onFill, canEdit, asButton = false, initial = "", noPersons = false }) {
   const [linked, setLinked] = useState(null);
   const [linkState, setLinkState] = useState("");  // "off": no KVK link on; "nokey": the link is on but has no key yet
@@ -106,7 +111,7 @@ export default function KvkSearch({ onFill, canEdit, asButton = false, initial =
     <form onSubmit={search} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: ".6rem", alignItems: "end" }}>
       <div className="e2e-field"><label className="e2e-label" htmlFor="kvk-q"><span>{tx("Zoeken op naam, KVK-nummer, postcode met huisnummer, website of e-mailadres")}</span></label>
         <input id="kvk-q" className="e2e-input" value={q} maxLength={80} autoFocus={asButton} onChange={(e) => setQ(e.target.value)} placeholder={tx("bv. Bakker, RST, Maarssen, 12345678, bakker.nl of info@bakker.nl")} /></div>
-      <button className="e2e-btn e2e-btn--primary" disabled={busy}>{busy && !pick ? tx("Zoeken…") : tx("Zoeken")}</button>
+      <button className="e2e-btn e2e-btn--primary" style={BTN} disabled={busy}>{busy && !pick ? tx("Zoeken…") : tx("Zoeken")}</button>
     </form>
   );
   const popup = (results !== null || (asButton && open)) && (
@@ -120,9 +125,10 @@ export default function KvkSearch({ onFill, canEdit, asButton = false, initial =
                 <p className="muted" style={{ margin: 0 }}>{results.length} {tx("resultaten voor")} <strong>{q}</strong>. {tx("Kies het bedrijf dat je bedoelt.")}</p>
                 <div style={{ display: "grid", gap: ".45rem", maxHeight: "55vh", overflow: "auto" }}>
                   {results.map((r) => (
-                    <div key={r.kvk} style={{ display: "flex", alignItems: "center", gap: ".8rem", padding: ".6rem .85rem", borderRadius: 10, background: "color-mix(in srgb, var(--blue, #2f7de1) 5%, var(--card, #fff))", border: "1px solid var(--line, rgba(0,0,0,.1))" }}>
+                    <div key={r.kvk} role="button" tabIndex={0} className="kvk-hit" aria-label={`${tx("Kiezen")}: ${r.naam}`} onClick={() => !busy && choose(r)} onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && !busy) { e.preventDefault(); choose(r); } }}
+                      style={{ display: "flex", alignItems: "center", gap: ".8rem", padding: ".6rem .85rem", borderRadius: 10, cursor: busy ? "progress" : "pointer", background: "color-mix(in srgb, var(--blue, #2f7de1) 5%, var(--card, #fff))", border: "1px solid var(--line, rgba(0,0,0,.1))" }}>
                       <div style={{ flex: 1, minWidth: 0 }}><strong>{r.naam}</strong>{r.type === "website" && <small className="muted"> ({tx("alleen de gegevens van de website")})</small>}<small className="muted" style={{ display: "block" }}>{[r.kvk, [r.straat, r.plaats].filter(Boolean).join(", ")].filter(Boolean).join(" · ")}</small></div>
-                      <button type="button" className="e2e-btn e2e-btn--sm" disabled={busy} onClick={() => choose(r)}>{busy ? tx("Bezig…") : tx("Kiezen")}</button>
+                      <button type="button" className="e2e-btn" style={{ ...BTN, ...PICK }} disabled={busy} onClick={(e) => { e.stopPropagation(); choose(r); }}>{busy ? tx("Bezig…") : tx("Kiezen")}</button>
                     </div>
                   ))}
                 </div>
@@ -185,9 +191,9 @@ export default function KvkSearch({ onFill, canEdit, asButton = false, initial =
               </div>
             )}
             <div style={{ display: "flex", gap: ".6rem", justifyContent: "flex-end", borderTop: "1px solid var(--line, rgba(0,0,0,.12))", paddingTop: ".8rem" }}>
-              {pick && <button type="button" className="e2e-btn" style={{ marginRight: "auto" }} onClick={() => { setPick(null); setErr(""); }}>{tx("Terug naar de resultaten")}</button>}
-              <button type="button" className="e2e-btn" onClick={close}>{tx("Annuleren")}</button>
-              {pick && <button type="button" className="e2e-btn e2e-btn--primary" onClick={fill}><IconCheck width={14} height={14} /> {tx("Alles invullen")}</button>}
+              {pick && <button type="button" className="e2e-btn" style={{ ...BTN, ...SECOND, marginRight: "auto" }} onClick={() => { setPick(null); setErr(""); }}>{tx("Terug naar de resultaten")}</button>}
+              <button type="button" className="e2e-btn" style={{ ...BTN, ...SECOND }} onClick={close}>{tx("Annuleren")}</button>
+              {pick && <button type="button" className="e2e-btn e2e-btn--primary" style={BTN} onClick={fill}><IconCheck width={14} height={14} /> {tx("Alles invullen")}</button>}
             </div>
       </div>
     </div>
