@@ -5671,6 +5671,7 @@ html[data-tbt="yes"] .topbar-tools { display: inline-flex; }
 /* a page background of 4 places "aan de zijkanten": two tiles at the left and two at the right, the middle (the width of the content) stays free */
 .page-bg-grid.sides { grid-template-rows: 1fr 1fr; }
 .page-bg-grid.sides > .bg-cell { border-radius: var(--radius, 14px); }
+.page-bg-grid.sides > .bg-cell:nth-child(-n+2) :is(img, video) { object-position: 30% center; } .page-bg-grid.sides > .bg-cell:nth-child(n+3) :is(img, video) { object-position: 70% center; }  /* the photos stretch under the content: what matters stays visible at the sides */
 @media (max-width: 900px) { .page-bg-grid.sides { grid-template-columns: 1fr 1fr !important; } .page-bg-grid.sides > .bg-cell:nth-child(n) { grid-column: auto !important; grid-row: auto !important; } }
 
 /* the rounded corners of a picture of the page background (per picture, per corner); the picture that is selected in the editor has a frame */

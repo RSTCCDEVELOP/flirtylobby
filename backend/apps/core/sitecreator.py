@@ -1476,9 +1476,9 @@ def layout_css(b):
 
     _dmm = design_of(b)  # the design model, with the frame of the customer's own design on top
     side_css = ""
-    if _dmz.page_background(_dmm).get("layout") == "sides":  # the pictures at the left and right are the PAGE background; the content stands in the middle (100% of that column)
-        side_css = (".pagebg-sides{position:fixed;inset:0;z-index:0;display:grid;grid-template-columns:1fr min(var(--content-w,1100px),60%) 1fr;grid-template-rows:1fr 1fr;gap:.8rem;padding:.8rem;pointer-events:none}"
-                    ".pagebg-sides>img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius,14px)}.pagebg-sides>img:nth-child(1){grid-column:1;grid-row:1}.pagebg-sides>img:nth-child(2){grid-column:1;grid-row:2}.pagebg-sides>img:nth-child(3){grid-column:3;grid-row:1}.pagebg-sides>img:nth-child(4){grid-column:3;grid-row:2}"
+    if _dmz.page_background(_dmm).get("layout") == "sides":  # the pictures at the left and right are the PAGE background: two columns of two photos over the WHOLE page, the content column lies on top of them in the middle
+        side_css = (".pagebg-sides{position:fixed;inset:0;z-index:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.8rem;padding:.8rem;pointer-events:none}"
+                    ".pagebg-sides>img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius,14px)}.pagebg-sides>img:nth-child(1){grid-column:1;grid-row:1}.pagebg-sides>img:nth-child(2){grid-column:1;grid-row:2}.pagebg-sides>img:nth-child(3){grid-column:2;grid-row:1}.pagebg-sides>img:nth-child(4){grid-column:2;grid-row:2}.pagebg-sides>img:nth-child(-n+2){object-position:30% center}.pagebg-sides>img:nth-child(n+3){object-position:70% center}"
                     "body>header,body>main,body>footer{position:relative;z-index:1}body>main{border-radius:var(--radius,14px)}@media (max-width:900px){.pagebg-sides{display:none}}\n")
     photo_css = ""
     if _dmm is not None and _dmz.page_photo(_dmm):
