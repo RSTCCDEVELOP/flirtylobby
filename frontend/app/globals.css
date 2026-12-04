@@ -1005,6 +1005,8 @@ label > em, label > small { font-style: normal; font-weight: 500; }
 body[data-pagebg="1"] .site, body[data-pagebg="1"] .login-page { background: transparent; position: relative; z-index: 1; }
 body[data-pagebg="1"] .site-header { background: color-mix(in srgb, var(--card) 82%, transparent); --hblur: 8px; }
 body[data-pagebg="1"] .doc, body[data-pagebg="1"] .shop { color: #fff; }
+html[data-box="boxed"] body[data-pagebg="1"] .site { background: color-mix(in srgb, var(--box-bg, var(--bg)) var(--box-op, 100%), transparent); border-radius: var(--box-radius, 0); box-shadow: var(--box-shadow, none); overflow: clip; }  /* a boxed website on pictures: the column keeps its own colour and lies on top of the pictures (they show only around it) */
+html[data-box="boxed"] body[data-pagebg="1"] .site .site-header { background: transparent; }
 .media-tile video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #000; }
 .pgs-bgprev { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 7; max-height: 220px; }
 .pgs-bgprev img, .pgs-bgprev video { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -5686,6 +5688,7 @@ html[data-tbt="yes"] .topbar-tools { display: inline-flex; }
    shadow, border and space. Both are separate: the page around the column and the column itself. Nothing is set = the page looks as before. */
 html[data-pgfx="1"] { background-color: var(--page); background-image: var(--page-layers); background-size: var(--page-size, cover); background-position: var(--page-pos, center); background-repeat: var(--page-repeat, no-repeat); background-attachment: var(--page-attach, fixed); }
 html[data-pgfx="1"] body, html[data-box="boxed"] body { background: transparent; }
+html[data-box="boxed"]:not([data-pgfx="1"]) { background-color: var(--page, var(--bg)); }  /* the page colour around the column of a boxed website (also between the pictures of the page background) */
 html[data-box="boxed"] body { width: 100%; max-width: var(--content-w, 1100px); margin: var(--box-margin, 0px) auto; box-sizing: border-box; min-height: calc(100vh - 2 * var(--box-margin, 0px)); padding: var(--box-pad, 0px); border: var(--box-border, 0); border-radius: var(--box-radius, 0); box-shadow: var(--box-shadow, none); overflow-x: clip;
   background-color: color-mix(in srgb, var(--box-bg, var(--bg)) var(--box-op, 100%), transparent); }
 html[data-box="boxed"][data-boxfx="1"] body { background-image: var(--box-layers); background-size: var(--box-size, cover); background-position: var(--box-pos, center); background-repeat: var(--box-repeat, no-repeat); }
@@ -5707,6 +5710,7 @@ html[data-box="boxed"] .site-header, html[data-box="boxed"] .site-footer { max-w
 /* A block whose background was deleted (Achtergrond -> Delete / Achtergrond leegmaken): no picture, no gradient of the hero, no colour; the text follows the page */
 .pb-rowwrap.nobg, .pb-rowwrap.hero.nobg { background: none !important; box-shadow: none !important; }
 .pb-rowwrap.hero.nobg { color: var(--text); }
+.pb-rowwrap.hero.nobg .pb-text, .pb-rowwrap.hero.nobg .pb-text *, .pb-rowwrap.hero.nobg .pb-hero-title, .pb-rowwrap.hero.custom.nobg .pb-text h1, .pb-rowwrap.hero.custom.nobg .pb-text h2 { color: inherit; }  /* a hero without background: the text follows the theme (own colours of a text stay) */
 .pb-rowwrap.hero.nobg::before, .pb-rowwrap.hero.nobg::after { display: none !important; }
 
 /* The Thema menu of the page editor fits the narrow panel: one column of fields, every input shrinks, long labels wrap */
