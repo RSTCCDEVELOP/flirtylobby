@@ -45,15 +45,12 @@ function OrderCard({ o, act, busy, onEdit }) {
     <div className="pgs-card" style={{ display: "grid", gap: ".6rem" }}>
       <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: ".4rem 1rem", alignItems: "start" }}>
         <div style={{ display: "grid", gap: ".15rem", minWidth: 0 }}>
-          <strong>{o.site_name} <span className="muted" style={{ fontWeight: 400 }}>· {o.company_name}</span></strong>
-          <small className="muted">{o.contact} · {o.contact_email} · {o.reseller || tx("Geen reseller")}{o.site ? ` · ${tx("Geïnstalleerd")}: ${o.site.url || o.site.name}` : ""}</small>
-          <small className="muted">{tx("Design")}: {designText(o.design, { templates: [{ key: o.design?.template, name: o.design?.template_name }] })}
-            {(o.design?.files || []).map((x) => <button key={x.id} type="button" className="link" style={{ marginLeft: ".5rem", background: "none", border: 0, padding: 0, color: "var(--blue)", cursor: "pointer", font: "inherit" }} onClick={() => downloadFile(`/easy2edit/creator/design/${x.id}/`, x.name).catch(() => {})}>{x.name}</button>)}
-            {(o.design?.sites || []).map((u) => <a key={u} href={u} target="_blank" rel="noopener noreferrer" style={{ marginLeft: ".5rem" }}>{u.replace(/^https?:\/\//, "")}</a>)}</small>
-          {QUOTE(o) ? <small className="muted">{tx("Offerte: nog geen code en sleutel. De klant geeft akkoord op zijn dashboard.")}</small> : <small style={{ fontFamily: "ui-monospace, monospace", whiteSpace: "nowrap" }}>{tx("Code")} {o.code} · {tx("Licentie")} {o.licence}{OPEN(o) && o.expires_at ? ` · ${tx("Geldig tot")} ${nlDate(o.expires_at)}` : ""}</small>}
+          <strong>{o.company_name || o.contact || o.contact_email}</strong>
+          <small className="muted">{o.site_name}{o.frontend_url ? <> · <a href={/^https?:\/\//i.test(o.frontend_url) ? o.frontend_url : `https://${o.frontend_url}`} target="_blank" rel="noopener noreferrer">{o.frontend_url.replace(/^https?:\/\//i, "").replace(/\/$/, "")}</a></> : null}</small>
+          {!QUOTE(o) && <small style={{ fontFamily: "ui-monospace, monospace", whiteSpace: "nowrap" }}>{tx("Code")} {o.code} · {tx("Licentie")} {o.licence}{OPEN(o) && o.expires_at ? ` · ${tx("Geldig tot")} ${nlDate(o.expires_at)}` : ""}</small>}
         </div>
         <span className="row" style={{ gap: ".35rem", flexWrap: "nowrap" }}>
-          <span className="badge">{stageLabel(o.stage)}</span>
+          {stageLabel(o.stage) !== tx(STATUS[o.status] || o.status) && <span className="badge">{stageLabel(o.stage)}</span>}
           <span className={`badge${o.status === "used" ? " ok" : ""}`} style={{ whiteSpace: "nowrap" }}>{tx(STATUS[o.status] || o.status)}</span>
         </span>
       </div>
