@@ -18,6 +18,7 @@ import { IconEye, IconGrid, IconInfo, IconSettings } from "./Icons";
 import MediaField from "./MediaField";
 import SaveStatus from "./SaveStatus";
 import Tabs from "./Tabs";
+import InfoTip from "./InfoTip";
 
 // A field of a plugin's settings (the plugin describes them in plugin.json): label above, the field, the explanation underneath. A switch is a card with its explanation next to it.
 function Field({ c, value, onChange }) {
@@ -81,7 +82,7 @@ function PlaceCard({ icon, title, hint, status, children }) {
     <section className="pl-place">
       <header className="pl-place__head">
         <span className="pl-place__ico" aria-hidden="true">{icon}</span>
-        <div className="pl-place__title"><h3>{title}</h3>{hint && <small className="pl-hint">{hint}</small>}</div>
+        <div className="pl-place__title"><h3>{title}{hint && <InfoTip text={hint} raw />}</h3></div>
         {status && <span className="pl-chip">{status}</span>}
       </header>
       <div className="pl-place__body">{children}</div>

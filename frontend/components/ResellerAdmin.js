@@ -19,6 +19,7 @@ import KvkSearch from "./KvkSearch";
 import Loading from "./Loading";
 import PhoneInput from "./PhoneInput";
 import SmallEditor from "./SmallEditor";
+import InfoTip from "./InfoTip";
 
 // Super admin+ -> Licence -> Resellers: the resellers of easy2edit (company, three contact persons, websites, more information, the share of RST for the use of easy2edit)
 // and their logins (made in the websites of the customers, passed on through the API). The public page /resellers shows them (searchable).
@@ -37,7 +38,7 @@ const PANEL = { gap: ".8rem", padding: "1rem 1.1rem", minWidth: 0, borderRadius:
 const COLS = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 400px), 1fr))", gap: "1.2rem", alignItems: "start" };
 const Section = ({ title, hint, wide, children }) => (
   <section className="e2e-stack" style={{ ...PANEL, ...(wide ? { gridColumn: "1 / -1" } : {}) }}>
-    <div><strong style={{ fontSize: "1.02rem" }}>{tx(title)}</strong>{hint ? <><br /><span className="e2e-hint">{tx(hint)}</span></> : null}</div>
+    <div><strong style={{ fontSize: "1.02rem" }}>{tx(title)}</strong>{hint ? <InfoTip text={hint} /> : null}</div>
     {children}
   </section>
 );

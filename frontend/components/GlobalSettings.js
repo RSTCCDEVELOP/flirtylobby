@@ -22,6 +22,7 @@ import { showSourceNotice } from "../lib/sourceNotice";
 import { tx } from "../lib/t";
 import Loading from "./Loading";
 import { useEcologiOn } from "../lib/ecologi";
+import InfoTip from "./InfoTip";
 
 const FIELDS = [
   ["base_domain", "Basisdomein", "easy2edit.com", "De websites van easy2edit zijn naam.basisdomein, bijvoorbeeld siten.easy2edit.com."],
@@ -44,7 +45,7 @@ const rsField = (k, label, form, setForm, wide) => (
 // a part of a tab with a heading and a short explanation: the fields of a tab are grouped, not one long list
 const Sec = ({ title, hint, children }) => (
   <section className="gs-sec">
-    <header><h3>{tx(title)}</h3>{hint && <p className="e2e-hint">{tx(hint)}</p>}</header>
+    <header><h3>{tx(title)}{hint && <InfoTip text={hint} />}</h3></header>
     {children}
   </section>
 );
@@ -469,7 +470,7 @@ function UrlList({ title, hint, placeholder, value, onChange }) {
   const put = (list) => onChange(list.join(", "));
   return (
     <div className="e2e-stack" style={{ gap: ".45rem", minWidth: 0 }}>
-      <div><strong style={{ fontSize: ".92rem" }}>{tx(title)}</strong><br /><small className="e2e-hint">{tx(hint)}</small></div>
+      <div><strong style={{ fontSize: ".92rem" }}>{tx(title)}</strong>{hint && <InfoTip text={hint} />}</div>
       {urls.length === 0 && <small className="e2e-hint"><em>{tx("Leeg")}</em></small>}
       {urls.map((u, n) => (
         <div key={n} className="e2e-row" style={{ gap: ".4rem", alignItems: "center", flexWrap: "nowrap" }}>

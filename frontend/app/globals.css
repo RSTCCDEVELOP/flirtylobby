@@ -5751,3 +5751,13 @@ html[data-box="boxed"] .site-header, html[data-box="boxed"] .site-footer { max-w
 /* a picture found on the internet to choose (ImageDrop) */
 .imgdrop-pick { transition: border-color .15s, box-shadow .15s, transform .15s; }
 .imgdrop-pick:hover:not(:disabled) { border-color: var(--blue) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 25%, transparent) !important; transform: translateY(-1px); }
+
+/* InfoTip (standard, whole system): an "i" behind a heading; a click shows its explanation in an info box (instead of a line under the heading) */
+.infotip-btn { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; margin-left: .35rem; vertical-align: middle; border-radius: 50%;
+  border: 1.5px solid var(--blue, #1b97d3); color: var(--blue, #1b97d3); background: transparent; cursor: pointer; flex: 0 0 auto; position: relative; top: -1px;
+  transition: background .15s, color .15s; font-weight: normal; }
+.infotip-btn:hover, .infotip-btn.is-open, .infotip-btn:focus-visible { background: var(--blue, #1b97d3); color: #fff; outline: none; }
+.infotip-pop { position: fixed; z-index: 5000; display: flex; flex-direction: column; gap: .3rem; padding: .7rem .85rem; border-radius: 10px;
+  background: color-mix(in srgb, var(--blue, #1b97d3) 7%, var(--card, #fff)); border: 1px solid color-mix(in srgb, var(--blue, #1b97d3) 35%, transparent);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .16); color: var(--text, #1d1d1f); font-size: .82rem; line-height: 1.45; font-weight: normal; text-align: left; text-transform: none; letter-spacing: normal; white-space: normal; }
+.infotip-title { font-size: .86rem; }
