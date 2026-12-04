@@ -26,7 +26,7 @@ export default function DialogHost() {
   useEffect(() => {
     if (!cur) return;
     setText(cur.value ?? "");
-    setChoice(cur.choices?.[0]?.value ?? null);
+    setChoice(cur.choices?.some((c) => c.value === cur.choice) ? cur.choice : cur.choices?.[0]?.value ?? null);  // `choice`: the one that is chosen at the start (for example the last choice of the user)
     setPicked((cur.options || []).filter((o) => o.checked).map((o) => o.key));
     setTimeout(() => (cur.kind === "prompt" ? input.current?.select() : ok.current?.focus()), 30);
   }, [cur]);

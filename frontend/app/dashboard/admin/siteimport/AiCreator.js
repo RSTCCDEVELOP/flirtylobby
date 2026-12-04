@@ -1524,10 +1524,11 @@ export function AiCreatorPopup({ jobId, onClose, onImport, onApply }) {
       setShooting(false);
       const full = shots.length >= 3;
       const what = await confirmDialog(tx("Wat wil je met deze screenshot doen?"), {
-        title: tx("Screenshot"), okLabel: tx("Doorgaan"), cancelLabel: tx("Annuleren"),
+        title: tx("Screenshot"), okLabel: tx("Doorgaan"), cancelLabel: tx("Annuleren"), choice: (() => { try { return localStorage.getItem("e2e_shot_choice") || undefined; } catch { return undefined; } })(),  // the last choice of the user is chosen again
         choices: [...(full ? [] : [{ value: "chat", label: tx("Gebruiken in de chat"), hint: tx("De screenshot gaat mee met je volgende bericht aan de ontwerper.") }]), { value: "view", label: tx("Bekijken in een popup"), hint: tx("De hele pagina groot in een venster, met een knop om hem te kopiëren.") }, { value: "copy", label: tx("Kopiëren naar het klembord"), hint: tx("Daarna kun je hem overal plakken (Ctrl+V of Cmd+V).") },
           { value: "pdf", label: tx("Opslaan als PDF"), hint: tx("Een PDF van de hele pagina, in één stuk.") }, { value: "jpg", label: tx("Opslaan als JPG"), hint: tx("Een afbeelding van de hele pagina.") }],
       });
+      if (what) { try { localStorage.setItem("e2e_shot_choice", what); } catch {} }
       if (what === "chat") setShots((s) => [...s, d]);
       else if (what === "view") setLight({ src: d, title: tx("Screenshot") });
       else if (what === "pdf" || what === "jpg") {
