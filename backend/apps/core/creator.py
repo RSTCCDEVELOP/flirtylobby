@@ -903,13 +903,30 @@ def invoice_sent(order):
     return "factuur" in (((order.data or {}).get("tasks") or {}).get("opgeleverd") or [])
 
 
-def send_invoice(order, user, files, text=""):
-    """The team sends the invoice (a PDF or picture uploaded for the messages) to the customer: a message in the stage Opgeleverd, mailed, and the task is ticked off."""
-    if not _msg_files(order, files):
+def send_invoice(order, user, files, text="", mode="upload"):
+    """The invoice of the order (creator_invoice.py): mode easy2edit (easy2edit invoices the customer), upload (the team sends its own invoice, a PDF) or later (the reseller invoices later
+    himself). The first two are a message in the stage Opgeleverd, mailed, and tick the task off. When easy2edit does not invoice, the reseller gets a commission note."""
+    from . import creator_invoice
+
+    mode = mode if mode in creator_invoice.MODES else "upload"
+    note = None
+    if mode == "upload" and not _msg_files(order, files):
         raise CreatorError("Voeg de factuur toe (een PDF).")
-    add_update(order, user, "", str(text or "").strip() or "Hierbij de factuur van je nieuwe easy2edit-website.", notify=True, files=files, topic="opgeleverd")
+    if mode == "easy2edit":
+        inv = creator_invoice.customer_invoice(order)
+        total = f"{creator_invoice.invoicing_total(inv):.2f}".replace(".", ",")
+        msg = (str(text or "").strip() or "Hierbij de factuur van je nieuwe easy2edit-website.") + f"\n\nFactuur {inv.number}: € {total} (incl. btw). Je vindt hem onder Facturen: {site_url()}/dashboard/invoices"
+        add_update(order, user, "", msg, notify=True, topic="opgeleverd")
+    else:
+        if mode == "upload":
+            add_update(order, user, "", str(text or "").strip() or "Hierbij de factuur van je nieuwe easy2edit-website.", notify=True, files=files, topic="opgeleverd")
+        note = creator_invoice.commission_note(order)
     order.refresh_from_db()
-    return set_task(order, "opgeleverd", "factuur", done=True)
+    d = dict(order.data or {})
+    d["invoice"] = {"mode": mode, "at": timezone.now().isoformat(timespec="minutes"), **({"number": inv.number} if mode == "easy2edit" else {}), **({"commission": note.number} if note else {})}
+    order.data = d
+    order.save(update_fields=["data"])
+    return order if mode == "later" else set_task(order, "opgeleverd", "factuur", done=True)
 
 
 def complete(order, user):
@@ -1026,7 +1043,13 @@ def labels_for(order):
 
 def detail(order, lang="nl"):
     """One order as its customer sees it (the same view), for the reseller or the superadmin who opens it."""
-    return {**brief(order), **labels_for(order), "how": how_lines(order.data or {}, names_for(order.data or {}, order.reseller), lang if lang in HOW else "en")}
+    from . import creator_invoice
+
+    try:
+        money = creator_invoice.public(creator_invoice.plan(order))  # for the team: what easy2edit would invoice, and the commission note of the reseller
+    except Exception:  # noqa: BLE001 - the prices can not be worked out: the dialog shows no amounts
+        money = None
+    return {**brief(order), **labels_for(order), "how": how_lines(order.data or {}, names_for(order.data or {}, order.reseller), lang if lang in HOW else "en"), "invoice_plan": money}
 
 
 # ── open orders: new code and key, remove ───────────────────────────────────
@@ -1159,7 +1182,7 @@ def brief(o):
             "renew_months": d.get("renew_months"), "license_until": d.get("license_until", ""), "reseller": o.reseller.name if o.reseller else "", "entity_id": o.entity_id, "person_id": o.person_id,
             "site": {"id": o.site.pk, "name": o.site.name, "url": o.site.url} if o.site else None, "created_at": o.created_at.isoformat(timespec="minutes"),
             "expires_at": o.expires_at.date().isoformat() if o.expires_at else "", "used_at": o.used_at.isoformat(timespec="minutes") if o.used_at else "", "mailed_to": o.mailed_to,
-            "stage": stage_of(o), "updates": list(reversed([{**u, "id": u.get("id") or f"i{n}", "from": u.get("from") or ("customer" if u.get("text") == "De offerte is akkoord gegeven." else "team")} for n, u in enumerate(d.get("updates") or [])])), "stages": [{"key": k, "label": v} for k, v in STAGES if k != "offerte" or o.status == "quote" or d.get("accepted_at")], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}, "tasks": d.get("tasks") or {}, "task_ask": d.get("task_ask") or {}, "task_answers": d.get("task_answers") or {}, "stage_tasks": STAGE_TASKS, "completed_at": d.get("completed_at", ""), "invoice_sent": invoice_sent(o)}
+            "stage": stage_of(o), "updates": list(reversed([{**u, "id": u.get("id") or f"i{n}", "from": u.get("from") or ("customer" if u.get("text") == "De offerte is akkoord gegeven." else "team")} for n, u in enumerate(d.get("updates") or [])])), "stages": [{"key": k, "label": v} for k, v in STAGES if k != "offerte" or o.status == "quote" or d.get("accepted_at")], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}, "tasks": d.get("tasks") or {}, "task_ask": d.get("task_ask") or {}, "task_answers": d.get("task_answers") or {}, "stage_tasks": STAGE_TASKS, "completed_at": d.get("completed_at", ""), "invoice_sent": invoice_sent(o), "invoice": d.get("invoice") or {}}
 
 
 def orders_for(user):

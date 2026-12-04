@@ -21,6 +21,7 @@ import DesignThumb from "./DesignThumb";
 import { IconCheck, IconCopy, IconMail, IconPaperclip, IconSend, IconVideo, IconX } from "./Icons";
 import { IconDownload, IconEye } from "./Icons";
 import Tabs from "./Tabs";
+import InfoTip from "./InfoTip";
 
 export const nlDate = (v) => (v ? String(v).slice(0, 10).split("-").reverse().join("-") : "");
 export const STATUS = { quote: "Offerte", open: "Klaar om te installeren", used: "Geïnstalleerd", expired: "Code verlopen", cancelled: "Ingetrokken" };
@@ -114,7 +115,7 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
         <div><h2 style={{ margin: 0 }}>{o.site_name}</h2><small className="muted">{[o.company_name, o.frontend_url].filter(Boolean).join(" · ")}</small></div>
         <span style={{ display: "flex", gap: ".4rem", flexWrap: "wrap" }}>
           {o.completed_at && <span className="badge ok">{tx("Project afgerond")} · {nlDate(o.completed_at)}</span>}
-          {o.stage === "opgeleverd" && !o.invoice_sent && <span className="badge">{tx("Factuur nog niet verstuurd")}</span>}
+          {o.stage === "opgeleverd" && !o.invoice_sent && <span className="badge">{(o.invoice || {}).mode === "later" ? tx("Reseller factureert later") : tx("Factuur nog niet verstuurd")}</span>}
           <span className={`badge${o.status === "used" ? " ok" : ""}`}>{tx(STATUS[o.status] || o.status)}</span>
         </span>
       </div>
@@ -207,8 +208,24 @@ function TaskTile({ t, topic, staff, busy, on, asked, answer, onTask, onAnswer, 
   );
 }
 
-// The invoice to the customer: a PDF (dropped or chosen) with a short message; it is a message in the stage Opgeleverd and is mailed. "Nog niet" leaves the task open.
+const eur = (v) => `€ ${Number(v || 0).toFixed(2).replace(".", ",")}`;
+
+// The amounts of an invoice: its lines (ex VAT), the VAT and the total.
+function MoneyLines({ part }) {
+  return (
+    <div style={{ display: "grid", gap: ".25rem", fontSize: ".9rem" }}>
+      {part.lines.map((l) => <div key={l.key} style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}><span>{l.label}</span><span>{eur(l.ex)}</span></div>)}
+      <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }} className="muted"><span>{tx("Btw")}</span><span>{eur(part.vat)}</span></div>
+      <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", fontWeight: 600 }}><span>{tx("Totaal incl. btw")}</span><span>{eur(part.incl)}</span></div>
+    </div>
+  );
+}
+
+// The invoice of the order. Three choices: easy2edit makes the invoice and mails it; the team uploads its own invoice (a PDF); or the reseller invoices later himself.
+// When easy2edit does not invoice the customer, the reseller gets a commission note of easy2edit (following the settings). "Annuleren" leaves the task open.
 function InvoiceDialog({ o, busy, onSend, onClose }) {
+  const plan = o.invoice_plan;
+  const [mode, setMode] = useState(plan && plan.ex > 0 ? "easy2edit" : "upload");
   const [files, setFiles] = useState([]);
   const [text, setText] = useState(tx("Hierbij de factuur van je nieuwe easy2edit-website."));
   const [up, setUp] = useState(null);
@@ -225,30 +242,59 @@ function InvoiceDialog({ o, busy, onSend, onClose }) {
     setUp(null);
   };
   if (typeof document === "undefined") return null;
+  const choices = [
+    { key: "easy2edit", label: tx("Factuur van easy2edit"), help: tx("easy2edit maakt de factuur en mailt hem naar de klant"), off: !(plan && plan.ex > 0) },
+    { key: "upload", label: tx("Eigen factuur uploaden"), help: tx("Je stuurt je eigen factuur (PDF) naar de klant") },
+    { key: "later", label: tx("Later factureren"), help: tx("Je factureert de klant later zelf; de taak blijft open") },
+  ];
+  const ok = mode === "upload" ? !!files.length && !up : mode === "easy2edit" ? !!(plan && plan.ex > 0) : true;
+  const go = async () => { if (await onSend({ mode, files: mode === "upload" ? files : [], text })) onClose(); };
+  const fee = mode !== "easy2edit" && plan?.commission;
   return createPortal(
     <div className="overlay" onClick={onClose} style={{ zIndex: 3000 }}>
-      <div className="card modal" role="dialog" aria-label={tx("Factuur versturen")} onClick={(e) => e.stopPropagation()} style={{ width: "min(560px, 94vw)", display: "grid", gap: ".8rem" }}>
+      <div className="card modal" role="dialog" aria-label={tx("Factuur")} onClick={(e) => e.stopPropagation()} style={{ width: "min(620px, 94vw)", display: "grid", gap: ".8rem" }}>
         <div style={{ display: "flex", alignItems: "center", gap: ".6rem" }}>
-          <strong style={{ flex: 1 }}>{tx("Factuur naar de klant versturen?")}</strong>
+          <strong style={{ flex: 1 }}>{tx("Hoe wordt de klant gefactureerd?")}</strong>
           <button type="button" className="icon-btn" onClick={onClose} aria-label={tx("Sluiten")}><IconX /></button>
         </div>
-        <input ref={pick} type="file" multiple accept="application/pdf,image/jpeg,image/png" hidden onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
-        <button type="button" onClick={() => pick.current?.click()} disabled={!!up}
-          onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
-          style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: ".6rem", padding: "1rem", borderRadius: 12, cursor: "pointer", font: "inherit", color: "var(--text)",
-            border: `2px dashed ${over ? "var(--blue)" : "var(--line)"}`, background: over ? "color-mix(in srgb, var(--blue) 12%, var(--card))" : "var(--card)" }}>
-          <IconPaperclip width={18} height={18} /><span><strong>{tx("Sleep de factuur hierheen")}</strong> <span className="muted">{tx("of klik om te kiezen")}</span></span>
-        </button>
-        {(!!files.length || up) && <div style={{ display: "flex", gap: ".4rem", flexWrap: "wrap" }}>
-          {files.map((f) => <span key={f.id} className="badge" style={{ display: "inline-flex", alignItems: "center", gap: ".3rem" }}>{f.name}
-            <button type="button" aria-label={tx("Verwijderen")} onClick={() => setFiles((x) => x.filter((y) => y.id !== f.id))} style={{ background: "none", border: 0, padding: 0, cursor: "pointer", color: "inherit", display: "inline-flex" }}><IconX width={12} height={12} /></button></span>)}
-          {up && <span className="badge">{up.name} · {up.pct}%</span>}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))", gap: ".5rem" }}>
+          {choices.map((c) => {
+            const on = mode === c.key;
+            return (
+              <button key={c.key} type="button" disabled={c.off} onClick={() => setMode(c.key)} aria-pressed={on}
+                style={{ textAlign: "left", display: "grid", gap: ".2rem", padding: ".7rem .8rem", borderRadius: 12, cursor: c.off ? "not-allowed" : "pointer", font: "inherit", color: "var(--text)", opacity: c.off ? .5 : 1,
+                  border: `2px solid ${on ? "var(--blue)" : "var(--line)"}`, background: on ? "color-mix(in srgb, var(--blue) 10%, var(--card))" : "color-mix(in srgb, var(--text) 4%, var(--card))" }}>
+                <strong style={{ fontSize: ".92rem" }}>{c.label}</strong><small className="muted">{c.help}</small>
+              </button>
+            );
+          })}
+        </div>
+        {mode === "easy2edit" && plan && <div style={{ padding: ".8rem", borderRadius: 12, background: "color-mix(in srgb, var(--text) 4%, var(--card))" }}><MoneyLines part={plan} /></div>}
+        {mode === "upload" && <>
+          <input ref={pick} type="file" multiple accept="application/pdf,image/jpeg,image/png" hidden onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
+          <button type="button" onClick={() => pick.current?.click()} disabled={!!up}
+            onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
+            style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: ".6rem", padding: "1rem", borderRadius: 12, cursor: "pointer", font: "inherit", color: "var(--text)",
+              border: `2px dashed ${over ? "var(--blue)" : "var(--line)"}`, background: over ? "color-mix(in srgb, var(--blue) 12%, var(--card))" : "var(--card)" }}>
+            <IconPaperclip width={18} height={18} /><span><strong>{tx("Sleep de factuur hierheen")}</strong> <span className="muted">{tx("of klik om te kiezen")}</span></span>
+          </button>
+          {(!!files.length || up) && <div style={{ display: "flex", gap: ".4rem", flexWrap: "wrap" }}>
+            {files.map((f) => <span key={f.id} className="badge" style={{ display: "inline-flex", alignItems: "center", gap: ".3rem" }}>{f.name}
+              <button type="button" aria-label={tx("Verwijderen")} onClick={() => setFiles((x) => x.filter((y) => y.id !== f.id))} style={{ background: "none", border: 0, padding: 0, cursor: "pointer", color: "inherit", display: "inline-flex" }}><IconX width={12} height={12} /></button></span>)}
+            {up && <span className="badge">{up.name} · {up.pct}%</span>}
+          </div>}
+        </>}
+        {mode !== "later" && <label>{tx("Bericht bij de factuur")}<textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} /></label>}
+        {fee && <div style={{ padding: ".8rem", borderRadius: 12, display: "grid", gap: ".4rem", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
+          <strong style={{ fontSize: ".92rem" }}>{tx("Provisienota voor {0}", fee.reseller)}<InfoTip text={tx("Factureert easy2edit de klant niet, dan maakt easy2edit een provisienota voor de reseller: het aandeel van easy2edit over de licentie en de inkoop van de hosting, volgens de instellingen.")} /></strong>
+          <MoneyLines part={fee} />
         </div>}
-        <label>{tx("Bericht bij de factuur")}<textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} /></label>
         {err && <small className="err">{err}</small>}
         <div style={{ display: "flex", justifyContent: "flex-end", gap: ".5rem", flexWrap: "wrap" }}>
-          <button type="button" className="btn" onClick={onClose}>{tx("Nog niet")}</button>
-          <button type="button" className="btn primary" disabled={busy || !!up || !files.length} onClick={async () => { if (await onSend({ files, text })) onClose(); }}><IconSend width={15} height={15} /> {tx("Versturen naar de klant")}</button>
+          <button type="button" className="btn" onClick={onClose}>{tx("Annuleren")}</button>
+          <button type="button" className="btn primary" disabled={busy || !ok} onClick={go}>
+            {mode === "later" ? <><IconCheck width={15} height={15} /> {tx("Later factureren")}</> : <><IconSend width={15} height={15} /> {mode === "easy2edit" ? tx("Factuur maken en versturen") : tx("Versturen naar de klant")}</>}
+          </button>
         </div>
       </div>
     </div>,

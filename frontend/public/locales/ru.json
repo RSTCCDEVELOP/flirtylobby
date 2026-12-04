@@ -10598,5 +10598,18 @@
   "Deze fase is nog niet vrijgegeven": "Этот этап ещё не открыт",
   "Deze fase is nog niet vrijgegeven.": "Этот этап ещё не открыт.",
   "Deze taak is nog niet vrijgegeven.": "Эта задача ещё не открыта.",
-  "Het SSL-certificaat staat klaar. Opent je website met https:// en het slotje?": "SSL-сертификат готов. Открывается ли ваш сайт по https:// с замочком?"
+  "Het SSL-certificaat staat klaar. Opent je website met https:// en het slotje?": "SSL-сертификат готов. Открывается ли ваш сайт по https:// с замочком?",
+  "Reseller factureert later": "Реселлер выставит счёт позже",
+  "Totaal incl. btw": "Итого с НДС",
+  "Factuur van easy2edit": "Счёт от easy2edit",
+  "easy2edit maakt de factuur en mailt hem naar de klant": "easy2edit создаёт счёт и отправляет его клиенту",
+  "Eigen factuur uploaden": "Загрузить свой счёт",
+  "Je stuurt je eigen factuur (PDF) naar de klant": "Вы отправляете свой счёт (PDF) клиенту",
+  "Later factureren": "Выставить счёт позже",
+  "Je factureert de klant later zelf; de taak blijft open": "Вы сами выставите счёт клиенту позже; задача остаётся открытой",
+  "Hoe wordt de klant gefactureerd?": "Как выставляется счёт клиенту?",
+  "Provisienota voor {0}": "Комиссионный счёт для {0}",
+  "Factureert easy2edit de klant niet, dan maakt easy2edit een provisienota voor de reseller: het aandeel van easy2edit over de licentie en de inkoop van de hosting, volgens de instellingen.": "Если easy2edit не выставляет счёт клиенту, easy2edit создаёт комиссионный счёт для реселлера: доля easy2edit от лицензии и закупочная цена хостинга, согласно настройкам.",
+  "Factuur maken en versturen": "Создать и отправить счёт",
+  "Genoteerd: de klant wordt later gefactureerd.": "Отмечено: счёт клиенту будет выставлен позже."
 }

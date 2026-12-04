@@ -10598,5 +10598,18 @@
   "Deze fase is nog niet vrijgegeven": "このフェーズはまだ公開されていません",
   "Deze fase is nog niet vrijgegeven.": "このフェーズはまだ公開されていません。",
   "Deze taak is nog niet vrijgegeven.": "このタスクはまだ公開されていません。",
-  "Het SSL-certificaat staat klaar. Opent je website met https:// en het slotje?": "SSL証明書の準備ができました。サイトはhttps://と鍵マークで開きますか？"
+  "Het SSL-certificaat staat klaar. Opent je website met https:// en het slotje?": "SSL証明書の準備ができました。サイトはhttps://と鍵マークで開きますか？",
+  "Reseller factureert later": "リセラーが後で請求",
+  "Totaal incl. btw": "税込合計",
+  "Factuur van easy2edit": "easy2editの請求書",
+  "easy2edit maakt de factuur en mailt hem naar de klant": "easy2editが請求書を作成し顧客にメールします",
+  "Eigen factuur uploaden": "自分の請求書をアップロード",
+  "Je stuurt je eigen factuur (PDF) naar de klant": "自分の請求書（PDF）を顧客に送ります",
+  "Later factureren": "後で請求",
+  "Je factureert de klant later zelf; de taak blijft open": "後で自分で顧客に請求します。タスクは未完了のままです",
+  "Hoe wordt de klant gefactureerd?": "顧客への請求方法は？",
+  "Provisienota voor {0}": "{0} 向けの手数料請求書",
+  "Factureert easy2edit de klant niet, dan maakt easy2edit een provisienota voor de reseller: het aandeel van easy2edit over de licentie en de inkoop van de hosting, volgens de instellingen.": "easy2editが顧客に請求しない場合、easy2editはリセラー向けの手数料請求書を作成します：ライセンスに対するeasy2editの取り分とホスティングの仕入価格（設定どおり）。",
+  "Factuur maken en versturen": "請求書を作成して送信",
+  "Genoteerd: de klant wordt later gefactureerd.": "記録しました：顧客には後で請求されます。"
 }

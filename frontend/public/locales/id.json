@@ -10598,5 +10598,18 @@
   "Deze fase is nog niet vrijgegeven": "Tahap ini belum dirilis",
   "Deze fase is nog niet vrijgegeven.": "Tahap ini belum dirilis.",
   "Deze taak is nog niet vrijgegeven.": "Tugas ini belum dirilis.",
-  "Het SSL-certificaat staat klaar. Opent je website met https:// en het slotje?": "Sertifikat SSL sudah siap. Apakah situsmu terbuka dengan https:// dan ikon gembok?"
+  "Het SSL-certificaat staat klaar. Opent je website met https:// en het slotje?": "Sertifikat SSL sudah siap. Apakah situsmu terbuka dengan https:// dan ikon gembok?",
+  "Reseller factureert later": "Reseller menagih nanti",
+  "Totaal incl. btw": "Total termasuk PPN",
+  "Factuur van easy2edit": "Faktur dari easy2edit",
+  "easy2edit maakt de factuur en mailt hem naar de klant": "easy2edit membuat faktur dan mengirimkannya ke pelanggan",
+  "Eigen factuur uploaden": "Unggah faktur sendiri",
+  "Je stuurt je eigen factuur (PDF) naar de klant": "Kamu mengirim faktur sendiri (PDF) ke pelanggan",
+  "Later factureren": "Tagih nanti",
+  "Je factureert de klant later zelf; de taak blijft open": "Kamu menagih pelanggan sendiri nanti; tugas tetap terbuka",
+  "Hoe wordt de klant gefactureerd?": "Bagaimana pelanggan ditagih?",
+  "Provisienota voor {0}": "Nota komisi untuk {0}",
+  "Factureert easy2edit de klant niet, dan maakt easy2edit een provisienota voor de reseller: het aandeel van easy2edit over de licentie en de inkoop van de hosting, volgens de instellingen.": "Jika easy2edit tidak menagih pelanggan, easy2edit membuat nota komisi untuk reseller: bagian easy2edit atas lisensi dan harga beli hosting, sesuai pengaturan.",
+  "Factuur maken en versturen": "Buat dan kirim faktur",
+  "Genoteerd: de klant wordt later gefactureerd.": "Dicatat: pelanggan akan ditagih nanti."
 }

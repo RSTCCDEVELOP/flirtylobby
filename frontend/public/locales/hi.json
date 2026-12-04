@@ -10598,5 +10598,18 @@
   "Deze fase is nog niet vrijgegeven": "यह चरण अभी जारी नहीं हुआ है",
   "Deze fase is nog niet vrijgegeven.": "यह चरण अभी जारी नहीं हुआ है।",
   "Deze taak is nog niet vrijgegeven.": "यह कार्य अभी जारी नहीं हुआ है।",
-  "Het SSL-certificaat staat klaar. Opent je website met https:// en het slotje?": "SSL प्रमाणपत्र तैयार है। क्या आपकी वेबसाइट https:// और ताले के साथ खुलती है?"
+  "Het SSL-certificaat staat klaar. Opent je website met https:// en het slotje?": "SSL प्रमाणपत्र तैयार है। क्या आपकी वेबसाइट https:// और ताले के साथ खुलती है?",
+  "Reseller factureert later": "रीसेलर बाद में चालान बनाएगा",
+  "Totaal incl. btw": "वैट सहित कुल",
+  "Factuur van easy2edit": "easy2edit का चालान",
+  "easy2edit maakt de factuur en mailt hem naar de klant": "easy2edit चालान बनाकर ग्राहक को मेल करता है",
+  "Eigen factuur uploaden": "अपना चालान अपलोड करें",
+  "Je stuurt je eigen factuur (PDF) naar de klant": "आप अपना चालान (PDF) ग्राहक को भेजते हैं",
+  "Later factureren": "बाद में चालान बनाएं",
+  "Je factureert de klant later zelf; de taak blijft open": "आप बाद में खुद ग्राहक को चालान देंगे; कार्य खुला रहता है",
+  "Hoe wordt de klant gefactureerd?": "ग्राहक को चालान कैसे दिया जाता है?",
+  "Provisienota voor {0}": "{0} के लिए कमीशन नोट",
+  "Factureert easy2edit de klant niet, dan maakt easy2edit een provisienota voor de reseller: het aandeel van easy2edit over de licentie en de inkoop van de hosting, volgens de instellingen.": "यदि easy2edit ग्राहक को चालान नहीं देता, तो easy2edit रीसेलर के लिए कमीशन नोट बनाता है: लाइसेंस पर easy2edit का हिस्सा और होस्टिंग की खरीद कीमत, सेटिंग्स के अनुसार।",
+  "Factuur maken en versturen": "चालान बनाएं और भेजें",
+  "Genoteerd: de klant wordt later gefactureerd.": "नोट किया गया: ग्राहक को बाद में चालान दिया जाएगा।"
 }

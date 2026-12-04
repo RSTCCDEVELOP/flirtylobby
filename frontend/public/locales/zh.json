@@ -10598,5 +10598,18 @@
   "Deze fase is nog niet vrijgegeven": "此阶段尚未开放",
   "Deze fase is nog niet vrijgegeven.": "此阶段尚未开放。",
   "Deze taak is nog niet vrijgegeven.": "此任务尚未开放。",
-  "Het SSL-certificaat staat klaar. Opent je website met https:// en het slotje?": "SSL 证书已就绪。你的网站能用 https:// 并显示锁形图标打开吗？"
+  "Het SSL-certificaat staat klaar. Opent je website met https:// en het slotje?": "SSL 证书已就绪。你的网站能用 https:// 并显示锁形图标打开吗？",
+  "Reseller factureert later": "经销商稍后开票",
+  "Totaal incl. btw": "含税总计",
+  "Factuur van easy2edit": "easy2edit 发票",
+  "easy2edit maakt de factuur en mailt hem naar de klant": "easy2edit 生成发票并发送给客户",
+  "Eigen factuur uploaden": "上传自己的发票",
+  "Je stuurt je eigen factuur (PDF) naar de klant": "你将自己的发票（PDF）发送给客户",
+  "Later factureren": "稍后开票",
+  "Je factureert de klant later zelf; de taak blijft open": "你稍后自己向客户开票；任务保持未完成",
+  "Hoe wordt de klant gefactureerd?": "如何向客户开票？",
+  "Provisienota voor {0}": "{0} 的佣金单",
+  "Factureert easy2edit de klant niet, dan maakt easy2edit een provisienota voor de reseller: het aandeel van easy2edit over de licentie en de inkoop van de hosting, volgens de instellingen.": "如果 easy2edit 不向客户开票，easy2edit 会为经销商生成佣金单：按设置计算 easy2edit 在许可证中的份额以及主机的采购价。",
+  "Factuur maken en versturen": "生成并发送发票",
+  "Genoteerd: de klant wordt later gefactureerd.": "已记录：稍后向客户开票。"
 }

@@ -10598,5 +10598,18 @@
   "Deze fase is nog niet vrijgegeven": "لم تُتح هذه المرحلة بعد",
   "Deze fase is nog niet vrijgegeven.": "لم تُتح هذه المرحلة بعد.",
   "Deze taak is nog niet vrijgegeven.": "لم تُتح هذه المهمة بعد.",
-  "Het SSL-certificaat staat klaar. Opent je website met https:// en het slotje?": "شهادة SSL جاهزة. هل يفتح موقعك بـ https:// مع رمز القفل؟"
+  "Het SSL-certificaat staat klaar. Opent je website met https:// en het slotje?": "شهادة SSL جاهزة. هل يفتح موقعك بـ https:// مع رمز القفل؟",
+  "Reseller factureert later": "الموزّع يصدر الفاتورة لاحقًا",
+  "Totaal incl. btw": "الإجمالي شامل الضريبة",
+  "Factuur van easy2edit": "فاتورة من easy2edit",
+  "easy2edit maakt de factuur en mailt hem naar de klant": "تُنشئ easy2edit الفاتورة وترسلها إلى العميل",
+  "Eigen factuur uploaden": "رفع فاتورتك الخاصة",
+  "Je stuurt je eigen factuur (PDF) naar de klant": "ترسل فاتورتك الخاصة (PDF) إلى العميل",
+  "Later factureren": "الفوترة لاحقًا",
+  "Je factureert de klant later zelf; de taak blijft open": "ستصدر الفاتورة للعميل بنفسك لاحقًا؛ تبقى المهمة مفتوحة",
+  "Hoe wordt de klant gefactureerd?": "كيف تتم فوترة العميل؟",
+  "Provisienota voor {0}": "مذكرة عمولة لـ {0}",
+  "Factureert easy2edit de klant niet, dan maakt easy2edit een provisienota voor de reseller: het aandeel van easy2edit over de licentie en de inkoop van de hosting, volgens de instellingen.": "إذا لم تُصدر easy2edit الفاتورة للعميل، تُنشئ easy2edit مذكرة عمولة للموزّع: حصة easy2edit من الترخيص وسعر شراء الاستضافة، وفق الإعدادات.",
+  "Factuur maken en versturen": "إنشاء الفاتورة وإرسالها",
+  "Genoteerd: de klant wordt later gefactureerd.": "تم التسجيل: ستتم فوترة العميل لاحقًا."
 }

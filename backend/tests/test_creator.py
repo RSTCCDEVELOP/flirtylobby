@@ -584,4 +584,45 @@ def test_the_invoice_goes_to_the_customer(server, monkeypatch, tmp_path, setting
     res = client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "invoice", "files": [f]}, format="json")
     assert res.status_code == 200 and res.json()["invoice_sent"]
     o.refresh_from_db()
-    assert o.data["updates"][-1]["stage"] == "opgeleverd" and o.data["updates"][-1]["files"][0]["name"] == "factuur.pdf" and mails[-1][0] == "piet@bakkerijjansen.nl"
+    assert o.data["updates"][-1]["stage"] == "opgeleverd" and o.data["updates"][-1]["files"][0]["name"] == "factuur.pdf" and mails[-2][0] == "piet@bakkerijjansen.nl"
+    assert mails[-1][0] == "info@studio2.nl" and o.data["invoice"]["mode"] == "upload" and o.data["invoice"]["commission"]  # an own invoice: the reseller gets a commission note
+
+
+def test_easy2edit_invoices_or_the_reseller_gets_a_commission_note(server, monkeypatch, tmp_path, settings):
+    from apps.communication import sending
+    from apps.core.models import Invoice
+
+    settings.SITE_DIR = tmp_path
+    mails = []
+    monkeypatch.setattr(sending, "send_email", lambda to, subject, body, **kw: mails.append((to, subject, body)))
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    r = Reseller.objects.create(name="Studio2", email="info@studio2.nl", rst_share=40)
+    assert client(plus).post("/api/easy2edit/creator/", form(reseller_id=r.pk, send_mail=False), format="json").status_code == 201
+    o = InstallOrder.objects.get()
+    plan = client(plus).get(f"/api/easy2edit/creator/{o.pk}/").json()["invoice_plan"]
+    assert plan["ex"] > 0 and plan["lines"][0]["key"] == "licence" and plan["commission"]["share"] == 40
+    assert abs(plan["commission"]["lines"][0]["ex"] - round(plan["lines"][0]["ex"] * 0.4, 2)) < 0.02
+    # easy2edit invoices the customer: an invoice to the customer, no commission note
+    res = client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "invoice", "mode": "easy2edit"}, format="json")
+    assert res.status_code == 200 and res.json()["invoice_sent"] and res.json()["invoice"]["mode"] == "easy2edit"
+    inv = Invoice.objects.get()
+    assert inv.reseller == r and inv.person == o.person and inv.lines.count() >= 1
+    assert inv.number in InstallOrder.objects.get().data["updates"][-1]["text"] and mails[-1][0] == "piet@bakkerijjansen.nl"
+    # the reseller invoices later himself: a commission note for the reseller (once), the task stays open
+    o.refresh_from_db()
+    o.data = {k: v for k, v in o.data.items() if k not in ("tasks", "invoice")}
+    o.save()
+    res = client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "invoice", "mode": "later"}, format="json").json()
+    assert res["invoice"]["mode"] == "later" and res["invoice"]["commission"] and not res["invoice_sent"]
+    note = Invoice.objects.get(number=res["invoice"]["commission"])
+    assert note.bill_name == "Studio2" and note.reseller == r and note.person is None and mails[-1][0] == "info@studio2.nl"
+    client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "invoice", "mode": "later"}, format="json")
+    assert Invoice.objects.count() == 2
+
+
+def test_the_standard_reseller_gets_no_commission_note(server):
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    r = Reseller.objects.create(name="RST", email="info@rstcc.net", is_default=True)
+    assert client(plus).post("/api/easy2edit/creator/", form(reseller_id=r.pk, send_mail=False), format="json").status_code == 201
+    o = InstallOrder.objects.get()
+    assert client(plus).get(f"/api/easy2edit/creator/{o.pk}/").json()["invoice_plan"]["commission"] is None

@@ -10598,5 +10598,18 @@
   "Deze fase is nog niet vrijgegeven": "Questa fase non è ancora stata rilasciata",
   "Deze fase is nog niet vrijgegeven.": "Questa fase non è ancora stata rilasciata.",
   "Deze taak is nog niet vrijgegeven.": "Questa attività non è ancora stata rilasciata.",
-  "Het SSL-certificaat staat klaar. Opent je website met https:// en het slotje?": "Il certificato SSL è pronto. Il tuo sito si apre con https:// e il lucchetto?"
+  "Het SSL-certificaat staat klaar. Opent je website met https:// en het slotje?": "Il certificato SSL è pronto. Il tuo sito si apre con https:// e il lucchetto?",
+  "Reseller factureert later": "Il rivenditore fattura più tardi",
+  "Totaal incl. btw": "Totale IVA inclusa",
+  "Factuur van easy2edit": "Fattura di easy2edit",
+  "easy2edit maakt de factuur en mailt hem naar de klant": "easy2edit crea la fattura e la invia al cliente",
+  "Eigen factuur uploaden": "Carica la tua fattura",
+  "Je stuurt je eigen factuur (PDF) naar de klant": "Invii la tua fattura (PDF) al cliente",
+  "Later factureren": "Fattura più tardi",
+  "Je factureert de klant later zelf; de taak blijft open": "Fatturi tu stesso il cliente più tardi; l'attività resta aperta",
+  "Hoe wordt de klant gefactureerd?": "Come viene fatturato il cliente?",
+  "Provisienota voor {0}": "Nota provvigionale per {0}",
+  "Factureert easy2edit de klant niet, dan maakt easy2edit een provisienota voor de reseller: het aandeel van easy2edit over de licentie en de inkoop van de hosting, volgens de instellingen.": "Se easy2edit non fattura il cliente, easy2edit crea una nota provvigionale per il rivenditore: la quota di easy2edit sulla licenza e il prezzo d'acquisto dell'hosting, secondo le impostazioni.",
+  "Factuur maken en versturen": "Crea e invia fattura",
+  "Genoteerd: de klant wordt later gefactureerd.": "Annotato: il cliente sarà fatturato più tardi."
 }
