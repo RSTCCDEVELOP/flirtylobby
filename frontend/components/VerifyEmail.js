@@ -17,7 +17,7 @@ import CodeImage from "./CodeImage";
 const LEN = 6;
 
 // Pop-up that confirms an e-mail address: first the address, then the code of 6 letters and digits that was mailed. onVerified(token, email) when it is right.
-export default function VerifyEmail({ email: start = "", method = "code", onVerified, onClose }) {
+export default function VerifyEmail({ email: start = "", method = "code", onVerified, onClose, base = "/sales/calculator/verify" }) {  // base: the endpoints (send: base/, check: base/check/); the order form has its own
   const [step, setStep] = useState("ask");
   const [email, setEmail] = useState(start);
   const [challenge, setChallenge] = useState("");
@@ -45,7 +45,7 @@ export default function VerifyEmail({ email: start = "", method = "code", onVeri
   const send = async (e) => {
     e?.preventDefault(); setBusy(true); setErr("");
     try {
-      const r = await api(method === "screen" ? "/sales/calculator/verify/screen/" : "/sales/calculator/verify/", { method: "POST", body: { email } });
+      const r = await api(method === "screen" ? `${base}/screen/` : `${base}/`, { method: "POST", body: { email } });
       if (r.method === "screen") { setShown(r.code); setChallenge(r.challenge); setChars(Array(LEN).fill("")); setStep("code"); }
       else if (r.method === "link") { setNonce(r.nonce); setStep("link"); } else { setChallenge(r.challenge); setChars(Array(LEN).fill("")); setStep("code"); }
       if (r.method !== "screen") setWait(30);
@@ -56,7 +56,7 @@ export default function VerifyEmail({ email: start = "", method = "code", onVeri
   const check = async (e, value = code) => {
     e?.preventDefault(); if (value.length < LEN) return;
     setBusy(true); setErr("");
-    try { const r = await api("/sales/calculator/verify/check/", { method: "POST", body: { email, challenge, code: value } }); onVerified(r.token, email); } catch (er) { setErr(errorText(er)); setChars(Array(LEN).fill("")); boxes.current[0]?.focus(); }
+    try { const r = await api(`${base}/check/`, { method: "POST", body: { email, challenge, code: value } }); onVerified(r.token, email); } catch (er) { setErr(errorText(er)); setChars(Array(LEN).fill("")); boxes.current[0]?.focus(); }
     setBusy(false);
   };
   const put = (i, v) => {

@@ -79,7 +79,7 @@ function OrderFacts({ o }) {
   );
 }
 
-export default function OrderView({ o, staff = false, busy = false, onUpdate, onMessage, onMailUpdate, onPoll, onTask, actions = null }) {
+export default function OrderView({ o, staff = false, busy = false, onUpdate, onMessage, onMailUpdate, onPoll, onTask, onAnswer, actions = null }) {
   // While the order is open: every 30 seconds look for new messages in the background (only when this tab of the browser is visible).
   const poll = useRef(onPoll);
   poll.current = onPoll;
@@ -87,12 +87,16 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
     const t = setInterval(() => { if (document.visibilityState === "visible") poll.current?.(); }, 30000);
     const back = () => { if (document.visibilityState === "visible") poll.current?.(); };
     document.addEventListener("visibilitychange", back);
-    return () => { clearInterval(t); document.removeEventListener("visibilitychange", back); };
+    window.addEventListener("focus", back);  // back to this window: look at once
+    return () => { clearInterval(t); document.removeEventListener("visibilitychange", back); window.removeEventListener("focus", back); };
   }, []);
   const st = o.stages || [];
   const [tab, setTab] = useState("info");
-  const [topic, setTopic] = useState(o.stage);
-  const [draft, setDraft] = useState(null);  // a standard question put into the message box: {text, n}  // the stage whose conversation is shown (and that a new message is about)
+  const [topic, setTopic] = useState(o.stage);  // the stage whose conversation is shown (and that a new message is about)
+  const was = useRef(o.stage);
+  useEffect(() => {  // the order moved to another stage (seen in the background): who looked at the stage it was in, follows it
+    if (o.stage !== was.current) { setTopic((t) => (t === was.current ? o.stage : t)); was.current = o.stage; }
+  }, [o.stage]);
   const ups = o.updates || [];
   const count = (k) => ups.filter((u) => u.stage === k).length;
   const at = Math.max(0, st.findIndex((x) => x.key === o.stage));
@@ -129,42 +133,61 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
           return <li key={x.key} className={x.key === topic ? "on" : i < at ? "done" : ""}><button type="button" title={tx("De berichten van deze fase")} onClick={() => setTopic(x.key)}>
             <span className="wz-n">{i < at && x.key !== topic ? "✓" : i + 1}</span><span>{tx(x.label)}{n ? ` (${n})` : ""}</span></button></li>;
         })}</ol>
-        <StageTasks o={o} staff={staff} topic={topic} busy={busy} onTask={onTask} onAsk={(text) => setDraft((d) => ({ text, n: (d?.n || 0) + 1 }))} />
+        <StageTasks o={o} staff={staff} topic={topic} busy={busy} onTask={onTask} onAnswer={onAnswer} />
         <Chat o={o} staff={staff} topic={topic} busy={busy} onMailUpdate={onMailUpdate} />
-        {(staff ? onUpdate : onMessage) && <Composer o={o} staff={staff} busy={busy} topic={topic} draft={draft} onUpdate={onUpdate} onMessage={onMessage} onMoved={setTopic} />}
+        {(staff ? onUpdate : onMessage) && <Composer o={o} staff={staff} busy={busy} topic={topic} onUpdate={onUpdate} onMessage={onMessage} onMoved={setTopic} />}
         {staff && onUpdate && <FinishStage o={o} topic={topic} busy={busy} onUpdate={onUpdate} onMoved={setTopic} />}
       </>}
     </section>
   );
 }
 
-// The standard tasks of a stage as blocks: the team ticks them off with a click (the customer sees them, read only);
-// "Vragen" puts the standard question of the task into the message box.
-function StageTasks({ o, staff, topic, busy, onTask, onAsk }) {
+// The standard tasks of a stage as blocks. The team ticks them off with a click, and switches "Klant vult in" on for a task the customer must fill in:
+// the customer then sees its question and answers it in the block (it is ticked off and sent to the reseller as a message). Otherwise the customer only looks.
+function StageTasks({ o, staff, topic, busy, onTask, onAnswer }) {
   const list = (o.stage_tasks || {})[topic] || [];
   if (!list.length) return null;
   const done = (o.tasks || {})[topic] || [];
+  const ask = (o.task_ask || {})[topic] || [];
+  const answers = (o.task_answers || {})[topic] || {};
   const ready = list.filter((t) => done.includes(t.key)).length;
   return (
     <div style={{ display: "grid", gap: ".5rem" }}>
       <strong style={{ fontSize: ".95rem" }}>{tx("Taken in deze fase")} <small className="muted" style={{ fontWeight: 500 }}>{ready}/{list.length}</small></strong>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: ".6rem" }}>
-        {list.map((t) => {
-          const on = done.includes(t.key);
-          return (
-            <div key={t.key} style={{ display: "grid", gap: ".45rem", alignContent: "space-between", padding: ".7rem .8rem", borderRadius: 12,
-              border: `1px solid ${on ? "color-mix(in srgb, #22c55e 45%, var(--line))" : "var(--line)"}`, background: on ? "color-mix(in srgb, #22c55e 12%, var(--card))" : "color-mix(in srgb, var(--blue) 5%, var(--card))" }}>
-              <button type="button" disabled={!staff || !onTask || busy} onClick={() => onTask(topic, t.key, !on)} title={staff ? (on ? tx("Weer open zetten") : tx("Afvinken")) : undefined}
-                style={{ display: "flex", alignItems: "center", gap: ".55rem", background: "none", border: 0, padding: 0, font: "inherit", color: "var(--text)", textAlign: "left", cursor: staff ? "pointer" : "default" }}>
-                <span style={{ flex: "none", width: 22, height: 22, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center",
-                  border: `2px solid ${on ? "#16a34a" : "var(--line)"}`, background: on ? "#16a34a" : "var(--card)", color: "#fff" }}>{on && <IconCheck width={14} height={14} />}</span>
-                <span style={{ fontWeight: 600, textDecoration: on ? "line-through" : "none", opacity: on ? 0.75 : 1 }}>{tx(t.label)}</span>
-              </button>
-              {staff && t.question && !on && <button type="button" className="btn" onClick={() => onAsk(tx(t.question))} style={{ justifySelf: "start", padding: ".25rem .6rem", fontSize: ".8rem" }}><IconMail width={13} height={13} /> {tx("Vragen aan de klant")}</button>}
-            </div>
-          );
-        })}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))", gap: ".6rem" }}>
+        {list.map((t) => <TaskTile key={t.key} t={t} topic={topic} staff={staff} busy={busy} on={done.includes(t.key)} asked={ask.includes(t.key)} answer={answers[t.key]} onTask={onTask} onAnswer={onAnswer} />)}
       </div>
+    </div>
+  );
+}
+
+function TaskTile({ t, topic, staff, busy, on, asked, answer, onTask, onAnswer }) {
+  const [text, setText] = useState("");
+  const mayAnswer = !staff && asked && !on && onAnswer;
+  return (
+    <div style={{ display: "grid", gap: ".5rem", alignContent: "start", padding: ".7rem .8rem", borderRadius: 12,
+      border: `1px solid ${on ? "color-mix(in srgb, #22c55e 45%, var(--line))" : asked ? "color-mix(in srgb, var(--blue) 45%, var(--line))" : "var(--line)"}`,
+      background: on ? "color-mix(in srgb, #22c55e 12%, var(--card))" : "color-mix(in srgb, var(--blue) 5%, var(--card))" }}>
+      <button type="button" disabled={!staff || !onTask || busy} onClick={() => onTask(topic, t.key, { done: !on })} title={staff ? (on ? tx("Weer open zetten") : tx("Afvinken")) : undefined}
+        style={{ display: "flex", alignItems: "center", gap: ".55rem", background: "none", border: 0, padding: 0, font: "inherit", color: "var(--text)", textAlign: "left", cursor: staff ? "pointer" : "default" }}>
+        <span style={{ flex: "none", width: 22, height: 22, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center",
+          border: `2px solid ${on ? "#16a34a" : "var(--line)"}`, background: on ? "#16a34a" : "var(--card)", color: "#fff" }}>{on && <IconCheck width={14} height={14} />}</span>
+        <span style={{ fontWeight: 600, textDecoration: on ? "line-through" : "none", opacity: on ? 0.75 : 1 }}>{tx(t.label)}</span>
+      </button>
+      {staff && t.question && (
+        <label className="check" style={{ display: "inline-flex", alignItems: "center", gap: ".45rem", margin: 0, fontWeight: 500, fontSize: ".85rem" }}>
+          <span className="switch"><input type="checkbox" checked={asked} disabled={busy} onChange={(e) => onTask?.(topic, t.key, { ask: e.target.checked })} /><span /></span>
+          <span>{tx("Klant vult in")}</span>
+        </label>
+      )}
+      {asked && !answer && (staff || on) && <small className="muted">{on ? "" : tx("Wacht op de klant")}</small>}
+      {mayAnswer && <>
+        <small>{tx(t.question)}</small>
+        <textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} placeholder={tx("Je antwoord")} />
+        <button type="button" className="btn primary" disabled={busy || !text.trim()} onClick={async () => { if (await onAnswer(topic, t.key, text)) setText(""); }} style={{ justifySelf: "start", padding: ".3rem .7rem", fontSize: ".85rem" }}>
+          <IconSend width={13} height={13} /> {tx("Versturen")}</button>
+      </>}
+      {answer?.text && <small style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}><span className="muted">{tx("Antwoord van de klant")}:</span> {answer.text}</small>}
     </div>
   );
 }
@@ -180,7 +203,7 @@ function FinishStage({ o, topic, busy, onUpdate, onMoved }) {
   const finish = async () => {
     const warn = open.length ? tx("Nog open: {0}.", open.map((t) => tx(t.label)).join(", ")) + " " : "";
     if (!(await confirmDialog(warn + tx("De fase {0} afronden en de order naar {1} zetten? De klant krijgt er een bericht en een e-mail over.", tx(st[at].label), tx(next.label)), { okLabel: tx("Stap afronden") }))) return;
-    if (await onUpdate({ stage: next.key, topic: next.key, text: tx("De fase {0} is afgerond. We gaan verder met {1}.", tx(st[at].label), tx(next.label)), notify: true, files: [] })) onMoved?.(next.key);
+    if (await onUpdate({ stage: next.key, topic: next.key, text: `De fase ${st[at].label} is afgerond. We gaan verder met ${next.label}.`, finished: true, notify: true, files: [] })) onMoved?.(next.key);
   };
   return (
     <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: ".8rem", flexWrap: "wrap" }}>
@@ -210,7 +233,7 @@ function Chat({ o, staff, topic, busy, onMailUpdate }) {
               <div style={{ maxWidth: "min(78%, 560px)", display: "grid", gap: ".4rem", padding: ".55rem .75rem", borderRadius: mine ? "14px 14px 4px 14px" : "14px 14px 14px 4px",
                 background: mine ? "color-mix(in srgb, #22c55e 20%, var(--card))" : "var(--card)", border: `1px solid ${mine ? "color-mix(in srgb, #22c55e 45%, var(--line))" : "var(--line)"}`, boxShadow: "0 1px 2px rgba(0,0,0,.06)" }}>
                 <small style={{ fontWeight: 700, color: mine ? "color-mix(in srgb, #15803d 85%, var(--text))" : "var(--blue)" }}>{u.by || (team ? tx("Team") : tx("Klant"))}{team ? "" : ` · ${tx("klant")}`}</small>
-                {u.text && <div style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{u.text}</div>}
+                {u.text && <div style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{u.finished ? tx("De fase {0} is afgerond. We gaan verder met {1}.", label(u.finished), label(u.stage)) : u.text}</div>}
                 {!!(u.files || []).length && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: ".4rem" }}>{u.files.map((f) => <TalkFile key={f.id} orderId={o.id} f={f} />)}</div>}
                 <div style={{ display: "flex", gap: ".5rem", justifyContent: "flex-end", alignItems: "center" }}>
                   {staff && team && onMailUpdate && (
@@ -231,10 +254,9 @@ function Chat({ o, staff, topic, busy, onMailUpdate }) {
 }
 
 // Write a message about this stage, with pictures, videos and PDFs (choose, drop, or paste with Ctrl+V). Staff: also move the order to the chosen stage and mail it.
-function Composer({ o, staff, busy, topic, draft, onUpdate, onMessage, onMoved }) {
+function Composer({ o, staff, busy, topic, onUpdate, onMessage, onMoved }) {
   const [text, setText] = useState("");
   const box = useRef(null);
-  useEffect(() => { if (draft?.text) { setText((t) => (t.trim() ? `${t.trimEnd()}\n\n${draft.text}` : draft.text)); box.current?.focus(); } }, [draft?.n]); // eslint-disable-line react-hooks/exhaustive-deps
   const [stage, setStage] = useState(o.stage);  // staff: the stage the order is in (another one moves it)
   useEffect(() => { setStage(o.stage); }, [o.stage]);
   const [files, setFiles] = useState([]);

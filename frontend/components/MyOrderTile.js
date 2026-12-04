@@ -16,8 +16,39 @@ import { IconRocket } from "./Icons";
 // The tile on the dashboard of a customer of the easy2edit creator: the status of his order / the implementation of his website. Only when he has one (on the easy2edit server).
 export default function MyOrderTile() {
   const [orders, setOrders] = useState([]);
-  useEffect(() => { api("/easy2edit/creator/mine/").then((r) => setOrders(r?.orders || [])).catch(() => setOrders([])); }, []);
-  if (!orders.length) return null;
+  const [work, setWork] = useState([]);  // the team (a reseller or a superadmin): the orders that are not delivered yet
+  useEffect(() => { api("/easy2edit/creator/mine/").then((r) => { setOrders(r?.orders || []); setWork(r?.work || []); }).catch(() => setOrders([])); }, []);
+  return <>{!!orders.length && <Own orders={orders} />}{!!work.length && <Work work={work} />}</>;
+}
+
+// The orders that the team still works on, until they are delivered: the newest message first; a mark where the customer waits for an answer.
+function Work({ work }) {
+  const waiting = work.filter((w) => w.waiting).length;
+  return (
+    <div className="dash-order-tile" style={{ display: "grid", gap: ".6rem", alignItems: "stretch" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: ".85rem" }}>
+        <span className="dot-ico"><IconRocket width={20} height={20} /></span>
+        <span style={{ display: "grid", gap: ".15rem", flex: 1, minWidth: 0 }}>
+          <strong>{tx("Lopende opdrachten")} ({work.length})</strong>
+          <small className="muted">{waiting ? tx("{0} wachten op een antwoord van je", waiting) : tx("Opdrachten die nog niet zijn opgeleverd")}</small>
+        </span>
+        <Link href="/dashboard/superadmin/creator" className="btn sm">{tx("Alle orders")}</Link>
+      </div>
+      <div style={{ display: "grid", gap: ".35rem" }}>
+        {work.slice(0, 6).map((w) => (
+          <Link key={w.id} href={`/dashboard/superadmin/creator?open=${w.id}`} style={{ display: "flex", alignItems: "center", gap: ".7rem", padding: ".45rem .6rem", borderRadius: 10, background: "var(--card)", border: "1px solid var(--line)", color: "inherit", textDecoration: "none" }}>
+            <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}><strong>{w.site_name || w.frontend_url}</strong> <small className="muted">{w.frontend_url}</small></span>
+            {w.waiting && <span className="badge" style={{ background: "color-mix(in srgb, var(--blue) 18%, var(--card))" }}>{tx("Nieuw bericht")}</span>}
+            <span className="badge">{w.kind === "quote" ? tx("Offerte") : `${w.stage_n}/${w.stages} ${tx(w.stage_label)}`}</span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// The customer: his own order (the first one), with the stage it is in.
+function Own({ orders }) {
   const o = orders[0];
   const st = o.stages || [];
   const at = Math.max(0, st.findIndex((x) => x.key === o.stage));

@@ -8,7 +8,7 @@
 from django.urls import path
 
 from . import invoice_views, component_views, backup_views, terms_views, dashboard, marketing, resource_views, sales, views, template_views
-from . import adminsetup_views, creator_views, entity_views, manual, note_views, sitemanager_views, speedtest, tag_views
+from . import adminsetup_views, creator_views, orderform, entity_views, manual, note_views, sitemanager_views, speedtest, tag_views
 
 urlpatterns = [
     path("admin-setup/", adminsetup_views.admin_setup),
@@ -135,8 +135,12 @@ urlpatterns = [
     path("easy2edit/creator/lookup/", creator_views.creator_lookup),
     path("easy2edit/creator/reserve/", creator_views.creator_reserve),
     path("easy2edit/creator/pdf/", creator_views.creator_preview_pdf),
+    path("easy2edit/orderform/", orderform.index),
+    path("easy2edit/orderform/verify/", orderform.verify),
+    path("easy2edit/orderform/verify/check/", orderform.verify_check),
     path("easy2edit/creator/mine/", creator_views.creator_mine),
     path("easy2edit/creator/mine/<int:pk>/message/", creator_views.creator_mine_message),
+    path("easy2edit/creator/mine/<int:pk>/task/", creator_views.creator_mine_task),
     path("easy2edit/creator/<int:pk>/talk/files/", creator_views.creator_talk_upload),
     path("easy2edit/creator/<int:pk>/talk/files/<str:fid>/", creator_views.creator_talk_file),
     path("easy2edit/creator/quote/<int:pk>/", creator_views.creator_quote),

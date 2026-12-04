@@ -23,6 +23,7 @@ import MediaView from "./MediaViews";
 import PriceList from "./PriceList";
 import InstallationCard from "./InstallationCard";
 import PriceCalculator from "./PriceCalculator";
+import OrderForm from "./OrderForm";
 import MarketingTile from "./MarketingTile";
 import AiBlock from "./AiBlock";
 import EnergyBlock from "./EnergyBlocks";
@@ -51,6 +52,7 @@ function Widget({ obj, layout = "1" }) {
   if (obj.kind === "widget") return d.enabled === false ? null : <WidgetFrame doc={d.doc} height={d.popup && !editing ? 0 : d.height} inert={!!editing} preview={!!d.popup && !!editing} title={d.title} />;  // a widget of the library (Admin > Thema > Widgets)
   if (obj.kind === "variable") return <VariableValue name={d.variable} user={user} />;
   if (obj.kind === "calculator") return <PriceCalculator layout={layout} />;
+  if (obj.kind === "orderform") return <OrderForm />;  // the easy2edit order form (only on a main site)
   if (obj.kind === "pricelist") return <PriceList />;
   if (obj.kind === "ai") return <AiBlock block={d.block} />;
   if (obj.kind === "energy") return <EnergyBlock layout={d.layout} />;
@@ -113,7 +115,7 @@ export function SysObjectBySlug({ slug, layout = "1" }) {
   useEffect(() => { if (on) load().then(setObjs); }, [on]);
   useEffect(() => { const re = () => { resetSysObjects(); load().then(setObjs); }; window.addEventListener("sysobjects-changed", re); return () => window.removeEventListener("sysobjects-changed", re); }, []);  // a widget got other options: draw it again
   const o = objs.find((x) => x.slug === slug);
-  const own = o && (o.kind === "widget" || o.kind === "marketing" || o.kind === "calculator" || o.kind === "pricelist" || o.kind === "installation" || o.kind === "ai" || o.kind === "energy" || o.kind === "variable");
+  const own = o && (o.kind === "widget" || o.kind === "marketing" || o.kind === "calculator" || o.kind === "pricelist" || o.kind === "installation" || o.kind === "ai" || o.kind === "energy" || o.kind === "variable" || o.kind === "orderform");
   const n = ["1", "2", "3", "4"].includes(String(layout)) ? String(layout) : "1";
   return on && o ? <div className={`so so-${own ? "own" : n}`} data-layout={n}><Widget obj={o} layout={n} /></div> : (on && !o && objs.length ? <InactiveWidget slug={slug} /> : null);
 }

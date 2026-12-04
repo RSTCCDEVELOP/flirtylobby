@@ -546,11 +546,16 @@ def _customer(d):
     return e
 
 
-def _account(d):
-    """The company (only for a company) and the user of the customer, when an account is wanted. -> (entity or None, person or None)."""
+def _account(d, public=False):
+    """The company (only for a company) and the user of the customer, when an account is wanted. -> (entity or None, person or None).
+    public (the order form on the website, filled in by a visitor): a company that already exists is never linked (a visitor must not become a user
+    of a company by typing its name or KVK number); then the quote has no company and the reseller links it."""
     if not d.get("make_account", True):
         return None, None
-    entity = _customer(d) if d.get("customer_type") != "private" and d.get("company_name") else None
+    company = d.get("customer_type") != "private" and d.get("company_name")
+    if public and company and ((d["kvk"] and Entity.objects.filter(is_own=False, registration_no=d["kvk"]).exists()) or Entity.objects.filter(is_own=False, name__iexact=d["company_name"]).exists()):
+        return None, _person(d, None)
+    entity = _customer(d) if company else None
     return entity, _person(d, entity)
 
 
@@ -575,7 +580,7 @@ def _person(d, entity):
     return u
 
 
-def create(raw, user):
+def create(raw, user, public=False):
     """Make the order (with the customer, the person and the reseller). -> the order. Raises CreatorError with .errors.
     kind "quote": an offerte, without a code and a key; the customer changes it or approves it on his dashboard (accept)."""
     data, reseller, errors = clean(raw, user)
@@ -589,7 +594,7 @@ def create(raw, user):
         e.errors = errors
         raise e
     with transaction.atomic():
-        entity, person = _account(data)
+        entity, person = _account(data, public)
         if quote:
             return InstallOrder.objects.create(code=None, licence=None, status="quote", data={**data, "stage": "offerte", "updates": []},
                                                reseller=reseller, entity=entity, person=person, created_by=user, expires_at=None)
@@ -843,15 +848,47 @@ STAGE_TASKS = {
 }
 
 
-def set_task(order, stage, key, done):
-    """Tick a standard task of a stage off (or on again)."""
-    if key not in {t["key"] for t in STAGE_TASKS.get(stage, [])}:
+def _task(stage, key):
+    t = next((t for t in STAGE_TASKS.get(stage, []) if t["key"] == key), None)
+    if not t:
         raise CreatorError("Deze taak bestaat niet.")
+    return t
+
+
+def _keys(d, name, stage, key, on):
+    m = {k: list(v) for k, v in (d.get(name) or {}).items()}
+    m[stage] = [x for x in m.get(stage, []) if x != key] + ([key] if on else [])
+    d[name] = m
+
+
+def set_task(order, stage, key, done=None, ask=None):
+    """The team ticks a standard task of a stage off (or on again), and/or says that the customer fills it in (ask): he then sees the question and answers it."""
+    _task(stage, key)
     d = dict(order.data or {})
-    tasks = {k: list(v) for k, v in (d.get("tasks") or {}).items()}
-    now = [x for x in tasks.get(stage, []) if x != key] + ([key] if done else [])
-    tasks[stage] = now
-    d["tasks"] = tasks
+    if done is not None:
+        _keys(d, "tasks", stage, key, bool(done))
+    if ask is not None:
+        _keys(d, "task_ask", stage, key, bool(ask))
+    order.data = d
+    order.save(update_fields=["data"])
+    return order
+
+
+def answer_task(order, user, stage, key, text):
+    """The customer fills in a task that the team asked him to: the answer is kept with the task, the task is done, and it is a message to the reseller (mailed)."""
+    t = _task(stage, key)
+    if key not in ((order.data or {}).get("task_ask") or {}).get(stage, []):
+        raise CreatorError("Deze taak hoef je niet in te vullen.")
+    text = re.sub(r"[ \t]+", " ", str(text or "")).strip()[:2000]
+    if not text:
+        raise CreatorError("Vul een antwoord in.")
+    customer_message(order, user, f"{t['label']}: {text}", topic=stage)
+    order.refresh_from_db()
+    d = dict(order.data or {})
+    ans = {k: dict(v) for k, v in (d.get("task_answers") or {}).items()}
+    ans.setdefault(stage, {})[key] = {"text": text, "at": timezone.now().isoformat(timespec="minutes")}
+    d["task_answers"] = ans
+    _keys(d, "tasks", stage, key, True)
     order.data = d
     order.save(update_fields=["data"])
     return order
@@ -864,7 +901,7 @@ def stage_of(o):
     return "installatie" if o.status == "used" else "besteld"
 
 
-def add_update(order, user, stage="", text="", notify=False, files=None, topic=""):
+def add_update(order, user, stage="", text="", notify=False, files=None, topic="", finished=False):
     """A status update of the implementation (seen by the customer): a new stage and/or a message, with pictures, videos or PDFs.
     topic: the stage the message is about (the tab it is written in); a new stage moves the order. notify: also by e-mail to the contact person."""
     stage = stage if stage in STAGE_KEYS else stage_of(order)
@@ -876,7 +913,7 @@ def add_update(order, user, stage="", text="", notify=False, files=None, topic="
     by = (f"{getattr(user, 'first_name', '')} {getattr(user, 'last_name', '')}".strip() or getattr(user, "username", "")) if user else ""
     moved = stage != stage_of(order)
     about = stage if moved or topic not in STAGE_KEYS else topic
-    u = {"id": secrets.token_hex(6), "at": timezone.now().isoformat(timespec="minutes"), "by": by[:80], "stage": about, "text": text, "from": "team", "files": files, **({"moved": True} if moved else {})}
+    u = {"id": secrets.token_hex(6), "at": timezone.now().isoformat(timespec="minutes"), "by": by[:80], "stage": about, "text": text, "from": "team", "files": files, **({"moved": True} if moved else {}), **({"finished": stage_of(order)} if finished and moved else {})}
     d["updates"] = [*(d.get("updates") or []), u][-200:]
     d["stage"] = stage
     order.data = d
@@ -1060,7 +1097,7 @@ def mine(user, lang="nl"):
     out = []
     for o in qs:
         b = {**brief(o), **labels_for(o)}
-        out.append({"how": how_lines(o.data or {}, names_for(o.data or {}, o.reseller), lang if lang in HOW else "en"), **{k: b[k] for k in ("id", "kind", "design", "code", "licence", "status", "site_name", "company_name", "frontend_url", "preset", "hosting", "preset_label", "hosting_label", "contact", "contact_email", "tasks", "stage_tasks", "renew_months", "license_until", "site", "created_at", "expires_at", "used_at", "stage", "updates", "stages", "reseller")}})
+        out.append({"how": how_lines(o.data or {}, names_for(o.data or {}, o.reseller), lang if lang in HOW else "en"), **{k: b[k] for k in ("id", "kind", "design", "code", "licence", "status", "site_name", "company_name", "frontend_url", "preset", "hosting", "preset_label", "hosting_label", "contact", "contact_email", "tasks", "task_ask", "task_answers", "stage_tasks", "renew_months", "license_until", "site", "created_at", "expires_at", "used_at", "stage", "updates", "stages", "reseller")}})
     return out
 
 
@@ -1084,7 +1121,7 @@ def brief(o):
             "renew_months": d.get("renew_months"), "license_until": d.get("license_until", ""), "reseller": o.reseller.name if o.reseller else "", "entity_id": o.entity_id, "person_id": o.person_id,
             "site": {"id": o.site.pk, "name": o.site.name, "url": o.site.url} if o.site else None, "created_at": o.created_at.isoformat(timespec="minutes"),
             "expires_at": o.expires_at.date().isoformat() if o.expires_at else "", "used_at": o.used_at.isoformat(timespec="minutes") if o.used_at else "", "mailed_to": o.mailed_to,
-            "stage": stage_of(o), "updates": list(reversed([{**u, "id": u.get("id") or f"i{n}", "from": u.get("from") or ("customer" if u.get("text") == "De offerte is akkoord gegeven." else "team")} for n, u in enumerate(d.get("updates") or [])])), "stages": [{"key": k, "label": v} for k, v in STAGES if k != "offerte" or o.status == "quote" or d.get("accepted_at")], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}, "tasks": d.get("tasks") or {}, "stage_tasks": STAGE_TASKS}
+            "stage": stage_of(o), "updates": list(reversed([{**u, "id": u.get("id") or f"i{n}", "from": u.get("from") or ("customer" if u.get("text") == "De offerte is akkoord gegeven." else "team")} for n, u in enumerate(d.get("updates") or [])])), "stages": [{"key": k, "label": v} for k, v in STAGES if k != "offerte" or o.status == "quote" or d.get("accepted_at")], "note": d.get("note", ""), "design": d.get("design") or {"mode": "later"}, "tasks": d.get("tasks") or {}, "task_ask": d.get("task_ask") or {}, "task_answers": d.get("task_answers") or {}, "stage_tasks": STAGE_TASKS}
 
 
 def orders_for(user):
@@ -1093,6 +1130,21 @@ def orders_for(user):
         r = fixed_reseller(user)
         qs = qs.filter(reseller=r) | qs.filter(created_by=user) if r else qs.filter(created_by=user)
     return list(qs.order_by("-created_at")[:200])
+
+
+def work_for(user):
+    """The orders and quotes that the team still works on (not delivered, not cancelled): a short line per order for the dashboard. -> a list (newest message first)."""
+    out = []
+    for o in orders_for(user):
+        st = stage_of(o)
+        if o.status == "cancelled" or st == "opgeleverd":
+            continue
+        ups = (o.data or {}).get("updates") or []
+        last = ups[-1] if ups else {}
+        out.append({"id": o.pk, "kind": "quote" if o.status == "quote" else "order", "site_name": (o.data or {}).get("site_name", ""), "frontend_url": (o.data or {}).get("frontend_url", ""),
+                    "stage": st, "stage_label": dict(STAGES).get(st, st), "stage_n": STAGE_KEYS.index(st) + 1, "stages": len(STAGE_KEYS),
+                    "last_at": last.get("at") or o.created_at.isoformat(timespec="minutes"), "waiting": last.get("from") == "customer"})
+    return sorted(out, key=lambda x: x["last_at"], reverse=True)
 
 
 def mail(order, to=None):

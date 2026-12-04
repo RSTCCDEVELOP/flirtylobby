@@ -217,6 +217,23 @@ def creator_mine_message(request, pk):
 
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
+def creator_mine_task(request, pk):
+    """The customer fills in a task that the team asked him to ({stage, key, answer})."""
+    if not sitemanager.server_enabled():
+        raise Http404
+    creator.use_origin(request)
+    order = InstallOrder.objects.filter(pk=pk).exclude(status="cancelled").first()
+    if not order or not creator.customer_of(order, request.user):
+        return Response({"detail": "Deze order bestaat niet."}, status=404)
+    try:
+        creator.answer_task(order, request.user, str(request.data.get("stage") or ""), str(request.data.get("key") or ""), request.data.get("answer"))
+    except creator.CreatorError as e:
+        return Response({"detail": str(e)}, status=400)
+    return Response({"ok": True})
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
 @parser_classes([MultiPartParser])
 def creator_talk_upload(request, pk):
     """A picture, video or PDF for a message of this order, by its team (reseller, superadmin) or its customer: POST file -> {id, name, size, type, thumb}."""
@@ -257,7 +274,10 @@ def creator_mine(request):
     """The orders of the person who is logged in (the customer): stage, status updates, code and key. Empty when this is not the easy2edit server."""
     if not sitemanager.server_enabled():
         return Response({"orders": []})
-    return Response({"orders": creator.mine(request.user, str(request.query_params.get("lang") or "nl")[:2])})
+    out = {"orders": creator.mine(request.user, str(request.query_params.get("lang") or "nl")[:2])}
+    if creator.may_use(request.user):  # the team (a reseller or a superadmin): the orders that are not delivered yet, as work on his dashboard
+        out["work"] = creator.work_for(request.user)
+    return Response(out)
 
 
 @api_view(["GET"])
@@ -308,10 +328,11 @@ def creator_order(request, pk):
             return Response({**creator.brief(order), "mailed": creator.mail_quote(order, request.data.get("mail_to"))})
         if action == "update":
             creator.add_update(order, request.user, str(request.data.get("stage") or ""), request.data.get("text"), request.data.get("notify") in (True, "true", "1", "yes"),
-                               files=request.data.get("files") if isinstance(request.data.get("files"), list) else None, topic=str(request.data.get("topic") or ""))
+                               files=request.data.get("files") if isinstance(request.data.get("files"), list) else None, topic=str(request.data.get("topic") or ""), finished=bool(request.data.get("finished")))
             return Response(creator.brief(order))
         if action == "task":  # a standard task of a stage ticked off (or on again)
-            creator.set_task(order, str(request.data.get("stage") or ""), str(request.data.get("key") or ""), bool(request.data.get("done")))
+            creator.set_task(order, str(request.data.get("stage") or ""), str(request.data.get("key") or ""),
+                             done=bool(request.data["done"]) if "done" in request.data else None, ask=bool(request.data["ask"]) if "ask" in request.data else None)
             return Response(creator.brief(order))
         if action == "mail_update":  # one update (a message of the team) to the customer by e-mail
             return Response({**creator.brief(order), "mailed": creator.mail_update(order, str(request.data.get("update") or ""))})

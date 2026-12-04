@@ -38,6 +38,12 @@ def _row(o, public=False):
         names, button = {"": data["name"]}, {}
     elif o.kind == "pricelist":
         data, names, button = {"title": "Prijslijst", "enabled": True}, {"": "Prijslijst"}, {}
+    elif o.kind == "orderform":
+        from apps.core import sitemanager
+
+        if not sitemanager.server_enabled():  # only on a main site
+            return None
+        data, names, button = {"title": "Easy2edit orderform", "enabled": True}, {"": "Easy2edit orderform"}, {}
     elif o.kind == "ai":
         from apps.integrations import aiblocks
 
@@ -105,7 +111,7 @@ def _row(o, public=False):
     row = {"id": o.id, "slug": o.slug, "kind": o.kind, "enabled": o.enabled, "names": names, "button": button, "data": data}
     if not public:
         row.update(kind_label=dict(SystemObject.KINDS)[o.kind], used_on=service.usage(o.slug), source_id=o.ref_id,
-                   edit_url={"variable": "/dashboard/admin/entity", "donation": "/dashboard/admin/donations", "plan": "/dashboard/admin/subscriptions", "media": "/dashboard/admin/media", "calculator": "/dashboard/superadmin/prijzen", "marketing": "/dashboard/superadmin/prijzen", "ai": "/dashboard/superadmin/ai", "pricelist": "/dashboard/superadmin/prijzen", "installation": "/dashboard/superadmin/prijzen", "energy": "/dashboard/admin/energy", "widget": "/dashboard/admin/theme"}.get(o.kind) or f"/dashboard/admin/plugins/{getattr(src, 'name', '')}")
+                   edit_url={"variable": "/dashboard/admin/entity", "donation": "/dashboard/admin/donations", "plan": "/dashboard/admin/subscriptions", "media": "/dashboard/admin/media", "calculator": "/dashboard/superadmin/prijzen", "marketing": "/dashboard/superadmin/prijzen", "ai": "/dashboard/superadmin/ai", "pricelist": "/dashboard/superadmin/prijzen", "installation": "/dashboard/superadmin/prijzen", "energy": "/dashboard/admin/energy", "widget": "/dashboard/admin/theme", "orderform": "/dashboard/superadmin/creator"}.get(o.kind) or f"/dashboard/admin/plugins/{getattr(src, 'name', '')}")
     return row
 
 
@@ -135,7 +141,7 @@ def public_list(request):
 
     out = []
     for o in SystemObject.objects.filter(enabled=True):
-        if not modules.enabled({"donation": "donations", "plan": "subscriptions", "plugin": "plugins", "plugin_item": "plugins", "plugin_part": "plugins", "media": "media", "calculator": "sysobjects", "marketing": "sysobjects", "pricelist": "sysobjects", "ai": "ai", "installation": "sysobjects", "energy": "energy", "widget": "sysobjects", "variable": "sysobjects"}.get(o.kind, "sysobjects")):
+        if not modules.enabled({"donation": "donations", "plan": "subscriptions", "plugin": "plugins", "plugin_item": "plugins", "plugin_part": "plugins", "media": "media", "calculator": "sysobjects", "marketing": "sysobjects", "pricelist": "sysobjects", "ai": "ai", "installation": "sysobjects", "energy": "energy", "widget": "sysobjects", "variable": "sysobjects", "orderform": "sysobjects"}.get(o.kind, "sysobjects")):
             continue
         r = _row(o, public=True)
         if r and o.kind in ("plugin", "plugin_item", "plugin_part") and not r["data"]["enabled"]:

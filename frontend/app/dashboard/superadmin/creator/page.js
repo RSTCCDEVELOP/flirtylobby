@@ -118,6 +118,11 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
     setStep(steps.length - 1);  // the quote is filled in already: it opens on the overview, every step can be opened
   }) : api("/easy2edit/creator/").then((c) => { setConf(c); setF((x) => ({ ...x, preset: x.preset || c.presets?.[0]?.key || "", hosting: x.hosting || c.hosting?.[0]?.key || "", reseller_id: x.reseller_id || c.reseller_default || "" })); })).catch((e) => setMsg({ ok: false, text: errorText(e) }));
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {  // ?open=<id> (from the dashboard): open that order at once
+    if (customer || typeof window === "undefined") return;
+    const id = Number(new URLSearchParams(window.location.search).get("open"));
+    if (id) openOrder(id);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const set = (k) => (e) => { const v = e?.target ? (e.target.type === "checkbox" ? e.target.checked : e.target.value) : e; setF((x) => ({ ...x, [k]: v })); setErrs((x) => ({ ...x, [k]: "" })); };
   const field = (k, label, props = {}) => (
     <label className={errs[k] ? "invalid" : ""}>{tx(label)}<input value={f[k] || ""} onChange={set(k)} {...props} />{errs[k] && <small className="err">{tx(errs[k])}</small>}</label>
@@ -275,7 +280,7 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
       </div>
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
       <OrderView key={view.id} o={view} staff busy={acting}
-        onTask={async (stage, key, done) => { try { await api(`/easy2edit/creator/${view.id}/`, { method: "POST", body: { action: "task", stage, key, done } }); await openOrder(view.id); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } }}
+        onTask={async (stage, key, change) => { try { await api(`/easy2edit/creator/${view.id}/`, { method: "POST", body: { action: "task", stage, key, ...change } }); await openOrder(view.id); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } }}
         onPoll={() => { const id = view.id; api(`/easy2edit/creator/${id}/?lang=${getLanguage()}`).then((r) => setView((v) => (v && v.id === id ? r : v))).catch(() => {}); }}
         onUpdate={async (up) => { const done = await orderAct(view, "update", up); if (done) await openOrder(view.id); return done; }}
         onMailUpdate={async (id) => { const done = await orderAct(view, "mail_update", { update: id }); if (done) await openOrder(view.id); return done; }}

@@ -76,6 +76,11 @@ def sync():
     for key in _ent.VARIABLES:  # the variables of the company and of the user: always there, they can be put on a page like any system object
         SystemObject.objects.get_or_create(kind="variable", ref_id=1, ref_key=key, defaults={"slug": "var-" + key.replace(".", "-").replace("_", "-")})
     SystemObject.objects.filter(kind="variable").exclude(ref_key__in=list(_ent.VARIABLES)).delete()
+    from apps.core import sitemanager
+
+    if sitemanager.server_enabled():  # the easy2edit order form: only on a main site (a site manager server), where the creator is
+        SystemObject.objects.get_or_create(kind="orderform", ref_id=1, ref_key="", defaults={"slug": "easy2edit-orderform"})
+        keep |= set(SystemObject.objects.filter(kind="orderform").values_list("pk", flat=True))
     keep |= set(SystemObject.objects.filter(kind__in=("calculator", "marketing", "pricelist", "installation", "ai", "energy", "variable")).values_list("pk", flat=True))  # the calculation form (Super admin → Prijzen → Sales) is switched on there
     SystemObject.objects.exclude(pk__in=keep).delete()
 
@@ -85,7 +90,7 @@ def source_of(obj):
 
     DonationCampaign, Plan = facade.models("subscriptions", "DonationCampaign", "Plan")
 
-    if obj.kind in ("calculator", "marketing", "pricelist", "installation", "ai", "energy", "variable"):
+    if obj.kind in ("calculator", "marketing", "pricelist", "installation", "ai", "energy", "variable", "orderform"):
         return obj
     if obj.kind == "widget":
         from .models import InstalledWidget
