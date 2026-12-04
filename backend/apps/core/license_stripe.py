@@ -50,7 +50,9 @@ def link():
 
     qs = Integration._base_manager.filter(provider="stripe", enabled=True)
     obj = qs.filter(superadmin_only=True).order_by("id").first() or qs.order_by("id").first()
-    return obj if obj and (obj.config or {}).get("secret_key") else None
+    from apps.integrations.stripe_mode import key_of
+
+    return obj if obj and key_of(obj.config) else None
 
 
 def _legacy(l=None):
@@ -62,8 +64,10 @@ def config(l=None):
     obj = link()
     if not obj:
         return _legacy(l)
-    c = obj.config or {}
-    return {"enabled": True, "secret_key": c.get("secret_key", ""), "webhook_secret": c.get("webhook_secret") or _legacy(l).get("webhook_secret", ""),
+    from apps.integrations.stripe_mode import effective, sandbox_on
+
+    c = effective(obj.config)  # in the sandbox mode of the link: its test keys
+    return {"enabled": True, "secret_key": c.get("secret_key", ""), "webhook_secret": c.get("webhook_secret") or ("" if sandbox_on(obj.config) else _legacy(l).get("webhook_secret", "")), "sandbox": sandbox_on(obj.config),
             "payment_methods": [m for m in str(c.get("payment_methods") or "").split(",") if m in dict(METHODS)], "descriptor": str(c.get("descriptor") or "")[:22], "from_link": True}
 
 
@@ -105,7 +109,7 @@ def public(l=None):
 
 def _public(c, key):
     return {"enabled": bool(c.get("enabled")), "has_secret_key": bool(key), "secret_key_hint": f"…{key[-4:]}" if key else "", "mode": "test" if key.startswith(("sk_test", "rk_test")) else "live" if key else "",
-            "has_webhook_secret": bool(c.get("webhook_secret")), "payment_methods": c.get("payment_methods") or [], "descriptor": c.get("descriptor", ""), "methods": [{"key": k, "label": v} for k, v in METHODS]}
+            "has_webhook_secret": bool(c.get("webhook_secret")), "sandbox": bool(c.get("sandbox")), "payment_methods": c.get("payment_methods") or [], "descriptor": c.get("descriptor", ""), "methods": [{"key": k, "label": v} for k, v in METHODS]}
 
 
 def setup_webhook(url, obj=None):
@@ -119,7 +123,9 @@ def setup_webhook(url, obj=None):
     host = (urlparse(url).hostname or "").lower()
     if urlparse(url).scheme != "https" or host in ("localhost", "") or host.startswith(("127.", "192.168.", "10.")) or host.endswith(".local"):
         raise StripeError("Stripe kan alleen een openbaar https-adres bereiken. Zet de backend-URL van deze website goed (Admin → Systeem) en probeer het op de echte website opnieuw.")
-    key = (obj.config or {}).get("secret_key")
+    from apps.integrations.stripe_mode import key_of, webhook_field
+
+    key = key_of(obj.config)  # in the sandbox mode: the webhook is made in Stripe's test environment
     try:
         for e in call("GET", "webhook_endpoints", {"limit": 100}, key=key).get("data", []):
             if e.get("url") == url:
@@ -133,7 +139,7 @@ def setup_webhook(url, obj=None):
     if not secret.startswith("whsec_"):
         raise StripeError("Stripe gaf geen webhook-geheim terug.")
     cfg = dict(obj.config or {})
-    cfg["webhook_secret"] = secret
+    cfg[webhook_field(cfg)] = secret
     obj.config = cfg
     obj.save(update_fields=["config_encrypted"])
     return {"id": made.get("id", ""), "url": url, "events": EVENTS}

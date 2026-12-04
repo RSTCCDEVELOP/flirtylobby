@@ -10230,5 +10230,8 @@
   "Zwevend onder de header": "Floating below the header",
   "Elementen": "Elements",
   "Structuur": "Structure",
-  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "The KVK link is on, but it has no key yet. The key comes from the easy2edit server once this website is approved. You can also fill it in yourself at Admin → API keys (KVK Handelsregister)."
+  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "The KVK link is on, but it has no key yet. The key comes from the easy2edit server once this website is approved. You can also fill it in yourself at Admin → API keys (KVK Handelsregister).",
+  "Sandbox-modus (testomgeving van Stripe)": "Sandbox mode (Stripe test environment)",
+  "Aan: alles wat deze koppeling gebruikt (licentie, AI-tegoed, webshop, donaties) gaat via de testomgeving van Stripe met de testsleutels hieronder. Echte Stripe-schermen en webhooks, geen echt geld. Uit: de live sleutels.": "On: everything that uses this link (licence, AI credit, webshop, donations) goes through the Stripe test environment with the test keys below. Real Stripe screens and webhooks, no real money. Off: the live keys.",
+  "Sandbox-modus: via de testomgeving van Stripe, geen echt geld": "Sandbox mode: through the Stripe test environment, no real money"
 }

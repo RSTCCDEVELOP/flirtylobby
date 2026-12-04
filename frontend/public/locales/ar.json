@@ -10196,5 +10196,8 @@
   "Kies een andere indeling": "اختر تخطيطًا آخر",
   "Elementen": "العناصر",
   "Structuur": "البنية",
-  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "ربط KVK مفعّل، لكن ليس له مفتاح بعد. يأتي المفتاح من خادم easy2edit بمجرد الموافقة على هذا الموقع. يمكنك أيضًا إدخاله بنفسك في Admin → API keys (KVK Handelsregister)."
+  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "ربط KVK مفعّل، لكن ليس له مفتاح بعد. يأتي المفتاح من خادم easy2edit بمجرد الموافقة على هذا الموقع. يمكنك أيضًا إدخاله بنفسك في Admin → API keys (KVK Handelsregister).",
+  "Sandbox-modus (testomgeving van Stripe)": "وضع الاختبار (بيئة اختبار Stripe)",
+  "Aan: alles wat deze koppeling gebruikt (licentie, AI-tegoed, webshop, donaties) gaat via de testomgeving van Stripe met de testsleutels hieronder. Echte Stripe-schermen en webhooks, geen echt geld. Uit: de live sleutels.": "تشغيل: كل ما يستخدم هذا الربط (الترخيص، رصيد الذكاء الاصطناعي، المتجر، التبرعات) يمر عبر بيئة اختبار Stripe بمفاتيح الاختبار أدناه. شاشات Stripe وwebhooks حقيقية، دون أموال حقيقية. إيقاف: المفاتيح الحية.",
+  "Sandbox-modus: via de testomgeving van Stripe, geen echt geld": "وضع الاختبار: عبر بيئة اختبار Stripe، دون أموال حقيقية"
 }

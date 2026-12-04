@@ -74,7 +74,9 @@ def tenant_links():
 
     a = Integration.objects.filter(provider="anthropic", enabled=True, superadmin_only=False).order_by("id").first()
     s = Integration.objects.filter(provider="stripe", enabled=True, superadmin_only=False).order_by("id").first()
-    return (a if a and (a.config.get("api_key") or "").strip() else None), (s if s and (s.config.get("secret_key") or "").strip() else None)
+    from .stripe_mode import key_of
+
+    return (a if a and (a.config.get("api_key") or "").strip() else None), (s if s and key_of(s.config) else None)
 
 
 def tenant_active():
@@ -209,10 +211,14 @@ def pay_link(user=None):
         pass
     if uses_tenant(user):  # the own system of an admin: paid through his own Stripe link
         _, s = tenant_links()
-        k = (s.config.get("secret_key") or "").strip()
+        from .stripe_mode import key_of
+
+        k = key_of(s.config)
         return {"key": k, "name": s.name, "via": "tenant", "mode": "test" if k.startswith(("sk_test", "rk_test")) else "live"}
     i = Integration.objects.filter(provider="stripe", enabled=True, superadmin_only=True).order_by("id").first()
-    key = (i.config.get("secret_key") or "").strip() if i else ""
+    from .stripe_mode import key_of
+
+    key = key_of(i.config) if i else ""
     if key:
         return {"key": key, "name": i.name, "via": "link", "mode": "test" if key.startswith(("sk_test", "rk_test")) else "live"}
     try:

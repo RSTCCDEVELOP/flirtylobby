@@ -10196,5 +10196,8 @@
   "Kies een andere indeling": "Вибрати інший макет",
   "Elementen": "Елементи",
   "Structuur": "Структура",
-  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "Підключення KVK увімкнено, але ключа ще немає. Ключ надійде з сервера easy2edit, щойно цей сайт буде схвалено. Ви також можете ввести його самі в Admin → API keys (KVK Handelsregister)."
+  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "Підключення KVK увімкнено, але ключа ще немає. Ключ надійде з сервера easy2edit, щойно цей сайт буде схвалено. Ви також можете ввести його самі в Admin → API keys (KVK Handelsregister).",
+  "Sandbox-modus (testomgeving van Stripe)": "Режим пісочниці (тестове середовище Stripe)",
+  "Aan: alles wat deze koppeling gebruikt (licentie, AI-tegoed, webshop, donaties) gaat via de testomgeving van Stripe met de testsleutels hieronder. Echte Stripe-schermen en webhooks, geen echt geld. Uit: de live sleutels.": "Увімк.: усе, що використовує це підключення (ліцензія, кредит ШІ, магазин, пожертви), іде через тестове середовище Stripe з тестовими ключами нижче. Справжні екрани та вебхуки Stripe, без реальних грошей. Вимк.: робочі ключі.",
+  "Sandbox-modus: via de testomgeving van Stripe, geen echt geld": "Режим пісочниці: через тестове середовище Stripe, без реальних грошей"
 }

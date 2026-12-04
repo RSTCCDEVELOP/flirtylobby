@@ -10196,5 +10196,8 @@
   "Kies een andere indeling": "Pilih tata letak lain",
   "Elementen": "Elemen",
   "Structuur": "Struktur",
-  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "Tautan KVK aktif, tetapi belum memiliki kunci. Kunci datang dari server easy2edit setelah situs web ini disetujui. Anda juga dapat mengisinya sendiri di Admin → API keys (KVK Handelsregister)."
+  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "Tautan KVK aktif, tetapi belum memiliki kunci. Kunci datang dari server easy2edit setelah situs web ini disetujui. Anda juga dapat mengisinya sendiri di Admin → API keys (KVK Handelsregister).",
+  "Sandbox-modus (testomgeving van Stripe)": "Mode sandbox (lingkungan uji Stripe)",
+  "Aan: alles wat deze koppeling gebruikt (licentie, AI-tegoed, webshop, donaties) gaat via de testomgeving van Stripe met de testsleutels hieronder. Echte Stripe-schermen en webhooks, geen echt geld. Uit: de live sleutels.": "Aktif: semua yang memakai tautan ini (lisensi, kredit AI, toko, donasi) melalui lingkungan uji Stripe dengan kunci uji di bawah. Layar dan webhook Stripe asli, tanpa uang sungguhan. Nonaktif: kunci live.",
+  "Sandbox-modus: via de testomgeving van Stripe, geen echt geld": "Mode sandbox: melalui lingkungan uji Stripe, tanpa uang sungguhan"
 }

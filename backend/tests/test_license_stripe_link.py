@@ -101,6 +101,6 @@ def test_the_payment_methods_and_the_descriptor_are_settings_of_the_stripe_link(
     from apps.integrations import providers
 
     keys = [f["key"] for f in providers.PROVIDERS["stripe"]["fields"]]
-    assert keys == ["secret_key", "webhook_secret", "payment_methods", "descriptor"]
+    assert keys == ["sandbox", "secret_key", "webhook_secret", "test_secret_key", "test_webhook_secret", "payment_methods", "descriptor"]
     pm = next(f for f in providers.PROVIDERS["stripe"]["fields"] if f["key"] == "payment_methods")
     assert pm["type"] == "multi" and [o["value"] for o in pm["options"]] == ["card", "ideal", "sepa_debit", "bancontact"] and not pm["required"]

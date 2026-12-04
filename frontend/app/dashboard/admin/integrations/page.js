@@ -270,7 +270,9 @@ export default function Integrations() {
     } catch (err) { setModal((m) => ({ ...m, calc: false, error: errorText(err) })); }
   }
 
-  const fields = modal && spec(modal.provider)?.fields;
+  const allFields = modal && spec(modal.provider)?.fields;
+  const fieldVal = (k) => modal.config?.[k] ?? allFields?.find((x) => x.key === k)?.default ?? "";
+  const fields = allFields && allFields.filter((f) => !f.when || String(fieldVal(f.when.key)) === f.when.value);  // a field with "when" only shows when that other field has that value (the Stripe test keys only in the sandbox mode)
   const tabbed = true;  // every link has tabs: general, settings and access
   const itab = ["fields", "access", ...(user?.is_superadmin_plus ? ["cost"] : [])].includes(modal?.tab) ? modal.tab : "general";
 
@@ -306,6 +308,7 @@ export default function Integrations() {
                     {i.superadmin_only && <span className="api-chip" title={tx("Alleen superadmins zien en wijzigen deze koppeling")}>{tx("Superadmin")}</span>}
                     {i.in_installation && <span className="api-chip" title={tx("Systeemkoppeling: gaat mee met elke installatie")}><span className="api-chip-ico" aria-hidden="true"><IconLock /></span>{tx("Standaard")}</span>}
                     {i.always_on && <span className="api-chip" title={tx("Altijd aan: nodig voor de installatie")}>{tx("Altijd aan")}</span>}
+                    {i.provider === "stripe" && i.config?.sandbox === "yes" && <span className="api-chip" title={tx("Sandbox-modus: via de testomgeving van Stripe, geen echt geld")}>{tx("Sandbox")}</span>}
                     {i.locked && <span className="api-chip" title={tx("Eerst met een wachtwoord openen")}><span className="api-chip-ico" aria-hidden="true"><IconKey /></span>{i.unlocked ? tx("Geopend") : tx("Vergrendeld")}</span>}
                   </span>
                 </div>
@@ -485,7 +488,12 @@ export default function Integrations() {
               )}
             </div>
             <div className="form-grid int-tab" data-tab="fields" style={itab !== "fields" ? { display: "none" } : undefined}>
-              {fields.map((f) => f.type === "multi" ? (
+              {fields.map((f) => f.type === "switch" ? (
+                <label key={f.key} className="check sec-toggle int-opt" style={{ gridColumn: "1 / -1", alignItems: "flex-start" }}>
+                  <span className="switch"><input type="checkbox" checked={fieldVal(f.key) === "yes"} onChange={(e) => setModal({ ...modal, config: { ...modal.config, [f.key]: e.target.checked ? "yes" : "no" } })} /><span /></span>
+                  <span style={{ display: "grid", gap: ".2rem" }}><strong>{tx(f.label)}</strong>{f.hint && <small className="muted">{tx(f.hint)}</small>}</span>
+                </label>
+              ) : f.type === "multi" ? (
                 <div key={f.key} style={{ gridColumn: "1 / -1", display: "grid", gap: ".5rem" }}>
                   <span>{f.label}</span>
                   <div className="int-opts">

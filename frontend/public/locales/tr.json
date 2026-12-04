@@ -10196,5 +10196,8 @@
   "Kies een andere indeling": "Başka bir düzen seç",
   "Elementen": "Öğeler",
   "Structuur": "Yapı",
-  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "KVK bağlantısı açık, ancak henüz anahtarı yok. Anahtar, bu web sitesi onaylandığında easy2edit sunucusundan gelir. Anahtarı Admin → API keys (KVK Handelsregister) bölümünde kendiniz de girebilirsiniz."
+  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "KVK bağlantısı açık, ancak henüz anahtarı yok. Anahtar, bu web sitesi onaylandığında easy2edit sunucusundan gelir. Anahtarı Admin → API keys (KVK Handelsregister) bölümünde kendiniz de girebilirsiniz.",
+  "Sandbox-modus (testomgeving van Stripe)": "Sandbox modu (Stripe test ortamı)",
+  "Aan: alles wat deze koppeling gebruikt (licentie, AI-tegoed, webshop, donaties) gaat via de testomgeving van Stripe met de testsleutels hieronder. Echte Stripe-schermen en webhooks, geen echt geld. Uit: de live sleutels.": "Açık: bu bağlantıyı kullanan her şey (lisans, yapay zeka kredisi, mağaza, bağışlar) aşağıdaki test anahtarlarıyla Stripe test ortamından geçer. Gerçek Stripe ekranları ve webhook'lar, gerçek para yok. Kapalı: canlı anahtarlar.",
+  "Sandbox-modus: via de testomgeving van Stripe, geen echt geld": "Sandbox modu: Stripe test ortamı üzerinden, gerçek para yok"
 }

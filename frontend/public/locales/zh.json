@@ -10196,5 +10196,8 @@
   "Kies een andere indeling": "选择其他布局",
   "Elementen": "元素",
   "Structuur": "结构",
-  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "KVK 连接已开启，但还没有密钥。此网站获批后，密钥会从 easy2edit 服务器获取。你也可以在 Admin → API keys (KVK Handelsregister) 中自行填写。"
+  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "KVK 连接已开启，但还没有密钥。此网站获批后，密钥会从 easy2edit 服务器获取。你也可以在 Admin → API keys (KVK Handelsregister) 中自行填写。",
+  "Sandbox-modus (testomgeving van Stripe)": "沙盒模式（Stripe 测试环境）",
+  "Aan: alles wat deze koppeling gebruikt (licentie, AI-tegoed, webshop, donaties) gaat via de testomgeving van Stripe met de testsleutels hieronder. Echte Stripe-schermen en webhooks, geen echt geld. Uit: de live sleutels.": "开启：使用此连接的一切（许可证、AI 额度、网店、捐款）都通过 Stripe 测试环境，使用下方的测试密钥。真实的 Stripe 页面和 webhook，不涉及真实资金。关闭：使用正式密钥。",
+  "Sandbox-modus: via de testomgeving van Stripe, geen echt geld": "沙盒模式：通过 Stripe 测试环境，不涉及真实资金"
 }

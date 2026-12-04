@@ -10196,5 +10196,8 @@
   "Kies een andere indeling": "Escolher outro layout",
   "Elementen": "Elementos",
   "Structuur": "Estrutura",
-  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "A ligação KVK está ativa, mas ainda não tem chave. A chave vem do servidor easy2edit assim que este site for aprovado. Também pode preenchê-la em Admin → API keys (KVK Handelsregister)."
+  "De KVK-koppeling staat aan, maar heeft nog geen sleutel. Die komt van de easy2edit-server zodra deze website is goedgekeurd. Je kunt hem ook zelf invullen bij Admin → API keys (KVK Handelsregister).": "A ligação KVK está ativa, mas ainda não tem chave. A chave vem do servidor easy2edit assim que este site for aprovado. Também pode preenchê-la em Admin → API keys (KVK Handelsregister).",
+  "Sandbox-modus (testomgeving van Stripe)": "Modo sandbox (ambiente de teste do Stripe)",
+  "Aan: alles wat deze koppeling gebruikt (licentie, AI-tegoed, webshop, donaties) gaat via de testomgeving van Stripe met de testsleutels hieronder. Echte Stripe-schermen en webhooks, geen echt geld. Uit: de live sleutels.": "Ligado: tudo o que usa esta ligação (licença, crédito de IA, loja, donativos) passa pelo ambiente de teste do Stripe com as chaves de teste abaixo. Ecrãs e webhooks reais do Stripe, sem dinheiro real. Desligado: as chaves live.",
+  "Sandbox-modus: via de testomgeving van Stripe, geen echt geld": "Modo sandbox: através do ambiente de teste do Stripe, sem dinheiro real"
 }

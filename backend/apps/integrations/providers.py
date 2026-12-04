@@ -95,9 +95,14 @@ def test_ecologi(c):
 def test_stripe(c):
     """A full key can read the balance. A restricted key (rk_…) only has the rights its owner ticked, so we try the endpoints a shop or
     donations need (payments, checkout) and say which right is missing when none works."""
-    key = (c.get("secret_key") or "").strip()
+    from .stripe_mode import TEST_PREFIX, effective, sandbox_on
+
+    sandbox = sandbox_on(c)
+    key = (effective(c).get("secret_key") or "").strip()
     if not key:
-        return False, "Secret key ontbreekt."
+        return False, "Test secret key ontbreekt (sandbox-modus staat aan)." if sandbox else "Secret key ontbreekt."
+    if sandbox and not key.startswith(TEST_PREFIX):
+        return False, "In de sandbox-modus is een testsleutel nodig (sk_test_… of rk_test_…)."
     if key.startswith("pk_"):
         return False, "Dit is een publiceerbare sleutel (pk_…). Gebruik de geheime sleutel (sk_…) of een beperkte sleutel (rk_…)."
     head = {"Authorization": f"Bearer {key}"}
@@ -273,9 +278,10 @@ def test_apple_login(c):
     return True, "Services-ID ingevuld. Zet bij Apple de domeinnaam en de terugkeer-URL van je website bij deze Services-ID."
 
 
-def f(key, label, kind="text", secret=False, default="", options=None, required=True):
+def f(key, label, kind="text", secret=False, default="", options=None, required=True, hint="", when=None):
+    """when=(field, value): the field is only shown when that other field has that value (for example the test keys only in the sandbox mode). hint: a short explanation (a switch)."""
     return {"key": key, "label": label, "type": kind, "secret": secret, "default": default,
-            "options": options, "required": required}
+            "options": options, "required": required, **({"hint": hint} if hint else {}), **({"when": {"key": when[0], "value": when[1]}} if when else {})}
 
 
 def model_field(default, options):
@@ -313,8 +319,12 @@ PROVIDERS = {
         f("omgeving", "Omgeving", kind="select", default="production",
           options=[{"value": "production", "label": "Productie (echte bedrijven, het zoeken is gratis, een bedrijfsprofiel kost enkele centen)"}, {"value": "test", "label": "Test (verzonnen bedrijven, gratis)"}], required=False)]},
     "stripe": {"label": "Stripe", "test": test_stripe, "fields": [
-        f("secret_key", "Secret key", secret=True),
-        f("webhook_secret", "Webhook-geheim (whsec_…; komt vanzelf met Webhook instellen)", secret=True, required=False),
+        f("sandbox", "Sandbox-modus (testomgeving van Stripe)", kind="switch", default="no", required=False,
+          hint="Aan: alles wat deze koppeling gebruikt (licentie, AI-tegoed, webshop, donaties) gaat via de testomgeving van Stripe met de testsleutels hieronder. Echte Stripe-schermen en webhooks, geen echt geld. Uit: de live sleutels."),
+        f("secret_key", "Secret key", secret=True, required=False, when=("sandbox", "no")),
+        f("webhook_secret", "Webhook-geheim (whsec_…; komt vanzelf met Webhook instellen)", secret=True, required=False, when=("sandbox", "no")),
+        f("test_secret_key", "Test secret key (sk_test_… of rk_test_…)", secret=True, required=False, when=("sandbox", "yes")),
+        f("test_webhook_secret", "Test webhook-geheim (whsec_…; komt vanzelf met Webhook instellen in de sandbox-modus)", secret=True, required=False, when=("sandbox", "yes")),
         f("payment_methods", "Betaalmethoden in Stripe Checkout (niets kiezen = de instellingen van je Stripe-dashboard)", kind="multi", required=False,
           options=[{"value": "card", "label": "Creditcard"}, {"value": "ideal", "label": "iDEAL"}, {"value": "sepa_debit", "label": "SEPA-incasso"}, {"value": "bancontact", "label": "Bancontact"}]),
         f("descriptor", "Omschrijving op het bankafschrift (max. 22 tekens)", default="", required=False)]},

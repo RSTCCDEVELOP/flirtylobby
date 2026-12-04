@@ -20,7 +20,9 @@ def provider_linked():
     from apps.integrations.models import Integration
 
     for obj in Integration.objects.filter(provider__in=("stripe", "mollie"), enabled=True):
-        c = obj.config or {}
+        from apps.integrations.stripe_mode import effective
+
+        c = effective(obj.config) if obj.provider == "stripe" else (obj.config or {})
         if c.get("secret_key") or c.get("api_key"):
             return True
     return False
