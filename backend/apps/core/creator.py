@@ -874,19 +874,17 @@ def set_task(order, stage, key, done=None, ask=None):
     return order
 
 
-def answer_task(order, user, stage, key, text):
-    """The customer fills in a task that the team asked him to: the answer is kept with the task, the task is done, and it is a message to the reseller (mailed)."""
+def answer_task(order, user, stage, key, text=""):
+    """The customer approves a task that the team asked him to (remarks go in the chat): the task is done, the approval is kept with it
+    and it is a message to the reseller (mailed)."""
     t = _task(stage, key)
     if key not in ((order.data or {}).get("task_ask") or {}).get(stage, []):
         raise CreatorError("Deze taak hoef je niet in te vullen.")
-    text = re.sub(r"[ \t]+", " ", str(text or "")).strip()[:2000]
-    if not text:
-        raise CreatorError("Vul een antwoord in.")
-    customer_message(order, user, f"{t['label']}: {text}", topic=stage)
+    customer_message(order, user, f"{t['label']}: akkoord", topic=stage)
     order.refresh_from_db()
     d = dict(order.data or {})
     ans = {k: dict(v) for k, v in (d.get("task_answers") or {}).items()}
-    ans.setdefault(stage, {})[key] = {"text": text, "at": timezone.now().isoformat(timespec="minutes")}
+    ans.setdefault(stage, {})[key] = {"ok": True, "at": timezone.now().isoformat(timespec="minutes")}
     d["task_answers"] = ans
     _keys(d, "tasks", stage, key, True)
     order.data = d

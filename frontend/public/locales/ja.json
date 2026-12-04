@@ -10564,5 +10564,9 @@
   "Vul een antwoord in.": "回答を入力してください。",
   "Deze taak hoef je niet in te vullen.": "このタスクを入力する必要はありません。",
   "Deze taak bestaat niet.": "このタスクは存在しません。",
-  "Het bestand kon niet worden geladen.": "ファイルを読み込めませんでした。"
+  "Het bestand kon niet worden geladen.": "ファイルを読み込めませんでした。",
+  "Wacht op het akkoord van de klant": "顧客の承認待ち",
+  "Opmerkingen of vragen? Schrijf ze in de chat hieronder.": "ご意見やご質問は下のチャットにお書きください。",
+  "Akkoord van de klant": "顧客が承認済み",
+  "Je akkoord is doorgegeven aan je reseller.": "承認を販売店に伝えました。"
 }

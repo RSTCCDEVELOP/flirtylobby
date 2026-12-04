@@ -10598,5 +10598,9 @@
   "Vul een antwoord in.": "Fill in an answer.",
   "Deze taak hoef je niet in te vullen.": "You do not need to fill in this task.",
   "Deze taak bestaat niet.": "This task does not exist.",
-  "Het bestand kon niet worden geladen.": "The file could not be loaded."
+  "Het bestand kon niet worden geladen.": "The file could not be loaded.",
+  "Wacht op het akkoord van de klant": "Waiting for the customer's approval",
+  "Opmerkingen of vragen? Schrijf ze in de chat hieronder.": "Remarks or questions? Write them in the chat below.",
+  "Akkoord van de klant": "Approved by the customer",
+  "Je akkoord is doorgegeven aan je reseller.": "Your approval was passed on to your reseller."
 }

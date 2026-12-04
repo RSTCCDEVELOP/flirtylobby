@@ -10564,5 +10564,9 @@
   "Vul een antwoord in.": "请填写回答。",
   "Deze taak hoef je niet in te vullen.": "你无需填写此任务。",
   "Deze taak bestaat niet.": "此任务不存在。",
-  "Het bestand kon niet worden geladen.": "无法加载文件。"
+  "Het bestand kon niet worden geladen.": "无法加载文件。",
+  "Wacht op het akkoord van de klant": "等待客户确认",
+  "Opmerkingen of vragen? Schrijf ze in de chat hieronder.": "有意见或问题？请写在下方聊天中。",
+  "Akkoord van de klant": "客户已确认",
+  "Je akkoord is doorgegeven aan je reseller.": "你的确认已转达给经销商。"
 }

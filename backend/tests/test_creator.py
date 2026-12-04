@@ -530,14 +530,14 @@ def test_standard_tasks_per_stage(server):
     mine = client(o.person).get("/api/easy2edit/creator/mine/").json()["orders"][0]
     assert "stage_tasks" in mine and "tasks" in mine
     assert client(o.person).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "task", "stage": "in_behandeling", "key": "design", "done": True}, format="json").status_code in (403, 404)
-    # the customer answers only a task the team asked him to fill in
+    # the customer approves only a task the team asked him to (remarks go in the chat)
     c = client(o.person)
     assert c.post(f"/api/easy2edit/creator/mine/{o.pk}/task/", {"stage": "in_behandeling", "key": "huisstijl", "answer": "Blauw"}, format="json").status_code == 400
     assert client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "task", "stage": "in_behandeling", "key": "huisstijl", "ask": True}, format="json").json()["task_ask"] == {"in_behandeling": ["huisstijl"]}
     assert c.post(f"/api/easy2edit/creator/mine/{o.pk}/task/", {"stage": "in_behandeling", "key": "huisstijl", "answer": "Blauw en Arial"}, format="json").status_code == 200
     o.refresh_from_db()
-    assert o.data["task_answers"]["in_behandeling"]["huisstijl"]["text"] == "Blauw en Arial" and "huisstijl" in o.data["tasks"]["in_behandeling"]
-    assert o.data["updates"][-1]["from"] == "customer" and o.data["updates"][-1]["text"] == "Huisstijl: Blauw en Arial"
+    assert o.data["task_answers"]["in_behandeling"]["huisstijl"]["ok"] is True and "huisstijl" in o.data["tasks"]["in_behandeling"]
+    assert o.data["updates"][-1]["from"] == "customer" and o.data["updates"][-1]["text"] == "Huisstijl: akkoord"
 
 
 def test_the_team_sees_the_orders_it_still_works_on(server):

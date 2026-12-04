@@ -169,8 +169,7 @@ function StageTasks({ o, staff, topic, busy, onTask, onAnswer }) {
 }
 
 function TaskTile({ t, topic, staff, busy, on, asked, answer, onTask, onAnswer }) {
-  const [text, setText] = useState("");
-  const mayAnswer = !staff && asked && !on && onAnswer;
+  const mayApprove = !staff && asked && !on && onAnswer;
   return (
     <div style={{ display: "grid", gap: ".5rem", alignContent: "start", padding: ".7rem .8rem", borderRadius: 12,
       border: `1px solid ${on ? "color-mix(in srgb, #22c55e 45%, var(--line))" : asked ? "color-mix(in srgb, var(--blue) 45%, var(--line))" : "var(--line)"}`,
@@ -187,14 +186,14 @@ function TaskTile({ t, topic, staff, busy, on, asked, answer, onTask, onAnswer }
           <span>{tx("Klant vult in")}</span>
         </label>
       )}
-      {asked && !answer && (staff || on) && <small className="muted">{on ? "" : tx("Wacht op de klant")}</small>}
-      {mayAnswer && <>
+      {staff && asked && !on && <small className="muted">{tx("Wacht op het akkoord van de klant")}</small>}
+      {mayApprove && <>
         <small>{tx(t.question)}</small>
-        <textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} placeholder={tx("Je antwoord")} />
-        <button type="button" className="btn primary" disabled={busy || !text.trim()} onClick={async () => { if (await onAnswer(topic, t.key, text)) setText(""); }} style={{ justifySelf: "start", padding: ".3rem .7rem", fontSize: ".85rem" }}>
-          <IconSend width={13} height={13} /> {tx("Versturen")}</button>
+        <button type="button" className="btn primary" disabled={busy} onClick={() => onAnswer(topic, t.key)} style={{ justifySelf: "start", padding: ".3rem .7rem", fontSize: ".85rem" }}>
+          <IconCheck width={13} height={13} /> {tx("Akkoord geven")}</button>
+        <small className="muted">{tx("Opmerkingen of vragen? Schrijf ze in de chat hieronder.")}</small>
       </>}
-      {answer?.text && <small style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}><span className="muted">{tx("Antwoord van de klant")}:</span> {answer.text}</small>}
+      {(answer?.ok || answer?.text) && <small className="muted">{tx("Akkoord van de klant")}{answer.at ? ` · ${nlDate(answer.at)}` : ""}</small>}
     </div>
   );
 }

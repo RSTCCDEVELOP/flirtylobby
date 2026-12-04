@@ -218,7 +218,7 @@ def creator_mine_message(request, pk):
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
 def creator_mine_task(request, pk):
-    """The customer fills in a task that the team asked him to ({stage, key, answer})."""
+    """The customer approves a task that the team asked him to ({stage, key}); remarks go in the chat."""
     if not sitemanager.server_enabled():
         raise Http404
     creator.use_origin(request)
@@ -226,7 +226,7 @@ def creator_mine_task(request, pk):
     if not order or not creator.customer_of(order, request.user):
         return Response({"detail": "Deze order bestaat niet."}, status=404)
     try:
-        creator.answer_task(order, request.user, str(request.data.get("stage") or ""), str(request.data.get("key") or ""), request.data.get("answer"))
+        creator.answer_task(order, request.user, str(request.data.get("stage") or ""), str(request.data.get("key") or ""))
     except creator.CreatorError as e:
         return Response({"detail": str(e)}, status=400)
     return Response({"ok": True})
