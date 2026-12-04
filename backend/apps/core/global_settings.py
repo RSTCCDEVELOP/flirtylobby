@@ -33,8 +33,10 @@ DEFAULTS = {
     "reseller_street": "Ambachtsweg", "reseller_house_number": "46", "reseller_postal_code": "3542 DH", "reseller_city": "Utrecht", "reseller_country": "Nederland", "reseller_website": "https://www.studio2.nl",
     # per tab of Standaard en globale instellingen: "1" = do not overwrite on THIS installation: the settings are carried with new installations, but an update (or the website list of the easy2edit server) leaves this tab alone unless it is forced
     "keep_server": "0", "keep_settings": "0", "keep_licence": "0", "keep_mails": "0", "keep_reseller": "0", "keep_twofa": "0",
-    "edit_plus_only": "0",  # "1" = only a superadmin+ may use the edit mode of the website: nobody else sees the edit buttons or may change a page (see accounts/access.levels)
-    "edit_plus_urls": "easy2edit.*",  # ... but only on the installations whose address matches one of these patterns (this setting goes with every installation); see url_matches
+    # the edit mode of the website for a superadmin+ only (nobody else sees the edit buttons or may change a page, see accounts/access.levels): on the installations whose
+    # address is on the protected list and NOT on the white list (the white list always wins). These go with every installation; see url_matches. "-" = an empty list.
+    "edit_protected": "easy2edit.*",
+    "edit_whitelist": "demo.easy2edit.com",
     "energy_badge": "0",  # the energy label at the bottom of the website ("1" = on): a click shows the insights and the green status (module Energie)
     "energy_badge_show": "rating,co2,size,views",  # what its window shows: rating, co2, size, energy, views, live, compare
     # tree planting (module easy2edit: bomen planten): the standard for every website and new installation; "1" = on. e2e = trees per month that easy2edit plants, cap = the monthly maximum of the automatic settlement
@@ -42,6 +44,7 @@ DEFAULTS = {
     "source_mode": "local",  # where the library (the folder resource/: plugins, themes, languages, components) comes from: "local" = the folder of this installation, "easy2edit" = the easy2edit server (api address above)
 }
 SOURCE_MODES = ("local", "easy2edit")
+EDIT_LISTS = ("edit_protected", "edit_whitelist")
 TREES = ("trees_auto", "trees_visitors", "trees_machine", "trees_show", "trees_test", "trees_e2e", "trees_cap", "trees_name")
 TREE_FIELDS = {"trees_auto": "auto_on", "trees_visitors": "visitors_on", "trees_machine": "machine_on", "trees_show": "show_on_site", "trees_test": "test_mode"}
 LOCAL = ("keep_server", "keep_settings", "keep_licence", "keep_mails", "keep_reseller", "keep_twofa")
@@ -59,6 +62,8 @@ URL_RE = re.compile(r"^https://[a-z0-9]([a-z0-9.-]*[a-z0-9])?(:\d{2,5})?$")
 def get():
     stored = (SystemSettings.objects.filter(pk=1).values_list("data", flat=True).first() or {}).get(KEY) or {}
     out = {k: (str(stored.get(k)).strip() if isinstance(stored, dict) and str(stored.get(k) or "").strip() else v) for k, v in DEFAULTS.items()}
+    for k in EDIT_LISTS:
+        out[k] = "" if out[k] == "-" else out[k]  # (an empty list is kept as "-": an empty value would fall back to the standard)
     out.update(_trees_live())
     out.update(_energy_badge_live())  # the label is kept in the settings of the module Energie: that is what this installation really does
     return out
@@ -86,19 +91,23 @@ def url_matches(url, pattern):
     return len(h) == len(p) and all(b == "*" or a == b for a, b in zip(h, p))
 
 
-def edit_plus_only(url=None):
-    """True when only a superadmin+ may use the edit mode of the website (Standaard en globale instellingen -> Instellingen): the switch is on AND the address of this
-    installation (Systeem -> Basisgegevens: the address of the website) matches one of the addresses where it holds. Never raises."""
-    try:
-        stored = (SystemSettings.objects.filter(pk=1).values_list("data", flat=True).first() or {}).get(KEY) or {}
-        if str((stored or {}).get("edit_plus_only") or "0") != "1":
-            return False
-        if url is None:
-            from . import system
+def edit_protection(url=None):
+    """{url, protected, by, white}: is the edit mode of this installation for a superadmin+ only? by = the pattern of the protected list that matches,
+    white = the pattern of the white list that matches (the white list always wins). url: the address of this installation (Systeem -> Basisgegevens)."""
+    if url is None:
+        from . import system
 
-            url = system.get().get("frontend_url") or ""
-        patterns = re.split(r"[,;\s]+", str((stored or {}).get("edit_plus_urls") or DEFAULTS["edit_plus_urls"]))
-        return any(url_matches(url, p) for p in patterns if p)
+        url = system.get().get("frontend_url") or ""
+    g = get()
+    first = lambda key: next((p for p in g[key].split(", ") if p and url_matches(url, p)), "")  # noqa: E731
+    by, white = first("edit_protected"), first("edit_whitelist")
+    return {"url": url, "protected": bool(by and not white), "by": by, "white": white}
+
+
+def edit_plus_only(url=None):
+    """True when only a superadmin+ may use the edit mode of this installation (its address is on the protected list and not on the white list). Never raises."""
+    try:
+        return edit_protection(url)["protected"]
     except Exception:  # noqa: BLE001
         return False
 
@@ -207,7 +216,7 @@ def clean(incoming):
             if len(items) > 5:
                 errors[k] = f"{LABELS[k]}: maximaal 5 e-mailadressen."
             v = ", ".join(dict.fromkeys(items))
-        elif k == "edit_plus_urls":
+        elif k in EDIT_LISTS:
             raw = incoming[k] if isinstance(incoming[k], list) else re.split(r"[,;\s]+", str(incoming[k] or ""))
             items = [p for p in (url_pattern(x) for x in raw) if p]
             bad = [str(x).strip() for x in raw if str(x).strip() and not url_pattern(x)]
@@ -215,8 +224,8 @@ def clean(incoming):
                 errors[k] = "Een adres is niet geldig. Gebruik bijvoorbeeld easy2edit.* of *.voorbeeld.nl."
             if len(items) > 20:
                 errors[k] = "Maximaal 20 adressen."
-            v = ", ".join(dict.fromkeys(items))
-        elif k in ("energy_badge", "edit_plus_only"):
+            v = ", ".join(dict.fromkeys(items)) or "-"
+        elif k == "energy_badge":
             v = "1" if str(incoming[k]).strip().lower() in ("1", "true", "on", "yes") else "0"
         elif k == "energy_badge_show":
             from apps.energy.service import BADGE_ITEMS

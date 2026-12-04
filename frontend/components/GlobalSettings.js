@@ -298,31 +298,17 @@ export default function GlobalSettings() {
                       <div className="e2e-alert" role="status" data-easy2edit-tag="ui-alerts"><span className="e2e-alert__icon">i</span><div>{tx("Bron nu")}: <strong>{form.source_mode === "easy2edit" ? tx("easy2edit-server ({0})", (form.api_url || "").replace(/^https?:\/\//, "")) : tx("Lokaal (de map resource van deze installatie)")}</strong></div></div>
                       {test && <div className="e2e-alert" role="status" data-easy2edit-tag="ui-alerts"><span className="e2e-alert__icon">{test.ok ? <IconCheck width={14} height={14} /> : "!"}</span><div>{test.text}</div></div>}
                         </Sec>
-                        <Sec title="Bewerkmodus van de website" hint="Wie de pagina's van de website mag bewerken.">
-                        <Sw checked={form.edit_plus_only === "1"} onChange={(v) => setForm((f) => ({ ...f, edit_plus_only: v ? "1" : "0" }))} title="Bewerkmodus alleen voor een superadmin+" hint="Aan: alleen een superadmin+ kan de website bewerken. Voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. Uit: de gewone rechten (Bewerkmodus) gelden." />
-                        {form.edit_plus_only === "1" && (() => {
-                          const urls = String(form.edit_plus_urls ?? "").split(",").map((x) => x.trim());
-                          const put = (list) => setForm((f) => ({ ...f, edit_plus_urls: list.join(", ") }));
-                          const here = data?.here || {};
-                          return (
-                            <div className="e2e-stack" style={{ gap: ".45rem", marginTop: ".6rem" }}>
-                              <strong style={{ fontSize: ".9rem" }}>{tx("Geldt voor deze adressen")}</strong>
-                              {urls.map((u, n) => (
-                                <div key={n} className="e2e-row" style={{ gap: ".4rem", alignItems: "center", flexWrap: "nowrap" }}>
-                                  <input className="e2e-input" style={{ flex: 1, minWidth: 0 }} value={u} placeholder="easy2edit.*" aria-label={tx("Adres")} onChange={(e) => put(urls.map((x, j) => (j === n ? e.target.value.replace(/[,\s]/g, "") : x)))} />
-                                  <button type="button" className="e2e-btn e2e-btn--ghost e2e-btn--sm" aria-label={tx("Verwijderen")} title={tx("Verwijderen")} onClick={() => put(urls.filter((_, j) => j !== n))}><IconX width={14} height={14} /></button>
-                                </div>
-                              ))}
-                              <div><button type="button" className="e2e-btn e2e-btn--outline e2e-btn--sm" onClick={() => put([...urls.filter(Boolean), ""])}>+ {tx("Adres toevoegen")}</button></div>
-                              <small className="e2e-hint">{tx("Een * is precies één deel van het adres: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, maar niet voor demo.easy2edit.com. Gebruik *.easy2edit.com voor alle subdomeinen. www. telt niet mee. Leeg: easy2edit.*.")}</small>
-                              {here.url ? (
-                                <div className="e2e-alert" role="status" data-easy2edit-tag="ui-alerts"><span className="e2e-alert__icon">i</span>
-                                  <div>{tx("Deze installatie")}: <strong>{here.url}</strong> — {here.edit_plus_match ? tx("geldt hier (via {0})", here.edit_plus_match) : tx("geldt hier niet")}<br /><small className="e2e-hint">{tx("Volgens de opgeslagen instellingen.")}</small></div>
-                                </div>
-                              ) : null}
-                            </div>
-                          );
-                        })()}
+                        <Sec title="Bewerkmodus van de website" hint="Op een beschermd adres kan alleen een superadmin+ de website bewerken: voor iedereen anders zijn de bewerkknoppen niet zichtbaar en kan niemand anders een pagina wijzigen. De witte lijst gaat altijd voor.">
+                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: "1rem", alignItems: "start" }}>
+                          <UrlList title="Beschermde lijst" hint="Alleen een superadmin+ mag hier bewerken." placeholder="easy2edit.*" value={form.edit_protected} onChange={(v) => setForm((f) => ({ ...f, edit_protected: v }))} />
+                          <UrlList title="Witte lijst" hint="Nooit beschermd: hier gelden de gewone rechten." placeholder="demo.easy2edit.com" value={form.edit_whitelist} onChange={(v) => setForm((f) => ({ ...f, edit_whitelist: v }))} />
+                        </div>
+                        <small className="e2e-hint">{tx("Een * is precies één deel van het adres en www. telt niet mee: easy2edit.* geldt voor easy2edit.com en easy2edit.nl, *.easy2edit.com voor alle subdomeinen.")}</small>
+                        {data?.here?.url ? (
+                          <div className="e2e-alert" role="status" data-easy2edit-tag="ui-alerts"><span className="e2e-alert__icon">i</span>
+                            <div>{tx("Deze installatie")}: <strong>{data.here.url}</strong><br />{data.here.protected ? tx("beschermd (via {0}): alleen een superadmin+ kan bewerken", data.here.by) : data.here.white ? tx("op de witte lijst (via {0}): de gewone rechten", data.here.white) : tx("niet beschermd: de gewone rechten")}<br /><small className="e2e-hint">{tx("Volgens de opgeslagen instellingen.")}</small></div>
+                          </div>
+                        ) : null}
                         </Sec>
                         {ecoOn && (
                         <Sec title="Bomen planten" hint="De standaard voor alle websites en nieuwe installaties.">
@@ -474,5 +460,24 @@ export default function GlobalSettings() {
         </div>
       )}
     </>
+  );
+}
+
+// a list of addresses (patterns such as easy2edit.* or *.voorbeeld.nl), filled with a +; kept as one text "a, b" ("" = empty)
+function UrlList({ title, hint, placeholder, value, onChange }) {
+  const urls = String(value ?? "").split(",").map((x) => x.trim()).filter((x, i, all) => x || i === all.length - 1).filter((x, i, all) => all.length > 1 || x);
+  const put = (list) => onChange(list.join(", "));
+  return (
+    <div className="e2e-stack" style={{ gap: ".45rem", minWidth: 0 }}>
+      <div><strong style={{ fontSize: ".92rem" }}>{tx(title)}</strong><br /><small className="e2e-hint">{tx(hint)}</small></div>
+      {urls.length === 0 && <small className="e2e-hint"><em>{tx("Leeg")}</em></small>}
+      {urls.map((u, n) => (
+        <div key={n} className="e2e-row" style={{ gap: ".4rem", alignItems: "center", flexWrap: "nowrap" }}>
+          <input className="e2e-input" style={{ flex: 1, minWidth: 0 }} value={u} placeholder={placeholder} aria-label={tx(title)} onChange={(e) => put(urls.map((x, j) => (j === n ? e.target.value.replace(/[,\s]/g, "") : x)))} />
+          <button type="button" className="e2e-btn e2e-btn--ghost e2e-btn--sm" aria-label={tx("Verwijderen")} title={tx("Verwijderen")} onClick={() => put(urls.filter((_, j) => j !== n))}><IconX width={14} height={14} /></button>
+        </div>
+      ))}
+      <div><button type="button" className="e2e-btn e2e-btn--outline e2e-btn--sm" onClick={() => put([...urls.filter(Boolean), ""])}>+ {tx("Adres toevoegen")}</button></div>
+    </div>
   );
 }
