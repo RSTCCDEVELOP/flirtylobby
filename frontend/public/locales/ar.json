@@ -10338,5 +10338,8 @@
   "Opslaan en login maken": "حفظ وإنشاء تسجيل الدخول",
   "Rechten in de websites van de klanten": "الصلاحيات في مواقع العملاء",
   "Superadmin+: een superadmin die ook de easy2edit-modules (Alleen superadmin+) ziet en beheert.": "Superadmin+: مسؤول أعلى يرى أيضًا وحدات easy2edit (Superadmin+ فقط) ويديرها.",
-  "Kies user, admin, superadmin of superadmin+.": "اختر user أو admin أو superadmin أو superadmin+."
+  "Kies user, admin, superadmin of superadmin+.": "اختر user أو admin أو superadmin أو superadmin+.",
+  "{0} is nu de standaard reseller.": "{0} هو الآن الموزع الافتراضي.",
+  "De standaard reseller wordt altijd genomen als er geen reseller gekozen is.": "يُستخدم الموزع الافتراضي دائمًا عندما لا يتم اختيار موزع.",
+  "Een reseller die niet actief is kan niet de standaard zijn.": "لا يمكن أن يكون الموزع غير النشط هو الافتراضي."
 }

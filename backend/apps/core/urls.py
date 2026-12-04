@@ -149,6 +149,7 @@ urlpatterns = [
     path("system/resellers/<int:pk>/logins/", sitemanager_views.reseller_logins),
     path("system/resellers/<int:pk>/logins/<int:lid>/", sitemanager_views.reseller_login),
     path("system/resellers/<int:pk>/sites/", sitemanager_views.reseller_sites),
+    path("system/resellers/<int:pk>/default/", sitemanager_views.reseller_default),
     path("easy2edit/resellers/", sitemanager_views.resellers_public),
     path("easy2edit/reseller/accounts/", sitemanager_views.reseller_accounts),
     path("system/sites/", sitemanager_views.sites_admin),

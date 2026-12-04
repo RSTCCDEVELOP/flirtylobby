@@ -10338,5 +10338,8 @@
   "Opslaan en login maken": "सहेजें और लॉगिन बनाएं",
   "Rechten in de websites van de klanten": "ग्राहकों की वेबसाइटों में अधिकार",
   "Superadmin+: een superadmin die ook de easy2edit-modules (Alleen superadmin+) ziet en beheert.": "Superadmin+: एक सुपरएडमिन जो easy2edit मॉड्यूल (केवल Superadmin+) भी देखता और प्रबंधित करता है।",
-  "Kies user, admin, superadmin of superadmin+.": "user, admin, superadmin या superadmin+ चुनें।"
+  "Kies user, admin, superadmin of superadmin+.": "user, admin, superadmin या superadmin+ चुनें।",
+  "{0} is nu de standaard reseller.": "{0} अब डिफ़ॉल्ट रीसेलर है।",
+  "De standaard reseller wordt altijd genomen als er geen reseller gekozen is.": "जब कोई रीसेलर नहीं चुना जाता, तो हमेशा डिफ़ॉल्ट रीसेलर लिया जाता है।",
+  "Een reseller die niet actief is kan niet de standaard zijn.": "निष्क्रिय रीसेलर डिफ़ॉल्ट नहीं हो सकता।"
 }

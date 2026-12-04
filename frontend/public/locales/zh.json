@@ -10338,5 +10338,8 @@
   "Opslaan en login maken": "保存并创建登录",
   "Rechten in de websites van de klanten": "在客户网站中的权限",
   "Superadmin+: een superadmin die ook de easy2edit-modules (Alleen superadmin+) ziet en beheert.": "Superadmin+：还能查看和管理 easy2edit 模块（仅限 Superadmin+）的超级管理员。",
-  "Kies user, admin, superadmin of superadmin+.": "请选择 user、admin、superadmin 或 superadmin+。"
+  "Kies user, admin, superadmin of superadmin+.": "请选择 user、admin、superadmin 或 superadmin+。",
+  "{0} is nu de standaard reseller.": "{0} 现在是默认经销商。",
+  "De standaard reseller wordt altijd genomen als er geen reseller gekozen is.": "未选择经销商时，始终使用默认经销商。",
+  "Een reseller die niet actief is kan niet de standaard zijn.": "未启用的经销商不能设为默认。"
 }

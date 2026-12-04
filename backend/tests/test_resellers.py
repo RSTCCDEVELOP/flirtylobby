@@ -323,3 +323,19 @@ def test_ai_writes_a_description_from_the_content_of_the_website(db, monkeypatch
     assert "Wij bouwen websites voor mkb." in asked["prompt"] and "x()" not in asked["prompt"]
     with pytest.raises(resellers.ResellerError):
         resellers.describe("", "RST")
+
+
+@pytest.mark.django_db
+def test_default_reseller_marked(plus):
+    a = plus.post("/api/system/resellers/", {"name": "Alfa Reseller"}, format="json").json()["id"]
+    b = plus.post("/api/system/resellers/", {"name": "Beta Reseller"}, format="json").json()["id"]
+    assert plus.post(f"/api/system/resellers/{a}/default/").json()["default_id"] == a
+    assert resellers.default_reseller().pk == a  # taken whenever no reseller is chosen (a new website, the creator)
+    assert plus.post(f"/api/system/resellers/{b}/default/").json()["default_id"] == b  # only one is the standard
+    assert list(Reseller.objects.filter(is_default=True).values_list("pk", flat=True)) == [b]
+    assert plus.get("/api/system/resellers/").json()["default_id"] == b
+    resellers.delete(Reseller.objects.get(pk=b), move_to=Reseller.objects.get(pk=a))  # the standard goes: the one that takes over becomes the standard
+    assert resellers.default_reseller().pk == a
+    plus.put(f"/api/system/resellers/{a}/", {"name": "Alfa Reseller", "active": False}, format="json")
+    assert not Reseller.objects.get(pk=a).is_default  # an inactive reseller is not the standard
+    assert plus.post(f"/api/system/resellers/{a}/default/").status_code == 400

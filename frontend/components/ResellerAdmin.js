@@ -62,7 +62,12 @@ export default function ResellerAdmin() {
   const [q, setQ] = useState("");
   const [edit, setEdit] = useState(null);  // the reseller in the pop-up
   const [error, setError] = useState("");
-  const load = () => api("/system/resellers/").then((r) => { setList(r.resellers); setSites(r.sites); setDefShare(r.default_share); }).catch((e) => setError(errorText(e)));
+  const [defId, setDefId] = useState(null);  // the standard reseller: taken whenever no reseller is chosen
+  const load = () => api("/system/resellers/").then((r) => { setList(r.resellers); setSites(r.sites); setDefShare(r.default_share); setDefId(r.default_id ?? null); }).catch((e) => setError(errorText(e)));
+  const makeDefault = async (r) => {
+    setError(""); setDone("");
+    try { const x = await api(`/system/resellers/${r.id}/default/`, { method: "POST" }); setDefId(x.default_id); setDone(tx("{0} is nu de standaard reseller.", r.name)); } catch (e) { setError(errorText(e)); }
+  };
   useEffect(() => { load(); }, []);
   const shown = (list || []).filter((r) => !q.trim() || [r.name, r.website, r.address?.city, r.contacts?.sales?.email].join(" ").toLowerCase().includes(q.trim().toLowerCase()));
   const [del, setDel] = useState(null);  // {r, links}: the pop-up that asks where the orders, websites and invoices of a reseller go before it is deleted
@@ -80,7 +85,7 @@ export default function ResellerAdmin() {
     <KitScope tag="ui-form-fields">
       <div className="e2e-stack" style={{ gap: "1rem" }}>
         <div className="e2e-row" style={{ gap: ".7rem", alignItems: "center", flexWrap: "wrap" }}>
-          <div style={{ flex: 1, minWidth: 200 }}><strong style={{ fontSize: "1.05rem" }}>{tx("Resellers")}</strong><br /><span className="e2e-hint">{tx("Wie easy2edit verkoopt. Bezoekers vinden ze op de pagina /resellers van de easy2edit-site; de gegevens komen via de API.")}</span></div>
+          <div style={{ flex: 1, minWidth: 200 }}><strong style={{ fontSize: "1.05rem" }}>{tx("Resellers")}</strong><br /><span className="e2e-hint">{tx("Wie easy2edit verkoopt. Bezoekers vinden ze op de pagina /resellers van de easy2edit-site; de gegevens komen via de API.")} {tx("De standaard reseller wordt altijd genomen als er geen reseller gekozen is.")}</span></div>
           <input className="e2e-input" style={{ maxWidth: 240 }} value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Zoeken")} aria-label={tx("Zoeken")} />
           <button type="button" className="e2e-btn" onClick={() => setEdit({ ...EMPTY })}>{tx("Reseller toevoegen")}</button>
         </div>
@@ -92,7 +97,10 @@ export default function ResellerAdmin() {
               <div key={r.id} className="e2e-field" data-easy2edit-tag="ui-kpi" style={{ gap: ".35rem", padding: "1rem 1.1rem", border: "1px solid var(--line)", borderRadius: "var(--radius, 12px)", background: "var(--card)" }}>
                 <div className="e2e-row" style={{ gap: ".5rem", alignItems: "center", justifyContent: "space-between" }}>
                   <strong style={{ fontSize: "1.05rem" }}>{r.name}</strong>
-                  <span className={`e2e-badge ${r.active ? "e2e-badge--success" : ""}`}>{r.active ? tx("actief") : tx("niet actief")}</span>
+                  <span className="e2e-row" style={{ gap: ".35rem", flexWrap: "wrap", justifyContent: "flex-end" }}>
+                    {defId === r.id && <span className="e2e-badge" style={{ background: "var(--blue)", color: "#fff", borderColor: "var(--blue)" }}>{tx("Standaard")}</span>}
+                    <span className={`e2e-badge ${r.active ? "e2e-badge--success" : ""}`}>{r.active ? tx("actief") : tx("niet actief")}</span>
+                  </span>
                 </div>
                 <span className="e2e-hint">{[r.address?.city, r.website].filter(Boolean).join(" · ") || "-"}</span>
                 <span className="e2e-hint">{tx("Aandeel RST")}: {Number(r.share)}% · {r.sites.length} {tx("websites")} · {r.logins.length} {tx("logins")}</span>
@@ -100,6 +108,7 @@ export default function ResellerAdmin() {
                 <div className="e2e-row" style={{ gap: ".5rem", marginTop: ".4rem" }}>
                   <button type="button" className="e2e-btn e2e-btn--outline e2e-btn--sm" onClick={() => setEdit(r)}>{tx("Bewerken")}</button>
                   <button type="button" className="e2e-btn e2e-btn--ghost e2e-btn--sm" onClick={() => remove(r)}>{tx("Verwijderen")}</button>
+                  {defId !== r.id && r.active && <button type="button" className="e2e-btn e2e-btn--ghost e2e-btn--sm" style={{ marginLeft: "auto" }} title={tx("De standaard reseller wordt altijd genomen als er geen reseller gekozen is.")} onClick={() => makeDefault(r)}>{tx("Maak standaard")}</button>}
                 </div>
               </div>
             ))}

@@ -623,8 +623,22 @@ def resellers_admin(request):
         except resellers.ResellerError as e:
             return _res_error(e)
         return Response(resellers.brief(r), status=status.HTTP_201_CREATED)
-    return Response({"resellers": [resellers.brief(r) for r in Reseller.objects.prefetch_related("sites", "logins")], "default_share": str(resellers.default_share()),
+    return Response({"resellers": [resellers.brief(r) for r in Reseller.objects.prefetch_related("sites", "logins")], "default_share": str(resellers.default_share()), "default_id": resellers.default_id(),
                      "sites": [{"id": s.pk, "name": s.name, "url": s.url, "reseller": s.reseller_id} for s in EasySite.objects.all()]})
+
+
+@api_view(["POST"])
+def reseller_default(request, pk):
+    """Superadmin+: make this reseller the standard reseller, taken whenever no reseller is chosen."""
+    from . import resellers
+
+    if (deny := _reseller_guard(request)):
+        return deny
+    try:
+        resellers.make_default(_reseller_or_404(pk))
+    except resellers.ResellerError as e:
+        return _res_error(e)
+    return Response({"default_id": resellers.default_id()})
 
 
 @api_view(["POST"])

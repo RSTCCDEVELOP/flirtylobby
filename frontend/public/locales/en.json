@@ -10372,5 +10372,8 @@
   "Opslaan en login maken": "Save and make login",
   "Rechten in de websites van de klanten": "Rights in the customers' websites",
   "Superadmin+: een superadmin die ook de easy2edit-modules (Alleen superadmin+) ziet en beheert.": "Superadmin+: a superadmin who also sees and manages the easy2edit modules (Superadmin+ only).",
-  "Kies user, admin, superadmin of superadmin+.": "Choose user, admin, superadmin or superadmin+."
+  "Kies user, admin, superadmin of superadmin+.": "Choose user, admin, superadmin or superadmin+.",
+  "{0} is nu de standaard reseller.": "{0} is now the default reseller.",
+  "De standaard reseller wordt altijd genomen als er geen reseller gekozen is.": "The default reseller is always used when no reseller is chosen.",
+  "Een reseller die niet actief is kan niet de standaard zijn.": "A reseller that is not active cannot be the default."
 }

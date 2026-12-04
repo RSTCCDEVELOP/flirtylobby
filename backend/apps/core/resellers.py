@@ -377,7 +377,7 @@ def brief(r, full=True):
     if not full:
         return {"id": r.pk, "name": r.name, "logo": logo_url(r.logo), "website": r.website, "email": r.email, "phone": r.phone, "websites": r.websites or [], "info": r.info, "city": (r.address or {}).get("city", ""), "country": (r.address or {}).get("country", ""),
                 "sales": {"name": first_of(c, "sales").get("name", ""), "email": first_of(c, "sales").get("email", ""), "phone": first_of(c, "sales").get("phone", ""), "photo": logo_url(first_of(c, "sales").get("photo", ""))}, "support_email": first_of(c, "support").get("email", "")}
-    return {"id": r.pk, "name": r.name, "logo": r.logo, "active": r.active, "website": r.website, "email": r.email, "phone": r.phone, "websites": r.websites or [], "info": r.info, "address": {k: (r.address or {}).get(k, "") for k in ADDRESS}, "kvk": r.kvk, "vat_id": r.vat_id,
+    return {"id": r.pk, "name": r.name, "logo": r.logo, "active": r.active, "is_default": r.is_default, "website": r.website, "email": r.email, "phone": r.phone, "websites": r.websites or [], "info": r.info, "address": {k: (r.address or {}).get(k, "") for k in ADDRESS}, "kvk": r.kvk, "vat_id": r.vat_id,
             "contacts": [{**p, "has_login": bool(p.get("email")) and any(l.email.lower() == str(p["email"]).lower() for l in r.logins.all()), "full_address": ({k: (r.address or {}).get(k, "") for k in ADDRESS} if p.get("same_address", True) else p.get("address", {}))} for p in c],
             "rst_share": None if r.rst_share is None else str(r.rst_share), "share": str(share_of(r)), "default_share": str(default_share()), "notes": r.notes,
             "sites": [{"id": s.pk, "name": s.name, "url": s.url} for s in r.sites.all()], "logins": [login_brief(x) for x in r.logins.all()], "created_at": r.created_at, **({"new_logins": r.new_logins} if getattr(r, "new_logins", None) else {})}
@@ -398,6 +398,8 @@ def save(r, d, site_url=""):
         r = Reseller()
     for k, v in vals.items():
         setattr(r, k, v)
+    if not r.active:
+        r.is_default = False  # an inactive reseller is not the standard any more (the standard from the global settings is taken)
     r.save()
     r.new_logins = []
     people = people_of(r.contacts)
@@ -646,12 +648,42 @@ def sync():
         return {"ok": False, "made": 0, "removed": 0}
 
 
+def default_id():
+    """The id of the standard reseller, without making one: the marked one, else the one named in the global settings. None when there is none."""
+    from . import global_settings
+
+    marked = Reseller.objects.filter(is_default=True, active=True).first()
+    if marked:
+        return marked.pk
+    try:
+        d = global_settings.reseller()
+        name = (d["company"] or d["contact"]).strip()
+    except Exception:  # noqa: BLE001
+        return None
+    r = Reseller.objects.filter(name__iexact=name, active=True).first() if name else None
+    return r.pk if r else None
+
+
+def make_default(r):
+    """Mark this reseller as the standard reseller (the only one): it is taken whenever no reseller is chosen."""
+    if not r.active:
+        raise ResellerError({"active": "Een reseller die niet actief is kan niet de standaard zijn."})
+    Reseller.objects.exclude(pk=r.pk).filter(is_default=True).update(is_default=False)
+    if not r.is_default:
+        r.is_default = True
+        r.save(update_fields=["is_default"])
+    return r
+
+
 def default_reseller():
     """The standard reseller (Standaard en globale instellingen -> Standaard reseller) as a record on this easy2edit server: found by its company name, made from the settings when it is not there yet.
     A new website on the server gets it as its reseller. None when no company is filled in. Never raises."""
     from . import global_settings
 
     try:
+        marked = Reseller.objects.filter(is_default=True, active=True).first()  # the reseller marked as the standard in Reseller management
+        if marked:
+            return marked
         d = global_settings.reseller()
         name = (d["company"] or d["contact"]).strip()
         if not name:
@@ -695,6 +727,8 @@ def delete(r, move_to=None, people=False):
         raise ResellerError({"move_to": "Kies een andere reseller."})
     with transaction.atomic():
         if move_to is not None:
+            if r.is_default and move_to.active:  # the standard reseller goes: the one that takes over its work becomes the standard
+                make_default(move_to)
             out["moved"] = {"orders": r.install_orders.update(reseller=move_to), "sites": r.sites.update(reseller=move_to), "invoices": Invoice.objects.filter(reseller=r).update(reseller=move_to)}
         else:
             for o in list(r.install_orders.all()):

@@ -10338,5 +10338,8 @@
   "Opslaan en login maken": "Зберегти та створити логін",
   "Rechten in de websites van de klanten": "Права на сайтах клієнтів",
   "Superadmin+: een superadmin die ook de easy2edit-modules (Alleen superadmin+) ziet en beheert.": "Superadmin+: суперадмін, який також бачить модулі easy2edit (лише Superadmin+) і керує ними.",
-  "Kies user, admin, superadmin of superadmin+.": "Виберіть user, admin, superadmin або superadmin+."
+  "Kies user, admin, superadmin of superadmin+.": "Виберіть user, admin, superadmin або superadmin+.",
+  "{0} is nu de standaard reseller.": "{0} тепер стандартний реселер.",
+  "De standaard reseller wordt altijd genomen als er geen reseller gekozen is.": "Якщо реселера не вибрано, завжди використовується стандартний реселер.",
+  "Een reseller die niet actief is kan niet de standaard zijn.": "Неактивний реселер не може бути стандартним."
 }
