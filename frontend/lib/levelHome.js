@@ -21,6 +21,10 @@ async function lastPlace() {
 }
 
 export async function homeAfterLogin() {
+  try {  // came from a protected address (the login page got ?next=): back there (only an address on this site)
+    const next = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("next") || "" : "";
+    if (/^\/(?![/\\])/.test(next) && !next.startsWith("/login")) return next;
+  } catch {}
   try {
     const st = await api("/sandbox/status/");
     const epoch = String(st?.epoch || "");

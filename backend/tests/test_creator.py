@@ -357,7 +357,7 @@ def test_the_contact_person_gets_a_link_to_activate_his_account_and_is_logged_in
     assert o.person.check_password("Zon-Bakker-2026!x") and o.person.email_verified
     assert anon.post("/api/auth/activate/", {"t": t, "password": "Ander-Wachtwoord-99!"}, format="json").status_code == 410  # used: the link stops working
     # he has a password now: the next mail tells him to log in, without a link; a link never goes to another address
-    assert "/login" in creator.login_text(o, "https://api.easy2edit.com") and "account-activeren" not in creator.login_text(o, "https://api.easy2edit.com")
+    assert "https://api.easy2edit.com/dashboard/" in creator.login_text(o, "https://api.easy2edit.com") and "account-activeren" not in creator.login_text(o, "https://api.easy2edit.com")
     new = User.objects.create(username="n", email="n@x.nl")
     new.set_unusable_password()
     new.save()

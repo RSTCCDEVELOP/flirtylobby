@@ -625,7 +625,7 @@ def login_text(order, site, to=""):
     url = activation.link(u, site) if u and (not to or to.lower() == (u.email or "").lower()) else ""  # the link only goes to his own address
     if url:
         return f"Er is een account voor je gemaakt met dit e-mailadres. Kies je wachtwoord en log meteen in via deze link (30 dagen geldig):\n{url}\n"
-    return f"Log in op {site}/login met dit e-mailadres. Wachtwoord kwijt? Kies dan 'Wachtwoord vergeten'.\n"
+    return f"Ga naar je dashboard: {site}/dashboard/ (log in met dit e-mailadres). Wachtwoord kwijt? Kies dan 'Wachtwoord vergeten'.\n"
 
 
 def send_login(order):

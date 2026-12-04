@@ -42,7 +42,7 @@ export default function ActivateAccount() {
     try {
       const r = await api("/auth/activate/", { method: "POST", body: { t, password: pw } });
       setToken(r.token);
-      router.push("/dashboard/mijn-order");
+      router.push("/dashboard");
     } catch (err) { setError(errorText(err)); setBusy(false); }
   };
 
