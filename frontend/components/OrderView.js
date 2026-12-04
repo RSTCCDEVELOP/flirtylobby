@@ -13,11 +13,13 @@
 // and mail an update to the customer. The customer answers in the same place.
 // onUpdate({stage, topic, text, notify, files}) / onMessage({topic, text, files}) / onMailUpdate(id) -> a promise of true when done.
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { apiBase, apiUpload, downloadFile, errorText, getToken } from "../lib/api";
 import { tx } from "../lib/t";
 import { confirmDialog } from "../lib/dialog";
 import DesignThumb from "./DesignThumb";
 import { IconCheck, IconCopy, IconMail, IconPaperclip, IconSend, IconVideo, IconX } from "./Icons";
+import { IconDownload, IconEye } from "./Icons";
 import Tabs from "./Tabs";
 
 export const nlDate = (v) => (v ? String(v).slice(0, 10).split("-").reverse().join("-") : "");
@@ -91,8 +93,13 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
     return () => { clearInterval(t); document.removeEventListener("visibilitychange", back); window.removeEventListener("focus", back); };
   }, []);
   const st = o.stages || [];
+  // the tab (and the stage looked at) stay after a refresh of the page: kept per order in this browser tab
+  const keep = `order-view-${o.id}`;
+  const kept = () => { try { return JSON.parse(sessionStorage.getItem(keep) || "{}"); } catch { return {}; } };
   const [tab, setTab] = useState("info");
+  useEffect(() => { const k = kept(); if (k.tab) setTab(k.tab); if (k.topic && (o.stages || []).some((x) => x.key === k.topic)) setTopic(k.topic); }, [o.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const [topic, setTopic] = useState(o.stage);  // the stage whose conversation is shown (and that a new message is about)
+  useEffect(() => { try { sessionStorage.setItem(keep, JSON.stringify({ tab, topic })); } catch { /* private mode */ } }, [tab, topic]); // eslint-disable-line react-hooks/exhaustive-deps
   const was = useRef(o.stage);
   useEffect(() => {  // the order moved to another stage (seen in the background): who looked at the stage it was in, follows it
     if (o.stage !== was.current) { setTopic((t) => (t === was.current ? o.stage : t)); was.current = o.stage; }
@@ -343,10 +350,12 @@ function TalkFile({ orderId, f }) {
   }, [f.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { if (video) URL.revokeObjectURL(video); }, [video]);
   const play = async () => { setLoading(true); try { setVideo(URL.createObjectURL(await blob(url(false)))); } catch { /* the name stays */ } setLoading(false); };
-  const open = () => downloadFile(`/easy2edit/creator/${orderId}/talk/files/${f.id}/`, f.name).catch(() => {});
+  const path = `/easy2edit/creator/${orderId}/talk/files/${f.id}/`;
+  const [menu, setMenu] = useState(false);
   if (isVideo && video) return <video src={video} controls autoPlay style={{ width: "100%", borderRadius: 10, background: "#000", gridColumn: "1 / -1" }} />;
   return (
-    <button type="button" title={f.name} onClick={isVideo ? play : open} style={{ display: "grid", gap: ".2rem", padding: 0, border: "1px solid var(--border)", borderRadius: 10, overflow: "hidden", background: "var(--card)", cursor: "pointer", textAlign: "left" }}>
+    <FileChoice f={f} path={path} open={menu} onClose={() => setMenu(false)} onPlay={isVideo ? play : null}>
+    <button type="button" title={f.name} onClick={() => setMenu((m) => !m)} style={{ display: "grid", gap: ".2rem", padding: 0, border: "1px solid var(--border)", borderRadius: 10, overflow: "hidden", background: "var(--card)", cursor: "pointer", textAlign: "left" }}>
       <span style={{ display: "grid", placeItems: "center", aspectRatio: "4 / 3", background: "color-mix(in srgb, var(--blue) 6%, var(--card))", color: "var(--blue)", position: "relative" }}>
         {src ? <img src={src} alt="" style={{ width: "100%", height: "100%", objectFit: isPdf ? "contain" : "cover", objectPosition: "top", background: "#fff" }} />
           : isVideo ? <span style={{ display: "grid", placeItems: "center", gap: ".2rem" }}><IconVideo width={26} height={26} /><small>{loading ? tx("Laden…") : tx("Afspelen")}</small></span>
@@ -355,6 +364,63 @@ function TalkFile({ orderId, f }) {
       </span>
       <small className="muted" style={{ padding: "0 .45rem .35rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{f.name}</small>
     </button>
+    </FileChoice>
+  );
+}
+
+// A click on a file: a small choice under it, "Bekijken" (in a pop-up) or "Downloaden". A video can also be played in place.
+function FileChoice({ f, path, open, onClose, onPlay, children }) {
+  const [view, setView] = useState(false);
+  return (
+    <div style={{ display: "grid", gap: ".35rem", alignContent: "start", minWidth: 0 }}>
+      {children}
+      {open && (
+        <div style={{ display: "flex", gap: ".3rem", flexWrap: "wrap" }}>
+          <button type="button" className="btn" style={{ padding: ".25rem .55rem", fontSize: ".8rem" }} onClick={() => { onClose(); if (onPlay) onPlay(); else setView(true); }}><IconEye width={13} height={13} /> {onPlay ? tx("Afspelen") : tx("Bekijken")}</button>
+          <button type="button" className="btn" style={{ padding: ".25rem .55rem", fontSize: ".8rem" }} onClick={() => { onClose(); downloadFile(path, f.name).catch(() => {}); }}><IconDownload width={13} height={13} /> {tx("Downloaden")}</button>
+        </div>
+      )}
+      {view && <FileViewer f={f} path={path} onClose={() => setView(false)} />}
+    </div>
+  );
+}
+
+// The file in a pop-up: a picture, a PDF (in the viewer of the browser) or a video; fetched with the login (the files are private).
+function FileViewer({ f, path, onClose }) {
+  const [src, setSrc] = useState("");
+  const [err, setErr] = useState("");
+  const type = String(f.type || "");
+  const isPdf = type.includes("pdf") || /\.pdf$/i.test(f.name || "");
+  const isVideo = type.startsWith("video/");
+  useEffect(() => {
+    let made = "", gone = false;
+    const token = getToken();
+    fetch(`${apiBase()}/api${path}`, { headers: token ? { Authorization: `Token ${token}` } : {} })
+      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+      .then((b) => { if (gone) return; made = URL.createObjectURL(isPdf ? new Blob([b], { type: "application/pdf" }) : b); setSrc(made); })
+      .catch(() => { if (!gone) setErr(tx("Het bestand kon niet worden geladen.")); });
+    const k = (e) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", k);
+    return () => { gone = true; if (made) URL.revokeObjectURL(made); document.removeEventListener("keydown", k); };
+  }, [path]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (typeof document === "undefined") return null;
+  return createPortal(
+    <div className="overlay" onClick={onClose} style={{ zIndex: 3000 }}>
+      <div className="card modal" role="dialog" aria-label={f.name} onClick={(e) => e.stopPropagation()} style={{ width: "min(1100px, 94vw)", maxWidth: "94vw", display: "grid", gap: ".6rem" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: ".6rem" }}>
+          <strong style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{f.name}</strong>
+          <button type="button" className="btn" onClick={() => downloadFile(path, f.name).catch(() => {})}><IconDownload width={14} height={14} /> {tx("Downloaden")}</button>
+          <button type="button" className="icon-btn" onClick={onClose} aria-label={tx("Sluiten")}><IconX /></button>
+        </div>
+        <div style={{ display: "grid", placeItems: "center", minHeight: 200, maxHeight: "80vh", overflow: "auto", background: "color-mix(in srgb, var(--blue) 4%, var(--bg, #f4f6f8))", borderRadius: 10 }}>
+          {err ? <p className="muted">{err}</p> : !src ? <p className="muted">{tx("Laden…")}</p>
+            : isPdf ? <iframe src={src} title={f.name} style={{ width: "100%", height: "78vh", border: 0, background: "#fff" }} />
+            : isVideo ? <video src={src} controls autoPlay style={{ maxWidth: "100%", maxHeight: "78vh" }} />
+            : <img src={src} alt={f.name} style={{ maxWidth: "100%", maxHeight: "78vh", objectFit: "contain" }} />}
+        </div>
+      </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -369,14 +435,23 @@ export function WithDesign({ o, children }) {
         <strong>{tx("Design")}</strong>
         <div style={{ display: "grid", gridTemplateColumns: files.length > 1 ? "repeat(auto-fill, minmax(140px, 1fr))" : "1fr", gap: ".6rem" }}>
           {files.map((x) => (
-            <button key={x.id} type="button" title={x.name} onClick={() => downloadFile(`/easy2edit/creator/design/${x.id}/`, x.name).catch(() => {})}
-              style={{ display: "grid", gap: ".3rem", padding: 0, border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden", background: "var(--card)", cursor: "pointer", textAlign: "left" }}>
-              <span style={{ display: "grid", placeItems: "center", aspectRatio: files.length > 1 ? "3 / 4" : "4 / 3", background: "color-mix(in srgb, var(--blue) 5%, var(--card))", color: "var(--blue)" }}><DesignThumb x={x} /></span>
-              <small className="muted" style={{ padding: "0 .6rem .5rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{x.name}</small>
-            </button>
+            <DesignFile key={x.id} x={x} many={files.length > 1} />
           ))}
         </div>
       </div>
     </div>
+  );
+}
+
+function DesignFile({ x, many }) {
+  const [menu, setMenu] = useState(false);
+  return (
+    <FileChoice f={x} path={`/easy2edit/creator/design/${x.id}/`} open={menu} onClose={() => setMenu(false)}>
+            <button type="button" title={x.name} onClick={() => setMenu((m) => !m)}
+              style={{ display: "grid", gap: ".3rem", padding: 0, border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden", background: "var(--card)", cursor: "pointer", textAlign: "left" }}>
+              <span style={{ display: "grid", placeItems: "center", aspectRatio: many ? "3 / 4" : "4 / 3", background: "color-mix(in srgb, var(--blue) 5%, var(--card))", color: "var(--blue)" }}><DesignThumb x={x} /></span>
+              <small className="muted" style={{ padding: "0 .6rem .5rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{x.name}</small>
+            </button>
+    </FileChoice>
   );
 }
