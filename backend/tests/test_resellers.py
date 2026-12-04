@@ -342,3 +342,24 @@ def test_default_reseller_marked(plus):
     plus.put(f"/api/system/resellers/{a}/", {"name": "Alfa Reseller", "active": False}, format="json")
     assert not Reseller.objects.get(pk=a).is_default  # an inactive reseller is not the standard
     assert plus.post(f"/api/system/resellers/{a}/default/").status_code == 400
+
+
+@pytest.mark.django_db
+def test_every_reseller_is_a_company_and_the_check_makes_or_updates_it(plus):
+    from apps.core.models import Entity
+
+    res = plus.post("/api/system/resellers/", FORM, format="json")
+    assert res.status_code == 201, res.content
+    e = Entity.objects.get(name="Studio Test")  # made when the reseller is saved
+    assert e.kind == "bedrijf" and e.city == "Utrecht" and "studiotest.nl" in e.domains and res.json()["entity_id"] == e.pk
+    old = Reseller.objects.create(name="Oud Bureau", kvk="12345678", email="info@oud.nl")  # made before: no company yet
+    assert resellers.entity_of(old) is None
+    out = plus.post("/api/system/resellers/entities/").json()
+    assert out["created"] == 1 and out["same"] == 1
+    oe = Entity.objects.get(registration_no="12345678")
+    assert oe.name == "Oud Bureau" and oe.email == "info@oud.nl"
+    old.email = "nieuw@oud.nl"
+    old.save()
+    assert plus.post("/api/system/resellers/entities/").json()["updated"] == 1
+    oe.refresh_from_db()
+    assert oe.email == "nieuw@oud.nl" and Entity.objects.filter(registration_no="12345678").count() == 1

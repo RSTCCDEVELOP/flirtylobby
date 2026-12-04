@@ -10448,5 +10448,11 @@
   "Welkom {0}. Kies een wachtwoord voor je account {1}; daarna ben je meteen ingelogd.": "欢迎 {0}。请为你的账户 {1} 设置密码；之后将立即登录。",
   "Herhaal het wachtwoord": "再次输入密码",
   "Activeren en inloggen": "激活并登录",
-  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "此链接已过期或已被使用。请登录，或选择“忘记密码”。"
+  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "此链接已过期或已被使用。请登录，或选择“忘记密码”。",
+  "Bedrijven controleren": "检查公司",
+  "Elke reseller is ook een bedrijf. Ontbreekt het bedrijf, dan wordt het aangemaakt; bestaat het, dan worden de gegevens bijgewerkt.": "每个经销商也是一家公司。如果公司不存在则创建；如果存在则更新其资料。",
+  "Bedrijven gecontroleerd: {0} aangemaakt, {1} bijgewerkt, {2} in orde.": "公司已检查：创建 {0}，更新 {1}，正常 {2}。",
+  "Open het bedrijf van deze reseller": "打开该经销商的公司",
+  "Geen bedrijf": "无公司",
+  "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "该经销商尚未在“公司”中。请点击“检查公司”。"
 }

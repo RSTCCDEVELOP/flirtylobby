@@ -628,6 +628,16 @@ def resellers_admin(request):
 
 
 @api_view(["POST"])
+def resellers_entities(request):
+    """Superadmin+: check that every reseller is a company (module Bedrijven); a missing one is made, an existing one brought up to date."""
+    from . import resellers
+
+    if (deny := _reseller_guard(request)):
+        return deny
+    return Response(resellers.sync_entities())
+
+
+@api_view(["POST"])
 def reseller_default(request, pk):
     """Superadmin+: make this reseller the standard reseller, taken whenever no reseller is chosen."""
     from . import resellers

@@ -10448,5 +10448,11 @@
   "Welkom {0}. Kies een wachtwoord voor je account {1}; daarna ben je meteen ingelogd.": "مرحبًا {0}. اختر كلمة مرور لحسابك {1}؛ بعد ذلك يتم تسجيل دخولك فورًا.",
   "Herhaal het wachtwoord": "أعد كتابة كلمة المرور",
   "Activeren en inloggen": "تفعيل وتسجيل الدخول",
-  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "انتهت صلاحية هذا الرابط أو تم استخدامه. سجّل الدخول أو اختر 'نسيت كلمة المرور'."
+  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "انتهت صلاحية هذا الرابط أو تم استخدامه. سجّل الدخول أو اختر 'نسيت كلمة المرور'.",
+  "Bedrijven controleren": "فحص الشركات",
+  "Elke reseller is ook een bedrijf. Ontbreekt het bedrijf, dan wordt het aangemaakt; bestaat het, dan worden de gegevens bijgewerkt.": "كل موزّع هو أيضًا شركة. إذا كانت الشركة مفقودة يتم إنشاؤها؛ وإذا كانت موجودة يتم تحديث بياناتها.",
+  "Bedrijven gecontroleerd: {0} aangemaakt, {1} bijgewerkt, {2} in orde.": "تم فحص الشركات: {0} أُنشئت، {1} حُدّثت، {2} سليمة.",
+  "Open het bedrijf van deze reseller": "افتح شركة هذا الموزّع",
+  "Geen bedrijf": "لا توجد شركة",
+  "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "هذا الموزّع غير موجود بعد في الشركات. انقر على 'فحص الشركات'."
 }

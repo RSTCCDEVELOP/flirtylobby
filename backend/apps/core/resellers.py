@@ -380,7 +380,7 @@ def brief(r, full=True):
     return {"id": r.pk, "name": r.name, "logo": r.logo, "active": r.active, "is_default": r.is_default, "website": r.website, "email": r.email, "phone": r.phone, "websites": r.websites or [], "info": r.info, "address": {k: (r.address or {}).get(k, "") for k in ADDRESS}, "kvk": r.kvk, "vat_id": r.vat_id,
             "contacts": [{**p, "has_login": bool(p.get("email")) and any(l.email.lower() == str(p["email"]).lower() for l in r.logins.all()), "full_address": ({k: (r.address or {}).get(k, "") for k in ADDRESS} if p.get("same_address", True) else p.get("address", {}))} for p in c],
             "rst_share": None if r.rst_share is None else str(r.rst_share), "share": str(share_of(r)), "default_share": str(default_share()), "notes": r.notes,
-            "sites": [{"id": s.pk, "name": s.name, "url": s.url} for s in r.sites.all()], "logins": [login_brief(x) for x in r.logins.all()], "created_at": r.created_at, **({"new_logins": r.new_logins} if getattr(r, "new_logins", None) else {})}
+            "entity_id": getattr(entity_of(r), "pk", None), "sites": [{"id": s.pk, "name": s.name, "url": s.url} for s in r.sites.all()], "logins": [login_brief(x) for x in r.logins.all()], "created_at": r.created_at, **({"new_logins": r.new_logins} if getattr(r, "new_logins", None) else {})}
 
 
 def login_brief(x):
@@ -419,7 +419,72 @@ def save(r, d, site_url=""):
     if any("make_login" in p for p in people):
         r.contacts = people
         r.save(update_fields=["contacts"])
+    try:
+        sync_entity(r)  # every reseller is also a company (module Bedrijven)
+    except Exception:  # noqa: BLE001 - the reseller is saved; the check button makes the company later
+        pass
     return r
+
+
+# ── every reseller is also a company (module Bedrijven / Entiteit) ──────────
+def entity_of(r):
+    """The company (Entity) of this reseller: by its KVK number, else by its name. None when it does not exist."""
+    from .models import Entity
+
+    qs = Entity.objects.filter(is_own=False)
+    kvk = re.sub(r"\s", "", r.kvk or "")
+    if kvk:
+        e = qs.filter(registration_no=kvk).first()
+        if e:
+            return e
+    name = (r.name or "").strip()
+    return (qs.filter(name__iexact=name).first() or qs.filter(legal_name__iexact=name).first()) if name else None
+
+
+def sync_entity(r):
+    """Make the company of this reseller when it does not exist, or bring it up to date with the reseller (what the reseller has filled in).
+    The persons with a reseller login who are a user here become users of the company. -> (entity, "created" | "updated" | "same")."""
+    from django.contrib.auth import get_user_model
+
+    from .models import Entity
+
+    e = entity_of(r)
+    created = e is None
+    if created:
+        e = Entity(kind="bedrijf")
+    a = r.address or {}
+    vals = {"name": r.name, "email": r.email, "phone": r.phone, "website": r.website, "registration_no": re.sub(r"\s", "", r.kvk or ""), "vat_no": r.vat_id,
+            **{k: a.get(k, "") for k in ADDRESS}}
+    changed = []
+    for k, v in vals.items():
+        v = str(v or "").strip()[: Entity._meta.get_field(k).max_length]
+        if v and getattr(e, k) != v:
+            setattr(e, k, v)
+            changed.append(k)
+    host = urllib.parse.urlparse(r.website if "//" in (r.website or "") else f"https://{r.website}").hostname if r.website else ""
+    host = (host or "").removeprefix("www.")
+    if host and host not in (e.domains or []):
+        e.domains = [*(e.domains or []), host]
+        changed.append("domains")
+    if created or changed:
+        e.save()
+    emails = [x.email.lower() for x in r.logins.all()] + [str(p.get("email") or "").lower() for p in people_of(r.contacts)]
+    users = get_user_model().objects.filter(email__in=[m for m in emails if m])
+    have = set(e.users.values_list("pk", flat=True))
+    new = [u for u in users if u.pk not in have]
+    if new:
+        e.users.add(*new)
+    return e, "created" if created else ("updated" if changed or new else "same")
+
+
+def sync_entities():
+    """The check button: every reseller gets its company (made when missing, brought up to date when it exists). -> {created, updated, same, items}."""
+    out = {"created": 0, "updated": 0, "same": 0, "items": []}
+    for r in Reseller.objects.prefetch_related("logins"):
+        e, how = sync_entity(r)
+        out[how] += 1
+        out["items"].append({"reseller": r.pk, "name": r.name, "entity": e.pk, "result": how})
+    return out
 
 
 def new_password():

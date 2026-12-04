@@ -70,6 +70,12 @@ export default function ResellerAdmin() {
     try { const x = await api(`/system/resellers/${r.id}/default/`, { method: "POST" }); setDefId(x.default_id); setDone(tx("{0} is nu de standaard reseller.", r.name)); } catch (e) { setError(errorText(e)); }
   };
   useEffect(() => { load(); }, []);
+  const [checking, setChecking] = useState(false);
+  const checkEntities = async () => {  // every reseller is also a company (Bedrijven): a missing one is made, an existing one brought up to date
+    setError(""); setDone(""); setChecking(true);
+    try { const x = await api("/system/resellers/entities/", { method: "POST" }); setDone(tx("Bedrijven gecontroleerd: {0} aangemaakt, {1} bijgewerkt, {2} in orde.", x.created, x.updated, x.same)); load(); } catch (e) { setError(errorText(e)); }
+    setChecking(false);
+  };
   const shown = (list || []).filter((r) => !q.trim() || [r.name, r.website, r.address?.city, r.contacts?.sales?.email].join(" ").toLowerCase().includes(q.trim().toLowerCase()));
   const [del, setDel] = useState(null);  // {r, links}: the pop-up that asks where the orders, websites and invoices of a reseller go before it is deleted
   const [done, setDone] = useState("");
@@ -88,6 +94,7 @@ export default function ResellerAdmin() {
         <div className="e2e-row" style={{ gap: ".7rem", alignItems: "center", flexWrap: "wrap" }}>
           <div style={{ flex: 1, minWidth: 200 }}><strong style={{ fontSize: "1.05rem" }}>{tx("Resellers")}<InfoTip raw text={<>{tx("Wie easy2edit verkoopt. Bezoekers vinden ze op de pagina /resellers van de easy2edit-site; de gegevens komen via de API.")} {tx("De standaard reseller wordt altijd genomen als er geen reseller gekozen is.")}</>} /></strong></div>
           <input className="e2e-input" style={{ maxWidth: 240 }} value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Zoeken")} aria-label={tx("Zoeken")} />
+          <button type="button" className="e2e-btn e2e-btn--outline" disabled={checking} title={tx("Elke reseller is ook een bedrijf. Ontbreekt het bedrijf, dan wordt het aangemaakt; bestaat het, dan worden de gegevens bijgewerkt.")} onClick={checkEntities}>{checking ? tx("Bezig…") : tx("Bedrijven controleren")}</button>
           <button type="button" className="e2e-btn" onClick={() => setEdit({ ...EMPTY })}>{tx("Reseller toevoegen")}</button>
         </div>
         {error && <span className="e2e-error">{error}</span>}
@@ -101,6 +108,8 @@ export default function ResellerAdmin() {
                   <span className="e2e-row" style={{ gap: ".35rem", flexWrap: "wrap", justifyContent: "flex-end" }}>
                     {defId === r.id && <span className="e2e-badge" style={{ background: "var(--blue)", color: "#fff", borderColor: "var(--blue)" }}>{tx("Standaard")}</span>}
                     <span className={`e2e-badge ${r.active ? "e2e-badge--success" : ""}`}>{r.active ? tx("actief") : tx("niet actief")}</span>
+                    {r.entity_id ? <a className="e2e-badge" href={`/dashboard/admin/entity/edit?id=${r.entity_id}`} title={tx("Open het bedrijf van deze reseller")}>{tx("Bedrijf")}</a>
+                      : <span className="e2e-badge" style={{ background: "var(--warn-bg, #fff4e5)", color: "var(--warn, #a15c00)", borderColor: "var(--warn, #a15c00)" }} title={tx("Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.")}>{tx("Geen bedrijf")}</span>}
                   </span>
                 </div>
                 <span className="e2e-hint">{[r.address?.city, r.website].filter(Boolean).join(" · ") || "-"}</span>

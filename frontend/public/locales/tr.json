@@ -10448,5 +10448,11 @@
   "Welkom {0}. Kies een wachtwoord voor je account {1}; daarna ben je meteen ingelogd.": "Hoş geldin {0}. {1} hesabın için bir şifre seç; ardından hemen giriş yapmış olursun.",
   "Herhaal het wachtwoord": "Şifreyi tekrarla",
   "Activeren en inloggen": "Etkinleştir ve giriş yap",
-  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "Bu bağlantının süresi doldu veya zaten kullanıldı. Giriş yap ya da 'Şifremi unuttum'u seç."
+  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "Bu bağlantının süresi doldu veya zaten kullanıldı. Giriş yap ya da 'Şifremi unuttum'u seç.",
+  "Bedrijven controleren": "Şirketleri kontrol et",
+  "Elke reseller is ook een bedrijf. Ontbreekt het bedrijf, dan wordt het aangemaakt; bestaat het, dan worden de gegevens bijgewerkt.": "Her bayi aynı zamanda bir şirkettir. Şirket yoksa oluşturulur; varsa bilgileri güncellenir.",
+  "Bedrijven gecontroleerd: {0} aangemaakt, {1} bijgewerkt, {2} in orde.": "Şirketler kontrol edildi: {0} oluşturuldu, {1} güncellendi, {2} sorunsuz.",
+  "Open het bedrijf van deze reseller": "Bu bayinin şirketini aç",
+  "Geen bedrijf": "Şirket yok",
+  "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "Bu bayi henüz Şirketler'de değil. 'Şirketleri kontrol et'e tıkla."
 }

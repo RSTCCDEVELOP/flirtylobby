@@ -10448,5 +10448,11 @@
   "Welkom {0}. Kies een wachtwoord voor je account {1}; daarna ben je meteen ingelogd.": "Benvenuto {0}. Scegli una password per il tuo account {1}; poi accedi subito.",
   "Herhaal het wachtwoord": "Ripeti la password",
   "Activeren en inloggen": "Attiva e accedi",
-  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "Questo link è scaduto o è già stato usato. Accedi oppure scegli 'Password dimenticata'."
+  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "Questo link è scaduto o è già stato usato. Accedi oppure scegli 'Password dimenticata'.",
+  "Bedrijven controleren": "Controlla aziende",
+  "Elke reseller is ook een bedrijf. Ontbreekt het bedrijf, dan wordt het aangemaakt; bestaat het, dan worden de gegevens bijgewerkt.": "Ogni rivenditore è anche un’azienda. Se l’azienda manca viene creata; se esiste, i dati vengono aggiornati.",
+  "Bedrijven gecontroleerd: {0} aangemaakt, {1} bijgewerkt, {2} in orde.": "Aziende controllate: {0} create, {1} aggiornate, {2} in ordine.",
+  "Open het bedrijf van deze reseller": "Apri l’azienda di questo rivenditore",
+  "Geen bedrijf": "Nessuna azienda",
+  "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "Questo rivenditore non è ancora tra le Aziende. Fai clic su 'Controlla aziende'."
 }

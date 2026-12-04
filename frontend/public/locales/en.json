@@ -10482,5 +10482,11 @@
   "Welkom {0}. Kies een wachtwoord voor je account {1}; daarna ben je meteen ingelogd.": "Welcome {0}. Choose a password for your account {1}; you are then logged in right away.",
   "Herhaal het wachtwoord": "Repeat the password",
   "Activeren en inloggen": "Activate and log in",
-  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "This link has expired or was already used. Log in, or choose 'Forgot password'."
+  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "This link has expired or was already used. Log in, or choose 'Forgot password'.",
+  "Bedrijven controleren": "Check companies",
+  "Elke reseller is ook een bedrijf. Ontbreekt het bedrijf, dan wordt het aangemaakt; bestaat het, dan worden de gegevens bijgewerkt.": "Every reseller is also a company. When the company is missing it is created; when it exists, its data is updated.",
+  "Bedrijven gecontroleerd: {0} aangemaakt, {1} bijgewerkt, {2} in orde.": "Companies checked: {0} created, {1} updated, {2} in order.",
+  "Open het bedrijf van deze reseller": "Open the company of this reseller",
+  "Geen bedrijf": "No company",
+  "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "This reseller is not under Companies yet. Click 'Check companies'."
 }

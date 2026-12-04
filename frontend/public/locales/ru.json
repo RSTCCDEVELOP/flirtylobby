@@ -10448,5 +10448,11 @@
   "Welkom {0}. Kies een wachtwoord voor je account {1}; daarna ben je meteen ingelogd.": "Добро пожаловать, {0}. Выберите пароль для аккаунта {1}; после этого вы сразу войдёте.",
   "Herhaal het wachtwoord": "Повторите пароль",
   "Activeren en inloggen": "Активировать и войти",
-  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "Срок действия ссылки истёк или она уже использована. Войдите или выберите «Забыли пароль»."
+  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "Срок действия ссылки истёк или она уже использована. Войдите или выберите «Забыли пароль».",
+  "Bedrijven controleren": "Проверить компании",
+  "Elke reseller is ook een bedrijf. Ontbreekt het bedrijf, dan wordt het aangemaakt; bestaat het, dan worden de gegevens bijgewerkt.": "Каждый реселлер — это также компания. Если компании нет, она создаётся; если есть, её данные обновляются.",
+  "Bedrijven gecontroleerd: {0} aangemaakt, {1} bijgewerkt, {2} in orde.": "Компании проверены: создано {0}, обновлено {1}, в порядке {2}.",
+  "Open het bedrijf van deze reseller": "Открыть компанию этого реселлера",
+  "Geen bedrijf": "Нет компании",
+  "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "Этого реселлера ещё нет в разделе «Компании». Нажмите «Проверить компании»."
 }

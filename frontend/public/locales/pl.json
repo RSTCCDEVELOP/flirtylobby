@@ -10448,5 +10448,11 @@
   "Welkom {0}. Kies een wachtwoord voor je account {1}; daarna ben je meteen ingelogd.": "Witaj {0}. Wybierz hasło do konta {1}; potem od razu się zalogujesz.",
   "Herhaal het wachtwoord": "Powtórz hasło",
   "Activeren en inloggen": "Aktywuj i zaloguj",
-  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "Ten link wygasł lub został już użyty. Zaloguj się lub wybierz 'Nie pamiętam hasła'."
+  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "Ten link wygasł lub został już użyty. Zaloguj się lub wybierz 'Nie pamiętam hasła'.",
+  "Bedrijven controleren": "Sprawdź firmy",
+  "Elke reseller is ook een bedrijf. Ontbreekt het bedrijf, dan wordt het aangemaakt; bestaat het, dan worden de gegevens bijgewerkt.": "Każdy reseller jest też firmą. Gdy firmy brakuje, zostaje utworzona; gdy istnieje, dane są aktualizowane.",
+  "Bedrijven gecontroleerd: {0} aangemaakt, {1} bijgewerkt, {2} in orde.": "Firmy sprawdzone: {0} utworzono, {1} zaktualizowano, {2} w porządku.",
+  "Open het bedrijf van deze reseller": "Otwórz firmę tego resellera",
+  "Geen bedrijf": "Brak firmy",
+  "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "Ten reseller nie jest jeszcze w Firmach. Kliknij 'Sprawdź firmy'."
 }

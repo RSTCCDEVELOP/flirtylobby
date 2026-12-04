@@ -10448,5 +10448,11 @@
   "Welkom {0}. Kies een wachtwoord voor je account {1}; daarna ben je meteen ingelogd.": "Selamat datang {0}. Pilih kata sandi untuk akun {1}; setelah itu Anda langsung masuk.",
   "Herhaal het wachtwoord": "Ulangi kata sandi",
   "Activeren en inloggen": "Aktifkan dan masuk",
-  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "Tautan ini sudah kedaluwarsa atau sudah digunakan. Masuk, atau pilih 'Lupa kata sandi'."
+  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "Tautan ini sudah kedaluwarsa atau sudah digunakan. Masuk, atau pilih 'Lupa kata sandi'.",
+  "Bedrijven controleren": "Periksa perusahaan",
+  "Elke reseller is ook een bedrijf. Ontbreekt het bedrijf, dan wordt het aangemaakt; bestaat het, dan worden de gegevens bijgewerkt.": "Setiap reseller juga sebuah perusahaan. Jika perusahaannya belum ada, akan dibuat; jika ada, datanya diperbarui.",
+  "Bedrijven gecontroleerd: {0} aangemaakt, {1} bijgewerkt, {2} in orde.": "Perusahaan diperiksa: {0} dibuat, {1} diperbarui, {2} sudah sesuai.",
+  "Open het bedrijf van deze reseller": "Buka perusahaan reseller ini",
+  "Geen bedrijf": "Tidak ada perusahaan",
+  "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "Reseller ini belum ada di Perusahaan. Klik 'Periksa perusahaan'."
 }

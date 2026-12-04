@@ -10448,5 +10448,11 @@
   "Welkom {0}. Kies een wachtwoord voor je account {1}; daarna ben je meteen ingelogd.": "ようこそ {0} さん。アカウント {1} のパスワードを選んでください。すぐにログインされます。",
   "Herhaal het wachtwoord": "パスワードをもう一度",
   "Activeren en inloggen": "有効化してログイン",
-  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "このリンクは期限切れか、すでに使用されています。ログインするか「パスワードを忘れた」を選んでください。"
+  "Deze link is verlopen of al gebruikt. Log in, of kies 'Wachtwoord vergeten'.": "このリンクは期限切れか、すでに使用されています。ログインするか「パスワードを忘れた」を選んでください。",
+  "Bedrijven controleren": "企業を確認",
+  "Elke reseller is ook een bedrijf. Ontbreekt het bedrijf, dan wordt het aangemaakt; bestaat het, dan worden de gegevens bijgewerkt.": "すべてのリセラーは企業でもあります。企業がない場合は作成され、ある場合はデータが更新されます。",
+  "Bedrijven gecontroleerd: {0} aangemaakt, {1} bijgewerkt, {2} in orde.": "企業を確認しました：作成 {0}、更新 {1}、問題なし {2}。",
+  "Open het bedrijf van deze reseller": "このリセラーの企業を開く",
+  "Geen bedrijf": "企業なし",
+  "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "このリセラーはまだ企業に登録されていません。「企業を確認」をクリックしてください。"
 }
