@@ -10495,5 +10495,6 @@
   "Mailen": "Enviar",
   "Naar fase {0} en versturen": "Pasar a la fase {0} y enviar",
   "Nog geen berichten in de fase {0}.": "Aún no hay mensajes en la fase {0}.",
-  "fase": "fase"
+  "fase": "fase",
+  "Kopiëren is niet gelukt": "No se pudo copiar"
 }

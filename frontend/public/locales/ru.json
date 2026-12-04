@@ -10495,5 +10495,6 @@
   "Mailen": "Отправить",
   "Naar fase {0} en versturen": "Перейти к этапу {0} и отправить",
   "Nog geen berichten in de fase {0}.": "Пока нет сообщений на этапе {0}.",
-  "fase": "этап"
+  "fase": "этап",
+  "Kopiëren is niet gelukt": "Не удалось скопировать"
 }

@@ -10495,5 +10495,6 @@
   "Mailen": "发送邮件",
   "Naar fase {0} en versturen": "进入阶段 {0} 并发送",
   "Nog geen berichten in de fase {0}.": "阶段 {0} 中还没有消息。",
-  "fase": "阶段"
+  "fase": "阶段",
+  "Kopiëren is niet gelukt": "复制失败"
 }

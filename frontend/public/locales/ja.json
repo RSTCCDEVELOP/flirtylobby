@@ -10495,5 +10495,6 @@
   "Mailen": "メール送信",
   "Naar fase {0} en versturen": "フェーズ{0}に進めて送信",
   "Nog geen berichten in de fase {0}.": "フェーズ{0}にはまだメッセージがありません。",
-  "fase": "フェーズ"
+  "fase": "フェーズ",
+  "Kopiëren is niet gelukt": "コピーできませんでした"
 }

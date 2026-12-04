@@ -16,12 +16,40 @@ import { useEffect, useRef, useState } from "react";
 import { apiBase, apiUpload, downloadFile, errorText, getToken } from "../lib/api";
 import { tx } from "../lib/t";
 import DesignThumb from "./DesignThumb";
-import { IconMail, IconPaperclip, IconSend, IconVideo, IconX } from "./Icons";
+import { IconCheck, IconCopy, IconMail, IconPaperclip, IconSend, IconVideo, IconX } from "./Icons";
 import Tabs from "./Tabs";
 
 export const nlDate = (v) => (v ? String(v).slice(0, 10).split("-").reverse().join("-") : "");
 export const STATUS = { quote: "Offerte", open: "Klaar om te installeren", used: "Geïnstalleerd", expired: "Code verlopen", cancelled: "Ingetrokken" };
 const ACCEPT = "image/jpeg,image/png,image/webp,image/gif,application/pdf,video/mp4,video/quicktime,video/webm,.m4v";
+
+// A code with a button that puts it on the clipboard; a short message next to it says that it worked (or that it did not).
+function CopyValue({ label, value, size, spacing }) {
+  const [done, setDone] = useState("");
+  const copy = async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(value); }
+    catch {
+      const t = document.createElement("textarea"); t.value = value; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
+      t.remove();
+    }
+    setDone(ok ? "ok" : "fail"); setTimeout(() => setDone(""), 2500);
+  };
+  if (!value) return null;
+  return (
+    <div>
+      <small className="muted">{tx(label)}</small>
+      <div style={{ display: "flex", alignItems: "center", gap: ".5rem", flexWrap: "wrap" }}>
+        <span style={{ fontFamily: "ui-monospace, monospace", fontSize: size, fontWeight: 700, letterSpacing: spacing, whiteSpace: "nowrap" }}>{value}</span>
+        <button type="button" className="btn" onClick={copy} title={tx("Kopiëren naar het klembord")} aria-label={tx("Kopiëren naar het klembord")} style={{ display: "inline-flex", alignItems: "center", gap: ".3rem", padding: ".25rem .6rem", fontSize: ".85rem" }}>
+          {done === "ok" ? <IconCheck /> : <IconCopy />}{tx("Kopiëren")}
+        </button>
+        {done && <small role="status" style={{ color: done === "ok" ? "var(--green, #15803d)" : "var(--red, #b91c1c)", fontWeight: 600 }}>{tx(done === "ok" ? "Gekopieerd naar het klembord" : "Kopiëren is niet gelukt")}</small>}
+      </div>
+    </div>
+  );
+}
 
 export default function OrderView({ o, staff = false, busy = false, onUpdate, onMessage, onMailUpdate, actions = null }) {
   const st = o.stages || [];
@@ -42,8 +70,8 @@ export default function OrderView({ o, staff = false, busy = false, onUpdate, on
         <WithDesign o={o}>
           {o.status !== "used" && o.code && (
             <div className="pgs-card" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".8rem 2rem", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
-              <div><small className="muted">{tx("Licentiesleutel")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.2rem", fontWeight: 700, whiteSpace: "nowrap" }}>{o.licence}</div></div>
-              <div><small className="muted">{tx("Installatiecode")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.5rem", fontWeight: 700, letterSpacing: ".1em", whiteSpace: "nowrap" }}>{o.code}</div></div>
+              <CopyValue label="Licentiesleutel" value={o.licence} size="1.2rem" />
+              <CopyValue label="Installatiecode" value={o.code} size="1.5rem" spacing=".1em" />
               <small className="muted" style={{ flex: "1 1 200px" }}>{tx("Vul deze bij de eerste stap van de installatie in. Geldig tot {0}.", nlDate(o.expires_at))}</small>
             </div>
           )}
@@ -93,7 +121,7 @@ function Chat({ o, staff, topic, busy, onMailUpdate }) {
                 {!!(u.files || []).length && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: ".4rem" }}>{u.files.map((f) => <TalkFile key={f.id} orderId={o.id} f={f} />)}</div>}
                 <div style={{ display: "flex", gap: ".5rem", justifyContent: "flex-end", alignItems: "center" }}>
                   {staff && team && onMailUpdate && (
-                    <button type="button" className="btn sm" disabled={busy} title={tx("Deze update mailen naar de klant")} onClick={() => onMailUpdate(u.id)} style={{ display: "inline-flex", alignItems: "center", gap: ".3rem" }}>
+                    <button type="button" className="btn sm" disabled={busy} title={tx("Deze update mailen naar de klant")} onClick={() => onMailUpdate(u.id)} style={{ display: "inline-flex", alignItems: "center", gap: ".3rem", padding: ".25rem .6rem", fontSize: ".85rem" }}>
                       <IconMail width={14} height={14} /> {u.mailed ? tx("Opnieuw mailen") : tx("Mailen")}</button>
                   )}
                   {u.mailed && <small className="muted">{tx("Gemaild")}</small>}
@@ -148,7 +176,7 @@ function Composer({ o, staff, busy, topic, onUpdate, onMessage, onMoved }) {
       {(!!files.length || up) && (
         <div style={{ display: "flex", gap: ".4rem", flexWrap: "wrap" }}>
           {files.map((f) => (
-            <span key={f.id} className="badge" style={{ display: "inline-flex", alignItems: "center", gap: ".3rem" }}>{f.type.startsWith("video/") ? <IconVideo width={12} height={12} /> : null}{f.name}
+            <span key={f.id} className="badge" style={{ display: "inline-flex", alignItems: "center", gap: ".3rem", padding: ".25rem .6rem", fontSize: ".85rem" }}>{f.type.startsWith("video/") ? <IconVideo width={12} height={12} /> : null}{f.name}
               <button type="button" aria-label={tx("Verwijderen")} title={tx("Verwijderen")} onClick={() => setFiles((x) => x.filter((y) => y.id !== f.id))} style={{ background: "none", border: 0, padding: 0, cursor: "pointer", color: "inherit", display: "inline-flex" }}><IconX width={12} height={12} /></button></span>
           ))}
           {up && <span className="badge">{up.name} · {up.pct}%</span>}
