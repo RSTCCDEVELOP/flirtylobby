@@ -32,9 +32,12 @@ const EMPTY = { name: "", logo: "", active: true, website: "", websites: [], inf
 const compare = (own, def) => { const d = Math.round((Number(own) - Number(def)) * 100) / 100; return { kind: d > 0 ? "higher" : d < 0 ? "lower" : "same", diff: Math.abs(d) }; };
 const ShareBadge = ({ own, def }) => { const c = compare(own, def); return <span className={`e2e-badge ${c.kind === "higher" ? "e2e-badge--success" : ""}`}>{c.kind === "same" ? tx("Gelijk aan de standaard") : c.kind === "higher" ? tx("Hoger dan de standaard ({0}%)", `+${c.diff}`) : tx("Lager dan de standaard ({0}%)", `-${c.diff}`)}</span>; };
 // a block of the Gegevens tab: a heading with a short explanation, the fields below it
-const Section = ({ title, hint, children }) => (
-  <section className="e2e-stack" style={{ gap: ".8rem", paddingBottom: "1.4rem", borderBottom: "1px solid var(--e2e-line, var(--line, rgba(0,0,0,.12)))" }}>
-    <div><strong style={{ fontSize: "1.02rem" }}>{tx(title)}</strong><br /><span className="e2e-hint">{tx(hint)}</span></div>
+// a tinted block; the tabs place these side by side (at least 2 columns when there is room)
+const PANEL = { gap: ".8rem", padding: "1rem 1.1rem", minWidth: 0, borderRadius: "var(--e2e-radius, 12px)", border: "1px solid var(--e2e-line, var(--line, rgba(0,0,0,.12)))", background: "color-mix(in srgb, var(--blue) 4%, var(--card, #fff))" };
+const COLS = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 400px), 1fr))", gap: "1.2rem", alignItems: "start" };
+const Section = ({ title, hint, wide, children }) => (
+  <section className="e2e-stack" style={{ ...PANEL, ...(wide ? { gridColumn: "1 / -1" } : {}) }}>
+    <div><strong style={{ fontSize: "1.02rem" }}>{tx(title)}</strong>{hint ? <><br /><span className="e2e-hint">{tx(hint)}</span></> : null}</div>
     {children}
   </section>
 );
@@ -277,7 +280,7 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
 .rs-compact .e2e-grid { gap: .6rem .8rem; }
 .rs-compact button[aria-haspopup], .rs-compact [class*="phone"] button { min-height: 0; height: 34px; }`}</style>
               {tab === "data" && (
-                <div className="e2e-stack" style={{ gap: "1.6rem" }}>
+                <div style={COLS}>
                   <Section title="Bedrijf" hint="De naam waaronder de reseller bekend is en of hij op de pagina Resellers getoond wordt.">
                     <div style={{ display: "flex", alignItems: "center", gap: ".8rem", flexWrap: "wrap", padding: ".6rem .8rem", marginBottom: ".8rem", borderRadius: 10, background: "color-mix(in srgb, var(--blue) 6%, transparent)" }}>
                       <KvkSearch canEdit asButton noPersons initial={r.name} onFill={fillFromKvk} />
@@ -301,8 +304,8 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
                 </div>
               )}
               {tab === "address" && (
-                <div className="e2e-stack" style={{ gap: "1.6rem" }}>
-                  <Section title="Adres" hint="Het hoofdadres. Contactpersonen nemen dit standaard over.">
+                <div style={COLS}>
+                  <Section wide title="Adres" hint="Het hoofdadres. Contactpersonen nemen dit standaard over.">
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: ".9rem" }}>
                       {ADDR.map(([k, label]) => {
                         const span = { street: 4, house_number: 2, postal_code: 2, city: 4 }[k] || 3;
@@ -313,7 +316,7 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
                 </div>
               )}
               {tab === "info" && (
-                <div className="e2e-stack" style={{ gap: "1.6rem" }}>
+                <div style={COLS}>
                   <Section title="Logo" hint="Wordt getoond op de openbare pagina Resellers. Sleep een afbeelding in het vak, kies er een uit de mediabibliotheek, of zoek het logo op de website van de reseller.">
                     <ImageDrop value={r.logo || ""} onChange={(v) => set("logo", v)} find={r.website ? findLogo : null} take={takePic} findLabel="Zoek logo op de website"
                       findHint={r.website ? "" : "Vul bij Bedrijf de website in om het logo op internet te zoeken."} />
@@ -329,7 +332,7 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
                     <span className="e2e-hint">{aiNote || (r.website ? tx("De AI leest de website van de reseller en schrijft een korte beschrijving; je kunt die daarna aanpassen.") : tx("Vul bij Bedrijf de website in om een beschrijving te laten maken met AI."))}</span>
                   </div>
                   </Section>
-                  <Section title="Intern" hint="Alleen zichtbaar voor een superadmin+.">
+                  <Section wide title="Intern" hint="Alleen zichtbaar voor een superadmin+.">
                   <div className="e2e-field" style={{ gridColumn: "1 / -1" }}><label className="e2e-label" htmlFor="rs-notes"><span>{tx("Interne notitie")}</span></label><textarea id="rs-notes" className="e2e-input" rows={3} value={r.notes || ""} onChange={(e) => set("notes", e.target.value)} /><span className="e2e-hint">{tx("Alleen zichtbaar voor een superadmin+.")}</span></div>
                   </Section>
                 </div>
@@ -370,9 +373,13 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
                           find={r.website && p.last_name ? findPhoto(p) : null} findHint={!r.website ? "Vul bij Bedrijf de website in om een foto op internet te zoeken." : !p.last_name ? "Vul de naam in om een foto op internet te zoeken." : "Alleen foto's die bij de naam passen."} />
                       </div>
                       </div>
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: ".8rem 1.4rem", alignItems: "start" }}>
+                      <div className="e2e-stack" style={{ gap: ".3rem", minWidth: 0 }}>
                       <label className="e2e-switch" style={{ display: "inline-flex", flexDirection: "row", alignItems: "center", gap: ".5rem" }}><input type="checkbox" disabled={busy || work?.state === "busy"} checked={!!loginOf(p)} onChange={(e) => toggleLogin(p, e.target.checked)} /> {tx("Ook een login maken")}</label>
                       <span className="e2e-hint">{loginOf(p) ? tx("Deze persoon heeft een login (zie Logins). Zet je de schakelaar uit, dan wordt de login verwijderd.") : tx("Zet je de schakelaar aan, dan wordt direct een login gemaakt met dit e-mailadres (rechten Admin, code per e-mail) en het wachtwoord gemaild. Rechten en websites pas je aan bij Logins.")}</span>
+                      </div>
                       <label className="e2e-switch" style={{ display: "inline-flex", flexDirection: "row", alignItems: "center", gap: ".5rem" }}><input type="checkbox" checked={p.same_address !== false} onChange={(e) => setPeople(people.map((x, i) => (i === n ? { ...x, same_address: e.target.checked, address: e.target.checked || Object.values(x.address || {}).some(Boolean) ? x.address : { ...(r.address || {}) } } : x)))} /> {tx("Zelfde adres als het hoofdadres")}</label>
+                      </div>
                       {p.same_address === false && (
                         <div className="e2e-grid" style={{ "--e2e-min": "130px" }}>
                           {ADDR.map(([k, label]) => lines(label, <input className="e2e-input" value={p.address?.[k] || ""} onChange={(e) => person(n, "address", { ...(p.address || {}), [k]: e.target.value })} />, `p${n}-a-${k}`))}
@@ -386,7 +393,8 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
                 </div>
               )}
               {tab === "margin" && (
-                <div className="e2e-stack" style={{ gap: "1rem" }}>
+                <div style={COLS}>
+                  <section className="e2e-stack" style={PANEL}>
                   <p style={{ margin: 0 }}>{tx("Voor elke reseller leg je vast welk deel van de softwareprijs naar RST gaat voor het gebruik van easy2edit. De rest is de marge van de reseller. Zie ook het prijssysteem (Super admin → Prijzen).")}</p>
                   <div className="e2e-field" style={{ maxWidth: 360 }}><label className="e2e-label" htmlFor="rs-share"><span>{tx("Aandeel RST (%)")}</span></label>
                     <div className="e2e-row" style={{ gap: ".6rem", alignItems: "center", flexWrap: "wrap" }}>
@@ -395,29 +403,33 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
                       {share !== Number(defShare) && <button type="button" className="e2e-btn e2e-btn--ghost e2e-btn--sm" onClick={() => set("rst_share", "")}>{tx("Standaard herstellen")}</button>}
                     </div>
                     <span className="e2e-hint">{tx("De standaard uit de prijslijst is {0}%. Een ander percentage geldt alleen voor deze reseller.", Number(defShare))}</span>{errs.rst_share && <span className="e2e-error">{tx(errs.rst_share)}</span>}</div>
-                  <div className="e2e-grid" style={{ "--e2e-min": "170px" }}>
+                  </section>
+                  <section className="e2e-stack" style={PANEL}>
+                  <strong style={{ fontSize: "1.02rem" }}>{tx("Voorbeeld")}</strong>
+                  <div className="e2e-grid" style={{ "--e2e-min": "140px" }}>
                     <div className="e2e-field" data-easy2edit-tag="ui-kpi"><span className="e2e-hint">{tx("Voorbeeld: softwareprijs")}</span><strong style={{ fontSize: "1.3rem" }}>{eur(100)}</strong></div>
                     <div className="e2e-field" data-easy2edit-tag="ui-kpi"><span className="e2e-hint">{tx("RST krijgt")}</span><strong style={{ fontSize: "1.3rem" }}>{eur(share)}</strong></div>
                     <div className="e2e-field" data-easy2edit-tag="ui-kpi"><span className="e2e-hint">{tx("Marge van de reseller")}</span><strong style={{ fontSize: "1.3rem" }}>{eur(100 - share)}</strong></div>
                   </div>
+                  </section>
                 </div>
               )}
               {tab === "sites" && (!saved ? <span className="e2e-hint">{tx("Bewaar de reseller eerst.")}</span> : (
-                <div className="e2e-stack" style={{ gap: "1.2rem" }}>
-                  <div className="e2e-stack" style={{ gap: ".6rem" }}>
-                    <strong>{tx("Websites van de reseller")}</strong>
+                <div style={COLS}>
+                  <section className="e2e-stack" style={PANEL}>
+                    <strong style={{ fontSize: "1.02rem" }}>{tx("Websites van de reseller")}</strong>
                     {(r.websites || []).map((w, i) => (
                       <div key={i} className="e2e-row" style={{ gap: ".5rem" }}>
-                        <input className="e2e-input" style={{ maxWidth: 200 }} value={w.label} placeholder={tx("Naam")} onChange={(e) => set("websites", r.websites.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} />
-                        <input className="e2e-input" style={{ flex: 1 }} value={w.url} placeholder="https://" onChange={(e) => set("websites", r.websites.map((x, j) => (j === i ? { ...x, url: e.target.value } : x)))} />
+                        <input className="e2e-input" style={{ flex: "0 1 160px", minWidth: 0 }} value={w.label} placeholder={tx("Naam")} onChange={(e) => set("websites", r.websites.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} />
+                        <input className="e2e-input" style={{ flex: 1, minWidth: 0 }} value={w.url} placeholder="https://" onChange={(e) => set("websites", r.websites.map((x, j) => (j === i ? { ...x, url: e.target.value } : x)))} />
                         <button type="button" className="e2e-btn e2e-btn--ghost e2e-btn--sm" aria-label={tx("Verwijderen")} onClick={() => set("websites", r.websites.filter((_, j) => j !== i))}><IconX width={14} height={14} /></button>
                       </div>
                     ))}
                     <div><button type="button" className="e2e-btn e2e-btn--outline e2e-btn--sm" onClick={() => set("websites", [...(r.websites || []), { label: "", url: "" }])}>{tx("Website toevoegen")}</button> <span className="e2e-hint">{tx("Bewaar daarna met Opslaan.")}</span></div>
-                  </div>
-                  <div className="e2e-stack" style={{ gap: ".7rem" }}>
+                  </section>
+                  <section className="e2e-stack" style={PANEL}>
                     <div className="e2e-row" style={{ justifyContent: "space-between", alignItems: "center", gap: ".8rem" }}>
-                      <div><strong>{tx("easy2edit-websites van klanten")}</strong><br /><span className="e2e-hint">{tx("De logins van deze reseller worden aangemaakt in de websites die je hier koppelt.")}</span></div>
+                      <div><strong style={{ fontSize: "1.02rem" }}>{tx("easy2edit-websites van klanten")}</strong><br /><span className="e2e-hint">{tx("De logins van deze reseller worden aangemaakt in de websites die je hier koppelt.")}</span></div>
                       {!pickSite && <button type="button" className="e2e-btn e2e-btn--sm" onClick={() => { if (!saved) { setError(tx("Bewaar de reseller eerst.")); return; } setPickSite(true); setSiteQ(""); }}>+ {tx("Website koppelen")}</button>}
                     </div>
                     {pickSite && (
@@ -433,7 +445,7 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
                           return (
                             <div style={{ maxHeight: 240, overflowY: "auto" }}>
                               {found.slice(0, 50).map((x) => (
-                                <button key={x.id} type="button" className="e2e-btn e2e-btn--ghost" style={{ ...ROW, gridTemplateColumns: "minmax(140px,1fr) minmax(180px,2fr) auto", width: "100%", textAlign: "left", borderRadius: 0 }} onClick={() => setSites([...picked, x.id])}>
+                                <button key={x.id} type="button" className="e2e-btn e2e-btn--ghost" style={{ ...ROW, gridTemplateColumns: "minmax(120px,1fr) minmax(150px,2fr) auto", width: "100%", textAlign: "left", borderRadius: 0 }} onClick={() => setSites([...picked, x.id])}>
                                   <strong style={{ ...cut }}>{x.name || x.url}</strong><span className="e2e-hint" style={{ ...cut }}>{x.url}</span><span>+</span>
                                 </button>
                               ))}
@@ -445,9 +457,9 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
                     )}
                     {(r.sites || []).length === 0 ? <span className="e2e-hint">{tx("Nog geen websites gekoppeld.")}</span> : (
                       <div style={{ overflowX: "auto" }}>
-                        <RowHead cols="minmax(160px,1fr) minmax(200px,2fr) 50px" labels={["Naam", "Website", ""]} />
+                        <RowHead cols="minmax(120px,1fr) minmax(160px,2fr) 50px" labels={["Naam", "Website", ""]} />
                         {(r.sites || []).map((x) => (
-                          <div key={x.id} style={{ ...ROW, gridTemplateColumns: "minmax(160px,1fr) minmax(200px,2fr) 50px" }}>
+                          <div key={x.id} style={{ ...ROW, gridTemplateColumns: "minmax(120px,1fr) minmax(160px,2fr) 50px" }}>
                             <strong style={{ ...cut }}>{x.name || x.url}</strong>
                             <span style={{ ...cut }} title={x.url}>{x.url}</span>
                             <div className="e2e-row" style={{ justifyContent: "flex-end" }}><button type="button" className="e2e-btn e2e-btn--ghost e2e-btn--sm" aria-label={tx("Ontkoppelen")} title={tx("Ontkoppelen")} onClick={() => setSites([...picked].filter((y) => y !== x.id))}><IconTrash width={14} height={14} /></button></div>
@@ -455,7 +467,7 @@ function ResellerDialog({ start, sites, defShare, onClose }) {
                         ))}
                       </div>
                     )}
-                  </div>
+                  </section>
                 </div>
               ))}
               {tab === "logins" && (!saved ? <span className="e2e-hint">{tx("Bewaar de reseller eerst.")}</span> : (
