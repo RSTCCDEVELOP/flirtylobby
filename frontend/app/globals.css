@@ -5795,3 +5795,12 @@ html[data-box="boxed"] .site-header, html[data-box="boxed"] .site-footer { max-w
 .pb-structpick { max-height: min(70vh, 640px); overflow: auto; }
 .pb-structpick .pb-gridtiles { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
 .pb-structpick .pb-gridprev { height: 48px; }
+
+/* a grid part inside a column (for example in a hero): its own rows of columns with parts */
+.pb-subgrid { display: grid; gap: var(--block-gap, 1.25rem); width: 100%; box-sizing: border-box; }
+.pb-cell > .pb-item:has(> .pb-subgrid):not(.sized) { align-self: stretch; width: 100%; }
+.pb-subrow { width: 100%; }
+.pb-subcell.edit { min-height: 72px; border-radius: 8px; outline: 1px dashed color-mix(in srgb, var(--muted) 60%, transparent); outline-offset: 2px; }
+.pb-subcell.edit.sel { outline: 2px solid var(--blue); }
+.pb-subcell.drop-over { outline: 2px solid var(--blue); background: color-mix(in srgb, var(--blue) 8%, transparent); }
+.pb-subcell .pb-empty { font-size: .78rem; }

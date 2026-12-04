@@ -10683,5 +10683,9 @@
   "Eén blok met lege kolommen: sleep of voeg er zelf onderdelen in": "كتلة واحدة بأعمدة فارغة: اسحب الأجزاء إليها أو أضفها بنفسك",
   "Meerdere blokken onder elkaar, met lege vakken": "عدة كتل تحت بعضها مع خانات فارغة",
   "Een kant-en-klare opbouw met kop, tekst, afbeelding en knop om in te vullen": "تخطيط جاهز مع عنوان ونص وصورة وزر لتعبئتها",
-  "Ruimte erboven": "المسافة فوقه"
+  "Ruimte erboven": "المسافة فوقه",
+  "Rij toevoegen": "إضافة صف",
+  "Ruimte tussen de vakken": "المسافة بين الخانات",
+  "Deze rij met de onderdelen erin verwijderen?": "حذف هذا الصف مع الأجزاء التي فيه؟",
+  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "شبكة في هذا العمود: صفوف بأعمدة خاصة. اسحب الأجزاء إلى الخانات أو انقر خانة وأضف عبر العناصر."
 }

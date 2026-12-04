@@ -91,6 +91,11 @@ function columns(r) {
   const share = autos ? Math.max(100 - fixed, 10 * autos) / autos : 0;
   return r.cells.map((c) => `minmax(0, ${c.width && c.width !== "auto" ? Number(c.width) : share}fr)`).join(" ");
 }
+// a grid part (type "grid") holds its own rows of columns with parts in a column of a block (for example in a hero); one level deep
+const subCells = (it) => (it.type === "grid" ? (it.rows || []).flatMap((sr) => sr.cells || []) : []);
+const cellsOf = (l) => l.rows.flatMap((r) => r.cells.flatMap((c) => [c, ...c.items.flatMap(subCells)]));  // every column of the page, also those inside a grid part
+const rowHas = (r, cid) => r.cells.some((c) => c.id === cid || c.items.some((x) => subCells(x).some((s) => s.id === cid)));
+const parentCell = (l, cid) => cellsOf(l).find((c) => c.items.some((x) => subCells(x).some((s) => s.id === cid)));  // the column of the block that holds this column of a grid part
 const AL_H = { left: "flex-start", center: "center", right: "flex-end" };
 const AL_V = { top: "flex-start", center: "center", bottom: "flex-end" };
 
@@ -136,12 +141,12 @@ export default function PageBlocks({ pageKey, title = "" }) {
   const [dragOn, setDragOn] = useState(null); // the item whose handle is held: only then it can be dragged (text stays selectable)
   const drag = useRef(null);
   const [widgetEdit, setWidgetEdit] = useState(null); // the ready-made part whose settings are open
-  const setWidgetData = (iid, data) => change((l) => { l.rows.forEach((r) => r.cells.forEach((c) => c.items.forEach((x) => { if (x.id === iid) x.data = data; }))); return l; });
+  const setWidgetData = (iid, data) => change((l) => { cellsOf(l).forEach((c) => c.items.forEach((x) => { if (x.id === iid) x.data = data; })); return l; });
   const [btnEdit, setBtnEdit] = useState(null); // the item whose button settings are open
-  const setBtn = (iid, btn) => change((l) => { l.rows.forEach((r) => r.cells.forEach((c) => c.items.forEach((x) => { if (x.id === iid) x.btn = btn; }))); return l; });
+  const setBtn = (iid, btn) => change((l) => { cellsOf(l).forEach((c) => c.items.forEach((x) => { if (x.id === iid) x.btn = btn; })); return l; });
   const [insAt, setInsAt] = useState(); // where the menu "new block" is open between two blocks
   const [padLock, setPadLock] = useState({}); // texts whose four paddings are changed together (the default while all four are equal)
-  const itPad = (it) => (it.type === "object" ? { t: 0, r: 0, b: 0, l: 0, ...(it.style?.pad || {}) } : padOf(it.style?.pad));  // a system object has no space inside it by default
+  const itPad = (it) => (it.type === "object" || it.type === "grid" ? { t: 0, r: 0, b: 0, l: 0, ...(it.style?.pad || {}) } : padOf(it.style?.pad));  // a system object has no space inside it by default
   const padLocked = (it) => padLock[it.id] ?? (() => { const v = itPad(it); return v.t === v.r && v.r === v.b && v.b === v.l; })();
   const setPad = (it, k, n) => setItem(it.id, { pad: padLocked(it) ? { t: n, r: n, b: n, l: n } : { ...itPad(it), [k]: n } });
   const padControls = (it) => (
@@ -227,11 +232,13 @@ export default function PageBlocks({ pageKey, title = "" }) {
   const showSettings = () => { setSbView("settings"); setSbOpen(true); };
   const selectItem = (it, c, e) => {
     if (!shell || !sbTarget || e.target.closest?.("button, a, select, input, textarea, [data-sysobject]")) return;
-    setCurCell(c.id);
+    if (it.type === "grid" && e.currentTarget && e.target.closest?.(".pb-item") !== e.currentTarget) return;
+    if (it.type !== "grid") setCurCell(c.id);
     if (it.type === "button") { setBarOpen({}); setItemOpen({}); showSettings(); setTimeout(() => setBtnEdit(it.id), 60); return; }
     if (it.type === "widget") { if (it.widget === "code") { setWidgetEdit(it.id); return; } setBarOpen({}); setItemOpen({}); showSettings(); setTimeout(() => setWidgetEdit(it.id), 60); return; }
     if (it.type === "object" && objects.find((x) => x.slug === it.ref)?.kind === "widget") { setBarOpen({}); setItemOpen({ [it.id]: true }); showSettings(); return; }  // a widget of the library: its options in the panel
-    if (!["text", "heading", "spacer", "line", "image", "object"].includes(it.type)) return;  // a system object: width, space and alignment in the panel
+    if (e.currentTarget && e.target.closest?.(".pb-item") !== e.currentTarget) return;  // a click on a part inside a grid part: that part, not the grid
+    if (!["text", "heading", "spacer", "line", "image", "object", "grid"].includes(it.type)) return;  // a system object: width, space and alignment in the panel
     setBarOpen({}); setItemOpen({ [it.id]: true }); showSettings();
   };
   const selectRow = (r, e) => {
@@ -339,12 +346,14 @@ export default function PageBlocks({ pageKey, title = "" }) {
     return () => window.removeEventListener("pb-flush", flush);
   }, [pageKey]);
 
-  const rowOf = (l, id) => l.rows.find((r) => r.cells.some((c) => c.id === id));
+  const rowOf = (l, id) => l.rows.find((r) => rowHas(r, id));
   const move = (itemId, toCell, before) => change((l) => {
+    const moving = cellsOf(l).flatMap((c) => c.items).find((x) => x.id === itemId);
+    if (moving?.type === "grid" && parentCell(l, toCell)) return l;  // a grid part is not put inside a grid part (nor inside itself)
     let item = null;
-    l.rows.forEach((r) => r.cells.forEach((c) => { const i = c.items.findIndex((x) => x.id === itemId); if (i >= 0) item = c.items.splice(i, 1)[0]; }));
+    cellsOf(l).forEach((c) => { const i = c.items.findIndex((x) => x.id === itemId); if (i >= 0) item = c.items.splice(i, 1)[0]; });
     if (!item) return l;
-    const cell = l.rows.flatMap((r) => r.cells).find((c) => c.id === toCell);
+    const cell = cellsOf(l).find((c) => c.id === toCell);
     if (!cell) return l;
     const at = before ? cell.items.findIndex((x) => x.id === before) : -1;
     cell.items.splice(at < 0 ? cell.items.length : at, 0, item);
@@ -372,6 +381,21 @@ export default function PageBlocks({ pageKey, title = "" }) {
     });
     return row;
   });
+  const gridItem = (key) => { const rows = gridRows(key); return rows.length ? { id: uid(), type: "grid", ref: "", gap: "md", rows: rows.map((r) => ({ id: uid(), cells: r.cells })) } : null; };
+  // a grid part goes into a column (a column of a grid part: into the column of the block around it), before the part `beforeId` or at the end
+  const addGridIn = (key, cid, beforeId = null) => {
+    const gi = gridItem(key);
+    if (!gi) return;
+    change((l) => {
+      let cell = cid ? cellsOf(l).find((c) => c.id === cid) : targetCell(l);
+      if (cell && parentCell(l, cell.id)) { const pc = parentCell(l, cell.id); beforeId = pc.items.find((x) => subCells(x).some((s) => s.id === cell.id))?.id || null; beforeId = pc.items[pc.items.findIndex((x) => x.id === beforeId) + 1]?.id || null; cell = pc; }
+      if (!cell) { const row = { id: uid(), cols: 1, gap: "md", cells: [newCell()] }; l.rows.push(row); cell = row.cells[0]; }
+      const at = beforeId ? cell.items.findIndex((x) => x.id === beforeId) : -1;
+      cell.items.splice(at < 0 ? cell.items.length : at, 0, gi);
+      return l;
+    });
+    setCurCell(gi.rows[0].cells[0].id);
+  };
   const addGridAt = (key, after) => {
     const rows = gridRows(key);
     if (!rows.length) return;
@@ -484,22 +508,22 @@ export default function PageBlocks({ pageKey, title = "" }) {
   };
   const delRow = (rid) => change((l) => { l.rows = l.rows.filter((x) => x.id !== rid); return l; });
   const setAllCells = (rid, patch) => change((l) => { const row = l.rows.find((x) => x.id === rid); if (row) row.cells.forEach((c) => Object.assign(c, patch)); return l; });
-  const setCell = (cid, patch) => change((l) => { Object.assign(l.rows.flatMap((r) => r.cells).find((c) => c.id === cid), patch); return l; });
+  const setCell = (cid, patch) => change((l) => { Object.assign(cellsOf(l).find((c) => c.id === cid), patch); return l; });
   const compItem = (comp) => ({ id: uid(), type: "widget", ref: "", widget: "code", data: { html: comp.html, css: "", kit: true, tag: comp.easy2edit_tag, name: comp.name, ...(comp.set ? { set: comp.set } : {}) } });
-  const addComponent = (cid, comp) => { setCompPop(null); if (!cid) { addToPage(compItem(comp)); return; } change((l) => { l.rows.flatMap((r) => r.cells).find((c) => c.id === cid).items.push(compItem(comp)); return l; }); };
+  const addComponent = (cid, comp) => { setCompPop(null); if (!cid) { addToPage(compItem(comp)); return; } change((l) => { cellsOf(l).find((c) => c.id === cid).items.push(compItem(comp)); return l; }); };
   const makeItem = (type, ref = "", widget = "") => ({ id: uid(), type, ref, ...(type === "widget" ? { widget, data: JSON.parse(JSON.stringify(WIDGET_DEFAULTS[widget] || {})) } : {}), ...(type === "heading" ? { style: { tag: "k2", w: "50%" } } : type === "text" || (type === "widget" && widget !== "code") ? { style: { w: "50%" } } : type === "button" ? { btn: { labels: { nl: "Knop" } } } : type === "spacer" ? { style: { h: 40 } } : type === "line" ? { style: { lw: 100, th: 1 } } : {}) });
-  const addItem = (cid, type, ref = "", widget = "") => { setMenu(null); change((l) => { l.rows.flatMap((r) => r.cells).find((c) => c.id === cid).items.push(makeItem(type, ref, widget)); return l; }); };
+  const addItem = (cid, type, ref = "", widget = "") => { setMenu(null); change((l) => { cellsOf(l).find((c) => c.id === cid).items.push(makeItem(type, ref, widget)); return l; }); };
   // from the panel: into the picked column, or the last column of the page, or a new block when the page is empty
-  const targetCell = (l) => l.rows.flatMap((r) => r.cells).find((c) => c.id === curCell) || l.rows.filter((r) => !(heroOff && own(r))).slice(-1)[0]?.cells.slice(-1)[0];
+  const targetCell = (l) => cellsOf(l).find((c) => c.id === curCell) || l.rows.filter((r) => !(heroOff && own(r))).slice(-1)[0]?.cells.slice(-1)[0];
   // a part dragged from the panel is dropped in a column (before a part), or on the line between two blocks (a new block)
   const itemFromPanel = (pd) => (pd.kind === "component" ? compItem(pd.comp) : pd.kind === "object" ? makeItem("object", pd.slug) : pd.kind === "media" ? makeItem("image") : makeItem(pd.type, "", pd.widget));
   const afterPanelDrop = async (pd, it) => { if (pd.kind === "media") { try { await putMedia(it.ref && it.type !== "object" ? it.ref : `layout.${pageKey}.${it.id}`, pd.media); } catch (e) { alertDialog(errorText(e)); } } };
   const dropPanel = (cid, beforeId) => {
     const pd = panelDrag(); setPanelDrag(null);
     if (!pd) return;
-    if (pd.kind === "grid") { addGridAt(pd.grid, layout.rows.find((r) => r.cells.some((c) => c.id === cid))?.id); return; }  // a grid is never put inside a column: it comes after the block of that column
+    if (pd.kind === "grid") { addGridIn(pd.grid, cid, beforeId); return; }  // a grid dropped on a column: a grid part in that column (for example in a hero)
     const it = itemFromPanel(pd);
-    change((l) => { const cell = l.rows.flatMap((r) => r.cells).find((c) => c.id === cid); if (!cell) return l; const at = beforeId ? cell.items.findIndex((x) => x.id === beforeId) : -1; cell.items.splice(at < 0 ? cell.items.length : at, 0, it); return l; });
+    change((l) => { const cell = cellsOf(l).find((c) => c.id === cid); if (!cell) return l; const at = beforeId ? cell.items.findIndex((x) => x.id === beforeId) : -1; cell.items.splice(at < 0 ? cell.items.length : at, 0, it); return l; });
     setCurCell(cid); afterPanelDrop(pd, it);
   };
   const dropPanelRow = (after) => {
@@ -512,14 +536,14 @@ export default function PageBlocks({ pageKey, title = "" }) {
     setCurCell(row.cells[0].id); afterPanelDrop(pd, it);
   };
   const addToPage = (item) => change((l) => { let cell = targetCell(l); if (!cell) { const row = { id: uid(), cols: 1, gap: "md", cells: [newCell()] }; l.rows.push(row); cell = row.cells[0]; } cell.items.push(item); return l; });
-  const setObjLayout = (iid, n) => change((l) => { l.rows.forEach((r) => r.cells.forEach((c) => c.items.forEach((x) => { if (x.id === iid) { if (n === "1") delete x.layout; else x.layout = n; } }))); return l; });
-  const setItem = (iid, patch) => change((l) => { l.rows.forEach((r) => r.cells.forEach((c) => c.items.forEach((x) => { if (x.id === iid) { x.style = { ...(x.style || {}), ...patch }; Object.keys(x.style).forEach((k) => { if (x.style[k] === "" || x.style[k] == null) delete x.style[k]; }); if (!Object.keys(x.style).length) delete x.style; } }))); return l; });
+  const setObjLayout = (iid, n) => change((l) => { cellsOf(l).forEach((c) => c.items.forEach((x) => { if (x.id === iid) { if (n === "1") delete x.layout; else x.layout = n; } })); return l; });
+  const setItem = (iid, patch) => change((l) => { cellsOf(l).forEach((c) => c.items.forEach((x) => { if (x.id === iid) { x.style = { ...(x.style || {}), ...patch }; Object.keys(x.style).forEach((k) => { if (x.style[k] === "" || x.style[k] == null) delete x.style[k]; }); if (!Object.keys(x.style).length) delete x.style; } })); return l; });
   const dropFixed = (cid, before) => { // a fixed element of the page (logo, title, intro) is dropped in a cell
     const f = dragFixed();
     if (!f || f.page !== pageKey) return false;
     dragFixed(null); document.documentElement.classList.remove("fixed-dragging");
     change((l) => {
-      const cell = l.rows.flatMap((r) => r.cells).find((c) => c.id === cid);
+      const cell = cellsOf(l).find((c) => c.id === cid);
       if (!cell) return l;
       const item = { id: uid(), type: f.type, ref: f.id };
       const at = before ? cell.items.findIndex((x) => x.id === before) : -1;
@@ -529,7 +553,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
     });
     return true;
   };
-  const delItem = (iid) => change((l) => { l.rows.forEach((r) => r.cells.forEach((c) => { const gone = c.items.find((x) => x.id === iid); if (gone?.ref && gone.type !== "object") l.moved = (l.moved || []).filter((k) => k !== gone.ref); c.items = c.items.filter((x) => x.id !== iid); })); if (!(l.moved || []).length) delete l.moved; return l; });
+  const delItem = (iid) => change((l) => { cellsOf(l).forEach(((c) => { const gone = c.items.find((x) => x.id === iid); if (gone?.ref && gone.type !== "object") l.moved = (l.moved || []).filter((k) => k !== gone.ref); c.items = c.items.filter((x) => x.id !== iid); })); if (!(l.moved || []).length) delete l.moved; return l; });
 
   // copy, duplicate and paste of a part of the page (an item or a whole block): the copy goes to the clipboard (and is remembered here, so Paste shows up on other places and pages)
   const CLIP = "e2e-page-clip";
@@ -548,6 +572,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
   // a copy of an item with a new id; its texts and image choice move to the new content key (pairs)
   const cloneItem = (it, srcPage, pairs) => {
     const n = JSON.parse(JSON.stringify(it)); n.id = uid();
+    if (it.type === "grid") n.rows = (it.rows || []).map((sr) => ({ id: uid(), cells: sr.cells.map((sc) => ({ ...JSON.parse(JSON.stringify(sc)), id: uid(), items: sc.items.map((x) => cloneItem(x, srcPage, pairs)) })) }));
     if (COPYTYPES.includes(it.type)) { pairs.push({ from: it.ref && it.type !== "object" ? it.ref : `layout.${srcPage}.${it.id}`, to: `layout.${pageKey}.${n.id}` }); delete n.ref; }
     return n;
   };
@@ -562,7 +587,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
   const putItem = async (it, srcPage, cid, afterId) => {
     const pairs = [], n = cloneItem(it, srcPage, pairs);
     await sendPairs(pairs);
-    change((l) => { const cell = l.rows.flatMap((r) => r.cells).find((c) => c.id === cid); if (!cell) return l; const at = afterId ? cell.items.findIndex((x) => x.id === afterId) + 1 : cell.items.length; cell.items.splice(at, 0, n); return l; });
+    change((l) => { const cell = cellsOf(l).find((c) => c.id === cid); if (!cell) return l; const at = afterId ? cell.items.findIndex((x) => x.id === afterId) + 1 : cell.items.length; cell.items.splice(at, 0, n); return l; });
     if (pairs.length) softRefresh(); // the texts of the new part are asked again, the page stays
   };
   const putRow = async (r, srcPage, afterId) => {
@@ -582,6 +607,36 @@ export default function PageBlocks({ pageKey, title = "" }) {
   if (!layout) return null;
   if (!editing && !layout.rows.some((r) => r.cells.some((c) => c.items.length))) return layout.back?.on ? <SiteBack cfg={layout.back} /> : null;  // no blocks: still the back button
 
+  // a column of a grid part: parts can be dropped in it and added to it, like in a column of a block
+  const renderSubCell = (c) => (
+    <div className={`pb-cell pb-subcell${editing ? " edit" : ""}${shell && curCell === c.id ? " sel" : ""}`} key={c.id} data-cid={c.id}
+      onClickCapture={() => { if (shell) setCurCell(c.id); }} onMouseDown={editing ? (e) => { e.stopPropagation(); setCurCell(c.id); } : undefined}
+      style={{ "--ha": AL_H[c.halign], "--jv": AL_V[c.valign], textAlign: c.halign }}
+      {...(editing ? {
+        onDragOver: (e) => { if (drag.current || dragFixed() || panelDrag()) { e.preventDefault(); e.stopPropagation(); e.currentTarget.classList.add("drop-over"); } },
+        onDragLeave: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.classList.remove("drop-over"); },
+        onDrop: (e) => { e.preventDefault(); e.stopPropagation(); e.currentTarget.classList.remove("drop-over"); if (panelDrag() && !drag.current) { dropPanel(c.id, null); return; } if (dragFixed() && !drag.current) { dropFixed(c.id, null); return; } if (drag.current) move(drag.current, c.id, null); drag.current = null; setOver(null); setDragOn(null); setDragging(false); },
+      } : {})}>
+      {editing && !shell && (
+        <div className="pb-cellbar pb-subbar" onClick={(e) => e.stopPropagation()}>
+          <span className="pb-add">
+            <button type="button" className="btn sm primary pb-addbtn" onClick={() => setMenu(menu === c.id ? null : c.id)}>+ {tx("Toevoegen")}</button>
+            {menu === c.id && <PageAddMenu cols={1} objectCount={objOn ? objects.length : undefined} onAdd={(type, widget) => addItem(c.id, type, "", widget)} onCols={() => setMenu(null)} onObjects={() => { setMenu(null); setObjQ(""); setObjPop({ cell: c.id, row: rowOf(layout, c.id)?.id }); }} onComponents={() => { setMenu(null); setCompPop({ cell: c.id }); }} onComponent={(comp) => { setMenu(null); addComponent(c.id, comp); }} onClose={() => setMenu(null)} />}
+          </span>
+        </div>
+      )}
+      {c.items.map((it) => renderItem(c, it))}
+      {editing && !c.items.length && <div className="pb-empty">{tx("Leeg: sleep hier iets naartoe of voeg iets toe")}</div>}
+    </div>
+  );
+  const setGrid = (iid, fn) => change((l) => { cellsOf(l).forEach((c) => c.items.forEach((x) => { if (x.id === iid && x.type === "grid") fn(x); })); return l; });
+  // the columns of one row of a grid part: the widths, and fewer columns put their parts in the last column that stays
+  const setGridCols = (iid, ri, widths) => setGrid(iid, (g) => {
+    const sr = g.rows[ri]; if (!sr) return;
+    while (sr.cells.length > widths.length) { const gone = sr.cells.pop(); sr.cells[sr.cells.length - 1].items.push(...gone.items); }
+    while (sr.cells.length < widths.length) sr.cells.push(newCell());
+    sr.cells.forEach((c, i) => { c.width = widths[i]; });
+  });
   const renderItem = (c, it) => {
     const key = it.ref && it.type !== "object" ? it.ref : `layout.${pageKey}.${it.id}`; // a fixed element that was dragged in keeps its own content key
     const ha = it.style?.align || c.halign;  // the Position tab: sideways (an empty choice follows the cell)
@@ -594,18 +649,19 @@ export default function PageBlocks({ pageKey, title = "" }) {
       : it.type === "spacer" ? <div className="pb-spacer" style={{ height: it.style?.hu === "pct" ? `${it.style?.h ?? 10}vh` : (it.style?.h ?? 40) }} aria-hidden="true">{editing && <small className="muted">{it.style?.h ?? (it.style?.hu === "pct" ? 10 : 40)} {it.style?.hu === "pct" ? "%" : "px"}</small>}</div>
       : it.type === "line" ? <div className="pb-line" style={{ padding: padCss(it.style?.pad), justifyContent: { left: "flex-start", center: "center", right: "flex-end" }[ha] || "flex-start" }}><hr style={{ width: `${it.style?.lw ?? 100}%`, borderTopWidth: it.style?.th ?? 1, ...(it.style?.color ? { borderColor: colorOf(it.style.color) } : {}) }} /></div>
       : it.type === "image" ? <div className={`pb-imgstyle${it.style?.w ? " has-w" : ""}`} style={{ ...(it.style?.align ? { justifyContent: { left: "flex-start", center: "center", right: "flex-end" }[it.style.align] } : {}), "--ii-w": it.style?.w || "auto", "--ii-o": (it.style?.opacity ?? 100) / 100, "--ii-r": it.style?.radius !== undefined ? `${it.style.radius}px` : "inherit" }}><EditableImage id={key} removable={false} video className="pb-img" fallback={it.ref === "home.hero" ? <Logo /> : <div className="pb-ph pb-ph-img" role="img" aria-label={tx("Afbeelding")}><svg viewBox="0 0 64 48" width="64" height="48" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="4" width="56" height="40" rx="5" /><circle cx="21" cy="18" r="5" /><path d="M4 36l15-13 11 10 9-8 21 17" /></svg>{editing && <span>{tx("Klik om een afbeelding te kiezen")}</span>}</div>} /></div>
+      : it.type === "grid" ? <div className="pb-subgrid" style={{ ...(it.style?.pad ? { padding: padCss(it.style.pad) } : {}) }}>{(it.rows || []).map((sr) => <div key={sr.id} className={`pb-row pb-subrow gap-${it.gap || "md"}`} style={{ "--cols": sr.cells.length, "--tpl": columns(sr) }}>{sr.cells.map((sc) => renderSubCell(sc))}</div>)}</div>
       : it.style?.pad ? <div className="pb-objpad" style={{ padding: padCss(it.style.pad) }}><SysObjectBySlug slug={it.ref} layout={it.layout} /></div> : <SysObjectBySlug slug={it.ref} layout={it.layout} />;
     const gapStyle = { ...(it.style?.mt ? { marginTop: `${it.style.mt}rem` } : {}), ...(it.style?.mb !== undefined && it.type !== "heading" ? { marginBottom: `${it.style.mb}rem` } : {}) }; // exact space above and below (an imported design)
     const tight = it.style?.mb !== undefined ? " pb-tight" : "";
     const selected = !!(itemOpen[it.id] || btnEdit === it.id || widgetEdit === it.id);  // the part whose settings are open in the panel: its outline, bar and buttons stay visible
-    const sized = (it.type === "text" || it.type === "heading" || it.type === "object" || (it.type === "widget" && it.widget !== "code")) && it.style?.w ? " sized" : "";  // a size in % or px (the Position tab)
+    const sized = (it.type === "text" || it.type === "heading" || it.type === "object" || it.type === "grid" || (it.type === "widget" && it.widget !== "code")) && it.style?.w ? " sized" : "";  // a size in % or px (the Position tab)
     const imgItem = it.type === "image" && !it.style?.align ? " img-item" : "";  // a picture without its own alignment: the block is as big as the picture (also the outline and the buttons)
     const wFont = it.type === "widget" && it.style?.font ? " w-font" : "", wSize = it.type === "widget" && it.style?.size ? " w-size" : "";  // a ready-made part (a quote ...): its own font and size, else the theme
     const wColor = it.type === "widget" && it.style?.color ? " w-color" : "";
     const wItalic = it.type === "widget" && it.style?.italic ? " w-italic" : "";
     const imgVars = it.type === "image" ? { "--ii-w": it.style?.w || "auto" } : { ...(sized ? { "--iw": it.style.w } : {}), ...(wSize ? { "--ti-size": `${it.style.size}rem` } : {}), ...(wFont ? { "--ti-font": FONT_VAR[it.style.font] } : {}), ...(wColor ? { "--ti-color": colorOf(it.style.color) } : {}), ...(it.type === "widget" && it.style?.qcolor ? { "--qm": colorOf(it.style.qcolor) } : {}) };
     if (!editing) return <div className={`pb-item${it.type === "object" ? " obj" : ""}${it.type === "button" ? " btnitem" : ""}${tight}${imgItem}${sized}${wFont}${wSize}${wColor}${wItalic}`} key={it.id} style={{ textAlign: it.style?.talign || ha, ...gapStyle, ...posStyle, ...imgVars }}>{body}</div>;
-    const label = it.type === "widget" ? tx(WIDGET_NAMES[it.widget] || "Onderdeel") : it.type === "button" ? tx("Knop") : it.type === "spacer" ? tx("Tussenruimte") : it.type === "line" ? tx("Lijn") : it.type === "heading" ? tx("Kop") : it.type === "text" ? tx("Tekst") : it.type === "image" ? tx("Afbeelding") : (objects.find((o) => o.slug === it.ref)?.data?.name || it.ref);
+    const label = it.type === "grid" ? tx("Raster") : it.type === "widget" ? tx(WIDGET_NAMES[it.widget] || "Onderdeel") : it.type === "button" ? tx("Knop") : it.type === "spacer" ? tx("Tussenruimte") : it.type === "line" ? tx("Lijn") : it.type === "heading" ? tx("Kop") : it.type === "text" ? tx("Tekst") : it.type === "image" ? tx("Afbeelding") : (objects.find((o) => o.slug === it.ref)?.data?.name || it.ref);
     const shown = over?.id === it.id ? ` drop-${over.pos}` : "";
     const hover = (e) => { // above the middle of the item = before it, below = after it
       if ((!drag.current && !dragFixed() && !panelDrag()) || drag.current === it.id) return;
@@ -625,7 +681,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
       move(from, c.id, next === from ? null : next || null);
     };
     return (
-      <div data-iid={it.id} onClick={(e) => selectItem(it, c, e)} className={`pb-item edit${it.type === "object" ? " obj" : ""}${it.type === "button" ? " btnitem" : ""}${shown}${dragOn === it.id ? " dragging" : ""}${imgItem}${sized}${wFont}${wSize}${wColor}${wItalic}${selected ? " selected" : ""}`} key={it.id} style={{ textAlign: it.style?.talign || ha, ...(it.type === "object" ? gapStyle : {}), ...posStyle, ...imgVars }}
+      <div data-iid={it.id} onClick={(e) => selectItem(it, c, e)} className={`pb-item edit${it.type === "object" ? " obj" : ""}${it.type === "button" ? " btnitem" : ""}${shown}${dragOn === it.id ? " dragging" : ""}${imgItem}${sized}${wFont}${wSize}${wColor}${wItalic}${selected ? " selected" : ""}`} key={it.id} style={{ textAlign: it.style?.talign || ha, ...(it.type === "object" || it.type === "grid" ? gapStyle : {}), ...posStyle, ...imgVars }}
         onDragOver={hover} onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOver((o) => (o?.id === it.id ? null : o)); }} onDrop={drop}>
         {shell && <button type="button" className="pb-pencil" title={tx("Bewerken in het paneel")} aria-label={tx("Bewerken in het paneel")} onClick={(e) => { e.stopPropagation(); selectItem(it, c, { target: document.body }); }}>✎</button>}
         {shell && <button type="button" className="pb-pencil del" title={tx("Verwijderen")} aria-label={tx("Verwijderen")} onClick={(e) => { e.stopPropagation(); delItem(it.id); }}>×</button>}
@@ -653,6 +709,43 @@ export default function PageBlocks({ pageKey, title = "" }) {
           <button type="button" className="btn sm danger pb-x pb-trash" title={tx("Dit onderdeel van de pagina verwijderen")} aria-label={tx("Dit onderdeel van de pagina verwijderen")} onClick={() => delItem(it.id)}><IconTrash width={22} height={22} /></button>
         </div>
         {it.type === "object" && itemOpen[it.id] && objects.find((x) => x.slug === it.ref)?.kind === "widget" && sbHost(<WidgetOptions slug={it.ref} />)}
+        {it.type === "grid" && itemOpen[it.id] && sbHost(
+          <div className="pb-stylebox" onMouseDown={(e) => e.stopPropagation()} data-easy2edit-tag="ui-grid-settings">
+            <strong>{tx("Raster")}<InfoTip text="Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen." /></strong>
+            <Tabs tabs={[["layout", "Indeling"], ["size", "Breedte"], ["space", "Ruimte"]]} value={itemTab[it.id] || "layout"} onChange={(k) => setItemTab((s) => ({ ...s, [it.id]: k }))} />
+            {(itemTab[it.id] || "layout") === "layout" && (
+              <div className="pb-cols">
+                {(it.rows || []).map((sr, ri) => (
+                  <div key={sr.id} className="pb-colchooser" role="group" aria-label={`${tx("Rij")} ${ri + 1}`}>
+                    <span className="pb-stylerow"><strong>{tx("Rij")} {ri + 1}</strong>
+                      {it.rows.length > 1 && <button type="button" className="btn sm danger" onClick={async () => { if (sr.cells.some((x) => x.items.length) && !(await confirmDialog(tx("Deze rij met de onderdelen erin verwijderen?"), { okLabel: tx("Verwijderen"), cancelLabel: tx("Annuleren") }))) return; setGrid(it.id, (g) => { g.rows = g.rows.filter((x) => x.id !== sr.id); }); }}>{tx("Rij verwijderen")}</button>}</span>
+                    <span className="pb-coltiles">
+                      {COLUMN_LAYOUTS.map(([name, widths]) => {
+                        const on = sr.cells.length === widths.length && sr.cells.every((x, i) => (x.width || "auto") === widths[i]);
+                        return <button key={name} type="button" className={`pb-coltile${on ? " on" : ""}`} onClick={() => setGridCols(it.id, ri, widths)} title={`${widths.length} ${tx("kolommen")}: ${name}`}><span>{widths.map((w, i) => <i key={i} style={{ flex: w === "auto" ? 1 : Number(w) }} />)}</span><small>{name}</small></button>;
+                      })}
+                    </span>
+                  </div>
+                ))}
+                <div className="pb-stylerow">
+                  {(it.rows || []).length < 6 && <button type="button" className="btn sm" onClick={() => setGrid(it.id, (g) => { g.rows.push({ id: uid(), cells: [newCell(), newCell()] }); })}>+ {tx("Rij toevoegen")}</button>}
+                  <span>{tx("Ruimte tussen de vakken")}</span>
+                  <select value={it.gap || "md"} onChange={(e) => setGrid(it.id, (g) => { g.gap = e.target.value; })} style={{ width: "auto" }}><option value="sm">{tx("Klein")}</option><option value="md">{tx("Normaal")}</option><option value="lg">{tx("Groot")}</option></select>
+                </div>
+              </div>
+            )}
+            {itemTab[it.id] === "size" && <PositionTab withSize value={it.style} onChange={(p) => setItem(it.id, p)} />}
+            {itemTab[it.id] === "space" && (
+              <div className="pb-cols">
+                {padControls(it)}
+                {[["mt", "Ruimte erboven"], ["mb", "Ruimte eronder"]].map(([k, l]) => (
+                  <div className="pb-stylerow" key={k}><span>{tx(l)}</span>
+                    <input type="range" min={0} max={6} step={0.25} value={it.style?.[k] ?? 0} onChange={(e) => setItem(it.id, { [k]: Number(e.target.value) })} style={{ width: 160 }} aria-label={tx(l)} /><small className="muted">{it.style?.[k] ?? 0} rem</small></div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
         {it.type === "object" && itemOpen[it.id] && objects.find((x) => x.slug === it.ref)?.kind !== "widget" && sbHost(
           <div className="pb-stylebox" onMouseDown={(e) => e.stopPropagation()} data-easy2edit-tag="ui-object-settings">
             <strong>{label}</strong>
@@ -675,7 +768,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
             )}
             {itemTab[it.id] === "align" && <PositionTab value={it.style} onChange={(p) => setItem(it.id, p)} />}
             <div className="pb-stylerow">
-              <button type="button" className="btn sm" disabled={!it.style} onClick={() => change((l) => { l.rows.forEach((r) => r.cells.forEach((c) => c.items.forEach((x) => { if (x.id === it.id) delete x.style; }))); return l; })}>{tx("Terug naar standaard")}</button></div>
+              <button type="button" className="btn sm" disabled={!it.style} onClick={() => change((l) => { cellsOf(l).forEach((c) => c.items.forEach((x) => { if (x.id === it.id) delete x.style; })); return l; })}>{tx("Terug naar standaard")}</button></div>
           </div>
         )}
         {it.type === "image" && itemOpen[it.id] && sbHost(
@@ -750,7 +843,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
             {itemTab[it.id] === "align" && <TextAlignTab value={it.style} onChange={(p) => setItem(it.id, p)} />}
             {itemTab[it.id] === "font" && <FontTab withWeight={it.type === "heading"} value={it.style} onChange={(p) => setItem(it.id, p)} />}
             <div className="pb-stylerow">
-              <button type="button" className="btn sm" disabled={!it.style} onClick={() => change((l) => { l.rows.forEach((r) => r.cells.forEach((c) => c.items.forEach((x) => { if (x.id === it.id) delete x.style; }))); return l; })}>{tx("Terug naar thema")}</button></div>
+              <button type="button" className="btn sm" disabled={!it.style} onClick={() => change((l) => { cellsOf(l).forEach((c) => c.items.forEach((x) => { if (x.id === it.id) delete x.style; })); return l; })}>{tx("Terug naar thema")}</button></div>
           </div>
         )}
         {it.type === "object" && objects.some((o) => o.slug === it.ref) && (
@@ -774,7 +867,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
   const itemLabel = (it) => (it.type === "widget" ? tx(WIDGET_NAMES[it.widget] || "Onderdeel") : it.type === "button" ? tx("Knop") : it.type === "spacer" ? tx("Tussenruimte") : it.type === "line" ? tx("Lijn") : it.type === "heading" ? tx("Kop") : it.type === "text" ? tx("Tekst") : it.type === "image" ? tx("Afbeelding") : (objects.find((o) => o.slug === it.ref)?.data?.name || it.ref));
   const goTo = (sel) => document.querySelector(sel)?.scrollIntoView({ behavior: "smooth", block: "center" });
   const shownRows = layout.rows.filter((r) => !(heroOff && own(r)));
-  const targetRow = shownRows.find((r) => r.cells.some((c) => c.id === curCell)) || shownRows[shownRows.length - 1];
+  const targetRow = shownRows.find((r) => rowHas(r, curCell)) || shownRows[shownRows.length - 1];
   // the system objects of the website by module or plugin (for the panel)
   const objGroupKey = (o) => ((o.kind === "plugin" || o.kind === "plugin_item" || o.kind === "plugin_part") ? `plugin:${o.data?.name || "plugin"}` : o.kind);
   const objGroupLabel = (o) => (o.kind === "widget" ? "Widgets" : o.kind === "donation" ? "Donaties" : o.kind === "plan" ? "Abonnementen" : o.kind === "marketing" ? "Marketing" : o.kind === "installation" ? "Standaardinstallaties" : o.kind === "pricelist" ? "Prijslijst" : o.kind === "ai" ? "AI" : o.kind === "calculator" ? "Prijsberekening" : o.kind === "orderform" ? "Easy2edit orderform" : o.kind === "media" ? "Media" : (o.data?.plugin_title || o.data?.title || o.data?.name || "Plugin"));
@@ -795,7 +888,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
   };
   // what you can do with the picked block or part (the icons on the page are gone: everything is here, in the panel)
   const pickedId = Object.keys(itemOpen).find((k) => itemOpen[k]) || btnEdit || widgetEdit;
-  const pickedItem = pickedId ? layout.rows.flatMap((r) => r.cells.map((c) => ({ c, it: c.items.find((x) => x.id === pickedId) }))).find((x) => x.it) : null;
+  const pickedItem = pickedId ? cellsOf(layout).map((c) => ({ c, it: c.items.find((x) => x.id === pickedId) })).find((x) => x.it) : null;
   const pickedRowId = Object.keys(barOpen).find((k) => barOpen[k]);
   const pickedRow = !pickedItem && pickedRowId ? layout.rows.find((r) => r.id === pickedRowId) : null;
   const closeAll = () => { setItemOpen({}); setBarOpen({}); setBtnEdit(null); setWidgetEdit(null); };
@@ -821,7 +914,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
       onComponent={(comp) => addToPage(compItem(comp))}
       objectGroups={objOn ? objGroups : null} onObject={(slug) => addToPage(makeItem("object", slug))}
       mediaOn={mediaOn} onMedia={addMedia} onMediaKind={addMediaKind}
-      onGrid={(key) => addGridAt(key, targetRow?.id)}
+      onGrid={(key) => addGridIn(key, curCell && cellsOf(layout).some((c) => c.id === curCell) ? curCell : null)}
       onClose={() => {}} />
   ) : null;
   const sbStructure = shell ? (
@@ -859,8 +952,8 @@ export default function PageBlocks({ pageKey, title = "" }) {
       {shell && imgPick && <MediaPicker kind="all" onClose={() => setImgPick(null)} onPick={async (m) => { const id = imgPick; setImgPick(null); try { await putMedia(id, m); } catch (e) { alertDialog(errorText(e)); } }} />}
       {shell && <EditorShell open={sbOpen} setOpen={setSbOpen} view={sbView} setView={setSbView} title={title || h1 || pageKey} saving={saving} onExit={() => setEditMode(false)} setTarget={setSbTarget} setPageTarget={setPageTarget} actions={sbActions} elements={sbElements} structure={sbStructure} hasSettings={Object.values(barOpen).some(Boolean) || Object.values(itemOpen).some(Boolean)} />}
       {editing && compPop && <ComponentPicker onPick={(comp) => addComponent(compPop.cell, comp)} onClose={() => setCompPop(null)} />}
-      {editing && widgetEdit && (() => { const it = layout.rows.flatMap((r) => r.cells).flatMap((c) => c.items).find((x) => x.id === widgetEdit); return it ? <WidgetPopup anchor={anchor} widget={it.widget} data={it.data || {}} onChange={(d) => setWidgetData(it.id, d)} position={it.style} onPosition={(p) => setItem(it.id, p)} renderColor={(k) => <ColorPick value={it.style?.[k] || ""} onChange={(v) => setItem(it.id, { [k]: v })} />} onClose={finishSettings} /> : null; })()}
-      {editing && btnEdit && (() => { const it = layout.rows.flatMap((r) => r.cells).flatMap((c) => c.items).find((x) => x.id === btnEdit); return it ? <PageButtonPopup anchor={anchor} btn={it.btn || {}} onChange={(b) => setBtn(it.id, b)} position={it.style} onPosition={(p) => setItem(it.id, p)} onClose={finishSettings} /> : null; })()}
+      {editing && widgetEdit && (() => { const it = cellsOf(layout).flatMap((c) => c.items).find((x) => x.id === widgetEdit); return it ? <WidgetPopup anchor={anchor} widget={it.widget} data={it.data || {}} onChange={(d) => setWidgetData(it.id, d)} position={it.style} onPosition={(p) => setItem(it.id, p)} renderColor={(k) => <ColorPick value={it.style?.[k] || ""} onChange={(v) => setItem(it.id, { [k]: v })} />} onClose={finishSettings} /> : null; })()}
+      {editing && btnEdit && (() => { const it = cellsOf(layout).flatMap((c) => c.items).find((x) => x.id === btnEdit); return it ? <PageButtonPopup anchor={anchor} btn={it.btn || {}} onChange={(b) => setBtn(it.id, b)} position={it.style} onPosition={(p) => setItem(it.id, p)} onClose={finishSettings} /> : null; })()}
       {editing && !shell && (
         <button type="button" className={`pb-pagegear${pageOpen ? " on" : ""}`} onClick={() => setPageOpen(!pageOpen)} aria-expanded={pageOpen} title={pageOpen ? tx("Pagina-instellingen verbergen") : tx("Pagina-instellingen tonen")} aria-label={tx("Pagina-instellingen")}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" /><circle cx="9" cy="6" r="2" fill="var(--card)" /><circle cx="15" cy="12" r="2" fill="var(--card)" /><circle cx="8" cy="18" r="2" fill="var(--card)" /></svg>
@@ -1172,7 +1265,7 @@ export default function PageBlocks({ pageKey, title = "" }) {
                       {clip?.kind === "item" && <button type="button" className="btn sm" title={tx("Het gekopieerde onderdeel hier plakken")} onClick={() => pasteItem(c.id, null)}>{PasteIcon} {tx("Plakken")}</button>}
                       <button type="button" className="btn sm primary pb-addbtn" onClick={() => setMenu(menu === c.id ? null : c.id)}>+ {tx("Toevoegen")}</button>
                       {menu === c.id && (
-                        <PageAddMenu cols={r.cols} objectCount={objOn ? objects.length : undefined} onGrid={(key) => { setMenu(null); addGridAt(key, r.id); }} onAdd={(type, widget) => addItem(c.id, type, "", widget)} onCols={(n) => { setMenu(null); setRow(r.id, { cols: n }); }} onObjects={() => { setMenu(null); setObjQ(""); setObjPop({ cell: c.id, row: r.id }); }} onComponents={() => { setMenu(null); setCompPop({ cell: c.id }); }} onComponent={(comp) => { setMenu(null); addComponent(c.id, comp); }} onClose={() => setMenu(null)} />
+                        <PageAddMenu cols={r.cols} objectCount={objOn ? objects.length : undefined} onGrid={(key) => { setMenu(null); addGridIn(key, c.id); }} onAdd={(type, widget) => addItem(c.id, type, "", widget)} onCols={(n) => { setMenu(null); setRow(r.id, { cols: n }); }} onObjects={() => { setMenu(null); setObjQ(""); setObjPop({ cell: c.id, row: r.id }); }} onComponents={() => { setMenu(null); setCompPop({ cell: c.id }); }} onComponent={(comp) => { setMenu(null); addComponent(c.id, comp); }} onClose={() => setMenu(null)} />
                       )}
                     </span>
                   </div>

@@ -10683,5 +10683,9 @@
   "Eén blok met lege kolommen: sleep of voeg er zelf onderdelen in": "Um bloco com colunas vazias: arraste elementos para ele ou adicione-os você mesmo",
   "Meerdere blokken onder elkaar, met lege vakken": "Vários blocos um abaixo do outro, com células vazias",
   "Een kant-en-klare opbouw met kop, tekst, afbeelding en knop om in te vullen": "Uma estrutura pronta com título, texto, imagem e botão para preencher",
-  "Ruimte erboven": "Espaço acima"
+  "Ruimte erboven": "Espaço acima",
+  "Rij toevoegen": "Adicionar linha",
+  "Ruimte tussen de vakken": "Espaço entre as células",
+  "Deze rij met de onderdelen erin verwijderen?": "Excluir esta linha com os elementos?",
+  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "Uma grade nesta coluna: linhas com colunas próprias. Arraste elementos para as células ou clique numa célula e adicione por Elementos."
 }

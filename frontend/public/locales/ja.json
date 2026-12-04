@@ -10683,5 +10683,9 @@
   "Eén blok met lege kolommen: sleep of voeg er zelf onderdelen in": "空の列を持つブロック: パーツをドラッグするか自分で追加します",
   "Meerdere blokken onder elkaar, met lege vakken": "空のセルを持つ縦に並んだ複数のブロック",
   "Een kant-en-klare opbouw met kop, tekst, afbeelding en knop om in te vullen": "見出し・テキスト・画像・ボタン入りの記入用レイアウト",
-  "Ruimte erboven": "上の余白"
+  "Ruimte erboven": "上の余白",
+  "Rij toevoegen": "行を追加",
+  "Ruimte tussen de vakken": "セル間の余白",
+  "Deze rij met de onderdelen erin verwijderen?": "この行と中のパーツを削除しますか？",
+  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "この列内のグリッド: 独自の列を持つ行。パーツをセルにドラッグするか、セルをクリックして要素から追加します。"
 }

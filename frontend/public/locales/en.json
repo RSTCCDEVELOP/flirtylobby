@@ -10717,5 +10717,9 @@
   "Eén blok met lege kolommen: sleep of voeg er zelf onderdelen in": "One block with empty columns: drag parts into it or add them yourself",
   "Meerdere blokken onder elkaar, met lege vakken": "Several blocks below each other, with empty cells",
   "Een kant-en-klare opbouw met kop, tekst, afbeelding en knop om in te vullen": "A ready-made layout with heading, text, image and button to fill in",
-  "Ruimte erboven": "Space above"
+  "Ruimte erboven": "Space above",
+  "Rij toevoegen": "Add row",
+  "Ruimte tussen de vakken": "Space between the cells",
+  "Deze rij met de onderdelen erin verwijderen?": "Delete this row with the parts in it?",
+  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "A grid in this column: rows with their own columns. Drag parts into the cells, or click a cell and add through Elements."
 }

@@ -10683,5 +10683,9 @@
   "Eén blok met lege kolommen: sleep of voeg er zelf onderdelen in": "Один блок із порожніми колонками: перетягніть у нього елементи або додайте їх самі",
   "Meerdere blokken onder elkaar, met lege vakken": "Кілька блоків один під одним із порожніми клітинками",
   "Een kant-en-klare opbouw met kop, tekst, afbeelding en knop om in te vullen": "Готова структура із заголовком, текстом, зображенням і кнопкою для заповнення",
-  "Ruimte erboven": "Відступ зверху"
+  "Ruimte erboven": "Відступ зверху",
+  "Rij toevoegen": "Додати ряд",
+  "Ruimte tussen de vakken": "Відстань між клітинками",
+  "Deze rij met de onderdelen erin verwijderen?": "Видалити цей ряд разом з елементами?",
+  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "Сітка в цій колонці: ряди з власними колонками. Перетягніть елементи в клітинки або виберіть клітинку й додайте через Елементи."
 }

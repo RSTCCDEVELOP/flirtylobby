@@ -10683,5 +10683,9 @@
   "Eén blok met lege kolommen: sleep of voeg er zelf onderdelen in": "Boş sütunlu tek bir blok: içine parça sürükle veya kendin ekle",
   "Meerdere blokken onder elkaar, met lege vakken": "Boş hücreli, alt alta birden çok blok",
   "Een kant-en-klare opbouw met kop, tekst, afbeelding en knop om in te vullen": "Doldurmak için başlık, metin, görsel ve düğmeli hazır düzen",
-  "Ruimte erboven": "Üstteki boşluk"
+  "Ruimte erboven": "Üstteki boşluk",
+  "Rij toevoegen": "Satır ekle",
+  "Ruimte tussen de vakken": "Hücreler arası boşluk",
+  "Deze rij met de onderdelen erin verwijderen?": "Bu satır içindekilerle birlikte silinsin mi?",
+  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "Bu sütunda bir ızgara: kendi sütunları olan satırlar. Parçaları hücrelere sürükle veya bir hücreye tıklayıp Öğeler'den ekle."
 }

@@ -10683,5 +10683,9 @@
   "Eén blok met lege kolommen: sleep of voeg er zelf onderdelen in": "खाली कॉलम वाला एक ब्लॉक: इसमें हिस्से खींचें या खुद जोड़ें",
   "Meerdere blokken onder elkaar, met lege vakken": "खाली खानों के साथ एक के नीचे एक कई ब्लॉक",
   "Een kant-en-klare opbouw met kop, tekst, afbeelding en knop om in te vullen": "भरने के लिए शीर्षक, पाठ, चित्र और बटन वाला तैयार लेआउट",
-  "Ruimte erboven": "ऊपर की जगह"
+  "Ruimte erboven": "ऊपर की जगह",
+  "Rij toevoegen": "पंक्ति जोड़ें",
+  "Ruimte tussen de vakken": "खानों के बीच की जगह",
+  "Deze rij met de onderdelen erin verwijderen?": "इस पंक्ति को इसके हिस्सों सहित हटाएँ?",
+  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "इस कॉलम में एक ग्रिड: अपने कॉलम वाली पंक्तियाँ। हिस्सों को खानों में खींचें, या किसी खाने पर क्लिक करके तत्वों से जोड़ें।"
 }

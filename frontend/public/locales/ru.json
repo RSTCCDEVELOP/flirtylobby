@@ -10683,5 +10683,9 @@
   "Eén blok met lege kolommen: sleep of voeg er zelf onderdelen in": "Один блок с пустыми колонками: перетащите в него элементы или добавьте их сами",
   "Meerdere blokken onder elkaar, met lege vakken": "Несколько блоков друг под другом с пустыми ячейками",
   "Een kant-en-klare opbouw met kop, tekst, afbeelding en knop om in te vullen": "Готовая структура с заголовком, текстом, изображением и кнопкой для заполнения",
-  "Ruimte erboven": "Отступ сверху"
+  "Ruimte erboven": "Отступ сверху",
+  "Rij toevoegen": "Добавить ряд",
+  "Ruimte tussen de vakken": "Расстояние между ячейками",
+  "Deze rij met de onderdelen erin verwijderen?": "Удалить этот ряд вместе с элементами?",
+  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "Сетка в этой колонке: ряды со своими колонками. Перетащите элементы в ячейки или выберите ячейку и добавьте через Элементы."
 }

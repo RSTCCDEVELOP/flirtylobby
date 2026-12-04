@@ -10683,5 +10683,9 @@
   "Eén blok met lege kolommen: sleep of voeg er zelf onderdelen in": "Satu blok dengan kolom kosong: seret bagian ke dalamnya atau tambahkan sendiri",
   "Meerdere blokken onder elkaar, met lege vakken": "Beberapa blok bersusun dengan kotak kosong",
   "Een kant-en-klare opbouw met kop, tekst, afbeelding en knop om in te vullen": "Tata letak siap pakai dengan judul, teks, gambar, dan tombol untuk diisi",
-  "Ruimte erboven": "Jarak di atas"
+  "Ruimte erboven": "Jarak di atas",
+  "Rij toevoegen": "Tambah baris",
+  "Ruimte tussen de vakken": "Jarak antar kotak",
+  "Deze rij met de onderdelen erin verwijderen?": "Hapus baris ini beserta isinya?",
+  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "Grid di kolom ini: baris dengan kolomnya sendiri. Seret bagian ke kotak, atau klik kotak lalu tambahkan lewat Elemen."
 }

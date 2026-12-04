@@ -10683,5 +10683,9 @@
   "Eén blok met lege kolommen: sleep of voeg er zelf onderdelen in": "一个带空列的区块：拖入部件或自己添加",
   "Meerdere blokken onder elkaar, met lege vakken": "多个上下排列的区块，带空格",
   "Een kant-en-klare opbouw met kop, tekst, afbeelding en knop om in te vullen": "可填写的现成布局：标题、文字、图片和按钮",
-  "Ruimte erboven": "上方间距"
+  "Ruimte erboven": "上方间距",
+  "Rij toevoegen": "添加行",
+  "Ruimte tussen de vakken": "格子之间的间距",
+  "Deze rij met de onderdelen erin verwijderen?": "删除此行及其中的部件？",
+  "Een raster in deze kolom: rijen met eigen kolommen. Sleep onderdelen in de vakken of klik een vak aan en voeg toe via Elementen.": "此列中的网格：带自己列的行。把部件拖到格子里，或点击格子后通过元素添加。"
 }

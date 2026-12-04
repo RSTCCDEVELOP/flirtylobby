@@ -22,7 +22,7 @@ from .models import PageLayout
 
 ID_RE = re.compile(r"^[a-z0-9]{4,16}$")
 KEY_RE = re.compile(r"^[a-z0-9_-]{1,80}$")
-HALIGN, VALIGN, GAPS, TYPES = ("left", "center", "right"), ("top", "center", "bottom"), ("sm", "md", "lg"), ("text", "image", "object", "heading", "spacer", "line", "button", "widget")
+HALIGN, VALIGN, GAPS, TYPES = ("left", "center", "right"), ("top", "center", "bottom"), ("sm", "md", "lg"), ("text", "image", "object", "heading", "spacer", "line", "button", "widget", "grid")
 MAX_ROWS, MAX_ITEMS = 40, 300
 
 
@@ -102,6 +102,18 @@ def is_placeholder(it):
     """A block that stands for a component that is missing (the creator puts it there): only the editor sees it, never a visitor."""
     d = (it.get("data") or {}) if isinstance(it, dict) and it.get("widget") == "code" else None
     return bool(d) and (d.get("tag") == "placeholder" or PLACEHOLDER_MARK in str(d.get("html") or ""))
+
+
+def all_items(rows):
+    """Every part of the rows, also the parts inside a grid part (one level deep)."""
+    for r in rows or []:
+        for c in r.get("cells", []) or []:
+            for it in c.get("items", []) or []:
+                yield it
+                if it.get("type") == "grid":
+                    for sr in it.get("rows", []) or []:
+                        for sc in sr.get("cells", []) or []:
+                            yield from (sc.get("items", []) or [])
 
 
 def strip_placeholders(data):
@@ -521,22 +533,36 @@ def clean(data):
                 seen.add(v)
                 return v
 
+    def clean_item(it, nested=False):
+        """One part of a cell. A grid (type "grid") holds its own rows of columns with parts; a grid is not put inside a grid."""
+        nonlocal n_items
+        t = it.get("type")
+        if t not in TYPES or (t == "grid" and nested):
+            raise ValueError("Onbekend soort onderdeel.")
+        n_items += 1
+        if t == "grid":
+            sub = []
+            for sr in (it.get("rows") or [])[:6]:
+                scs = [clean_cell(sc, True) for sc in (sr.get("cells") or [])[:4]]
+                if scs:
+                    sub.append({"id": uid(sr.get("id")), "cells": scs})
+            if not sub:
+                sub = [{"id": new_id(), "cells": [{"id": new_id(), "width": "auto", "halign": "left", "valign": "top", "items": []}]}]
+            st = _item_style(it.get("style"))
+            return {"id": uid(it.get("id")), "type": "grid", "ref": "", "gap": it.get("gap") if it.get("gap") in GAPS else "md", "rows": sub, **({"style": st} if st else {})}
+        return {"id": uid(it.get("id")), "type": t, "ref": (str(it.get("ref") or "")[:80] if t == "object" or re.fullmatch(r"[a-z0-9._-]{1,80}", str(it.get("ref") or "")) else ""), **({"style": _item_style(it.get("style"))} if t in ("text", "image", "heading", "spacer", "line", "button", "widget", "object") and _item_style(it.get("style")) else {}), **({"widget": _widget(it)["widget"], "data": _widget(it)["data"]} if t == "widget" and _widget(it) else {}), **({"btn": _button(it.get("btn"))} if t == "button" and _button(it.get("btn")) else {}), **({"layout": str(it.get("layout"))} if t == "object" and str(it.get("layout")) in ("2", "3", "4") else {})}
+
+    def clean_cell(c, nested=False):
+        items = [clean_item(it, nested) for it in c.get("items") or []]
+        return {"id": uid(c.get("id")), "width": _pct(c.get("width"), 5, 100, "auto"), "halign": c.get("halign") if c.get("halign") in HALIGN else "left", "valign": c.get("valign") if c.get("valign") in VALIGN else "top", "items": items, **({"style": _cell_style(c.get("style"))} if _cell_style(c.get("style")) else {}), **({"gap": round(min(max(float(c["gap"]), 0), 4), 2)} if isinstance(c.get("gap"), (int, float)) and not isinstance(c.get("gap"), bool) else {})}
+
     if len(rows) > MAX_ROWS:
         raise ValueError("Te veel rijen op één pagina.")
     for r in rows:
         cols = int(r.get("cols") or 1)
         if not 1 <= cols <= 4:
             raise ValueError("Een rij heeft 1 tot 4 kolommen.")
-        cells = []
-        for c in (r.get("cells") or [])[:cols]:
-            items = []
-            for it in c.get("items") or []:
-                t = it.get("type")
-                if t not in TYPES:
-                    raise ValueError("Onbekend soort onderdeel.")
-                n_items += 1
-                items.append({"id": uid(it.get("id")), "type": t, "ref": (str(it.get("ref") or "")[:80] if t == "object" or re.fullmatch(r"[a-z0-9._-]{1,80}", str(it.get("ref") or "")) else ""), **({"style": _item_style(it.get("style"))} if t in ("text", "image", "heading", "spacer", "line", "button", "widget", "object") and _item_style(it.get("style")) else {}), **({"widget": _widget(it)["widget"], "data": _widget(it)["data"]} if t == "widget" and _widget(it) else {}), **({"btn": _button(it.get("btn"))} if t == "button" and _button(it.get("btn")) else {}), **({"layout": str(it.get("layout"))} if t == "object" and str(it.get("layout")) in ("2", "3", "4") else {})})
-            cells.append({"id": uid(c.get("id")), "width": _pct(c.get("width"), 5, 100, "auto"), "halign": c.get("halign") if c.get("halign") in HALIGN else "left", "valign": c.get("valign") if c.get("valign") in VALIGN else "top", "items": items, **({"style": _cell_style(c.get("style"))} if _cell_style(c.get("style")) else {}), **({"gap": round(min(max(float(c["gap"]), 0), 4), 2)} if isinstance(c.get("gap"), (int, float)) and not isinstance(c.get("gap"), bool) else {})})
+        cells = [clean_cell(c) for c in (r.get("cells") or [])[:cols]]
         while len(cells) < cols:
             cells.append({"id": new_id(), "width": "auto", "halign": "left", "valign": "top", "items": []})
         out.append({"bg": clean_bg(r.get("bg")), "id": uid(r.get("id")), "cols": cols, "width": _pct(r.get("width"), 30, 100, "default"), "gap": r.get("gap") if r.get("gap") in GAPS else "md", "cells": cells, **_row_extra(r)})

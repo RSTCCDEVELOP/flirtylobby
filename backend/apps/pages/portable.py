@@ -95,7 +95,7 @@ def build(page, menus=False, system=False):
     data["bg"] = bg(data.get("bg"))
     for r in data.get("rows", []):
         r["bg"] = bg(r.get("bg"))
-    slugs = {it["ref"] for r in data.get("rows", []) for c in r.get("cells", []) for it in c.get("items", []) if it.get("type") == "object" and it.get("ref")}
+    slugs = {it["ref"] for it in page_layout.all_items(data.get("rows", [])) if it.get("type") == "object" and it.get("ref")}
 
     content = {}
     for b in ContentBlock.objects.filter(key__startswith=f"layout.{page.key}.") | ContentBlock.objects.filter(key__startswith=f"page.{page.key}."):
@@ -390,10 +390,9 @@ def _import_zip(data, user, scope=None, mode="copy", menus=False, source=None):
     raw_layout["bg"] = bg(raw_layout.get("bg"))
     for r in raw_layout.get("rows", []) or []:
         r["bg"] = bg(r.get("bg"))
-        for c in r.get("cells", []) or []:
-            for it in c.get("items", []) or []:
-                if it.get("type") != "object":
-                    it["ref"] = rename(it.get("ref"))
+    for it in page_layout.all_items(raw_layout.get("rows", [])):
+        if it.get("type") not in ("object", "grid"):
+            it["ref"] = rename(it.get("ref"))
     raw_layout["moved"] = [rename(k) for k in raw_layout.get("moved") or []]
     try:
         layout = page_layout.clean(raw_layout)
