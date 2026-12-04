@@ -9,8 +9,10 @@
 
 // STANDARD (whole system): the explanation of a heading is not a line under it but an "i" behind the title; a click shows it in an info box.
 // Saves room. Use: <h3>{tx("Titel")} <InfoTip text="Uitleg" /></h3>. The text is translated here (tx). Works inside a clickable heading too
-// (it is a span with role=button and stops the click), and the box is fixed on the screen, so a pop-up with overflow never cuts it off.
-import { useEffect, useRef, useState } from "react";
+// (it is a span with role=button and stops the click). The box opens right NEXT to the i (to the right, or to the left when there is no room), on the body
+// of the page: a pop-up with a transform or overflow never moves or cuts it off.
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { tx } from "../lib/t";
 
 export default function InfoTip({ text, title = "", raw = false }) {
@@ -22,11 +24,19 @@ export default function InfoTip({ text, title = "", raw = false }) {
   const open = () => {
     const r = btn.current?.getBoundingClientRect();
     if (!r) return;
-    const width = Math.min(320, window.innerWidth - 16);
-    const left = Math.max(8, Math.min(r.left + r.width / 2 - width / 2, window.innerWidth - width - 8));
-    const below = r.bottom + 8 + 160 < window.innerHeight;
-    setPos({ left, width, ...(below ? { top: r.bottom + 6 } : { bottom: window.innerHeight - r.top + 6 }) });
+    const vw = window.innerWidth;
+    const width = Math.min(320, vw - 16);
+    const right = r.right + 8 + width <= vw - 8;  // beside the i: right when it fits, else left of it, else under it (a small screen)
+    const leftSide = !right && r.left - 8 - width >= 8;
+    const left = right ? r.right + 8 : leftSide ? r.left - 8 - width : Math.max(8, Math.min(r.left, vw - width - 8));
+    setPos({ left, width, top: right || leftSide ? r.top - 6 : r.bottom + 6, side: right ? "right" : leftSide ? "left" : "below" });
   };
+  useLayoutEffect(() => {  // keep the box on the screen: when it would run off at the bottom, it moves up
+    if (!pos || !box.current || pos.fixed) return;
+    const h = box.current.offsetHeight;
+    const top = Math.max(8, Math.min(pos.top, window.innerHeight - h - 8));
+    setPos({ ...pos, top, fixed: true });
+  }, [pos]);
   const toggle = (e) => { e.preventDefault(); e.stopPropagation(); if (pos) setPos(null); else open(); };
 
   useEffect(() => {
@@ -47,11 +57,12 @@ export default function InfoTip({ text, title = "", raw = false }) {
         onClick={toggle} onMouseDown={(e) => e.stopPropagation()} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") toggle(e); }}>
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M12 11v6M12 7h.01" /></svg>
       </span>
-      {pos && (
-        <span ref={box} role="note" className="infotip-pop" style={{ top: pos.top, bottom: pos.bottom, left: pos.left, width: pos.width }} onClick={(e) => e.stopPropagation()}>
+      {pos && typeof document !== "undefined" && createPortal(
+        <span ref={box} role="note" className={`infotip-pop infotip-pop--${pos.side}`} style={{ top: pos.top, left: pos.left, width: pos.width }} onClick={(e) => e.stopPropagation()} onMouseDown={(e) => e.stopPropagation()}>
           {title ? <strong className="infotip-title">{raw ? title : tx(title)}</strong> : null}
           <span>{body}</span>
-        </span>
+        </span>,
+        document.body,
       )}
     </>
   );

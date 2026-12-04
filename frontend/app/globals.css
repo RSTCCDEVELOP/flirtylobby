@@ -5761,3 +5761,7 @@ html[data-box="boxed"] .site-header, html[data-box="boxed"] .site-footer { max-w
   background: color-mix(in srgb, var(--blue, #1b97d3) 7%, var(--card, #fff)); border: 1px solid color-mix(in srgb, var(--blue, #1b97d3) 35%, transparent);
   box-shadow: 0 10px 28px rgba(0, 0, 0, .16); color: var(--text, #1d1d1f); font-size: .82rem; line-height: 1.45; font-weight: normal; text-align: left; text-transform: none; letter-spacing: normal; white-space: normal; }
 .infotip-title { font-size: .86rem; }
+.infotip-pop::before { content: ""; position: absolute; width: 9px; height: 9px; background: inherit; border: inherit; transform: rotate(45deg); }
+.infotip-pop--right::before { left: -5.5px; top: 11px; border-right: 0; border-top: 0; }
+.infotip-pop--left::before { right: -5.5px; top: 11px; border-left: 0; border-bottom: 0; }
+.infotip-pop--below::before { display: none; }
