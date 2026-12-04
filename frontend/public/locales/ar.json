@@ -10455,5 +10455,15 @@
   "Open het bedrijf van deze reseller": "افتح شركة هذا الموزّع",
   "Geen bedrijf": "لا توجد شركة",
   "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "هذا الموزّع غير موجود بعد في الشركات. انقر على 'فحص الشركات'.",
-  "Vul een geldig webadres in, bijvoorbeeld www.voorbeeld.nl.": "أدخل عنوان ويب صالحًا، مثل www.example.com."
+  "Vul een geldig webadres in, bijvoorbeeld www.voorbeeld.nl.": "أدخل عنوان ويب صالحًا، مثل www.example.com.",
+  "Soort klant": "نوع العميل",
+  "Privépersoon": "شخص",
+  "Een bedrijf of organisatie, met bedrijfsnaam en KVK-nummer.": "شركة أو منظمة، باسم تجاري ورقم سجل.",
+  "Een particulier: geen bedrijfsgegevens.": "فرد: بدون بيانات شركة.",
+  "Account voor de klant aanmaken": "إنشاء حساب للعميل",
+  "Aan: de klant wordt een gebruiker met een eigen login (en bij een bedrijf wordt ook het bedrijf aangemaakt). Hij krijgt een e-mail met een link om zijn wachtwoord te kiezen en ziet zijn offerte of order op zijn dashboard. Uit: er wordt geen gebruiker en geen bedrijf gemaakt.": "مفعّل: يصبح العميل مستخدمًا بتسجيل دخول خاص به (وفي حالة الشركة تُنشأ الشركة أيضًا). يتلقى بريدًا برابط لاختيار كلمة المرور ويرى عرضه أو طلبه في لوحته. غير مفعّل: لا يُنشأ مستخدم ولا شركة.",
+  "{0} krijgt een login om de eigen offerte of order te bekijken.": "يحصل {0} على تسجيل دخول لعرض عرضه أو طلبه.",
+  "{0} krijgt een login; het bedrijf {1} wordt aangemaakt als het nog niet bestaat.": "يحصل {0} على تسجيل دخول؛ تُنشأ الشركة {1} إن لم تكن موجودة.",
+  "Geen gebruiker en geen bedrijf: de klant ziet de offerte of order niet op een dashboard.": "لا مستخدم ولا شركة: لا يرى العميل العرض أو الطلب في لوحة.",
+  "{0} krijgt de offerte per e-mail.": "يتلقى {0} العرض بالبريد الإلكتروني."
 }

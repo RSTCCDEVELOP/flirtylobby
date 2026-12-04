@@ -320,6 +320,11 @@ def clean(raw, user):
             errors[k] = "Dit veld is verplicht."
     for k in EXTRA:
         data[k] = re.sub(r"\s+", " ", str(raw.get(k) or "")).strip()[:40]
+    data["customer_type"] = "private" if str(raw.get("customer_type") or "") == "private" else "company"
+    if data["customer_type"] == "private":  # a private person: no company data
+        data.update({"company_name": "", "kvk": "", "vat_id": ""})
+        errors.pop("company_name", None)
+    data["make_account"] = raw.get("make_account") not in (False, "false", "0", "no", 0)  # make the customer a user with a login (and his company); off: nothing is made
     preset = str(raw.get("preset") or "")
     if preset not in presets.BY_KEY:
         errors["preset"] = "Kies een standaard installatie."
@@ -438,6 +443,14 @@ def _customer(d):
     return e
 
 
+def _account(d):
+    """The company (only for a company) and the user of the customer, when an account is wanted. -> (entity or None, person or None)."""
+    if not d.get("make_account", True):
+        return None, None
+    entity = _customer(d) if d.get("customer_type") != "private" and d.get("company_name") else None
+    return entity, _person(d, entity)
+
+
 def _person(d, entity):
     """The contact person as a user on this server (found by e-mail; a new one has no password yet: he sets it with 'forgot password')."""
     from django.contrib.auth import get_user_model
@@ -454,7 +467,8 @@ def _person(d, entity):
         u = User(username=name, email=email, first_name=d["contact_first_name"][:150], last_name=d["contact_last_name"][:150], mobile=(d.get("mobile") or "")[:20], phone=(d.get("phone") or "")[:20])
         u.set_unusable_password()
         u.save()
-    entity.users.add(u)
+    if entity is not None:
+        entity.users.add(u)
     return u
 
 
@@ -472,8 +486,7 @@ def create(raw, user):
         e.errors = errors
         raise e
     with transaction.atomic():
-        entity = _customer(data)
-        person = _person(data, entity)
+        entity, person = _account(data)
         if quote:
             return InstallOrder.objects.create(code=None, licence=None, status="quote", data={**data, "stage": "offerte", "updates": []},
                                                reseller=reseller, entity=entity, person=person, created_by=user, expires_at=None)
@@ -528,7 +541,11 @@ def update_quote(order, raw, user):
         raise e
     old = order.data or {}
     order.data = {**data, "note": old.get("note", "") if not may_use(user) else data.get("note", ""), "stage": old.get("stage", "offerte"), "updates": old.get("updates") or []}
-    order.save(update_fields=["data"])
+    fields = ["data"]
+    if order.person_id is None and order.data.get("make_account"):  # the account is wanted now: make the user (and the company)
+        order.entity, order.person = _account(order.data)
+        fields += ["entity", "person"]
+    order.save(update_fields=fields)
     return order
 
 
@@ -553,6 +570,8 @@ def login_text(order, site, to=""):
     from apps.accounts import activation
 
     u = order.person
+    if u is None:  # no account was made for the customer: the reseller helps him
+        return "Vragen of wijzigingen? Neem contact op met je reseller.\n"
     url = activation.link(u, site) if u and (not to or to.lower() == (u.email or "").lower()) else ""  # the link only goes to his own address
     if url:
         return f"Er is een account voor je gemaakt met dit e-mailadres. Kies je wachtwoord en log meteen in via deze link (30 dagen geldig):\n{url}\n"
@@ -592,7 +611,7 @@ def mail_quote(order, to=None):
     site = system.origin(system.get()["frontend_url"]).rstrip("/")
     body = (f"Beste {d.get('contact_first_name') or ''},\n\n"
             f"Er staat een offerte klaar voor je nieuwe easy2edit-website {d.get('site_name') or ''}.\n\n"
-            + (f"Je kunt de offerte op je dashboard bekijken, aanpassen of akkoord geven. Na je akkoord krijg je de installatiecode en de licentiesleutel.\n\n{login_text(order, site, to)}" if site else
+            + (f"{'Je kunt de offerte op je dashboard bekijken, aanpassen of akkoord geven.' if order.person_id else 'Je kunt de offerte laten aanpassen of akkoord geven via je reseller.'} Na je akkoord krijg je de installatiecode en de licentiesleutel.\n\n{login_text(order, site, to)}" if site else
                "Log in op je dashboard om de offerte te bekijken, aan te passen of akkoord te geven.\n")
             + "\nHoe werkt het:\n" + "".join(f"- {x}\n" for x in how_lines(d, names_for(d, order.reseller))))
     sending.send_email(to, "Je offerte voor easy2edit", body, force_real=True)
@@ -813,7 +832,7 @@ def mail(order, to=None):
             f"Licentiesleutel: {order.licence}\n\n"
             f"Vul bij de eerste stap van de installatie de licentiesleutel en deze installatiecode in:\n\n{order.code}\n\n"
             f"Daarna staan je gegevens, de installatie en de hosting al klaar en hoef je niet te betalen. De code is geldig tot {order.expires_at.date().strftime('%d-%m-%Y') if order.expires_at else ''}.\n"
-            + (f"\nDe status van je order en de implementatie volg je op je dashboard (tegel 'Mijn easy2edit-order').\n\n{login_text(order, site, to)}" if site else "")
+            + ((f"\nDe status van je order en de implementatie volg je op je dashboard (tegel 'Mijn easy2edit-order').\n\n" if order.person_id else "\n") + login_text(order, site, to) if site else "")
             + "\nHoe werkt het:\n" + "".join(f"- {x}\n" for x in how_lines(d, names_for(d, order.reseller))))
     sending.send_email(to, "Je installatiecode voor easy2edit", body, code=order.code, force_real=True)
     order.mailed_to = to[:160]

@@ -10455,5 +10455,15 @@
   "Open het bedrijf van deze reseller": "Открыть компанию этого реселлера",
   "Geen bedrijf": "Нет компании",
   "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "Этого реселлера ещё нет в разделе «Компании». Нажмите «Проверить компании».",
-  "Vul een geldig webadres in, bijvoorbeeld www.voorbeeld.nl.": "Введите правильный веб-адрес, например www.example.com."
+  "Vul een geldig webadres in, bijvoorbeeld www.voorbeeld.nl.": "Введите правильный веб-адрес, например www.example.com.",
+  "Soort klant": "Тип клиента",
+  "Privépersoon": "Частное лицо",
+  "Een bedrijf of organisatie, met bedrijfsnaam en KVK-nummer.": "Компания или организация с названием и регистрационным номером.",
+  "Een particulier: geen bedrijfsgegevens.": "Частное лицо: без данных компании.",
+  "Account voor de klant aanmaken": "Создать аккаунт для клиента",
+  "Aan: de klant wordt een gebruiker met een eigen login (en bij een bedrijf wordt ook het bedrijf aangemaakt). Hij krijgt een e-mail met een link om zijn wachtwoord te kiezen en ziet zijn offerte of order op zijn dashboard. Uit: er wordt geen gebruiker en geen bedrijf gemaakt.": "Вкл.: клиент становится пользователем со своим входом (для компании создаётся и компания). Он получает письмо со ссылкой для выбора пароля и видит своё предложение или заказ на панели. Выкл.: пользователь и компания не создаются.",
+  "{0} krijgt een login om de eigen offerte of order te bekijken.": "{0} получает вход для просмотра своего предложения или заказа.",
+  "{0} krijgt een login; het bedrijf {1} wordt aangemaakt als het nog niet bestaat.": "{0} получает вход; компания {1} создаётся, если её ещё нет.",
+  "Geen gebruiker en geen bedrijf: de klant ziet de offerte of order niet op een dashboard.": "Нет пользователя и компании: клиент не видит предложение или заказ на панели.",
+  "{0} krijgt de offerte per e-mail.": "{0} получает предложение по e-mail."
 }

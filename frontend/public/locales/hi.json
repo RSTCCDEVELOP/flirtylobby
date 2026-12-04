@@ -10455,5 +10455,15 @@
   "Open het bedrijf van deze reseller": "इस रीसेलर की कंपनी खोलें",
   "Geen bedrijf": "कोई कंपनी नहीं",
   "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "यह रीसेलर अभी कंपनियों में नहीं है। 'कंपनियाँ जाँचें' पर क्लिक करें।",
-  "Vul een geldig webadres in, bijvoorbeeld www.voorbeeld.nl.": "एक मान्य वेब पता दर्ज करें, जैसे www.example.com।"
+  "Vul een geldig webadres in, bijvoorbeeld www.voorbeeld.nl.": "एक मान्य वेब पता दर्ज करें, जैसे www.example.com।",
+  "Soort klant": "ग्राहक का प्रकार",
+  "Privépersoon": "निजी व्यक्ति",
+  "Een bedrijf of organisatie, met bedrijfsnaam en KVK-nummer.": "कंपनी का नाम और पंजीकरण संख्या वाली कंपनी या संगठन।",
+  "Een particulier: geen bedrijfsgegevens.": "एक व्यक्ति: कोई कंपनी डेटा नहीं।",
+  "Account voor de klant aanmaken": "ग्राहक के लिए खाता बनाएं",
+  "Aan: de klant wordt een gebruiker met een eigen login (en bij een bedrijf wordt ook het bedrijf aangemaakt). Hij krijgt een e-mail met een link om zijn wachtwoord te kiezen en ziet zijn offerte of order op zijn dashboard. Uit: er wordt geen gebruiker en geen bedrijf gemaakt.": "चालू: ग्राहक अपने लॉगिन वाला उपयोगकर्ता बनता है (कंपनी हो तो कंपनी भी बनती है)। उसे पासवर्ड चुनने के लिंक वाला ई-मेल मिलता है और वह अपने डैशबोर्ड पर कोटेशन या ऑर्डर देखता है। बंद: कोई उपयोगकर्ता या कंपनी नहीं बनती।",
+  "{0} krijgt een login om de eigen offerte of order te bekijken.": "{0} को अपना कोटेशन या ऑर्डर देखने के लिए लॉगिन मिलता है।",
+  "{0} krijgt een login; het bedrijf {1} wordt aangemaakt als het nog niet bestaat.": "{0} को लॉगिन मिलता है; कंपनी {1} न हो तो बनाई जाती है।",
+  "Geen gebruiker en geen bedrijf: de klant ziet de offerte of order niet op een dashboard.": "कोई उपयोगकर्ता और कंपनी नहीं: ग्राहक डैशबोर्ड पर कोटेशन या ऑर्डर नहीं देखता।",
+  "{0} krijgt de offerte per e-mail.": "{0} को कोटेशन ई-मेल से मिलता है।"
 }

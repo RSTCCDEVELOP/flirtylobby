@@ -10455,5 +10455,15 @@
   "Open het bedrijf van deze reseller": "Apri l’azienda di questo rivenditore",
   "Geen bedrijf": "Nessuna azienda",
   "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "Questo rivenditore non è ancora tra le Aziende. Fai clic su 'Controlla aziende'.",
-  "Vul een geldig webadres in, bijvoorbeeld www.voorbeeld.nl.": "Inserisci un indirizzo web valido, per esempio www.esempio.it."
+  "Vul een geldig webadres in, bijvoorbeeld www.voorbeeld.nl.": "Inserisci un indirizzo web valido, per esempio www.esempio.it.",
+  "Soort klant": "Tipo di cliente",
+  "Privépersoon": "Privato",
+  "Een bedrijf of organisatie, met bedrijfsnaam en KVK-nummer.": "Un’azienda o organizzazione, con ragione sociale e numero di registro.",
+  "Een particulier: geen bedrijfsgegevens.": "Un privato: nessun dato aziendale.",
+  "Account voor de klant aanmaken": "Crea un account per il cliente",
+  "Aan: de klant wordt een gebruiker met een eigen login (en bij een bedrijf wordt ook het bedrijf aangemaakt). Hij krijgt een e-mail met een link om zijn wachtwoord te kiezen en ziet zijn offerte of order op zijn dashboard. Uit: er wordt geen gebruiker en geen bedrijf gemaakt.": "Attivo: il cliente diventa un utente con un proprio accesso (per un’azienda viene creata anche l’azienda). Riceve un’e-mail con un link per scegliere la password e vede il preventivo o l’ordine nella sua dashboard. Disattivo: non viene creato alcun utente né azienda.",
+  "{0} krijgt een login om de eigen offerte of order te bekijken.": "{0} riceve un accesso per vedere il proprio preventivo o ordine.",
+  "{0} krijgt een login; het bedrijf {1} wordt aangemaakt als het nog niet bestaat.": "{0} riceve un accesso; l’azienda {1} viene creata se non esiste ancora.",
+  "Geen gebruiker en geen bedrijf: de klant ziet de offerte of order niet op een dashboard.": "Nessun utente e nessuna azienda: il cliente non vede il preventivo o l’ordine in una dashboard.",
+  "{0} krijgt de offerte per e-mail.": "{0} riceve il preventivo via e-mail."
 }

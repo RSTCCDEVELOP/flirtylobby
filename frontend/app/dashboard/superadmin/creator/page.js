@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import KvkSearch from "../../../../components/KvkSearch";
 import PhoneInput from "../../../../components/PhoneInput";
 import Tabs from "../../../../components/Tabs";
-import { IconEdit, IconGrid, IconLink, IconPlus, IconUpload, IconImage, IconRefresh, IconSearch, IconTrash, IconHistory, PresetIcon } from "../../../../components/Icons";
+import { IconBriefcase, IconUser, IconEdit, IconGrid, IconLink, IconPlus, IconUpload, IconImage, IconRefresh, IconSearch, IconTrash, IconHistory, PresetIcon } from "../../../../components/Icons";
 import { api, apiBase, apiUpload, downloadFile, getToken, mediaUrl, errorText } from "../../../../lib/api";
 import { confirmDialog } from "../../../../lib/dialog";
 import { getLanguage, tx } from "../../../../lib/t";
@@ -19,7 +19,7 @@ import InfoTip from "../../../../components/InfoTip";
 import { orderPdfName } from "../../../../lib/orderpdf";
 
 const EMPTY = { site_name: "", company_name: "", frontend_url: "", kvk: "", vat_id: "", street: "", house_number: "", postal_code: "", city: "", country: "Nederland",
-  contact_first_name: "", contact_last_name: "", contact_email: "", mobile: "", phone: "", preset: "", hosting: "", renew_months: 12, license_until: "", reseller_id: "", note: "", send_mail: true, kind: "order",
+  contact_first_name: "", contact_last_name: "", contact_email: "", mobile: "", phone: "", preset: "", hosting: "", renew_months: 12, license_until: "", reseller_id: "", note: "", send_mail: true, kind: "order", customer_type: "company", make_account: true,
   design: { mode: "later", hours: "", rate: "", template: "", files: [], sites: [], text: "" } };
 const STEPS = [
   ["site", "Website", ["site_name", "company_name", "frontend_url"]],
@@ -141,7 +141,9 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
       else { setF((o) => ({ ...o, ...add })); setErrs((x) => ({ ...x, ...Object.fromEntries(Object.keys(add).map((k) => [k, ""])) })); setWeb({ busy: false, msg: { ok: true, text: tx("Gegevens gevonden op {0} en ingevuld.", r.website) } }); }
     } catch (x) { setWeb({ busy: false, msg: { ok: false, text: errorText(x) } }); }
   }
-  const missing = (i) => steps[i][2].filter((k) => !String(f[k] || "").trim());
+  const isPrivate = f.customer_type === "private";
+  const missing = (i) => steps[i][2].filter((k) => !(isPrivate && k === "company_name") && !String(f[k] || "").trim());
+  const setType = (t) => { setF((x) => ({ ...x, customer_type: t, ...(t === "private" ? { company_name: "", kvk: "", vat_id: "" } : {}) })); setErrs((x) => ({ ...x, company_name: "" })); };  // a private person: the company data go
   // Next in the Website step: is there already an easy2edit at this address? Then its data come through the API: the installation, the hosting and the period (and empty basic fields).
   const [found, setFound] = useState(null);
   async function lookupSite(force = false) {
@@ -299,13 +301,21 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
         <section className="card" style={{ display: "grid", gap: "1rem" }}>
           <ol className="wz-steps">{steps.map(([k, l], i) => <li key={k} className={step === i ? "on" : step > i ? "done" : ""}><button type="button" disabled={i > step} onClick={() => setStep(i)}><span className="wz-n">{step > i ? "✓" : i + 1}</span><span>{tx(l)}</span></button></li>)}</ol>
           {steps[step][0] === "site" && <>
-            {!customer && <div className="pgs-card" style={{ display: "flex", alignItems: "center", gap: ".8rem", flexWrap: "wrap" }}>
+            <div role="radiogroup" aria-label={tx("Soort klant")} className="preset-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))" }}>
+              {[["company", "Bedrijf", "Een bedrijf of organisatie, met bedrijfsnaam en KVK-nummer.", IconBriefcase], ["private", "Privépersoon", "Een particulier: geen bedrijfsgegevens.", IconUser]].map(([k, l, desc, I]) => (
+                <button type="button" role="radio" aria-checked={f.customer_type === k} key={k} className={`preset opt${f.customer_type === k ? " active" : ""}`} onClick={() => setType(k)} style={{ display: "grid", gap: ".4rem", textAlign: "left", padding: ".9rem" }}>
+                  <span style={{ display: "flex", alignItems: "center", gap: ".5rem" }}><I /><strong>{tx(l)}</strong></span>
+                  <small className="muted">{tx(desc)}</small>
+                </button>
+              ))}
+            </div>
+            {!customer && !isPrivate && <div className="pgs-card" style={{ display: "flex", alignItems: "center", gap: ".8rem", flexWrap: "wrap" }}>
               <KvkSearch canEdit asButton noPersons initial={f.company_name} onFill={fillFromKvk} />
               <small className="muted" style={{ flex: "1 1 240px" }}>{tx("Zoek het bedrijf in het Handelsregister (KVK): de naam, het KVK-nummer en het adres worden ingevuld.")}</small>
             </div>}
             <div className="form-grid">
               {field("site_name", "Naam van de website")}
-              {field("company_name", "Bedrijfsnaam")}
+              {!isPrivate && field("company_name", "Bedrijfsnaam")}
               <label className={errs.frontend_url ? "invalid" : ""}>{tx("Adres van de website")}
                 <span style={{ display: "flex", gap: ".5rem" }}>
                   <input value={f.frontend_url || ""} onChange={set("frontend_url")} placeholder="www.voorbeeld.nl" style={{ flex: 1, minWidth: 0 }} />
@@ -314,8 +324,8 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
                 {errs.frontend_url && <small className="err">{tx(errs.frontend_url)}</small>}
                 {read.msg && <small className={read.msg.ok ? "" : "err"} style={read.msg.ok ? { color: "var(--ok, #1a7f37)" } : undefined}>{read.msg.text}</small>}
               </label>
-              {field("kvk", "KVK-nummer")}
-              {field("vat_id", "Btw-nummer")}
+              {!isPrivate && field("kvk", "KVK-nummer")}
+              {!isPrivate && field("vat_id", "Btw-nummer")}
             </div>
           </>}
           {steps[step][0] === "address" && <div className="form-grid">{field("street", "Straat")}{field("house_number", "Huisnummer")}{field("postal_code", "Postcode")}{field("city", "Plaats")}{field("country", "Land")}</div>}
@@ -403,7 +413,7 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
                 </div>
               )}
               <div className="pgs-card" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: ".6rem 1.2rem" }}>
-                {[["Website", `${f.site_name} · ${f.frontend_url}`], ["Bedrijf", `${f.company_name}${f.kvk ? ` · KVK ${f.kvk}` : ""}`], ["Adres", `${f.street} ${f.house_number}, ${f.postal_code} ${f.city}, ${f.country}`],
+                {[["Website", `${f.site_name} · ${f.frontend_url}`], isPrivate ? ["Klant", tx("Privépersoon")] : ["Bedrijf", `${f.company_name}${f.kvk ? ` · KVK ${f.kvk}` : ""}`], ["Adres", `${f.street} ${f.house_number}, ${f.postal_code} ${f.city}, ${f.country}`],
                   ["Contactpersoon", `${f.contact_first_name} ${f.contact_last_name} · ${f.contact_email}`], ["Standaard installatie", presetName(f.preset)], ["Design", designText(f.design, conf, customer)], ["Hosting", hostName(f.hosting)],
                   ["Betalen", period(f.renew_months)], ["Licentie geldig tot", f.license_until], ["Reseller", resellerName || tx("De standaard reseller")]].map(([l, v]) => (
                   <div key={l}><small className="muted">{tx(l)}</small><div>{v}</div></div>
@@ -412,9 +422,14 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
               {!customer && <>
                 <label>{tx("Notitie (intern)")}<textarea rows={2} value={f.note} onChange={set("note")} /></label>
                 <label className="check sec-toggle" style={{ alignItems: "flex-start" }}>
+                  <span className="switch"><input type="checkbox" checked={f.make_account !== false} onChange={set("make_account")} /><span /></span>
+                  <span style={{ display: "grid", gap: ".2rem" }}><strong>{tx("Account voor de klant aanmaken")}<InfoTip text="Aan: de klant wordt een gebruiker met een eigen login (en bij een bedrijf wordt ook het bedrijf aangemaakt). Hij krijgt een e-mail met een link om zijn wachtwoord te kiezen en ziet zijn offerte of order op zijn dashboard. Uit: er wordt geen gebruiker en geen bedrijf gemaakt." /></strong>
+                    <small className="muted">{f.make_account !== false ? (isPrivate ? tx("{0} krijgt een login om de eigen offerte of order te bekijken.", f.contact_email || "…") : tx("{0} krijgt een login; het bedrijf {1} wordt aangemaakt als het nog niet bestaat.", f.contact_email || "…", f.company_name || "…")) : tx("Geen gebruiker en geen bedrijf: de klant ziet de offerte of order niet op een dashboard.")}</small></span>
+                </label>
+                <label className="check sec-toggle" style={{ alignItems: "flex-start" }}>
                   <span className="switch"><input type="checkbox" checked={!!f.send_mail} onChange={set("send_mail")} /><span /></span>
                   {f.kind === "quote"
-                    ? <span style={{ display: "grid", gap: ".2rem" }}><strong>{tx("De offerte mailen naar de klant")}</strong><small className="muted">{tx("{0} krijgt een e-mail en ziet de offerte op zijn dashboard.", f.contact_email || "…")}</small></span>
+                    ? <span style={{ display: "grid", gap: ".2rem" }}><strong>{tx("De offerte mailen naar de klant")}</strong><small className="muted">{f.make_account !== false ? tx("{0} krijgt een e-mail en ziet de offerte op zijn dashboard.", f.contact_email || "…") : tx("{0} krijgt de offerte per e-mail.", f.contact_email || "…")}</small></span>
                     : <span style={{ display: "grid", gap: ".2rem" }}><strong>{tx("De code mailen naar de klant")}</strong><small className="muted">{tx("De licentiesleutel en de installatiecode gaan naar {0}.", f.contact_email || "…")}</small></span>}
                 </label>
               </>}

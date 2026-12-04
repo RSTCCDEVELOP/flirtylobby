@@ -10455,5 +10455,15 @@
   "Open het bedrijf van deze reseller": "Abrir a empresa deste revendedor",
   "Geen bedrijf": "Sem empresa",
   "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "Este revendedor ainda não está em Empresas. Clique em 'Verificar empresas'.",
-  "Vul een geldig webadres in, bijvoorbeeld www.voorbeeld.nl.": "Introduza um endereço web válido, por exemplo www.exemplo.pt."
+  "Vul een geldig webadres in, bijvoorbeeld www.voorbeeld.nl.": "Introduza um endereço web válido, por exemplo www.exemplo.pt.",
+  "Soort klant": "Tipo de cliente",
+  "Privépersoon": "Particular",
+  "Een bedrijf of organisatie, met bedrijfsnaam en KVK-nummer.": "Uma empresa ou organização, com nome e número de registo.",
+  "Een particulier: geen bedrijfsgegevens.": "Um particular: sem dados de empresa.",
+  "Account voor de klant aanmaken": "Criar uma conta para o cliente",
+  "Aan: de klant wordt een gebruiker met een eigen login (en bij een bedrijf wordt ook het bedrijf aangemaakt). Hij krijgt een e-mail met een link om zijn wachtwoord te kiezen en ziet zijn offerte of order op zijn dashboard. Uit: er wordt geen gebruiker en geen bedrijf gemaakt.": "Ligado: o cliente passa a ser um utilizador com o seu próprio acesso (numa empresa, a empresa também é criada). Recebe um e-mail com uma ligação para escolher a palavra-passe e vê o orçamento ou a encomenda no painel. Desligado: não é criado utilizador nem empresa.",
+  "{0} krijgt een login om de eigen offerte of order te bekijken.": "{0} recebe um acesso para ver o próprio orçamento ou encomenda.",
+  "{0} krijgt een login; het bedrijf {1} wordt aangemaakt als het nog niet bestaat.": "{0} recebe um acesso; a empresa {1} é criada se ainda não existir.",
+  "Geen gebruiker en geen bedrijf: de klant ziet de offerte of order niet op een dashboard.": "Sem utilizador e sem empresa: o cliente não vê o orçamento ou a encomenda num painel.",
+  "{0} krijgt de offerte per e-mail.": "{0} recebe o orçamento por e-mail."
 }

@@ -363,3 +363,23 @@ def test_the_contact_person_gets_a_link_to_activate_his_account_and_is_logged_in
     new.save()
     o.person = new
     assert activation.link(new, "https://x.nl") and "account-activeren" not in creator.login_text(o, "https://x.nl", "other@x.nl")
+
+
+def test_a_private_person_has_no_company_and_without_an_account_nothing_is_made(server, monkeypatch):
+    from apps.communication import sending
+
+    mails = []
+    monkeypatch.setattr(sending, "send_email", lambda to, subject, body, **kw: mails.append(body))
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    res = client(plus).post("/api/easy2edit/creator/", form(customer_type="private", company_name="", kvk="999", send_mail=False), format="json")
+    assert res.status_code == 201, res.content
+    o = InstallOrder.objects.get()
+    assert o.data["customer_type"] == "private" and o.data["company_name"] == "" and o.data["kvk"] == ""
+    assert o.entity is None and o.person.email == "piet@bakkerijjansen.nl"  # an account, without a company
+    # no account: no user and no company; the quote mail sends him to the reseller
+    users = User.objects.count()
+    res = client(plus).post("/api/easy2edit/creator/", form(contact_email="kees@x.nl", frontend_url="kees.nl", kind="quote", make_account=False, send_mail=True), format="json")
+    assert res.status_code == 201, res.content
+    q = InstallOrder.objects.get(pk=res.json()["order"]["id"])
+    assert q.person is None and q.entity is None and User.objects.count() == users and not Entity.objects.filter(name="Bakkerij Jansen BV").exists()
+    assert "reseller" in mails[-1] and "account-activeren" not in mails[-1]

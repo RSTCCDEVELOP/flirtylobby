@@ -10455,5 +10455,15 @@
   "Open het bedrijf van deze reseller": "打开该经销商的公司",
   "Geen bedrijf": "无公司",
   "Deze reseller staat nog niet bij Bedrijven. Klik op 'Bedrijven controleren'.": "该经销商尚未在“公司”中。请点击“检查公司”。",
-  "Vul een geldig webadres in, bijvoorbeeld www.voorbeeld.nl.": "请输入有效的网址，例如 www.example.com。"
+  "Vul een geldig webadres in, bijvoorbeeld www.voorbeeld.nl.": "请输入有效的网址，例如 www.example.com。",
+  "Soort klant": "客户类型",
+  "Privépersoon": "个人",
+  "Een bedrijf of organisatie, met bedrijfsnaam en KVK-nummer.": "有公司名称和注册号的公司或组织。",
+  "Een particulier: geen bedrijfsgegevens.": "个人：没有公司资料。",
+  "Account voor de klant aanmaken": "为客户创建账户",
+  "Aan: de klant wordt een gebruiker met een eigen login (en bij een bedrijf wordt ook het bedrijf aangemaakt). Hij krijgt een e-mail met een link om zijn wachtwoord te kiezen en ziet zijn offerte of order op zijn dashboard. Uit: er wordt geen gebruiker en geen bedrijf gemaakt.": "开启：客户成为拥有自己登录的用户（如是公司，也会创建该公司）。他会收到一封带有设置密码链接的邮件，并在仪表板上查看报价或订单。关闭：不创建用户和公司。",
+  "{0} krijgt een login om de eigen offerte of order te bekijken.": "{0} 获得登录，可查看自己的报价或订单。",
+  "{0} krijgt een login; het bedrijf {1} wordt aangemaakt als het nog niet bestaat.": "{0} 获得登录；如公司 {1} 尚不存在则会创建。",
+  "Geen gebruiker en geen bedrijf: de klant ziet de offerte of order niet op een dashboard.": "没有用户和公司：客户无法在仪表板上看到报价或订单。",
+  "{0} krijgt de offerte per e-mail.": "{0} 通过电子邮件收到报价。"
 }
