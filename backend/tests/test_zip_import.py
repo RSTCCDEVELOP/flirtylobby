@@ -349,3 +349,18 @@ def test_frame_of_customer_design_makes_boxed_site():
     assert "img/side-1.jpg" in sc._side_slots(b)
     v = sc.theme_values(b)
     assert v["light_page"] == "#5a0f1e" and v.get("layout_box") == "boxed" and v.get("box_radius") == 24
+
+
+@pytest.mark.django_db
+def test_sub_pages_fallback_varies_per_page():
+    """Sub pages that the designer did not plan get a page hero (another one per page) and a structure that fits their kind, never all the same page."""
+    from apps.core import componentpacks
+    from apps.core import sitecreator as sc
+
+    tags = [c["easy2edit_tag"] for c in componentpacks.get(None)["components"]]
+    pages = [("nieuw.html", "Nieuw"), ("collectie.html", "Collectie"), ("lookbook.html", "Lookbook"), ("over-ons.html", "Over ons"), ("contact.html", "Contact")]
+    plans = [sc.fallback_page(n, f, t, tags, ["ui-hero-image", "ui-hero-card"]) for n, (f, t) in enumerate(pages)]
+    heroes = [p[0]["tag"] for p in plans]
+    assert len(set(heroes)) == len(heroes) and all(h.startswith(("ui-hero-", "ui-video")) for h in heroes)
+    assert len({tuple(x["tag"] for x in p[1:]) for p in plans}) == len(plans)
+    assert sc.page_kind("contact.html", "Contact") == "contact" and sc.page_kind("lookbook.html", "Lookbook") == "gallery"

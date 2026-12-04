@@ -2158,6 +2158,70 @@ def _install_planned_widgets(out_pages):
             logger.warning("sitecreator: widget %s could not be installed", k)
 
 
+PAGE_HEROES = ("ui-hero-image", "ui-hero-card", "ui-hero-type", "ui-hero-split", "ui-hero-split-reverse", "ui-hero-center", "ui-hero-wide", "ui-hero-collage", "ui-hero-looks",
+               "ui-hero-magazine", "ui-hero-offset", "ui-hero-image-center", "ui-hero-card-center", "ui-hero-layered", "ui-hero-showcase", "ui-hero-arch", "ui-video-split")
+
+
+def page_heroes(tags, heroes=()):
+    """The heroes that can open a sub page: the heroes of the design direction first, then the others of the set (each page another one)."""
+    return list(dict.fromkeys([h for h in [*heroes, *PAGE_HEROES] if h in tags and h not in ("ui-hero-slider", "ui-hero-slider-split")]))
+
+
+def page_kind(f, title):
+    """The kind of a sub page from its file name and title: contact, about, shop, gallery, news, service or other."""
+    t = f"{f} {title}".lower()
+    for kind, words in (("contact", ("contact", "route", "bereik")), ("about", ("over", "about", "team", "verhaal", "story")), ("shop", ("shop", "collectie", "collection", "product", "winkel", "assortiment")),
+                        ("gallery", ("lookbook", "galerij", "gallery", "portfolio", "inspiratie", "fotos", "projecten")), ("news", ("nieuw", "news", "blog", "actueel", "agenda", "events")),
+                        ("service", ("dienst", "service", "aanbod", "prijzen", "tarieven", "behandel", "werkwijze"))):
+        if any(w in t for w in words):
+            return kind
+    return "other"
+
+
+def fallback_page(n, f, title, tags, heroes):
+    """A standard plan for a sub page that the designer did not plan: a page hero (another one per page) and sections that fit the kind of page, so the pages do not all look the same."""
+    ph = page_heroes(tags, heroes) or ["ui-section-heading"]
+    hero = {"tag": ph[n % len(ph)], "id": "hero", "goal": f"Page hero of {title}: what this page offers, with a fitting photo"}
+    kinds = {
+        "contact": [("ui-contact", "contact", "The contact form with address, phone and e-mail"), ("ui-hours-map", "route", "Opening hours and the route"), ("ui-faq", "faq", "Questions that are often asked before contacting")],
+        "about": [("ui-story-card", "verhaal", f"The story of {title}"), ("ui-stats", "cijfers", "Some numbers that show who we are"), ("ui-timeline", "tijdlijn", "The milestones so far"), ("ui-testimonials", "reviews", "What customers say"), ("ui-cta", "contact", "Invite to get in touch")],
+        "shop": [("ui-category-tiles", "categorieen", "The categories of the offer"), ("ui-featured-products", "producten", "A selection of the offer"), ("ui-usp-bar", "beloftes", "The promises of the shop"), ("ui-newsletter", "nieuwsbrief", "Sign up for news and offers")],
+        "gallery": [("ui-media-tiles", "beelden", f"The pictures of {title}"), ("ui-split-diagonal", "uitleg", "The idea behind it"), ("ui-photo-band", "fotoband", "A band of photos"), ("ui-cta", "contact", "Invite to get in touch")],
+        "news": [("ui-cards", "nieuws", f"The latest items of {title}"), ("ui-promo-card", "uitgelicht", "One item in the spotlight"), ("ui-newsletter", "nieuwsbrief", "Sign up to stay informed")],
+        "service": [("ui-features", "aanbod", "What we offer"), ("ui-steps-process", "werkwijze", "How it works, step by step"), ("ui-pricing", "prijzen", "The prices"), ("ui-faq", "faq", "Questions that are often asked"), ("ui-cta", "contact", "Invite to get in touch")],
+        "other": [("ui-split", "tekst", f"The story of {title}"), ("ui-features", "voordelen", "The main points"), ("ui-testimonials", "reviews", "What customers say"), ("ui-cta", "contact", "Invite to get in touch")],
+    }[page_kind(f, title)]
+    return [hero] + [{"tag": t, "id": i, "goal": g} for t, i, g in kinds if t in tags]
+
+
+def _plan_sub_pages(pk, b, missing, lst, tags, heroes, obj_list, home, look):
+    """A second, smaller plan for the sub pages that the first plan left out (the designer spent the first answer on the start page of the customer's design): each page its own page hero and structure."""
+    ph = page_heroes(tags, heroes)
+    prompt = (f"{_brief_text(b)}\n\nPlan the SUB PAGES of this website (the start page is already planned: " + " -> ".join(str(x.get("tag") or x.get("sysobject") or x.get("layout") or "?") for x in home) + "). "
+              + (f"The look of the design: {look} " if look else "")
+              + "The pages (file = title): " + "; ".join(f"{f} = {t}" for f, t in missing) + ".\n"
+              "For EVERY page give 4 to 7 sections, each ONE component (or a band with columns, or a system object), in the order of the page. "
+              "CREATIVE AND VARIED: every page OPENS with a PAGE HERO that fits that page, and every page uses ANOTHER hero (choose from: " + ", ".join(ph) + "); "
+              "never give two pages the same order of sections or the same set of components: choose what fits the content of each page (a contact page: contact form, opening hours and route; an about page: story, numbers, timeline, team, reviews; "
+              "a shop or collection page: categories, the products object of the webshop, promises; a lookbook or gallery: a media object or photo tiles, looks, a story; news: cards or a blog list). "
+              "Vary the rhythm: a band with two or three columns, a tinted band, a wide photo band, a narrow centred text; at most ONE call to action per page, at the end. Do NOT include the navbar and footer. "
+              'A band: {"layout": "band", "id": "x", "bg": "none"|"soft", "cols": "2"|"3"|"2-1"|"1-2", "valign": "top"|"center", "cells": [{"tag": "ui-...", "goal": "..."}]}. '
+              'A system object: {"sysobject": "slug", "id": "x", "title": "heading above it"}. Sections without a heading of their own may get "title", "eyebrow" and "intro". '
+              + (f"SYSTEM OBJECTS:\n{obj_list}\n" if obj_list else "")
+              + 'Answer: {"pages": [{"file": "x.html", "title": "page title (max 60 chars)", "description": "meta description (max 155 chars)", "sections": [{"tag": "ui-...", "id": "x", "goal": "what this section says, in one sentence"}]}]}\n'
+              f"Available tags:\n{lst}")
+    try:
+        out = _ask(SECTION_JSON, prompt, max_tokens=6000, pk=pk)
+        m = re.search(r"\{.*\}", out, re.S)
+        got = json.loads(m.group(0)) if m else {}
+        return {p.get("file"): p for p in (got.get("pages") or []) if isinstance(p, dict) and p.get("sections")}
+    except Stopped:
+        raise
+    except Exception:  # noqa: BLE001
+        logger.warning("sitecreator sub page plan failed, standard plans", exc_info=True)
+        return {}
+
+
 def _site_plan(pk, job, pages):
     """A SMALL plan: for every page the components (sections) in order, chosen from the whole set. Never fails: a standard plan is the fallback."""
     from . import componentpacks
@@ -2178,7 +2242,7 @@ def _site_plan(pk, job, pages):
     obj_list = "\n".join(f"- {o['slug']}: {o['name']} ({o['kind_label']})" + (f" - {str(o.get('description') or '')[:110]}" if o.get("kind") == "widget" and o.get("description") else "") for o in avail)
     prompt = (f"{_brief_text(b)}\n\nPlan the pages. The pages (file = title): " + "; ".join(f"{f} = {t}" for f, t in pages) + ".\n"
               + ("This is a ONE PAGER: there is only ONE page, so give 7 to 10 sections for it that together make the complete website (hero, about, services/offer, benefits, showcase or gallery, reviews, contact ... as fits the business; only the functions that the customer chose, see FUNCTIONS above). Give a short \"menu\" label (max 20 characters, in the language of the website) ONLY to the sections that the customer asked for: about us, services, contact, and showcase/portfolio, FAQ, blog or documents ONLY when the customer chose them. Sections such as reviews, results or how it works get NO menu label (leave it empty): a menu has at most 5 items. Every section gets a unique lowercase \"id\" (about, services, ...). "
-                 if len(pages) == 1 else "For EVERY page give 4 to 8 sections, each ONE component, in the order of the page.")
+                 if len(pages) == 1 else "For EVERY page in the list give 4 to 8 sections, each ONE component, in the order of the page (plan ALL the pages, not only the start page). Every sub page OPENS with a page hero that fits it (each page ANOTHER hero component) and has its OWN structure: never the same order of sections on two pages, at most one call to action per page.")
               + " Each section is ONE component, in the order of the page. Use the full variety of the set where it fits the content (hero variants, features, cards, split text+picture, stats, steps, timeline, testimonials, team, gallery, video, pricing, comparison table, FAQ, calendar, agenda, booking, charts, KPI, newsletter, contact, call-to-action ...), not the same few every time. "
               "The first section of the start page is a hero; every page ends with a call to action or contact section. Do NOT include the navbar and footer (they are added to every page, ONCE: one header at the top and one footer at the bottom; a ui-footer or ui-navbar section would show a second one). "
               "Besides a single component a section can be a BAND with COLUMNS (a full-width row of the page editor with 1-4 columns side by side, each column holding one component): "
@@ -2265,6 +2329,10 @@ def _site_plan(pk, job, pages):
     if model and pages and not b.get("design_model_auto") and not (up_imgs and (byfile.get(pages[0][0]) or {}).get("sections")):  # a design model: the start page is built from ITS sections (the other pages keep the plan of the designer); the designs of the customer win
         heads = plan.get("headings") if isinstance(plan.get("headings"), dict) else {}
         byfile[pages[0][0]] = {**(byfile.get(pages[0][0]) or {}), "file": pages[0][0], "sections": [model_heading(example_words(x), heads, b) for x in _dm.home_sections(model)]}
+    missing = [(f, t) for f, t in pages[1:] if not (byfile.get(f) or {}).get("sections")]
+    if missing:  # the sub pages that the first plan left out get a plan of their own: each page its own hero and structure (never all the same standard page)
+        home = (byfile.get(pages[0][0]) or {}).get("sections") or []
+        byfile.update({f: p for f, p in _plan_sub_pages(pk, b, missing, lst, tags, heroes, obj_list, home, str(plan.get("look") or b.get("refs_look") or "")[:600]).items() if f in dict(missing)})
     out_pages = []
     clean_id = lambda x: re.sub(r"[^a-z0-9_-]", "", str(x or "").lower())[:40]  # noqa: E731
     for i, (f, title) in enumerate(pages):
@@ -2307,7 +2375,7 @@ def _site_plan(pk, job, pages):
                     {"tag": "ui-faq", "id": "faq", "goal": "The most asked questions", "menu": "FAQ"} if "ui-faq" not in blocked_tags(b.get("extras") if isinstance(b.get("extras"), list) else None) else None, {"tag": "ui-cta", "id": "contact", "goal": "Contact: ask for a quote or call", "menu": "Contact"}]
             secs = [x for x in secs if x and x["tag"] in tags] or [x for x in secs if x]
         if not secs:  # standard plan
-            secs = ([{"tag": heroes[0], "id": "hero", "goal": f"Introduce {title}"}, {"tag": "ui-features", "id": "voordelen", "goal": "The main benefits"}] if i == 0 else [{"tag": "ui-section-heading", "id": "intro", "goal": f"Introduction of {title}"}, {"tag": "ui-split", "id": "tekst", "goal": f"The story of {title}"}]) + [{"tag": "ui-cta", "id": "contact", "goal": "Invite to get in touch"}]
+            secs = ([{"tag": heroes[0], "id": "hero", "goal": f"Introduce {title}"}, {"tag": "ui-features", "id": "voordelen", "goal": "The main benefits"}] + [{"tag": "ui-cta", "id": "contact", "goal": "Invite to get in touch"}] if i == 0 else fallback_page(i - 1, f, title, tags, heroes))
         out_pages.append({"file": f, "title": str(p.get("title") or title)[:60], "description": str(p.get("description") or "")[:155], "sections": secs})
     block = blocked_tags(b.get("extras") if isinstance(b.get("extras"), list) else None)
     if b.get("no_cta"):
