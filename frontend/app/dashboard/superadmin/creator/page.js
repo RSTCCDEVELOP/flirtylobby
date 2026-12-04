@@ -419,8 +419,9 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
                   <div key={l}><small className="muted">{tx(l)}</small><div>{v}</div></div>
                 ))}
               </div>
-              {!customer && <>
-                <label>{tx("Notitie (intern)")}<textarea rows={2} value={f.note} onChange={set("note")} /></label>
+              {!customer && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "1rem 1.6rem", alignItems: "start" }}>
+                <label style={{ display: "grid", gap: ".35rem" }}>{tx("Notitie (intern)")}<textarea rows={4} value={f.note} onChange={set("note")} style={{ minHeight: "7rem" }} /></label>
+                <div style={{ display: "grid", gap: ".9rem", alignContent: "start", paddingTop: "1.4rem" }}>
                 <label className="check sec-toggle" style={{ alignItems: "flex-start" }}>
                   <span className="switch"><input type="checkbox" checked={f.make_account !== false} onChange={set("make_account")} /><span /></span>
                   <span style={{ display: "grid", gap: ".2rem" }}><strong>{tx("Account voor de klant aanmaken")}<InfoTip text="Aan: de klant wordt een gebruiker met een eigen login (en bij een bedrijf wordt ook het bedrijf aangemaakt). Hij krijgt een e-mail met een link om zijn wachtwoord te kiezen en ziet zijn offerte of order op zijn dashboard. Uit: er wordt geen gebruiker en geen bedrijf gemaakt." /></strong>
@@ -432,7 +433,8 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
                     ? <span style={{ display: "grid", gap: ".2rem" }}><strong>{tx("De offerte mailen naar de klant")}</strong><small className="muted">{f.make_account !== false ? tx("{0} krijgt een e-mail en ziet de offerte op zijn dashboard.", f.contact_email || "…") : tx("{0} krijgt de offerte per e-mail.", f.contact_email || "…")}</small></span>
                     : <span style={{ display: "grid", gap: ".2rem" }}><strong>{tx("De code mailen naar de klant")}</strong><small className="muted">{tx("De licentiesleutel en de installatiecode gaan naar {0}.", f.contact_email || "…")}</small></span>}
                 </label>
-              </>}
+                </div>
+              </div>}
               <small className="muted">{tx("Er wordt niets betaald: de klant hoeft bij de installatie niet te betalen. De code is {0} dagen geldig.", conf.days_valid)}</small>
             </div>
           )}
