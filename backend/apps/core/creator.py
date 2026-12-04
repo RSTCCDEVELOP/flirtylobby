@@ -903,14 +903,15 @@ def invoice_sent(order):
     return "factuur" in (((order.data or {}).get("tasks") or {}).get("opgeleverd") or [])
 
 
-def send_invoice(order, user, files, text="", mode="upload"):
+def send_invoice(order, user, files, text="", mode="upload", own=False):
     """The invoice of the order (creator_invoice.py): mode easy2edit (easy2edit invoices the customer), upload (the team sends its own invoice, a PDF) or later (the reseller invoices later
-    himself). The first two are a message in the stage Opgeleverd, mailed; all three tick the task off. When easy2edit does not invoice, the reseller gets a commission note."""
+    himself). own (with upload): the invoice goes out from the reseller's own administration, nothing is uploaded. The first two are a message in the stage Opgeleverd, mailed; all three tick the task off. When easy2edit does not invoice, the reseller gets a commission note."""
     from . import creator_invoice
 
     mode = mode if mode in creator_invoice.MODES else "upload"
     note = None
-    if mode == "upload" and not _msg_files(order, files):
+    own = bool(own) and mode == "upload"
+    if mode == "upload" and not own and not _msg_files(order, files):
         raise CreatorError("Voeg de factuur toe (een PDF).")
     if mode == "easy2edit":
         inv = creator_invoice.customer_invoice(order)
@@ -918,12 +919,15 @@ def send_invoice(order, user, files, text="", mode="upload"):
         msg = (str(text or "").strip() or "Hierbij de factuur van je nieuwe easy2edit-website.") + f"\n\nFactuur {inv.number}: € {total} (incl. btw). Je vindt hem onder Facturen: {site_url()}/dashboard/invoices"
         add_update(order, user, "", msg, notify=True, topic="opgeleverd")
     else:
-        if mode == "upload":
+        if own:
+            who = order.reseller.name if order.reseller else "je reseller"
+            add_update(order, user, "", f"De factuur van je nieuwe easy2edit-website krijg je van {who}, vanuit de eigen administratie.", topic="opgeleverd")
+        elif mode == "upload":
             add_update(order, user, "", str(text or "").strip() or "Hierbij de factuur van je nieuwe easy2edit-website.", notify=True, files=files, topic="opgeleverd")
         note = creator_invoice.commission_note(order)
     order.refresh_from_db()
     d = dict(order.data or {})
-    d["invoice"] = {"mode": mode, "at": timezone.now().isoformat(timespec="minutes"), **({"number": inv.number} if mode == "easy2edit" else {}), **({"commission": note.number} if note else {})}
+    d["invoice"] = {"mode": mode, "at": timezone.now().isoformat(timespec="minutes"), **({"own": True} if own else {}), **({"number": inv.number} if mode == "easy2edit" else {}), **({"commission": note.number} if note else {})}
     order.data = d
     order.save(update_fields=["data"])
     return set_task(order, "opgeleverd", "factuur", done=True)  # (later too: the invoice is in the hands of the reseller, so the project can be finished)

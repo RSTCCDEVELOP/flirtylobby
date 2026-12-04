@@ -10613,5 +10613,8 @@
   "Factuur maken en versturen": "生成并发送发票",
   "Genoteerd: de klant wordt later gefactureerd.": "已记录：稍后向客户开票。",
   "Je factureert de klant later zelf; de taak wordt afgevinkt": "你稍后自己向客户开票；任务会被勾选完成",
-  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "经销商稍后开票。现在完成项目吗？项目将移至已完成项目列表，客户会收到一条消息和一封邮件。"
+  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "经销商稍后开票。现在完成项目吗？项目将移至已完成项目列表，客户会收到一条消息和一封邮件。",
+  "De factuur komt uit de eigen administratie van de reseller": "发票来自经销商自己的财务系统",
+  "Je verstuurt de factuur vanuit je eigen boekhouding. Er hoeft niets te worden geüpload; de klant krijgt in de chat een bericht dat de factuur van de reseller komt.": "你从自己的财务系统发送发票。无需上传任何内容；客户会在聊天中收到发票来自经销商的消息。",
+  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "已记录：发票来自经销商自己的财务系统。"
 }

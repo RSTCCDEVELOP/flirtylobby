@@ -626,3 +626,17 @@ def test_the_standard_reseller_gets_no_commission_note(server):
     assert client(plus).post("/api/easy2edit/creator/", form(reseller_id=r.pk, send_mail=False), format="json").status_code == 201
     o = InstallOrder.objects.get()
     assert client(plus).get(f"/api/easy2edit/creator/{o.pk}/").json()["invoice_plan"]["commission"] is None
+
+
+def test_the_invoice_comes_from_the_own_administration_of_the_reseller(server, monkeypatch):
+    from apps.communication import sending
+
+    monkeypatch.setattr(sending, "send_email", lambda *a, **kw: None)
+    plus = User.objects.create(username="plus", email="plus@x.nl", is_staff=True, is_superadmin_plus=True)
+    r = Reseller.objects.create(name="Studio2", email="info@studio2.nl")
+    assert client(plus).post("/api/easy2edit/creator/", form(reseller_id=r.pk, send_mail=False), format="json").status_code == 201
+    o = InstallOrder.objects.get()
+    res = client(plus).post(f"/api/easy2edit/creator/{o.pk}/", {"action": "invoice", "mode": "upload", "own": True, "files": []}, format="json").json()
+    assert res["invoice_sent"] and res["invoice"]["own"] and res["invoice"]["commission"]
+    o.refresh_from_db()
+    assert "Studio2" in o.data["updates"][-1]["text"] and not o.data["updates"][-1]["files"]

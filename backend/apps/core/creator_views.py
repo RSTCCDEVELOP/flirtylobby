@@ -331,7 +331,7 @@ def creator_order(request, pk):
                                files=request.data.get("files") if isinstance(request.data.get("files"), list) else None, topic=str(request.data.get("topic") or ""), finished=bool(request.data.get("finished")))
             return Response(creator.brief(order))
         if action == "invoice":  # the invoice: easy2edit invoices, an own invoice (a file uploaded for the messages) or later; easy2edit/upload tick the task off
-            creator.send_invoice(order, request.user, request.data.get("files") if isinstance(request.data.get("files"), list) else [], request.data.get("text"), str(request.data.get("mode") or "upload"))
+            creator.send_invoice(order, request.user, request.data.get("files") if isinstance(request.data.get("files"), list) else [], request.data.get("text"), str(request.data.get("mode") or "upload"), own=request.data.get("own") in (True, "true", "1"))
             return Response(creator.brief(order))
         if action == "complete":  # the project is finished: it goes to the list of finished orders
             creator.complete(order, request.user)

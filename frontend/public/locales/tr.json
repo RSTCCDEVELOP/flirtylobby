@@ -10613,5 +10613,8 @@
   "Factuur maken en versturen": "Fatura oluştur ve gönder",
   "Genoteerd: de klant wordt later gefactureerd.": "Not edildi: müşteri daha sonra faturalandırılacak.",
   "Je factureert de klant later zelf; de taak wordt afgevinkt": "Müşteriyi daha sonra kendin faturalandırırsın; görev işaretlenir",
-  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "Bayi daha sonra faturalandıracak. Proje şimdi tamamlansın mı? Tamamlanan projeler listesine geçer ve müşteri bir mesaj ile e-posta alır."
+  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "Bayi daha sonra faturalandıracak. Proje şimdi tamamlansın mı? Tamamlanan projeler listesine geçer ve müşteri bir mesaj ile e-posta alır.",
+  "De factuur komt uit de eigen administratie van de reseller": "Fatura bayinin kendi muhasebesinden gelir",
+  "Je verstuurt de factuur vanuit je eigen boekhouding. Er hoeft niets te worden geüpload; de klant krijgt in de chat een bericht dat de factuur van de reseller komt.": "Faturayı kendi muhasebenden gönderirsin. Bir şey yüklemen gerekmez; müşteri sohbette faturanın bayiden geleceğine dair bir mesaj alır.",
+  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Not edildi: fatura bayinin kendi muhasebesinden gelir."
 }

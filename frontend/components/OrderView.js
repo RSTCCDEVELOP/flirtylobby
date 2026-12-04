@@ -235,6 +235,7 @@ function InvoiceDialog({ o, busy, onSend, onClose }) {
   const plan = o.invoice_plan;
   const [mode, setMode] = useState(plan && plan.ex > 0 ? "easy2edit" : "upload");
   const [files, setFiles] = useState([]);
+  const [own, setOwn] = useState(false);  // the invoice goes out from the reseller's own administration: nothing to upload
   const [text, setText] = useState(tx("Hierbij de factuur van je nieuwe easy2edit-website."));
   const [up, setUp] = useState(null);
   const [err, setErr] = useState("");
@@ -255,8 +256,8 @@ function InvoiceDialog({ o, busy, onSend, onClose }) {
     { key: "upload", label: tx("Eigen factuur uploaden"), help: tx("Je stuurt je eigen factuur (PDF) naar de klant") },
     { key: "later", label: tx("Later factureren"), help: tx("Je factureert de klant later zelf; de taak wordt afgevinkt") },
   ];
-  const ok = mode === "upload" ? !!files.length && !up : mode === "easy2edit" ? !!(plan && plan.ex > 0) : true;
-  const go = async () => { if (await onSend({ mode, files: mode === "upload" ? files : [], text })) onClose(); };
+  const ok = mode === "upload" ? (own || !!files.length) && !up : mode === "easy2edit" ? !!(plan && plan.ex > 0) : true;
+  const go = async () => { if (await onSend({ mode, files: mode === "upload" && !own ? files : [], text, own: mode === "upload" && own })) onClose(); };
   const fee = mode !== "easy2edit" && plan?.commission;
   return createPortal(
     <div className="overlay" onClick={onClose} style={{ zIndex: 3000 }}>
@@ -278,7 +279,12 @@ function InvoiceDialog({ o, busy, onSend, onClose }) {
           })}
         </div>
         {mode === "easy2edit" && plan && <div style={{ padding: ".8rem", borderRadius: 12, background: "color-mix(in srgb, var(--text) 4%, var(--card))" }}><MoneyLines part={plan} /></div>}
-        {mode === "upload" && <>
+        {mode === "upload" && <label className="check" style={{ display: "inline-flex", alignItems: "center", gap: ".45rem", margin: 0, fontWeight: 500, justifySelf: "start" }}>
+          <span className="switch"><input type="checkbox" checked={own} onChange={(e) => setOwn(e.target.checked)} /><span /></span>
+          <span>{tx("De factuur komt uit de eigen administratie van de reseller")}</span>
+          <InfoTip text={tx("Je verstuurt de factuur vanuit je eigen boekhouding. Er hoeft niets te worden geüpload; de klant krijgt in de chat een bericht dat de factuur van de reseller komt.")} />
+        </label>}
+        {mode === "upload" && !own && <>
           <input ref={pick} type="file" multiple accept="application/pdf,image/jpeg,image/png" hidden onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
           <button type="button" onClick={() => pick.current?.click()} disabled={!!up}
             onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
@@ -292,7 +298,7 @@ function InvoiceDialog({ o, busy, onSend, onClose }) {
             {up && <span className="badge">{up.name} · {up.pct}%</span>}
           </div>}
         </>}
-        {mode !== "later" && <label>{tx("Bericht bij de factuur")}<textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} /></label>}
+        {mode !== "later" && !(mode === "upload" && own) && <label>{tx("Bericht bij de factuur")}<textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} /></label>}
         {fee && <div style={{ padding: ".8rem", borderRadius: 12, display: "grid", gap: ".4rem", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
           <strong style={{ fontSize: ".92rem" }}>{tx("Provisienota voor {0}", fee.reseller)}<InfoTip text={tx("Factureert easy2edit de klant niet, dan maakt easy2edit een provisienota voor de reseller: het aandeel van easy2edit over de licentie en de inkoop van de hosting, volgens de instellingen.")} /></strong>
           <MoneyLines part={fee} />
@@ -301,7 +307,7 @@ function InvoiceDialog({ o, busy, onSend, onClose }) {
         <div style={{ display: "flex", justifyContent: "flex-end", gap: ".5rem", flexWrap: "wrap" }}>
           <button type="button" className="btn" onClick={onClose}>{tx("Annuleren")}</button>
           <button type="button" className="btn primary" disabled={busy || !ok} onClick={go}>
-            {mode === "later" ? <><IconCheck width={15} height={15} /> {tx("Later factureren")}</> : <><IconSend width={15} height={15} /> {mode === "easy2edit" ? tx("Factuur maken en versturen") : tx("Versturen naar de klant")}</>}
+            {mode === "later" ? <><IconCheck width={15} height={15} /> {tx("Later factureren")}</> : mode === "upload" && own ? <><IconCheck width={15} height={15} /> {tx("Afvinken")}</> : <><IconSend width={15} height={15} /> {mode === "easy2edit" ? tx("Factuur maken en versturen") : tx("Versturen naar de klant")}</>}
           </button>
         </div>
       </div>

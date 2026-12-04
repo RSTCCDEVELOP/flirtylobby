@@ -10647,5 +10647,8 @@
   "Factuur maken en versturen": "Create and send invoice",
   "Genoteerd: de klant wordt later gefactureerd.": "Noted: the customer will be invoiced later.",
   "Je factureert de klant later zelf; de taak wordt afgevinkt": "You invoice the customer yourself later; the task is ticked off",
-  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "The reseller invoices later. Finish the project now? It goes to the list of finished projects and the customer gets a message and an e-mail about it."
+  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "The reseller invoices later. Finish the project now? It goes to the list of finished projects and the customer gets a message and an e-mail about it.",
+  "De factuur komt uit de eigen administratie van de reseller": "The invoice comes from the reseller's own administration",
+  "Je verstuurt de factuur vanuit je eigen boekhouding. Er hoeft niets te worden geüpload; de klant krijgt in de chat een bericht dat de factuur van de reseller komt.": "You send the invoice from your own accounting. Nothing needs to be uploaded; the customer gets a message in the chat that the invoice comes from the reseller.",
+  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Noted: the invoice comes from the reseller's own administration."
 }

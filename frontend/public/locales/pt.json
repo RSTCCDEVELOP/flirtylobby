@@ -10613,5 +10613,8 @@
   "Factuur maken en versturen": "Criar e enviar fatura",
   "Genoteerd: de klant wordt later gefactureerd.": "Anotado: o cliente será faturado mais tarde.",
   "Je factureert de klant later zelf; de taak wordt afgevinkt": "Faturas tu próprio o cliente mais tarde; a tarefa é marcada como feita",
-  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "O revendedor fatura mais tarde. Concluir o projeto agora? Vai para a lista de projetos concluídos e o cliente recebe uma mensagem e um e-mail."
+  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "O revendedor fatura mais tarde. Concluir o projeto agora? Vai para a lista de projetos concluídos e o cliente recebe uma mensagem e um e-mail.",
+  "De factuur komt uit de eigen administratie van de reseller": "A fatura vem da contabilidade própria do revendedor",
+  "Je verstuurt de factuur vanuit je eigen boekhouding. Er hoeft niets te worden geüpload; de klant krijgt in de chat een bericht dat de factuur van de reseller komt.": "Envias a fatura a partir da tua própria contabilidade. Não é preciso carregar nada; o cliente recebe uma mensagem no chat de que a fatura vem do revendedor.",
+  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Anotado: a fatura vem da contabilidade própria do revendedor."
 }

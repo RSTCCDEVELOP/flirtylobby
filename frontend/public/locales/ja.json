@@ -10613,5 +10613,8 @@
   "Factuur maken en versturen": "請求書を作成して送信",
   "Genoteerd: de klant wordt later gefactureerd.": "記録しました：顧客には後で請求されます。",
   "Je factureert de klant later zelf; de taak wordt afgevinkt": "後で自分で顧客に請求します。タスクは完了になります",
-  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "リセラーが後で請求します。今プロジェクトを完了しますか？完了したプロジェクトの一覧に移り、顧客にメッセージとメールが届きます。"
+  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "リセラーが後で請求します。今プロジェクトを完了しますか？完了したプロジェクトの一覧に移り、顧客にメッセージとメールが届きます。",
+  "De factuur komt uit de eigen administratie van de reseller": "請求書はリセラー自身の会計から発行されます",
+  "Je verstuurt de factuur vanuit je eigen boekhouding. Er hoeft niets te worden geüpload; de klant krijgt in de chat een bericht dat de factuur van de reseller komt.": "自分の会計システムから請求書を送ります。アップロードは不要です。顧客にはチャットで請求書がリセラーから届くと通知されます。",
+  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "記録しました：請求書はリセラー自身の会計から発行されます。"
 }

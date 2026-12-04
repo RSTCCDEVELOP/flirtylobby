@@ -10613,5 +10613,8 @@
   "Factuur maken en versturen": "चालान बनाएं और भेजें",
   "Genoteerd: de klant wordt later gefactureerd.": "नोट किया गया: ग्राहक को बाद में चालान दिया जाएगा।",
   "Je factureert de klant later zelf; de taak wordt afgevinkt": "आप बाद में खुद ग्राहक को चालान देंगे; कार्य पूरा चिह्नित होता है",
-  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "रीसेलर बाद में चालान बनाएगा। प्रोजेक्ट अभी पूरा करें? यह पूरे हुए प्रोजेक्ट्स की सूची में जाएगा और ग्राहक को संदेश और ई-मेल मिलेगा।"
+  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "रीसेलर बाद में चालान बनाएगा। प्रोजेक्ट अभी पूरा करें? यह पूरे हुए प्रोजेक्ट्स की सूची में जाएगा और ग्राहक को संदेश और ई-मेल मिलेगा।",
+  "De factuur komt uit de eigen administratie van de reseller": "चालान रीसेलर के अपने प्रशासन से आता है",
+  "Je verstuurt de factuur vanuit je eigen boekhouding. Er hoeft niets te worden geüpload; de klant krijgt in de chat een bericht dat de factuur van de reseller komt.": "आप अपने लेखा-जोखा से चालान भेजते हैं। कुछ भी अपलोड करने की ज़रूरत नहीं; ग्राहक को चैट में संदेश मिलता है कि चालान रीसेलर से आएगा।",
+  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "नोट किया गया: चालान रीसेलर के अपने प्रशासन से आता है।"
 }

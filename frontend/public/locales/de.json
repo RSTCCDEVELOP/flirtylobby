@@ -10613,5 +10613,8 @@
   "Factuur maken en versturen": "Rechnung erstellen und senden",
   "Genoteerd: de klant wordt later gefactureerd.": "Notiert: dem Kunden wird später eine Rechnung gestellt.",
   "Je factureert de klant later zelf; de taak wordt afgevinkt": "Du stellst dem Kunden später selbst eine Rechnung; die Aufgabe wird abgehakt",
-  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "Der Reseller stellt später in Rechnung. Das Projekt jetzt abschließen? Es kommt in die Liste der abgeschlossenen Projekte und der Kunde erhält eine Nachricht und eine E-Mail."
+  "De reseller factureert later. Het project nu afronden? Het gaat naar de lijst Afgeronde projecten en de klant krijgt er een bericht en een e-mail over.": "Der Reseller stellt später in Rechnung. Das Projekt jetzt abschließen? Es kommt in die Liste der abgeschlossenen Projekte und der Kunde erhält eine Nachricht und eine E-Mail.",
+  "De factuur komt uit de eigen administratie van de reseller": "Die Rechnung kommt aus der eigenen Buchhaltung des Resellers",
+  "Je verstuurt de factuur vanuit je eigen boekhouding. Er hoeft niets te worden geüpload; de klant krijgt in de chat een bericht dat de factuur van de reseller komt.": "Du versendest die Rechnung aus deiner eigenen Buchhaltung. Es muss nichts hochgeladen werden; der Kunde erhält im Chat eine Nachricht, dass die Rechnung vom Reseller kommt.",
+  "Genoteerd: de factuur komt uit de eigen administratie van de reseller.": "Notiert: die Rechnung kommt aus der eigenen Buchhaltung des Resellers."
 }
