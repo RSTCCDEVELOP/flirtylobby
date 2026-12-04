@@ -929,7 +929,7 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="r
 .api-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-start; margin-top: auto; padding-top: .75rem; border-top: 1px solid var(--line); }
 /* forms in a modal: every field is an equal block, inputs line up on the bottom of the row */
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
-.form-grid > label { display: flex; flex-direction: column; justify-content: space-between; gap: .35rem; margin: 0; min-width: 0; }
+.form-grid > label { display: flex; flex-direction: column; justify-content: flex-start; gap: .35rem; margin: 0; min-width: 0; }
 .form-grid > label > input, .form-grid > label > select { width: 100%; }
 @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
 /* the same look for every dropdown in every browser */
@@ -985,7 +985,9 @@ label:has(> em, > small):not(.check):not(.sec-toggle) { display: block; }
 label:has(> em, > small):not(.check):not(.sec-toggle) > :is(input, select, textarea) { display: block; width: 100%; margin-top: .35rem; }
 .pblock-body .grid2 > label:has(> em, > small), .pblock-body .theme-grid > label:has(> em, > small) { display: block; }
 label > em, label > small { font-style: normal; font-weight: 500; }
-.theme-grid, .grid2, .form-grid { align-items: end; }
+.theme-grid, .grid2 { align-items: end; }
+/* a form grid: every cell starts at the top, so the labels and the fields stay in line, also when one field has an error message under it */
+.form-grid { align-items: start; }
 .totp-box { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
 .totp-box .qr { width: 180px; height: 180px; border-radius: 10px; background: #fff; padding: 6px; flex: none; }
 .totp-key { display: flex; flex-direction: column; gap: .4rem; min-width: 0; flex: 1 1 240px; }
