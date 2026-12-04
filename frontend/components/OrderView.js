@@ -78,7 +78,16 @@ function OrderFacts({ o }) {
   );
 }
 
-export default function OrderView({ o, staff = false, busy = false, onUpdate, onMessage, onMailUpdate, actions = null }) {
+export default function OrderView({ o, staff = false, busy = false, onUpdate, onMessage, onMailUpdate, onPoll, actions = null }) {
+  // While the order is open: every 30 seconds look for new messages in the background (only when this tab of the browser is visible).
+  const poll = useRef(onPoll);
+  poll.current = onPoll;
+  useEffect(() => {
+    const t = setInterval(() => { if (document.visibilityState === "visible") poll.current?.(); }, 30000);
+    const back = () => { if (document.visibilityState === "visible") poll.current?.(); };
+    document.addEventListener("visibilitychange", back);
+    return () => { clearInterval(t); document.removeEventListener("visibilitychange", back); };
+  }, []);
   const st = o.stages || [];
   const [tab, setTab] = useState("info");
   const [topic, setTopic] = useState(o.stage);  // the stage whose conversation is shown (and that a new message is about)

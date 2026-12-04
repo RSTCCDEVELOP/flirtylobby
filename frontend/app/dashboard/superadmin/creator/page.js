@@ -275,6 +275,7 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
       </div>
       {msg && <div className={msg.ok ? "alert ok" : "alert"}>{msg.text}</div>}
       <OrderView key={view.id} o={view} staff busy={acting}
+        onPoll={() => { const id = view.id; api(`/easy2edit/creator/${id}/?lang=${getLanguage()}`).then((r) => setView((v) => (v && v.id === id ? r : v))).catch(() => {}); }}
         onUpdate={async (up) => { const done = await orderAct(view, "update", up); if (done) await openOrder(view.id); return done; }}
         onMailUpdate={async (id) => { const done = await orderAct(view, "mail_update", { update: id }); if (done) await openOrder(view.id); return done; }}
         actions={<>

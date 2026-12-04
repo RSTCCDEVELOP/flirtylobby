@@ -26,6 +26,7 @@ export default function MyOrder() {
   const [edit, setEdit] = useState(null);  // the quote that is open in the wizard
   const [busy, setBusy] = useState(false);
   const load = () => api(`/easy2edit/creator/mine/?lang=${getLanguage()}`).then((r) => setOrders(r?.orders || [])).catch((e) => { setOrders([]); setMsg(errorText(e)); });
+  const poll = () => api(`/easy2edit/creator/mine/?lang=${getLanguage()}`).then((r) => r?.orders && setOrders(r.orders)).catch(() => {});  // quietly, in the background
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const accepted = (r) => { setEdit(null); setOk(r.mailed ? tx("Bedankt voor je akkoord. De installatiecode en de licentiesleutel zijn gemaild naar {0}.", r.mailed) : tx("Bedankt voor je akkoord. Je installatiecode is {0}.", r.order.code)); load(); };
   const accept = async (o) => {
@@ -83,7 +84,7 @@ export default function MyOrder() {
             </div>
           </section>
         );
-        return <OrderView key={o.id} o={o} busy={busy} onMessage={(m) => message(o, m)} actions={<button type="button" className="btn" onClick={() => pdf(o)}>{tx("PDF om te printen")}</button>} />;
+        return <OrderView key={o.id} o={o} busy={busy} onPoll={o.id === orders.find((x) => x.kind !== "quote")?.id ? poll : undefined} onMessage={(m) => message(o, m)} actions={<button type="button" className="btn" onClick={() => pdf(o)}>{tx("PDF om te printen")}</button>} />;
       })}
     </div>
   );
