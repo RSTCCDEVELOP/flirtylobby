@@ -10475,5 +10475,7 @@
   "Deze offerte is al akkoord gegeven.": "This quote has already been approved.",
   "Deze offerte bestaat niet (meer).": "This quote does not exist (any more).",
   "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "This is a quote: it only gets a code once it has been approved.",
-  "Hoe werkt het": "How it works"
+  "Hoe werkt het": "How it works",
+  "De installatiecode, de licentiesleutel en de prijzen worden zichtbaar zodra je de order maakt. Daarna kun je ook de PDF printen.": "The installation code, the licence key and the prices become visible as soon as you make the order. You can then also print the PDF.",
+  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "No installation code and licence key are made yet; they only come when the customer approves. The prices and the PDF are visible once the quote has been made."
 }

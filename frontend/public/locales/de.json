@@ -10441,5 +10441,7 @@
   "Deze offerte is al akkoord gegeven.": "Diesem Angebot wurde bereits zugestimmt.",
   "Deze offerte bestaat niet (meer).": "Dieses Angebot existiert nicht (mehr).",
   "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "Dies ist ein Angebot: Es erhält erst nach der Zustimmung einen Code.",
-  "Hoe werkt het": "So funktioniert es"
+  "Hoe werkt het": "So funktioniert es",
+  "De installatiecode, de licentiesleutel en de prijzen worden zichtbaar zodra je de order maakt. Daarna kun je ook de PDF printen.": "Installationscode, Lizenzschlüssel und Preise werden sichtbar, sobald Sie die Bestellung erstellen. Danach können Sie auch das PDF drucken.",
+  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "Es werden noch kein Installationscode und Lizenzschlüssel erstellt; diese kommen erst mit der Zustimmung des Kunden. Preise und PDF sind sichtbar, sobald das Angebot erstellt ist."
 }

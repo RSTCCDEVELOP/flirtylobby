@@ -10441,5 +10441,7 @@
   "Deze offerte is al akkoord gegeven.": "Este presupuesto ya fue aprobado.",
   "Deze offerte bestaat niet (meer).": "Este presupuesto ya no existe.",
   "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "Es un presupuesto: solo recibe un código cuando se aprueba.",
-  "Hoe werkt het": "Cómo funciona"
+  "Hoe werkt het": "Cómo funciona",
+  "De installatiecode, de licentiesleutel en de prijzen worden zichtbaar zodra je de order maakt. Daarna kun je ook de PDF printen.": "El código de instalación, la clave de licencia y los precios se ven en cuanto crea el pedido. Después también puede imprimir el PDF.",
+  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "Aún no se crean código de instalación ni clave de licencia; llegan cuando el cliente apruebe. Los precios y el PDF se ven cuando el presupuesto está creado."
 }

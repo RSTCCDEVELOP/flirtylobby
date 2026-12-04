@@ -10441,5 +10441,7 @@
   "Deze offerte is al akkoord gegeven.": "تمت الموافقة على هذا العرض بالفعل.",
   "Deze offerte bestaat niet (meer).": "هذا العرض غير موجود (بعد الآن).",
   "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "هذا عرض: يحصل على رمز فقط بعد الموافقة عليه.",
-  "Hoe werkt het": "كيف يعمل"
+  "Hoe werkt het": "كيف يعمل",
+  "De installatiecode, de licentiesleutel en de prijzen worden zichtbaar zodra je de order maakt. Daarna kun je ook de PDF printen.": "يظهر رمز التثبيت ومفتاح الترخيص والأسعار بمجرد إنشاء الطلب. بعدها يمكنك أيضًا طباعة ملف PDF.",
+  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "لن يتم إنشاء رمز تثبيت ومفتاح ترخيص بعد؛ يأتيان عندما يوافق العميل. تظهر الأسعار وملف PDF بمجرد إنشاء العرض."
 }

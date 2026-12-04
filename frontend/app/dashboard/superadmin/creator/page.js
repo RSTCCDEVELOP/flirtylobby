@@ -12,7 +12,7 @@ import KvkSearch from "../../../../components/KvkSearch";
 import PhoneInput from "../../../../components/PhoneInput";
 import Tabs from "../../../../components/Tabs";
 import { IconEdit, IconGrid, IconLink, IconPlus, IconUpload, IconImage, IconRefresh, IconSearch, IconTrash, IconHistory, PresetIcon } from "../../../../components/Icons";
-import { api, apiBase, apiUpload, downloadFile, getToken, mediaUrl, downloadPost, errorText } from "../../../../lib/api";
+import { api, apiBase, apiUpload, downloadFile, getToken, mediaUrl, errorText } from "../../../../lib/api";
 import { confirmDialog } from "../../../../lib/dialog";
 import { getLanguage, tx } from "../../../../lib/t";
 import InfoTip from "../../../../components/InfoTip";
@@ -178,9 +178,6 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
     else setRead({ busy: false, msg: { ok: false, text: why || tx("Deze website is niet bereikbaar.") } });
   }
   const [rq, setRq] = useState("");  // the search in the step Reseller
-  const [reserved, setReserved] = useState(null);  // the code and key this order gets (shown in the overview)
-  useEffect(() => { if (steps[step][0] === "overview" && tab === "new" && !customer && f.kind !== "quote") api("/easy2edit/creator/reserve/", { method: "POST" }).then(setReserved).catch(() => setReserved(null)); }, [step, tab, f.kind]); // eslint-disable-line react-hooks/exhaustive-deps
-  const previewPdf = async () => { setMsg(null); try { await downloadPost("/easy2edit/creator/pdf/", { ...f, lang: getLanguage() }, orderPdfName(f.kind === "quote" ? "" : reserved?.code, f.company_name, f.frontend_url)); } catch (e) { setMsg({ ok: false, text: errorText(e) }); } };
   const next = async () => {
     const m = missing(step); if (m.length) { setErrs(Object.fromEntries(m.map((k) => [k, "Dit veld is verplicht."]))); return; }
     if (steps[step][0] === "design") { const e = designError(f.design); if (e) { setErrs((x) => ({ ...x, design: e })); return; } }
@@ -396,20 +393,18 @@ export default function Creator({ quoteId = null, onAccepted = null, onClose = n
               {f.kind === "quote" || customer ? (
                 <div className="pgs-card" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".8rem 2rem", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
                   <div><small className="muted">{tx("Soort")}</small><div style={{ fontSize: "1.4rem", fontWeight: 700 }}>{tx("Offerte")}</div></div>
-                  <small className="muted" style={{ flex: "1 1 240px" }}>{customer ? tx("Pas de offerte aan waar nodig en geef akkoord. Daarna krijg je de installatiecode en de licentiesleutel per e-mail.") : tx("Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft.")}</small>
-                  <button type="button" className="btn" onClick={customer ? () => downloadFile(`/easy2edit/creator/${quoteId}/pdf/?lang=${getLanguage()}`, orderPdfName("", f.company_name, f.frontend_url)).catch((e) => setMsg({ ok: false, text: errorText(e) })) : previewPdf}>{tx("PDF om te printen")}</button>
+                  <small className="muted" style={{ flex: "1 1 240px" }}>{customer ? tx("Pas de offerte aan waar nodig en geef akkoord. Daarna krijg je de installatiecode en de licentiesleutel per e-mail.") : tx("Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.")}</small>
+                  {customer && <button type="button" className="btn" onClick={() => downloadFile(`/easy2edit/creator/${quoteId}/pdf/?lang=${getLanguage()}`, orderPdfName("", f.company_name, f.frontend_url)).catch((e) => setMsg({ ok: false, text: errorText(e) }))}>{tx("PDF om te printen")}</button>}
                 </div>
               ) : (
-              <div className="pgs-card" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".8rem 2rem", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
-                  <div><small className="muted">{tx("Licentiesleutel")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.25rem", fontWeight: 700, letterSpacing: ".06em", whiteSpace: "nowrap" }}>{reserved?.licence || "…"}</div></div>
-                  <div><small className="muted">{tx("Installatiecode")}</small><div style={{ fontFamily: "ui-monospace, monospace", fontSize: "1.6rem", fontWeight: 700, letterSpacing: ".12em", whiteSpace: "nowrap" }}>{reserved?.code || "…"}</div></div>
-                  <small className="muted" style={{ flex: "1 1 200px" }}>{reserved ? tx("Deze code en sleutel krijgt de order als je hem maakt. Geldig tot {0}.", nlDate(reserved.expires_at)) : ""}</small>
-                  <button type="button" className="btn" disabled={!reserved} onClick={previewPdf}>{tx("PDF om te printen")}</button>
+                <div className="pgs-card" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".8rem 2rem", background: "color-mix(in srgb, var(--blue) 8%, var(--card))" }}>
+                  <div><small className="muted">{tx("Soort")}</small><div style={{ fontSize: "1.4rem", fontWeight: 700 }}>{tx("Order")}</div></div>
+                  <small className="muted" style={{ flex: "1 1 240px" }}>{tx("De installatiecode, de licentiesleutel en de prijzen worden zichtbaar zodra je de order maakt. Daarna kun je ook de PDF printen.")}</small>
                 </div>
               )}
               <div className="pgs-card" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: ".6rem 1.2rem" }}>
                 {[["Website", `${f.site_name} · ${f.frontend_url}`], ["Bedrijf", `${f.company_name}${f.kvk ? ` · KVK ${f.kvk}` : ""}`], ["Adres", `${f.street} ${f.house_number}, ${f.postal_code} ${f.city}, ${f.country}`],
-                  ["Contactpersoon", `${f.contact_first_name} ${f.contact_last_name} · ${f.contact_email}`], ["Standaard installatie", presetName(f.preset)], ["Design", designText(f.design, conf)], ["Hosting", hostName(f.hosting)],
+                  ["Contactpersoon", `${f.contact_first_name} ${f.contact_last_name} · ${f.contact_email}`], ["Standaard installatie", presetName(f.preset)], ["Design", designText(f.design, conf, customer)], ["Hosting", hostName(f.hosting)],
                   ["Betalen", period(f.renew_months)], ["Licentie geldig tot", f.license_until], ["Reseller", resellerName || tx("De standaard reseller")]].map(([l, v]) => (
                   <div key={l}><small className="muted">{tx(l)}</small><div>{v}</div></div>
                 ))}
@@ -496,12 +491,12 @@ function designError(d) {
   return "";
 }
 
-function designText(d, conf) {
+function designText(d, conf, price = true) {
   if (!d || d.mode === "later") return tx("Nog geen keuze (later)");
   if (d.mode === "custom") {
     const h = Number(String(d.hours || 0).replace(",", ".")), r = String(d.rate ?? "") === "" ? null : Number(String(d.rate).replace(",", "."));
     const base = tx("Op maat gemaakt, {0} uur", String(h).replace(".", ","));
-    return r === null || Number.isNaN(r) ? base : `${base} × € ${r.toFixed(2).replace(".", ",")} = € ${(h * r).toFixed(2).replace(".", ",")} ${tx("(ex btw)")}`;
+    return !price || r === null || Number.isNaN(r) ? base : `${base} × € ${r.toFixed(2).replace(".", ",")} = € ${(h * r).toFixed(2).replace(".", ",")} ${tx("(ex btw)")}`;
   }
   if (d.mode === "template") return `${tx("Template")}: ${(conf.templates || []).find((t) => t.key === d.template)?.name || d.template}`;
   return tx("Voorstel design ({0} bestanden)", (d.files || []).length);

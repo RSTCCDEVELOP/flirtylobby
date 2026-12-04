@@ -10441,5 +10441,7 @@
   "Deze offerte is al akkoord gegeven.": "Penawaran ini sudah disetujui.",
   "Deze offerte bestaat niet (meer).": "Penawaran ini tidak ada (lagi).",
   "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "Ini penawaran: baru mendapat kode setelah disetujui.",
-  "Hoe werkt het": "Cara kerjanya"
+  "Hoe werkt het": "Cara kerjanya",
+  "De installatiecode, de licentiesleutel en de prijzen worden zichtbaar zodra je de order maakt. Daarna kun je ook de PDF printen.": "Kode instalasi, kunci lisensi, dan harga terlihat begitu Anda membuat pesanan. Setelah itu Anda juga dapat mencetak PDF.",
+  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "Belum ada kode instalasi dan kunci lisensi; keduanya dibuat setelah pelanggan menyetujui. Harga dan PDF terlihat setelah penawaran dibuat."
 }

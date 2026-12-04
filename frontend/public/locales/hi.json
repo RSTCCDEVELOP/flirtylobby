@@ -10441,5 +10441,7 @@
   "Deze offerte is al akkoord gegeven.": "यह कोटेशन पहले ही स्वीकृत हो चुका है।",
   "Deze offerte bestaat niet (meer).": "यह कोटेशन (अब) मौजूद नहीं है।",
   "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "यह एक कोटेशन है: स्वीकृति के बाद ही इसे कोड मिलता है।",
-  "Hoe werkt het": "यह कैसे काम करता है"
+  "Hoe werkt het": "यह कैसे काम करता है",
+  "De installatiecode, de licentiesleutel en de prijzen worden zichtbaar zodra je de order maakt. Daarna kun je ook de PDF printen.": "ऑर्डर बनाते ही इंस्टॉलेशन कोड, लाइसेंस कुंजी और कीमतें दिखाई देंगी। उसके बाद आप PDF भी प्रिंट कर सकते हैं।",
+  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "अभी इंस्टॉलेशन कोड और लाइसेंस कुंजी नहीं बनती; ये ग्राहक की स्वीकृति पर आती हैं। कोटेशन बनने के बाद कीमतें और PDF दिखाई देते हैं।"
 }

@@ -10441,5 +10441,7 @@
   "Deze offerte is al akkoord gegeven.": "此报价已被同意。",
   "Deze offerte bestaat niet (meer).": "此报价不存在（或已不存在）。",
   "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "这是报价：同意后才会生成代码。",
-  "Hoe werkt het": "运作方式"
+  "Hoe werkt het": "运作方式",
+  "De installatiecode, de licentiesleutel en de prijzen worden zichtbaar zodra je de order maakt. Daarna kun je ook de PDF printen.": "创建订单后即可看到安装码、许可证密钥和价格。之后也可以打印 PDF。",
+  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "暂不生成安装码和许可证密钥，客户同意后才会生成。报价创建后即可看到价格和 PDF。"
 }

@@ -10441,5 +10441,7 @@
   "Deze offerte is al akkoord gegeven.": "Ce devis a déjà été approuvé.",
   "Deze offerte bestaat niet (meer).": "Ce devis n'existe pas (plus).",
   "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "Ceci est un devis : il ne reçoit un code qu'après approbation.",
-  "Hoe werkt het": "Comment ça marche"
+  "Hoe werkt het": "Comment ça marche",
+  "De installatiecode, de licentiesleutel en de prijzen worden zichtbaar zodra je de order maakt. Daarna kun je ook de PDF printen.": "Le code d'installation, la clé de licence et les prix apparaissent dès que vous créez la commande. Vous pouvez ensuite imprimer le PDF.",
+  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "Aucun code d'installation ni clé de licence n'est encore créé ; ils arrivent quand le client approuve. Les prix et le PDF apparaissent une fois le devis créé."
 }

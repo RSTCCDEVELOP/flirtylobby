@@ -10441,5 +10441,7 @@
   "Deze offerte is al akkoord gegeven.": "Цю пропозицію вже погоджено.",
   "Deze offerte bestaat niet (meer).": "Ця пропозиція не існує (більше).",
   "Dit is een offerte: die krijgt pas een code als hij akkoord is gegeven.": "Це пропозиція: код з'явиться лише після згоди.",
-  "Hoe werkt het": "Як це працює"
+  "Hoe werkt het": "Як це працює",
+  "De installatiecode, de licentiesleutel en de prijzen worden zichtbaar zodra je de order maakt. Daarna kun je ook de PDF printen.": "Код встановлення, ліцензійний ключ і ціни стануть видимими, щойно ви створите замовлення. Потім можна буде надрукувати PDF.",
+  "Er wordt nog geen installatiecode en licentiesleutel gemaakt. Die komen pas als de klant akkoord geeft. De prijzen en de PDF zijn zichtbaar zodra de offerte is gemaakt.": "Код встановлення та ліцензійний ключ поки не створюються; вони з'являться після згоди клієнта. Ціни та PDF видно після створення пропозиції."
 }
