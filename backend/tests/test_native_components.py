@@ -399,3 +399,27 @@ def test_overwritten_page_is_made_completely_empty_and_comes_back():
     pg.refresh_from_db()
     assert pg.setup["theme"] == "own" and pg.topblock == {"kind": "x"} and pg.design == "<p>old</p>"
     assert PageLayout.objects.filter(key="wipe-test").exists()
+
+
+@pytest.mark.django_db
+def test_setup_pages_get_the_look_of_the_design_and_get_it_back():
+    """Alles aanmaken: the pages of the setup that the design does not draw (products, cart ...) get the page background of the design and lose an own theme,
+    content block and hidden header; a built page and a content page are not touched; removing the import gives the old look back."""
+    from types import SimpleNamespace
+
+    from apps.pages.models import Page
+    from siteimport_lib import importer
+
+    sp = Page.objects.create(key="setup-test", kind="system", url="/setup-test", title={"nl": "Test"}, setup={"theme": "own", "content": {"bg": "ok"}, "header": "hide", "width": "wide"}, background={"type": "image", "media": 1})
+    built = Page.objects.create(key="setup-built", kind="system", url="/setup-built", title={"nl": "B"}, setup={"theme": "keep"})
+    own = Page.objects.create(key="setup-own", kind="content", title={"nl": "O"}, setup={"theme": "keep"})
+    side = {"type": "grid", "layout": "sides", "items": [{"type": "image", "media": 7}] * 4}
+    looks = importer._style_setup_pages(SimpleNamespace(tag="import:999", id=999), side, ["setup-built"], [])
+    sp.refresh_from_db()
+    built.refresh_from_db()
+    own.refresh_from_db()
+    assert sp.background == side and sp.setup == {"width": "wide"}
+    assert built.setup == {"theme": "keep"} and own.setup == {"theme": "keep"}
+    importer._restore_setup_looks(looks)
+    sp.refresh_from_db()
+    assert sp.setup["theme"] == "own" and sp.setup["header"] == "hide" and sp.background["media"] == 1
